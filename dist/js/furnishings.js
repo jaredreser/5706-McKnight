@@ -1,6 +1,7 @@
 import {buildBathrooms} from './bathroom-fixtures.js';
 import {buildKitchenUtility} from './kitchen-utility.js';
 import {buildTablesStorage} from './tables-storage.js';
+import {buildRememberedInterior} from './remembered-interior.js';
 import {pointInPolygon} from './floorplan.js';
 
 export const furnishingRoomSummaries={
@@ -9,19 +10,22 @@ export const furnishingRoomSummaries={
   kitchen:'Counters, sink, appliances, pantry, breakfast table, and children’s table.',
   utility:'Washer, dryer, water heater, and sewing table.',
   dining:'Oval dining table and chairs.',
-  living:'Coffee table and front-wall buffet.',
-  child:'Small table, chair, drawers, and low shelf.',
-  office:'L-shaped desk, chair, and bookshelves.',
+  living:'Coffee table, front-wall buffet, and corner armchair.',
+  family:'Couch, two armchairs, wood console TV, end table, and bookcase.',
+  child:'Bed, small table, chair, drawers, shelf, and comics.',
+  'child-closet':'Hanging karate uniform from your drawing.',
+  master:'Bed with pillows, cover, and wooden headboard.',
+  office:'L-shaped desk with CRT computer, keyboard, printer, answering machine, chair, and shelves.',
 };
 
 export function buildFurnishings(THREE,site,plan){
-  const parts=[buildBathrooms(THREE,site,plan),buildKitchenUtility(THREE,site,plan),buildTablesStorage(THREE,site,plan)];
+  const parts=[buildBathrooms(THREE,site,plan),buildKitchenUtility(THREE,site,plan),buildTablesStorage(THREE,site,plan),buildRememberedInterior(THREE,site,plan)];
   const group=new THREE.Group();group.name='Remembered interior furnishings';
   group.add(...parts.map(part=>part.group));
   const items=parts.flatMap(part=>part.items),colliders=parts.flatMap(part=>part.colliders);
   const seen=new Set();for(const item of items){if(seen.has(item.id))throw new Error(`Duplicate furnishing ${item.id}`);seen.add(item.id);}
   group.userData={itemCount:items.length,source:'Jared’s IMG_9940.jpeg drawing',note:'The sketch establishes furniture relationships. Exact sizes, bathroom layouts and finishes are first-pass interpretations.'};
-  return {group,items,colliders,notes:parts.flatMap(part=>part.notes||[]),setVisible(on){group.visible=Boolean(on);for(const c of colliders)c.enabled=Boolean(on);}};
+  return {group,items,colliders,interactives:parts.flatMap(part=>part.interactives||[]),notes:parts.flatMap(part=>part.notes||[]),setVisible(on){group.visible=Boolean(on);for(const c of colliders)c.enabled=Boolean(on);}};
 }
 
 // A table can occupy a room's old label center. Enter-room controls therefore

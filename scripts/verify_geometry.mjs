@@ -10,6 +10,7 @@ import {buildInterior} from '../dist/js/interior.js';
 import {floorPlan, pointInPolygon, roomArea} from '../dist/js/floorplan.js';
 import {buildVehicles} from '../dist/js/vehicles.js';
 import {buildFurnishings,findRoomWalkPoint} from '../dist/js/furnishings.js';
+import {buildBackyardMemories} from '../dist/js/backyard-memories.js';
 
 const results = [];
 function check(name, fn) { fn(); results.push(name); console.log(`PASS ${name}`); }
@@ -31,8 +32,9 @@ const grounds = buildGrounds(THREE,site,mats);
 const interior = buildInterior(THREE,site,floorPlan);
 const vehicles = buildVehicles(THREE,site);
 const furnishings = buildFurnishings(THREE,site,floorPlan);
-const scene = new THREE.Group(); scene.add(house.group, grounds.group, interior.group,vehicles.group,furnishings.group); scene.updateMatrixWorld(true);
-const colliders = [...house.colliders, ...grounds.colliders, ...interior.colliders,...vehicles.colliders,...furnishings.colliders];
+const backyard = buildBackyardMemories(THREE,site);
+const scene = new THREE.Group(); scene.add(house.group, grounds.group, interior.group,vehicles.group,furnishings.group,backyard.group); scene.updateMatrixWorld(true);
+const colliders = [...house.colliders, ...grounds.colliders, ...interior.colliders,...vehicles.colliders,...furnishings.colliders,...backyard.colliders];
 const ray = new THREE.Raycaster();
 function hitsAt(x,z,root=scene) {
   ray.set(new THREE.Vector3(x,30,z),new THREE.Vector3(0,-1,0));
@@ -323,7 +325,7 @@ check('furnishings remain in their assigned rooms at floor scale',()=>{
     const xs=item.footprint.map(p=>p[0]),zs=item.footprint.map(p=>p[1]);
     assert.ok(b.min[0]>=Math.min(...xs)-.065&&b.max[0]<=Math.max(...xs)+.065&&b.min[2]>=Math.min(...zs)-.065&&b.max[2]<=Math.max(...zs)+.065,`${item.id} visible geometry leaves its collision footprint`);
   }
-  for(const id of ['hall-bath','ensuite','kitchen','utility','dining','living','child','office'])assert.ok(furnishings.items.some(item=>item.roomId===id),`No requested furnishings in ${id}`);
+  for(const id of ['hall-bath','ensuite','kitchen','utility','dining','living','child','office','master','family','child-closet'])assert.ok(furnishings.items.some(item=>item.roomId===id),`No requested furnishings in ${id}`);
 });
 
 check('furniture comparison hides both its meshes and its walking obstacles',()=>{
@@ -332,6 +334,35 @@ check('furniture comparison hides both its meshes and its walking obstacles',()=
   assert.ok(furnishings.colliders.every(c=>c.enabled===false));
   furnishings.setVisible(true);
   assert.ok(furnishings.group.visible&&furnishings.colliders.every(c=>c.enabled===true));
+});
+
+check('TV and computer power interactions retain their state after geometry batching',()=>{
+  assert.equal(furnishings.interactives.length,2);
+  for(const target of furnishings.interactives){
+    assert.ok(target.getPrompt().includes('on'));
+    assert.equal(target.getState().on,false);
+    target.activate();assert.equal(target.getState().on,true);
+    assert.ok(target.getPrompt().includes('off'));
+    target.activate();assert.equal(target.getState().on,false);
+    assert.ok(target.furnishingIds.some(id=>furnishings.items.some(item=>item.id===id)));
+    assert.ok([target.x,target.y,target.z,target.range].every(Number.isFinite));
+  }
+});
+
+check('backyard memories stay inside the lot and clear the buildings and driveway',()=>{
+  const h=site.house,g=site.garage,buildings=[h.main,h.westWing,h.eastWing,g];
+  assert.ok(backyard.items.length>=14,'Expected the remembered pool, play equipment, garden and patio');
+  for(const item of backyard.items){
+    const {min,max}=item.geometryBounds;
+    assert.ok(min[0]>=site.lot.x0-.01&&max[0]<=site.lot.x1+.01&&min[2]>=site.lot.z0-.01&&max[2]<=site.lot.z1+.01,`${item.id} leaves the lot`);
+    for(const building of buildings)assert.ok(max[0]<=building.x0||min[0]>=building.x1||max[2]<=building.z0||min[2]>=building.z1,`${item.id} overlaps a building roof`);
+  }
+  for(const c of backyard.colliders){
+    assert.ok(backyard.items.some(i=>i.id===c.itemId),`Undocumented backyard collider ${c.name}`);
+    const inDrive=c.maxX>-11&&c.minX<-9.1&&c.maxZ>site.garage.z1+.15&&c.minZ<9.2;
+    assert.equal(inDrive,false,`${c.name} obstructs the driveway corridor`);
+    if(/trunk/.test(c.name))assert.ok(c.maxX-c.minX<.6&&c.maxZ-c.minZ<.6,'A tree canopy became a solid barrier');
+  }
 });
 
 let reachableRoomCount=0,navigationNodeCount=0,reachableFixtureCount=0;
@@ -401,5 +432,5 @@ check('collision grid reaches every room and closet through the interior doorway
 });
 
 console.log(JSON.stringify({result:'passed',checks:results.length,meshesAndLines:meshCount,vertices:vertexCount,instances:instanceCount,
-  reachableRooms:reachableRoomCount,furnishingItems:furnishings.items.length,reachableFurnishings:reachableFixtureCount,navigationNodes:navigationNodeCount,avatarRadius,gridResolution:.05,
+  reachableRooms:reachableRoomCount,furnishingItems:furnishings.items.length,backyardItems:backyard.items.length,reachableFurnishings:reachableFixtureCount,navigationNodes:navigationNodeCount,avatarRadius,gridResolution:.05,
   scope:'Geometry only; browser rendering, performance, and survey accuracy are not established.'},null,2));

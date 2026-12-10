@@ -50,7 +50,12 @@
   <div class="compass" id="compass" aria-label="North compass"><span>N</span><svg viewBox="0 0 50 50"><path class="north" d="M25 7 31 29 25 25 19 29Z"/><path class="south" d="m25 43 6-14-6-4-6 4Z"/></svg></div>
   <div class="hint" id="hint"><span class="hint-dot"></span><span id="hint-text">Drag to orbit <b>·</b> Scroll to zoom</span></div>
   <div class="scale-bar" id="scale-bar"><span>5 m</span><div></div></div>
-  <div id="joystick" aria-label="Move around the house" hidden><div id="joystick-knob"></div></div>
+  <div id="joystick" aria-label="Move forward and back; turn left and right" hidden><span class="joystick-up" aria-hidden="true">↑</span><span class="joystick-turn" aria-hidden="true"><span>↶</span><span>↷</span></span><div id="joystick-knob"></div></div>
+  <aside id="play-controls" class="play-controls" aria-label="Walk and drive actions" hidden>
+    <button id="interact" class="interact-button" disabled><span class="control-key">SPACE</span><span id="interact-label">Interact</span></button>
+    <button id="boost" class="boost-button" aria-label="Hold for double speed" aria-pressed="false"><strong>2×</strong><span>Hold to speed up</span></button>
+  </aside>
+  <div id="interaction-message" class="interaction-message" role="status" hidden></div>
   <div id="walk-reticle" hidden aria-hidden="true"></div>
   <div id="loading" class="loading"><div class="loading-house">5706</div><p>Coming home</p><span>Preparing the house and yard</span></div>
   <div id="error" class="error" hidden><h2>The 3D view could not start</h2><p id="error-message"></p><button onclick="location.reload()">Try again</button><a href="./previews/furnished-plan.svg" target="_blank" rel="noopener">Open the furnished room drawing</a></div>

@@ -1,4 +1,4 @@
-/* Parked family vehicles, drawn in the same metre scale as the house.
+/* Family vehicles, drawn in the same metre scale as the house.
  * Local model noses point -Z. Placement is independent of vehicle geometry.
  */
 import {buildMustang,buildVolvo} from './period-cars.js';
@@ -17,6 +17,10 @@ export function buildVehicles(THREE,site){
   for(const placement of vehiclePlacements){
     const model=builders[placement.builder](THREE,{bodyStyle:placement.bodyStyle});
     const car=model.group;car.name=`parked-${placement.id}`;
+    car.updateWorldMatrix(true,true);
+    // Cache the full authored outline, including bumpers, spare tire and mirrors.
+    // Driving rotates this box without rebuilding or changing the period models.
+    const localBounds=new THREE.Box3().setFromObject(car);
     car.position.set(placement.x,placement.id==='volvo'?site.yardHeight+.021:site.roadY,placement.z);
     car.rotation.y=placement.yaw;
     car.userData={...car.userData,id:placement.id,displayName:placement.name,location:placement.location,dimensions:model.dimensions,parked:true};
@@ -28,9 +32,22 @@ export function buildVehicles(THREE,site){
       minX:bounds.min.x,maxX:bounds.max.x,minZ:bounds.min.z,maxZ:bounds.max.z,
       minY:bounds.min.y,maxY:bounds.max.y,enabled:true};
     colliders.push(collider);
-    instances.push({id:placement.id,name:placement.name,group:car,placement,dimensions:model.dimensions,
+    instances.push({id:placement.id,name:placement.name,group:car,placement,dimensions:model.dimensions,localBounds,
       referenceNotes:model.referenceNotes||[],bounds:bounds.clone(),collider});
   }
-  group.userData.note='Parked recollection-based vehicles. Mustang and Volvo body styles are first-pass interpretations pending confirmation.';
-  return {group,colliders,instances};
+  function updatePose(vehicle,pose){
+    const instance=typeof vehicle==='string'?instances.find(v=>v.id===vehicle):vehicle;
+    if(!instance||!instances.includes(instance))return false;
+    const car=instance.group;
+    car.position.set(pose.x??car.position.x,pose.y??car.position.y,pose.z??car.position.z);
+    car.rotation.y=pose.yaw??car.rotation.y;
+    car.updateWorldMatrix(true,true);
+    instance.bounds.copy(instance.localBounds).applyMatrix4(car.matrixWorld);
+    // Do not replace these objects: the walking and driving worlds share them.
+    const b=instance.bounds,c=instance.collider;
+    Object.assign(c,{minX:b.min.x,maxX:b.max.x,minZ:b.min.z,maxZ:b.max.z,minY:b.min.y,maxY:b.max.y});
+    return true;
+  }
+  group.userData.note='Drivable recollection-based vehicles. Mustang and Volvo body styles are first-pass interpretations pending confirmation.';
+  return {group,colliders,instances,updatePose};
 }

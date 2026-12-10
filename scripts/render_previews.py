@@ -152,6 +152,7 @@ views={
     'front':{'position':(0,2.1,24),'target':(0,1.7,-1),'lens':40},
     'aerial':{'position':(22,32,34),'target':(-1,0,-8),'lens':40},
     'yard':{'position':(0,4,-32),'target':(0,1.5,-13),'lens':31},
+    'backyard':{'position':(-13,19,-38),'target':(-.4,.8,-21.6),'lens':46},
     'plan':{'position':(-1.5,80,-4.7),'target':(-1.5,0,-4.7),'ortho':56},
     'interior':{'position':(18,24,17),'target':(0,.4,-8.8),'lens':50},
     'rooms':{'position':(0,75,-8.8),'target':(0,0,-8.8),'ortho':19.5},

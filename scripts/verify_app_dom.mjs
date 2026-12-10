@@ -1,0 +1,201 @@
+/**
+ * Application event/state integration checks.
+ *
+ * DISCLAIMER: this runs the actual app.js and real Three.js geometry against a
+ * minimal DOM and mocked WebGLRenderer/PMREMGenerator. It checks initialization,
+ * input handlers, movement, view transitions and reachable interaction prompts.
+ * It is not a browser layout, native keyboard-default-action or WebGL rendering
+ * test. No screenshots or visual-quality claims are produced.
+ *
+ * No Playwright browser download is needed. The procedural textures use the
+ * same @napi-rs/canvas dependency/runtime fallback as export_preview_scene.mjs.
+ */
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import {createRequire} from 'node:module';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const dist=path.join(root,'dist');
+const require=createRequire(import.meta.url);
+let canvasModule;
+try{canvasModule=require('@napi-rs/canvas');}
+catch{
+  const runtime=process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES||'/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules';
+  canvasModule=require(path.join(runtime,'@napi-rs/canvas'));
+}
+let clock=1000;
+const frameQueue=[];
+Object.defineProperty(globalThis,'performance',{value:{now:()=>clock},configurable:true});
+
+class ElementMock{
+  constructor(tag='div',id=''){
+    this.tagName=tag.toUpperCase();this.id=id;this.dataset={};this.hidden=false;
+    this.style={};this.children=[];this.attributes={};this.events={};this.disabled=false;
+    const values=new Set();
+    this.classList={add:s=>values.add(s),remove:s=>values.delete(s),toggle:(s,on)=>on?values.add(s):values.delete(s)};
+  }
+  addEventListener(type,fn){(this.events[type]??=[]).push(fn);}
+  setAttribute(key,value){this.attributes[key]=String(value);}
+  getAttribute(key){return this.attributes[key];}
+  append(child){this.children.push(child);child.parent=this;}
+  remove(){this.removed=true;}
+  focus(){
+    const previous=document.activeElement;
+    if(previous&&previous!==this)previous.fire('blur');
+    document.activeElement=this;
+  }
+  closest(){
+    for(let node=this;node;node=node.parent){
+      if(['BUTTON','INPUT','SELECT','TEXTAREA','A'].includes(node.tagName))return node;
+    }
+    return null;
+  }
+  setPointerCapture(){}
+  getBoundingClientRect(){
+    return this.id==='joystick'?{left:28,top:569,x:28,y:569,width:108,height:108}:{left:0,top:0,x:0,y:0,width:190,height:65};
+  }
+  fire(type,args={}){
+    const event={type,target:this,currentTarget:this,repeat:false,preventDefault(){this.defaultPrevented=true;},...args};
+    for(const fn of this.events[type]||[])fn(event);
+    if(type==='click')this.onclick?.(event);
+    if(type==='keydown'||type==='keyup')for(const fn of window.events[type]||[])fn(event);
+    return event;
+  }
+}
+class CanvasMock extends ElementMock{
+  constructor(){super('canvas');this.canvas=canvasModule.createCanvas(1,1);}
+  get width(){return this.canvas.width;}set width(value){this.canvas.width=value;}
+  get height(){return this.canvas.height;}set height(value){this.canvas.height=value;}
+  getContext(kind){return this.canvas.getContext(kind);}
+}
+
+const html=await fs.readFile(path.join(dist,'index.html'),'utf8');
+const elements=new Map();
+for(const match of html.matchAll(/<([a-z-]+)[^>]*?\bid="([^"]+)"[^>]*>/g)){
+  const element=new ElementMock(match[1],match[2]);
+  element.hidden=/\shidden(?:\s|>)/.test(match[0]);
+  elements.set('#'+match[2],element);
+}
+const views=[...html.matchAll(/<button[^>]+data-view="([^"]+)"[^>]*>/g)].map(match=>{
+  const element=new ElementMock('button');element.dataset.view=match[1];return element;
+});
+elements.set('#compass svg',new ElementMock('svg'));
+globalThis.Element=ElementMock;
+globalThis.document={
+  activeElement:null,body:new ElementMock('body'),documentElement:new ElementMock('html'),hidden:false,events:{},
+  createElement:tag=>tag==='canvas'?new CanvasMock():new ElementMock(tag),
+  querySelector:selector=>elements.get(selector),querySelectorAll:selector=>selector==='[data-view]'?views:[],
+  addEventListener(type,fn){(this.events[type]??=[]).push(fn);},
+};
+globalThis.window=globalThis;window.events={};
+window.addEventListener=(type,fn)=>(window.events[type]??=[]).push(fn);
+globalThis.matchMedia=()=>({matches:true});
+globalThis.innerWidth=1280;globalThis.innerHeight=800;globalThis.devicePixelRatio=1;
+globalThis.location={href:'http://localhost/?view=walk'};
+globalThis.requestAnimationFrame=fn=>frameQueue.push(fn);
+
+const temp=await fs.mkdtemp(path.join(os.tmpdir(),'mcknight-dom-'));
+try{
+  let app=await fs.readFile(path.join(dist,'js/app.js'),'utf8');
+  const threeURL=pathToFileURL(path.join(dist,'vendor/three.module.min.js')).href;
+  assert(app.includes("import * as THREE from '../vendor/three.module.min.js';"),'Expected the app Three.js import');
+  app=app.replace("import * as THREE from '../vendor/three.module.min.js';",`
+    import * as RealTHREE from ${JSON.stringify(threeURL)};
+    class MockRenderer{
+      constructor(){this.domElement=document.createElement('canvas');this.shadowMap={};this.capabilities={getMaxAnisotropy:()=>8};this.info={render:{calls:0,triangles:0},memory:{textures:0,geometries:0}};}
+      setSize(w,h){this.domElement.width=w;this.domElement.height=h;}
+      setPixelRatio(){}render(){this.info.render.calls++;}
+    }
+    class MockPMREM{fromEquirectangular(){return{texture:new RealTHREE.Texture()};}dispose(){}}
+    const THREE={...RealTHREE,WebGLRenderer:MockRenderer,PMREMGenerator:MockPMREM};
+  `);
+  app=app.replaceAll(/from '\.\/([^']+)'/g,(_,name)=>`from ${JSON.stringify(pathToFileURL(path.join(dist,'js',name)).href)}`);
+  const entry=path.join(temp,'app-mocked.mjs');await fs.writeFile(entry,app);await import(pathToFileURL(entry).href);
+  const model=window.mcknight;
+  assert(model&&model.view==='walk','Actual app initializes in Walk');
+  const tick=(count=1)=>{for(let i=0;i<count;i++){clock+=16;frameQueue.shift()?.(clock);}};
+  const key=(code,down=true,repeat=false)=>document.activeElement.fire(down?'keydown':'keyup',{code,repeat});
+  const player=()=>({...model.player});
+  const near=(a,b,tolerance=1e-6)=>assert(Math.abs(a-b)<tolerance,`${a} approximately equals ${b}`);
+  const spawn=()=>model.chooseView('walk',[1.35,8.8]);
+
+  tick(2);const start=player();
+  key('ArrowRight');tick(10);key('ArrowRight',false);
+  const turned=player();near(turned.x,start.x);near(turned.z,start.z);assert(turned.yaw<0,'Right turns clockwise without strafing');
+  key('ArrowUp');tick(10);key('ArrowUp',false);
+  assert(model.player.x>start.x&&model.player.z<start.z,'Forward follows the turned heading');
+
+  spawn();key('ArrowUp');tick(20);key('ArrowUp',false);const normalDistance=8.8-model.player.z;
+  spawn();key('ArrowUp');tick(3);key('ArrowUp',false);tick(4);const beforeSecond=player();
+  key('ArrowUp');tick(20);key('ArrowUp',false);
+  near(beforeSecond.z-model.player.z,normalDistance*2);
+
+  function approachCar(id){
+    const vehicle=model.vehicles.instances.find(v=>v.id===id),b=vehicle.collider;
+    const points=[[b.minX-.4,(b.minZ+b.maxZ)/2],[b.maxX+.4,(b.minZ+b.maxZ)/2],[(b.minX+b.maxX)/2,b.minZ-.4],[(b.minX+b.maxX)/2,b.maxZ+.4]];
+    for(const point of points){
+      model.chooseView('walk',point);
+      if(model.driving.nearestVehicle(model.player)?.id===id)return vehicle;
+    }
+    assert.fail(`No reachable entry point for ${id}`);
+  }
+  approachCar('mustang');key('Space');tick(2);assert.equal(model.driving.active?.vehicle.id,'mustang');
+  key('Space',true,true);tick(2);assert.equal(model.driving.active?.vehicle.id,'mustang','Held Space repeat must not exit');key('Space',false);
+  const car=model.driving.active.vehicle,startYaw=car.group.rotation.y;
+  key('ArrowUp');key('ArrowRight');tick(45);key('ArrowRight',false);key('ArrowUp',false);
+  assert(model.driving.active.speed>0&&car.group.rotation.y<startYaw,'Car accelerates and steers right');
+  model.chooseView('aerial');assert.equal(model.driving.active.speed,0,'Changing view parks motion');
+  model.chooseView('walk');tick(2);assert.equal(model.driving.active.vehicle.id,'mustang');assert.equal(document.body.dataset.mode,'drive');
+  key('Space');key('Space',false);tick(2);assert.equal(model.driving.active,null,'Space exits the car');
+
+  // This reproduces the focus trap found during review, including its ARIA state.
+  spawn();const boost=document.querySelector('#boost');boost.focus();
+  key('Space');key('ArrowUp');tick(20);
+  near(8.8-model.player.z,normalDistance*2);assert.equal(boost.getAttribute('aria-pressed'),'true');
+  key('ArrowUp',false);key('Space',false);assert.equal(document.activeElement,model.renderer.domElement,'Boost release restores game focus');
+  const afterBoost=player();key('ArrowUp');tick(20);key('ArrowUp',false);near(afterBoost.z-model.player.z,normalDistance);
+
+  spawn();const joystick=document.querySelector('#joystick'),rect=joystick.getBoundingClientRect();
+  joystick.fire('pointerdown',{pointerId:7,clientX:rect.left+rect.width/2,clientY:rect.top+10});tick(20);
+  near(8.8-model.player.z,normalDistance);joystick.fire('pointercancel',{pointerId:7});
+  const cancelled=player();tick(20);near(cancelled.z,model.player.z);
+
+  // Explicit room navigation must leave the paused car parked, then move the
+  // visitor on foot. It is different from returning to Walk to resume driving.
+  const parkedCar=approachCar('mustang');key('Space');key('Space',false);tick(2);
+  model.chooseView('rooms');assert(model.driving.active);assert.equal(model.driving.active.speed,0);
+  const parkedPosition=parkedCar.group.position.clone();document.querySelector('#enter-room').fire('click');tick(2);
+  assert.equal(model.driving.active,null);assert.equal(model.view,'walk');assert.equal(document.body.dataset.mode,'walk');
+  assert.equal(parkedCar.group.userData.parked,true);assert(parkedCar.group.position.equals(parkedPosition));
+
+  const {surfaceHeight}=await import(pathToFileURL(path.join(dist,'js/site.js')).href);
+  const solid=[...model.house.colliders,...model.interior.colliders,...model.vehicles.colliders,...model.furnishings.colliders,...model.backyard.colliders];
+  const blocked=(x,z)=>{
+    const floor=surfaceHeight(x,z);
+    return solid.some(c=>c.enabled!==false&&(c.maxY??Infinity)>floor+.06&&(c.minY??-Infinity)<floor+1.85&&x>c.minX-.22&&x<c.maxX+.22&&z>c.minZ-.22&&z<c.maxZ+.22);
+  };
+  const reachablePrompts=[];
+  for(const target of model.furnishings.interactives||[]){
+    let point=null;
+    for(let x=target.x-target.range;!point&&x<=target.x+target.range;x+=.30){
+      for(let z=target.z-target.range;z<=target.z+target.range;z+=.30){
+        if(Math.hypot(x-target.x,z-target.z)>target.range||blocked(x,z))continue;
+        model.chooseView('walk',[x,z]);
+        if(!document.querySelector('#interact').disabled&&document.querySelector('#interact-label').textContent===target.getPrompt()){point=[x,z];break;}
+      }
+    }
+    assert(point,`${target.id} has a collision-free reachable interaction prompt`);
+    const before=target.getPrompt();key('Space');key('Space',false);tick(2);
+    assert.notEqual(target.getPrompt(),before,`${target.id} activates with Space`);
+    reachablePrompts.push(target.id);
+  }
+  assert(reachablePrompts.includes('family-tv-power')&&reachablePrompts.includes('office-computer-power'));
+  model.chooseView('walk',[-1.58,-12.15]);assert.equal(document.querySelector('#interact').disabled,true,'Cannot operate the TV through the rear window');
+
+  console.log(JSON.stringify({passed:true,scope:'Actual app event/state integration with mocked DOM and renderer, not a WebGL or browser-layout test',checks:['startup','turn rather than strafe','forward heading','tap then hold 2x','Space enter and safe exit','no repeated Space activation','car acceleration and right steering','pause/resume across views','keyboard boost focus and ARIA','touch cancellation','room navigation releases paused car','reachable TV and computer Space prompts','window blocks interaction'],reachablePrompts},null,2));
+}finally{
+  await fs.rm(temp,{recursive:true,force:true});
+}

@@ -7,6 +7,9 @@ import {floorPlan,roomAt,roomArea} from './floorplan.js';
 import {buildInterior} from './interior.js';
 import {buildVehicles} from './vehicles.js';
 import {buildFurnishings,findRoomWalkPoint,furnishingRoomSummaries} from './furnishings.js';
+import {buildBackyardMemories} from './backyard-memories.js';
+import {createDrivingController} from './driving.js';
+import {createGameInput} from './game-input.js';
 
 const $=s=>document.querySelector(s);
 const world=$('#world');
@@ -28,7 +31,7 @@ renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 world.append(renderer.domElement);
 renderer.domElement.tabIndex=0;
-renderer.domElement.setAttribute('aria-label','3D view. Drag to look around. Use the view buttons to explore.');
+renderer.domElement.setAttribute('aria-label','3D view. In Walk, use Up or W to move, Left and Right to turn, and Space to interact. Tap then hold forward for double speed.');
 
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0xbad1d9);
@@ -59,8 +62,11 @@ const grounds=buildGrounds(THREE,site,mats);
 const interior=buildInterior(THREE,site,floorPlan);
 const vehicles=buildVehicles(THREE,site);
 const furnishings=buildFurnishings(THREE,site,floorPlan);
-scene.add(grounds.group,house.group,interior.group,vehicles.group,furnishings.group);
-const colliders=[...house.colliders,...grounds.colliders,...interior.colliders,...vehicles.colliders,...furnishings.colliders];
+const backyard=buildBackyardMemories(THREE,site);
+scene.add(grounds.group,house.group,interior.group,vehicles.group,furnishings.group,backyard.group);
+const colliders=[...house.colliders,...grounds.colliders,...interior.colliders,...vehicles.colliders,...furnishings.colliders,...backyard.colliders];
+const driving=createDrivingController({THREE,site,vehicles,colliders,surfaceHeight});
+const input=createGameInput();
 scene.add(new THREE.AmbientLight(0xfff1de,.20));
 const selectedOutline=new THREE.Group();selectedOutline.name='Selected room';scene.add(selectedOutline);
 const measureGroup=new THREE.Group();measureGroup.name='Dimensions';measureGroup.visible=false;scene.add(measureGroup);
@@ -87,13 +93,15 @@ $('#measure-values').innerHTML=values.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</
 
 let view='aerial',yaw=.40,pitch=.63,distance=55,target=new THREE.Vector3(-1,0,-8),panTarget=target.clone();
 let walkYaw=0,walkPitch=0,walkPos=new THREE.Vector3(1.35,1.78,8.8);
-let selectedRoom=null,showRoomNames=false;
-const keys=new Set();const touches=new Map();let drag=null,pinchDistance=0,joystick={x:0,y:0};
+let selectedRoom=null,showRoomNames=false,hasWalked=false;
+const keys=input.keys;const touches=new Map();let drag=null,pinchDistance=0;
 function orbitCamera(){const horizontal=distance*Math.cos(pitch);perspective.position.set(target.x+Math.sin(yaw)*horizontal,target.y+distance*Math.sin(pitch),target.z+Math.cos(yaw)*horizontal);perspective.lookAt(target);}
 const isPlan=()=>view==='plan'||view==='rooms';
 function resizePlan(){const aspect=innerWidth/innerHeight;const halfHeight=view==='rooms'?Math.max(10.8,9.4/aspect):Math.max(27,15/aspect);ortho.left=-halfHeight*aspect;ortho.right=halfHeight*aspect;ortho.top=halfHeight;ortho.bottom=-halfHeight;ortho.updateProjectionMatrix();}
 function chooseView(next,spawn=null){
-  view=next;keys.clear();joystick.x=joystick.y=0;$('#joystick-knob').style.transform='';
+  resetControls();driving.pause();view=next;
+  if(spawn)driving.release();
+  document.body.dataset.mode=next==='walk'?(driving.active?'drive':'walk'):next;
   for(const btn of document.querySelectorAll('[data-view]')){const active=btn.dataset.view===next;btn.classList.toggle('selected',active);btn.setAttribute('aria-pressed',active);}
   const cutaway=next==='rooms'||next==='cutaway';
   house.roofGroup.visible=!cutaway;house.ceilingGroup.visible=!cutaway;
@@ -102,14 +110,17 @@ function chooseView(next,spawn=null){
   selectedOutline.visible=cutaway;
   $('#room-panel').hidden=!cutaway;$('#walk-location').hidden=next!=='walk';
   if(!selectedRoom)$('#room-description').textContent=next==='cutaway'?'Orbit to see the furnishings. Choose Rooms to enter a particular room.':'Tap a room to inspect its furnishings or walk inside.';
-  $('#joystick').hidden=next!=='walk';$('#walk-reticle').hidden=next!=='walk';$('#scale-bar').style.display=isPlan()?'block':'none';
-  $('#hint-text').innerHTML=next==='walk'?(finePointer?'WASD / arrows <b>·</b> Drag to look':'Left pad to move <b>·</b> Drag to look'):next==='rooms'?'Tap a room <b>·</b> Drag to pan <b>·</b> Zoom to inspect':next==='plan'?'Drag to pan <b>·</b> Scroll to zoom':finePointer?'Drag to orbit <b>·</b> Scroll to zoom':'Drag to orbit <b>·</b> Pinch to zoom';
+  $('#joystick').hidden=next!=='walk';$('#walk-reticle').hidden=next!=='walk';$('#play-controls').hidden=next!=='walk';$('#scale-bar').style.display=isPlan()?'block':'none';
+  $('#hint-text').innerHTML=next==='walk'?'':next==='rooms'?'Tap a room <b>·</b> Drag to pan <b>·</b> Zoom to inspect':next==='plan'?'Drag to pan <b>·</b> Scroll to zoom':finePointer?'Drag to orbit <b>·</b> Scroll to zoom':'Drag to orbit <b>·</b> Pinch to zoom';
   if(isPlan()){
     camera=ortho;resizePlan();ortho.zoom=1;const cx=next==='rooms'?0:-1.5,cz=next==='rooms'?-8.65:-8;
     ortho.position.set(cx,70,cz);ortho.up.set(0,0,-1);ortho.lookAt(cx,0,cz);ortho.updateProjectionMatrix();
   } else {
     camera=perspective;perspective.up.set(0,1,0);
-    if(next==='walk'){const [x,z]=spawn||[1.35,8.8];walkPos.set(x,surfaceHeight(x,z)+1.63,z);walkYaw=0;walkPitch=0;}
+    if(next==='walk'){
+      if(spawn||!hasWalked){const [x,z]=spawn||[1.35,8.8];walkPos.set(x,surfaceHeight(x,z)+1.63,z);walkYaw=0;walkPitch=0;}
+      hasWalked=true;updatePlayHUD();
+    }
     else if(next==='front'){target.set(0,1.85,-1.3);yaw=0;pitch=.015;distance=25.5;orbitCamera();}
     else if(next==='yard'){target.set(-.6,1.1,-16.5);yaw=Math.PI+.20;pitch=.18;distance=15;orbitCamera();}
     else if(next==='cutaway'){target.set(0,.7,-8.5);yaw=.36;pitch=.98;distance=29;orbitCamera();}
@@ -139,7 +150,7 @@ $('#enter-room').onclick=()=>{
   if(!blocked(p[0],p[1]))chooseView('walk',p);
   else chooseView('walk',[1.35,-2.5]);
 };
-$('#show-furnishings').onchange=e=>furnishings.setVisible(e.target.checked);
+$('#show-furnishings').onchange=e=>{furnishings.setVisible(e.target.checked);updatePlayHUD();};
 $('#show-room-names').onchange=e=>{showRoomNames=e.target.checked;interior.labelsGroup.visible=(view==='rooms'||view==='cutaway')&&showRoomNames;};
 selectRoom(null);
 function showMeasures(visible){measureGroup.visible=visible;$('#measure-panel').hidden=!visible;$('#measure-toggle').setAttribute('aria-pressed',visible);}
@@ -162,7 +173,7 @@ function pointerMove(e){
   if(touches.size===2){if(tapStart)tapStart.moved=true;const p=[...touches.values()],d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);if(pinchDistance>0){const f=pinchDistance/d;if(isPlan()){ortho.zoom=THREE.MathUtils.clamp(ortho.zoom/f,.45,6);ortho.updateProjectionMatrix();}else distance=THREE.MathUtils.clamp(distance*f,6,110);}pinchDistance=d;drag=null;return;}
   if(!drag){drag={id:e.pointerId,x:e.clientX,y:e.clientY,button:e.button};return;}
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;
-  if(view==='walk'){walkYaw-=dx*.004;walkPitch=THREE.MathUtils.clamp(walkPitch-dy*.003,-1.15,1.15);}
+  if(view==='walk'){if(!driving.active){walkYaw-=dx*.004;walkPitch=THREE.MathUtils.clamp(walkPitch-dy*.003,-1.15,1.15);}}
   else if(isPlan()){const scale=(ortho.top-ortho.bottom)/(innerHeight*ortho.zoom);ortho.position.x-=dx*scale;ortho.position.z-=dy*scale;}
   else if(drag.button===2||keys.has('ShiftLeft')){const s=distance*.0012;target.x-=dx*s*Math.cos(yaw);target.z+=dx*s*Math.sin(yaw);target.y=THREE.MathUtils.clamp(target.y+dy*s,-.1,7);}
   else{yaw-=dx*.005;pitch=THREE.MathUtils.clamp(pitch+dy*.004,.015,1.47);}
@@ -175,14 +186,90 @@ function pointerUp(e){
   touches.delete(e.pointerId);drag=null;pinchDistance=0;tapStart=null;
 }
 canvas.addEventListener('pointerdown',pointerDown);canvas.addEventListener('pointermove',pointerMove);canvas.addEventListener('pointerup',pointerUp);canvas.addEventListener('pointercancel',pointerUp);canvas.addEventListener('contextmenu',e=>e.preventDefault());
-canvas.addEventListener('wheel',e=>{e.preventDefault();const f=Math.exp(e.deltaY*.001);if(isPlan()){ortho.zoom=THREE.MathUtils.clamp(ortho.zoom/f,.45,6);ortho.updateProjectionMatrix();}else if(view==='walk'){moveWalk(0,-Math.sign(e.deltaY)*.20);}else distance=THREE.MathUtils.clamp(distance*f,6,110);},{passive:false});
-window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();keys.add(e.code);if(e.code==='Escape'&&view==='walk')chooseView('aerial');if(e.code==='KeyR')chooseView('front');});
-window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>keys.clear());
-let joyId=null;
-function setJoy(e){const r=$('#joystick').getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/36,y=(e.clientY-r.top-r.height/2)/36;const d=Math.hypot(x,y);if(d>1){x/=d;y/=d;}joystick={x,y};$('#joystick-knob').style.transform=`translate(${x*32}px,${y*32}px)`;}
-$('#joystick').addEventListener('pointerdown',e=>{joyId=e.pointerId;e.currentTarget.setPointerCapture(joyId);setJoy(e);e.preventDefault();});
+canvas.addEventListener('wheel',e=>{e.preventDefault();const f=Math.exp(e.deltaY*.001);if(isPlan()){ortho.zoom=THREE.MathUtils.clamp(ortho.zoom/f,.45,6);ortho.updateProjectionMatrix();}else if(view==='walk'){if(!driving.active)moveWalk(0,-Math.sign(e.deltaY)*.20);}else distance=THREE.MathUtils.clamp(distance*f,6,110);},{passive:false});
+const gameKeys=new Set(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD','Space','ShiftLeft','ShiftRight']);
+window.addEventListener('keydown',e=>{
+  const focusedUI=e.target instanceof Element?e.target.closest('button,input,select,textarea,a,[contenteditable="true"]'):null;
+  const boostMovement=focusedUI?.id==='boost'&&gameKeys.has(e.code)&&e.code!=='Space';
+  if(focusedUI&&!boostMovement)return;
+  if(view==='walk'&&gameKeys.has(e.code))e.preventDefault();
+  const fresh=input.setKey(e.code,true,performance.now());
+  if(fresh&&!e.repeat&&e.code==='Space'&&view==='walk')interact();
+  if(fresh&&e.code==='Escape'&&view==='walk')chooseView('aerial');
+  if(fresh&&e.code==='KeyR')chooseView('front');
+});
+window.addEventListener('keyup',e=>input.setKey(e.code,false,performance.now()));
+window.addEventListener('blur',()=>{resetControls();driving.pause();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){resetControls();driving.pause();}});
+let joyId=null,boostId=null,boostKeyboardHeld=false;
+function resetControls(){
+  input.clear();joyId=boostId=null;boostKeyboardHeld=false;touches.clear();drag=null;pinchDistance=0;
+  $('#joystick-knob').style.transform='';$('#boost').setAttribute('aria-pressed','false');
+  $('#interaction-message').hidden=true;
+}
+function setJoy(e){const r=$('#joystick').getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/36,y=(e.clientY-r.top-r.height/2)/36;const d=Math.hypot(x,y);if(d>1){x/=d;y/=d;}input.setJoystick(x,y,performance.now());$('#joystick-knob').style.transform=`translate(${x*32}px,${y*32}px)`;}
+$('#joystick').addEventListener('pointerdown',e=>{if(joyId!==null)return;joyId=e.pointerId;e.currentTarget.setPointerCapture(joyId);setJoy(e);e.preventDefault();});
 $('#joystick').addEventListener('pointermove',e=>{if(e.pointerId===joyId)setJoy(e);});
-for(const ev of ['pointerup','pointercancel'])$('#joystick').addEventListener(ev,()=>{joyId=null;joystick={x:0,y:0};$('#joystick-knob').style.transform='';});
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])$('#joystick').addEventListener(ev,e=>{if(e.pointerId!==joyId)return;joyId=null;input.setJoystick(0,0,performance.now());$('#joystick-knob').style.transform='';});
+$('#boost').addEventListener('pointerdown',e=>{if(boostId!==null)return;boostId=e.pointerId;e.currentTarget.setPointerCapture(boostId);input.setBoost(true);e.currentTarget.setAttribute('aria-pressed','true');e.preventDefault();});
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])$('#boost').addEventListener(ev,e=>{if(e.pointerId!==boostId)return;boostId=null;input.setBoost(false);e.currentTarget.setAttribute('aria-pressed','false');canvas.focus({preventScroll:true});});
+$('#boost').addEventListener('keydown',e=>{if(['Space','Enter'].includes(e.code)){e.preventDefault();boostKeyboardHeld=true;input.setBoost(true);}});
+$('#boost').addEventListener('keyup',e=>{if(['Space','Enter'].includes(e.code)){e.preventDefault();boostKeyboardHeld=false;input.setBoost(false);canvas.focus({preventScroll:true});}});
+$('#boost').addEventListener('blur',()=>{boostKeyboardHeld=false;if(boostId===null)input.setBoost(false);});
+$('#interact').addEventListener('click',()=>{interact();canvas.focus({preventScroll:true});});
+
+let messageUntil=0;
+function notifyPlayer(message){$('#interaction-message').textContent=message;$('#interaction-message').hidden=false;messageUntil=performance.now()+3100;}
+// An interaction must be reachable in this room, not through a wall or window.
+function visibleInteraction(target){
+  const end=new THREE.Vector3(target.x,target.y??1.35,target.z),direction=end.clone().sub(walkPos),length=direction.length();
+  if(length<.05)return true;
+  const ray=new THREE.Ray(walkPos,direction.normalize()),hit=new THREE.Vector3();
+  for(const c of colliders){
+    if(c.enabled===false||target.furnishingIds?.includes(c.furnishingId))continue;
+    const box=new THREE.Box3(new THREE.Vector3(c.minX,c.minY??-10,c.minZ),new THREE.Vector3(c.maxX,c.maxY??15,c.maxZ));
+    if(ray.intersectBox(box,hit)&&walkPos.distanceTo(hit)<length-.08)return false;
+  }
+  return true;
+}
+function interactionTarget(){
+  if(view!=='walk')return null;
+  if(driving.active)return {kind:'exit',label:'Get out'};
+  const car=driving.nearestVehicle(walkPos);
+  if(car)return {kind:'car',car,label:`Drive ${car.id==='mustang'?'Mustang':car.id==='volvo'?'Volvo':'Jeep'}`};
+  if(!furnishings.group.visible)return null;
+  let nearest=null,distance=Infinity;
+  for(const target of furnishings.interactives||[]){
+    const d=Math.hypot(target.x-walkPos.x,target.z-walkPos.z);
+    if(d<distance&&d<=(target.range??1.8)&&visibleInteraction(target)){nearest=target;distance=d;}
+  }
+  return nearest?{kind:'object',target:nearest,label:nearest.getPrompt?.()||nearest.actionLabel||nearest.name}:null;
+}
+function interact(){
+  const choice=interactionTarget();if(!choice)return;
+  if(choice.kind==='exit'){
+    const point=driving.exit();
+    if(!point){driving.stop();notifyPlayer('Move to a clear spot to get out.');return;}
+    walkPos.set(point.x,surfaceHeight(point.x,point.z)+1.63,point.z);walkYaw=point.yaw;walkPitch=0;
+    resetControls();
+  }else if(choice.kind==='car'){
+    if(driving.enter(choice.car,walkPos)){resetControls();notifyPlayer('Up to drive · Left / right to steer · Down to brake');}
+  }else{
+    const result=choice.target.activate();
+    if(typeof result==='string')notifyPlayer(result);
+  }
+  updatePlayHUD();
+}
+function updatePlayHUD(){
+  if(view!=='walk')return;
+  const active=driving.active,command=input.sample(),choice=interactionTarget();
+  document.body.dataset.mode=active?'drive':'walk';
+  $('#interact').disabled=!choice;$('#interact-label').textContent=choice?.label||'Interact';
+  $('#walk-location').textContent=active?`${active.vehicle.name} · ${Math.round(Math.abs(active.speed)*2.23694)} mph${command.boost?' · 2×':''}`:`${roomAt(walkPos.x,walkPos.z)?.name||'House and yard'}${command.boost?' · 2×':''}`;
+  $('#walk-location').classList.toggle('boosting',command.boost);
+  $('#boost').setAttribute('aria-pressed',String(command.boost||boostId!==null||boostKeyboardHeld));
+  $('#hint-text').innerHTML=finePointer?(active?'↑ Drive <b>·</b> ↓ Brake / reverse <b>·</b> ← → Steer <b>·</b> ↑ ↑ hold = 2×':'↑ ↓ Move <b>·</b> ← → Turn <b>·</b> ↑ ↑ hold = 2× <b>·</b> Space: interact'):(active?'Pad: drive and steer <b>·</b> Pull back to brake <b>·</b> Hold 2× to speed up':'Pad: move and turn <b>·</b> Drag to look <b>·</b> Hold 2× to speed up');
+}
 function blocked(x,z){
   const r=.22,floor=surfaceHeight(x,z);
   if(x<site.bounds.x0||x>site.bounds.x1||z<site.bounds.z0||z>site.bounds.z1)return true;
@@ -202,14 +289,19 @@ let previous=performance.now(),frames=0;
 function animate(now){
   requestAnimationFrame(animate);const dt=Math.min((now-previous)/1000,.04);previous=now;
   if(view==='walk'){
-    let f=(keys.has('KeyW')||keys.has('ArrowUp')?1:0)-(keys.has('KeyS')||keys.has('ArrowDown')?1:0)-joystick.y;
-    let s=(keys.has('KeyD')||keys.has('ArrowRight')?1:0)-(keys.has('KeyA')||keys.has('ArrowLeft')?1:0)+joystick.x;
-    const length=Math.hypot(f,s);if(length>1){f/=length;s/=length;}const speed=keys.has('ShiftLeft')?3.1:1.75;moveWalk(s*dt*speed,f*dt*speed);
-    walkPos.y=THREE.MathUtils.lerp(walkPos.y,surfaceHeight(walkPos.x,walkPos.z)+1.63,Math.min(1,dt*12));
-    perspective.position.copy(walkPos);perspective.rotation.order='YXZ';perspective.rotation.set(walkPitch,walkYaw,0);
-    if(frames%12===0)$('#walk-location').textContent=roomAt(walkPos.x,walkPos.z)?.name||'House and yard';
+    const command=input.sample();
+    if(driving.active){
+      driving.update(dt,command);const pose=driving.cameraPose();perspective.position.copy(pose.position);perspective.lookAt(pose.target);
+    }else{
+      walkYaw-=command.steer*1.85*dt;const speed=1.75*(command.boost?2:1);
+      moveWalk(0,command.forward*dt*speed);
+      walkPos.y=THREE.MathUtils.lerp(walkPos.y,surfaceHeight(walkPos.x,walkPos.z)+1.63,Math.min(1,dt*12));
+      perspective.position.copy(walkPos);perspective.rotation.order='YXZ';perspective.rotation.set(walkPitch,walkYaw,0);
+    }
+    if(frames%8===0)updatePlayHUD();
   }else if(!isPlan())orbitCamera();
-  const a=isPlan()?0:view==='walk'?walkYaw:yaw;$('#compass svg').style.transform=`rotate(${-a*180/Math.PI}deg)`;
+  if(!$('#interaction-message').hidden&&now>messageUntil)$('#interaction-message').hidden=true;
+  const a=isPlan()?0:view==='walk'?(driving.active?.vehicle.group.rotation.y??walkYaw):yaw;$('#compass svg').style.transform=`rotate(${-a*180/Math.PI}deg)`;
   if(isPlan())$('#scale-bar div').style.width=`${5*innerHeight/(ortho.top-ortho.bottom)*ortho.zoom}px`;
   renderer.render(scene,camera);frames++;
   if(frames===3){$('#loading').classList.add('done');setTimeout(()=>$('#loading').remove(),800);}
@@ -218,4 +310,4 @@ const initialView=new URL(location.href).searchParams.get('view');
 chooseView(['rooms','cutaway','front','yard','walk','plan'].includes(initialView)?initialView:'aerial');requestAnimationFrame(animate);
 
 // Small read-only inspection surface for verifying the geometry and running view checks.
-window.mcknight={site,calibration,floorPlan,scene,renderer,house,interior,vehicles,furnishings,get camera(){return camera;},get view(){return view;},chooseView,get statistics(){return{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries};}};
+window.mcknight={site,calibration,floorPlan,scene,renderer,house,interior,vehicles,furnishings,backyard,driving,get camera(){return camera;},get view(){return view;},get player(){return {x:walkPos.x,z:walkPos.z,yaw:walkYaw};},chooseView,get statistics(){return{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries};}};
