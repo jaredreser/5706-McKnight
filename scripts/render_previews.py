@@ -153,15 +153,17 @@ views={
     'aerial':{'position':(22,32,34),'target':(-1,0,-8),'lens':40},
     'yard':{'position':(0,4,-32),'target':(0,1.5,-13),'lens':31},
     'plan':{'position':(-1.5,80,-4.7),'target':(-1.5,0,-4.7),'ortho':56},
+    'interior':{'position':(18,24,17),'target':(0,.4,-8.8),'lens':50},
+    'rooms':{'position':(0,75,-8.8),'target':(0,0,-8.8),'ortho':19.5},
 }
 python=os.environ.get('CODEX_PRIMARY_RUNTIME_PYTHON','python3')
 results=[]
 for name in args.views.split(','):
     name=name.strip();v=views[name]
     camera.location=xyz(v['position'])
-    if name=='plan':
+    if name in ('plan','rooms'):
         camera.rotation_euler=(0,0,0);camera_data.type='ORTHO';camera_data.ortho_scale=v['ortho']
-        scene.render.resolution_x=1100;scene.render.resolution_y=1400
+        scene.render.resolution_x=1100;scene.render.resolution_y=1100 if name=='rooms' else 1400
     else:
         camera_data.type='PERSP';camera_data.lens=v['lens'];aim(camera,xyz(v['target']))
         scene.render.resolution_x=args.width;scene.render.resolution_y=args.height
@@ -169,7 +171,8 @@ for name in args.views.split(','):
     start=time.time();bpy.ops.render.render(write_still=True)
     webp=out/(name+'.webp')
     subprocess.run([python,'-c','from PIL import Image;import sys;Image.open(sys.argv[1]).save(sys.argv[2],"WEBP",quality=94,method=6)',str(png),str(webp)],check=True)
-    item={'view':name,'path':str(webp),'seconds':round(time.time()-start,2),'bytes':webp.stat().st_size}
+    item={'view':name,'path':str(webp),'seconds':round(time.time()-start,2),'bytes':webp.stat().st_size,
+          'sceneMode':source.get('sceneMode','exterior'),'includeLabels':source.get('includeLabels',False)}
     results.append(item);print('PREVIEW_READY '+json.dumps(item),flush=True)
 prior={}
 try:

@@ -1,0 +1,148 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {floorPlan} from '../dist/js/floorplan.js';
+import {site} from '../dist/js/site.js';
+
+// This is a scaled drawing of the same polygons and doorway intervals used by
+// the interactive house. No raster tracing or separate room layout is used.
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const width=1150,height=1500,scale=58,ox=555,oy=1160;
+const X=x=>ox+x*scale,Y=z=>oy+z*scale;
+const esc=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const n=value=>Number(value.toFixed(3));
+const feet=value=>(value/0.3048).toFixed(1);
+const meters=value=>value.toFixed(2);
+const colors={living:'#e5ead9',bedroom:'#e3e9de',service:'#efe5cd',closet:'#e8e4d7',hall:'#f8f4e7'};
+const ink='#264b3a',muted='#677765',wall='#3f5d4b',paper='#f7f4e9';
+const out=[];
+const add=s=>out.push(s);
+function polygon(points,fill,stroke='none',strokeWidth=0){return `<polygon points="${points.map(([x,z])=>`${n(X(x))},${n(Y(z))}`).join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}"/>`;}
+function rect(x0,z0,x1,z1,fill,stroke='none',strokeWidth=0){add(`<rect x="${n(X(x0))}" y="${n(Y(z0))}" width="${n((x1-x0)*scale)}" height="${n((z1-z0)*scale)}" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}"/>`);}
+function line(a,b,color=wall,w=1,extra=''){add(`<line x1="${n(X(a[0]))}" y1="${n(Y(a[1]))}" x2="${n(X(b[0]))}" y2="${n(Y(b[1]))}" stroke="${color}" stroke-width="${w}" ${extra}/>`);}
+function text(value,x,y,size=16,color=ink,anchor='middle',extra=''){add(`<text x="${n(x)}" y="${n(y)}" font-size="${size}" fill="${color}" text-anchor="${anchor}" ${extra}>${esc(value)}</text>`);}
+function modelText(value,x,z,size=16,color=ink,anchor='middle',extra=''){text(value,X(x),Y(z),size,color,anchor,extra);}
+function bounds(room){const xs=room.polygon.map(p=>p[0]),zs=room.polygon.map(p=>p[1]);return {x0:Math.min(...xs),x1:Math.max(...xs),z0:Math.min(...zs),z1:Math.max(...zs)};}
+function size(room){const b=bounds(room);return {w:b.x1-b.x0,d:b.z1-b.z0};}
+function dim(x0,z0,x1,z1,label,tx,tz,vertical=false){
+  line([x0,z0],[x1,z1],muted,1);
+  for(const [x,z] of [[x0,z0],[x1,z1]])line([x-.10,z-.10],[x+.10,z+.10],muted,1.4);
+  const px=X(tx),py=Y(tz);
+  text(label,px,py,14,muted,'middle',vertical?`transform="rotate(-90 ${n(px)} ${n(py)})"`:'');
+}
+
+add(`<rect width="${width}" height="${height}" fill="${paper}"/>`);
+text('5706 McKnight',62,69,39,ink,'start','font-family="Georgia,serif"');
+text('INTERIOR ROOM STUDY',64,101,14,muted,'start','letter-spacing="2.2"');
+text('First interpretation of Jared’s sketch',1085,67,16,muted,'end');
+text('Early 1980s · rooms, walls and openings',1085,94,13,muted,'end');
+add('<path d="M64 124H1086" stroke="#c7cebb"/>');
+text('BACKYARD',555,207,13,muted,'middle','letter-spacing="2"');
+add(`<path d="M1052 192V154m-7 11 7-13 7 13" stroke="${muted}" stroke-width="1.6" fill="none"/>`);
+text('N',1052,146,13,muted);
+
+// Outside wall faces and inner floor polygon share the fixed measured shell.
+const h=site.house,inset=h.wallInset,t=floorPlan.exteriorThickness;
+const left=h.main.x0+inset,right=h.main.x1-inset,front=h.main.z1-h.porchDepth,rear=h.main.z0+inset;
+const wx=h.westWing.x1-inset,wz=h.westWing.z0+inset,ex=h.eastWing.x0+inset,ez=h.eastWing.z0+inset;
+const outer=[[left,front],[right,front],[right,ez],[ex,ez],[ex,rear],[wx,rear],[wx,wz],[left,wz]];
+const courtX=(h.westWing.x1+h.eastWing.x0)/2;
+const exteriorDoors=[
+  {id:'front-entrance',name:'Front entrance',center:h.frontDoorX,z:front,width:1.38,kind:'front'},
+  {id:'courtyard-entry',name:'Courtyard entry',center:courtX,z:rear,width:.90,kind:'rear'},
+];
+rect(left,front,right,-.20,'#dedcc9','#aeb8a3',1);
+add(polygon(outer,wall));
+add(polygon(floorPlan.footprint,colors.hall));
+for(const room of floorPlan.rooms)add(polygon(room.polygon,colors[room.kind]||colors.hall));
+
+// Draw the actual solid intervals, leaving the exact clear gaps untouched.
+for(const w of floorPlan.walls){
+  const dx=w.b[0]-w.a[0],dz=w.b[1]-w.a[1],length=Math.hypot(dx,dz);
+  const point=d=>[w.a[0]+dx*d/length,w.a[1]+dz*d/length];
+  let cursor=0;
+  for(const o of [...w.openings].sort((a,b)=>a.center-b.center)){
+    const start=o.center-o.width/2,end=o.center+o.width/2;
+    if(start<cursor-.0001||end>length+.0001)throw new Error(`Invalid opening ${o.id} in ${w.id}`);
+    if(start>cursor)line(point(cursor),point(start),wall,floorPlan.wallThickness*scale,'stroke-linecap="butt"');
+    cursor=end;
+  }
+  if(cursor<length)line(point(cursor),point(length),wall,floorPlan.wallThickness*scale,'stroke-linecap="butt"');
+}
+for(const d of exteriorDoors){
+  const z0=d.kind==='front'?d.z-t-.015:d.z-.015;
+  const z1=d.kind==='front'?d.z+.015:d.z+t+.015;
+  rect(d.center-d.width/2,z0,d.center+d.width/2,z1,colors.hall);
+  // The sill line makes the exterior opening clear without inventing a hinge.
+  line([d.center-d.width/2,d.z-.02],[d.center+d.width/2,d.z-.02],'#9aac92',1.4);
+}
+
+// Porch posts and the two true exterior thresholds are useful orientation.
+for(const x of [h.main.x0+.42,-4.5,-1.1,h.frontDoorX-.88,h.frontDoorX+.88,h.main.x1-.42]){
+  add(`<circle cx="${n(X(x))}" cy="${n(Y(-.28))}" r="4.8" fill="${wall}"/>`);
+}
+modelText('COVERED FRONT PORCH',-2.25,-.76,13,muted,'middle','letter-spacing="1.4"');
+modelText('Front door',h.frontDoorX,-.92,12,ink);
+line([h.frontDoorX,-.84],[h.frontDoorX,-.15],'#8e9f84',1.3);
+modelText('Rear courtyard',-.85,-12.54,17,muted);
+modelText('Door position inferred',-.85,-12.14,11,muted);
+
+const smallLabels={
+  'child-closet':['Child closet'],'office-closet':['Office closet'],
+  'master-closet':['Master','closet'],'upper-closet':['Closet'],'linen':['Linen closet'],
+  'entry':['Entrance','hall'],'hall':['Private hall'],
+};
+const roomNames={'master':['Master bedroom'],'family':['Family room'],'hall-bath':['Hall bath'],'ensuite':['Master bath']};
+const showDimensions=new Set(['dining','living','kitchen','utility','family','child','office','ensuite','master','hall-bath']);
+for(const room of floorPlan.rooms){
+  const [x,z]=room.label,small=room.kind==='closet',lines=smallLabels[room.id]||roomNames[room.id]||[room.name];
+  const font=small?14:room.id==='entry'?17:18;
+  const detail=showDimensions.has(room.id);
+  const top=Y(z)-(detail?15:0)-(lines.length-1)*9;
+  lines.forEach((value,i)=>text(value,X(x),top+i*19,font,ink));
+  if(detail){const d=size(room);text(`≈ ${feet(d.w)} × ${feet(d.d)} ft`,X(x),top+23,13,muted);text(`${d.w.toFixed(2)} × ${d.d.toFixed(2)} m`,X(x),top+41,12,muted);}
+  if(room.id==='dining')text('open to living',X(x),top+61,12,muted);
+  if(room.id==='entry')text('6.1 ft wide',X(x),top+42,12,muted);
+}
+modelText('3.9 ft',2.95,-6.50,12,muted,'middle',`transform="rotate(-90 ${n(X(2.95))} ${n(Y(-6.50))})"`);
+modelText('Open junction',1.52,-8.25,11,muted);
+
+// Overall dimensions refer to outside wall faces, not roof eaves.
+dim(left,-17.00,right,-17.00,`Exterior wall span ≈ ${feet(right-left)} ft / ${(right-left).toFixed(2)} m`,(left+right)/2,-17.24);
+dim(8.82,ez,8.82,front,`Maximum wall depth ≈ ${feet(front-ez)} ft / ${(front-ez).toFixed(2)} m`,9.18,(front+ez)/2,true);
+line([left,wz],[left,-16.92],'#b9c3ae',.8);
+line([right,ez],[right,-16.92],'#b9c3ae',.8);
+line([right,ez],[8.72,ez],'#b9c3ae',.8);
+line([right,front],[8.72,front],'#b9c3ae',.8);
+
+// Reading notes are outside the room drawing, with no invented door swings.
+text('FRONT YARD / McKNIGHT STREET',555,1194,13,muted,'middle','letter-spacing="1.4"');
+add('<path d="M64 1223H1086" stroke="#c7cebb"/>');
+text('How to read this plan',64,1258,22,ink,'start','font-family="Georgia,serif"');
+text('Wall gaps show the model’s actual clear openings. Door swings are not yet confirmed.',64,1285,14,muted,'start');
+text('Interior proportions are estimates fitted inside the fixed exterior. Dimensions describe room zones.',64,1307,14,muted,'start');
+text('Partition thickness: 0.12 m / 4.7 in. Exterior wall thickness: 0.20 m / 7.9 in. No furniture added.',64,1329,14,muted,'start');
+const legend=[['Living spaces',colors.living],['Bedrooms / office',colors.bedroom],['Kitchen / baths',colors.service],['Closets',colors.closet],['Circulation',colors.hall]];
+let lx=64;
+for(const [name,color] of legend){add(`<rect x="${lx}" y="1363" width="17" height="17" fill="${color}" stroke="#acb8a1"/>`);text(name,lx+25,1376,13,muted,'start');lx+=name.length*7+57;}
+add(`<path d="M65 1434v10m0-5h${2*scale}m0-5v10" stroke="${ink}" stroke-width="1.8" fill="none"/>`);
+text('2 m / 6.6 ft',65+scale,1425,12,muted);
+text('Source: Jared’s sketch + the measured exterior model',1085,1428,12,muted,'end');
+text('First pass, not an architectural survey. Doors and proportions remain editable.',1085,1451,12,muted,'end');
+
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title description"><title id="title">5706 McKnight interior room study</title><desc id="description">Scaled first interpretation of Jared’s hand-drawn room layout. Backyard is at the top and the front porch at the bottom. All room polygons and internal doorway gaps come from the shared floorPlan model. Dimensions are provisional.</desc><metadata>${esc(JSON.stringify({sources:['dist/js/floorplan.js','dist/js/site.js'],floorPlanVersion:floorPlan.version,scalePixelsPerMeter:scale}))}</metadata><g font-family="Arial,Helvetica,sans-serif">${out.join('\n')}</g></svg>`;
+await fs.mkdir(path.join(root,'dist/previews'),{recursive:true});
+await fs.writeFile(path.join(root,'dist/previews/interior-plan.svg'),svg);
+
+const roomRows=floorPlan.rooms.map(room=>{
+  const d=size(room),irregular=['kitchen','hall'].includes(room.id),note=room.id==='dining'?'Open to living':room.id==='living'?'Open to dining':irregular?'Bounding extents of an irregular zone':room.kind==='closet'?'Storage zone':room.id==='entry'?'Separate from private corridor':'';
+  return `| ${room.name} | ${meters(d.w)} × ${meters(d.d)} | ${feet(d.w)} × ${feet(d.d)} | ${note} |`;
+}).join('\n');
+const roomById=Object.fromEntries(floorPlan.rooms.map(r=>[r.id,r.name]));
+const connectionByOpening=new Map(floorPlan.connections.map(([a,b,id])=>[id,`${roomById[a]||a} ↔ ${roomById[b]||b}`]));
+const openingRows=floorPlan.walls.flatMap(w=>w.openings.map(o=>`| ${connectionByOpening.get(o.id)||o.id} | ${meters(o.width)} m / ${feet(o.width)} ft | ${o.kind==='opening'?'Open passage':'Doorway, swing not assigned'} |`)).join('\n');
+const notes=floorPlan.reviewNotes.map(s=>`- ${s}`).join('\n');
+const doc=`# 5706 McKnight: first interior layout\n\nThis pass divides the existing measured exterior into rooms, closets, halls, and usable openings. It interprets Jared’s hand-drawn plan, \`IMG_3787.jpeg\`, while keeping the exterior footprint, front porch, yard, and detached garage in their existing positions. Furniture, fixtures, and historically exact finishes are deferred.\n\n## Shared source and regeneration\n\nThe room polygons, partition lines, and clear doorway intervals live in \`dist/js/floorplan.js\`. Both the interactive interior and \`dist/previews/interior-plan.svg\` use this source. The drawing also imports \`dist/js/site.js\` for the measured exterior. Run \`node scripts/create_floorplan.mjs\` to regenerate the diagram and this document after editing the layout.\n\nThe courtyard door and front entrance shown on the diagram match the current exterior shell: 0.90 m and 1.38 m respectively. These exterior openings are currently configured in \`house.js\`; their centers are derived from \`site.js\`.\n\n## Confidence and dimensional approach\n\nThe original aerial calibration establishes a common exterior scale. Its working uncertainty is approximately 5%, and canopy-obscured exterior edges remain approximate. The interior sketch provides room relationships and doorway evidence, not measured dimensions. Interior dimensions therefore have additional uncertainty that is not captured by the exterior’s 5% estimate.\n\nInterior partitions are 0.12 m (4.7 in) thick and exterior walls are 0.20 m (7.9 in) thick. These are modeling assumptions. The model’s room polygons generally meet on partition centerlines. The dimensions below describe those room zones; finished clear widths can be up to 0.12 m smaller where two partitions bound a zone. Irregular-room values are bounding extents rather than a claim that the room is rectangular.\n\nThe front porch is at the bottom of the drawing, the backyard at the top. Coordinates use meters: east/right is positive X, front/south is positive Z, and Y is height.\n\n## Room dimensions\n\n| Room or zone | Approximate width × depth, m | Approximate width × depth, ft | Interpretation |\n|---|---:|---:|---|\n${roomRows}\n\n## Openings\n\nThese widths are the actual clear intervals cut out of the modeled partition walls. Door casings sit outside the clear openings. Door swing directions are intentionally left unassigned because the sketch does not establish them consistently.\n\n| Connection | Clear width | Treatment |\n|---|---:|---|\n${openingRows}\n| Outside ↔ Entrance hall | 1.38 m / 4.5 ft | Paired front entrance |\n| Outside ↔ Family room | 0.90 m / 3.0 ft | Inferred courtyard doorway |\n| Living ↔ Dining | Broad open zone | No full dividing wall |\n| Entrance hall ↔ Private hall | Open junction | No door leaf |\n\n## Interpretation of the sketch\n\n${notes}\n\nThe entrance hall and private hall are adjacent spaces separated by a wall near the front rooms. The narrower private corridor reaches the child’s room through a doorway at its south end, the office through a west-facing door, and the rear rooms through a wider junction. The rear corridor shifts east to fit between the two bathroom zones inside the fixed rear wing. That shift regularizes the sketch’s proportions and is a first-pass assumption.\n\nThe front living and dining rooms share an open area. Kitchen and dining have a conventional doorway. Kitchen and family connect through a 1.75 m opening. The family/living dividing wall is retained because the sketch depicts a continuous line behind the family-room sofa, while both rooms also have hall access.\n\nThe west rear bathroom is read as the shared hall bathroom. The eastern bathroom below the master is read as the en suite because the sketch shows an apparent opening in its north wall into the master. The master’s northwest closet opens into the master. The small closet south of the hall bath opens into the circulation junction.\n\nThe two closets between office and child’s room face opposite directions. The western one opens into the child’s room; the eastern one opens into the office. The larger closet between the office and master bath receives a west-facing hall door because the sketch does not make an access point legible.\n\n## Best details to correct after review\n\n1. Whether the west bathroom was reached from the hall and the east bathroom from the master.\n2. Whether the larger closet above the office opened from the hall, the office, or another room.\n3. Whether the wall between family and living was continuous.\n4. Whether the child’s room was this wide and shallow, or whether the hall/office boundary should move.\n5. Door widths, hinge directions, window placement from inside, and any remembered measurements.\n\nThese are targeted review points for the completed first layout, not prerequisites for building it.\n`;
+await fs.mkdir(path.join(root,'docs'),{recursive:true});
+await fs.writeFile(path.join(root,'docs/INTERIOR_LAYOUT.md'),doc.replaceAll('\\`','`'));
+console.log('Created dist/previews/interior-plan.svg and docs/INTERIOR_LAYOUT.md from floorPlan.');

@@ -2,26 +2,30 @@
 
 A browser walkthrough reconstructing Jared Reser's childhood home in the early 1980s.
 
-## First exterior pass
+## Exterior and first interior layout
 
-The house, detached garage, driveway, yards, curved entrance path, sidewalk, grass berm, curbs, and concrete street are modeled from nine supplied aerial and ground-level reference images. Interior rooms and neighboring houses are reserved for later passes.
+The house, detached garage, driveway, yards, curved entrance path, sidewalk, grass berm, curbs, and concrete street are modeled from nine supplied aerial and ground-level reference images. The first interior pass adds rooms, closets, walls, and real door openings from Jared's hand-drawn plan. Neighboring houses remain outside the current scope.
+
+The measured exterior stays fixed. The sketch supplies the room relationships; interior proportions and door widths are provisional. The front living/dining area is open, the family room is separate, and distinct entrance and private halls serve the right-hand bedroom/office/bathroom wing. Finishes are deliberately plain for layout review, with no furniture or fixtures yet.
 
 The historical planting follows Jared's corrections: the front oak is a 0.762 m (2.5 ft) sapling, the palm is absent, and the front shrubs are approximately 0.46 m high.
 
 ### Explore
 
 - **Aerial:** orbit the property by dragging; scroll or pinch to zoom.
-- **Plan:** a true orthographic overhead view, preserving ground-plane proportions.
+- **Rooms:** a labeled, orthographic floor plan. Tap a room and choose **Enter this room** to inspect it at eye level.
+- **Cutaway:** orbit the house with its roof and ceilings removed.
 - **Front / Backyard:** inspect the exterior from ground-level viewpoints.
 - **Walk:** use WASD or arrow keys and drag to look. Touch users have a movement pad.
+- **Walk inside:** starts in the entrance hall. Exterior doors open in walking mode; interior doorways remain open during this room-layout pass.
 - **Dimensions:** show approximate metric dimensions and selected imperial equivalents.
 - **High detail / Lighter detail:** adjust graphics load.
 
 The interactive walkthrough requires WebGL. Rendered views of the same model are also available in `dist/previews` for visual review.
 
-[Dimensioned site plan](dist/previews/measured-plan.png) · [Front model render](dist/previews/front.webp)
+[Interior room drawing](dist/previews/interior-plan.svg) · [Interior layout notes](docs/INTERIOR_LAYOUT.md) · [Dimensioned site plan](dist/previews/measured-plan.png)
 
-![Aerial model render](dist/previews/aerial.webp)
+![Roof-off interior model render](dist/previews/interior.webp)
 
 The rendered previews use the actual scene geometry and original procedural textures. Their offline lighting is an approximation of the interactive renderer.
 
@@ -31,7 +35,7 @@ Both horizontal axes use a single calibration of approximately **22.3 pixels per
 
 These are **image-derived dimensions**, with roughly 5% initial scale uncertainty and larger uncertainty at canopy-obscured edges. They are not surveyed property measurements. A future known distance can refine the shared calibration while preserving the traced proportions.
 
-See [the measurement record](docs/REFERENCE_MEASUREMENTS.md) for source anchors, confidence, and inferred heights. The rear roof wings join the main roof along diagonal valleys; their exact pitch remains an estimate.
+See [the measurement record](docs/REFERENCE_MEASUREMENTS.md) for source anchors, confidence, and inferred heights, and [the interior interpretation](docs/INTERIOR_LAYOUT.md) for room dimensions and uncertain door connections. Interior uncertainty is greater than the exterior scale uncertainty. The rear roof wings join the main roof along diagonal valleys; their exact pitch remains an estimate.
 
 ## Run locally
 
@@ -55,18 +59,25 @@ node scripts/verify_geometry.mjs
 | --- | --- |
 | `dist/js/site.js` | Uniform calibration, traced plan geometry, dimensions, and ground heights |
 | `dist/js/house.js` | House, connected roofs, porch, windows, doors, and garage |
+| `dist/js/floorplan.js` | Editable room polygons, shared partitions, openings, and interpretation notes |
+| `dist/js/interior.js` | Floors, wall segments, doorway headers, ceilings, labels, and collision geometry |
 | `dist/js/grounds.js` | Pavement, yards, fences, low shrubs, and sapling |
 | `dist/js/materials.js` | Original procedural surface textures |
 | `dist/js/app.js` | Lighting, cameras, navigation, measurements, and interface |
 | `docs/REFERENCE_MEASUREMENTS.md` | Source interpretation and uncertainty |
+| `docs/INTERIOR_LAYOUT.md` | Sketch interpretation, room dimensions, and review points |
 | `scripts/` | Geometry checks and reproducible model preview rendering |
 
 The supplied photographs remain reference material. The scene's geometry and textures are authored for this reconstruction.
 
 ## Verification
 
-The geometry checks cover scale invariants, finite coordinates, the separate garage, driveway clearance, and the sapling height. Model renders provide visual checks of the same scene geometry. During the initial build, the cloud preview browser reported disabled WebGL, so interactive browser rendering could not be verified in that environment. No claim of a completed mobile-device performance test is made.
+All 15 geometry checks pass. These cover the original exterior invariants, complete interior floor coverage, real doorway apertures, floor height agreement, and visibility groups for roof-off review. A 5 cm navigation grid using the actual collision boxes and a 22 cm avatar radius reaches all 17 room, closet, and hall review points while staying inside the house. Passage widths include the partition thickness.
+
+Model renders provide visual checks of the same scene geometry. The cloud preview browser again reported `GL_VENDOR = Disabled` and `GL_RENDERER = Disabled`, so live interactive rendering and mobile performance remain unverified in that environment. The room drawing can be viewed without WebGL.
+
+Regenerate the drawing and documentation with `node scripts/create_floorplan.mjs`. To render the actual interior offline, run `node scripts/export_preview_scene.mjs --interior --output /tmp/mcknight-interior-preview/scene.json`, then the Blender script with `--views interior,rooms`. These previews use the project's authored mesh data, not generated concept imagery.
 
 ## Next passes
 
-Refine the exterior against Jared's feedback and additional period photographs, then add interior rooms and the surrounding block as directed.
+Refine room proportions and door connections against Jared's recollections, interior photos, and known measurements. Add period finishes and furnishings after the layout is approved. Develop the surrounding block when requested.

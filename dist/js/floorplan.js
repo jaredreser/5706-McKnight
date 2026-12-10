@@ -1,0 +1,104 @@
+/* First room-layout interpretation of Jared's IMG_3787.jpeg sketch.
+ * The measured exterior is fixed. Interior dimensions, door widths and the
+ * corridor jog are working estimates, not recovered architectural drawings.
+ * All coordinates are metres. Front/porch is +Z; backyard is -Z.
+ */
+import {site} from './site.js';
+
+const h=site.house,t=.20,p=.12;
+const L=h.main.x0+h.wallInset+t,R=h.main.x1-h.wallInset-t;
+const F=h.main.z1-h.porchDepth-t,B=h.main.z0+h.wallInset+t;
+const W=h.westWing.x1-h.wallInset-t,WB=h.westWing.z0+h.wallInset+t;
+const E=h.eastWing.x0+h.wallInset+t,EB=h.eastWing.z0+h.wallInset+t;
+const rect=(x0,z0,x1,z1)=>[[x0,z0],[x1,z0],[x1,z1],[x0,z1]];
+const room=(id,name,polygon,label,kind,labelWidth,dimensionLabel='')=>({id,name,polygon,label,kind,labelWidth,dimensionLabel});
+const horizontal=(id,z,x0,x1,openings=[])=>({id,a:[x0,z],b:[x1,z],openings:openings.map(([id,x,width,kind='door'])=>({id,center:x-x0,width,height:2.04,kind}))});
+const vertical=(id,x,z0,z1,openings=[])=>({id,a:[x,z0],b:[x,z1],openings:openings.map(([id,z,width,kind='door'])=>({id,center:z-z0,width,height:2.04,kind}))});
+
+export const floorPlan={
+  version:2,
+  source:'Jared’s hand-drawn plan, IMG_3787.jpeg',
+  status:'First interpretation: room connections follow the sketch; dimensions remain provisional.',
+  floorY:h.wallY+.035,
+  wallTop:h.eaveY-.16,
+  wallThickness:p,
+  exteriorThickness:t,
+  footprint:[[L,F],[R,F],[R,EB],[E,EB],[E,B],[W,B],[W,WB],[L,WB]],
+  rooms:[
+    room('dining','Dining',rect(L,-6.75,-3.4,F),[-5.63,-4.05],'living',2.7,'Open to living'),
+    room('living','Living',rect(-3.4,-6.75,.49,F),[-1.48,-4.05],'living',2.7),
+    room('kitchen','Kitchen',[[L,-12.55],[W,-12.55],[W,B],[-3.4,B],[-3.4,-6.75],[L,-6.75]],[-5.60,-9.3],'service',2.7),
+    room('utility','Utility',rect(L,WB,W,-12.55),[-5.60,-13.40],'service',2.7),
+    room('family','Family room',rect(-3.4,B,.49,-6.75),[-1.50,-9.3],'living',3),
+    room('entry','Entrance hall',rect(.49,-7.10,2.35,F),[1.42,-3.6],'hall',1.65),
+    room('hall','Private hall',[
+      [.49,-7.10],[2.35,-7.10],[2.35,-4.85],[3.55,-4.85],[3.55,-8.85],
+      [4.95,-8.85],[4.95,-12.3],[3.9,-12.3],[3.9,-10.55],[E,-10.55],[E,B],[.49,B]
+    ],[2.55,-9.55],'hall',2.15),
+    room('child','Child’s room',rect(2.35,-4.85,R,F),[5.10,-3.22],'bedroom',3.3),
+    room('child-closet','Child closet',rect(3.55,-5.55,5.65,-4.85),[4.60,-5.20],'closet',1.65),
+    room('office-closet','Office closet',rect(5.65,-5.55,R,-4.85),[6.73,-5.20],'closet',1.65),
+    room('office','Office',rect(3.55,-8.85,R,-5.55),[5.67,-7.17],'bedroom',3),
+    room('upper-closet','Closet',rect(4.95,-10.15,R,-8.85),[6.38,-9.48],'closet',2.1),
+    room('ensuite','Master bath',rect(4.95,-12.3,R,-10.15),[6.38,-11.22],'service',2.25),
+    room('master','Master bedroom',rect(3.9,EB,R,-12.3),[5.83,-14.15],'bedroom',3.2),
+    room('master-closet','Master closet',rect(E,EB,3.9,-13.95),[2.90,-14.92],'closet',1.7),
+    room('hall-bath','Hall bath',rect(E,-13.95,3.9,-11.25),[2.9,-12.65],'service',1.8),
+    room('linen','Linen closet',rect(E,-11.25,3.9,-10.55),[2.9,-10.9],'closet',1.65),
+  ],
+  walls:[
+    horizontal('utility-kitchen',-12.55,L,W,[['utility-entry',-4.12,.90]]),
+    vertical('kitchen-family',-3.4,B,-6.75,[['kitchen-family-opening',-10.25,1.75,'opening']]),
+    horizontal('kitchen-dining',-6.75,L,-3.4,[['kitchen-dining-entry',-4.31,1.10]]),
+    vertical('dining-return',-3.4,-6.75,-6.30),
+    horizontal('family-living',-6.75,-3.4,.49),
+    vertical('living-entry-hall',.49,-6.75,F,[['living-entry',-3.55,1.50,'opening']]),
+    vertical('family-hall',.49,-9.90,-6.75,[['family-entry',-7.6,1.02]]),
+    vertical('entry-private-divider',2.35,-7.10,F),
+    vertical('office-hall',3.55,-8.85,-4.85,[['office-entry',-8.15,.90]]),
+    horizontal('child-north',-4.85,2.35,R,[['child-entry',2.95,.90],['child-closet-entry',4.60,1.20]]),
+    horizontal('office-south',-5.55,3.55,R,[['office-closet-entry',6.70,1.20]]),
+    vertical('paired-closet-divider',5.65,-5.55,-4.85),
+    horizontal('office-north',-8.85,3.55,R),
+    vertical('east-bath-and-closet-hall',4.95,-12.3,-8.85,[['upper-closet-entry',-9.48,.80]]),
+    horizontal('east-bath-closet',-10.15,4.95,R),
+    horizontal('master-south',-12.3,3.9,R,[['master-entry',4.43,.86],['ensuite-entry',7.05,.82]]),
+    vertical('master-service-wall',3.9,EB,-10.55,[['master-closet-entry',-14.95,.82],['hall-bath-entry',-11.85,.80]]),
+    horizontal('master-closet-bath',-13.95,E,3.9),
+    horizontal('hall-bath-linen',-11.25,E,3.9),
+    horizontal('linen-south',-10.55,E,3.9,[['linen-entry',2.87,.90]]),
+    vertical('linen-west',E,h.main.z0+h.wallInset,-10.55),
+  ],
+  connections:[
+    ['outside','entry','front-entrance'],['outside','family','courtyard-entry'],
+    ['entry','living','living-entry'],['entry','hall','hall-junction'],
+    ['living','dining','open-living-dining'],['dining','kitchen','kitchen-dining-entry'],
+    ['kitchen','utility','utility-entry'],['kitchen','family','kitchen-family-opening'],
+    ['family','hall','family-entry'],['hall','child','child-entry'],
+    ['hall','office','office-entry'],['child','child-closet','child-closet-entry'],
+    ['office','office-closet','office-closet-entry'],['hall','upper-closet','upper-closet-entry'],
+    ['hall','master','master-entry'],['master','ensuite','ensuite-entry'],
+    ['master','master-closet','master-closet-entry'],['hall','hall-bath','hall-bath-entry'],
+    ['hall','linen','linen-entry'],
+  ],
+  reviewNotes:[
+    'Room positions and connections follow the sketch; wall lines have been squared inside the existing exterior.',
+    'The front living and dining spaces are open to each other; the family room has a dividing wall and a separate hall entry.',
+    'The entry hall and private corridor remain distinct. A wider junction accommodates the fixed rear wing.',
+    'The west rear bathroom is interpreted as the hall bath; the east bathroom is entered from the master bedroom.',
+    'The two closets between office and child’s room are interpreted as opening into opposite rooms.',
+    'The doorway into the closet above the office is inferred from circulation needs.',
+    'Finishes, wall thicknesses, exact door positions and dimensions are provisional. Furniture is deferred.',
+  ],
+};
+
+export function pointInPolygon(x,z,polygon){
+  let inside=false;
+  for(let i=0,j=polygon.length-1;i<polygon.length;j=i++){
+    const [xi,zi]=polygon[i],[xj,zj]=polygon[j];
+    if((zi>z)!==(zj>z)&&x<(xj-xi)*(z-zi)/(zj-zi)+xi)inside=!inside;
+  }
+  return inside;
+}
+export function roomAt(x,z){return floorPlan.rooms.find(room=>pointInPolygon(x,z,room.polygon));}
+export function roomArea(room){return Math.abs(room.polygon.reduce((sum,[x,z],i)=>{const q=room.polygon[(i+1)%room.polygon.length];return sum+x*q[1]-q[0]*z;},0))/2;}

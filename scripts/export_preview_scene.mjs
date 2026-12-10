@@ -9,10 +9,14 @@ import {site,calibration} from '../dist/js/site.js';
 import {makeMaterials} from '../dist/js/materials.js';
 import {buildHouse} from '../dist/js/house.js';
 import {buildGrounds} from '../dist/js/grounds.js';
+import {buildInterior} from '../dist/js/interior.js';
+import {floorPlan} from '../dist/js/floorplan.js';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const arg=(flag,fallback)=>{const i=process.argv.indexOf(flag);return i<0?fallback:process.argv[i+1];};
 const output=path.resolve(arg('--output','/tmp/mcknight-preview/scene.json'));
+const interiorView=process.argv.includes('--interior');
+const includeLabels=process.argv.includes('--labels');
 const texturesDir=path.join(path.dirname(output),'textures');
 await fs.mkdir(texturesDir,{recursive:true});
 const require=createRequire(import.meta.url);
@@ -24,13 +28,22 @@ const mats=makeMaterials(THREE,{capabilities:{getMaxAnisotropy:()=>8}});
 for(const [name,mat] of Object.entries(mats)){mat.name=name;mat.userData.previewKind=name;}
 const group=new THREE.Group();
 const house=buildHouse(THREE,site,mats),grounds=buildGrounds(THREE,site,mats);
-group.add(house.group,grounds.group);group.updateMatrixWorld(true);
+const interior=buildInterior(THREE,site,floorPlan);
+if(interiorView){
+  house.roofGroup.visible=false;house.ceilingGroup.visible=false;
+  house.setDoorsOpen(true);interior.setCutaway(true);
+}
+// Floating labels help interactive review; clean model renders omit them unless
+// requested. The separate generated floor plan provides annotated dimensions.
+interior.labelsGroup.visible=interiorView&&includeLabels;
+group.add(house.group,grounds.group,interior.group);group.updateMatrixWorld(true);
 const payload={
   format:'three-mesh-preview-v1',
-  description:'Exact current buildHouse/buildGrounds geometry, transforms, UVs, instance colors, and original procedural textures. Three Y-up converted to Blender Z-up at import.',
-  calibration,site,materials:[],meshes:[],lines:[],sourceHashes:{},
+  description:'Exact current house, grounds, and interior geometry, transforms, UVs, instance colors, and original procedural textures. Three Y-up converted to Blender Z-up at import.',
+  sceneMode:interiorView?'interior-cutaway':'exterior',includeLabels,
+  calibration,site,floorPlan,materials:[],meshes:[],lines:[],sourceHashes:{},
 };
-for(const name of ['site.js','house.js','grounds.js','materials.js']) {
+for(const name of ['site.js','house.js','grounds.js','materials.js','floorplan.js','interior.js']) {
   const data=await fs.readFile(path.join(root,'dist/js',name));payload.sourceHashes[name]=createHash('sha256').update(data).digest('hex');
 }
 const materialIds=new Map(),textureIds=new Map();
@@ -55,7 +68,7 @@ async function materialInfo(mat) {
   };
   payload.materials.push(item);return id;
 }
-const objects=[];group.traverse(o=>{if(o.isMesh||o.isLine)objects.push(o);});
+const objects=[];group.traverseVisible(o=>{if(o.isMesh||o.isLine)objects.push(o);});
 const vector=new THREE.Vector3(),normal=new THREE.Vector3();
 const instance=new THREE.Matrix4(),matrix=new THREE.Matrix4(),normalMatrix=new THREE.Matrix3();
 let triangleCount=0;
@@ -90,4 +103,4 @@ for(const object of objects) {
   triangleCount+=mesh.triangles.length/3;payload.meshes.push(mesh);
 }
 await fs.writeFile(output,JSON.stringify(payload));
-console.log(JSON.stringify({output,meshes:payload.meshes.length,materials:payload.materials.length,triangles:triangleCount,textures:textureIds.size,sourceHashes:payload.sourceHashes}));
+console.log(JSON.stringify({output,sceneMode:payload.sceneMode,includeLabels,meshes:payload.meshes.length,materials:payload.materials.length,triangles:triangleCount,textures:textureIds.size,sourceHashes:payload.sourceHashes}));

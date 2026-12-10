@@ -3,9 +3,11 @@
 // No WebGL context, DOM, source photos, or network access is required.
 import assert from 'node:assert/strict';
 import * as THREE from '../dist/vendor/three.module.min.js';
-import {site, calibration, fromPixel} from '../dist/js/site.js';
+import {site, calibration, fromPixel, surfaceHeight} from '../dist/js/site.js';
 import {buildHouse} from '../dist/js/house.js';
 import {buildGrounds} from '../dist/js/grounds.js';
+import {buildInterior} from '../dist/js/interior.js';
+import {floorPlan, pointInPolygon, roomArea} from '../dist/js/floorplan.js';
 
 const results = [];
 function check(name, fn) { fn(); results.push(name); console.log(`PASS ${name}`); }
@@ -24,8 +26,9 @@ for (const [name, color] of Object.entries({roof:0x777b7a,brick:0xb38c70,trim:0x
 }
 const house = buildHouse(THREE,site,mats);
 const grounds = buildGrounds(THREE,site,mats);
-const scene = new THREE.Group(); scene.add(house.group, grounds.group); scene.updateMatrixWorld(true);
-const colliders = [...house.colliders, ...grounds.colliders];
+const interior = buildInterior(THREE,site,floorPlan);
+const scene = new THREE.Group(); scene.add(house.group, grounds.group, interior.group); scene.updateMatrixWorld(true);
+const colliders = [...house.colliders, ...grounds.colliders, ...interior.colliders];
 const ray = new THREE.Raycaster();
 function hitsAt(x,z,root=scene) {
   ray.set(new THREE.Vector3(x,30,z),new THREE.Vector3(0,-1,0));
@@ -171,5 +174,157 @@ check('driveway and front path cross the curb through actual low openings',()=>{
   assert.ok(hitsAt(-4,site.street.z0,grounds.group).some(h=>h.object.name==='rolled-curb'),'Expected curb remains outside the openings');
 });
 
+const floorMeshes=interior.group.children.filter(o=>o.isMesh&&o.userData.roomId);
+const floorBounds={x0:Math.min(...floorPlan.footprint.map(p=>p[0])),x1:Math.max(...floorPlan.footprint.map(p=>p[0])),
+  z0:Math.min(...floorPlan.footprint.map(p=>p[1])),z1:Math.max(...floorPlan.footprint.map(p=>p[1]))};
+function onPolygonEdge(x,z,polygon,tolerance=1e-7){
+  return polygon.some(([ax,az],i)=>{
+    const [bx,bz]=polygon[(i+1)%polygon.length],dx=bx-ax,dz=bz-az,length2=dx*dx+dz*dz;
+    const t=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/length2));
+    return Math.hypot(x-ax-t*dx,z-az-t*dz)<=tolerance;
+  });
+}
+function isVisible(object){for(let node=object;node;node=node.parent)if(!node.visible)return false;return true;}
+const bodyBottom=floorPlan.floorY+.06,bodyTop=floorPlan.floorY+1.85,avatarRadius=.22;
+function bodyColliders(){return colliders.filter(c=>c.enabled!==false&&(c.maxY??Infinity)>bodyBottom&&(c.minY??-Infinity)<bodyTop);}
+function blockers(x,z,active=bodyColliders(),radius=avatarRadius){
+  return active.filter(c=>x>c.minX-radius&&x<c.maxX+radius&&z>c.minZ-radius&&z<c.maxZ+radius);
+}
+
+check('room polygons fill the fixed exterior shell without overlap or exterior spill',()=>{
+  assert.ok(floorPlan.rooms.length>=12,'Expected the major rooms, halls, baths, and closets');
+  const ids=new Set();
+  for(const room of floorPlan.rooms){
+    assert.ok(!ids.has(room.id),`Duplicate room ${room.id}`);ids.add(room.id);
+    assert.ok(roomArea(room)>.4,`${room.id} has no usable floor area`);
+    for(let i=0;i<room.polygon.length;i++){
+      const p=room.polygon[i],q=room.polygon[(i+1)%room.polygon.length];
+      for(const t of [0,.25,.5,.75]){
+        const x=p[0]+(q[0]-p[0])*t,z=p[1]+(q[1]-p[1])*t;
+        assert.ok(pointInPolygon(x,z,floorPlan.footprint)||onPolygonEdge(x,z,floorPlan.footprint),`${room.id} extends beyond the shell at (${x},${z})`);
+      }
+    }
+    assert.ok(pointInPolygon(...room.label,room.polygon),`${room.id} label is outside its own floor`);
+  }
+  close(floorPlan.rooms.reduce((sum,room)=>sum+roomArea(room),0),roomArea({polygon:floorPlan.footprint}),1e-6,'total floor area equals fixed shell');
+  for(let x=floorBounds.x0+.073;x<floorBounds.x1;x+=.17){
+    for(let z=floorBounds.z0+.081;z<floorBounds.z1;z+=.17){
+      const inShell=pointInPolygon(x,z,floorPlan.footprint);
+      const count=floorPlan.rooms.filter(room=>pointInPolygon(x,z,room.polygon)).length;
+      assert.equal(count,inShell?1:0,`Floor coverage ${count} at (${x.toFixed(2)},${z.toFixed(2)})`);
+    }
+  }
+});
+
+check('actual room slabs meet the walking floor without missing or inverted surfaces',()=>{
+  assert.equal(floorMeshes.length,floorPlan.rooms.length,'Every room needs a floor mesh');
+  for(const room of floorPlan.rooms){
+    const floor=floorMeshes.find(mesh=>mesh.userData.roomId===room.id);
+    const [x,z]=room.label;
+    ray.set(new THREE.Vector3(x,floorPlan.floorY+.04,z),new THREE.Vector3(0,-1,0));
+    const hit=ray.intersectObject(floor,false)[0];
+    assert.ok(hit,`${room.id} has no upward-facing floor beneath its label`);
+    close(hit.point.y,floorPlan.floorY,1e-5,`${room.id} floor height`);
+    close(surfaceHeight(x,z),floorPlan.floorY,1e-8,`${room.id} navigation floor height`);
+  }
+});
+
+check('roof-off review hides ceilings and door headers while preserving floors, partitions, and garage',()=>{
+  assert.ok(house.roofGroup.children.length>0&&house.ceilingGroup.children.length>0,'Missing house visibility groups');
+  let garageMesh=null;
+  house.group.traverse(mesh=>{if(mesh.isMesh&&mesh.userData.parts?.includes('garage hip roof slope 0'))garageMesh=mesh;});
+  assert.ok(garageMesh,'Garage roof missing from assembled geometry');
+  house.roofGroup.visible=false;house.ceilingGroup.visible=false;interior.setCutaway(true);
+  house.roofGroup.traverse(mesh=>{if(mesh.isMesh)assert.ok(!isVisible(mesh),'A main roof part stays visible');});
+  interior.ceilingGroup.traverse(mesh=>{if(mesh.isMesh)assert.ok(!isVisible(mesh),'An interior ceiling stays visible');});
+  interior.headerGroup.traverse(mesh=>{if(mesh.isMesh)assert.ok(!isVisible(mesh),'A door header obscures the cutaway opening');});
+  for(const floor of floorMeshes)assert.ok(isVisible(floor),'Cutaway hides a room floor');
+  const partition=interior.group.getObjectByName('interior partitions');
+  assert.ok(partition.children.length>0&&partition.children.every(isVisible),'Cutaway hides the partitions');
+  assert.ok(isVisible(garageMesh),'Hiding the house roof also hides the garage');
+  house.roofGroup.visible=true;house.ceilingGroup.visible=true;interior.setCutaway(false);
+});
+
+check('closed exterior doors block and open apertures admit the full avatar below their headers',()=>{
+  const doors=[house.group.userData.frontDoor,house.group.userData.courtyardDoor];
+  house.setDoorsOpen(false);
+  for(const door of doors)assert.ok(blockers(door.x,door.z).some(c=>c.name.startsWith('closed')),'Closed door has no collision');
+  house.setDoorsOpen(true);
+  for(const door of doors){
+    for(let dz=-.6;dz<=.6;dz+=.04){
+      const blocked=blockers(door.x,door.z+dz);
+      assert.equal(blocked.length,0,`Open exterior threshold blocked by ${blocked.map(c=>c.name).join(', ')} at (${door.x},${door.z+dz})`);
+    }
+  }
+  assert.ok(!isVisible(house.group.getObjectByName('house-frontDoor')),'Open entrance still has a solid visual leaf');
+  assert.ok(!isVisible(house.group.getObjectByName('house-backDoor')),'Open courtyard doorway still has a solid visual leaf');
+});
+
+check('private corridor clear widths include actual partition thickness',()=>{
+  const active=bodyColliders();
+  function clearWidth(x,z){
+    const crossing=active.filter(c=>z>c.minZ&&z<c.maxZ);
+    const left=Math.max(...crossing.filter(c=>c.maxX<x).map(c=>c.maxX));
+    const right=Math.min(...crossing.filter(c=>c.minX>x).map(c=>c.minX));
+    assert.ok(Number.isFinite(left)&&Number.isFinite(right),'Corridor does not have enclosing walls');
+    return right-left;
+  }
+  close(clearWidth(2.95,-6.30),1.08,.001,'lower private hall clear width');
+  close(clearWidth(4.425,-11.00),.93,.001,'upper private hall clear width');
+});
+
+let reachableRoomCount=0,navigationNodeCount=0;
+check('collision grid reaches every room and closet through the interior doorway network',()=>{
+  // Restrict this search to the indoor footprint. Going outside through one
+  // door and re-entering another cannot conceal a disconnected internal plan.
+  const step=.05,active=bodyColliders();
+  const nx=Math.ceil((floorBounds.x1-floorBounds.x0)/step)+1,nz=Math.ceil((floorBounds.z1-floorBounds.z0)/step)+1;
+  const valid=new Uint8Array(nx*nz),visited=new Uint8Array(nx*nz);
+  const xy=index=>[floorBounds.x0+(index%nx)*step,floorBounds.z0+Math.floor(index/nx)*step];
+  for(let iz=0;iz<nz;iz++)for(let ix=0;ix<nx;ix++){
+    const x=floorBounds.x0+ix*step,z=floorBounds.z0+iz*step;
+    if(pointInPolygon(x,z,floorPlan.footprint)&&blockers(x,z,active).length===0)valid[iz*nx+ix]=1;
+  }
+  function nearestValid(x,z){
+    let best=-1,bestDistance=Infinity;
+    const cx=Math.round((x-floorBounds.x0)/step),cz=Math.round((z-floorBounds.z0)/step);
+    for(let iz=cz-2;iz<=cz+2;iz++)for(let ix=cx-2;ix<=cx+2;ix++){
+      if(ix<0||iz<0||ix>=nx||iz>=nz)continue;
+      const index=iz*nx+ix;if(!valid[index])continue;
+      const p=xy(index),distance=Math.hypot(x-p[0],z-p[1]);
+      if(distance<bestDistance){best=index;bestDistance=distance;}
+    }
+    return bestDistance<.11?best:-1;
+  }
+  const entry=floorPlan.rooms.find(room=>room.id==='entry');
+  const seed=nearestValid(...entry.label);assert.ok(seed>=0,'Entry hall has no clear avatar position');
+  const queue=new Int32Array(nx*nz);let head=0,tail=1;queue[0]=seed;visited[seed]=1;
+  while(head<tail){
+    const index=queue[head++],ix=index%nx,iz=Math.floor(index/nx);
+    const candidates=[];
+    if(ix>0)candidates.push(index-1);if(ix<nx-1)candidates.push(index+1);
+    if(iz>0)candidates.push(index-nx);if(iz<nz-1)candidates.push(index+nx);
+    for(const next of candidates){
+      if(!valid[next]||visited[next])continue;
+      // Four-neighbor edges cannot diagonally clip a door corner. Sampling
+      // their midpoint additionally prevents crossing an unusually thin wall.
+      const a=xy(index),b=xy(next);
+      if(blockers((a[0]+b[0])/2,(a[1]+b[1])/2,active).length)continue;
+      visited[next]=1;queue[tail++]=next;
+    }
+  }
+  navigationNodeCount=tail;
+  const failures=[];
+  for(const room of floorPlan.rooms){
+    const [x,z]=room.label,blocking=blockers(x,z,active);
+    if(blocking.length){failures.push(`${room.name}: review point blocked by ${blocking.map(c=>c.name).join(', ')}`);continue;}
+    const target=nearestValid(x,z);
+    if(target<0||!visited[target])failures.push(`${room.name}: no route from entrance hall`);
+    else reachableRoomCount++;
+  }
+  assert.equal(failures.length,0,failures.join('\n'));
+});
+
 console.log(JSON.stringify({result:'passed',checks:results.length,meshesAndLines:meshCount,vertices:vertexCount,instances:instanceCount,
+  reachableRooms:reachableRoomCount,navigationNodes:navigationNodeCount,avatarRadius,gridResolution:.05,
   scope:'Geometry only; browser rendering, performance, and survey accuracy are not established.'},null,2));

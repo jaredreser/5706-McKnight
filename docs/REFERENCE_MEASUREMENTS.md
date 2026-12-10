@@ -121,7 +121,7 @@ The joined topology is supported by the aerial. The exact pitches and heights ar
 
 The house uses reddish brick, pale cream trim and gable siding, gray shingles, a shallow porch with slender posts, a paired entry assembly, and the observed broad front windows. Front door placement is approximately 56–58% of the facade width from the west edge. Concealed rear openings are restrained estimates pending backyard photographs.
 
-Vertical dimensions remain provisional: main eave y2.98 m and ridge y4.86 m above the road datum; lawn y0.15 m; house porch/base around y0.43 m. These proportions should be checked against future reference material. No interior room dimensions are asserted.
+Vertical dimensions remain provisional: main eave y2.98 m and ridge y4.86 m above the road datum; lawn y0.15 m; house porch/base around y0.43 m. These proportions should be checked against future reference material. The subsequent room-layout pass adds provisional interior dimensions in `docs/INTERIOR_LAYOUT.md`; the exterior imagery alone does not establish those divisions.
 
 The road is pale concrete with joints, a rounded curb and gutter, and no invented painted center stripe. The front path continues through the sidewalk/verge to the curb. The driveway follows the west side of the house and opens into an apron south of the detached garage.
 
@@ -132,7 +132,13 @@ Jared's recollections override the modern planting visible in the screenshots:
 - The mature front oak becomes a **0.762 m / 2.5 ft sapling**, located approximately x−5.65 m, z+4.75 m. Its actual modeled bounding box is normalized to that total height.
 - The palm/cycad is omitted.
 - Foundation shrubs are kept low, using a provisional height target of approximately 0.46 m.
-- Neighboring houses, full-block reconstruction, and interior rooms are deferred.
+- Neighboring houses and full-block reconstruction are deferred. Interior rooms are now modeled in a separate sketch-based pass.
+
+## Interior integration
+
+The room pass retains the exterior footprint and adds hollow 0.20 m perimeter walls, photographed front/side window apertures, and openable front/courtyard door passages. Interior partitions are 0.12 m thick and the finished walking floor is y0.465 m. These thicknesses and exact interior heights remain assumptions.
+
+The concealed rear bedroom window is an inferred opening. Its center is now x5.83 m so that it sits wholly inside the master bedroom rather than intersecting the master/closet partition. This does not change a photograph-matched front or west facade feature. The exterior door and window treatment remains subject to future interior/rear photographs.
 
 ## Verification limits
 

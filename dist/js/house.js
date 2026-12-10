@@ -6,6 +6,7 @@ export function buildHouse(THREE, site, mats) {
   const work = new THREE.Group();
   work.name = 'home';
   const colliders = [];
+  let category = 'shell';
   const h = site.house;
   const g = site.garage;
   const fallback = (color, roughness = 0.85) => new THREE.MeshStandardMaterial({color, roughness});
@@ -28,12 +29,18 @@ export function buildHouse(THREE, site, mats) {
   foundation.color.multiplyScalar(0.84);
   const recess = new THREE.MeshStandardMaterial({color:0x26302e, roughness:0.9});
   const shutter = new THREE.MeshStandardMaterial({color:0x4e5750, roughness:0.87});
+  const insideWall = new THREE.MeshStandardMaterial({color:0xe9e3d7, roughness:0.94});
+  const windowGlass = m.glass.clone();
+  windowGlass.transparent = true;
+  windowGlass.opacity = 0.42;
+  windowGlass.depthWrite = false;
 
   function addMesh(name, geometry, material, parent = work, shadow = true) {
     const mesh = new THREE.Mesh(geometry, material);
     mesh.name = name;
     mesh.castShadow = shadow;
     mesh.receiveShadow = true;
+    mesh.userData.category = parent.userData.category || category;
     parent.add(mesh);
     return mesh;
   }
@@ -94,8 +101,10 @@ export function buildHouse(THREE, site, mats) {
     frame.position.set(x,bottom,z);
     frame.rotation.y = rotation;
     work.add(frame);
-    box(name+' reveal',0,height/2,0.012,width+0.12,height+0.12,0.055,recess,frame,false);
-    box(name+' glazing',0,height/2,0.048,width,height,0.015,m.glass,frame,false);
+    // A real aperture and four reveal surfaces replace the old opaque backing.
+    for (const xx of [-width/2,width/2]) box(name+' inner reveal',xx,height/2,-0.09,0.035,height,0.23,insideWall,frame,false);
+    for (const yy of [0,height]) box(name+' inner reveal',0,yy,-0.09,width,0.035,0.23,insideWall,frame,false);
+    box(name+' glazing',0,height/2,0.048,width,height,0.015,windowGlass,frame,false);
     for (const edgeX of [-width/2,width/2]) box(name+' jamb',edgeX,height/2,0.085,0.065,height+0.14,0.085,m.trim,frame);
     for (const edgeY of [0,height]) box(name+' rail',0,edgeY,0.085,width+0.14,0.07,0.085,m.trim,frame);
     box(name+' sill',0,-0.045,0.12,width+0.21,0.065,0.20,m.trim,frame);
@@ -106,6 +115,40 @@ export function buildHouse(THREE, site, mats) {
       box(name+' fine vertical muntin',left+width/sections/2,height/2,0.108,0.021,height,0.03,m.trim,frame);
     }
     return frame;
+  }
+
+  // Each perimeter edge follows the clockwise exterior polygon. Wall material
+  // extends inward so the measured facade and roof proportions do not move.
+  function exteriorWall(name, a, b, openings, bottom, top, thickness = 0.20) {
+    const dx=b[0]-a[0], dz=b[1]-a[1], length=Math.hypot(dx,dz);
+    const alongX=Math.abs(dx)>Math.abs(dz), nx=dz/length, nz=-dx/length;
+    const low=Math.min(alongX?a[0]:a[1],alongX?b[0]:b[1]);
+    const high=Math.max(alongX?a[0]:a[1],alongX?b[0]:b[1]);
+    const fixed=alongX?a[1]:a[0];
+    const ordered=openings.map(o=>({...o,a:o.center-o.width/2,b:o.center+o.width/2})).sort((p,q)=>p.a-q.a);
+    function section(label,start,end,y0,y1) {
+      if(end-start<0.001||y1-y0<0.001)return;
+      const cx=alongX?(start+end)/2:fixed+nx*thickness/2;
+      const cz=alongX?fixed+nz*thickness/2:(start+end)/2;
+      const sx=alongX?end-start:thickness, sz=alongX?thickness:end-start;
+      box(name+' '+label,cx,(y0+y1)/2,cz,sx,y1-y0,sz,m.brick);
+      box(name+' interior finish '+label,cx+nx*(thickness/2+0.003),(y0+y1)/2,cz+nz*(thickness/2+0.003),alongX?sx:0.012,y1-y0,alongX?0.012:sz,insideWall);
+      colliders.push({name:name+' '+label,minX:cx-sx/2,maxX:cx+sx/2,minZ:cz-sz/2,maxZ:cz+sz/2,minY:y0,maxY:y1});
+    }
+    let cursor=low;
+    for(const opening of ordered){
+      if(opening.a<low-0.001||opening.b>high+0.001||opening.a<cursor-0.001)throw new Error('Overlapping or out-of-bounds exterior aperture: '+name);
+      section('pier',cursor,opening.a,bottom,top);
+      section('below '+opening.kind,opening.a,opening.b,bottom,opening.bottom);
+      section('above '+opening.kind,opening.a,opening.b,opening.top,top);
+      if(opening.kind==='window'){
+        const cx=alongX?opening.center:fixed+nx*thickness/2;
+        const cz=alongX?fixed+nz*thickness/2:opening.center;
+        colliders.push({name:name+' window glazing',minX:cx-(alongX?opening.width:thickness)/2,maxX:cx+(alongX?opening.width:thickness)/2,minZ:cz-(alongX?thickness:opening.width)/2,maxZ:cz+(alongX?thickness:opening.width)/2,minY:opening.bottom,maxY:opening.top});
+      }
+      cursor=opening.b;
+    }
+    section('pier',cursor,high,bottom,top);
   }
   function shuttersAt(x,bottom,z,width,height,rotation=0) {
     const parent = new THREE.Group();
@@ -186,27 +229,64 @@ export function buildHouse(THREE, site, mats) {
   const northPitch=(ridge-eave)/(ridgeZ-main.z0);
   const left=main.x0+inset, right=main.x1-inset, wallTop=eave-0.16;
   const rear=main.z0+inset;
-  volume('main house walls',{x0:left,x1:right,z0:rear,z1:front},base,wallTop,m.brick);
+  const w=right-left, porchY=base+0.035;
+  const doorX=h.frontDoorX??(left+w*0.59), dw=1.38, dh=2.12;
+  const windowBottom=base+0.53, windowH=1.48;
+  const sideWindowZ=rear+(front-rear)*0.31;
+  const west=h.westWing?{x0:h.westWing.x0+inset,x1:h.westWing.x1-inset,z0:h.westWing.z0+inset,z1:rear}:null;
+  const east=h.eastWing?{x0:h.eastWing.x0+inset,x1:h.eastWing.x1-inset,z0:h.eastWing.z0+inset,z1:rear}:null;
+  const courtX=h.westWing&&h.eastWing?(h.westWing.x1+h.eastWing.x0)/2:(left+right)/2;
+  const windowOpening=(center,width,bottom,height)=>({kind:'window',center,width,bottom,top:bottom+height});
+  const doorOpening=(center,width,height)=>({kind:'door',center,width,bottom:porchY,top:porchY+height});
+  exteriorWall('front exterior wall',[left,front],[right,front],[
+    windowOpening(left+w*.135,w*.155,windowBottom,windowH),
+    windowOpening(left+w*.355,w*.175,windowBottom,windowH),
+    windowOpening(left+w*.80,w*.225,windowBottom,windowH),
+    doorOpening(doorX,dw,dh)
+  ],base,wallTop);
+  exteriorWall('east exterior wall',[right,front],[right,east?east.z0:rear],east?[
+    windowOpening((h.eastWing.z0+main.z0)/2,1.18,base+.92,1.12)
+  ]:[],base,wallTop);
+  if(east){
+    exteriorWall('east wing rear wall',[right,east.z0],[east.x0,east.z0],[
+      windowOpening(h.eastRearWindowX??(h.eastWing.x0+h.eastWing.x1)/2,1.95,base+.76,1.26)
+    ],base,wallTop);
+    exteriorWall('east courtyard return',[east.x0,east.z0],[east.x0,rear],[],base,wallTop);
+  }
+  exteriorWall('courtyard exterior wall',[east?east.x0:right,rear],[west?west.x1:left,rear],[
+    doorOpening(courtX,.90,2.04)
+  ],base,wallTop);
+  if(west){
+    exteriorWall('west courtyard return',[west.x1,rear],[west.x1,west.z0],[],base,wallTop);
+    exteriorWall('west wing rear wall',[west.x1,west.z0],[left,west.z0],[
+      windowOpening((h.westWing.x0+h.westWing.x1)/2,1.20,base+.92,1.12)
+    ],base,wallTop);
+  }
+  exteriorWall('west exterior wall',[left,west?west.z0:rear],[left,front],[
+    windowOpening(sideWindowZ,.83,base+1.10,1.03)
+  ],base,wallTop);
   box('main foundation',(left+right)/2,base/2,(rear+front)/2,right-left,Math.max(base,0.1),front-rear,foundation);
   for(const [label,wing] of [['west rear wing',h.westWing],['east rear wing',h.eastWing]]){
     if(!wing)continue;
     const b={x0:wing.x0+inset,x1:wing.x1-inset,z0:wing.z0+inset,z1:Math.max(wing.z1-inset,rear+0.15)};
-    volume(label+' walls',b,base,wallTop,m.brick);
     box(label+' foundation',(b.x0+b.x1)/2,base/2,(b.z0+b.z1)/2,b.x1-b.x0,Math.max(base,0.1),b.z1-b.z0,foundation);
+    category='roof';
     joinedRearHip(label,wing,eave,northPitch,main.z0);
+    category='shell';
   }
   const rearSegments=[];
   if(h.westWing&&h.eastWing) {
     rearSegments.push([main.x0,h.westWing.x0],[h.westWing.x1,h.eastWing.x0],[h.eastWing.x1,main.x1]);
   } else rearSegments.push([main.x0,main.x1]);
+  category='roof';
   gableRoof('main roof',main,eave,ridge,ridgeZ,rearSegments);
+  category='shell';
 
   // The front roof covers a continuous porch, with slim posts and a low slab.
-  const porchY=base+0.035;
   box('front porch slab',(left+right)/2,porchY-0.07,(front+main.z1-0.20)/2,right-left,0.14,main.z1-front-0.20,m.concrete);
+  category='ceiling';
   box('porch ceiling',(left+right)/2,eave-0.215,(front+main.z1-0.18)/2,right-left,0.065,main.z1-front-0.18,m.siding);
-  const w=right-left;
-  const doorX=h.frontDoorX??(left+w*0.59);
+  category='shell';
   const postPositions=h.porchPostXs??[left+0.08,left+w*.22,left+w*.43,doorX-0.88,doorX+0.88,right-0.08];
   for(const px of postPositions){
     box('porch post',px,(porchY+eave-0.22)/2,main.z1-0.24,0.09,eave-0.22-porchY,0.09,m.trim);
@@ -222,36 +302,37 @@ export function buildHouse(THREE, site, mats) {
   box('front entry lower step',doorX,Math.max(0.04,base*0.30),main.z1+0.28,1.78,Math.max(0.08,base*0.60),0.60,m.concrete);
   box('front entry upper step',doorX,base*0.67,main.z1-0.03,1.68,base*0.66,0.48,m.concrete);
 
-  const windowBottom=base+0.53, windowH=1.48;
   windowUnit('front west windows',left+w*0.135,windowBottom,front+0.012,w*0.155,windowH,0,2,3);
   windowUnit('front middle windows',left+w*0.355,windowBottom,front+0.012,w*0.175,windowH,0,3,3);
   windowUnit('front east windows',left+w*0.80,windowBottom,front+0.012,w*0.225,windowH,0,3,3);
 
   // Off-white paired entrance doors, with four small upper lights and mail slot.
   const door=new THREE.Group(); door.name='front entrance'; door.position.set(doorX,porchY,front+0.027); work.add(door);
-  const dw=1.38, dh=2.12;
-  box('entry shadow reveal',0,dh/2,0.006,dw+0.16,dh+0.12,0.04,recess,door,false);
+  const doorLeaves=new THREE.Group();doorLeaves.name='front door leaves';doorLeaves.userData.category='frontDoor';door.add(doorLeaves);
+  box('entry shadow reveal',0,dh/2,0.006,dw,dh,0.04,recess,doorLeaves,false);
   for(const side of [-1,1]){
     const cx=side*dw/4;
-    box('cream entrance leaf',cx,dh/2,0.045,dw/2-0.018,dh,0.07,m.trim,door);
+    box('cream entrance leaf',cx,dh/2,0.045,dw/2-0.018,dh,0.07,m.trim,doorLeaves);
     for(const yy of [0.47,1.20]){
-      box('recessed entrance panel',cx,yy,0.085,dw/2-0.17,0.55,0.012,doorPanel,door,false);
-      for(const sx of [-1,1]) box('entrance panel stile',cx+sx*(dw/4-0.092),yy,0.098,0.024,0.57,0.018,m.trim,door,false);
+      box('recessed entrance panel',cx,yy,0.085,dw/2-0.17,0.55,0.012,doorPanel,doorLeaves,false);
+      for(const sx of [-1,1]) box('entrance panel stile',cx+sx*(dw/4-0.092),yy,0.098,0.024,0.57,0.018,m.trim,doorLeaves,false);
     }
     for(const sx of [-1,1]){
       const xx=cx+sx*0.145;
-      box('small upper door glass',xx,1.88,0.089,0.205,0.19,0.012,m.dark,door,false);
-      for(const sy of [-1,1]) box('upper door glass rail',xx,1.88+sy*0.107,0.104,0.234,0.024,0.020,m.trim,door,false);
+      box('small upper door glass',xx,1.88,0.089,0.205,0.19,0.012,m.dark,doorLeaves,false);
+      for(const sy of [-1,1]) box('upper door glass rail',xx,1.88+sy*0.107,0.104,0.234,0.024,0.020,m.trim,doorLeaves,false);
     }
-    const knob=addMesh('brass door knob',new THREE.SphereGeometry(0.032,10,7),warmMetal,door);
+    const knob=addMesh('brass door knob',new THREE.SphereGeometry(0.032,10,7),warmMetal,doorLeaves);
     knob.position.set(side*0.08,1.01,0.145);
-    box('brass door backplate',side*0.08,1.01,0.108,0.045,0.15,0.020,warmMetal,door);
+    box('brass door backplate',side*0.08,1.01,0.108,0.045,0.15,0.020,warmMetal,doorLeaves);
   }
   for(const xx of [-dw/2-0.055,dw/2+0.055]) box('door jamb',xx,dh/2,0.10,0.085,dh+0.16,0.13,m.trim,door);
   box('door head casing',0,dh+0.055,0.10,dw+0.19,0.10,0.13,m.trim,door);
-  box('door central astragal',0,dh/2,0.105,0.027,dh,0.035,m.trim,door);
+  box('door central astragal',0,dh/2,0.105,0.027,dh,0.035,m.trim,doorLeaves);
   box('door sill',0,0.012,0.12,dw+0.15,0.035,0.25,m.metal,door);
-  box('dark letter slot',-dw/4,0.99,0.107,0.26,0.055,0.016,m.dark,door,false);
+  box('dark letter slot',-dw/4,0.99,0.107,0.26,0.055,0.016,m.dark,doorLeaves,false);
+  const frontDoorCollider={name:'closed front entrance',minX:doorX-dw/2,maxX:doorX+dw/2,minZ:front-.20,maxZ:front+.14,minY:porchY,maxY:porchY+dh,enabled:true};
+  colliders.push(frontDoorCollider);
   for(const side of [-1,1]){
     const lampX=doorX+side*(dw/2+0.38), lampY=base+1.68;
     box('porch lantern wall plate',lampX,lampY,front+0.04,0.12,0.29,0.055,warmMetal);
@@ -268,7 +349,6 @@ export function buildHouse(THREE, site, mats) {
   }
 
   // West-side window and shutters are clearly visible in the driveway views.
-  const sideWindowZ=rear+(front-rear)*0.31;
   windowUnit('west side window',left-0.016,base+1.10,sideWindowZ,0.83,1.03,-Math.PI/2,1,2);
   shuttersAt(left-0.016,base+1.10,sideWindowZ,0.83,1.03,-Math.PI/2);
   for(const px of [main.x0+0.04,main.x1-0.04]){
@@ -284,15 +364,19 @@ export function buildHouse(THREE, site, mats) {
   }
   if(h.eastWing){
     const b=h.eastWing;
-    windowUnit('estimated east rear window',(b.x0+b.x1)/2,base+0.76,b.z0+inset-0.016,1.95,1.26,Math.PI,2,2);
+    windowUnit('estimated east rear window',h.eastRearWindowX??(b.x0+b.x1)/2,base+0.76,b.z0+inset-0.016,1.95,1.26,Math.PI,2,2);
     windowUnit('estimated east side window',b.x1-inset+0.016,base+0.92,(b.z0+main.z0)/2,1.18,1.12,Math.PI/2,2,2);
   }
+  let backDoorCollider=null;
   if(h.westWing&&h.eastWing){
-    const courtX=(h.westWing.x1+h.eastWing.x0)/2;
-    const backDoor=new THREE.Group();backDoor.position.set(courtX,base,rear-0.02);backDoor.rotation.y=Math.PI;work.add(backDoor);
+    const backDoor=new THREE.Group();backDoor.name='courtyard door leaf';backDoor.userData.category='backDoor';backDoor.position.set(courtX,porchY,rear-0.02);backDoor.rotation.y=Math.PI;work.add(backDoor);
     box('estimated courtyard door',0,1.02,0.025,0.90,2.04,0.065,m.trim,backDoor);
     box('estimated courtyard door glazing',0,1.43,0.064,0.65,0.75,0.018,m.dark,backDoor,false);
-    box('courtyard threshold',courtX,base-0.04,rear-0.26,1.08,0.10,0.48,m.concrete);
+    for(const xx of [courtX-.485,courtX+.485])box('courtyard door jamb',xx,porchY+1.02,rear-.025,.07,2.12,.24,m.trim);
+    box('courtyard door head',courtX,porchY+2.08,rear-.025,1.04,.08,.24,m.trim);
+    box('courtyard threshold',courtX,porchY-.04,rear-.26,1.08,.08,.52,m.concrete);
+    backDoorCollider={name:'closed courtyard door',minX:courtX-.45,maxX:courtX+.45,minZ:rear-.12,maxZ:rear+.20,minY:porchY,maxY:porchY+2.04,enabled:true};
+    colliders.push(backDoorCollider);
   }
 
   // Detached garage, at the northwest corner of the site. Doors face the drive.
@@ -323,14 +407,16 @@ export function buildHouse(THREE, site, mats) {
     box('garage threshold',(gx0+gx1)/2,gb-0.04,gz1+0.20,garageWidth,0.11,0.52,m.concrete);
   }
 
-  // Static pieces are merged by material to keep the detailed facade inexpensive.
+  // Batch by visibility category as well as material. Roof-off review and open
+  // entrances remain inexpensive without merging their pieces into the walls.
   work.updateMatrixWorld(true);
   const batches=new Map();
   work.traverse(o=>{
     if(!o.isMesh)return;
-    const key=o.material.uuid+'-'+Number(o.castShadow)+'-'+Number(o.receiveShadow);
+    const partCategory=o.userData.category||'shell';
+    const key=partCategory+'-'+o.material.uuid+'-'+Number(o.castShadow)+'-'+Number(o.receiveShadow);
     let batch=batches.get(key);
-    if(!batch){batch={material:o.material,shadow:o.castShadow,receive:o.receiveShadow,parts:[],positions:[],normals:[],uvs:[]};batches.set(key,batch);}
+    if(!batch){batch={category:partCategory,material:o.material,shadow:o.castShadow,receive:o.receiveShadow,parts:[],positions:[],normals:[],uvs:[]};batches.set(key,batch);}
     const geometry=(o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone());
     geometry.applyMatrix4(o.matrixWorld);
     const position=geometry.attributes.position, normal=geometry.attributes.normal, uv=geometry.attributes.uv;
@@ -343,6 +429,10 @@ export function buildHouse(THREE, site, mats) {
     geometry.dispose();
   });
   const group=new THREE.Group();group.name='home';
+  const categories={};
+  for(const name of ['shell','roof','ceiling','frontDoor','backDoor']){
+    const child=new THREE.Group();child.name='house-'+name;child.userData.category=name;categories[name]=child;group.add(child);
+  }
   for(const batch of batches.values()){
     const geo=new THREE.BufferGeometry();
     geo.setAttribute('position',new THREE.Float32BufferAttribute(batch.positions,3));
@@ -351,11 +441,20 @@ export function buildHouse(THREE, site, mats) {
     geo.computeBoundingSphere();
     const mesh=new THREE.Mesh(geo,batch.material);mesh.name=batch.parts[0];
     mesh.castShadow=batch.shadow;mesh.receiveShadow=batch.receive;mesh.userData.parts=batch.parts;
-    group.add(mesh);
+    mesh.userData.category=batch.category;
+    categories[batch.category].add(mesh);
   }
   work.traverse(o=>{if(o.isMesh)o.geometry.dispose();});
   group.userData.frontDoor={x:doorX,z:front,y:porchY};
   group.userData.porch={x0:left,x1:right,z0:front,z1:main.z1-0.20,y:porchY};
   group.userData.referenceNote='Front and west elevations follow supplied photographs. Concealed rear openings and heights are estimates.';
-  return {group,colliders};
+  group.userData.outerWallThickness=.20;
+  group.userData.courtyardDoor={x:courtX,z:rear,y:porchY,width:.90};
+  function setDoorsOpen(open){
+    categories.frontDoor.visible=!open;categories.backDoor.visible=!open;
+    frontDoorCollider.enabled=!open;if(backDoorCollider)backDoorCollider.enabled=!open;
+    group.userData.doorsOpen=!!open;
+  }
+  setDoorsOpen(false);
+  return {group,colliders,roofGroup:categories.roof,ceilingGroup:categories.ceiling,setDoorsOpen};
 }
