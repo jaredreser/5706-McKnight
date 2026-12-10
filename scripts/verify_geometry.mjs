@@ -11,6 +11,7 @@ import {floorPlan, pointInPolygon, roomArea} from '../dist/js/floorplan.js';
 import {buildVehicles} from '../dist/js/vehicles.js';
 import {buildFurnishings,findRoomWalkPoint} from '../dist/js/furnishings.js';
 import {buildBackyardMemories} from '../dist/js/backyard-memories.js';
+import {buildPhotoProps} from '../dist/js/photo-props.js';
 
 const results = [];
 function check(name, fn) { fn(); results.push(name); console.log(`PASS ${name}`); }
@@ -33,8 +34,9 @@ const interior = buildInterior(THREE,site,floorPlan);
 const vehicles = buildVehicles(THREE,site);
 const furnishings = buildFurnishings(THREE,site,floorPlan);
 const backyard = buildBackyardMemories(THREE,site);
-const scene = new THREE.Group(); scene.add(house.group, grounds.group, interior.group,vehicles.group,furnishings.group,backyard.group); scene.updateMatrixWorld(true);
-const colliders = [...house.colliders, ...grounds.colliders, ...interior.colliders,...vehicles.colliders,...furnishings.colliders,...backyard.colliders];
+const photoProps = buildPhotoProps(THREE,site);
+const scene = new THREE.Group(); scene.add(house.group, grounds.group, interior.group,vehicles.group,furnishings.group,backyard.group,photoProps.group); scene.updateMatrixWorld(true);
+const colliders = [...house.colliders, ...grounds.colliders, ...interior.colliders,...vehicles.colliders,...furnishings.colliders,...backyard.colliders,...photoProps.colliders];
 const ray = new THREE.Raycaster();
 function hitsAt(x,z,root=scene) {
   ray.set(new THREE.Vector3(x,30,z),new THREE.Vector3(0,-1,0));
@@ -395,6 +397,18 @@ check('backyard placement respects the confirmed neighbor tree and garage hoop a
         assert.ok(min[1]>=2.40,'Garage-mounted hoop hardware must clear the open bays');
         continue;
       }
+      if(item.spatialScope==='garage-wall-mounted'&&building===g){
+        assert.ok(min[0]>=g.x1-g.wallInset-.03&&max[1]<g.eaveY,'Hammock hardware should meet the outside east wall below the eave');
+        continue;
+      }
+      if(item.spatialScope==='rear-wall-planter'&&building===h.westWing){
+        assert.ok(min[0]>=building.x1-h.wallInset+.04&&max[1]<h.eaveY,'Planter must stand outside the courtyard wall under its eave');
+        continue;
+      }
+      if(item.spatialScope==='rear-wall-planter'&&building===h.main){
+        assert.ok(max[2]<=building.z0+h.wallInset-.04&&max[1]<h.eaveY,'Planter must stand outside the rear wall under its eave');
+        continue;
+      }
       assert.ok(max[0]<=building.x0||min[0]>=building.x1||max[2]<=building.z0||min[2]>=building.z1,`${item.id} overlaps a building roof`);
     }
   }
@@ -408,6 +422,60 @@ check('backyard placement respects the confirmed neighbor tree and garage hoop a
   assert.ok(eastTrunk&&eastTrunk.minX>site.lot.x1,'Cable support tree trunk must stand in the east neighbor yard');
   const glass=backyard.items.find(i=>i.id==='backyard-red-glass');
   assert.ok(glass&&glass.geometryBounds.max[2]<g.z0&&glass.geometryBounds.min[2]>site.lot.z0,'Red glass belongs behind the garage, within the rear fence');
+});
+
+check('photographed pool and hammock fit their real ground and wall attachments',()=>{
+  const pool=backyard.items.find(i=>i.id==='backyard-pool'),hammock=backyard.items.find(i=>i.id==='backyard-hammock');
+  const pb=pool.geometryBounds;
+  assert.ok(pb.max[0]-pb.min[0]<2.0&&pb.max[2]-pb.min[2]<2.0,'Inflatable pool must be much smaller than the former 3 m pool');
+  assert.ok(pb.max[1]-site.yardHeight<.24,'Pool must remain a very low paddling pool');
+  for(const c of backyard.colliders.filter(c=>c.itemId===pool.id)){
+    assert.ok(c.minX>=pb.min[0]-.02&&c.maxX<=pb.max[0]+.02&&c.minZ>=pb.min[2]-.02&&c.maxZ<=pb.max[2]+.02,'Old larger pool collision remains');
+  }
+  const a=hammock.attachments.garage,b=hammock.attachments.tree;
+  close(a[0],site.garage.x1-site.garage.wallInset,.05,'Hammock meets garage east siding');
+  assert.ok(a[2]>site.garage.z0+site.garage.wallInset&&a[2]<site.garage.z1-site.garage.wallInset,'Hammock anchor must lie along the garage wall');
+  assert.ok(backyard.colliders.some(c=>/trunk/.test(c.name)&&b[0]>=c.minX&&b[0]<=c.maxX&&b[2]>=c.minZ&&b[2]<=c.maxZ),'Far hammock attachment must reach a real tree trunk');
+  assert.ok(!backyard.colliders.some(c=>c.itemId===hammock.id&&/post/i.test(c.name)),'Obsolete hammock post collision remains');
+});
+
+check('photo-based bicycle, horse and carriage stand on the ground clear of cars and building walls',()=>{
+  assert.equal(photoProps.items.length,3);
+  for(const item of photoProps.items){
+    const {min,max}=item.geometryBounds,floor=item.spatialScope==='street'?site.roadY:site.yardHeight;
+    close(min[1],floor,.035,`${item.name} ground contact`);
+    if(item.spatialScope==='street')assert.ok(min[2]>site.street.z0&&max[2]<site.street.z1,'Bicycle must be parked on the street');
+    else assert.ok(min[0]>site.lot.x0&&max[0]<site.lot.x1&&min[2]>site.lot.z0&&max[2]<site.house.main.z0,'Backyard photo prop left its intended area');
+    for(const vehicle of vehicles.instances){
+      const b=vehicle.collider;
+      assert.ok(max[0]<b.minX||min[0]>b.maxX||max[2]<b.minZ||min[2]>b.maxZ,`${item.name} overlaps a family car`);
+    }
+    for(const b of house.colliders.filter(c=>(c.maxY??0)>floor+1.5)){
+      assert.ok(max[0]<=b.minX||min[0]>=b.maxX||max[2]<=b.minZ||min[2]>=b.maxZ,`${item.name} penetrates a building wall`);
+    }
+  }
+  for(const c of photoProps.colliders)assert.ok(photoProps.items.some(i=>i.id===c.itemId),'Untracked photograph prop collision');
+});
+
+check('the street and backyard routes reach the new photographed objects',()=>{
+  const step=.16,radius=.22,x0=site.lot.x0-.5,x1=site.lot.x1+.5,z0=site.lot.z0+.10,z1=site.street.z1-.4;
+  const nx=Math.floor((x1-x0)/step)+1,nz=Math.floor((z1-z0)/step)+1,valid=new Uint8Array(nx*nz),seen=new Uint8Array(nx*nz),queue=[];
+  const position=i=>[x0+(i%nx)*step,z0+Math.floor(i/nx)*step];
+  for(let i=0;i<valid.length;i++){
+    const [x,z]=position(i),floor=surfaceHeight(x,z);
+    valid[i]=!colliders.some(c=>c.enabled!==false&&(c.maxY??Infinity)>floor+.06&&(c.minY??-Infinity)<floor+1.85&&x>c.minX-radius&&x<c.maxX+radius&&z>c.minZ-radius&&z<c.maxZ+radius);
+  }
+  const seed=Math.round((12-z0)/step)*nx+Math.round((.8-x0)/step);assert.ok(valid[seed],'Front walk approach is blocked');seen[seed]=1;queue.push(seed);
+  for(let head=0;head<queue.length;head++){
+    const i=queue[head],x=i%nx,z=Math.floor(i/nx),next=[];
+    if(x)next.push(i-1);if(x<nx-1)next.push(i+1);if(z)next.push(i-nx);if(z<nz-1)next.push(i+nx);
+    for(const n of next)if(valid[n]&&!seen[n]){seen[n]=1;queue.push(n);}
+  }
+  const targets=[...photoProps.items,...backyard.items.filter(i=>['backyard-pool','backyard-hammock','backyard-child-swing'].includes(i.id)||i.spatialScope==='rear-wall-planter')];
+  for(const item of targets){
+    const {min,max}=item.geometryBounds;
+    assert.ok(queue.some(i=>{const [x,z]=position(i);return Math.hypot(Math.max(min[0]-x,0,x-max[0]),Math.max(min[2]-z,0,z-max[2]))<.75;}),`${item.name} has no reachable walking approach from the street`);
+  }
 });
 
 check('both basketball hoops face the street and the small goal is toy-sized',()=>{

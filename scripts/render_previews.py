@@ -43,6 +43,22 @@ def image_for(info):
         image_cache[file] = bpy.data.images.load(file, check_existing=True)
     return image_cache[file]
 
+def texture_coordinates(nodes, links, info, texture):
+    """Apply the exported Three.js UV matrix, including repeat and offset."""
+    uv=nodes.new('ShaderNodeTexCoord')
+    matrix=info.get('matrix')
+    if matrix is None:
+        sx,sy=info.get('repeat',[1,1]);tx,ty=info.get('offset',[0,0])
+        a=info.get('rotation',0);c,s=math.cos(a),math.sin(a)
+        matrix=[sx*c,-sy*s,0,sx*s,sy*c,0,tx,ty,1]
+    combine=nodes.new('ShaderNodeCombineXYZ')
+    for axis,coefficients,offset in [('X',(matrix[0],matrix[3],0),matrix[6]),('Y',(matrix[1],matrix[4],0),matrix[7])]:
+        dot=nodes.new('ShaderNodeVectorMath');dot.operation='DOT_PRODUCT'
+        links.new(uv.outputs['UV'],dot.inputs[0]);dot.inputs[1].default_value=coefficients
+        add=nodes.new('ShaderNodeMath');add.operation='ADD';add.inputs[1].default_value=offset
+        links.new(dot.outputs['Value'],add.inputs[0]);links.new(add.outputs[0],combine.inputs[axis])
+    links.new(combine.outputs['Vector'],texture.inputs['Vector'])
+
 def material(data):
     mat = bpy.data.materials.new(data['name'] + '_' + str(data['id']))
     mat.use_nodes = True
@@ -63,8 +79,7 @@ def material(data):
     if data.get('map'):
         texture=nodes.new('ShaderNodeTexImage'); texture.image=image_for(data['map']); texture.extension='REPEAT'
         texture.interpolation='Linear'
-        uv=nodes.new('ShaderNodeTexCoord')
-        links.new(uv.outputs['UV'],texture.inputs['Vector'])
+        texture_coordinates(nodes,links,data['map'],texture)
         mix=nodes.new('ShaderNodeMixRGB');mix.blend_type='MULTIPLY';mix.inputs[0].default_value=1
         links.new(albedo,mix.inputs[1]);links.new(texture.outputs['Color'],mix.inputs[2]);albedo=mix.outputs[0]
         if data['transparent']:
@@ -73,7 +88,8 @@ def material(data):
     if data.get('bumpMap') and data.get('bumpScale'):
         height=texture
         if height is None or data['bumpMap']['file'] != data.get('map',{}).get('file'):
-            height=nodes.new('ShaderNodeTexImage');height.image=image_for(data['bumpMap'])
+            height=nodes.new('ShaderNodeTexImage');height.image=image_for(data['bumpMap']);height.extension='REPEAT'
+            texture_coordinates(nodes,links,data['bumpMap'],height)
         bump=nodes.new('ShaderNodeBump');bump.inputs['Strength'].default_value=0.35;bump.inputs['Distance'].default_value=data['bumpScale']
         links.new(height.outputs['Color'],bump.inputs['Height']);links.new(bump.outputs['Normal'],bsdf.inputs['Normal'])
     if data['transparent'] and not texture:
@@ -157,6 +173,11 @@ views={
     'garage-interior':{'position':(-8.8,1.86,-22.2),'target':(-6.8,1.20,-27.2),'lens':28},
     'garage-cutaway':{'position':(-17,12,-13),'target':(-7.85,.9,-25.0),'lens':45},
     'cable-car':{'position':(12.7,4.7,-18.7),'target':(6.2,2.2,-23.8),'lens':42},
+    'backyard-photo':{'position':(13,11,-32),'target':(-2,1,-20),'lens':38},
+    'hammock-photo':{'position':(2.8,2.6,-25.7),'target':(-2.75,1.1,-22.0),'lens':42},
+    'pool-photo':{'position':(4.4,1.6,-29.0),'target':(1.55,.26,-26.35),'lens':40},
+    'spring-horse':{'position':(2.0,1.7,-19.5),'target':(-.45,.65,-16.65),'lens':48},
+    'red-bicycle':{'position':(-3.4,1.5,18.5),'target':(-.6,.60,15.4),'lens':48},
     'plan':{'position':(-1.5,80,-4.7),'target':(-1.5,0,-4.7),'ortho':56},
     'interior':{'position':(18,24,17),'target':(0,.4,-8.8),'lens':50},
     'rooms':{'position':(0,75,-8.8),'target':(0,0,-8.8),'ortho':19.5},
@@ -178,6 +199,21 @@ views={
 }
 python=os.environ.get('CODEX_PRIMARY_RUNTIME_PYTHON','python3')
 results=[]
+prior={}
+try:
+    previous=json.loads((out/'provenance.json').read_text())
+    for entry in previous.get('renders',[]):
+        entry.setdefault('sourceHashes',previous.get('sourceHashes',{}))
+        prior[entry['view']]=entry
+except (FileNotFoundError,ValueError):
+    pass
+
+def save_provenance():
+    # Checkpoint every finished image so a long render job can resume without
+    # losing its completed views. Per-view hashes preserve their exact source.
+    all_results=[prior[name] for name in views if name in prior]
+    (out/'provenance.json').write_text(json.dumps({'sourceHashes':source['sourceHashes'],'renderer':'Blender '+bpy.app.version_string+' / Cycles CPU','note':'Actual exported project geometry and procedural texture maps. Each render records its own source hashes. Lighting and tone mapping are an offline approximation of the interactive renderer.','renders':all_results},indent=2))
+
 for name in args.views.split(','):
     name=name.strip();v=views[name]
     camera.location=xyz(v['position'])
@@ -192,16 +228,7 @@ for name in args.views.split(','):
     webp=out/(name+'.webp')
     subprocess.run([python,'-c','from PIL import Image;import sys;Image.open(sys.argv[1]).save(sys.argv[2],"WEBP",quality=94,method=6)',str(png),str(webp)],check=True)
     item={'view':name,'path':str(webp),'seconds':round(time.time()-start,2),'bytes':webp.stat().st_size,
-          'sceneMode':source.get('sceneMode','exterior'),'includeLabels':source.get('includeLabels',False)}
+          'sceneMode':source.get('sceneMode','exterior'),'includeLabels':source.get('includeLabels',False),'sourceHashes':source['sourceHashes']}
+    prior[name]=item;save_provenance()
     results.append(item);print('PREVIEW_READY '+json.dumps(item),flush=True)
-prior={}
-try:
-    previous=json.loads((out/'provenance.json').read_text())
-    if previous.get('sourceHashes')==source['sourceHashes']:
-        prior={item['view']:item for item in previous.get('renders',[])}
-except (FileNotFoundError,ValueError):
-    pass
-prior.update({item['view']:item for item in results})
-all_results=[prior[name] for name in views if name in prior]
-(out/'provenance.json').write_text(json.dumps({'sourceHashes':source['sourceHashes'],'renderer':'Blender '+bpy.app.version_string+' / Cycles CPU','note':'Actual exported project geometry and procedural texture maps. Lighting and tone mapping are an offline approximation of the interactive renderer.','renders':all_results},indent=2))
 print('PREVIEWS_COMPLETE '+json.dumps(results),flush=True)

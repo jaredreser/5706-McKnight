@@ -8,6 +8,7 @@ import {buildInterior} from './interior.js';
 import {buildVehicles} from './vehicles.js';
 import {buildFurnishings,findRoomWalkPoint,furnishingRoomSummaries} from './furnishings.js';
 import {buildBackyardMemories} from './backyard-memories.js';
+import {buildPhotoProps} from './photo-props.js';
 import {createDrivingController} from './driving.js';
 import {createGameInput} from './game-input.js';
 import {createCompass} from './compass.js';
@@ -66,8 +67,9 @@ const interior=buildInterior(THREE,site,floorPlan);
 const vehicles=buildVehicles(THREE,site);
 const furnishings=buildFurnishings(THREE,site,floorPlan);
 const backyard=buildBackyardMemories(THREE,site);
-scene.add(grounds.group,house.group,interior.group,vehicles.group,furnishings.group,backyard.group);
-const colliders=[...house.colliders,...grounds.colliders,...interior.colliders,...vehicles.colliders,...furnishings.colliders,...backyard.colliders];
+const photoProps=buildPhotoProps(THREE,site);
+scene.add(grounds.group,house.group,interior.group,vehicles.group,furnishings.group,backyard.group,photoProps.group);
+const colliders=[...house.colliders,...grounds.colliders,...interior.colliders,...vehicles.colliders,...furnishings.colliders,...backyard.colliders,...photoProps.colliders];
 const driving=createDrivingController({THREE,site,vehicles,colliders,surfaceHeight});
 const input=createGameInput();
 scene.add(new THREE.AmbientLight(0xfff1de,.20));
@@ -316,4 +318,4 @@ const initialView=new URL(location.href).searchParams.get('view');
 chooseView(['rooms','cutaway','front','yard','walk','plan'].includes(initialView)?initialView:'aerial');requestAnimationFrame(animate);
 
 // Small read-only inspection surface for verifying the geometry and running view checks.
-window.mcknight={site,calibration,floorPlan,scene,renderer,house,interior,vehicles,furnishings,backyard,driving,get camera(){return camera;},get view(){return view;},get player(){return {x:walkPos.x,z:walkPos.z,yaw:walkYaw};},chooseView,get statistics(){return{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries};}};
+window.mcknight={site,calibration,floorPlan,scene,renderer,house,interior,vehicles,furnishings,backyard,photoProps,driving,get camera(){return camera;},get view(){return view;},get player(){return {x:walkPos.x,z:walkPos.z,yaw:walkYaw};},chooseView,get statistics(){return{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries};}};

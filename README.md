@@ -34,9 +34,19 @@ Space or the touch action button switches the TV and computer on and off when ne
 
 ### Backyard memories
 
-The yard includes the remembered round pool, wooden fort, slide, two swings, tire swing and tree, canvas hammock, corner garden, patio table and chairs, and a basketball. Jared's correction replaces the cable-car seat with a yellow triangular hanging frame and two hand grips. Its cable reaches a tree whose trunk stands beyond the east fence in the neighbor's yard. The small basketball goal is a low plastic toy facing the street; the large goal is fixed to the center of the garage and also faces the street. Small red glass fragments lie behind the garage, inside the rear fence.
+The yard includes the remembered round pool, wooden fort, slide, two swings, tire swing and tree, rope-net hammock, corner garden, patio table and chairs, and a basketball. Jared's correction replaces the cable-car seat with a yellow triangular hanging frame and two hand grips. Its cable reaches a tree whose trunk stands beyond the east fence in the neighbor's yard. The small basketball goal is a low plastic toy facing the street; the large goal is fixed to the center of the garage and also faces the street. Small red glass fragments lie behind the garage, inside the rear fence.
 
-The 3.0 m pool diameter, 1.30 m fort platform height, toy-hoop dimensions and exact accessory designs are initial interpretations, not measured historical dimensions. These are static props for this pass; elevated climbing and swing/cable-car ride physics are not implemented. Trunks and solid equipment block movement, while tree crowns do not form invisible barriers.
+The family photographs refine the pool to a white inflatable paddling pool about 1.80 m in diameter and 0.20 m high, with shallow pale-blue water and small aquatic illustrations. The hammock is an open rope net with wooden spreaders, suspended from the garage wall and the nearby tree. The pool dimensions, 1.30 m fort platform height, toy-hoop dimensions and exact accessory sizes remain estimates. These are static props for this pass; elevated climbing and swing/cable-car ride physics are not implemented. Trunks and solid equipment block movement, while tree crowns do not form invisible barriers.
+
+### Exterior details from the family photographs
+
+Six early family photographs now inform the warmer brick, brown roof shingles, creamy fascia and gutters, narrow metal rear-window frames, and broad cream garage siding with fine vertical grain. The rear boundary has reddish horizontal woven boards matching the hammock photograph. Side fences retain their earlier vertical-board interpretation. The aerial calibration, building footprints and interior layout stay fixed; the photographs refine appearance and object construction without supplying survey measurements. Photo aging and warm color casts make exact paint and stain colors uncertain.
+
+The red child's bicycle stands on the street with silver handlebars, a red front shield, spokes, pedals and a kickstand. The separate white spring-mounted horse and dark navy/cream baby carriage reproduce their photographed silhouettes and small hardware. Their backyard positions are inferred within the remembered layout. A little hanging child swing, pale blue/cream patio-chair webbing, a planter on a slender stand and a terracotta pot with a red flower add details visible in the backyard photographs. Family members and the source photographs are not included as public scene assets.
+
+[Photo interpretation notes](docs/EXTERIOR_PHOTOS.md) · [Bicycle, spring horse and carriage](docs/PHOTO_PROPS.md)
+
+[Rope hammock and carriage](dist/previews/hammock-photo.webp) · [Small inflatable pool](dist/previews/pool-photo.webp) · [Spring horse](dist/previews/spring-horse.webp) · [Red bicycle](dist/previews/red-bicycle.webp)
 
 ### Open garage
 
@@ -44,7 +54,7 @@ Both garage doors are raised on overhead tracks. The garage now has a hollow int
 
 The garage preserves its calibrated exterior and roof. Interior objects have collision bounds, while both bay entrances and the central aisle remain accessible. [Garage notes](docs/GARAGE.md) record the placement decisions. The extra northern opening beside the family TV, bookcase and linen closet is now closed by a continuous wall; the intended family-room entry and kitchen passage remain.
 
-[Open garage](dist/previews/garage-open.webp) · [Garage contents with roof hidden](dist/previews/garage-cutaway.webp) · [Yellow cable handle](dist/previews/cable-car.webp)
+Earlier garage-detail views, before the historical exterior-finish pass: [open garage](dist/previews/garage-open.webp) · [garage contents with roof hidden](dist/previews/garage-cutaway.webp) · [yellow cable handle](dist/previews/cable-car.webp). Their layouts remain in the current model.
 
 ### Explore
 
@@ -67,9 +77,7 @@ The interactive walkthrough requires WebGL. Rendered views of the same model are
 
 [Furnished plan](dist/previews/furnished-plan.svg) · [Furnishing notes](docs/INTERIOR_FURNISHINGS.md) · [Backyard notes](docs/BACKYARD_MEMORIES.md) · [Room dimensions](dist/previews/interior-plan.svg) · [Interior layout notes](docs/INTERIOR_LAYOUT.md) · [Vehicle references](docs/VEHICLES.md)
 
-![The remembered interior](dist/previews/interior.webp)
-
-![Backyard memories from the layout drawing](dist/previews/backyard.webp)
+![Backyard details refined from the family photographs](dist/previews/backyard-photo.webp)
 
 The rendered previews use the actual scene geometry and original procedural textures. Their offline lighting is an approximation of the interactive renderer.
 
@@ -116,6 +124,7 @@ node scripts/verify_app_dom.mjs
 | `dist/js/tables-storage.js` | Tables, chairs, buffets, desk, drawers, and shelves |
 | `dist/js/remembered-interior.js` | Beds, seating, TV, office equipment, comics, uniform, and power interactions |
 | `dist/js/backyard-memories.js` | Pool, trees, fort, slide, swings, hammock, cable car, garden, patio furniture, and hoops |
+| `dist/js/photo-props.js` | Photo-based red child's bicycle, white spring horse and navy/cream baby carriage |
 | `dist/js/vehicles.js` | Starting placements and mutable vehicle collision bounds |
 | `dist/js/driving.js` | Vehicle movement, collision, safe entry/exit, and chase-camera placement |
 | `dist/js/game-input.js` | Shared keyboard/touch intent and forward tap-then-hold boost |
@@ -137,7 +146,7 @@ The supplied photographs remain reference material. The scene's geometry and tex
 
 ## Verification
 
-The geometry checks cover the original exterior invariants, room floors and doorways, the corrected family-window/utility-door arrangement, starting vehicles, furnishing bounds, power-interaction state, backyard placement, and visibility/collision agreement. They also verify the closed family-room bypass, street-facing hoops, the neighbor-yard tree exception, and walkable open garage bays with approaches to their contents. A 5 cm navigation grid using the actual collision boxes and a 22 cm avatar radius reaches clear entry positions in all 17 rooms, closets, and halls, plus an approach to all 53 solid interior furnishings. There are 61 interior assemblies, 18 backyard objects, and six garage assemblies. Passage widths include the partition thickness.
+The 27 geometry checks cover the original exterior invariants, room floors and doorways, the corrected family-window/utility-door arrangement, starting vehicles, furnishing bounds, power-interaction state, backyard placement, and visibility/collision agreement. They also verify the closed family-room bypass, street-facing hoops, the neighbor-yard tree exception, and walkable open garage bays with approaches to their contents. The photo pass adds checks for the reduced pool footprint, garage-to-tree hammock attachment, grounded photo props and walking approaches from the street. A 5 cm interior navigation grid using the actual collision boxes and a 22 cm avatar radius reaches clear entry positions in all 17 rooms, closets, and halls, plus an approach to all 53 solid interior furnishings. There are 61 interior assemblies, six garage assemblies, 21 backyard objects and three photo-based props. Passage widths include the partition thickness.
 
 The 17 deterministic driving checks include all three cars, right/left and reverse steering, braking, boost limits, rotated collision, thin-wall tunneling, moving shared bounds, entry through walls, safe rotated exits, blocked exits, world bounds, pause/release, the Volvo driving out of the actual driveway and entering both open garage bays, and the Jeep stopping at the pool. Eight input checks cover turning intent, keyboard aliases and autorepeat, tap timing, touch boost, release and blur resets, and one Space action per press. The app integration harness executes the actual app logic with minimal DOM and renderer mocks; it checks initialization, keyboard/touch event wiring, interaction reachability, pause/room navigation, the speed button's keyboard focus behavior, and compass direction across camera modes. It does not establish browser layout or graphics rendering.
 
@@ -146,6 +155,8 @@ Model renders provide visual checks of the same scene geometry. The available cl
 Regenerate the room drawing with `node scripts/create_floorplan.mjs` and the furnished drawing and inventory with `node scripts/create_furnishing_plan.mjs`. To render the actual interior offline, run `node scripts/export_preview_scene.mjs --interior --output /tmp/mcknight-interior-preview/scene.json`, then the Blender script with `--views interior,rooms`. For the backyard, export without `--interior` and render with `--views backyard`. For vehicle close-ups, export with `--vehicles-only` and render `--views mustang-detail,mustang-rear,volvo-detail,volvo-rear,jeep-detail,jeep-rear`. These previews use the project's authored mesh data.
 
 Garage review views are `garage-open` and `garage-interior` on the normal scene, or `garage-cutaway` with an export using `--garage` to remove only the garage roof and ceiling for inspection.
+
+Photo-review views on the normal exterior export are `backyard-photo`, `hammock-photo`, `pool-photo`, `spring-horse` and `red-bicycle`.
 
 ## Next passes
 

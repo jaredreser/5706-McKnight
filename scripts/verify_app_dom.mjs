@@ -177,7 +177,8 @@ try{
   assert.equal(parkedCar.group.userData.parked,true);assert(parkedCar.group.position.equals(parkedPosition));
 
   const {surfaceHeight}=await import(pathToFileURL(path.join(dist,'js/site.js')).href);
-  const solid=[...model.house.colliders,...model.interior.colliders,...model.vehicles.colliders,...model.furnishings.colliders,...model.backyard.colliders];
+  assert.equal(model.photoProps.items.length,3,'Photo-based bike, horse and pram are integrated into the actual app');
+  const solid=[...model.house.colliders,...model.interior.colliders,...model.vehicles.colliders,...model.furnishings.colliders,...model.backyard.colliders,...model.photoProps.colliders];
   const blocked=(x,z)=>{
     const floor=surfaceHeight(x,z);
     return solid.some(c=>c.enabled!==false&&(c.maxY??Infinity)>floor+.06&&(c.minY??-Infinity)<floor+1.85&&x>c.minX-.22&&x<c.maxX+.22&&z>c.minZ-.22&&z<c.maxZ+.22);

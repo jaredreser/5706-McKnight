@@ -14,6 +14,7 @@ import {floorPlan} from '../dist/js/floorplan.js';
 import {buildVehicles} from '../dist/js/vehicles.js';
 import {buildFurnishings} from '../dist/js/furnishings.js';
 import {buildBackyardMemories} from '../dist/js/backyard-memories.js';
+import {buildPhotoProps} from '../dist/js/photo-props.js';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const arg=(flag,fallback)=>{const i=process.argv.indexOf(flag);return i<0?fallback:process.argv[i+1];};
@@ -37,6 +38,7 @@ const interior=buildInterior(THREE,site,floorPlan);
 const vehicles=buildVehicles(THREE,site);
 const furnishings=buildFurnishings(THREE,site,floorPlan);
 const backyard=buildBackyardMemories(THREE,site);
+const photoProps=buildPhotoProps(THREE,site);
 if(garageView&&house.garage?.roofGroup)house.garage.roofGroup.visible=false;
 if(interiorView){
   house.roofGroup.visible=false;house.ceilingGroup.visible=false;
@@ -54,15 +56,15 @@ if(vehiclesOnly){
   // The Volvo's driveway is 171 mm above the street in the real scene.
   const plinth=new THREE.Mesh(new THREE.BoxGeometry(6,.171,8),new THREE.MeshStandardMaterial({color:0xb9b7aa,roughness:.88}));
   plinth.name='Driveway-height vehicle review floor';plinth.position.set(-10.065,.171/2,-6.25);plinth.receiveShadow=true;group.add(plinth);
-}else group.add(house.group,grounds.group,interior.group,vehicles.group,furnishings.group,backyard.group);
+}else group.add(house.group,grounds.group,interior.group,vehicles.group,furnishings.group,backyard.group,photoProps.group);
 group.updateMatrixWorld(true);
 const payload={
   format:'three-mesh-preview-v1',
   description:'Exact current house, grounds, interior, and family-vehicle geometry, transforms, UVs, instance colors, and original procedural textures. Three Y-up converted to Blender Z-up at import.',
   sceneMode:vehiclesOnly?'vehicle-details':garageView?'garage-cutaway':interiorView?'interior-cutaway':'exterior',includeLabels,
-  calibration,site,floorPlan,furnishings:furnishings.items,backyard:backyard.items,garage:house.garage?.items||[],materials:[],meshes:[],lines:[],sourceHashes:{},
+  calibration,site,floorPlan,furnishings:furnishings.items,backyard:backyard.items,photoProps:photoProps.items,garage:house.garage?.items||[],materials:[],meshes:[],lines:[],sourceHashes:{},
 };
-for(const name of ['site.js','house.js','garage-contents.js','grounds.js','materials.js','floorplan.js','interior.js','vehicles.js','period-cars.js','vehicle-kit.js','mustang-ii.js','volvo-240.js','army-jeep.js','furnishings.js','furnishing-kit.js','bathroom-fixtures.js','kitchen-utility.js','tables-storage.js','remembered-interior.js','backyard-memories.js']) {
+for(const name of ['site.js','house.js','garage-contents.js','grounds.js','materials.js','floorplan.js','interior.js','vehicles.js','period-cars.js','vehicle-kit.js','mustang-ii.js','volvo-240.js','army-jeep.js','furnishings.js','furnishing-kit.js','bathroom-fixtures.js','kitchen-utility.js','tables-storage.js','remembered-interior.js','backyard-memories.js','photo-props.js']) {
   const data=await fs.readFile(path.join(root,'dist/js',name));payload.sourceHashes[name]=createHash('sha256').update(data).digest('hex');
 }
 const materialIds=new Map(),textureIds=new Map();
@@ -73,7 +75,8 @@ async function textureInfo(texture) {
   const image=texture.image;
   if(!image?.toBuffer)return null;
   await fs.writeFile(file,image.toBuffer('image/png'));
-  const item={file,repeat:texture.repeat.toArray(),offset:texture.offset.toArray(),rotation:texture.rotation,flipY:texture.flipY,colorSpace:texture.colorSpace};
+  if(texture.matrixAutoUpdate)texture.updateMatrix();
+  const item={file,repeat:texture.repeat.toArray(),offset:texture.offset.toArray(),rotation:texture.rotation,matrix:texture.matrix.toArray(),flipY:texture.flipY,colorSpace:texture.colorSpace};
   textureIds.set(texture.uuid,item);return item;
 }
 async function materialInfo(mat) {

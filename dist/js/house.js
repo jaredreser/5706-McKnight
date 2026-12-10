@@ -8,16 +8,18 @@ export function buildHouse(THREE, site, mats) {
   const work = new THREE.Group();
   work.name = 'home';
   const colliders = [];
+  const convexWallCorners = new Set();
+  const cornerKey=(x,z)=>`${x.toFixed(6)},${z.toFixed(6)}`;
   let category = 'shell';
   const h = site.house;
   const g = site.garage;
   let garageInfo=null;
   const fallback = (color, roughness = 0.85) => new THREE.MeshStandardMaterial({color, roughness});
   const m = {
-    roof: mats.roof || fallback(0x7b8180),
-    brick: mats.brick || fallback(0xb38c70),
-    trim: mats.trim || fallback(0xe7e7d4),
-    siding: mats.siding || mats.trim || fallback(0xe7e6d7),
+    roof: mats.roof || fallback(0x987356),
+    brick: mats.brick || fallback(0xb38162),
+    trim: mats.trim || fallback(0xe9e1cd),
+    siding: mats.siding || mats.trim || fallback(0xe2dac4),
     glass: mats.glass || new THREE.MeshStandardMaterial({color:0x637876, roughness:0.22, metalness:0.25}),
     dark: mats.dark || fallback(0x263232),
     concrete: mats.concrete || fallback(0xa6a398),
@@ -37,6 +39,14 @@ export function buildHouse(THREE, site, mats) {
   windowGlass.transparent = true;
   windowGlass.opacity = 0.42;
   windowGlass.depthWrite = false;
+  const rearWindowFrame = new THREE.MeshStandardMaterial({color:0x686754,roughness:.50,metalness:.58});
+  rearWindowFrame.name='Photographed rear window aged metal';
+  const rearWindowGlass = windowGlass.clone();
+  rearWindowGlass.color.setHex(0x65716a);rearWindowGlass.opacity=.36;
+  rearWindowGlass.name='Rear window muted glass';
+  const rearScreen = new THREE.MeshStandardMaterial({color:0x464d40,roughness:1,transparent:true,opacity:.14,depthWrite:false,side:THREE.DoubleSide});
+  rearScreen.name='Rear window light insect screen';
+  const rearWindowStyle={metal:true,frame:rearWindowFrame,glass:rearWindowGlass,sill:m.concrete,screen:rearScreen};
 
   function addMesh(name, geometry, material, parent = work, shadow = true) {
     const mesh = new THREE.Mesh(geometry, material);
@@ -52,12 +62,15 @@ export function buildHouse(THREE, site, mats) {
     const p = geometry.attributes.position;
     const n = geometry.attributes.normal;
     const uv = geometry.attributes.uv;
-    // World-scale UVs keep brick courses the same size on every wall.
+    // World-scale UVs keep every brick course and siding lap the same size.
+    // Exterior finish pieces share a world-space origin so courses continue
+    // past piers, window heads and window sills without resetting vertically.
+    const aligned=material===m.brick||material===m.siding;
     for (let i = 0; i < p.count; i++) {
       const nx = Math.abs(n.getX(i)), ny = Math.abs(n.getY(i));
-      if (nx > 0.5) uv.setXY(i, p.getZ(i) + d / 2, p.getY(i) + ht / 2);
-      else if (ny > 0.5) uv.setXY(i, p.getX(i) + w / 2, p.getZ(i) + d / 2);
-      else uv.setXY(i, p.getX(i) + w / 2, p.getY(i) + ht / 2);
+      if (nx > 0.5) uv.setXY(i, p.getZ(i)+(aligned?z:d/2),p.getY(i)+(aligned?y:ht/2));
+      else if (ny > 0.5) uv.setXY(i,p.getX(i)+(aligned?x:w/2),p.getZ(i)+(aligned?z:d/2));
+      else uv.setXY(i,p.getX(i)+(aligned?x:w/2),p.getY(i)+(aligned?y:ht/2));
     }
     const mesh = addMesh(name, geometry, material, parent, shadow);
     mesh.position.set(x, y, z);
@@ -77,6 +90,32 @@ export function buildHouse(THREE, site, mats) {
     geo.computeVertexNormals();
     return addMesh(name, geo, material, parent);
   }
+  function omitBoxFaces(mesh,directions){
+    if(!directions.length)return mesh;
+    const geometry=mesh.geometry,index=geometry.index,normal=geometry.attributes.normal,kept=[];
+    for(let i=0;i<index.count;i+=3){
+      const vertex=index.getX(i),nx=normal.getX(vertex),ny=normal.getY(vertex),nz=normal.getZ(vertex);
+      const direction=Math.abs(nx)>.5?(nx>0?'+x':'-x'):Math.abs(ny)>.5?(ny>0?'+y':'-y'):(nz>0?'+z':'-z');
+      if(!directions.includes(direction))kept.push(index.getX(i),index.getX(i+1),index.getX(i+2));
+    }
+    geometry.setIndex(kept);
+    return mesh;
+  }
+  function roofFace(name,points){
+    // The first two vertices form this slope's level eave. U runs along it;
+    // V measures the true perpendicular distance up the slope in metres.
+    // Keeping that basis local to each face prevents side-hip shingles from
+    // turning into vertical strips under a world-X/Z texture projection.
+    const origin=new THREE.Vector3(...points[0]);
+    const along=new THREE.Vector3(...points[1]).sub(origin).normalize();
+    const rise=new THREE.Vector3(...points[2]).sub(origin);
+    rise.addScaledVector(along,-rise.dot(along)).normalize();
+    const uvs=points.map(point=>{
+      const offset=new THREE.Vector3(...point).sub(origin);
+      return [offset.dot(along),offset.dot(rise)];
+    });
+    return face(name,points,m.roof,work,uvs);
+  }
   function beam(name, a, b, width, depth, material, parent = work) {
     const start = new THREE.Vector3(...a), end = new THREE.Vector3(...b);
     const delta = end.clone().sub(start);
@@ -93,12 +132,16 @@ export function buildHouse(THREE, site, mats) {
     mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), delta.normalize());
     return mesh;
   }
-  function volume(name, bounds, base, top, material) {
+  function bentPipe(name,points,radius,material,parent=work){
+    const path=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)),false,'centripetal');
+    return addMesh(name,new THREE.TubeGeometry(path,32,radius,8,false),material,parent);
+  }
+  function volume(name, bounds, base, top, material,omitFaces=[]) {
     const {x0,x1,z0,z1} = bounds;
-    box(name, (x0+x1)/2, (base+top)/2, (z0+z1)/2, x1-x0, top-base, z1-z0, material);
+    omitBoxFaces(box(name, (x0+x1)/2, (base+top)/2, (z0+z1)/2, x1-x0, top-base, z1-z0, material),omitFaces);
     colliders.push({name, minX:x0, maxX:x1, minZ:z0, maxZ:z1, minY:base, maxY:top});
   }
-  function windowUnit(name, x, bottom, z, width, height, rotation = 0, sections = 2, rails = 2) {
+  function windowUnit(name, x, bottom, z, width, height, rotation = 0, sections = 2, rails = 2,style={}) {
     const frame = new THREE.Group();
     frame.name = name;
     frame.position.set(x,bottom,z);
@@ -107,15 +150,24 @@ export function buildHouse(THREE, site, mats) {
     // A real aperture and four reveal surfaces replace the old opaque backing.
     for (const xx of [-width/2,width/2]) box(name+' inner reveal',xx,height/2,-0.09,0.035,height,0.23,insideWall,frame,false);
     for (const yy of [0,height]) box(name+' inner reveal',0,yy,-0.09,width,0.035,0.23,insideWall,frame,false);
-    box(name+' glazing',0,height/2,0.048,width,height,0.015,windowGlass,frame,false);
-    for (const edgeX of [-width/2,width/2]) box(name+' jamb',edgeX,height/2,0.085,0.065,height+0.14,0.085,m.trim,frame);
-    for (const edgeY of [0,height]) box(name+' rail',0,edgeY,0.085,width+0.14,0.07,0.085,m.trim,frame);
-    box(name+' sill',0,-0.045,0.12,width+0.21,0.065,0.20,m.trim,frame);
-    for (let i=1;i<sections;i++) box(name+' sash',-width/2+width*i/sections,height/2,0.10,0.045,height,0.055,m.trim,frame);
-    for (let i=1;i<rails;i++) box(name+' horizontal muntin',0,height*i/rails,0.107,width,0.025,0.036,m.trim,frame);
-    for (let i=0;i<sections;i++) {
+    const frameMat=style.frame||m.trim,edgeWidth=style.metal ? .036 : .065,barWidth=style.metal ? .018 : .025;
+    const frameExtra=style.metal ? edgeWidth*2 : .14,frameDepth=style.metal ? .065 : .085;
+    box(name+' glazing',0,height/2,0.048,width,height,0.015,style.glass||windowGlass,frame,false);
+    for (const edgeX of [-width/2,width/2]) box(name+' jamb',edgeX,height/2,0.085,edgeWidth,height+frameExtra,frameDepth,frameMat,frame);
+    for (const edgeY of [0,height]) box(name+' rail',0,edgeY,0.085,width+frameExtra,style.metal ? edgeWidth : .07,frameDepth,frameMat,frame);
+    box(name+' sill',0,-0.045,0.12,width+0.21,0.065,0.20,style.sill||m.trim,frame);
+    for (let i=1;i<sections;i++) box(name+' sash',-width/2+width*i/sections,height/2,0.10,style.metal ? .031 : .045,height,0.055,frameMat,frame);
+    for (let i=1;i<rails;i++) box(name+' horizontal muntin',0,height*i/rails,0.107,width,barWidth,0.036,frameMat,frame);
+    if(!style.metal)for (let i=0;i<sections;i++) {
       const left = -width/2+width*i/sections;
-      box(name+' fine vertical muntin',left+width/sections/2,height/2,0.108,0.021,height,0.03,m.trim,frame);
+      box(name+' fine vertical muntin',left+width/sections/2,height/2,0.108,0.021,height,0.03,frameMat,frame);
+    }
+    if(style.screen){
+      box(name+' insect screen',0,height*.25,.067,width-.05,height*.5-.035,.004,style.screen,frame,false);
+      for(let i=0;i<sections;i++){
+        const center=-width/2+width*(i+.5)/sections;
+        box(name+' small sash latch',center,height*.5+.035,.125,.045,.018,.022,frameMat,frame,false);
+      }
     }
     return frame;
   }
@@ -134,8 +186,14 @@ export function buildHouse(THREE, site, mats) {
       const cx=alongX?(start+end)/2:fixed+nx*thickness/2;
       const cz=alongX?fixed+nz*thickness/2:(start+end)/2;
       const sx=alongX?end-start:thickness, sz=alongX?thickness:end-start;
-      box(name+' '+label,cx,(y0+y1)/2,cz,sx,y1-y0,sz,m.brick);
-      box(name+' interior finish '+label,cx+nx*(thickness/2+0.003),(y0+y1)/2,cz+nz*(thickness/2+0.003),alongX?sx:0.012,y1-y0,alongX?0.012:sz,insideWall);
+      const omitFaces=[];
+      if(Math.abs(start-low)<.001&&convexWallCorners.has(cornerKey(alongX?low:fixed,alongX?fixed:low)))omitFaces.push(alongX?'-x':'-z');
+      if(Math.abs(end-high)<.001&&convexWallCorners.has(cornerKey(alongX?high:fixed,alongX?fixed:high)))omitFaces.push(alongX?'+x':'+z');
+      // At a convex corner the next wall's long outer face already closes this
+      // end. Rendering both surfaces at the same plane creates a black seam.
+      // Trim only those redundant render faces; collision bounds stay intact.
+      omitBoxFaces(box(name+' '+label,cx,(y0+y1)/2,cz,sx,y1-y0,sz,m.brick),omitFaces);
+      omitBoxFaces(box(name+' interior finish '+label,cx+nx*(thickness/2+0.003),(y0+y1)/2,cz+nz*(thickness/2+0.003),alongX?sx:0.012,y1-y0,alongX?0.012:sz,insideWall),omitFaces);
       colliders.push({name:name+' '+label,minX:cx-sx/2,maxX:cx+sx/2,minZ:cz-sz/2,maxZ:cz+sz/2,minY:y0,maxY:y1});
     }
     let cursor=low;
@@ -187,7 +245,11 @@ export function buildHouse(THREE, site, mats) {
     }
     box(name+' front fascia',(x0+x1)/2,eaveY-0.13,z1-0.01,x1-x0,0.21,0.11,m.trim);
     for (const [a,b] of rearSegments || [[x0,x1]]) {
-      if(b-a>0.025) box(name+' rear fascia',(a+b)/2,eaveY-0.13,z0+0.01,b-a,0.21,0.11,m.trim);
+      if(b-a>0.025){
+        box(name+' rear fascia',(a+b)/2,eaveY-0.13,z0+0.01,b-a,0.21,0.11,m.trim);
+        box(name+' rear soffit',(a+b)/2,eaveY-0.225,z0+.17,b-a,.045,.34,m.trim);
+        pipe(name+' rear gutter',[a,eaveY-.018,z0-.025],[b,eaveY-.018,z0-.025],.047,m.trim);
+      }
     }
     pipe(name+' front gutter',[x0,eaveY-0.01,z1+0.015],[x1,eaveY-0.01,z1+0.015],0.047,m.trim);
     pipe(name+' ridge cap',[x0,ridgeY+0.015,ridgeZ],[x1,ridgeY+0.015,ridgeZ],0.045,m.roof);
@@ -201,10 +263,11 @@ export function buildHouse(THREE, site, mats) {
     else{a=[(x0+x1)/2,ridgeY,z0+w*0.40];b=[(x0+x1)/2,ridgeY,z1-w*0.40];}
     const faces=w>=d?[[pts[1],pts[0],a,b],[pts[2],pts[1],b],[pts[3],pts[2],b,a],[pts[0],pts[3],a]]:
       [[pts[1],pts[0],a],[pts[2],pts[1],a,b],[pts[3],pts[2],b],[pts[0],pts[3],b,a]];
-    for(let i=0;i<faces.length;i++) face(name+' slope '+i,faces[i],m.roof);
+    for(let i=0;i<faces.length;i++) roofFace(name+' slope '+i,faces[i]);
     for(let i=0;i<4;i++){
       const p=pts[i], q=pts[(i+1)%4];
       beam(name+' fascia',[p[0],eaveY-0.10,p[2]],[q[0],eaveY-0.10,q[2]],0.12,0.17,m.trim);
+      pipe(name+' perimeter gutter',[p[0],eaveY-.018,p[2]],[q[0],eaveY-.018,q[2]],.043,m.trim);
     }
     pipe(name+' ridge cap',a,b,0.038,m.roof);
   }
@@ -215,12 +278,17 @@ export function buildHouse(THREE, site, mats) {
     const {x0,x1,z0}=bounds, cx=(x0+x1)/2, half=(x1-x0)/2;
     const top=eaveY+half*pitch, northApex=z0+half, joinZ=mainRearZ+half;
     const a=[cx,top,northApex], b=[cx,top,joinZ];
-    face(name+' north hip',[[x1,eaveY,z0],[x0,eaveY,z0],a],m.roof);
-    face(name+' west slope',[[x0,eaveY,z0],[x0,eaveY,joinZ],b,a],m.roof);
-    face(name+' east slope',[[x1,eaveY,joinZ],[x1,eaveY,z0],a,b],m.roof);
+    roofFace(name+' north hip',[[x1,eaveY,z0],[x0,eaveY,z0],a]);
+    roofFace(name+' west slope',[[x0,eaveY,z0],[x0,eaveY,joinZ],b,a]);
+    roofFace(name+' east slope',[[x1,eaveY,joinZ],[x1,eaveY,z0],a,b]);
     box(name+' north fascia',cx,eaveY-0.10,z0,x1-x0,0.17,0.12,m.trim);
+    box(name+' north soffit',cx,eaveY-.205,z0+.17,x1-x0,.04,.34,m.trim);
+    pipe(name+' north gutter',[x0,eaveY-.018,z0-.024],[x1,eaveY-.018,z0-.024],.047,m.trim);
     for(const x of [x0,x1]) {
       box(name+' side fascia',x,eaveY-0.10,(z0+mainRearZ)/2,0.12,0.17,mainRearZ-z0,m.trim);
+      const inner=x===x0?x+.17:x-.17;
+      box(name+' side soffit',inner,eaveY-.205,(z0+mainRearZ)/2,.34,.04,mainRearZ-z0,m.trim);
+      pipe(name+' side gutter',[x,eaveY-.018,z0],[x,eaveY-.018,mainRearZ],.047,m.trim);
     }
     pipe(name+' ridge cap',a,b,0.038,m.roof);
   }
@@ -242,6 +310,13 @@ export function buildHouse(THREE, site, mats) {
   const familyWindow=h.exteriorOpenings.familyWindow,utilityDoor=h.exteriorOpenings.utilityDoor;
   const windowOpening=(center,width,bottom,height)=>({kind:'window',center,width,bottom,top:bottom+height});
   const doorOpening=(center,width,height)=>({kind:'door',center,width,bottom:porchY,top:porchY+height});
+  const wallPerimeter=[[left,front],[right,front],[right,east?east.z0:rear],
+    ...(east?[[east.x0,east.z0],[east.x0,rear]]:[]),
+    [west?west.x1:left,rear],...(west?[[west.x1,west.z0],[left,west.z0]]:[])];
+  for(let i=0;i<wallPerimeter.length;i++){
+    const a=wallPerimeter[(i+wallPerimeter.length-1)%wallPerimeter.length],b=wallPerimeter[i],c=wallPerimeter[(i+1)%wallPerimeter.length];
+    if((b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0])<-.0001)convexWallCorners.add(cornerKey(...b));
+  }
   exteriorWall('front exterior wall',[left,front],[right,front],[
     windowOpening(left+w*.135,w*.155,windowBottom,windowH),
     windowOpening(left+w*.355,w*.175,windowBottom,windowH),
@@ -362,20 +437,50 @@ export function buildHouse(THREE, site, mats) {
     pipe('front downspout shoe',[px,0.22,main.z1-0.19],[px,0.12,main.z1+0.05],0.035,m.trim);
   }
 
-  // Rear openings are restrained estimates, kept apart from the photo-matched facade.
+  // The family photographs now resolve rear frame color and construction.
+  // Opening positions/sizes retain the approved layout; narrow metal frames,
+  // horizontal bars and shallow concrete sills follow the historical views.
   if(h.westWing){
     const b=h.westWing, xx=(b.x0+b.x1)/2;
-    windowUnit('estimated west rear window',xx,base+0.92,b.z0+inset-0.016,1.20,1.12,Math.PI,2,2);
+    windowUnit('estimated west rear window',xx,base+0.92,b.z0+inset-0.016,1.20,1.12,Math.PI,2,3,rearWindowStyle);
   }
   if(h.eastWing){
     const b=h.eastWing;
-    windowUnit('estimated east rear window',h.eastRearWindowX??(b.x0+b.x1)/2,base+0.76,b.z0+inset-0.016,1.95,1.26,Math.PI,2,2);
-    windowUnit('estimated east side window',b.x1-inset+0.016,base+0.92,(b.z0+main.z0)/2,1.18,1.12,Math.PI/2,2,2);
+    windowUnit('estimated east rear window',h.eastRearWindowX??(b.x0+b.x1)/2,base+0.76,b.z0+inset-0.016,1.95,1.26,Math.PI,2,3,rearWindowStyle);
+    windowUnit('estimated east side window',b.x1-inset+0.016,base+0.92,(b.z0+main.z0)/2,1.18,1.12,Math.PI/2,2,3,rearWindowStyle);
   }
   // Jared's correction: the family room looks into the courtyard through a
   // broad window. The outside doorway belongs to the utility room instead.
   windowUnit('family room picture window',courtX,porchY+familyWindow.sillAboveFloor,rear-.016,
-    familyWindow.width,familyWindow.height,Math.PI,3,1);
+    familyWindow.width,familyWindow.height,Math.PI,3,3,rearWindowStyle);
+
+  // Cream gutters and smooth offset downspouts are prominent in the backyard
+  // photographs. Only fittings are added; the original walls and eaves stay put.
+  for(const [label,wing,px]of [
+    ['west rear',h.westWing,left+.12],['east rear',h.eastWing,right-.12]
+  ]){
+    if(!wing)continue;
+    const edgeZ=wing.z0-.025,wallZ=wing.z0+inset-.055;
+    bentPipe(label+' curved downspout',[
+      [px,eave-.018,edgeZ],[px,eave-.16,edgeZ],[px,eave-.31,wallZ-.06],
+      [px,eave-.42,wallZ],[px,.39,wallZ],[px,.25,wallZ-.08],[px,.20,wallZ-.27]
+    ],.033,m.trim);
+    for(const yy of [.69,1.75])box(label+' downspout wall strap',px,yy,wallZ+.006,.092,.025,.045,m.trim);
+  }
+  if(east){
+    const px=east.x0-.10,edgeZ=main.z0-.025,wallZ=rear-.058;
+    bentPipe('courtyard corner curved downspout',[
+      [px,eave-.018,edgeZ],[px,eave-.15,edgeZ],[px,eave-.30,wallZ-.06],
+      [px,eave-.40,wallZ],[px,.40,wallZ],[px,.25,wallZ-.06],[px,.19,wallZ-.28]
+    ],.033,m.trim);
+    for(const yy of [.69,1.75])box('courtyard downspout wall strap',px,yy,wallZ+.006,.092,.025,.045,m.trim);
+  }
+  const bulbMaterial=new THREE.MeshStandardMaterial({color:0xf0ead7,roughness:.37,emissive:0xffe3b0,emissiveIntensity:.045});
+  const lampX=courtX+familyWindow.width/2+.32,lampY=eave-.34,lampZ=rear-.045;
+  box('photographed courtyard light dark wall plate',lampX,lampY,lampZ,.073,.092,.026,m.dark);
+  pipe('courtyard lamp short arm',[lampX,lampY,lampZ],[lampX,lampY-.025,lampZ-.095],.014,m.dark);
+  const globe=addMesh('courtyard bare globe light',new THREE.SphereGeometry(.052,12,8),bulbMaterial);
+  globe.position.set(lampX,lampY-.084,lampZ-.10);globe.scale.y=1.22;
   const utilityFrame=new THREE.Group();utilityFrame.name='utility exterior doorway';
   utilityFrame.position.set(left-.02,porchY,utilityDoor.z);utilityFrame.rotation.y=-Math.PI/2;work.add(utilityFrame);
   const utilityLeaf=new THREE.Group();utilityLeaf.name='utility exterior door leaf';utilityLeaf.userData.category='utilityDoor';utilityFrame.add(utilityLeaf);
@@ -402,15 +507,29 @@ export function buildHouse(THREE, site, mats) {
     const gb=g.wallY??0.14, ge=g.eaveY??2.75, gr=g.ridgeY??3.95, gi=g.wallInset??0.23;
     const gx0=g.x0+gi,gx1=g.x1-gi,gz0=g.z0+gi,gz1=g.z1-gi;
     const thickness=.18,garageTop=ge-.15;
-    volume('garage west wall',{x0:gx0,x1:gx0+thickness,z0:gz0,z1:gz1},gb,garageTop,m.siding);
-    volume('garage east wall',{x0:gx1-thickness,x1:gx1,z0:gz0,z1:gz1},gb,garageTop,m.siding);
+    volume('garage west wall',{x0:gx0,x1:gx0+thickness,z0:gz0,z1:gz1},gb,garageTop,m.siding,['+z']);
+    volume('garage east wall',{x0:gx1-thickness,x1:gx1,z0:gz0,z1:gz1},gb,garageTop,m.siding,['+z']);
     volume('garage rear wall',{x0:gx0+thickness,x1:gx1-thickness,z0:gz0,z1:gz0+thickness},gb,garageTop,m.siding);
+    // The close hammock photograph shows broad lapped siding with tiny lower
+    // projections. These narrow edges cast real grazing shadows at the same
+    // 250 mm spacing as the procedural siding texture.
+    for(let yy=Math.ceil(gb/.25)*.25;yy<garageTop-.03;yy+=.25){
+      box('garage west siding lap edge',gx0-.008,yy,(gz0+gz1)/2,.018,.012,gz1-gz0,m.siding);
+      box('garage east siding lap edge',gx1+.008,yy,(gz0+gz1)/2,.018,.012,gz1-gz0,m.siding);
+      box('garage rear siding lap edge',(gx0+gx1)/2,yy,gz0-.008,gx1-gx0,.012,.018,m.siding);
+    }
+    for(const xx of [gx0,gx1])for(const zz of [gz0,gz1]){
+      box('garage cream corner board side',xx+(xx===gx0?-.014:.014),(gb+garageTop)/2,zz+(zz===gz0?.035:-.035),.032,garageTop-gb,.09,m.trim);
+      box('garage cream corner board end',xx+(xx===gx0?.035:-.035),(gb+garageTop)/2,zz+(zz===gz0?-.014:.014),.09,garageTop-gb,.032,m.trim);
+    }
     box('garage west interior finish',gx0+thickness+.006,(gb+garageTop)/2,(gz0+gz1)/2,.012,garageTop-gb,gz1-gz0-thickness,insideWall);
     box('garage east interior finish',gx1-thickness-.006,(gb+garageTop)/2,(gz0+gz1)/2,.012,garageTop-gb,gz1-gz0-thickness,insideWall);
     box('garage rear interior finish',(gx0+gx1)/2,(gb+garageTop)/2,gz0+thickness+.006,gx1-gx0-thickness*2,garageTop-gb,.012,insideWall);
     box('garage foundation',(gx0+gx1)/2,gb/2,(gz0+gz1)/2,gx1-gx0,gb,gz1-gz0,foundation);
     category='garageRoof';
     hipRoof('garage hip roof',g,ge,gr);
+    for(const xx of [g.x0+.125,g.x1-.125])box('garage side soffit',xx,ge-.20,(g.z0+g.z1)/2,.25,.04,g.z1-g.z0,m.trim);
+    for(const zz of [g.z0+.125,g.z1-.125])box('garage end soffit',(g.x0+g.x1)/2,ge-.20,zz,g.x1-g.x0-.50,.04,.25,m.trim);
     box('garage flat ceiling',(gx0+gx1)/2,ge-.10,(gz0+gz1)/2,gx1-gx0,.10,gz1-gz0,insideWall);
     category='shell';
     for(let z=gz0+.56;z<gz1-.3;z+=1.37)box('garage ceiling joist',(gx0+gx1)/2,ge-.24,z,gx1-gx0-.36,.14,.075,m.wood);
@@ -419,7 +538,9 @@ export function buildHouse(THREE, site, mats) {
     const centers=[center-(garageDoorW/2+.12),center+(garageDoorW/2+.12)];
     const pierRanges=[[gx0,centers[0]-garageDoorW/2],[centers[0]+garageDoorW/2,centers[1]-garageDoorW/2],[centers[1]+garageDoorW/2,gx1]];
     for(const [i,[x0,x1]]of pierRanges.entries()){
-      volume('garage front '+(i===1?'center pier':'side pier'),{x0,x1,z0:gz1-thickness,z1:gz1},gb,garageTop,m.siding);
+      // Continuous side walls own the outer east/west faces. The outside faces
+      // of these side piers would otherwise duplicate the same 180 mm strip.
+      volume('garage front '+(i===1?'center pier':'side pier'),{x0,x1,z0:gz1-thickness,z1:gz1},gb,garageTop,m.siding,i===0?['-x']:i===2?['+x']:[]);
       box('garage front pier interior finish',(x0+x1)/2,(gb+garageTop)/2,gz1-thickness-.006,x1-x0,garageTop-gb,.012,insideWall);
     }
     for(const side of [-1,1]){
@@ -504,7 +625,8 @@ export function buildHouse(THREE, site, mats) {
   work.traverse(o=>{if(o.isMesh)o.geometry.dispose();});
   group.userData.frontDoor={x:doorX,z:front,y:porchY};
   group.userData.porch={x0:left,x1:right,z0:front,z1:main.z1-0.20,y:porchY};
-  group.userData.referenceNote='Photographed facade retained. Family window and utility exterior access follow Jared’s correction; utility door wall and exact opening sizes remain estimates.';
+  group.userData.referenceNote='Approved footprint and openings retained. Family photographs guide warm brick and brown roof, cream garage lap siding, rear metal window frames, gutters and eave light. Opening sizes, some fixture locations and exact colors remain estimates.';
+  group.userData.photoExterior={references:['IMG_9958.jpeg','IMG_9959.jpeg','IMG_9949.jpeg','IMG_9952.jpeg','IMG_9951.jpeg','IMG_9964(1).jpeg'],brickModule:[.23,.075],garageLapExposure:.25,colors:'photo-informed interpretation, allowing for aged print color',footprintChanged:false,openingsChanged:false};
   group.userData.outerWallThickness=.20;
   group.userData.utilityDoor={x:left,z:utilityDoor.z,y:porchY,width:uw,height:uh,normal:[-1,0,0],axis:'z'};
   group.userData.familyWindow={x:courtX,z:rear,bottom:porchY+familyWindow.sillAboveFloor,width:familyWindow.width,height:familyWindow.height};

@@ -12,6 +12,7 @@ import {buildInterior} from '../dist/js/interior.js';
 import {floorPlan} from '../dist/js/floorplan.js';
 import {buildFurnishings} from '../dist/js/furnishings.js';
 import {buildBackyardMemories} from '../dist/js/backyard-memories.js';
+import {buildPhotoProps} from '../dist/js/photo-props.js';
 
 let passed=0;
 function check(name,fn){fn();passed++;console.log(`PASS ${name}`);}
@@ -207,9 +208,9 @@ const mats={};
 for(const [name,color]of Object.entries({roof:0x777b7a,brick:0xb38c70,trim:0xe8e6d7,siding:0xe8e6d7,glass:0x637876,dark:0x263232,concrete:0xb9b5a5,metal:0x77705b,wood:0xa59c86,screen:0x424c43,grass:0x71934a,soil:0x675240,bark:0x756048,leaf:0x527443})){
   mats[name]=new THREE.MeshStandardMaterial({color,roughness:.9});mats[name].name='driving-check-'+name;mats[name].userData.role=name;
 }
-const house=buildHouse(THREE,site,mats),grounds=buildGrounds(THREE,site,mats),interior=buildInterior(THREE,site,floorPlan),furnishings=buildFurnishings(THREE,site,floorPlan),backyard=buildBackyardMemories(THREE,site);
+const house=buildHouse(THREE,site,mats),grounds=buildGrounds(THREE,site,mats),interior=buildInterior(THREE,site,floorPlan),furnishings=buildFurnishings(THREE,site,floorPlan),backyard=buildBackyardMemories(THREE,site),photoProps=buildPhotoProps(THREE,site);
 house.setDoorsOpen(true);
-const worldColliders=[...house.colliders,...grounds.colliders,...interior.colliders,...vehicles.colliders,...furnishings.colliders,...backyard.colliders];
+const worldColliders=[...house.colliders,...grounds.colliders,...interior.colliders,...vehicles.colliders,...furnishings.colliders,...backyard.colliders,...photoProps.colliders];
 function propertyController(){restoreParked();return createDrivingController({THREE,site,vehicles,colliders:worldColliders,surfaceHeight});}
 
 check('a player in the kitchen cannot enter the Volvo through the exterior wall',()=>{
@@ -237,8 +238,10 @@ check('the real backyard pool remains solid even though low street curbs are dri
   assert.equal(controller.enter(jeep,sidePoint(jeep)),true);
   run(controller,2,{forward:1,boost:true});
   assert.equal(controller.active.speed,0);
-  assert.match(controller.active.lastObstacle,/Pool/);
-  assert.ok(jeep.bounds.min.z>-24.825-.001,'Jeep stays outside the pool south edge');
+  const poolColliders=backyard.colliders.filter(c=>c.itemId==='backyard-pool');
+  assert.ok(poolColliders.some(c=>c.name===controller.active.lastObstacle),'The collision must come from the actual pool');
+  const poolSouth=Math.max(...poolColliders.map(c=>c.maxZ));
+  assert.ok(jeep.bounds.min.z>poolSouth-.001,'Jeep stays outside the resized pool south edge');
   controller.release();
 });
 

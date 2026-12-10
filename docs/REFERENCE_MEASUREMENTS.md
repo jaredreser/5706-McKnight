@@ -119,7 +119,7 @@ The joined topology is supported by the aerial. The exact pitches and heights ar
 
 ## Elevation and surface interpretation
 
-The house uses reddish brick, pale cream trim and gable siding, gray shingles, a shallow porch with slender posts, a paired entry assembly, and the observed broad front windows. Front door placement is approximately 56–58% of the facade width from the west edge. Concealed rear openings are restrained estimates pending backyard photographs.
+The original recent-photo pass used reddish brick, pale cream trim and gable siding, gray shingles, a shallow porch with slender posts, a paired entry assembly, and the observed broad front windows. The early family photographs subsequently refined the period finish to warmer brick, brown shingles, creamy siding and gutters, and narrow metal rear-window frames; see [the historical exterior photo notes](EXTERIOR_PHOTOS.md). Front door placement is approximately 56–58% of the facade width from the west edge. Rear opening positions and dimensions remain the existing restrained estimates; the new photographs chiefly resolve their appearance.
 
 Vertical dimensions remain provisional: main eave y2.98 m and ridge y4.86 m above the road datum; lawn y0.15 m; house porch/base around y0.43 m. These proportions should be checked against future reference material. The subsequent room-layout pass adds provisional interior dimensions in `docs/INTERIOR_LAYOUT.md`; the exterior imagery alone does not establish those divisions.
 

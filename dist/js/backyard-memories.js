@@ -18,13 +18,18 @@ export function buildBackyardMemories(THREE,site){
     cream:kit.material('Backyard cream enamel',0xddd9ba,{roughness:.52,metalness:.2}),
     rope:kit.material('Backyard natural rope',0xb8a17b,{roughness:1}),
     rubber:kit.material('Backyard tire rubber',0x292c28,{roughness:.98}),
-    canvas:kit.material('Backyard hammock canvas',0xcfc9a0,{roughness:.97,side:THREE.DoubleSide}),
-    canvasStripe:kit.material('Backyard hammock sage stripe',0x7b956c,{roughness:.98,side:THREE.DoubleSide}),
-    poolWall:kit.material('Backyard pool pale blue wall',0x80b7c1,{roughness:.48,side:THREE.DoubleSide}),
-    poolLiner:kit.material('Backyard pool blue liner',0x63a2b6,{roughness:.4,side:THREE.DoubleSide}),
-    poolRim:kit.material('Backyard pool white rim',0xe5e4cf,{roughness:.5}),
-    water:kit.material('Backyard pool water',0x4f9faf,{roughness:.23,metalness:.12}),
-    ripple:kit.material('Backyard pool reflected light',0xa4d3d1,{roughness:.3}),
+    hammockRope:kit.material('Photographed hammock cream cotton rope',0xd6c4a1,{roughness:1}),
+    chairCream:kit.material('Patio chair ivory webbing',0xe4dfcc,{roughness:.86,side:THREE.DoubleSide}),
+    chairBlue:kit.material('Photographed patio chair pale turquoise webbing',0x6fa9b3,{roughness:.84,side:THREE.DoubleSide}),
+    planterGreen:kit.material('Photographed sage green metal planter',0x85976d,{roughness:.73,metalness:.08}),
+    terracotta:kit.material('Photographed terracotta flower pot',0xad7052,{roughness:.97}),
+    flowerRed:kit.material('Patio red flower petals',0xb64032,{roughness:.9}),
+    poolLiner:kit.material('Small inflatable pool pale liner',0xc3ddda,{roughness:.44,side:THREE.DoubleSide}),
+    poolRim:kit.material('Small inflatable pool soft white vinyl',0xf2f0e5,{roughness:.36}),
+    poolPrint:kit.material('Pool original little blue aquatic illustrations',0x7194aa,{roughness:.52}),
+    poolPrintDark:kit.material('Pool illustration dark blue accents',0x4c728e,{roughness:.55}),
+    water:kit.material('Small pool shallow pale water',0x9fcfd1,{roughness:.25,metalness:.025,transparent:true,opacity:.88,depthWrite:false}),
+    ripple:kit.material('Small pool soft water reflection',0xd6e7dc,{roughness:.3}),
     bark:kit.material('Backyard rough tree bark',0x71614d,{roughness:1}),
     barkLight:kit.material('Backyard bark ridges',0x8b785a,{roughness:1}),
     leaves:[0x496e3e,0x5a7d44,0x63864b,0x42633b].map((color,i)=>kit.material(`Backyard leaf ${i}`,color,{roughness:1})),
@@ -71,31 +76,66 @@ export function buildBackyardMemories(THREE,site){
     collision(id,name,parent.position.x+x*c+z*s,parent.position.z-x*s+z*c,w,d,y0,y1,a);
   }
 
-  // The sketch specifies a pool but no dimensions or construction type. This
-  // deliberately low, round wading pool is easy to replace after more photos.
+  // IMG_9949 and Jared's recollection establish a small, very low white
+  // inflatable pool. Diameter and height are inferred, not surveyed dimensions.
   {
-    const p=makeItem('backyard-pool','Round childhood pool',1.55,-26.35,3.1,3.1,.46,{symbol:'pool',notes:'Unmeasured sketch circle: provisional 3.0 m diameter, 0.44 m sidewall, shallow round pool.'});
-    cylinder(p,'Pool blue floor',1.47,1.47,.035,0,.03,0,materials.poolLiner,64);
-    kit.mesh(p,'Open pool sidewall',new THREE.CylinderGeometry(1.5,1.5,.42,64,1,true),materials.poolWall,0,.24,0);
-    kit.mesh(p,'Inner blue pool liner',new THREE.CylinderGeometry(1.464,1.464,.40,64,1,true),materials.poolLiner,0,.23,0);
-    torus(p,'Continuous pale pool coping',1.485,.033,0,.445,0,materials.poolRim,true,72);
-    torus(p,'Pool base rail',1.5,.024,0,.045,0,materials.poolRim,true,72);
-    for(let i=0;i<24;i++){
-      const a=i*Math.PI*2/24;
-      cylinder(p,'Pool upright seam',.009,.009,.36,Math.cos(a)*1.505,.24,Math.sin(a)*1.505,materials.poolRim,5);
+    const p=makeItem('backyard-pool','Small white inflatable childhood pool',1.55,-26.35,1.80,1.80,.20,{
+      symbol:'pool',confirmedPlacement:true,sourcePhotos:['IMG_9949.jpeg'],
+      notes:'Photograph and Jared confirm a tiny, low white inflatable pool. Modeled outer diameter 1.80 m, rim height 0.20 m and shallow water depth about 0.10 m are provisional visual estimates. Original blue aquatic motifs echo the print without using photo pixels.'
+    });
+    cylinder(p,'Soft pool liner floor',.735,.735,.016,0,.018,0,materials.poolLiner,72);
+    kit.mesh(p,'Short inner pool liner',new THREE.CylinderGeometry(.73,.735,.10,72,1,true),materials.poolLiner,0,.066,0);
+    // An oval tube section supplies the soft bulging inflatable edge. There are
+    // no metal uprights, rigid sidewall or coping rails.
+    const inflatedRim=new THREE.TorusGeometry(.81,.09,14,80);
+    inflatedRim.rotateX(-Math.PI/2);inflatedRim.scale(1,1.0555556,1);
+    kit.mesh(p,'White inflated vinyl ring',inflatedRim,materials.poolRim,0,.105,0);
+    const seam=torus(p,'Subtle vinyl weld seam',.899,.0015,0,.105,0,materials.poolRim,true,80);seam.castShadow=false;
+    // These little flat fish and boats are authored marks, not reproduced
+    // photographs. They follow the curved inner vinyl face just above water.
+    function printPolygon(parent,name,points,mat){
+      const shape=new THREE.Shape();points.forEach(([x,y],i)=>i?shape.lineTo(x,y):shape.moveTo(x,y));shape.closePath();
+      const g=new THREE.ShapeGeometry(shape),mesh=kit.mesh(parent,name,g,mat);mesh.castShadow=false;return mesh;
     }
-    const water=kit.mesh(p,'Still shallow water',new THREE.CircleGeometry(1.46,72),materials.water,0,.335,0);water.rotation.x=-Math.PI/2;
+    for(let i=0;i<12;i++){
+      const a=i*Math.PI/6,stamp=new THREE.Group();stamp.name='Small original aquatic print';
+      stamp.position.set(Math.cos(a)*.7215,.117,Math.sin(a)*.7215);stamp.rotation.y=-a-Math.PI/2;p.add(stamp);
+      // ShapeGeometry is in XY and faces inward toward the water.
+      if(i%3===0){
+        printPolygon(stamp,'Blue toy sailboat hull',[[-.045,0],[.045,0],[.029,-.015],[-.026,-.015]],materials.poolPrintDark);
+        printPolygon(stamp,'Blue toy sail',[[-.002,.005],[-.002,.052],[-.038,.005]],materials.poolPrint);
+        printPolygon(stamp,'Little pale-blue jib',[[.003,.005],[.003,.043],[.03,.005]],materials.poolPrint);
+      }else{
+        const fish=kit.mesh(stamp,'Printed little blue fish',new THREE.CircleGeometry(.019,18),materials.poolPrint,0,.015,0);fish.scale.set(1.75,.72,1);fish.castShadow=false;
+        printPolygon(stamp,'Printed fish tail',[[-.025,.014],[-.047,.031],[-.047,-.002]],materials.poolPrint);
+        const eye=kit.mesh(stamp,'Printed fish eye',new THREE.CircleGeometry(.0023,8),materials.poolPrintDark,.018,.018,.0005);eye.castShadow=false;
+      }
+      const wave=curveRod(stamp,'Printed blue ripple',[[-.048,-.021,.0005],[-.024,-.017,.0005],[0,-.021,.0005],[.024,-.017,.0005],[.048,-.021,.0005]],.0012,materials.poolPrint,16);wave.castShadow=false;
+      // Bend each tiny mark onto the round inner tube, so the high sail tips
+      // do not appear to float in front of the inflatable vinyl.
+      stamp.traverse(object=>{
+        if(!object.isMesh)return;
+        object.updateMatrix();const geometry=object.geometry.clone().applyMatrix4(object.matrix),positions=geometry.attributes.position;
+        for(let k=0;k<positions.count;k++){
+          const xx=positions.getX(k),yy=positions.getY(k)+.117;
+          const innerRadius=.81-Math.sqrt(Math.max(.00001,.09*.09-Math.pow((yy-.105)/1.0555556,2)));
+          positions.setZ(k,.7215-Math.sqrt(Math.max(.00001,innerRadius*innerRadius-xx*xx))+.0008+positions.getZ(k));
+        }
+        geometry.computeVertexNormals();object.geometry.dispose();object.geometry=geometry;
+        object.position.set(0,0,0);object.rotation.set(0,0,0);object.scale.set(1,1,1);
+      });
+    }
+    const water=kit.mesh(p,'Shallow water close to the ground',new THREE.CircleGeometry(.727,72),materials.water,0,.113,0);water.rotation.x=-Math.PI/2;
     water.castShadow=false;
-    for(const [r,x,z] of [[.42,.25,-.15],[.65,.25,-.15],[.32,-.56,.51]]){
-      const ring=torus(p,'Fine water reflection',r,.0045,x,.34,z,materials.ripple,true,48);ring.scale.set(1,.78,1);ring.castShadow=false;
+    for(const [r,x,z] of [[.17,.18,-.13],[.27,.18,-.13],[.12,-.36,.23]]){
+      const ring=torus(p,'Fine shallow water reflection',r,.0022,x,.116,z,materials.ripple,true,40);ring.scale.set(1,.78,1);ring.castShadow=false;
     }
-    // Four strips plus a central square approximate the circle more closely than
-    // one large square, allowing people to pass its otherwise empty corners.
-    collision('backyard-pool','Pool water and sidewall',1.55,-26.35,2.2,2.2,0,.48);
-    collision('backyard-pool','Pool north curve',1.55,-27.6,1.7,.55,0,.48);
-    collision('backyard-pool','Pool south curve',1.55,-25.1,1.7,.55,0,.48);
-    collision('backyard-pool','Pool west curve',.3,-26.35,.55,1.7,0,.48);
-    collision('backyard-pool','Pool east curve',2.8,-26.35,.55,1.7,0,.48);
+    // Narrow strips follow the smaller visible circle, avoiding the previous
+    // pool's large invisible perimeter after the diameter correction.
+    for(let i=0;i<9;i++){
+      const zz=-.8+i*.2,halfWidth=Math.sqrt(.9*.9-zz*zz);
+      collision('backyard-pool','Small inflatable pool strip '+i,1.55,-26.35+zz,halfWidth*2,.20,0,.20);
+    }
   }
 
   function backyardTree(id,name,x,z,height,spread,extra={}){
@@ -147,28 +187,78 @@ export function buildBackyardMemories(THREE,site){
     collision('backyard-tire-swing','Hanging tire',.76,-19.53,.66,.22,.5,1.18);
   }
 
-  // Canvas follows a shallow catenary-like sag, with spreader bars and ropes.
+  // The family photographs show an open rope-net hammock fixed to the garage,
+  // not a cloth hammock on a separate post. This span reaches both real anchors.
   {
-    const p=makeItem('backyard-hammock','Canvas hammock beside the tree',-2.13,-18.62,3.33,1.02,1.48,{yaw:.63,symbol:'hammock',notes:'Canvas hammock between the remembered tree and an inferred timber support. Placement and finish provisional.'});
-    cylinder(p,'Hammock garden post',.065,.075,1.52,-1.57,.76,0,materials.timber,10);
-    const clothWidth=.82,clothLength=2.15;
-    function clothStrip(name,z0,z1,mat){
-      const positions=[],uvs=[],indices=[],segments=24;
-      for(let i=0;i<=segments;i++){
-        const t=i/segments,x=(t-.5)*clothLength,y=.53+.49*Math.pow(Math.abs(t-.5)*2,1.75);
-        for(const z of [z0,z1]){positions.push(x,y+.045*Math.pow(z/(clothWidth/2),2),z);uvs.push(t,(z+clothWidth/2)/clothWidth);}
+    const wallX=site.garage.x1-site.garage.wallInset,wallAnchor=[wallX+.031,-22.30];
+    const treeCenter=[-.80,-19.65],dx=treeCenter[0]-wallAnchor[0],dz=treeCenter[1]-wallAnchor[1],distance=Math.hypot(dx,dz);
+    const treeAnchor=[treeCenter[0]-dx/distance*.14,treeCenter[1]-dz/distance*.14];
+    const span=distance-.14,halfSpan=span/2,yaw=-Math.atan2(dz,dx);
+    const x=(wallAnchor[0]+treeAnchor[0])/2,z=(wallAnchor[1]+treeAnchor[1])/2;
+    const p=makeItem('backyard-hammock','Rope-net hammock attached to the garage',x,z,span+.20,1.12,1.92,{
+      yaw,symbol:'hammock',confirmedPlacement:true,spatialScope:'garage-wall-mounted',sourcePhotos:['IMG_9952.jpeg','IMG_9951.jpeg'],
+      attachments:{garage:[wallAnchor[0],floorY+1.85,wallAnchor[1]],tree:[treeCenter[0],floorY+1.82,treeCenter[1]]},
+      notes:'The photos confirm cream cotton diamond net, wood spreaders and a garage-to-tree attachment. The separate support post is removed. The 2.28 by 1.04 m net bed, anchor heights and diagonal offset are provisional, retaining the established tree and garage locations.'
+    });
+    const halfLength=1.14,halfWidth=.52;
+    const bedY=(xx,zz)=>.56+.74*Math.pow(Math.abs(xx)/halfLength,1.75)+.10*Math.pow(zz/halfWidth,2)*(1-Math.pow(xx/halfLength,2));
+    // Two crossing families of thin curved cords leave genuine diamond holes.
+    // Every line is clipped to the bed rectangle before its catenary-like sag.
+    for(const slope of [-.66,.66])for(let offset=-1.25;offset<=1.251;offset+=.10){
+      const ends=[(-halfWidth-offset)/slope,(halfWidth-offset)/slope];
+      const x0=Math.max(-halfLength,Math.min(...ends)),x1=Math.min(halfLength,Math.max(...ends));
+      if(x1-x0<.015)continue;
+      const points=[];
+      for(let j=0;j<=16;j++){
+        const xx=x0+(x1-x0)*j/16,zz=slope*xx+offset;
+        points.push([xx,bedY(xx,zz)+(slope>0?.0015:0),zz]);
       }
-      for(let i=0;i<segments;i++){const j=i*2;indices.push(j,j+2,j+1,j+1,j+2,j+3);}
-      const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));geo.setIndex(indices);geo.computeVertexNormals();kit.mesh(p,name,geo,mat);
+      curveRod(p,'Open diamond hammock net cord',points,.0048,materials.hammockRope,22);
     }
-    for(let i=0;i<7;i++){const z0=-clothWidth/2+i*clothWidth/7;clothStrip('Woven hammock canvas',z0,z0+clothWidth/7,i%3===0?materials.canvasStripe:materials.canvas);}
     for(const side of [-1,1]){
-      rod(p,'Wooden hammock spreader',[side*1.075,1.05,-.47],[side*1.075,1.05,.47],.022,materials.endgrain,.022,8);
-      for(let i=0;i<9;i++)rod(p,'Hammock suspension cord',[side*1.075,1.05,-.42+i*.105],[side*1.55,1.43,0],.005,materials.rope,.005,5);
-      curveRod(p,'Reinforced hammock edge',[[-1.075,1.07,side*.41],[-.5,.67,side*.41],[0,.57,side*.41],[.5,.67,side*.41],[1.075,1.07,side*.41]],.007,materials.rope,24);
+      const anchorY=side<0?1.85:1.82;
+      box(p,'Photographed wooden hammock spreader',.050,.044,1.12,side*halfLength,1.30,0,materials.endgrain);
+      for(let j=0;j<13;j++){
+        const zz=-halfWidth+j*(2*halfWidth/12);
+        rod(p,'Fan of hammock suspension cords',[side*halfLength,1.30,zz],[side*halfSpan,anchorY,0],.005,materials.hammockRope,.005,6);
+        const knot=torus(p,'Spreader rope binding',.025,.005,side*halfLength,1.30,zz,materials.hammockRope,false,10);knot.rotation.y=Math.PI/2;
+      }
+      const edge=[];for(let j=0;j<=24;j++){const xx=-halfLength+j*halfLength/12;edge.push([xx,bedY(xx,side*halfWidth)+.004,side*halfWidth]);}
+      curveRod(p,'Thicker hammock edge rope',edge,.009,materials.hammockRope,28);
     }
-    localCollision('backyard-hammock','Hammock support post',p,-1.57,0,.17,.17,0,1.52);
-    localCollision('backyard-hammock','Hammock canvas',p,0,0,2.15,.82,.51,1.08);
+    // Mounting plate lies against the real east-facing garage wall. The eye
+    // projects outside the siding, and the far suspension reaches trunk wraps.
+    const plate=box(p,'Garage hammock anchor plate',.012,.17,.10,-halfSpan-.024*Math.cos(yaw),1.85,-.024*Math.sin(yaw),materials.darkmetal);plate.rotation.y=-yaw;
+    const eye=torus(p,'Garage wall hammock eye bolt',.031,.008,-halfSpan,1.85,0,materials.metal,false,16);eye.rotation.y=Math.PI/2-yaw;
+    for(const yy of [1.79,1.91]){
+      const bolt=cylinder(p,'Hammock plate bolt',.009,.009,.017,-halfSpan-.015*Math.cos(yaw),yy,-.015*Math.sin(yaw),materials.metal,8);bolt.rotation.z=Math.PI/2;bolt.rotation.y=-yaw;
+    }
+    for(let j=0;j<3;j++)torus(p,'Hammock rope binding around tree',.137,.009,halfSpan+.14,1.80+j*.018,0,materials.hammockRope,true,30);
+    const treeLoop=torus(p,'Tree-side hammock loop',.026,.007,halfSpan,1.82,0,materials.hammockRope,false,14);treeLoop.rotation.y=Math.PI/2;
+    // Only the occupied net bed blocks a walking body. Suspension cords, wall
+    // hardware and the already-colliding tree add no large invisible volume.
+    for(let j=0;j<4;j++)localCollision('backyard-hammock','Rope hammock bed section '+j,p,-.855+j*.57,0,.57,1.04,.55,1.33);
+  }
+
+  // The March 1982 photo also shows a little slatted child swing beside the
+  // hammock. It hangs separately from the retained tire-swing branch.
+  {
+    rod(tireTree,'Child-swing supporting branch',[0,2.56,0],[.8,2.72,-1.25],.066,materials.bark,.029,8);
+    for(const xx of [.625,.975])rod(tireTree,'Child-swing forked attachment limb',[.60,2.65,-1.0],[xx,2.72,-1.25],.033,materials.bark,.020,7);
+    const p=makeItem('backyard-child-swing','Small wooden child swing',0,-20.90,.43,.40,2.72,{
+      symbol:'swing',confirmedPlacement:true,sourcePhotos:['IMG_9952.jpeg'],
+      notes:'A small slatted wood child swing is visible next to the tree in the March 1982 photo. The 0.40 m seat, nearby branch position and suspension height are provisional. It is a static prop.'
+    });
+    for(let j=0;j<4;j++)box(p,'Child swing seat slat',.40,.035,.075,0,.58,-.135+j*.09,materials.endgrain);
+    for(const xx of [-.175,.175]){
+      rod(p,'Child swing back upright',[xx,.58,.17],[xx,.92,.20],.018,materials.endgrain,.018,7);
+      rod(p,'Child swing side arm',[xx,.77,-.17],[xx,.80,.19],.015,materials.endgrain,.015,7);
+      rod(p,'Child swing front support',[xx,.58,-.14],[xx,.78,-.14],.014,materials.endgrain,.014,7);
+      for(const zz of [-.13,.16])rod(p,'Child swing suspension cord',[xx,.60,zz],[xx,2.70,0],.006,materials.hammockRope,.006,6);
+    }
+    for(let j=0;j<3;j++)box(p,'Child swing back slat',.39,.052,.022,0,.70+j*.075,.185+j*.007,materials.endgrain);
+    rod(p,'Child swing front safety bar',[-.18,.78,-.17],[.18,.78,-.17],.016,materials.endgrain,.016,7);
+    collision('backyard-child-swing','Small suspended child seat',0,-20.90,.43,.40,.55,.96);
   }
 
   // The raised timber fort is a visible memory prop. Elevated movement is not
@@ -297,7 +387,8 @@ export function buildBackyardMemories(THREE,site){
     // Low edging is visible but stepping into the garden is left unrestricted.
   }
 
-  // Round patio table and four matching strap chairs fit between the two wings.
+  // The table location comes from the sketch. Photographs support pale blue
+  // web lawn chairs, but their exact count and arrangement remain interpreted.
   {
     const p=makeItem('backyard-patio-table','Round patio table',-.8,-13.65,1.25,1.25,.76,{symbol:'table',notes:'Round patio table is drawn here. Cream metal frame and slatted tabletop are provisional.'});
     cylinder(p,'Patio tabletop rim',.61,.61,.045,0,.73,0,materials.cream,48);
@@ -311,17 +402,73 @@ export function buildBackyardMemories(THREE,site){
     collision('backyard-patio-table','Round patio table',-.8,-13.65,1.20,1.20,0,.79);
     for(let i=0;i<4;i++){
       const a=i*Math.PI/2,x=-.8+Math.sin(a)*1.05,z=-13.65+Math.cos(a)*1.05;
-      const chair=makeItem(`backyard-patio-chair-${i+1}`,'Patio strap chair',x,z,.52,.56,.85,{yaw:a,symbol:'chair',notes:'Chair arrangement inferred around the remembered round patio table.'});
+      const chair=makeItem(`backyard-patio-chair-${i+1}`,'Pale blue and cream patio web chair',x,z,.52,.56,.85,{yaw:a,symbol:'chair',sourcePhotos:['IMG_9958.jpeg'],notes:'Pale turquoise/blue and cream webbing follows the visible backyard lawn chair. The four-chair arrangement around the remembered round table is still inferred.'});
       for(const xx of [-.23,.23]){
         for(const zz of [-.22,.22])rod(chair,'Patio chair tubular leg',[xx,.03,zz],[xx,.43,zz],.014,materials.cream,.014,7);
         rod(chair,'Patio chair back upright',[xx,.40,.23],[xx,.85,.29],.014,materials.cream,.014,7);
         rod(chair,'Patio chair seat edge',[xx,.43,-.23],[xx,.43,.23],.014,materials.cream,.014,7);
       }
       rod(chair,'Patio chair top rail',[-.23,.85,.29],[.23,.85,.29],.014,materials.cream,.014,7);
-      for(let j=0;j<5;j++)box(chair,'Patio chair vinyl seat strap',.43,.014,.066,0,.45,-.17+j*.085,j%2?materials.canvasStripe:materials.canvas);
-      for(let j=0;j<4;j++)box(chair,'Patio chair vinyl back strap',.43,.055,.014,0,.55+j*.083,.25+j*.012,j%2?materials.canvasStripe:materials.canvas);
+      for(let j=0;j<5;j++)box(chair,'Patio chair vinyl seat strap',.43,.014,.066,0,.45,-.17+j*.085,j%2?materials.chairCream:materials.chairBlue);
+      for(let j=0;j<4;j++)box(chair,'Patio chair vinyl back strap',.43,.055,.014,0,.55+j*.083,.25+j*.012,j%2?materials.chairCream:materials.chairBlue);
+      for(const xx of [-.13,0,.13]){
+        box(chair,'Interwoven pale chair seat band',.027,.005,.44,xx,.460,0,materials.chairCream);
+        const backBand=box(chair,'Interwoven pale chair back band',.027,.30,.005,xx,.677,.270,materials.chairCream);backBand.rotation.x=.14;
+      }
       collision(`backyard-patio-chair-${i+1}`,'Patio chair',x,z,.5,.55,0,.87,a);
     }
+  }
+
+  // These two modest patio accents are visible behind the pool in IMG_9949.
+  // Their placements fit the established walls and leave the table approaches.
+  {
+    const p=makeItem('backyard-raised-planter','Sage green planter on folding legs',-2.53,-11.95,1.14,.42,.84,{
+      symbol:'planter',confirmedPlacement:true,spatialScope:'rear-wall-planter',sourcePhotos:['IMG_9949.jpeg'],
+      notes:'The pool photograph shows a low rectangular sage-green planter on thin metal legs beside the rear window. This 1.10 m long interpretation sits clear of the west wing and courtyard chairs; exact placement and plants are provisional.'
+    });
+    // Sloped trough walls leave an actual soil-filled opening at the top.
+    box(p,'Planter trough bottom',.94,.035,.26,0,.455,0,materials.planterGreen);
+    for(const zz of [-.163,.163]){
+      const wall=box(p,'Sloping green planter long wall',1.10,.22,.018,0,.555,zz,materials.planterGreen);wall.rotation.x=(zz<0?-1:1)*.27;
+      rod(p,'Green rolled planter long rim',[-.56,.67,zz*1.12],[.56,.67,zz*1.12],.012,materials.planterGreen,.012,8);
+    }
+    for(const xx of [-.517,.517]){
+      const wall=box(p,'Sloping green planter end wall',.018,.22,.34,xx,.555,0,materials.planterGreen);wall.rotation.z=(xx<0?1:-1)*.31;
+      rod(p,'Green rolled planter end rim',[xx*1.08,.67,-.18],[xx*1.08,.67,.18],.012,materials.planterGreen,.012,8);
+    }
+    box(p,'Dark soil in green planter',1.045,.014,.31,0,.645,0,materials.soil);
+    for(const xx of [-.39,.39])for(const side of [-1,1])rod(p,'Folding planter X leg',[xx,.02,side*.21],[xx,.47,-side*.13],.009,materials.darkmetal,.009,6);
+    for(const zz of [-.21,.21])rod(p,'Planter lower frame rail',[-.4,.035,zz],[.4,.035,zz],.008,materials.darkmetal,.008,6);
+    for(let j=0;j<6;j++){
+      const xx=-.43+j*.172,zz=Math.sin(j*2.7)*.065;
+      rod(p,'Planter leafy stem',[xx,.65,zz],[xx+.02,.81,zz],.006,materials.leaves[0],.003,5);
+      for(let k=0;k<4;k++){
+        const a=k*2.4+j*.5,leaf=sphere(p,'Small planter leaf',.065,xx+Math.cos(a)*.053,.71+k*.029,zz+Math.sin(a)*.054,materials.leaves[(k+j)%4],1,.32,.62);leaf.rotation.z=Math.sin(a)*.45;
+      }
+    }
+    collision('backyard-raised-planter','Raised green planter and frame',-2.53,-11.95,1.14,.42,0,.69);
+  }
+  {
+    const p=makeItem('backyard-flower-pot','Terracotta pot with red flowers',.55,-12.05,.43,.43,.73,{
+      symbol:'planter',confirmedPlacement:true,spatialScope:'rear-wall-planter',sourcePhotos:['IMG_9949.jpeg'],
+      notes:'A terracotta pot and red flower appear beside the rear window in the pool photo. The 0.30 m pot and plant silhouette are interpreted; no exact plant species is assumed.'
+    });
+    cylinder(p,'Tapered terracotta pot',.145,.095,.27,0,.145,0,materials.terracotta,28);
+    torus(p,'Terracotta pot upper lip',.145,.018,0,.28,0,materials.terracotta,true,32);
+    cylinder(p,'Visible flower pot soil',.129,.129,.014,0,.274,0,materials.soil,28);
+    torus(p,'Terracotta saucer rim',.118,.012,0,.018,0,materials.terracotta,true,28);
+    for(let j=0;j<5;j++){
+      const a=j*2.4,xx=Math.cos(a)*.070,zz=Math.sin(a)*.070,top=.59+(j%3)*.045;
+      rod(p,'Potted flower green stem',[0,.28,0],[xx,top,zz],.007,materials.leaves[0],.004,5);
+      for(let k=0;k<3;k++){
+        const aa=a+k*2.2,leaf=sphere(p,'Potted flower leaf',.077,Math.cos(aa)*.085,.36+k*.06,Math.sin(aa)*.085,materials.leaves[(j+k)%4],1,.32,.72);leaf.rotation.z=Math.cos(aa)*.45;
+      }
+      for(let k=0;k<5;k++){
+        const aa=k*Math.PI*2/5;sphere(p,'Small red flower petal',.024,xx+Math.cos(aa)*.020,top,zz+Math.sin(aa)*.020,materials.flowerRed,1,.42,.8);
+      }
+      sphere(p,'Red flower center',.014,xx,top+.009,zz,materials.orange,1,.5,1);
+    }
+    collision('backyard-flower-pot','Terracotta flower pot',.55,-12.05,.33,.33,0,.32);
   }
 
   function hoop(id,name,x,z,rimHeight,scale,{toy=false}={}){
@@ -409,8 +556,9 @@ export function buildBackyardMemories(THREE,site){
     const {min,max}=item.geometryBounds;
     const actualFootprint=[[min[0],min[2]],[max[0],min[2]],[max[0],max[2]],[min[0],max[2]]];
     item.metadata={
-      source:'Jared’s annotated childhood layout',
-      status:item.confirmedPlacement?'user-confirmed-feature-with-provisional-dimensions':'provisional-memory-placement',
+      source:item.sourcePhotos?'Jared’s annotated childhood layout and supplied family photographs':'Jared’s annotated childhood layout',
+      sourcePhotos:item.sourcePhotos||[],
+      status:item.sourcePhotos?'photo-supported-feature-with-provisional-dimensions':item.confirmedPlacement?'user-confirmed-feature-with-provisional-dimensions':'provisional-memory-placement',
       spatialScope:item.spatialScope||'lot',
       footprint:actualFootprint,
       footprintKind:'World-axis bounds of all visible geometry, including overhanging and hanging parts. Movement uses the separate solid-part colliders.',
@@ -422,10 +570,12 @@ export function buildBackyardMemories(THREE,site){
     item.nominalFootprint=item.footprint;
     item.footprint=actualFootprint;
   }
-  result.group.userData={...result.group.userData,source:'Jared’s childhood layout',frontYardUnchanged:true};
+  result.group.userData={...result.group.userData,source:'Jared’s childhood layout and family photographs',frontYardUnchanged:true};
   return {...result,colliders,notes:[
-    'Pool, fort, swings, hammock, cable car, garden, patio furniture and hoops follow the hand-drawn layout; their dimensions, exact positions and finishes are provisional.',
-    'The round pool is interpreted as a 3.0 m diameter, 0.44 m high shallow pool pending photographs or dimensions.',
+    'Outdoor objects follow the hand-drawn layout, later recollections and family photographs. Dimensions and concealed placement details remain provisional.',
+    'The white inflatable pool follows IMG_9949, with an estimated 1.80 m outside diameter, 0.20 m rim height and about 0.10 m of shallow water. Original little blue fish and boat marks evoke its printed vinyl.',
+    'The photographed hammock is an open cotton rope net with wooden spreaders, anchored directly to the garage east wall and nearby tree. There is no standalone post. A small slatted child swing hangs nearby as in the March 1982 image.',
+    'Pale turquoise and cream web chairs, a sage-green planter on thin folding legs, and a terracotta pot with red flowers follow visible backyard photo details. Their exact positions and arrangement are inferred within the established courtyard.',
     'The fort is a 2.0 m timber platform with a 1.30 m deck, metal slide and two rope swings. It is a static object; elevated climbing is not enabled.',
     'Both basketball hoops face the street. The large hoop is mounted at the center of the garage; the other is a low plastic toy.',
     'The yellow cable car is a triangular hanging handhold with two handles, without a seat. Its east support tree stands beyond the fence in the neighboring yard.',

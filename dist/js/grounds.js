@@ -258,7 +258,10 @@ export function buildGrounds(THREE, site, mats = {}) {
   curbSegment(cursor,groundX1,street.z0);
   curbSegment(groundX0,groundX1,street.z1,true);
 
-  // Weathered board fences follow the parcel boundaries visible in the aerial.
+  // The 1982 hammock photograph shows a red-brown, horizontal woven rear
+  // fence. Side boundaries retain weathered vertical boards because those
+  // photographs do not establish that the woven treatment continued there.
+  // The aerial-derived parcel edges and collision boundaries stay fixed.
   const fenceHeight=site.fenceHeight??1.6;
   const eastFront=site.fenceEastFrontZ ?? main.z1-house.porchDepth;
   const westFront=site.fenceWestFrontZ ?? main.z1-house.porchDepth;
@@ -271,30 +274,67 @@ export function buildGrounds(THREE, site, mats = {}) {
     fenceSegments.length=0;
     for(const f of site.fences)fenceSegments.push([f.x0,f.z0,f.x1,f.z1]);
   }
-  const boardTransforms=[],postTransforms=[],rails=[];
+  const boardTransforms=[],postTransforms=[],wovenTransforms=[],wovenPosts=[],rails=[];
+  const rearFence=wood.clone();rearFence.name='Red-brown woven rear fence';
+  rearFence.color.set(0xcd866b);rearFence.roughness=.97;
+  const rearPost=rearFence.clone();rearPost.name='Rear fence dark cedar uprights';rearPost.color.set(0xb6745b);
   const dummy=new THREE.Object3D();
   for(const [x0,z0,x1,z1] of fenceSegments) {
     const dx=x1-x0,dz=z1-z0,length=Math.hypot(dx,dz),count=Math.max(1,Math.ceil(length/0.13));
     const yaw=Math.atan2(-dz,dx);
-    for(let i=0;i<count;i++) {
-      const t=(i+0.5)/count;
-      dummy.position.set(x0+dx*t,Y+fenceHeight/2,z0+dz*t);
-      dummy.rotation.set(0,yaw,0);
-      dummy.scale.set(length/count-0.006,fenceHeight+(random()-0.5)*0.018,0.028);
-      dummy.updateMatrix();boardTransforms.push(dummy.matrix.clone());
-    }
     const posts=Math.ceil(length/2.35);
+    const isRear=Math.abs(z0-lot.z0)<.01&&Math.abs(z1-lot.z0)<.01;
+    if(isRear){
+      const courses=8,slices=8,ux=dx/length,uz=dz/length,nx=-uz,nz=ux;
+      const courseStep=(fenceHeight-.04)/courses;
+      for(let bay=0;bay<posts;bay++){
+        const start=bay/posts*length,span=length/posts;
+        // Alternating courses bow gently around the intermediate uprights.
+        for(let row=0;row<courses;row++)for(let section=0;section<slices;section++){
+          const ta=section/slices,tb=(section+1)/slices,sign=row%2?1:-1;
+          const da=sign*.039*Math.cos(ta*Math.PI*2),db=sign*.039*Math.cos(tb*Math.PI*2);
+          const ax=x0+ux*(start+span*ta)+nx*da,az=z0+uz*(start+span*ta)+nz*da;
+          const bx=x0+ux*(start+span*tb)+nx*db,bz=z0+uz*(start+span*tb)+nz*db;
+          dummy.position.set((ax+bx)/2,Y+.04+(row+.5)*courseStep,(az+bz)/2);
+          dummy.rotation.set(0,Math.atan2(-(bz-az),bx-ax),0);
+          dummy.scale.set(Math.hypot(bx-ax,bz-az)+.003,courseStep-.018,.024);
+          dummy.updateMatrix();wovenTransforms.push(dummy.matrix.clone());
+        }
+        const t=(bay+.5)/posts;
+        dummy.position.set(x0+dx*t,Y+fenceHeight/2,z0+dz*t);
+        dummy.rotation.set(0,yaw,0);dummy.scale.set(.05,fenceHeight,.045);
+        dummy.updateMatrix();wovenPosts.push(dummy.matrix.clone());
+      }
+    }else{
+      for(let i=0;i<count;i++) {
+        const t=(i+0.5)/count;
+        dummy.position.set(x0+dx*t,Y+fenceHeight/2,z0+dz*t);
+        dummy.rotation.set(0,yaw,0);
+        dummy.scale.set(length/count-0.006,fenceHeight+(random()-0.5)*0.018,0.028);
+        dummy.updateMatrix();boardTransforms.push(dummy.matrix.clone());
+      }
+    }
     for(let i=0;i<=posts;i++) {
       const t=i/posts;
       dummy.position.set(x0+dx*t,Y+fenceHeight/2+0.015,z0+dz*t);
-      dummy.rotation.set(0,yaw,0);dummy.scale.set(0.085,fenceHeight+0.07,0.085);dummy.updateMatrix();postTransforms.push(dummy.matrix.clone());
+      dummy.rotation.set(0,yaw,0);dummy.scale.set(0.085,fenceHeight+0.07,0.085);dummy.updateMatrix();
+      (isRear?wovenPosts:postTransforms).push(dummy.matrix.clone());
     }
-    for(const railHeight of [0.36,1.17]) {
+    for(const railHeight of isRear?[]:[0.36,1.17]) {
       const rail=box(length,0.075,0.045,(x0+x1)/2,Y+railHeight,(z0+z1)/2,wood,'fence-rail');rail.rotation.y=yaw;rails.push(rail);
     }
     colliders.push({minX:Math.min(x0,x1)-0.075,maxX:Math.max(x0,x1)+0.075,minZ:Math.min(z0,z1)-0.075,maxZ:Math.max(z0,z1)+0.075,minY:Y,maxY:Y+fenceHeight,type:'fence'});
   }
   const unitBox=new THREE.BoxGeometry(1,1,1);
+  if(wovenTransforms.length){
+    const horizontalGrain=unitBox.clone(),uv=horizontalGrain.attributes.uv;
+    for(let i=0;i<uv.count;i++){const u=uv.getX(i),v=uv.getY(i);uv.setXY(i,v,u);}
+    const boards=new THREE.InstancedMesh(horizontalGrain,rearFence,wovenTransforms.length),tint=new THREE.Color();
+    wovenTransforms.forEach((matrix,i)=>{boards.setMatrixAt(i,matrix);const variation=.90+((Math.floor(i/8)*17)%13)/130;tint.setRGB(variation,variation*.98,variation*.95);boards.setColorAt(i,tint);});
+    boards.name='backyard-rear-woven-fence';boards.castShadow=true;boards.receiveShadow=true;group.add(boards);
+    const posts=new THREE.InstancedMesh(unitBox,rearPost,wovenPosts.length);
+    wovenPosts.forEach((matrix,i)=>posts.setMatrixAt(i,matrix));posts.name='woven-fence-uprights';posts.castShadow=true;posts.receiveShadow=true;group.add(posts);
+  }
   if(boardTransforms.length) {
     const boards=new THREE.InstancedMesh(unitBox,wood,boardTransforms.length);
     const tint=new THREE.Color();
@@ -415,5 +455,6 @@ export function buildGrounds(THREE, site, mats = {}) {
   }
   group.userData.units='metres';
   group.userData.periodPlanting={saplingHeight:site.sapling?.height??0.76,shrubHeight:maxShrubHeight,palm:false};
+  group.userData.periodFence={rear:'Red-brown horizontal woven boards from IMG_9952.jpeg',sides:'Weathered vertical boards; full historical treatment not resolved',boundaryChanged:false};
   return {group,colliders};
 }

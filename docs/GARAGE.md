@@ -26,7 +26,7 @@ The bench also contains a closed toolbox, a vise, a hammer, hanging tools, and a
 
 ![Garage contents with the roof and ceiling hidden for inspection](../dist/previews/garage-cutaway.webp)
 
-This offline preview uses the application's actual model geometry. The roof and ceiling are hidden only for this inspection view; lighting approximates the interactive scene.
+This inspection preview records the open-garage pass before the historical exterior-finish update. Its interior arrangement remains current; the later photo pass refines the cream siding, roof color and trim. The roof and ceiling are hidden only for this inspection view, and offline lighting approximates the interactive scene.
 
 ## Access and implementation
 
