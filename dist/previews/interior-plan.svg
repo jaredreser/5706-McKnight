@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="1500" viewBox="0 0 1150 1500" role="img" aria-labelledby="title description"><title id="title">5706 McKnight interior room study</title><desc id="description">Scaled first interpretation of Jared’s hand-drawn room layout. Backyard is at the top and the front porch at the bottom. All room polygons and internal doorway gaps come from the shared floorPlan model. Dimensions are provisional.</desc><metadata>{&quot;sources&quot;:[&quot;dist/js/floorplan.js&quot;,&quot;dist/js/site.js&quot;],&quot;floorPlanVersion&quot;:3,&quot;scalePixelsPerMeter&quot;:58}</metadata><g font-family="Arial,Helvetica,sans-serif"><rect width="1150" height="1500" fill="#f7f4e9"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="1500" viewBox="0 0 1150 1500" role="img" aria-labelledby="title description"><title id="title">5706 McKnight interior room study</title><desc id="description">Scaled first interpretation of Jared’s hand-drawn room layout. Backyard is at the top and the front porch at the bottom. All room polygons and internal doorway gaps come from the shared floorPlan model. Dimensions are provisional.</desc><metadata>{&quot;sources&quot;:[&quot;dist/js/floorplan.js&quot;,&quot;dist/js/site.js&quot;],&quot;floorPlanVersion&quot;:4,&quot;scalePixelsPerMeter&quot;:58}</metadata><g font-family="Arial,Helvetica,sans-serif"><rect width="1150" height="1500" fill="#f7f4e9"/>
 <text x="62" y="69" font-size="39" fill="#264b3a" text-anchor="start" font-family="Georgia,serif">5706 McKnight</text>
 <text x="64" y="101" font-size="14" fill="#677765" text-anchor="start" letter-spacing="2.2">INTERIOR ROOM STUDY</text>
 <text x="1085" y="67" font-size="16" fill="#677765" text-anchor="end" >First interpretation of Jared’s sketch</text>
@@ -147,7 +147,7 @@
 <text x="64" y="1258" font-size="22" fill="#264b3a" text-anchor="start" font-family="Georgia,serif">How to read this plan</text>
 <text x="64" y="1285" font-size="14" fill="#677765" text-anchor="start" >Wall gaps show clear doorways. Blue lines mark the family window. Door swings are not yet confirmed.</text>
 <text x="64" y="1307" font-size="14" fill="#677765" text-anchor="start" >Interior proportions are estimates fitted inside the fixed exterior. Dimensions describe room zones.</text>
-<text x="64" y="1329" font-size="14" fill="#677765" text-anchor="start" >Partition thickness: 0.12 m / 4.7 in. Exterior wall thickness: 0.20 m / 7.9 in. No furniture added.</text>
+<text x="64" y="1329" font-size="14" fill="#677765" text-anchor="start" >Room geometry only. See the furnished plan for fixtures and furniture in the same coordinates.</text>
 <rect x="64" y="1363" width="17" height="17" fill="#e5ead9" stroke="#acb8a1"/>
 <text x="89" y="1376" font-size="13" fill="#677765" text-anchor="start" >Living spaces</text>
 <rect x="212" y="1363" width="17" height="17" fill="#e3e9de" stroke="#acb8a1"/>

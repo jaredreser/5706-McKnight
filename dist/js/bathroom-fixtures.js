@@ -1,0 +1,237 @@
+/* Original bathroom geometry for Jared's first furnishing pass.
+ * The sketch fixes the two bathroom locations, but does not resolve their
+ * fittings. The two practical layouts below are therefore provisional.
+ * Local fixture front is +Z; all dimensions are metres.
+ */
+import {createFurnishingKit} from './furnishing-kit.js';
+
+export function buildBathrooms(THREE,site,plan){
+  const kit=createFurnishingKit(THREE,plan,'Bathroom fixtures');
+  const porcelain=kit.material('warm ivory bathroom porcelain',0xece9d9,{roughness:.23});
+  const inner=kit.material('ivory basin interior',0xe4e4d7,{roughness:.22,side:THREE.DoubleSide});
+  const seat=kit.material('ivory toilet seat and shower curtain',0xf4f0df,{roughness:.48,side:THREE.DoubleSide});
+  const chrome=kit.material('bathroom chrome fittings',0xb8c3c4,{metalness:.87,roughness:.19});
+  const shadow=kit.material('drain holes and cabinet recess',0x35423e,{roughness:.65});
+  const wood=kit.material('bathroom honey oak cabinetry',0x8b603b,{roughness:.61});
+  const doorWood=kit.material('bathroom oak raised panels',0xa3794e,{roughness:.58});
+  const laminate=kit.material('cream vanity laminate',0xd4ccb6,{roughness:.43});
+  const mirror=kit.material('bathroom mirror silver',0xb2c8ca,{metalness:.96,roughness:.09});
+  const glass=kit.material('clear shower glass',0xc3dbd5,{roughness:.12,transparent:true,opacity:.20,depthWrite:false,side:THREE.DoubleSide});
+  const lamp=kit.material('bathroom opal lamp globes',0xfff2d1,{roughness:.42,emissive:0xffe1a1,emissiveIntensity:.18});
+
+  function tileMaterial(name,color,grout){
+    const mat=kit.material(name,color,{roughness:.67});
+    if(!mat.map&&typeof document!=='undefined'){
+      const c=document.createElement('canvas');c.width=c.height=256;
+      const ctx=c.getContext('2d');
+      if(ctx){
+        ctx.fillStyle=grout;ctx.fillRect(0,0,256,256);
+        for(let y=0;y<8;y++)for(let x=0;x<8;x++){
+          ctx.fillStyle=(x+y)%3===0?'#f4f0e5':'#ebe9df';ctx.fillRect(x*32+1.2,y*32+1.2,29.6,29.6);
+          ctx.fillStyle='rgba(255,255,255,.22)';ctx.fillRect(x*32+2,y*32+2,28,1);
+        }
+        const map=new THREE.CanvasTexture(c);map.colorSpace=THREE.SRGBColorSpace;map.wrapS=map.wrapT=THREE.RepeatWrapping;mat.map=map;
+      }
+    }
+    return mat;
+  }
+  const tile=tileMaterial('bathroom pale glazed square tile',0xd8e0d6,'#aab3aa');
+  const floorTile=tileMaterial('bathroom small cream floor tile',0xd4d0ba,'#a09e91');
+  const border=kit.material('muted sage tile border',0x7c9990,{roughness:.5});
+
+  // Every outline has the same winding. Lofted rings form true recesses,
+  // leaving the bathtub, sinks, toilet bowls and shower tray visibly hollow.
+  function roundedOutline(w,d,r,segments=8){
+    const pts=[],hw=w/2,hd=d/2,rr=Math.min(r,hw,hd);
+    const corners=[[hw-rr,hd-rr,0],[-hw+rr,hd-rr,Math.PI/2],[-hw+rr,-hd+rr,Math.PI],[hw-rr,-hd+rr,Math.PI*1.5]];
+    for(const [cx,cz,a] of corners)for(let i=0;i<=segments;i++){const q=a+i/segments*Math.PI/2;pts.push([cx+rr*Math.cos(q),cz+rr*Math.sin(q)]);}
+    return pts;
+  }
+  function ellipse(w,d,n=48){return Array.from({length:n},(_,i)=>[Math.cos(i/n*Math.PI*2)*w/2,Math.sin(i/n*Math.PI*2)*d/2]);}
+  function loft(rings,inward=false){
+    const positions=[],uvs=[],indices=[],n=rings[0].points.length;
+    rings.forEach((r,j)=>r.points.forEach(([x,z],i)=>{positions.push(x,r.y,z);uvs.push(i/n,j/(rings.length-1));}));
+    for(let row=0;row<rings.length-1;row++)for(let i=0;i<n;i++){
+      const j=(i+1)%n,a=row*n+i,b=(row+1)*n+i,c=(row+1)*n+j,d=row*n+j;
+      if(inward)indices.push(a,c,b,a,d,c);else indices.push(a,b,c,a,c,d);
+    }
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));g.setIndex(indices);g.computeVertexNormals();return g;
+  }
+  function flatRing(outer,inside,y,up=true){
+    const p=[],uv=[],idx=[],n=outer.length;
+    for(const list of [outer,inside])for(const [x,z] of list){p.push(x,y,z);uv.push(x+.5,z+.5);}
+    for(let i=0;i<n;i++){const j=(i+1)%n;if(up)idx.push(i,n+i,n+j,i,n+j,j);else idx.push(i,n+j,n+i,i,j,n+j);}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g;
+  }
+  function cap(outline,y){
+    const p=[0,y,0],uv=[.5,.5],idx=[];
+    outline.forEach(([x,z])=>{p.push(x,y,z);uv.push(x+.5,z+.5);});
+    for(let i=0;i<outline.length;i++)idx.push(0,(i+1)%outline.length+1,i+1);
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g;
+  }
+  function roundedSolid(parent,name,w,d,y0,y1,r,mat){
+    const o=roundedOutline(w,d,r);kit.mesh(parent,name+' sides',loft([{points:o,y:y0},{points:o,y:y1}]),mat);kit.mesh(parent,name+' top',cap(o,y1),mat);
+  }
+  function tube(parent,name,points,radius,mat=chrome){
+    const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));
+    return kit.mesh(parent,name,new THREE.TubeGeometry(curve,Math.max(8,points.length*5),radius,8,false),mat);
+  }
+  function sphere(parent,name,x,y,z,sx,sy,sz,mat){const mesh=kit.mesh(parent,name,new THREE.SphereGeometry(1,20,14),mat,x,y,z);mesh.scale.set(sx,sy,sz);return mesh;}
+  function disc(parent,name,x,y,z,r,mat=chrome){return kit.cylinder(parent,name,r,r,.008,x,y,z,mat,24);}
+  function drain(parent,x,y,z,r=.026){
+    disc(parent,'chrome drain flange',x,y,z,r);disc(parent,'dark drain opening',x,y+.004,z,r*.61,shadow);
+    for(let i=0;i<4;i++){const a=i*Math.PI/2;disc(parent,'drain perforation',x+Math.cos(a)*r*.69,y+.005,z+Math.sin(a)*r*.69,r*.095,shadow);}
+  }
+  function faucet(parent,y,z){
+    kit.box(parent,'faucet escutcheon',.285,.012,.063,0,y,z,chrome);
+    tube(parent,'curved faucet spout',[[0,y,z],[0,y+.12,z],[0,y+.16,z+.055],[0,y+.14,z+.13],[0,y+.10,z+.14]],.012);
+    for(const x of [-.105,.105]){
+      kit.cylinder(parent,'tap stem',.013,.017,.045,x,y+.028,z,chrome,16);
+      kit.box(parent,'crosshead faucet handle',.066,.012,.018,x,y+.056,z,porcelain);
+      kit.box(parent,'crosshead faucet handle',.018,.012,.066,x,y+.056,z,porcelain);
+      disc(parent,'tap cap',x,y+.065,z,.011,chrome);
+    }
+  }
+  function tilePanel(parent,name,w,h,d,x,y,z){
+    kit.box(parent,name,w,h,d,x,y,z,tile);
+  }
+  function bathFloor(roomId,x,z,w,d){
+    const o=kit.item({id:roomId+'-tile-floor',name:roomId==='hall-bath'?'Hall bathroom tile floor':'Master bathroom tile floor',roomId,x,z,width:w,depth:d,height:.006,bottom:.002,category:'bathroom',symbol:'floor',collide:false});
+    kit.box(o,'small square floor tiles',w,.006,d,0,.003,0,floorTile);
+  }
+
+  function bathtub(){
+    const o=kit.item({id:'hall-bathtub',name:'Hall bath tub and shower',roomId:'hall-bath',x:2.88,z:-13.45,width:1.80,depth:.85,height:2.16,category:'bathroom',symbol:'bathtub',notes:'Provisional tub/shower across the north wall, with the bathroom aisle on its south side.'});
+    const shellBottom=roundedOutline(1.69,.70,.11),shellTop=roundedOutline(1.76,.77,.12),opening=roundedOutline(1.51,.54,.16),bottom=roundedOutline(1.25,.35,.13);
+    kit.mesh(o,'tub apron and rounded exterior',loft([{points:shellBottom,y:.025},{points:shellBottom,y:.10},{points:shellTop,y:.51}]),porcelain);
+    kit.mesh(o,'tub hollow sloping basin',loft([{points:bottom,y:.16},{points:roundedOutline(1.35,.42,.15),y:.22},{points:opening,y:.51}],true),inner);
+    kit.mesh(o,'tub bottom',cap(bottom,.16),inner);
+    kit.mesh(o,'tub flat rim',flatRing(shellTop,opening,.51),porcelain);
+    kit.box(o,'tub apron lower seam',1.54,.018,.015,0,.09,.359,laminate);
+    drain(o,-.51,.167,0,.029);
+    tilePanel(o,'tiled tub back wall',1.80,1.65,.018,0,1.28,-.414);
+    tilePanel(o,'tiled shower end wall',.018,1.65,.82,-.889,1.28,0);
+    kit.box(o,'tub surround sage tile band',1.79,.06,.019,0,1.62,-.402,border);
+    kit.box(o,'shower end sage tile band',.019,.06,.81,-.878,1.62,0,border);
+    // The fixtures sit on the west end, with the shower head aimed into the tub.
+    tube(o,'tub wall shower riser',[[-.858,.72,-.10],[-.858,1.87,-.10],[-.82,1.99,-.10],[-.67,1.98,-.10]],.012);
+    const head=kit.cylinder(o,'tub shower head',.065,.043,.07,-.65,1.95,-.10,chrome,24);head.rotation.z=.75;
+    const face=kit.cylinder(o,'tub shower spray face',.060,.060,.006,-.622,1.922,-.10,shadow,24);face.rotation.z=.75;
+    for(const z of [-.20,.03]){const knob=kit.cylinder(o,'tub tap handle',.033,.033,.045,-.833,.84,z,porcelain,20);knob.rotation.z=Math.PI/2;}
+    tube(o,'tub filler spout',[[-.86,.66,-.085],[-.70,.66,-.085],[-.66,.62,-.085]],.020);
+    const overflow=kit.cylinder(o,'tub overflow plate',.025,.025,.009,-.736,.39,0,chrome,24);overflow.rotation.z=Math.PI/2;
+    tube(o,'shower curtain rod',[[-.85,2.10,.354],[.85,2.10,.354]],.012);
+    // A small gathered curtain makes the shower readable without hiding the tub.
+    const pts=[],uv=[],indices=[],nx=24,ny=5;
+    for(let y=0;y<=ny;y++)for(let x=0;x<=nx;x++){const xx=-.81+x/nx*.285,zz=.342+Math.cos(x/nx*Math.PI*10)*.018;pts.push(xx,.50+y/ny*1.55,zz);uv.push(x/nx,y/ny);}
+    for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){const a=y*(nx+1)+x,b=a+nx+1;indices.push(a,b,a+1,a+1,b,b+1);}
+    const curtain=new THREE.BufferGeometry();curtain.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));curtain.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));curtain.setIndex(indices);curtain.computeVertexNormals();kit.mesh(o,'gathered ivory shower curtain',curtain,seat);
+    for(let i=0;i<6;i++){const ring=kit.mesh(o,'curtain ring',new THREE.TorusGeometry(.026,.003,6,16),chrome,-.79+i*.047,2.077,.354);ring.rotation.y=Math.PI/2;}
+  }
+
+  function vanity({id,roomId,x,z,width,yaw}){
+    const depth=.54,o=kit.item({id,name:roomId==='hall-bath'?'Hall bathroom sink and vanity':'Master bathroom sink and vanity',roomId,x,z,width,depth,height:2.09,yaw,category:'bathroom',symbol:'sink',notes:'Wood vanity, recessed ivory basin, mirror and globe lights are provisional finishes.'});
+    const bodyW=width-.04,bodyD=depth-.08;
+    kit.box(o,'vanity recessed toe kick',bodyW-.09,.10,bodyD-.07,0,.055,-.025,shadow);
+    kit.box(o,'vanity bottom shelf',bodyW,.035,bodyD,0,.12,0,wood);
+    for(const sx of [-1,1])kit.box(o,'vanity side panel',.026,.66,bodyD,sx*(bodyW/2-.013),.445,0,wood);
+    kit.box(o,'vanity back panel',bodyW,.66,.025,0,.445,-bodyD/2+.0125,wood);
+    kit.box(o,'vanity front frame',bodyW,.67,.025,0,.445,bodyD/2-.0125,wood);
+    for(const sx of [-1,1]){
+      const dw=bodyW/2-.027;
+      kit.box(o,'vanity cabinet door',dw,.54,.022,sx*(bodyW/4),.43,bodyD/2+.009,doorWood);
+      kit.box(o,'raised inset door panel',dw-.085,.42,.012,sx*(bodyW/4),.43,bodyD/2+.025,wood);
+      tube(o,'cabinet curved pull',[[sx*.055,.46,bodyD/2+.017],[sx*.055,.48,bodyD/2+.028],[sx*.055,.56,bodyD/2+.028],[sx*.055,.58,bodyD/2+.017]],.006);
+    }
+    const outer=roundedOutline(width,depth,.023),cutout=roundedOutline(.49,.345,.15).map(([a,b])=>[a,b+.02]);
+    kit.mesh(o,'laminate countertop rim',flatRing(outer,cutout,.825),laminate);
+    kit.mesh(o,'countertop outside edge',loft([{points:outer,y:.793},{points:outer,y:.825}]),laminate);
+    const lower=roundedOutline(.31,.19,.08).map(([a,b])=>[a,b+.02]);
+    kit.mesh(o,'sink sloping hollow bowl',loft([{points:lower,y:.65},{points:roundedOutline(.39,.26,.11).map(([a,b])=>[a,b+.02]),y:.69},{points:cutout,y:.825}],true),inner);
+    const bottom=kit.mesh(o,'sink bowl floor',cap(roundedOutline(.31,.19,.08),.65),inner,0,0,.02);
+    const rimOuter=roundedOutline(.53,.38,.16).map(([a,b])=>[a,b+.02]);kit.mesh(o,'ivory sink lip',flatRing(rimOuter,cutout,.829),porcelain);
+    drain(o,0,.658,.02,.020);
+    faucet(o,.837,-.19);
+    kit.box(o,'short laminate backsplash',width,.085,.023,0,.868,-.253,laminate);
+    const mw=width-.12;
+    kit.box(o,'mirror metal frame',mw+.035,.735,.025,0,1.48,-.251,chrome);
+    kit.box(o,'silver mirror face',mw,.70,.009,0,1.48,-.232,mirror);
+    kit.box(o,'globe light wall plate',mw*.76,.105,.026,0,1.994,-.250,chrome);
+    for(const xx of [-1,0,1]){
+      kit.box(o,'lamp bracket',.025,.025,.07,xx*mw*.30,1.994,-.20,chrome);
+      sphere(o,'opal globe vanity light',xx*mw*.30,1.994,-.15,.065,.065,.065,lamp);
+    }
+  }
+
+  function toilet({id,roomId,x,z,yaw}){
+    const o=kit.item({id,name:roomId==='hall-bath'?'Hall bathroom toilet':'Master bathroom toilet',roomId,x,z,width:.44,depth:.72,height:.96,yaw,category:'bathroom',symbol:'toilet',notes:'Conventional tank toilet, provisional position.'});
+    const base=ellipse(.24,.40),baseTop=ellipse(.235,.33);
+    kit.mesh(o,'toilet pedestal foot',loft([{points:base,y:.009},{points:base,y:.052},{points:baseTop,y:.27}]),porcelain,0,0,.045);
+    const outerLower=ellipse(.27,.36),outerMiddle=ellipse(.415,.585),outerTop=ellipse(.405,.575);
+    kit.mesh(o,'sculpted toilet bowl outside',loft([{points:outerLower,y:.19},{points:outerMiddle,y:.32},{points:outerTop,y:.405}]),porcelain,0,0,.055);
+    const insideTop=ellipse(.29,.445),insideLower=ellipse(.125,.205);
+    kit.mesh(o,'toilet bowl recessed interior',loft([{points:insideLower,y:.24},{points:ellipse(.21,.32),y:.285},{points:insideTop,y:.405}],true),inner,0,0,.055);
+    kit.mesh(o,'toilet bowl bottom',cap(insideLower,.241),inner,0,0,.055);
+    drain(o,0,.248,.063,.029);
+    kit.mesh(o,'porcelain toilet bowl rim',flatRing(outerTop,insideTop,.405),porcelain,0,0,.055);
+    const seatOuter=ellipse(.435,.595),seatInner=ellipse(.29,.445);
+    kit.mesh(o,'open toilet seat top',flatRing(seatOuter,seatInner,.438),seat,0,0,.055);
+    kit.mesh(o,'toilet seat rounded edge',loft([{points:seatOuter,y:.416},{points:seatOuter,y:.438}]),seat,0,0,.055);
+    kit.mesh(o,'toilet seat inside edge',loft([{points:seatInner,y:.416},{points:seatInner,y:.438}],true),seat,0,0,.055);
+    const tank=new THREE.Group();tank.position.z=-.245;o.add(tank);
+    roundedSolid(tank,'rounded cistern',.385,.20,.35,.795,.027,porcelain);
+    roundedSolid(tank,'cistern lid',.406,.218,.795,.825,.031,seat);
+    const handle=kit.box(o,'flush lever',.060,.017,.014,-.12,.729,-.132,chrome);handle.rotation.z=-.14;
+    // The lid is raised, exposing the hollow bowl in cutaway and walking views.
+    const lid=sphere(o,'raised oval toilet lid',0,.679,-.168,.208,.263,.018,seat);lid.rotation.x=-.075;
+    for(const xx of [-.12,.12]){const hinge=kit.cylinder(o,'seat hinge',.019,.019,.047,xx,.44,-.165,chrome,16);hinge.rotation.z=Math.PI/2;}
+    tube(o,'toilet supply pipe',[[.17,.11,-.245],[.17,.22,-.245],[.16,.35,-.245]],.008,chrome);
+  }
+
+  function shower(){
+    const w=.94,d=.95,o=kit.item({id:'master-shower',name:'Master bathroom shower',roomId:'ensuite',x:7.18,z:-10.73,width:w,depth:d,height:2.14,yaw:Math.PI,category:'bathroom',symbol:'shower',notes:'Compact stand-alone shower in the southeast corner, with a glass door facing north.'});
+    const outside=roundedOutline(w,d,.025),inside=roundedOutline(w-.10,d-.10,.025),bottom=roundedOutline(w-.14,d-.14,.028);
+    kit.mesh(o,'shower tray apron',loft([{points:outside,y:.01},{points:outside,y:.12}]),porcelain);
+    kit.mesh(o,'shower tray rim',flatRing(outside,inside,.12),porcelain);
+    kit.mesh(o,'recessed shower tray',loft([{points:bottom,y:.045},{points:inside,y:.12}],true),inner);
+    kit.mesh(o,'shower tray floor',cap(bottom,.045),inner);drain(o,0,.052,0,.038);
+    tilePanel(o,'shower tiled back',w-.018,2.04,.018,0,1.10,-d/2+.014);
+    tilePanel(o,'shower tiled side',.018,2.04,d-.018,-w/2+.014,1.10,0);
+    kit.box(o,'shower back sage border',w-.025,.055,.020,0,1.62,-d/2+.026,border);
+    kit.box(o,'shower side sage border',.020,.055,d-.025,-w/2+.026,1.62,0,border);
+    // Framed front door and side screen remain transparent, so the fittings read.
+    kit.box(o,'clear shower front door',w-.10,1.82,.008,0,1.055,d/2-.023,glass);
+    kit.box(o,'clear shower side screen',.008,1.82,d-.075,w/2-.022,1.055,.003,glass);
+    for(const x of [-w/2+.020,w/2-.020])kit.box(o,'shower front vertical frame',.024,1.93,.024,x,1.06,d/2-.021,chrome);
+    for(const y of [.11,2.015]){
+      kit.box(o,'shower front horizontal frame',w-.018,.025,.027,0,y,d/2-.022,chrome);
+      kit.box(o,'shower side horizontal frame',.025,.025,d-.035,w/2-.022,y,0,chrome);
+    }
+    kit.box(o,'shower side rear frame',.025,1.93,.025,w/2-.022,1.06,-d/2+.022,chrome);
+    tube(o,'shower door pull',[[.285,.91,d/2-.030],[.285,.93,d/2-.020],[.285,1.10,d/2-.020],[.285,1.12,d/2-.030]],.010);
+    tube(o,'shower wall riser',[[0,.96,-d/2+.05],[0,1.87,-d/2+.05],[0,1.99,-.33],[0,1.94,-.23]],.012);
+    const head=kit.cylinder(o,'shower head',.065,.045,.065,0,1.925,-.21,chrome,24);head.rotation.x=-.75;
+    const face=kit.cylinder(o,'shower spray face',.059,.059,.007,0,1.900,-.188,shadow,24);face.rotation.x=-.75;
+    for(const x of [-.12,.12]){
+      const esc=kit.cylinder(o,'shower tap escutcheon',.047,.047,.012,x,1.02,-d/2+.038,chrome,24);esc.rotation.x=Math.PI/2;
+      const tap=kit.cylinder(o,'shower crosshead tap',.030,.030,.035,x,1.02,-d/2+.059,porcelain,20);tap.rotation.x=Math.PI/2;
+    }
+    kit.box(o,'small shower soap shelf',.19,.023,.10,-.20,1.22,-d/2+.07,porcelain);
+  }
+
+  bathFloor('hall-bath',2.89265,-12.60,1.875,2.56);
+  bathFloor('ensuite',6.35298,-11.225,2.666,2.01);
+  bathtub();
+  toilet({id:'hall-toilet',roomId:'hall-bath',x:2.31,z:-12.60,yaw:Math.PI/2});
+  vanity({id:'hall-vanity',roomId:'hall-bath',x:2.22,z:-11.84,width:.85,yaw:Math.PI/2});
+  vanity({id:'master-vanity',roomId:'ensuite',x:5.62,z:-11.96,width:1.08,yaw:0});
+  toilet({id:'master-toilet',roomId:'ensuite',x:5.40,z:-10.72,yaw:Math.PI/2});
+  shower();
+  const result=kit.finish();
+  result.notes=[
+    'The sketch specifies bathroom locations but not fixture positions, styles or colours. All bathroom furnishings are a practical first interpretation.',
+    'Hall bath: tub/shower on north wall, toilet and sink on west wall. Master bath: north-west vanity, south-west toilet, south-east shower.',
+    'Doors, partitions, exterior windows and the measured building footprint are unchanged.'
+  ];
+  return result;
+}

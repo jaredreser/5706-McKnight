@@ -6,6 +6,7 @@ import {buildGrounds} from './grounds.js';
 import {floorPlan,roomAt,roomArea} from './floorplan.js';
 import {buildInterior} from './interior.js';
 import {buildVehicles} from './vehicles.js';
+import {buildFurnishings,findRoomWalkPoint,furnishingRoomSummaries} from './furnishings.js';
 
 const $=s=>document.querySelector(s);
 const world=$('#world');
@@ -57,8 +58,9 @@ const house=buildHouse(THREE,site,mats);
 const grounds=buildGrounds(THREE,site,mats);
 const interior=buildInterior(THREE,site,floorPlan);
 const vehicles=buildVehicles(THREE,site);
-scene.add(grounds.group,house.group,interior.group,vehicles.group);
-const colliders=[...house.colliders,...grounds.colliders,...interior.colliders,...vehicles.colliders];
+const furnishings=buildFurnishings(THREE,site,floorPlan);
+scene.add(grounds.group,house.group,interior.group,vehicles.group,furnishings.group);
+const colliders=[...house.colliders,...grounds.colliders,...interior.colliders,...vehicles.colliders,...furnishings.colliders];
 scene.add(new THREE.AmbientLight(0xfff1de,.20));
 const selectedOutline=new THREE.Group();selectedOutline.name='Selected room';scene.add(selectedOutline);
 const measureGroup=new THREE.Group();measureGroup.name='Dimensions';measureGroup.visible=false;scene.add(measureGroup);
@@ -85,7 +87,7 @@ $('#measure-values').innerHTML=values.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</
 
 let view='aerial',yaw=.40,pitch=.63,distance=55,target=new THREE.Vector3(-1,0,-8),panTarget=target.clone();
 let walkYaw=0,walkPitch=0,walkPos=new THREE.Vector3(1.35,1.78,8.8);
-let selectedRoom=null;
+let selectedRoom=null,showRoomNames=false;
 const keys=new Set();const touches=new Map();let drag=null,pinchDistance=0,joystick={x:0,y:0};
 function orbitCamera(){const horizontal=distance*Math.cos(pitch);perspective.position.set(target.x+Math.sin(yaw)*horizontal,target.y+distance*Math.sin(pitch),target.z+Math.cos(yaw)*horizontal);perspective.lookAt(target);}
 const isPlan=()=>view==='plan'||view==='rooms';
@@ -96,9 +98,10 @@ function chooseView(next,spawn=null){
   const cutaway=next==='rooms'||next==='cutaway';
   house.roofGroup.visible=!cutaway;house.ceilingGroup.visible=!cutaway;
   house.setDoorsOpen(cutaway||next==='walk');interior.setCutaway(cutaway);
+  interior.labelsGroup.visible=cutaway&&showRoomNames;
   selectedOutline.visible=cutaway;
   $('#room-panel').hidden=!cutaway;$('#walk-location').hidden=next!=='walk';
-  if(!selectedRoom)$('#room-description').textContent=next==='cutaway'?'Orbit to inspect the walls. Choose Rooms to select a room.':'A first pass from your sketch. Tap a room to inspect it.';
+  if(!selectedRoom)$('#room-description').textContent=next==='cutaway'?'Orbit to see the furnishings. Choose Rooms to enter a particular room.':'Tap a room to inspect its furnishings or walk inside.';
   $('#joystick').hidden=next!=='walk';$('#walk-reticle').hidden=next!=='walk';$('#scale-bar').style.display=isPlan()?'block':'none';
   $('#hint-text').innerHTML=next==='walk'?(finePointer?'WASD / arrows <b>·</b> Drag to look':'Left pad to move <b>·</b> Drag to look'):next==='rooms'?'Tap a room <b>·</b> Drag to pan <b>·</b> Zoom to inspect':next==='plan'?'Drag to pan <b>·</b> Scroll to zoom':finePointer?'Drag to orbit <b>·</b> Scroll to zoom':'Drag to orbit <b>·</b> Pinch to zoom';
   if(isPlan()){
@@ -122,19 +125,22 @@ function selectRoom(room){
     const points=room.polygon.map(([x,z])=>new THREE.Vector3(x,floorPlan.wallTop+.015,z));points.push(points[0].clone());
     const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineBasicMaterial({color:0xb27a38,depthTest:false}));line.renderOrder=21;selectedOutline.add(line);
     $('#room-title').textContent=room.name;
-    $('#room-description').textContent=`About ${Math.round(roomArea(room)*10.7639)} sq ft · provisional room division`;
+    $('#room-description').textContent=`${furnishingRoomSummaries[room.id]||'Room layout from your drawing.'} About ${Math.round(roomArea(room)*10.7639)} sq ft.`;
     $('#enter-room').textContent='Enter this room';
   }else{
-    $('#room-title').textContent='Your room layout';
-    $('#room-description').textContent='A first pass from your sketch. Tap a room to inspect it.';
+    $('#room-title').textContent='Coming inside';
+    $('#room-description').textContent='Tap a room to inspect its furnishings or walk inside.';
     $('#enter-room').textContent='Walk inside';
   }
 }
 $('#enter-room').onclick=()=>{
-  const p=selectedRoom?.label||[1.35,-2.5];house.setDoorsOpen(true);
+  house.setDoorsOpen(true);
+  const p=findRoomWalkPoint(selectedRoom,colliders,floorPlan.floorY)||[1.35,-2.5];
   if(!blocked(p[0],p[1]))chooseView('walk',p);
   else chooseView('walk',[1.35,-2.5]);
 };
+$('#show-furnishings').onchange=e=>furnishings.setVisible(e.target.checked);
+$('#show-room-names').onchange=e=>{showRoomNames=e.target.checked;interior.labelsGroup.visible=(view==='rooms'||view==='cutaway')&&showRoomNames;};
 selectRoom(null);
 function showMeasures(visible){measureGroup.visible=visible;$('#measure-panel').hidden=!visible;$('#measure-toggle').setAttribute('aria-pressed',visible);}
 $('#measure-toggle').onclick=()=>showMeasures(!measureGroup.visible);$('#close-measures').onclick=()=>showMeasures(false);
@@ -212,4 +218,4 @@ const initialView=new URL(location.href).searchParams.get('view');
 chooseView(['rooms','cutaway','front','yard','walk','plan'].includes(initialView)?initialView:'aerial');requestAnimationFrame(animate);
 
 // Small read-only inspection surface for verifying the geometry and running view checks.
-window.mcknight={site,calibration,floorPlan,scene,renderer,house,interior,vehicles,get camera(){return camera;},get view(){return view;},chooseView,get statistics(){return{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries};}};
+window.mcknight={site,calibration,floorPlan,scene,renderer,house,interior,vehicles,furnishings,get camera(){return camera;},get view(){return view;},chooseView,get statistics(){return{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries};}};

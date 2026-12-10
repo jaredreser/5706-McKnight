@@ -1,0 +1,270 @@
+/* Kitchen and utility furnishings interpreted from Jared's remembered plan.
+ * The shell and its doors are fixed. Exact appliance models, cabinet finishes,
+ * and the north-wall laundry alignment remain provisional.
+ */
+import {createFurnishingKit} from './furnishing-kit.js';
+
+export function buildKitchenUtility(THREE,site,plan){
+  const kit=createFurnishingKit(THREE,plan,'Kitchen and utility furnishings');
+  const wood=kit.material('kitchen warm oak wood',0x92603c,{roughness:.68});
+  const panel=kit.material('kitchen recessed oak wood panels',0x805233,{roughness:.72});
+  const edge=kit.material('kitchen cabinet edge wood',0xad7949,{roughness:.62});
+  const dark=kit.material('appliance seams and toe recesses',0x282b29,{roughness:.70});
+  const almond=kit.material('almond enamel appliances',0xd7cbb1,{roughness:.32,metalness:.10});
+  const ivory=kit.material('warm ivory appliance panels',0xe7dfc9,{roughness:.34,metalness:.06});
+  const laminate=kit.material('cream laminate work surfaces',0xcfc5aa,{roughness:.48});
+  const chrome=kit.material('brushed chrome kitchen fittings',0xb8c1bf,{roughness:.28,metalness:.80});
+  const steel=kit.material('stainless steel sink bowls',0xa9b4b1,{roughness:.35,metalness:.70});
+  const black=kit.material('black appliance glass',0x1f2b2b,{roughness:.25,metalness:.16});
+  const glass=kit.material('clear blender pitcher',0xaac2bd,{roughness:.16,transparent:true,opacity:.29,depthWrite:false});
+  const ceramic=kit.material('glazed ochre cookie jar',0xb8833d,{roughness:.32});
+  const copper=kit.material('utility pipe fittings',0x9e7c51,{roughness:.44,metalness:.55});
+  const red=kit.material('small red indicator lamp',0xb8523c,{roughness:.32});
+  const green=kit.material('small green clock display',0x94b08a,{roughness:.52});
+  const B=(p,n,w,h,d,x,y,z,m)=>kit.box(p,n,w,h,d,x,y,z,m);
+  const C=(p,n,rt,rb,h,x,y,z,m,s=24)=>kit.cylinder(p,n,rt,rb,h,x,y,z,m,s);
+  const M=(p,n,g,m,x=0,y=0,z=0)=>kit.mesh(p,n,g,m,x,y,z);
+  const group=(parent,name,x=0,y=0,z=0)=>{const g=new THREE.Group();g.name=name;g.position.set(x,y,z);parent.add(g);return g;};
+  function pipe(parent,name,points,radius=.012,mat=chrome){
+    const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));
+    return M(parent,name,new THREE.TubeGeometry(curve,Math.max(12,points.length*5),radius,7,false),mat);
+  }
+  function knob(parent,x,y,z,r=.021,mat=dark){const k=C(parent,'round appliance control',r,r,.022,x,y,z,mat,16);k.rotation.x=Math.PI/2;B(parent,'control marker',.003,.015,.003,x,y+.004,z+.013,ivory);}
+  function handle(parent,x,y,z,w=.13){
+    B(parent,'cabinet handle',w,.016,.022,x,y,z,chrome);
+    for(const side of [-1,1])B(parent,'handle post',.014,.017,.020,x+side*w*.38,y,z-.017,chrome);
+  }
+  function doorFace(parent,x,y,z,w,h){
+    B(parent,'cabinet door frame',w,h,.025,x,y,z,wood);
+    B(parent,'recessed wood panel',Math.max(.03,w-.075),Math.max(.03,h-.075),.009,x,y,z+.016,panel);
+    for(const side of [-1,1])B(parent,'raised panel bevel',.011,Math.max(.03,h-.068),.009,x+side*(w-.062)/2,y,z+.023,edge);
+    B(parent,'panel top rail',Math.max(.03,w-.060),.011,.009,x,y+(h-.062)/2,z+.023,edge);
+  }
+  function cabinet(parent,w,h=.865,d=.60,doors=2,top=true){
+    B(parent,'cabinet recessed plinth',w-.05,.10,d-.08,0,.05,-.02,dark);
+    if(top){
+      B(parent,'cabinet carcass',w,h-.10,d,0,(h+.10)/2,0,wood);
+    }else{
+      // The sink cabinet is open beneath the countertop. A solid carcass box
+      // here would put a wooden horizontal plane through the lowered basins.
+      for(const side of [-1,1])B(parent,'sink cabinet side',.022,h-.10,d,side*(w/2-.011),(h+.10)/2,0,wood);
+      B(parent,'sink cabinet bottom',w-.044,.028,d-.044,0,.114,0,wood);
+      B(parent,'sink cabinet back',w-.044,h-.10,.022,0,(h+.10)/2,-d/2+.011,wood);
+      B(parent,'sink cabinet front rail',w-.044,.065,.022,0,h-.0325,d/2-.011,wood);
+    }
+    const dw=(w-.035)/doors;
+    for(let i=0;i<doors;i++){
+      const x=-w/2+.0175+dw*(i+.5);
+      doorFace(parent,x,.365,d/2+.012,dw-.012,.48);
+      doorFace(parent,x,.740,d/2+.012,dw-.012,.18);
+      handle(parent,x,.743,d/2+.053,Math.min(.15,dw*.45));
+      handle(parent,x,.542,d/2+.053,Math.min(.13,dw*.40));
+    }
+    if(top)B(parent,'laminate countertop',w+.025,.035,d+.035,0,h+.0175,.005,laminate);
+  }
+  function roundedPath(w,d,r,Path=THREE.Shape){
+    const s=new Path(),x=-w/2,z=-d/2;
+    s.moveTo(x+r,z);s.lineTo(x+w-r,z);s.quadraticCurveTo(x+w,z,x+w,z+r);
+    s.lineTo(x+w,z+d-r);s.quadraticCurveTo(x+w,z+d,x+w-r,z+d);
+    s.lineTo(x+r,z+d);s.quadraticCurveTo(x,z+d,x,z+d-r);
+    s.lineTo(x,z+r);s.quadraticCurveTo(x,z,x+r,z);return s;
+  }
+  function enamelBody(parent,name,w,h,d,x,y,z,mat){
+    const shape=roundedPath(w,h,.025);
+    const geo=new THREE.ExtrudeGeometry(shape,{depth:d-.022,bevelEnabled:true,bevelThickness:.011,bevelSize:.007,bevelSegments:2,steps:1,curveSegments:3});
+    geo.translate(0,0,-(d-.022)/2);
+    return M(parent,name,geo,mat,x,y,z);
+  }
+  function sinkBowl(parent,cx,topY){
+    const outline=roundedPath(.46,.415,.055).getPoints(4),n=outline.length-1;
+    const pos=[],indices=[];
+    for(let row=0;row<2;row++)for(let i=0;i<n;i++){
+      const p=outline[i],scale=row?.73:1;pos.push(cx+p.x*scale,topY-(row?.205:0),-p.y*scale);
+    }
+    for(let i=0;i<n;i++){const j=(i+1)%n;indices.push(i,j,n+j,i,n+j,n+i);}
+    pos.push(cx,topY-.205,0);const center=n*2;
+    for(let i=0;i<n;i++)indices.push(n+i,n+(i+1)%n,center);
+    const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setIndex(indices);geo.computeVertexNormals();
+    M(parent,'recessed stainless sink bowl',geo,steel);
+    C(parent,'sink drain dark recess',.027,.027,.005,cx,topY-.201,0,dark,20);
+    C(parent,'sink drain chrome rim',.032,.032,.003,cx,topY-.202,0,chrome,20);
+    for(const off of [-.014,0,.014])B(parent,'sink drain strainer slot',.003,.003,.040,cx+off,topY-.197,0,dark);
+  }
+  function faucet(parent,y,z=-.205){
+    pipe(parent,'arched mixer faucet',[[0,y,z],[0,y+.20,z],[0,y+.28,z+.07],[0,y+.25,z+.20],[0,y+.19,z+.23]],.012,chrome);
+    C(parent,'faucet base',.032,.037,.022,0,y,z,chrome);
+    for(const x of [-.14,.14]){
+      C(parent,'mixer tap base',.025,.028,.021,x,y,z,chrome,18);
+      C(parent,'mixer tap stem',.009,.009,.04,x,y+.024,z,chrome,14);
+      B(parent,'cross faucet handle',.065,.010,.012,x,y+.043,z,chrome);
+      B(parent,'cross faucet handle',.012,.010,.065,x,y+.043,z,chrome);
+    }
+  }
+
+  // WEST WORK RUN: the sink sits below the existing side window. Local +Z
+  // is the front of every appliance, so these face east into the kitchen.
+  const westYaw=Math.PI/2;
+  const stove=kit.item({id:'kitchen-stove',name:'Electric stove and oven',roomId:'kitchen',x:-7.31,z:-7.28,width:.76,depth:.72,height:1.07,yaw:westYaw,category:'appliance',symbol:'stove',notes:'Stove on the southwest work run follows the sketch; coil model and almond finish are provisional.'});
+  enamelBody(stove,'almond stove body',.735,.85,.62,0,.475,-.015,almond);
+  B(stove,'stove foot recess',.70,.08,.55,0,.04,0,dark);
+  B(stove,'enamel cooktop',.75,.038,.65,0,.915,-.005,ivory);
+  for(const x of [-.18,.18])for(const z of [-.16,.13]){
+    C(stove,'burner drip pan',.118,.118,.009,x,.940,z,chrome,24);
+    for(const r of [.035,.061,.087,.107]){const coil=M(stove,'electric coil ring',new THREE.TorusGeometry(r,.008,5,24),dark,x,.947,z);coil.rotation.x=Math.PI/2;}
+  }
+  B(stove,'raised stove control panel',.74,.12,.078,0,1.00,-.275,almond);
+  for(const x of [-.25,-.12,.12,.25])knob(stove,x,1.003,-.224,.022);
+  B(stove,'oven window surround',.62,.34,.019,0,.48,.311,dark);
+  B(stove,'oven glass window',.51,.24,.009,0,.48,.323,black);
+  handle(stove,0,.700,.350,.53);
+  B(stove,'lower storage drawer seam',.64,.006,.012,0,.20,.319,dark);
+
+  const sink=kit.item({id:'kitchen-sink',name:'Double kitchen sink and base cabinet',roomId:'kitchen',x:-7.34,z:-8.28,width:1.19,depth:.72,height:1.23,yaw:westYaw,category:'kitchen',symbol:'sink'});
+  cabinet(sink,1.16,.865,.59,2,false);
+  // A real open countertop aperture surrounds the two lowered basins.
+  for(const x of [-.562,.562])B(sink,'countertop end strip',.063,.035,.64,x,.883,0,laminate);
+  for(const z of [-.287,.287])B(sink,'countertop front and back strip',1.07,.035,.066,0,.883,z,laminate);
+  const rim=roundedPath(1.075,.53,.055);
+  for(const cx of [-.2675,.2675]){const hole=roundedPath(.46,.415,.055,THREE.Path);for(const curve of hole.curves){for(const key of ['v0','v1','v2','v3'])if(curve[key])curve[key].x+=cx;}rim.holes.push(hole);}
+  const rimGeo=new THREE.ExtrudeGeometry(rim,{depth:.017,bevelEnabled:false,curveSegments:6});rimGeo.rotateX(-Math.PI/2);M(sink,'double sink metal rim',rimGeo,chrome,0,.901,0);
+  sinkBowl(sink,-.2675,.913);sinkBowl(sink,.2675,.913);faucet(sink,.923,-.23);
+
+  const dishwasher=kit.item({id:'kitchen-dishwasher',name:'Dishwasher and countertop microwave',roomId:'kitchen',x:-7.34,z:-9.20,width:.62,depth:.70,height:1.31,yaw:westYaw,category:'appliance',symbol:'dishwasher',notes:'Microwave placed on the short counter above the dishwasher to preserve working space.'});
+  enamelBody(dishwasher,'dishwasher body',.59,.84,.59,0,.47,-.01,almond);
+  B(dishwasher,'dishwasher toe recess',.57,.10,.54,0,.05,-.015,dark);
+  B(dishwasher,'dishwasher control strip',.57,.105,.014,0,.802,.292,dark);
+  knob(dishwasher,.195,.806,.308,.030);handle(dishwasher,-.05,.736,.335,.23);
+  B(dishwasher,'dishwasher counter',.62,.035,.64,0,.902,0,laminate);
+  const micro=group(dishwasher,'countertop microwave',0,.933,0);
+  enamelBody(micro,'cream microwave housing',.53,.31,.39,0,.155,-.025,ivory);
+  B(micro,'microwave black face',.485,.253,.014,0,.155,.179,dark);
+  B(micro,'microwave window',.326,.202,.006,-.052,.153,.190,black);
+  for(let y=.082;y<.24;y+=.025)for(let x=-.19;x<.09;x+=.025)B(micro,'microwave screen mesh',.008,.008,.003,x,y,.195,chrome);
+  B(micro,'microwave display',.081,.044,.008,.183,.237,.190,green);
+  for(const y of [.174,.137,.10])for(const x of [.16,.197])B(micro,'microwave keypad button',.018,.021,.007,x,y,.194,ivory);
+  B(micro,'microwave handle',.018,.185,.026,.118,.155,.209,chrome);
+
+  const prep=kit.item({id:'kitchen-prep-counter',name:'Kitchen preparation counter with blender and toaster',roomId:'kitchen',x:-7.34,z:-9.96,width:.85,depth:.72,height:1.36,yaw:westYaw,category:'kitchen',symbol:'counter'});
+  cabinet(prep,.82,.865,.59,2,true);
+  const blender=group(prep,'countertop blender',-.20,.906,-.04);
+  enamelBody(blender,'almond blender motor',.18,.13,.18,0,.065,0,almond);
+  C(blender,'pitcher steel coupling',.060,.060,.025,0,.142,0,chrome,18);
+  C(blender,'glass blender pitcher',.072,.052,.245,0,.27,0,glass,12);
+  C(blender,'pitcher lid',.078,.078,.020,0,.402,0,dark,20);
+  pipe(blender,'pitcher handle',[[.062,.36,0],[.118,.35,0],[.122,.21,0],[.057,.20,0]],.009,ivory);
+  for(const x of [-.04,0,.04])B(blender,'blender push button',.022,.013,.025,x,.10,.092,dark);
+  const toast=group(prep,'two slice toaster',.18,.905,.015);
+  enamelBody(toast,'toaster enamel shell',.255,.18,.17,0,.09,0,ivory);
+  B(toast,'toaster chrome top',.25,.014,.168,0,.184,0,chrome);
+  for(const z of [-.039,.039])B(toast,'toaster slot',.185,.006,.025,0,.194,z,dark);
+  B(toast,'toaster lever groove',.010,.097,.005,.128,.10,.014,dark);
+  B(toast,'toaster push lever',.030,.012,.025,.142,.126,.014,dark);
+  knob(toast,.082,.052,.088,.018);
+
+  const upper=kit.item({id:'kitchen-upper-cabinet',name:'Upper kitchen wall cabinets',roomId:'kitchen',x:-7.48,z:-9.86,width:1.51,depth:.39,height:.71,bottom:1.48,yaw:westYaw,category:'cabinet',symbol:'wall-cabinet'});
+  B(upper,'upper cabinet box',1.49,.70,.29,0,.35,-.018,wood);
+  for(const x of [-.495,0,.495]){doorFace(upper,x,.35,.140,.482,.66);handle(upper,x,.125,.181,.13);}
+  const hood=kit.item({id:'kitchen-hood',name:'Stove hood and shallow upper cabinet',roomId:'kitchen',x:-7.45,z:-7.28,width:.83,depth:.48,height:.70,bottom:1.50,yaw:westYaw,category:'cabinet',symbol:'wall-cabinet'});
+  B(hood,'stove hood housing',.80,.105,.44,0,.075,.005,almond);
+  B(hood,'hood underside grille',.58,.006,.24,0,.021,.02,dark);
+  for(const x of [-.16,.16])B(hood,'hood light lens',.13,.01,.08,x,.014,.16,ivory);
+  B(hood,'shallow overhead cabinet',.80,.52,.29,0,.425,-.06,wood);
+  for(const x of [-.20,.20]){doorFace(hood,x,.424,.094,.38,.48);handle(hood,x,.22,.135,.12);}
+
+  // EAST APPLIANCE BANK remains entirely south of the wide kitchen-family
+  // opening. The cookie jar sits at the remembered north end of this run.
+  const eastYaw=-Math.PI/2;
+  const pantry=kit.item({id:'kitchen-pantry',name:'Tall kitchen pantry',roomId:'kitchen',x:-3.84,z:-7.12,width:.50,depth:.71,height:2.14,yaw:eastYaw,category:'cabinet',symbol:'pantry'});
+  B(pantry,'pantry toe recess',.47,.085,.52,0,.0425,-.015,dark);B(pantry,'pantry cabinet',.48,2.04,.59,0,1.105,-.01,wood);
+  for(const [y,h] of [[.58,.94],[1.62,.99]]){doorFace(pantry,0,y,.298,.455,h);handle(pantry,-.13,y,.339,.11);}
+  const oven=kit.item({id:'kitchen-wall-oven',name:'Wall oven in wood cabinet',roomId:'kitchen',x:-3.84,z:-7.72,width:.65,depth:.74,height:2.14,yaw:eastYaw,category:'appliance',symbol:'oven'});
+  B(oven,'wall oven wood housing',.63,2.10,.59,0,1.05,-.012,wood);
+  doorFace(oven,0,.28,.292,.60,.43);handle(oven,0,.415,.336,.15);
+  doorFace(oven,0,1.78,.292,.60,.55);handle(oven,0,1.565,.336,.15);
+  B(oven,'wall oven enamel frame',.575,.91,.018,0,1.00,.298,almond);
+  B(oven,'wall oven dark control fascia',.53,.13,.014,0,1.377,.314,dark);
+  knob(oven,-.18,1.375,.330,.029);knob(oven,.18,1.375,.330,.029);B(oven,'oven timer display',.16,.048,.008,0,1.377,.326,green);
+  B(oven,'wall oven glass door',.47,.39,.014,0,.94,.319,black);handle(oven,0,1.20,.352,.44);
+  B(oven,'oven lower vent strip',.49,.025,.012,0,.634,.323,dark);
+  const fridge=kit.item({id:'kitchen-fridge',name:'Top freezer refrigerator',roomId:'kitchen',x:-3.85,z:-8.47,width:.78,depth:.76,height:1.82,yaw:eastYaw,category:'appliance',symbol:'fridge'});
+  enamelBody(fridge,'almond refrigerator body',.745,1.75,.635,0,.915,-.030,almond);
+  B(fridge,'refrigerator recessed base',.68,.05,.56,0,.025,-.02,dark);
+  enamelBody(fridge,'lower refrigerator door',.73,1.10,.05,0,.635,.307,ivory);
+  enamelBody(fridge,'top freezer door',.73,.56,.05,0,1.49,.307,ivory);
+  B(fridge,'freezer dark gasket',.721,.016,.012,0,1.194,.335,dark);
+  for(const [y,h] of [[.938,.37],[1.443,.30]]){B(fridge,'refrigerator vertical handle',.023,h,.042,-.275,y,.365,chrome);for(const side of [-1,1])B(fridge,'fridge handle bracket',.026,.025,.030,-.275,y+side*(h/2-.015),.343,chrome);}
+  B(fridge,'small fridge badge',.10,.025,.005,.21,1.70,.336,chrome);
+  const cookie=kit.item({id:'kitchen-cookie-counter',name:'Counter with cookie jar',roomId:'kitchen',x:-3.84,z:-9.09,width:.43,depth:.72,height:1.24,yaw:eastYaw,category:'kitchen',symbol:'counter'});
+  cabinet(cookie,.405,.865,.58,1,true);
+  const jar=group(cookie,'remembered cookie jar',0,.902,.012);
+  C(jar,'cookie jar body',.095,.080,.21,0,.105,0,ceramic,28);
+  C(jar,'cookie jar shoulder',.072,.095,.045,0,.233,0,ceramic,28);
+  C(jar,'cookie jar lid',.084,.084,.020,0,.267,0,ceramic,28);
+  M(jar,'cookie jar lid knob',new THREE.SphereGeometry(.025,14,9),ceramic,0,.295,0);
+  B(jar,'cookie jar cream label',.103,.046,.006,0,.125,.094,ivory);
+
+  const buffet=kit.item({id:'kitchen-buffet',name:'Kitchen buffet',roomId:'kitchen',x:-6.55,z:-12.175,width:1.50,depth:.62,height:.96,category:'cabinet',symbol:'buffet'});
+  cabinet(buffet,1.47,.865,.49,3,true);
+  B(buffet,'buffet back upstand',1.49,.055,.025,0,.920,-.255,edge);
+
+  // UTILITY: a clear strip is retained along the south side between both
+  // doorways. The north-wall laundry arrangement adapts the sketch to the
+  // shallow room and to Jared's confirmed west exterior entrance.
+  function laundryItem(id,name,x,isDryer){
+    const item=kit.item({id,name,roomId:'utility',x,z:-13.91,width:.70,depth:.66,height:1.10,category:'appliance',symbol:isDryer?'dryer':'washer',notes:'Rear-wall alignment at the west end is inferred to keep the utility exterior door and through-route clear.'});
+    enamelBody(item,'laundry enamel body',.67,.90,.605,0,.47,-.015,ivory);
+    B(item,'laundry toe shadow',.61,.045,.55,0,.023,-.015,dark);
+    B(item,'laundry machine top',.685,.035,.625,0,.937,-.014,almond);
+    B(item,'laundry back controls',.67,.125,.066,0,1.025,-.267,almond);
+    B(item,'laundry control inset',.58,.075,.014,0,1.026,-.225,dark);
+    knob(item,-.20,1.028,-.210,.026);knob(item,.19,1.028,-.210,.036);
+    for(const x of [-.07,.02])B(item,'laundry setting slider',.035,.008,.006,x,1.026,-.203,ivory);
+    if(isDryer){
+      const ring=M(item,'dryer round door seam',new THREE.TorusGeometry(.195,.012,7,32),dark,0,.51,.292);
+      C(item,'dryer door panel',.185,.185,.022,0,.51,.302,almond,32).rotation.x=Math.PI/2;
+      B(item,'dryer door grip',.12,.025,.028,.032,.66,.307,chrome);
+    }else{
+      B(item,'top loader lid dark seam',.515,.009,.445,0,.959,-.010,dark);
+      B(item,'closed washer lid',.492,.012,.423,0,.966,-.012,ivory);
+      B(item,'washer lid grip',.16,.013,.025,0,.978,.167,chrome);
+    }
+    return item;
+  }
+  laundryItem('utility-washer','Top loading washing machine',-7.18,false);
+  laundryItem('utility-dryer','Clothes dryer',-6.40,true);
+
+  const sewing=kit.item({id:'utility-sewing-table',name:'Sewing table and sewing machine',roomId:'utility',x:-5.25,z:-13.94,width:1.06,depth:.56,height:1.18,category:'table',symbol:'table',notes:'Sewing machine retained in the utility room; table position shifted along the rear wall for circulation.'});
+  B(sewing,'sewing cabinet top',1.05,.04,.55,0,.755,0,wood);
+  for(const x of [-.46,.46])for(const z of [-.20,.20])B(sewing,'sewing table leg',.045,.725,.045,x,.3625,z,wood);
+  B(sewing,'sewing table apron',.98,.12,.025,0,.68,.23,wood);handle(sewing,.30,.68,.259,.14);
+  const machine=group(sewing,'ivory sewing machine',-.04,.78,.015);
+  B(machine,'sewing machine base',.46,.035,.205,0,.0175,0,ivory);
+  enamelBody(machine,'sewing motor column',.115,.265,.16,.15,.161,-.008,ivory);
+  enamelBody(machine,'sewing horizontal arm',.35,.095,.14,-.005,.281,-.01,ivory);
+  enamelBody(machine,'sewing needle head',.09,.20,.13,-.155,.213,-.01,ivory);
+  B(machine,'needle shaft',.006,.072,.006,-.155,.072,.017,chrome);
+  B(machine,'needle plate',.13,.004,.13,-.155,.039,.017,chrome);
+  const wheel=C(machine,'sewing hand wheel',.068,.068,.027,.227,.228,-.01,chrome,24);wheel.rotation.z=Math.PI/2;
+  C(machine,'thread spool',.023,.023,.042,.06,.351,-.005,ivory,16);
+  C(machine,'spool pin',.003,.003,.064,.06,.36,-.005,chrome,10);
+  knob(machine,.106,.215,.077,.023);
+  pipe(machine,'needle thread line',[[.06,.374,-.005],[-.155,.328,.045],[-.155,.09,.025]],.0014,ivory);
+  B(sewing,'sewing foot pedal',.14,.025,.19,0,.018,.16,dark);
+  pipe(sewing,'sewing pedal cable',[[.1,.045,.10],[.22,.04,-.10],[.25,.65,-.20]],.005,dark);
+
+  const heater=kit.item({id:'utility-water-heater',name:'Cylindrical water heater',roomId:'utility',x:-3.94,z:-13.88,width:.64,depth:.68,height:2.22,category:'utility',symbol:'water-heater'});
+  for(const angle of [0,Math.PI*2/3,Math.PI*4/3])C(heater,'water heater support foot',.032,.032,.05,Math.sin(angle)*.21,.025,Math.cos(angle)*.21,almond,12);
+  C(heater,'water heater cylindrical tank',.270,.270,1.48,0,.80,0,ivory,40);
+  C(heater,'water heater top cap',.272,.266,.07,0,1.565,0,almond,40);
+  C(heater,'water heater base ring',.277,.277,.055,0,.065,0,almond,40);
+  B(heater,'water heater control cover',.14,.12,.040,0,.29,.272,almond);
+  knob(heater,0,.29,.302,.025);
+  B(heater,'small water heater label',.118,.19,.004,0,1.11,.271,laminate);
+  for(const y of [1.06,1.09,1.12,1.15])B(heater,'water heater label rule',.085,.003,.003,0,y,.275,dark);
+  C(heater,'water heater flue collar',.087,.12,.08,0,1.64,0,chrome,24);
+  C(heater,'water heater vertical vent',.067,.067,.45,0,1.89,0,chrome,24);
+  pipe(heater,'water heater vent elbow',[[0,2.09,0],[0,2.14,-.08],[0,2.14,-.20]],.067,chrome);
+  for(const x of [-.16,.16])pipe(heater,'short utility service pipe',[[x,1.59,0],[x,1.77,0],[x,1.81,-.22]],.012,copper);
+  C(heater,'water heater drain cock',.015,.015,.065,0,.17,.293,copper,12).rotation.x=Math.PI/2;
+  return kit.finish();
+}

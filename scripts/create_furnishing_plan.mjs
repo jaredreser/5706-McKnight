@@ -1,0 +1,278 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createRequire} from 'node:module';
+import {createHash} from 'node:crypto';
+import * as THREE from '../dist/vendor/three.module.min.js';
+import {site} from '../dist/js/site.js';
+import {floorPlan} from '../dist/js/floorplan.js';
+import {buildFurnishings,furnishingRoomSummaries} from '../dist/js/furnishings.js';
+
+// Generate the diagram from the actual room and furnishing metadata. Furniture
+// symbols are schematic, while their footprints, rotations and door gaps use
+// the same coordinates as the browser model.
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const furnishings=buildFurnishings(THREE,site,floorPlan);
+const width=1450,height=1640,scale=73,ox=725,oy=1358;
+const X=x=>ox+x*scale,Y=z=>oy+z*scale;
+const n=x=>Number(x.toFixed(3));
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const out=[],add=s=>out.push(s);
+const palette={paper:'#faf8f1',floor:'#f3f1e9',wall:'#45574f',ink:'#273c34',muted:'#6f7a70',blue:'#d4e7e9',blueLine:'#5d8288',cream:'#eee3c7',creamLine:'#968963',wood:'#dcc19b',woodLine:'#9c7952'};
+function text(s,x,y,size=16,fill=palette.ink,anchor='middle',extra=''){add(`<text x="${n(x)}" y="${n(y)}" font-size="${size}" fill="${fill}" text-anchor="${anchor}" ${extra}>${esc(s)}</text>`);}
+function line(a,b,color=palette.wall,w=1,extra=''){add(`<line x1="${n(X(a[0]))}" y1="${n(Y(a[1]))}" x2="${n(X(b[0]))}" y2="${n(Y(b[1]))}" stroke="${color}" stroke-width="${w}" ${extra}/>`);}
+function polygon(points,fill,stroke='none',sw=0){add(`<polygon points="${points.map(([x,z])=>`${n(X(x))},${n(Y(z))}`).join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`);}
+function rect(x0,z0,x1,z1,fill,stroke='none',sw=0){add(`<rect x="${n(X(x0))}" y="${n(Y(z0))}" width="${n((x1-x0)*scale)}" height="${n((z1-z0)*scale)}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`);}
+const h=site.house,inset=h.wallInset,t=floorPlan.exteriorThickness;
+const left=h.main.x0+inset,right=h.main.x1-inset,front=h.main.z1-h.porchDepth,rear=h.main.z0+inset;
+const wx=h.westWing.x1-inset,wz=h.westWing.z0+inset,ex=h.eastWing.x0+inset,ez=h.eastWing.z0+inset;
+const outer=[[left,front],[right,front],[right,ez],[ex,ez],[ex,rear],[wx,rear],[wx,wz],[left,wz]];
+const courtX=(h.westWing.x1+h.eastWing.x0)/2;
+
+add(`<rect width="${width}" height="${height}" fill="${palette.paper}"/>`);
+text('5706 McKnight',70,65,40,palette.ink,'start','font-family="Georgia,serif"');
+text('FURNISHED INTERIOR · FIRST PASS',72,96,13,palette.muted,'start','letter-spacing="2"');
+text('From Jared’s hand-drawn plan',1380,63,16,palette.muted,'end');
+text('Early 1980s · room layout retained',1380,91,13,palette.muted,'end');
+add(`<path d="M70 118H1380" stroke="#ccd1c5"/>`);
+text('BACKYARD',725,156,12,palette.muted,'middle','letter-spacing="2"');
+add(`<path d="M1378 196V154m-6 10 6-12 6 12" stroke="${palette.muted}" stroke-width="1.6" fill="none"/>`);
+text('N',1378,145,13,palette.muted);
+
+rect(left,front,right,-.20,'#e4e2d7','#bdc3b8',1);
+polygon(outer,palette.wall);
+polygon(floorPlan.footprint,palette.floor);
+for(const room of floorPlan.rooms)polygon(room.polygon,room.kind==='closet'?'#eae8dd':room.kind==='hall'?'#fcfaf5':palette.floor);
+
+function itemSymbol(item){
+  const w=item.width,d=item.depth,s=item.symbol||item.category,blue=['bathtub','shower','toilet','sink','water-heater'].includes(s);
+  const appliance=item.category==='appliance'||s==='wall-cabinet'||s==='counter'||s==='pantry';
+  const fill=blue?palette.blue:appliance?palette.cream:palette.wood;
+  const stroke=blue?palette.blueLine:appliance?palette.creamLine:palette.woodLine;
+  add(`<g transform="translate(${n(X(item.x))} ${n(Y(item.z))}) rotate(${n(-item.yaw*180/Math.PI)}) scale(${scale})" fill="${fill}" stroke="${stroke}" stroke-width=".014" stroke-linejoin="round"><title>${esc(item.name)}</title>`);
+  const r=(x,y,rw,rh,rf=fill,rx=.025,extra='')=>add(`<rect x="${n(x)}" y="${n(y)}" width="${n(rw)}" height="${n(rh)}" rx="${n(rx)}" fill="${rf}" ${extra}/>`);
+  const l=(x0,y0,x1,y1,extra='')=>add(`<line x1="${n(x0)}" y1="${n(y0)}" x2="${n(x1)}" y2="${n(y1)}" ${extra}/>`);
+  const e=(cx,cy,rx,ry,ef='none',extra='')=>add(`<ellipse cx="${n(cx)}" cy="${n(cy)}" rx="${n(rx)}" ry="${n(ry)}" fill="${ef}" ${extra}/>`);
+  const label=(s,sz=.13)=>add(`<text x="0" y="${n(sz*.34)}" text-anchor="middle" font-size="${sz}" font-family="DejaVu Sans,Arial,sans-serif" fill="${stroke}" stroke="none">${esc(s)}</text>`);
+  if(s==='floor'){
+    r(-w/2,-d/2,w,d,'#edf3f1',0,'stroke="#d5e1dc"');
+    for(let x=-w/2+.15;x<w/2;x+=.15)l(x,-d/2,x,d/2,'stroke="#dce7e2" stroke-width=".005"');
+    for(let z=-d/2+.15;z<d/2;z+=.15)l(-w/2,z,w/2,z,'stroke="#dce7e2" stroke-width=".005"');
+  }else if(s==='toilet'){
+    r(-w/2,-d/2,w,d*.25,fill,.035);
+    e(0,d*.11,w*.43,d*.35,'#f9fcfb');e(0,d*.10,w*.28,d*.25);
+    l(w*.26,-d*.39,w*.38,-d*.39);
+  }else if(s==='bathtub'){
+    r(-w/2,-d/2,w,d,fill,.075);r(-w/2+.10,-d/2+.085,w-.20,d-.17,'#f7fbfb',.17);
+    e(-w*.37,0,.025,.025,stroke);l(-w/2+.04,-.10,-w/2+.17,-.10);l(-w/2+.04,.10,-w/2+.17,.10);
+    l(-w/2+.05,d/2-.015,w/2-.05,d/2-.015,'stroke-dasharray=".055 .03"');
+  }else if(s==='shower'){
+    r(-w/2,-d/2,w,d,fill,.015);r(-w/2+.04,-d/2+.04,w-.08,d-.08,'#f3fafa',.012);
+    e(0,0,.035,.035,stroke);for(const sx of [-1,1])for(const sz of [-1,1])l(0,0,sx*(w/2-.055),sz*(d/2-.055),'stroke-width=".008"');
+    l(-w/2+.05,d/2-.015,w/2-.05,d/2-.015,'stroke-dasharray=".05 .035"');
+  }else if(s==='sink'){
+    r(-w/2,-d/2,w,d,item.category==='kitchen'?palette.cream:fill,.025);
+    if(item.id==='kitchen-sink'){
+      for(const x of [-w*.23,w*.23])r(x-w*.19,-d*.23,w*.38,d*.56,'#f8fbfa',.055);
+    }else e(0,d*.035,w*.31,d*.31,'#f8fbfa');
+    e(0,-d*.32,.026,.026,stroke);l(0,-d*.32,0,-d*.12);e(0,d*.035,.018,.018,stroke);
+  }else if(s==='water-heater'){
+    e(0,0,w/2-.015,d/2-.025,fill);e(0,0,w*.12,w*.12,'#f8faf6');l(-w*.18,-d*.24,-w*.18,-d/2+.02);l(w*.18,-d*.24,w*.18,-d/2+.02);
+  }else if(s==='table'){
+    if(item.id==='dining-table'){e(0,0,w/2,d/2,fill);e(0,0,w/2-.035,d/2-.035,'none','stroke-width=".008"');}
+    else{r(-w/2,-d/2,w,d,fill,.045);r(-w/2+.035,-d/2+.035,w-.07,d-.07,'none',.025,'stroke-width=".008"');}
+    if(item.id==='utility-sewing-table'){
+      r(-w*.30,-d*.24,w*.56,d*.48,'#f5f1e3',.025);l(-w*.14,-d*.18,w*.19,-d*.18);l(w*.19,-d*.18,w*.19,d*.15);e(-w*.17,0,.032,.032,stroke);
+    }
+  }else if(s==='chair'){
+    r(-w*.43,-d*.30,w*.86,d*.76,fill,.055);
+    if(!item.id.includes('stool'))r(-w/2,-d/2,w,d*.19,stroke,.025);
+  }else if(s==='stove'){
+    r(-w/2,-d/2,w,d,fill,.025);l(-w/2+.025,-d*.34,w/2-.025,-d*.34);
+    for(const sx of [-1,1])for(const sz of [-1,1]){e(sx*w*.24,sz*d*.22,w*.11,w*.11,'none');e(sx*w*.24,sz*d*.22,w*.075,w*.075,'none','stroke-width=".008"');}
+  }else if(['washer','dryer'].includes(s)){
+    r(-w/2,-d/2,w,d,fill,.025);r(-w/2+.04,-d/2+.025,w-.08,.10,stroke,.01);
+    if(s==='washer'){r(-w*.32,-d*.20,w*.64,d*.53,'#f7f3e7',.025);l(-w*.08,d*.28,w*.08,d*.28);}else label('DRY',.125);
+  }else if(s==='wall-cabinet'){
+    r(-w/2,-d/2,w,d,'none',.01,'stroke-dasharray=".06 .035" stroke-width=".017"');
+  }else if(s==='shelf'){
+    r(-w/2,-d/2,w,d,fill,.006);
+    for(let x=-w/2+.07;x<w/2-.04;x+=.10)r(x,-d*.22,.05,d*.54,'#c2b398',.002,'stroke-width=".006"');
+    l(-w/2+.02,d/2-.025,w/2-.02,d/2-.025);
+  }else{
+    r(-w/2,-d/2,w,d,fill,.018);
+    l(-w/2+.025,d/2-.055,w/2-.025,d/2-.055);
+    if(s==='fridge')label('FRIDGE',.105);
+    else if(s==='dishwasher')label('DW',.14);
+    else if(s==='oven')label('OVEN',.12);
+    else if(s==='pantry')label('P',.14);
+    else if(['cabinet','buffet'].includes(s)){for(let k=1;k<3;k++)l(-w/2+w*k/3,-d/2+.025,-w/2+w*k/3,d/2-.025);}
+    else if(s==='desk'){r(w*.29,-d/2+.035,w*.17,d-.07,'none',.005,'stroke-width=".007"');}
+    else if(s==='counter'&&item.id==='kitchen-cookie-counter')e(0,0,.075,.075,'#eee4c9');
+  }
+  add('</g>');
+}
+for(const item of [...furnishings.items].sort((a,b)=>(a.symbol==='floor'?-1:0)-(b.symbol==='floor'?-1:0)||a.bottom-b.bottom))itemSymbol(item);
+
+// True partition intervals leave actual walkable gaps. Door swings are not
+// invented for this first-pass reconstruction.
+for(const wall of floorPlan.walls){
+  const dx=wall.b[0]-wall.a[0],dz=wall.b[1]-wall.a[1],len=Math.hypot(dx,dz),point=u=>[wall.a[0]+dx*u/len,wall.a[1]+dz*u/len];
+  let cursor=0;
+  for(const opening of [...wall.openings].sort((a,b)=>a.center-b.center)){
+    const a=opening.center-opening.width/2,b=opening.center+opening.width/2;
+    if(a<cursor-.0001||b>len+.0001)throw new Error(`Invalid door interval ${opening.id}`);
+    if(a>cursor)line(point(cursor),point(a),palette.wall,(wall.thickness||floorPlan.wallThickness)*scale,'stroke-linecap="butt"');cursor=b;
+  }
+  if(cursor<len)line(point(cursor),point(len),palette.wall,(wall.thickness||floorPlan.wallThickness)*scale,'stroke-linecap="butt"');
+}
+
+const doors=h.exteriorOpenings;
+rect(h.frontDoorX-doors.frontDoor.width/2,front-t-.012,h.frontDoorX+doors.frontDoor.width/2,front+.012,palette.floor);
+line([h.frontDoorX-doors.frontDoor.width/2,front-.02],[h.frontDoorX+doors.frontDoor.width/2,front-.02],'#a3b3a3',1.4);
+rect(left-.012,doors.utilityDoor.z-doors.utilityDoor.width/2,left+t+.012,doors.utilityDoor.z+doors.utilityDoor.width/2,palette.floor);
+rect(left-doors.utilityDoor.landingDepth,doors.utilityDoor.z-doors.utilityDoor.width/2-.10,left-.015,doors.utilityDoor.z+doors.utilityDoor.width/2+.10,'#e1e1d7','#b8beb3',1);
+rect(left-doors.utilityDoor.landingDepth-doors.utilityDoor.stepDepth,doors.utilityDoor.z-doors.utilityDoor.width/2-.10,left-doors.utilityDoor.landingDepth,doors.utilityDoor.z+doors.utilityDoor.width/2+.10,'#ece9df','#b8beb3',1);
+
+function windowHorizontal(x,z,w,direction=1,divisions=2){
+  const z1=z+t*direction;rect(x-w/2,Math.min(z,z1)-.003,x+w/2,Math.max(z,z1)+.003,'#e6f1f0');
+  for(const q of [.28,.72])line([x-w/2,z+t*direction*q],[x+w/2,z+t*direction*q],palette.blueLine,1.4);
+  for(let i=0;i<=divisions;i++)line([x-w/2+w*i/divisions,z],[x-w/2+w*i/divisions,z1],palette.blueLine,1.1);
+}
+function windowVertical(x,z,w,direction=1){
+  const x1=x+t*direction;rect(Math.min(x,x1)-.003,z-w/2,Math.max(x,x1)+.003,z+w/2,'#e6f1f0');
+  for(const q of [.28,.72])line([x+t*direction*q,z-w/2],[x+t*direction*q,z+w/2],palette.blueLine,1.4);
+  for(const q of [-.5,0,.5])line([x,z+w*q],[x1,z+w*q],palette.blueLine,1.1);
+}
+windowHorizontal(courtX,rear,doors.familyWindow.width,1,3);
+const span=right-left;
+for(const [center,fraction,sections] of [[.135,.155,2],[.355,.175,3],[.80,.225,3]])windowHorizontal(left+span*center,front,span*fraction,-1,sections);
+windowHorizontal((h.westWing.x0+h.westWing.x1)/2,wz,1.20,1,2);
+windowHorizontal(h.eastRearWindowX,ez,1.95,1,2);
+windowVertical(left,rear+(front-rear)*.31,.83,1);
+windowVertical(right,(h.eastWing.z0+h.main.z0)/2,1.18,-1);
+for(const x of h.porchPostXs||[left+.08,left+span*.22,left+span*.43,h.frontDoorX-.88,h.frontDoorX+.88,right-.08])add(`<circle cx="${n(X(x))}" cy="${n(Y(-.28))}" r="4.4" fill="${palette.wall}"/>`);
+
+// Room labels sit in clear zones and have a light halo. Dimensions are kept in
+// the generated inventory, rather than covering the furnishing symbols.
+const labelPositions={
+  dining:[-4.42,-4.1],living:[-1.45,-5.52],kitchen:[-5.30,-8.38],utility:[-5.59,-12.91],
+  family:[-1.60,-8.85],entry:[1.42,-4.05],hall:[2.95,-6.65],child:[6.45,-3.12],
+  office:[6.53,-7.08],ensuite:[6.45,-11.48],'hall-bath':[3.17,-12.45],master:[5.83,-14.15],
+};
+const roomLabels={entry:['Entrance','hall'],hall:['Private hall'],ensuite:['Master bath'],'master-closet':['Master','closet']};
+for(const room of floorPlan.rooms){
+  const [x,z]=labelPositions[room.id]||room.label,lines=roomLabels[room.id]||[room.name],size=room.kind==='closet'?12.5:room.id==='hall-bath'?14:16;
+  const px=X(x),py=Y(z),rotation=room.id==='hall'?`transform="rotate(-90 ${n(px)} ${n(py)})"`:'';
+  add(`<g ${rotation}>`);
+  lines.forEach((s,i)=>{
+    const y=py+(i-(lines.length-1)/2)*19;
+    text(s,px,y,size,palette.paper,'middle','font-weight="600" stroke="#faf8f1" stroke-width="4" stroke-linejoin="round"');
+    text(s,px,y,size,palette.ink,'middle','font-weight="600"');
+  });
+  add('</g>');
+}
+text('Rear courtyard',X(-.8),Y(-12.85),16,palette.muted);
+text('Large family-room window',X(-.8),Y(-12.50),11.5,palette.muted);
+const dx=X(left-.99),dy=Y(doors.utilityDoor.z);
+text('UTILITY DOOR',dx,dy,10.5,palette.muted,'middle',`letter-spacing="1" transform="rotate(-90 ${n(dx)} ${n(dy)})"`);
+text('COVERED FRONT PORCH',X(-1.9),Y(-.72),12,palette.muted,'middle','letter-spacing="1.5"');
+text('Front entrance',X(h.frontDoorX),Y(-.72),11,palette.muted);
+text('FRONT YARD / McKNIGHT STREET',725,1382,12,palette.muted,'middle','letter-spacing="1.7"');
+add('<path d="M70 1411H1380" stroke="#ccd1c5"/>');
+
+const legend=[['Plumbing fixtures',palette.blue,palette.blueLine],['Appliances / counters',palette.cream,palette.creamLine],['Tables / storage',palette.wood,palette.woodLine]];
+legend.forEach(([s,c,stroke],i)=>{const x=70+i*325;add(`<rect x="${x}" y="1440" width="23" height="19" rx="3" fill="${c}" stroke="${stroke}"/>`);text(s,x+34,1455,15,palette.muted,'start');});
+text('Dashed footprints indicate upper cabinets.',1380,1455,12,palette.muted,'end');
+text('Wall gaps are the model’s actual openings. Symbols show the placed furniture footprints.',70,1496,14,palette.muted,'start');
+text('Bathroom arrangements, fixture sizes and finishes are reasonable first estimates awaiting remembered details.',70,1520,14,palette.muted,'start');
+text('The family room has a window; the utility room has the exterior door. No door swing directions are assumed.',70,1544,14,palette.muted,'start');
+add(`<path d="M71 1583v10m0-5h${2*scale}m0-5v10" stroke="${palette.ink}" stroke-width="1.8" fill="none"/>`);
+text('2 m / 6.6 ft',71+scale,1576,12,palette.muted);
+text(`${furnishings.items.length} modeled assemblies · same coordinates as the 3D scene`,1380,1580,12,palette.muted,'end');
+text('Source: IMG_9940.jpeg + approved room geometry. Reconstruction study, not an architectural survey.',1380,1607,11,palette.muted,'end');
+
+const sourceFiles=['site.js','floorplan.js','furnishing-kit.js','furnishings.js','bathroom-fixtures.js','kitchen-utility.js','tables-storage.js'];
+const sourceHashes={};for(const file of sourceFiles)sourceHashes[file]=createHash('sha256').update(await fs.readFile(path.join(root,'dist/js',file))).digest('hex');
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title description"><title id="title">5706 McKnight furnished interior plan</title><desc id="description">Scaled plan with bathroom fixtures, kitchen appliances and counters, utility equipment, tables, chairs and storage. Furniture footprints and door gaps match the 3D model. Backyard is up and front porch down. Exact fixture choices and finishes are provisional.</desc><metadata>${esc(JSON.stringify({source:'IMG_9940.jpeg',floorPlanVersion:floorPlan.version,scalePixelsPerMeter:scale,assemblies:furnishings.items.length,sourceHashes}))}</metadata><g font-family="DejaVu Sans,Arial,Helvetica,sans-serif">${out.join('\n')}</g></svg>`;
+await fs.mkdir(path.join(root,'dist/previews'),{recursive:true});
+await fs.writeFile(path.join(root,'dist/previews/furnished-plan.svg'),svg);
+
+const roomById=Object.fromEntries(floorPlan.rooms.map(r=>[r.id,r.name]));
+const order=new Map(floorPlan.rooms.map((r,i)=>[r.id,i]));
+const ordered=[...furnishings.items].sort((a,b)=>order.get(a.roomId)-order.get(b.roomId)||a.id.localeCompare(b.id));
+const m=v=>v.toFixed(2),quote=s=>String(s).replaceAll('|','/');
+const roomSummaryRows=floorPlan.rooms.filter(r=>furnishings.items.some(i=>i.roomId===r.id)).map(r=>`| ${r.name} | ${furnishingRoomSummaries[r.id]||(r.id==='family'?'Bookcase at the east side of the family room.':'Furnishings from the drawing.')} | ${furnishings.items.filter(i=>i.roomId===r.id).length} |`).join('\n');
+const inventory=ordered.map(i=>`| ${quote(roomById[i.roomId])} | ${quote(i.name)} | ${m(i.width)} × ${m(i.depth)} × ${m(i.height)} | ${m(i.x)}, ${m(i.z)} | ${Math.round(i.yaw*180/Math.PI)}° | ${i.bottom>0?m(i.bottom)+' m': 'Floor'} |`).join('\n');
+const notes=[...(furnishings.notes||[]).map(note=>`- ${note}`),...ordered.filter(i=>i.notes).map(i=>`- **${i.name}:** ${i.notes}`)].join('\n');
+const doc=`# 5706 McKnight: first interior furnishing pass
+
+This pass fills the approved room layout using Jared’s drawing, \`IMG_9940.jpeg\`. The exterior footprint, partitions, door openings, family-room window, utility exterior entrance, and parked family vehicles remain in their existing locations.
+
+The current model contains **${furnishings.items.length} furnishing assemblies**, including **${furnishings.colliders.length} solid furniture or fixture obstacles** and ${furnishings.items.length-furnishings.colliders.length} nonblocking floor-finish assemblies. Each major assembly can contain many small parts: for example, a vanity includes its basin, faucet and mirror, and the preparation counter includes a toaster and blender.
+
+## What the drawing establishes
+
+The drawing establishes the broad arrangements: the west kitchen work area, the refrigerator/oven/pantry bank on the kitchen’s east side, the kitchen buffet and two small tables, utility equipment and sewing area, west-side oval dining table, front-wall buffet and living table, the child’s table/drawers/shelf, and the office desk and shelving. These relationships guide the furnishing placement within the already approved room shapes.
+
+The drawing does not provide furniture measurements, reliable cabinet dimensions, bathroom fixture positions, detailed appliance models, or exact materials. Those details are first-pass interpretations. The fixtures and furniture are original procedural meshes, not claims to reproduce a specific manufacturer or remembered product exactly.
+
+## Covered rooms
+
+| Room | Included in this pass | Assemblies |
+|---|---|---:|
+${roomSummaryRows}
+
+The master bedroom and closets remain available for later furnishing. Beds, sofas, televisions, detailed office electronics, and outdoor play equipment are outside this pass.
+
+## Bathroom interpretation
+
+The hall bathroom receives a bathtub with shower hardware along its north end, a toilet and a sink vanity. The master bathroom receives a separate shower, toilet and sink vanity. These are practical layouts fitted inside the existing bathroom polygons and clear doorways. The sketch establishes two bathrooms but does not establish this tub/shower allocation or their precise positions.
+
+Porcelain, chrome, light tile and wood vanity finishes are provisional. Basin recesses, toilet bowls, tub interiors, drains, taps and shower fittings are modeled as visible geometry so the spaces can be reviewed from both a cutaway and normal walking height.
+
+## Kitchen and utility interpretation
+
+The kitchen work area includes a double sink, electric stove, dishwasher with countertop microwave, preparation counter with blender and toaster, wall cabinets, refrigerator, wall oven, pantry and cookie-jar counter. The stove includes a lower oven as part of its generic appliance design; the separate wall oven follows the explicit label in the sketch. Exact appliance types and cabinet divisions can be revised from photographs or recollections.
+
+The narrow utility room is arranged with washer, dryer and sewing table along the back side and a cylindrical water heater toward the east. This arrangement preserves the exterior doorway on the west and the kitchen connection toward the east. The equipment grouping comes from the drawing; its exact arrangement is adjusted to fit the existing room and usable circulation. Laundry appliance controls, sewing machine and table, and the water heater’s exterior fittings are included as recognizable visual details.
+
+## Tables and storage interpretation
+
+The oval dining table has six wooden chairs. The kitchen breakfast table has two chairs, and the smaller kids table has a stool. The living room has a low coffee table and front-wall buffet. The child’s room has a low table, chair, drawer chest and shelf. The office has an L-shaped desk, swivel chair and north-wall shelf; the family room has the bookcase drawn along its east side.
+
+Chair counts, wood colors, cabinet fronts and individual furniture designs are assumptions. Book spines are plain and unmarked. The office desk is built from two touching rectangular segments so the empty working space inside the L remains open for walking.
+
+## Coordinates and dimensions
+
+All dimensions use metres and the existing model scale. Positive X points right/east in the plan, positive Z toward the front porch/south, and positive Y upward. The finished interior floor is at Y = ${m(floorPlan.floorY)} m. A placement is an item’s center in the plan. Footprint width and depth refer to the item’s local axes before its listed rotation. Rotation is about Y using the Three.js convention.
+
+Heights describe each complete assembly and may include faucets, mirrors, shower fittings, or appliances sitting on a counter. They are not always the height of the base cabinet or primary fixture. “Floor” means the assembly starts on the modeled interior floor; elevated items list their bottom height above that floor.
+
+| Room | Assembly | Width × depth × height, m | Center X, Z, m | Rotation | Bottom above floor |
+|---|---|---:|---:|---:|---:|
+${inventory}
+
+## Placement notes recorded in the model
+
+${notes||'Item positions and finishes are provisional and use the shared room geometry.'}
+
+## Diagram and regeneration
+
+\`dist/previews/furnished-plan.svg\` uses the actual room polygons, partition intervals, exterior opening configuration and furnishing metadata. It preserves true door gaps, the family window and the utility exterior door. Blue symbols identify plumbing fixtures, cream symbols appliances and counters, and wood-colored symbols tables and storage. Dashed outlines represent upper cabinets. Furniture symbols are schematic plan views placed on their exact modeled footprints; the diagram is not a separate manually redrawn layout.
+
+Run \`node scripts/create_furnishing_plan.mjs\` to regenerate the SVG, PNG when the raster dependency is available, and this document. The script imports \`dist/js/furnishings.js\`, which combines the bathroom, kitchen/utility, and tables/storage modules. The SVG metadata records SHA-256 hashes of the source modules used for that generation.
+
+The plan uses ${scale} drawing pixels per metre. Interior dimensions and finishes remain reconstruction estimates, not an architectural survey. Walking clearance and collision checks are performed by the project’s geometry validation script rather than inferred from the drawing alone.
+`;
+await fs.mkdir(path.join(root,'docs'),{recursive:true});
+await fs.writeFile(path.join(root,'docs/INTERIOR_FURNISHINGS.md'),doc);
+
+let raster=false;
+try{
+  const require=createRequire(import.meta.url);
+  let canvas;try{canvas=require('@napi-rs/canvas');}catch{canvas=require(path.join(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES||'/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules','@napi-rs/canvas'));}
+  const image=await canvas.loadImage(Buffer.from(svg)),drawing=canvas.createCanvas(width,height);drawing.getContext('2d').drawImage(image,0,0,width,height);
+  await fs.writeFile(path.join(root,'dist/previews/furnished-plan.png'),drawing.toBuffer('image/png'));raster=true;
+}catch(error){console.warn(`SVG saved; PNG rasterization unavailable: ${error.message}`);}
+console.log(JSON.stringify({svg:'dist/previews/furnished-plan.svg',png:raster?'dist/previews/furnished-plan.png':null,document:'docs/INTERIOR_FURNISHINGS.md',assemblies:furnishings.items.length,solidObstacles:furnishings.colliders.length,sourceHashes}));

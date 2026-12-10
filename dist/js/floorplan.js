@@ -16,8 +16,8 @@ const horizontal=(id,z,x0,x1,openings=[])=>({id,a:[x0,z],b:[x1,z],openings:openi
 const vertical=(id,x,z0,z1,openings=[])=>({id,a:[x,z0],b:[x,z1],openings:openings.map(([id,z,width,kind='door'])=>({id,center:z-z0,width,height:2.04,kind}))});
 
 export const floorPlan={
-  version:3,
-  source:'Jared’s hand-drawn plan, IMG_3787.jpeg',
+  version:4,
+  source:'Jared’s hand-drawn plan, IMG_3787.jpeg and IMG_9940.jpeg',
   status:'First interpretation: room connections follow the sketch; dimensions remain provisional.',
   floorY:h.wallY+.035,
   wallTop:h.eaveY-.16,
@@ -90,7 +90,7 @@ export const floorPlan={
     'The doorway into the closet above the office is inferred from circulation needs.',
     'Jared confirmed a large family-room window facing the courtyard, with no outside door there.',
     'The utility room has an exterior door. Its driveway-facing wall and precise position are provisional.',
-    'Finishes, wall thicknesses, exact door positions and dimensions are provisional. Furniture is deferred.',
+    'The first furnishings follow IMG_9940.jpeg. Exact fixture sizes, bathroom arrangements, and finishes are provisional.',
   ],
 };
 

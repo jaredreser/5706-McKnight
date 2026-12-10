@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#203b32">
-  <meta name="description" content="Explore an early 1980s reconstruction of 5706 McKnight: the house, yards, driveway, and detached garage.">
+  <meta name="description" content="Explore an early 1980s reconstruction of 5706 McKnight: furnished rooms, family vehicles, yards, driveway, and detached garage.">
   <title>5706 McKnight · Coming home</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23203b32'/%3E%3Cpath d='M12 30 32 13 52 30v24H12Z' fill='%23e6d9b9'/%3E%3Cpath d='M28 37h9v17h-9Z' fill='%23203b32'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./style.css">
@@ -32,10 +32,11 @@
   </aside>
 
   <aside id="room-panel" class="room-panel" hidden aria-live="polite">
-    <p class="eyebrow">ROOM DIVISIONS · FIRST PASS</p>
-    <h2 id="room-title">Your room layout</h2>
-    <p id="room-description">A first pass from your sketch. Tap a room to inspect it.</p>
-    <div class="room-actions"><button id="enter-room">Walk inside</button><a href="./previews/interior-plan.svg" target="_blank" rel="noopener">Open drawing ↗</a></div>
+    <p class="eyebrow">A HOUSE REMEMBERED</p>
+    <h2 id="room-title">Coming inside</h2>
+    <p id="room-description">Tap a room to inspect its furnishings or walk inside.</p>
+    <div class="room-actions"><button id="enter-room">Walk inside</button><a href="./previews/furnished-plan.svg" target="_blank" rel="noopener">Room drawing</a></div>
+    <div class="room-display"><label><input id="show-furnishings" type="checkbox" checked> Furnishings</label><label><input id="show-room-names" type="checkbox"> Room names</label></div>
   </aside>
   <div id="walk-location" class="walk-location" hidden>House and yard</div>
 
@@ -52,7 +53,7 @@
   <div id="joystick" aria-label="Move around the house" hidden><div id="joystick-knob"></div></div>
   <div id="walk-reticle" hidden aria-hidden="true"></div>
   <div id="loading" class="loading"><div class="loading-house">5706</div><p>Coming home</p><span>Preparing the house and yard</span></div>
-  <div id="error" class="error" hidden><h2>The 3D view could not start</h2><p id="error-message"></p><button onclick="location.reload()">Try again</button><a href="./previews/interior-plan.svg" target="_blank" rel="noopener">Open the room drawing ↗</a></div>
+  <div id="error" class="error" hidden><h2>The 3D view could not start</h2><p id="error-message"></p><button onclick="location.reload()">Try again</button><a href="./previews/furnished-plan.svg" target="_blank" rel="noopener">Open the furnished room drawing</a></div>
   <script type="module" src="./js/app.js"></script>
 </body>
 </html>

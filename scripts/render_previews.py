@@ -161,6 +161,9 @@ views={
     'volvo':{'position':(-11.8,3.4,.5),'target':(-10.065,.80,-6.25),'lens':44},
     'utility':{'position':(-14.9,3.1,-18),'target':(-7.1,1.45,-12.8),'lens':45},
     'family-window':{'position':(-.8,2.5,-18.0),'target':(-.8,1.65,-11.4),'lens':35},
+    'kitchen-interior':{'position':(-.5,14.0,-2.6),'target':(-5.65,.75,-10.7),'lens':47},
+    'bathrooms':{'position':(10.5,11.0,-7.3),'target':(4.7,.7,-12.4),'lens':48},
+    'tables':{'position':(-10,10,6),'target':(-3.0,.65,-4.3),'lens':43},
 }
 python=os.environ.get('CODEX_PRIMARY_RUNTIME_PYTHON','python3')
 results=[]

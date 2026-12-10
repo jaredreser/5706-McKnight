@@ -9,6 +9,7 @@ import {buildGrounds} from '../dist/js/grounds.js';
 import {buildInterior} from '../dist/js/interior.js';
 import {floorPlan, pointInPolygon, roomArea} from '../dist/js/floorplan.js';
 import {buildVehicles} from '../dist/js/vehicles.js';
+import {buildFurnishings,findRoomWalkPoint} from '../dist/js/furnishings.js';
 
 const results = [];
 function check(name, fn) { fn(); results.push(name); console.log(`PASS ${name}`); }
@@ -29,8 +30,9 @@ const house = buildHouse(THREE,site,mats);
 const grounds = buildGrounds(THREE,site,mats);
 const interior = buildInterior(THREE,site,floorPlan);
 const vehicles = buildVehicles(THREE,site);
-const scene = new THREE.Group(); scene.add(house.group, grounds.group, interior.group,vehicles.group); scene.updateMatrixWorld(true);
-const colliders = [...house.colliders, ...grounds.colliders, ...interior.colliders,...vehicles.colliders];
+const furnishings = buildFurnishings(THREE,site,floorPlan);
+const scene = new THREE.Group(); scene.add(house.group, grounds.group, interior.group,vehicles.group,furnishings.group); scene.updateMatrixWorld(true);
+const colliders = [...house.colliders, ...grounds.colliders, ...interior.colliders,...vehicles.colliders,...furnishings.colliders];
 const ray = new THREE.Raycaster();
 function hitsAt(x,z,root=scene) {
   ray.set(new THREE.Vector3(x,30,z),new THREE.Vector3(0,-1,0));
@@ -309,7 +311,30 @@ check('private corridor clear widths include actual partition thickness',()=>{
   close(clearWidth(4.425,-11.00),.93,.001,'upper private hall clear width');
 });
 
-let reachableRoomCount=0,navigationNodeCount=0;
+check('furnishings remain in their assigned rooms at floor scale',()=>{
+  assert.ok(furnishings.items.length>=25,'Expected bathrooms, kitchen, utility appliances, tables, and storage');
+  const rooms=new Map(floorPlan.rooms.map(r=>[r.id,r]));
+  for(const item of furnishings.items){
+    const room=rooms.get(item.roomId);assert.ok(room,`Unknown furnishing room ${item.roomId}`);
+    for(const [x,z] of item.footprint)assert.ok(pointInPolygon(x,z,room.polygon)||onPolygonEdge(x,z,room.polygon,.015),`${item.id} footprint leaves ${room.name} at (${x},${z})`);
+    const b=item.geometryBounds;
+    assert.ok(b.min[1]>=floorPlan.floorY+item.bottom-.025,`${item.id} sinks below its placement floor`);
+    assert.ok(b.max[1]<=floorPlan.wallTop+.025,`${item.id} extends through the ceiling`);
+    const xs=item.footprint.map(p=>p[0]),zs=item.footprint.map(p=>p[1]);
+    assert.ok(b.min[0]>=Math.min(...xs)-.065&&b.max[0]<=Math.max(...xs)+.065&&b.min[2]>=Math.min(...zs)-.065&&b.max[2]<=Math.max(...zs)+.065,`${item.id} visible geometry leaves its collision footprint`);
+  }
+  for(const id of ['hall-bath','ensuite','kitchen','utility','dining','living','child','office'])assert.ok(furnishings.items.some(item=>item.roomId===id),`No requested furnishings in ${id}`);
+});
+
+check('furniture comparison hides both its meshes and its walking obstacles',()=>{
+  furnishings.setVisible(false);
+  assert.equal(furnishings.group.visible,false);
+  assert.ok(furnishings.colliders.every(c=>c.enabled===false));
+  furnishings.setVisible(true);
+  assert.ok(furnishings.group.visible&&furnishings.colliders.every(c=>c.enabled===true));
+});
+
+let reachableRoomCount=0,navigationNodeCount=0,reachableFixtureCount=0;
 check('collision grid reaches every room and closet through the interior doorway network',()=>{
   // Restrict this search to the indoor footprint. Going outside through one
   // door and re-entering another cannot conceal a disconnected internal plan.
@@ -352,15 +377,29 @@ check('collision grid reaches every room and closet through the interior doorway
   navigationNodeCount=tail;
   const failures=[];
   for(const room of floorPlan.rooms){
-    const [x,z]=room.label,blocking=blockers(x,z,active);
+    const spawn=findRoomWalkPoint(room,active,floorPlan.floorY);
+    if(!spawn){failures.push(`${room.name}: no free room-entry position`);continue;}
+    const [x,z]=spawn,blocking=blockers(x,z,active);
     if(blocking.length){failures.push(`${room.name}: review point blocked by ${blocking.map(c=>c.name).join(', ')}`);continue;}
     const target=nearestValid(x,z);
     if(target<0||!visited[target])failures.push(`${room.name}: no route from entrance hall`);
     else reachableRoomCount++;
   }
   assert.equal(failures.length,0,failures.join('\n'));
+  // Furnishings must also be approachable from the connected indoor floor.
+  // This checks the actual collision grid rather than only item coordinates.
+  for(const item of furnishings.items.filter(i=>i.collide)){
+    const c=furnishings.colliders.find(c=>c.furnishingId===item.id);let nearest=Infinity;
+    for(let i=0;i<tail;i++){
+      const [x,z]=xy(queue[i]);
+      const dx=Math.max(c.minX-x,0,x-c.maxX),dz=Math.max(c.minZ-z,0,z-c.maxZ);
+      nearest=Math.min(nearest,Math.hypot(dx,dz));
+      if(nearest<.50)break;
+    }
+    assert.ok(nearest<.90,`${item.name} has no reachable approach within 0.9 m`);reachableFixtureCount++;
+  }
 });
 
 console.log(JSON.stringify({result:'passed',checks:results.length,meshesAndLines:meshCount,vertices:vertexCount,instances:instanceCount,
-  reachableRooms:reachableRoomCount,navigationNodes:navigationNodeCount,avatarRadius,gridResolution:.05,
+  reachableRooms:reachableRoomCount,furnishingItems:furnishings.items.length,reachableFurnishings:reachableFixtureCount,navigationNodes:navigationNodeCount,avatarRadius,gridResolution:.05,
   scope:'Geometry only; browser rendering, performance, and survey accuracy are not established.'},null,2));

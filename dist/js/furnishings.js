@@ -1,0 +1,44 @@
+import {buildBathrooms} from './bathroom-fixtures.js';
+import {buildKitchenUtility} from './kitchen-utility.js';
+import {buildTablesStorage} from './tables-storage.js';
+import {pointInPolygon} from './floorplan.js';
+
+export const furnishingRoomSummaries={
+  'hall-bath':'Bathtub and shower, toilet, and sink vanity.',
+  ensuite:'Shower, toilet, and sink vanity.',
+  kitchen:'Counters, sink, appliances, pantry, breakfast table, and children’s table.',
+  utility:'Washer, dryer, water heater, and sewing table.',
+  dining:'Oval dining table and chairs.',
+  living:'Coffee table and front-wall buffet.',
+  child:'Small table, chair, drawers, and low shelf.',
+  office:'L-shaped desk, chair, and bookshelves.',
+};
+
+export function buildFurnishings(THREE,site,plan){
+  const parts=[buildBathrooms(THREE,site,plan),buildKitchenUtility(THREE,site,plan),buildTablesStorage(THREE,site,plan)];
+  const group=new THREE.Group();group.name='Remembered interior furnishings';
+  group.add(...parts.map(part=>part.group));
+  const items=parts.flatMap(part=>part.items),colliders=parts.flatMap(part=>part.colliders);
+  const seen=new Set();for(const item of items){if(seen.has(item.id))throw new Error(`Duplicate furnishing ${item.id}`);seen.add(item.id);}
+  group.userData={itemCount:items.length,source:'Jared’s IMG_9940.jpeg drawing',note:'The sketch establishes furniture relationships. Exact sizes, bathroom layouts and finishes are first-pass interpretations.'};
+  return {group,items,colliders,notes:parts.flatMap(part=>part.notes||[]),setVisible(on){group.visible=Boolean(on);for(const c of colliders)c.enabled=Boolean(on);}};
+}
+
+// A table can occupy a room's old label center. Enter-room controls therefore
+// choose a nearby free floor position instead of spawning inside furniture.
+export function findRoomWalkPoint(room,colliders,floorY,radius=.22){
+  if(!room)return null;
+  const preferred=room.walkPoint||room.label;
+  const active=colliders.filter(c=>c.enabled!==false&&(c.maxY??Infinity)>floorY+.06&&(c.minY??-Infinity)<floorY+1.85);
+  const free=(x,z)=>pointInPolygon(x,z,room.polygon)&&!active.some(c=>x>c.minX-radius&&x<c.maxX+radius&&z>c.minZ-radius&&z<c.maxZ+radius);
+  if(free(...preferred))return [...preferred];
+  const xs=room.polygon.map(p=>p[0]),zs=room.polygon.map(p=>p[1]);
+  let best=null,distance=Infinity;
+  for(let x=Math.min(...xs)+radius+.015;x<Math.max(...xs)-radius;x+=.06){
+    for(let z=Math.min(...zs)+radius+.015;z<Math.max(...zs)-radius;z+=.06){
+      const d=(x-preferred[0])**2+(z-preferred[1])**2;
+      if(d<distance&&free(x,z)){distance=d;best=[x,z];}
+    }
+  }
+  return best;
+}

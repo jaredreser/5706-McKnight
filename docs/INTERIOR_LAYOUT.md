@@ -1,6 +1,6 @@
 # 5706 McKnight: first interior layout
 
-This pass divides the existing measured exterior into rooms, closets, halls, and usable openings. It interprets Jared’s hand-drawn plan, `IMG_3787.jpeg`, while keeping the exterior footprint, front porch, yard, and detached garage in their existing positions. Furniture, fixtures, and historically exact finishes are deferred.
+This pass divides the existing measured exterior into rooms, closets, halls, and usable openings. It interprets Jared’s hand-drawn plan, `IMG_3787.jpeg`, while keeping the exterior footprint, front porch, yard, and detached garage in their existing positions. Bathroom fixtures, kitchen/utility equipment, tables and storage are now modeled in separate furnishing modules. Their inventory and the furnished drawing are documented in `docs/INTERIOR_FURNISHINGS.md`; exact styles and finishes remain provisional.
 
 ## Shared source and regeneration
 
@@ -78,7 +78,7 @@ Jared clarified that the family room had no outside door. Its courtyard wall now
 - The doorway into the closet above the office is inferred from circulation needs.
 - Jared confirmed a large family-room window facing the courtyard, with no outside door there.
 - The utility room has an exterior door. Its driveway-facing wall and precise position are provisional.
-- Finishes, wall thicknesses, exact door positions and dimensions are provisional. Furniture is deferred.
+- The first furnishings follow IMG_9940.jpeg. Exact fixture sizes, bathroom arrangements, and finishes are provisional.
 
 The entrance hall and private hall are adjacent spaces separated by a wall near the front rooms. The narrower private corridor reaches the child’s room through a doorway at its south end, the office through a west-facing door, and the rear rooms through a wider junction. The rear corridor shifts east to fit between the two bathroom zones inside the fixed rear wing. That shift regularizes the sketch’s proportions and is a first-pass assumption.
 

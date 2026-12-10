@@ -4,77 +4,50 @@
     "house.js": "1cccd3194f67b7b287a7c8f358a7284dd25043ddc2e6ab6f396e3552017a75ac",
     "grounds.js": "517a27a56c3be1e1d3c2c5296286ee8d44beca2e881abcf4913775b92da80181",
     "materials.js": "dc3d08db9bbdfc5ce66d8d4c58a814af584e50704d4ef25c17efe645d0162392",
-    "floorplan.js": "37be2d1a54b4f5e76389a9d88d4778986bbfc9b4f0dd6b6f6afa5abff841b175",
+    "floorplan.js": "a5879cbe13faa44521177a4f37f294d11ede599c2d01b0437073921f2f6317ec",
     "interior.js": "29ab6465fbabb90b31c8cad219ee407fe3c864b6ea870bf201d5f8a2d325b225",
     "vehicles.js": "44d5bf32f0ff268c357fb91a2158239ea01ab55f8224962f9220bb35f9975187",
     "period-cars.js": "acf7d6ee9657c809b380e3e066a6af88b85a82806965cad5e3d1c678a860d658",
-    "army-jeep.js": "2dfc618a0d05cf095cb89454153e52df14e69f4d922d718418636d3ca82537b2"
+    "army-jeep.js": "2dfc618a0d05cf095cb89454153e52df14e69f4d922d718418636d3ca82537b2",
+    "furnishings.js": "0d8bc54c77477e43bcb55445f92fee1fe6bef624f19f91c600541c7daa5b3099",
+    "furnishing-kit.js": "edc04acd37e94c8b5eaeed28b93e7be51f1aa0cbecbd86b15f1313fadb355c5f",
+    "bathroom-fixtures.js": "5509611e33632240cffb963c0eed8b12e16f9bffd60a14010aabedd5358c7635",
+    "kitchen-utility.js": "c61e39a108566eec3a7ec12b935d485a7f4712b29d40d98969b2cbfce8976aaf",
+    "tables-storage.js": "81030dae89d1c33a9c4013036150bf0c597b78cd31ad1cbe0a69dba4147e12cb"
   },
   "renderer": "Blender 4.3.2 / Cycles CPU",
   "note": "Actual exported project geometry and procedural texture maps. Lighting and tone mapping are an offline approximation of the interactive renderer.",
   "renders": [
     {
-      "view": "front",
-      "path": "/workspace/sites/mcknight-childhood-home/dist/previews/front.webp",
-      "seconds": 32.44,
-      "bytes": 249732,
-      "sceneMode": "exterior",
-      "includeLabels": false
-    },
-    {
-      "view": "yard",
-      "path": "/workspace/sites/mcknight-childhood-home/dist/previews/yard.webp",
-      "seconds": 28.38,
-      "bytes": 260732,
-      "sceneMode": "exterior",
-      "includeLabels": false
-    },
-    {
       "view": "interior",
       "path": "/workspace/sites/mcknight-childhood-home/dist/previews/interior.webp",
-      "seconds": 38.17,
-      "bytes": 405718,
+      "seconds": 37.45,
+      "bytes": 415996,
       "sceneMode": "interior-cutaway",
       "includeLabels": false
     },
     {
       "view": "rooms",
       "path": "/workspace/sites/mcknight-childhood-home/dist/previews/rooms.webp",
-      "seconds": 37.51,
-      "bytes": 427506,
+      "seconds": 32.61,
+      "bytes": 435194,
       "sceneMode": "interior-cutaway",
       "includeLabels": false
     },
     {
-      "view": "arrival",
-      "path": "/workspace/sites/mcknight-childhood-home/dist/previews/arrival.webp",
-      "seconds": 27.64,
-      "bytes": 296676,
-      "sceneMode": "exterior",
+      "view": "kitchen-interior",
+      "path": "/workspace/sites/mcknight-childhood-home/dist/previews/kitchen-interior.webp",
+      "seconds": 41.75,
+      "bytes": 506372,
+      "sceneMode": "interior-cutaway",
       "includeLabels": false
     },
     {
-      "view": "mustang",
-      "path": "/workspace/sites/mcknight-childhood-home/dist/previews/mustang.webp",
-      "seconds": 34.87,
-      "bytes": 365730,
-      "sceneMode": "exterior",
-      "includeLabels": false
-    },
-    {
-      "view": "jeep",
-      "path": "/workspace/sites/mcknight-childhood-home/dist/previews/jeep.webp",
-      "seconds": 29.58,
-      "bytes": 294948,
-      "sceneMode": "exterior",
-      "includeLabels": false
-    },
-    {
-      "view": "volvo",
-      "path": "/workspace/sites/mcknight-childhood-home/dist/previews/volvo.webp",
-      "seconds": 50.47,
-      "bytes": 445128,
-      "sceneMode": "exterior",
+      "view": "bathrooms",
+      "path": "/workspace/sites/mcknight-childhood-home/dist/previews/bathrooms.webp",
+      "seconds": 41.01,
+      "bytes": 532064,
+      "sceneMode": "interior-cutaway",
       "includeLabels": false
     }
   ]

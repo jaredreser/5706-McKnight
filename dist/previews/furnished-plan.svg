@@ -1,0 +1,551 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1450" height="1640" viewBox="0 0 1450 1640" role="img" aria-labelledby="title description"><title id="title">5706 McKnight furnished interior plan</title><desc id="description">Scaled plan with bathroom fixtures, kitchen appliances and counters, utility equipment, tables, chairs and storage. Furniture footprints and door gaps match the 3D model. Backyard is up and front porch down. Exact fixture choices and finishes are provisional.</desc><metadata>{&quot;source&quot;:&quot;IMG_9940.jpeg&quot;,&quot;floorPlanVersion&quot;:4,&quot;scalePixelsPerMeter&quot;:73,&quot;assemblies&quot;:46,&quot;sourceHashes&quot;:{&quot;site.js&quot;:&quot;7d0c24afc1bbb4eb39885606e53039ba95b85fab781219b9d1e72fe3af1c63d4&quot;,&quot;floorplan.js&quot;:&quot;a5879cbe13faa44521177a4f37f294d11ede599c2d01b0437073921f2f6317ec&quot;,&quot;furnishing-kit.js&quot;:&quot;edc04acd37e94c8b5eaeed28b93e7be51f1aa0cbecbd86b15f1313fadb355c5f&quot;,&quot;furnishings.js&quot;:&quot;0d8bc54c77477e43bcb55445f92fee1fe6bef624f19f91c600541c7daa5b3099&quot;,&quot;bathroom-fixtures.js&quot;:&quot;5509611e33632240cffb963c0eed8b12e16f9bffd60a14010aabedd5358c7635&quot;,&quot;kitchen-utility.js&quot;:&quot;c61e39a108566eec3a7ec12b935d485a7f4712b29d40d98969b2cbfce8976aaf&quot;,&quot;tables-storage.js&quot;:&quot;81030dae89d1c33a9c4013036150bf0c597b78cd31ad1cbe0a69dba4147e12cb&quot;}}</metadata><g font-family="DejaVu Sans,Arial,Helvetica,sans-serif"><rect width="1450" height="1640" fill="#faf8f1"/>
+<text x="70" y="65" font-size="40" fill="#273c34" text-anchor="start" font-family="Georgia,serif">5706 McKnight</text>
+<text x="72" y="96" font-size="13" fill="#6f7a70" text-anchor="start" letter-spacing="2">FURNISHED INTERIOR · FIRST PASS</text>
+<text x="1380" y="63" font-size="16" fill="#6f7a70" text-anchor="end" >From Jared’s hand-drawn plan</text>
+<text x="1380" y="91" font-size="13" fill="#6f7a70" text-anchor="end" >Early 1980s · room layout retained</text>
+<path d="M70 118H1380" stroke="#ccd1c5"/>
+<text x="725" y="156" font-size="12" fill="#6f7a70" text-anchor="middle" letter-spacing="2">BACKYARD</text>
+<path d="M1378 196V154m-6 10 6-12 6 12" stroke="#6f7a70" stroke-width="1.6" fill="none"/>
+<text x="1378" y="145" font-size="13" fill="#6f7a70" text-anchor="middle" >N</text>
+<rect x="147.488" y="1241.2" width="1158.297" height="102.2" fill="#e4e2d7" stroke="#bdc3b8" stroke-width="1"/>
+<polygon points="147.488,1241.2 1305.785,1241.2 1305.785,184.703 848.026,184.703 848.026,518.605 484.126,518.605 484.126,302.551 147.488,302.551" fill="#45574f" stroke="none" stroke-width="0"/>
+<polygon points="162.088,1226.6 1291.185,1226.6 1291.185,199.303 862.626,199.303 862.626,533.205 469.526,533.205 469.526,317.151 162.088,317.151" fill="#f3f1e9" stroke="none" stroke-width="0"/>
+<polygon points="162.088,865.25 476.8,865.25 476.8,1226.6 162.088,1226.6" fill="#f3f1e9" stroke="none" stroke-width="0"/>
+<polygon points="476.8,865.25 760.77,865.25 760.77,1226.6 476.8,1226.6" fill="#f3f1e9" stroke="none" stroke-width="0"/>
+<polygon points="162.088,441.85 469.526,441.85 469.526,533.205 476.8,533.205 476.8,865.25 162.088,865.25" fill="#f3f1e9" stroke="none" stroke-width="0"/>
+<polygon points="162.088,317.151 469.526,317.151 469.526,441.85 162.088,441.85" fill="#f3f1e9" stroke="none" stroke-width="0"/>
+<polygon points="476.8,533.205 760.77,533.205 760.77,865.25 476.8,865.25" fill="#f3f1e9" stroke="none" stroke-width="0"/>
+<polygon points="760.77,839.7 896.55,839.7 896.55,1226.6 760.77,1226.6" fill="#fcfaf5" stroke="none" stroke-width="0"/>
+<polygon points="760.77,839.7 896.55,839.7 896.55,1003.95 984.15,1003.95 984.15,711.95 1086.35,711.95 1086.35,460.1 1009.7,460.1 1009.7,587.85 862.626,587.85 862.626,533.205 760.77,533.205" fill="#fcfaf5" stroke="none" stroke-width="0"/>
+<polygon points="896.55,1003.95 1291.185,1003.95 1291.185,1226.6 896.55,1226.6" fill="#f3f1e9" stroke="none" stroke-width="0"/>
+<polygon points="984.15,952.85 1137.45,952.85 1137.45,1003.95 984.15,1003.95" fill="#eae8dd" stroke="none" stroke-width="0"/>
+<polygon points="1137.45,952.85 1291.185,952.85 1291.185,1003.95 1137.45,1003.95" fill="#eae8dd" stroke="none" stroke-width="0"/>
+<polygon points="984.15,711.95 1291.185,711.95 1291.185,952.85 984.15,952.85" fill="#f3f1e9" stroke="none" stroke-width="0"/>
+<polygon points="1086.35,617.05 1291.185,617.05 1291.185,711.95 1086.35,711.95" fill="#eae8dd" stroke="none" stroke-width="0"/>
+<polygon points="1086.35,460.1 1291.185,460.1 1291.185,617.05 1086.35,617.05" fill="#f3f1e9" stroke="none" stroke-width="0"/>
+<polygon points="1009.7,199.303 1291.185,199.303 1291.185,460.1 1009.7,460.1" fill="#f3f1e9" stroke="none" stroke-width="0"/>
+<polygon points="862.626,199.303 1009.7,199.303 1009.7,339.65 862.626,339.65" fill="#eae8dd" stroke="none" stroke-width="0"/>
+<polygon points="862.626,339.65 1009.7,339.65 1009.7,536.75 862.626,536.75" fill="#f3f1e9" stroke="none" stroke-width="0"/>
+<polygon points="862.626,536.75 1009.7,536.75 1009.7,587.85 862.626,587.85" fill="#eae8dd" stroke="none" stroke-width="0"/>
+<g transform="translate(936.163 438.2) rotate(0) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Hall bathroom tile floor</title>
+<rect x="-0.938" y="-1.28" width="1.875" height="2.56" rx="0" fill="#edf3f1" stroke="#d5e1dc"/>
+<line x1="-0.787" y1="-1.28" x2="-0.787" y2="1.28" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.637" y1="-1.28" x2="-0.637" y2="1.28" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.487" y1="-1.28" x2="-0.487" y2="1.28" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.337" y1="-1.28" x2="-0.337" y2="1.28" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.187" y1="-1.28" x2="-0.187" y2="1.28" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.037" y1="-1.28" x2="-0.037" y2="1.28" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="0.113" y1="-1.28" x2="0.113" y2="1.28" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="0.263" y1="-1.28" x2="0.263" y2="1.28" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="0.413" y1="-1.28" x2="0.413" y2="1.28" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="0.563" y1="-1.28" x2="0.563" y2="1.28" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="0.713" y1="-1.28" x2="0.713" y2="1.28" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="0.863" y1="-1.28" x2="0.863" y2="1.28" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.938" y1="-1.13" x2="0.938" y2="-1.13" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.938" y1="-0.98" x2="0.938" y2="-0.98" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.938" y1="-0.83" x2="0.938" y2="-0.83" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.938" y1="-0.68" x2="0.938" y2="-0.68" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.938" y1="-0.53" x2="0.938" y2="-0.53" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.938" y1="-0.38" x2="0.938" y2="-0.38" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.938" y1="-0.23" x2="0.938" y2="-0.23" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.938" y1="-0.08" x2="0.938" y2="-0.08" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.938" y1="0.07" x2="0.938" y2="0.07" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.938" y1="0.22" x2="0.938" y2="0.22" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.938" y1="0.37" x2="0.938" y2="0.37" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.938" y1="0.52" x2="0.938" y2="0.52" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.938" y1="0.67" x2="0.938" y2="0.67" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.938" y1="0.82" x2="0.938" y2="0.82" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.938" y1="0.97" x2="0.938" y2="0.97" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.938" y1="1.12" x2="0.938" y2="1.12" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.938" y1="1.27" x2="0.938" y2="1.27" stroke="#dce7e2" stroke-width=".005"/>
+</g>
+<g transform="translate(1188.768 538.575) rotate(0) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Master bathroom tile floor</title>
+<rect x="-1.333" y="-1.005" width="2.666" height="2.01" rx="0" fill="#edf3f1" stroke="#d5e1dc"/>
+<line x1="-1.183" y1="-1.005" x2="-1.183" y2="1.005" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.033" y1="-1.005" x2="-1.033" y2="1.005" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.883" y1="-1.005" x2="-0.883" y2="1.005" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.733" y1="-1.005" x2="-0.733" y2="1.005" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.583" y1="-1.005" x2="-0.583" y2="1.005" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.433" y1="-1.005" x2="-0.433" y2="1.005" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.283" y1="-1.005" x2="-0.283" y2="1.005" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.133" y1="-1.005" x2="-0.133" y2="1.005" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="0.017" y1="-1.005" x2="0.017" y2="1.005" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="0.167" y1="-1.005" x2="0.167" y2="1.005" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="0.317" y1="-1.005" x2="0.317" y2="1.005" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="0.467" y1="-1.005" x2="0.467" y2="1.005" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="0.617" y1="-1.005" x2="0.617" y2="1.005" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="0.767" y1="-1.005" x2="0.767" y2="1.005" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="0.917" y1="-1.005" x2="0.917" y2="1.005" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="1.067" y1="-1.005" x2="1.067" y2="1.005" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="1.217" y1="-1.005" x2="1.217" y2="1.005" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.333" y1="-0.855" x2="1.333" y2="-0.855" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.333" y1="-0.705" x2="1.333" y2="-0.705" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.333" y1="-0.555" x2="1.333" y2="-0.555" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.333" y1="-0.405" x2="1.333" y2="-0.405" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.333" y1="-0.255" x2="1.333" y2="-0.255" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.333" y1="-0.105" x2="1.333" y2="-0.105" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.333" y1="0.045" x2="1.333" y2="0.045" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.333" y1="0.195" x2="1.333" y2="0.195" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.333" y1="0.345" x2="1.333" y2="0.345" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.333" y1="0.495" x2="1.333" y2="0.495" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.333" y1="0.645" x2="1.333" y2="0.645" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.333" y1="0.795" x2="1.333" y2="0.795" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.333" y1="0.945" x2="1.333" y2="0.945" stroke="#dce7e2" stroke-width=".005"/>
+</g>
+<g transform="translate(935.24 376.15) rotate(0) scale(73)" fill="#d4e7e9" stroke="#5d8288" stroke-width=".014" stroke-linejoin="round"><title>Hall bath tub and shower</title>
+<rect x="-0.9" y="-0.425" width="1.8" height="0.85" rx="0.075" fill="#d4e7e9" />
+<rect x="-0.8" y="-0.34" width="1.6" height="0.68" rx="0.17" fill="#f7fbfb" />
+<ellipse cx="-0.666" cy="0" rx="0.025" ry="0.025" fill="#5d8288" />
+<line x1="-0.86" y1="-0.1" x2="-0.73" y2="-0.1" />
+<line x1="-0.86" y1="0.1" x2="-0.73" y2="0.1" />
+<line x1="-0.85" y1="0.41" x2="0.85" y2="0.41" stroke-dasharray=".055 .03"/>
+</g>
+<g transform="translate(893.63 438.2) rotate(-90) scale(73)" fill="#d4e7e9" stroke="#5d8288" stroke-width=".014" stroke-linejoin="round"><title>Hall bathroom toilet</title>
+<rect x="-0.22" y="-0.36" width="0.44" height="0.18" rx="0.035" fill="#d4e7e9" />
+<ellipse cx="0" cy="0.079" rx="0.189" ry="0.252" fill="#f9fcfb" />
+<ellipse cx="0" cy="0.072" rx="0.123" ry="0.18" fill="none" />
+<line x1="0.114" y1="-0.281" x2="0.167" y2="-0.281" />
+</g>
+<g transform="translate(887.06 493.68) rotate(-90) scale(73)" fill="#d4e7e9" stroke="#5d8288" stroke-width=".014" stroke-linejoin="round"><title>Hall bathroom sink and vanity</title>
+<rect x="-0.425" y="-0.27" width="0.85" height="0.54" rx="0.025" fill="#d4e7e9" />
+<ellipse cx="0" cy="0.019" rx="0.264" ry="0.167" fill="#f8fbfa" />
+<ellipse cx="0" cy="-0.173" rx="0.026" ry="0.026" fill="#5d8288" />
+<line x1="0" y1="-0.173" x2="0" y2="-0.065" />
+<ellipse cx="0" cy="0.019" rx="0.018" ry="0.018" fill="#5d8288" />
+</g>
+<g transform="translate(1135.26 484.92) rotate(0) scale(73)" fill="#d4e7e9" stroke="#5d8288" stroke-width=".014" stroke-linejoin="round"><title>Master bathroom sink and vanity</title>
+<rect x="-0.54" y="-0.27" width="1.08" height="0.54" rx="0.025" fill="#d4e7e9" />
+<ellipse cx="0" cy="0.019" rx="0.335" ry="0.167" fill="#f8fbfa" />
+<ellipse cx="0" cy="-0.173" rx="0.026" ry="0.026" fill="#5d8288" />
+<line x1="0" y1="-0.173" x2="0" y2="-0.065" />
+<ellipse cx="0" cy="0.019" rx="0.018" ry="0.018" fill="#5d8288" />
+</g>
+<g transform="translate(1119.2 575.44) rotate(-90) scale(73)" fill="#d4e7e9" stroke="#5d8288" stroke-width=".014" stroke-linejoin="round"><title>Master bathroom toilet</title>
+<rect x="-0.22" y="-0.36" width="0.44" height="0.18" rx="0.035" fill="#d4e7e9" />
+<ellipse cx="0" cy="0.079" rx="0.189" ry="0.252" fill="#f9fcfb" />
+<ellipse cx="0" cy="0.072" rx="0.123" ry="0.18" fill="none" />
+<line x1="0.114" y1="-0.281" x2="0.167" y2="-0.281" />
+</g>
+<g transform="translate(1249.14 574.71) rotate(-180) scale(73)" fill="#d4e7e9" stroke="#5d8288" stroke-width=".014" stroke-linejoin="round"><title>Master bathroom shower</title>
+<rect x="-0.47" y="-0.475" width="0.94" height="0.95" rx="0.015" fill="#d4e7e9" />
+<rect x="-0.43" y="-0.435" width="0.86" height="0.87" rx="0.012" fill="#f3fafa" />
+<ellipse cx="0" cy="0" rx="0.035" ry="0.035" fill="#5d8288" />
+<line x1="0" y1="0" x2="-0.415" y2="-0.42" stroke-width=".008"/>
+<line x1="0" y1="0" x2="-0.415" y2="0.42" stroke-width=".008"/>
+<line x1="0" y1="0" x2="0.415" y2="-0.42" stroke-width=".008"/>
+<line x1="0" y1="0" x2="0.415" y2="0.42" stroke-width=".008"/>
+<line x1="-0.42" y1="0.46" x2="0.42" y2="0.46" stroke-dasharray=".05 .035"/>
+</g>
+<g transform="translate(191.37 826.56) rotate(-90) scale(73)" fill="#eee3c7" stroke="#968963" stroke-width=".014" stroke-linejoin="round"><title>Electric stove and oven</title>
+<rect x="-0.38" y="-0.36" width="0.76" height="0.72" rx="0.025" fill="#eee3c7" />
+<line x1="-0.355" y1="-0.245" x2="0.355" y2="-0.245" />
+<ellipse cx="-0.182" cy="-0.158" rx="0.084" ry="0.084" fill="none" />
+<ellipse cx="-0.182" cy="-0.158" rx="0.057" ry="0.057" fill="none" stroke-width=".008"/>
+<ellipse cx="-0.182" cy="0.158" rx="0.084" ry="0.084" fill="none" />
+<ellipse cx="-0.182" cy="0.158" rx="0.057" ry="0.057" fill="none" stroke-width=".008"/>
+<ellipse cx="0.182" cy="-0.158" rx="0.084" ry="0.084" fill="none" />
+<ellipse cx="0.182" cy="-0.158" rx="0.057" ry="0.057" fill="none" stroke-width=".008"/>
+<ellipse cx="0.182" cy="0.158" rx="0.084" ry="0.084" fill="none" />
+<ellipse cx="0.182" cy="0.158" rx="0.057" ry="0.057" fill="none" stroke-width=".008"/>
+</g>
+<g transform="translate(189.18 753.56) rotate(-90) scale(73)" fill="#d4e7e9" stroke="#5d8288" stroke-width=".014" stroke-linejoin="round"><title>Double kitchen sink and base cabinet</title>
+<rect x="-0.595" y="-0.36" width="1.19" height="0.72" rx="0.025" fill="#eee3c7" />
+<rect x="-0.5" y="-0.166" width="0.452" height="0.403" rx="0.055" fill="#f8fbfa" />
+<rect x="0.048" y="-0.166" width="0.452" height="0.403" rx="0.055" fill="#f8fbfa" />
+<ellipse cx="0" cy="-0.23" rx="0.026" ry="0.026" fill="#5d8288" />
+<line x1="0" y1="-0.23" x2="0" y2="-0.086" />
+<ellipse cx="0" cy="0.025" rx="0.018" ry="0.018" fill="#5d8288" />
+</g>
+<g transform="translate(189.18 686.4) rotate(-90) scale(73)" fill="#eee3c7" stroke="#968963" stroke-width=".014" stroke-linejoin="round"><title>Dishwasher and countertop microwave</title>
+<rect x="-0.31" y="-0.35" width="0.62" height="0.7" rx="0.018" fill="#eee3c7" />
+<line x1="-0.285" y1="0.295" x2="0.285" y2="0.295" />
+<text x="0" y="0.048" text-anchor="middle" font-size="0.14" font-family="DejaVu Sans,Arial,sans-serif" fill="#968963" stroke="none">DW</text>
+</g>
+<g transform="translate(189.18 630.92) rotate(-90) scale(73)" fill="#eee3c7" stroke="#968963" stroke-width=".014" stroke-linejoin="round"><title>Kitchen preparation counter with blender and toaster</title>
+<rect x="-0.425" y="-0.36" width="0.85" height="0.72" rx="0.018" fill="#eee3c7" />
+<line x1="-0.4" y1="0.305" x2="0.4" y2="0.305" />
+</g>
+<g transform="translate(444.68 838.24) rotate(90) scale(73)" fill="#eee3c7" stroke="#968963" stroke-width=".014" stroke-linejoin="round"><title>Tall kitchen pantry</title>
+<rect x="-0.25" y="-0.355" width="0.5" height="0.71" rx="0.018" fill="#eee3c7" />
+<line x1="-0.225" y1="0.3" x2="0.225" y2="0.3" />
+<text x="0" y="0.048" text-anchor="middle" font-size="0.14" font-family="DejaVu Sans,Arial,sans-serif" fill="#968963" stroke="none">P</text>
+</g>
+<g transform="translate(444.68 794.44) rotate(90) scale(73)" fill="#eee3c7" stroke="#968963" stroke-width=".014" stroke-linejoin="round"><title>Wall oven in wood cabinet</title>
+<rect x="-0.325" y="-0.37" width="0.65" height="0.74" rx="0.018" fill="#eee3c7" />
+<line x1="-0.3" y1="0.315" x2="0.3" y2="0.315" />
+<text x="0" y="0.041" text-anchor="middle" font-size="0.12" font-family="DejaVu Sans,Arial,sans-serif" fill="#968963" stroke="none">OVEN</text>
+</g>
+<g transform="translate(443.95 739.69) rotate(90) scale(73)" fill="#eee3c7" stroke="#968963" stroke-width=".014" stroke-linejoin="round"><title>Top freezer refrigerator</title>
+<rect x="-0.39" y="-0.38" width="0.78" height="0.76" rx="0.018" fill="#eee3c7" />
+<line x1="-0.365" y1="0.325" x2="0.365" y2="0.325" />
+<text x="0" y="0.036" text-anchor="middle" font-size="0.105" font-family="DejaVu Sans,Arial,sans-serif" fill="#968963" stroke="none">FRIDGE</text>
+</g>
+<g transform="translate(444.68 694.43) rotate(90) scale(73)" fill="#eee3c7" stroke="#968963" stroke-width=".014" stroke-linejoin="round"><title>Counter with cookie jar</title>
+<rect x="-0.215" y="-0.36" width="0.43" height="0.72" rx="0.018" fill="#eee3c7" />
+<line x1="-0.19" y1="0.305" x2="0.19" y2="0.305" />
+<ellipse cx="0" cy="0" rx="0.075" ry="0.075" fill="#eee4c9" />
+</g>
+<g transform="translate(246.85 469.225) rotate(0) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Kitchen buffet</title>
+<rect x="-0.75" y="-0.31" width="1.5" height="0.62" rx="0.018" fill="#dcc19b" />
+<line x1="-0.725" y1="0.255" x2="0.725" y2="0.255" />
+<line x1="-0.25" y1="-0.285" x2="-0.25" y2="0.285" />
+<line x1="0.25" y1="-0.285" x2="0.25" y2="0.285" />
+</g>
+<g transform="translate(200.86 342.57) rotate(0) scale(73)" fill="#eee3c7" stroke="#968963" stroke-width=".014" stroke-linejoin="round"><title>Top loading washing machine</title>
+<rect x="-0.35" y="-0.33" width="0.7" height="0.66" rx="0.025" fill="#eee3c7" />
+<rect x="-0.31" y="-0.305" width="0.62" height="0.1" rx="0.01" fill="#968963" />
+<rect x="-0.224" y="-0.132" width="0.448" height="0.35" rx="0.025" fill="#f7f3e7" />
+<line x1="-0.056" y1="0.185" x2="0.056" y2="0.185" />
+</g>
+<g transform="translate(257.8 342.57) rotate(0) scale(73)" fill="#eee3c7" stroke="#968963" stroke-width=".014" stroke-linejoin="round"><title>Clothes dryer</title>
+<rect x="-0.35" y="-0.33" width="0.7" height="0.66" rx="0.025" fill="#eee3c7" />
+<rect x="-0.31" y="-0.305" width="0.62" height="0.1" rx="0.01" fill="#968963" />
+<text x="0" y="0.043" text-anchor="middle" font-size="0.125" font-family="DejaVu Sans,Arial,sans-serif" fill="#968963" stroke="none">DRY</text>
+</g>
+<g transform="translate(341.75 340.38) rotate(0) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Sewing table and sewing machine</title>
+<rect x="-0.53" y="-0.28" width="1.06" height="0.56" rx="0.045" fill="#dcc19b" />
+<rect x="-0.495" y="-0.245" width="0.99" height="0.49" rx="0.025" fill="none" stroke-width=".008"/>
+<rect x="-0.318" y="-0.134" width="0.594" height="0.269" rx="0.025" fill="#f5f1e3" />
+<line x1="-0.148" y1="-0.101" x2="0.201" y2="-0.101" />
+<line x1="0.201" y1="-0.101" x2="0.201" y2="0.084" />
+<ellipse cx="-0.18" cy="0" rx="0.032" ry="0.032" fill="#9c7952" />
+</g>
+<g transform="translate(437.38 344.76) rotate(0) scale(73)" fill="#d4e7e9" stroke="#5d8288" stroke-width=".014" stroke-linejoin="round"><title>Cylindrical water heater</title>
+<ellipse cx="0" cy="0" rx="0.305" ry="0.315" fill="#d4e7e9" />
+<ellipse cx="0" cy="0" rx="0.077" ry="0.077" fill="#f8faf6" />
+<line x1="-0.115" y1="-0.163" x2="-0.115" y2="-0.32" />
+<line x1="0.115" y1="-0.163" x2="0.115" y2="-0.32" />
+</g>
+<g transform="translate(268.75 1047.75) rotate(0) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Oval dining table</title>
+<ellipse cx="0" cy="0" rx="0.525" ry="1.075" fill="#dcc19b" />
+<ellipse cx="0" cy="0" rx="0.49" ry="1.04" fill="none" stroke-width=".008"/>
+</g>
+<g transform="translate(210.35 1009.79) rotate(-90) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Dining chair</title>
+<rect x="-0.206" y="-0.15" width="0.413" height="0.38" rx="0.055" fill="#dcc19b" />
+<rect x="-0.24" y="-0.25" width="0.48" height="0.095" rx="0.025" fill="#9c7952" />
+</g>
+<g transform="translate(210.35 1085.71) rotate(-90) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Dining chair</title>
+<rect x="-0.206" y="-0.15" width="0.413" height="0.38" rx="0.055" fill="#dcc19b" />
+<rect x="-0.24" y="-0.25" width="0.48" height="0.095" rx="0.025" fill="#9c7952" />
+</g>
+<g transform="translate(327.15 1009.79) rotate(90) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Dining chair</title>
+<rect x="-0.206" y="-0.15" width="0.413" height="0.38" rx="0.055" fill="#dcc19b" />
+<rect x="-0.24" y="-0.25" width="0.48" height="0.095" rx="0.025" fill="#9c7952" />
+</g>
+<g transform="translate(327.15 1085.71) rotate(90) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Dining chair</title>
+<rect x="-0.206" y="-0.15" width="0.413" height="0.38" rx="0.055" fill="#dcc19b" />
+<rect x="-0.24" y="-0.25" width="0.48" height="0.095" rx="0.025" fill="#9c7952" />
+</g>
+<g transform="translate(268.75 947.74) rotate(0) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Dining chair</title>
+<rect x="-0.206" y="-0.15" width="0.413" height="0.38" rx="0.055" fill="#dcc19b" />
+<rect x="-0.24" y="-0.25" width="0.48" height="0.095" rx="0.025" fill="#9c7952" />
+</g>
+<g transform="translate(268.75 1147.76) rotate(-180) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Dining chair</title>
+<rect x="-0.206" y="-0.15" width="0.413" height="0.38" rx="0.055" fill="#dcc19b" />
+<rect x="-0.24" y="-0.25" width="0.48" height="0.095" rx="0.025" fill="#9c7952" />
+</g>
+<g transform="translate(593.6 1201.78) rotate(-180) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Front-wall buffet</title>
+<rect x="-0.925" y="-0.22" width="1.85" height="0.44" rx="0.018" fill="#dcc19b" />
+<line x1="-0.9" y1="0.165" x2="0.9" y2="0.165" />
+<line x1="-0.308" y1="-0.195" x2="-0.308" y2="0.195" />
+<line x1="0.308" y1="-0.195" x2="0.308" y2="0.195" />
+</g>
+<g transform="translate(615.5 1044.1) rotate(0) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Living-room coffee table</title>
+<rect x="-0.65" y="-0.36" width="1.3" height="0.72" rx="0.045" fill="#dcc19b" />
+<rect x="-0.615" y="-0.325" width="1.23" height="0.65" rx="0.025" fill="none" stroke-width=".008"/>
+</g>
+<g transform="translate(297.95 584.2) rotate(0) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Kitchen breakfast table</title>
+<rect x="-0.525" y="-0.425" width="1.05" height="0.85" rx="0.045" fill="#dcc19b" />
+<rect x="-0.49" y="-0.39" width="0.98" height="0.78" rx="0.025" fill="none" stroke-width=".008"/>
+</g>
+<g transform="translate(297.95 531.64) rotate(0) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Kitchen chair</title>
+<rect x="-0.206" y="-0.15" width="0.413" height="0.38" rx="0.055" fill="#dcc19b" />
+<rect x="-0.24" y="-0.25" width="0.48" height="0.095" rx="0.025" fill="#9c7952" />
+</g>
+<g transform="translate(297.95 636.76) rotate(-180) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Kitchen chair</title>
+<rect x="-0.206" y="-0.15" width="0.413" height="0.38" rx="0.055" fill="#dcc19b" />
+<rect x="-0.24" y="-0.25" width="0.48" height="0.095" rx="0.025" fill="#9c7952" />
+</g>
+<g transform="translate(360 478.35) rotate(0) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Small kitchen kids table</title>
+<rect x="-0.4" y="-0.24" width="0.8" height="0.48" rx="0.045" fill="#dcc19b" />
+<rect x="-0.365" y="-0.205" width="0.73" height="0.41" rx="0.025" fill="none" stroke-width=".008"/>
+</g>
+<g transform="translate(360 519.96) rotate(0) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Small kitchen stool</title>
+<rect x="-0.142" y="-0.099" width="0.284" height="0.251" rx="0.055" fill="#dcc19b" />
+</g>
+<g transform="translate(1093.65 1122.94) rotate(0) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Child’s room table</title>
+<rect x="-0.54" y="-0.4" width="1.08" height="0.8" rx="0.045" fill="#dcc19b" />
+<rect x="-0.505" y="-0.365" width="1.01" height="0.73" rx="0.025" fill="none" stroke-width=".008"/>
+</g>
+<g transform="translate(1030.14 1122.94) rotate(-90) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Child’s wooden chair</title>
+<rect x="-0.161" y="-0.117" width="0.322" height="0.296" rx="0.055" fill="#dcc19b" />
+<rect x="-0.187" y="-0.195" width="0.374" height="0.074" rx="0.025" fill="#9c7952" />
+</g>
+<g transform="translate(1214.1 1033.15) rotate(0) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Child’s drawer chest</title>
+<rect x="-0.7" y="-0.23" width="1.4" height="0.46" rx="0.018" fill="#dcc19b" />
+<line x1="-0.675" y1="0.175" x2="0.675" y2="0.175" />
+<line x1="-0.233" y1="-0.205" x2="-0.233" y2="0.205" />
+<line x1="0.233" y1="-0.205" x2="0.233" y2="0.205" />
+</g>
+<g transform="translate(918.45 1144.84) rotate(-90) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Child’s low shelf</title>
+<rect x="-0.675" y="-0.15" width="1.35" height="0.3" rx="0.006" fill="#dcc19b" />
+<rect x="-0.605" y="-0.066" width="0.05" height="0.162" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<rect x="-0.505" y="-0.066" width="0.05" height="0.162" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<rect x="-0.405" y="-0.066" width="0.05" height="0.162" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<rect x="-0.305" y="-0.066" width="0.05" height="0.162" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<rect x="-0.205" y="-0.066" width="0.05" height="0.162" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<rect x="-0.105" y="-0.066" width="0.05" height="0.162" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<rect x="-0.005" y="-0.066" width="0.05" height="0.162" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<rect x="0.095" y="-0.066" width="0.05" height="0.162" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<rect x="0.195" y="-0.066" width="0.05" height="0.162" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<rect x="0.295" y="-0.066" width="0.05" height="0.162" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<rect x="0.395" y="-0.066" width="0.05" height="0.162" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<rect x="0.495" y="-0.066" width="0.05" height="0.162" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<rect x="0.595" y="-0.066" width="0.05" height="0.162" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<line x1="-0.655" y1="0.125" x2="0.655" y2="0.125" />
+</g>
+<g transform="translate(1071.75 924.38) rotate(-180) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Office desk main worktop</title>
+<rect x="-0.95" y="-0.3" width="1.9" height="0.6" rx="0.018" fill="#dcc19b" />
+<line x1="-0.925" y1="0.245" x2="0.925" y2="0.245" />
+<rect x="0.551" y="-0.265" width="0.323" height="0.53" rx="0.005" fill="none" stroke-width=".007"/>
+</g>
+<g transform="translate(1022.475 859.41) rotate(0) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Office desk return</title>
+<rect x="-0.275" y="-0.59" width="0.55" height="1.18" rx="0.018" fill="#dcc19b" />
+<line x1="-0.25" y1="0.535" x2="0.25" y2="0.535" />
+<rect x="0.16" y="-0.555" width="0.094" height="1.11" rx="0.005" fill="none" stroke-width=".007"/>
+</g>
+<g transform="translate(1100.95 849.92) rotate(0) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Office swivel chair</title>
+<rect x="-0.254" y="-0.177" width="0.507" height="0.448" rx="0.055" fill="#dcc19b" />
+<rect x="-0.295" y="-0.295" width="0.59" height="0.112" rx="0.025" fill="#9c7952" />
+</g>
+<g transform="translate(1210.45 732.39) rotate(0) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Office north-wall shelf</title>
+<rect x="-0.85" y="-0.16" width="1.7" height="0.32" rx="0.006" fill="#dcc19b" />
+<rect x="-0.78" y="-0.07" width="0.05" height="0.173" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<rect x="-0.68" y="-0.07" width="0.05" height="0.173" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<rect x="-0.58" y="-0.07" width="0.05" height="0.173" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<rect x="-0.48" y="-0.07" width="0.05" height="0.173" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<rect x="-0.38" y="-0.07" width="0.05" height="0.173" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<rect x="-0.28" y="-0.07" width="0.05" height="0.173" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<rect x="-0.18" y="-0.07" width="0.05" height="0.173" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<rect x="-0.08" y="-0.07" width="0.05" height="0.173" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<rect x="0.02" y="-0.07" width="0.05" height="0.173" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<rect x="0.12" y="-0.07" width="0.05" height="0.173" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<rect x="0.22" y="-0.07" width="0.05" height="0.173" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<rect x="0.32" y="-0.07" width="0.05" height="0.173" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<rect x="0.42" y="-0.07" width="0.05" height="0.173" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<rect x="0.52" y="-0.07" width="0.05" height="0.173" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<rect x="0.62" y="-0.07" width="0.05" height="0.173" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<rect x="0.72" y="-0.07" width="0.05" height="0.173" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<line x1="-0.83" y1="0.135" x2="0.83" y2="0.135" />
+</g>
+<g transform="translate(743.25 682.75) rotate(90) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Family-room bookcase</title>
+<rect x="-0.51" y="-0.15" width="1.02" height="0.3" rx="0.006" fill="#dcc19b" />
+<rect x="-0.44" y="-0.066" width="0.05" height="0.162" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<rect x="-0.34" y="-0.066" width="0.05" height="0.162" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<rect x="-0.24" y="-0.066" width="0.05" height="0.162" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<rect x="-0.14" y="-0.066" width="0.05" height="0.162" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<rect x="-0.04" y="-0.066" width="0.05" height="0.162" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<rect x="0.06" y="-0.066" width="0.05" height="0.162" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<rect x="0.16" y="-0.066" width="0.05" height="0.162" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<rect x="0.26" y="-0.066" width="0.05" height="0.162" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<rect x="0.36" y="-0.066" width="0.05" height="0.162" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<rect x="0.46" y="-0.066" width="0.05" height="0.162" rx="0.002" fill="#c2b398" stroke-width=".006"/>
+<line x1="-0.49" y1="0.125" x2="0.49" y2="0.125" />
+</g>
+<g transform="translate(178.96 638.22) rotate(-90) scale(73)" fill="#eee3c7" stroke="#968963" stroke-width=".014" stroke-linejoin="round"><title>Upper kitchen wall cabinets</title>
+<rect x="-0.755" y="-0.195" width="1.51" height="0.39" rx="0.01" fill="none" stroke-dasharray=".06 .035" stroke-width=".017"/>
+</g>
+<g transform="translate(181.15 826.56) rotate(-90) scale(73)" fill="#eee3c7" stroke="#968963" stroke-width=".014" stroke-linejoin="round"><title>Stove hood and shallow upper cabinet</title>
+<rect x="-0.415" y="-0.24" width="0.83" height="0.48" rx="0.01" fill="none" stroke-dasharray=".06 .035" stroke-width=".017"/>
+</g>
+<line x1="162.088" y1="441.85" x2="391.39" y2="441.85" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="457.09" y1="441.85" x2="469.526" y2="441.85" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="476.8" y1="533.205" x2="476.8" y2="545.875" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="476.8" y1="673.625" x2="476.8" y2="865.25" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="162.088" y1="865.25" x2="370.22" y2="865.25" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="450.52" y1="865.25" x2="476.8" y2="865.25" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="476.8" y1="865.25" x2="476.8" y2="898.1" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="476.8" y1="865.25" x2="760.77" y2="865.25" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="760.77" y1="865.25" x2="760.77" y2="1044.1" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="760.77" y1="1153.6" x2="760.77" y2="1226.6" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="760.77" y1="635.3" x2="760.77" y2="765.97" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="760.77" y1="840.43" x2="760.77" y2="865.25" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="896.55" y1="839.7" x2="896.55" y2="1226.6" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="984.15" y1="711.95" x2="984.15" y2="730.2" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="984.15" y1="795.9" x2="984.15" y2="1003.95" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="896.55" y1="1003.95" x2="907.5" y2="1003.95" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="973.2" y1="1003.95" x2="1017" y2="1003.95" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="1104.6" y1="1003.95" x2="1291.185" y2="1003.95" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="984.15" y1="952.85" x2="1170.3" y2="952.85" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="1257.9" y1="952.85" x2="1291.185" y2="952.85" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="1137.45" y1="952.85" x2="1137.45" y2="1003.95" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="984.15" y1="711.95" x2="1291.185" y2="711.95" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="1086.35" y1="460.1" x2="1086.35" y2="636.76" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="1086.35" y1="695.16" x2="1086.35" y2="711.95" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="1086.35" y1="617.05" x2="1291.185" y2="617.05" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="1009.7" y1="460.1" x2="1017" y2="460.1" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="1079.78" y1="460.1" x2="1209.72" y2="460.1" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="1269.58" y1="460.1" x2="1291.185" y2="460.1" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="1009.7" y1="199.303" x2="1009.7" y2="236.72" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="1009.7" y1="296.58" x2="1009.7" y2="463.75" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="1009.7" y1="522.15" x2="1009.7" y2="587.85" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="862.626" y1="339.65" x2="1009.7" y2="339.65" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="862.626" y1="536.75" x2="1009.7" y2="536.75" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="862.626" y1="587.85" x2="901.66" y2="587.85" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="967.36" y1="587.85" x2="1009.7" y2="587.85" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="862.626" y1="518.605" x2="862.626" y2="587.85" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<rect x="773.18" y="1225.724" width="100.74" height="16.352" fill="#f3f1e9" stroke="none" stroke-width="0"/>
+<line x1="773.18" y1="1239.74" x2="873.92" y2="1239.74" stroke="#a3b3a3" stroke-width="1.4" />
+<rect x="146.612" y="350.6" width="16.352" height="65.7" fill="#f3f1e9" stroke="none" stroke-width="0"/>
+<rect x="110.988" y="343.3" width="35.405" height="80.3" fill="#e1e1d7" stroke="#b8beb3" stroke-width="1"/>
+<rect x="87.628" y="343.3" width="23.36" height="80.3" fill="#ece9df" stroke="#b8beb3" stroke-width="1"/>
+<rect x="571.176" y="518.386" width="189.8" height="15.038" fill="#e6f1f0" stroke="none" stroke-width="0"/>
+<line x1="571.176" y1="522.693" x2="760.976" y2="522.693" stroke="#5d8288" stroke-width="1.4" />
+<line x1="571.176" y1="529.117" x2="760.976" y2="529.117" stroke="#5d8288" stroke-width="1.4" />
+<line x1="571.176" y1="518.605" x2="571.176" y2="533.205" stroke="#5d8288" stroke-width="1.1" />
+<line x1="634.443" y1="518.605" x2="634.443" y2="533.205" stroke="#5d8288" stroke-width="1.1" />
+<line x1="697.71" y1="518.605" x2="697.71" y2="533.205" stroke="#5d8288" stroke-width="1.1" />
+<line x1="760.976" y1="518.605" x2="760.976" y2="533.205" stroke="#5d8288" stroke-width="1.1" />
+<rect x="214.09" y="1226.381" width="179.536" height="15.038" fill="#e6f1f0" stroke="none" stroke-width="0"/>
+<line x1="214.09" y1="1237.112" x2="393.626" y2="1237.112" stroke="#5d8288" stroke-width="1.4" />
+<line x1="214.09" y1="1230.688" x2="393.626" y2="1230.688" stroke="#5d8288" stroke-width="1.4" />
+<line x1="214.09" y1="1241.2" x2="214.09" y2="1226.6" stroke="#5d8288" stroke-width="1.1" />
+<line x1="303.858" y1="1241.2" x2="303.858" y2="1226.6" stroke="#5d8288" stroke-width="1.1" />
+<line x1="393.626" y1="1241.2" x2="393.626" y2="1226.6" stroke="#5d8288" stroke-width="1.1" />
+<rect x="457.333" y="1226.381" width="202.702" height="15.038" fill="#e6f1f0" stroke="none" stroke-width="0"/>
+<line x1="457.333" y1="1237.112" x2="660.035" y2="1237.112" stroke="#5d8288" stroke-width="1.4" />
+<line x1="457.333" y1="1230.688" x2="660.035" y2="1230.688" stroke="#5d8288" stroke-width="1.4" />
+<line x1="457.333" y1="1241.2" x2="457.333" y2="1226.6" stroke="#5d8288" stroke-width="1.1" />
+<line x1="524.9" y1="1241.2" x2="524.9" y2="1226.6" stroke="#5d8288" stroke-width="1.1" />
+<line x1="592.467" y1="1241.2" x2="592.467" y2="1226.6" stroke="#5d8288" stroke-width="1.1" />
+<line x1="660.035" y1="1241.2" x2="660.035" y2="1226.6" stroke="#5d8288" stroke-width="1.1" />
+<rect x="943.818" y="1226.381" width="260.617" height="15.038" fill="#e6f1f0" stroke="none" stroke-width="0"/>
+<line x1="943.818" y1="1237.112" x2="1204.434" y2="1237.112" stroke="#5d8288" stroke-width="1.4" />
+<line x1="943.818" y1="1230.688" x2="1204.434" y2="1230.688" stroke="#5d8288" stroke-width="1.4" />
+<line x1="943.818" y1="1241.2" x2="943.818" y2="1226.6" stroke="#5d8288" stroke-width="1.1" />
+<line x1="1030.69" y1="1241.2" x2="1030.69" y2="1226.6" stroke="#5d8288" stroke-width="1.1" />
+<line x1="1117.562" y1="1241.2" x2="1117.562" y2="1226.6" stroke="#5d8288" stroke-width="1.1" />
+<line x1="1204.434" y1="1241.2" x2="1204.434" y2="1226.6" stroke="#5d8288" stroke-width="1.1" />
+<rect x="272.007" y="302.332" width="87.6" height="15.038" fill="#e6f1f0" stroke="none" stroke-width="0"/>
+<line x1="272.007" y1="306.639" x2="359.607" y2="306.639" stroke="#5d8288" stroke-width="1.4" />
+<line x1="272.007" y1="313.063" x2="359.607" y2="313.063" stroke="#5d8288" stroke-width="1.4" />
+<line x1="272.007" y1="302.551" x2="272.007" y2="317.151" stroke="#5d8288" stroke-width="1.1" />
+<line x1="315.807" y1="302.551" x2="315.807" y2="317.151" stroke="#5d8288" stroke-width="1.1" />
+<line x1="359.607" y1="302.551" x2="359.607" y2="317.151" stroke="#5d8288" stroke-width="1.1" />
+<rect x="1079.415" y="184.484" width="142.35" height="15.038" fill="#e6f1f0" stroke="none" stroke-width="0"/>
+<line x1="1079.415" y1="188.791" x2="1221.765" y2="188.791" stroke="#5d8288" stroke-width="1.4" />
+<line x1="1079.415" y1="195.215" x2="1221.765" y2="195.215" stroke="#5d8288" stroke-width="1.4" />
+<line x1="1079.415" y1="184.703" x2="1079.415" y2="199.303" stroke="#5d8288" stroke-width="1.1" />
+<line x1="1150.59" y1="184.703" x2="1150.59" y2="199.303" stroke="#5d8288" stroke-width="1.1" />
+<line x1="1221.765" y1="184.703" x2="1221.765" y2="199.303" stroke="#5d8288" stroke-width="1.1" />
+<rect x="147.269" y="712.314" width="15.038" height="60.59" fill="#e6f1f0" stroke="none" stroke-width="0"/>
+<line x1="151.576" y1="712.314" x2="151.576" y2="772.904" stroke="#5d8288" stroke-width="1.4" />
+<line x1="158" y1="712.314" x2="158" y2="772.904" stroke="#5d8288" stroke-width="1.4" />
+<line x1="147.488" y1="712.314" x2="162.088" y2="712.314" stroke="#5d8288" stroke-width="1.1" />
+<line x1="147.488" y1="742.609" x2="162.088" y2="742.609" stroke="#5d8288" stroke-width="1.1" />
+<line x1="147.488" y1="772.904" x2="162.088" y2="772.904" stroke="#5d8288" stroke-width="1.1" />
+<rect x="1290.966" y="283.764" width="15.038" height="86.14" fill="#e6f1f0" stroke="none" stroke-width="0"/>
+<line x1="1301.697" y1="283.764" x2="1301.697" y2="369.904" stroke="#5d8288" stroke-width="1.4" />
+<line x1="1295.273" y1="283.764" x2="1295.273" y2="369.904" stroke="#5d8288" stroke-width="1.4" />
+<line x1="1305.785" y1="283.764" x2="1291.185" y2="283.764" stroke="#5d8288" stroke-width="1.1" />
+<line x1="1305.785" y1="326.834" x2="1291.185" y2="326.834" stroke="#5d8288" stroke-width="1.1" />
+<line x1="1305.785" y1="369.904" x2="1291.185" y2="369.904" stroke="#5d8288" stroke-width="1.1" />
+<circle cx="153.328" cy="1337.56" r="4.4" fill="#45574f"/>
+<circle cx="402.314" cy="1337.56" r="4.4" fill="#45574f"/>
+<circle cx="645.556" cy="1337.56" r="4.4" fill="#45574f"/>
+<circle cx="759.31" cy="1337.56" r="4.4" fill="#45574f"/>
+<circle cx="887.79" cy="1337.56" r="4.4" fill="#45574f"/>
+<circle cx="1299.945" cy="1337.56" r="4.4" fill="#45574f"/>
+<g >
+<text x="402.34" y="1058.7" font-size="16" fill="#faf8f1" text-anchor="middle" font-weight="600" stroke="#faf8f1" stroke-width="4" stroke-linejoin="round">Dining</text>
+<text x="402.34" y="1058.7" font-size="16" fill="#273c34" text-anchor="middle" font-weight="600">Dining</text>
+</g>
+<g >
+<text x="619.15" y="955.04" font-size="16" fill="#faf8f1" text-anchor="middle" font-weight="600" stroke="#faf8f1" stroke-width="4" stroke-linejoin="round">Living</text>
+<text x="619.15" y="955.04" font-size="16" fill="#273c34" text-anchor="middle" font-weight="600">Living</text>
+</g>
+<g >
+<text x="338.1" y="746.26" font-size="16" fill="#faf8f1" text-anchor="middle" font-weight="600" stroke="#faf8f1" stroke-width="4" stroke-linejoin="round">Kitchen</text>
+<text x="338.1" y="746.26" font-size="16" fill="#273c34" text-anchor="middle" font-weight="600">Kitchen</text>
+</g>
+<g >
+<text x="316.93" y="415.57" font-size="16" fill="#faf8f1" text-anchor="middle" font-weight="600" stroke="#faf8f1" stroke-width="4" stroke-linejoin="round">Utility</text>
+<text x="316.93" y="415.57" font-size="16" fill="#273c34" text-anchor="middle" font-weight="600">Utility</text>
+</g>
+<g >
+<text x="608.2" y="711.95" font-size="16" fill="#faf8f1" text-anchor="middle" font-weight="600" stroke="#faf8f1" stroke-width="4" stroke-linejoin="round">Family room</text>
+<text x="608.2" y="711.95" font-size="16" fill="#273c34" text-anchor="middle" font-weight="600">Family room</text>
+</g>
+<g >
+<text x="828.66" y="1052.85" font-size="16" fill="#faf8f1" text-anchor="middle" font-weight="600" stroke="#faf8f1" stroke-width="4" stroke-linejoin="round">Entrance</text>
+<text x="828.66" y="1052.85" font-size="16" fill="#273c34" text-anchor="middle" font-weight="600">Entrance</text>
+<text x="828.66" y="1071.85" font-size="16" fill="#faf8f1" text-anchor="middle" font-weight="600" stroke="#faf8f1" stroke-width="4" stroke-linejoin="round">hall</text>
+<text x="828.66" y="1071.85" font-size="16" fill="#273c34" text-anchor="middle" font-weight="600">hall</text>
+</g>
+<g transform="rotate(-90 940.35 872.55)">
+<text x="940.35" y="872.55" font-size="16" fill="#faf8f1" text-anchor="middle" font-weight="600" stroke="#faf8f1" stroke-width="4" stroke-linejoin="round">Private hall</text>
+<text x="940.35" y="872.55" font-size="16" fill="#273c34" text-anchor="middle" font-weight="600">Private hall</text>
+</g>
+<g >
+<text x="1195.85" y="1130.24" font-size="16" fill="#faf8f1" text-anchor="middle" font-weight="600" stroke="#faf8f1" stroke-width="4" stroke-linejoin="round">Child’s room</text>
+<text x="1195.85" y="1130.24" font-size="16" fill="#273c34" text-anchor="middle" font-weight="600">Child’s room</text>
+</g>
+<g >
+<text x="1060.8" y="978.4" font-size="12.5" fill="#faf8f1" text-anchor="middle" font-weight="600" stroke="#faf8f1" stroke-width="4" stroke-linejoin="round">Child closet</text>
+<text x="1060.8" y="978.4" font-size="12.5" fill="#273c34" text-anchor="middle" font-weight="600">Child closet</text>
+</g>
+<g >
+<text x="1216.29" y="978.4" font-size="12.5" fill="#faf8f1" text-anchor="middle" font-weight="600" stroke="#faf8f1" stroke-width="4" stroke-linejoin="round">Office closet</text>
+<text x="1216.29" y="978.4" font-size="12.5" fill="#273c34" text-anchor="middle" font-weight="600">Office closet</text>
+</g>
+<g >
+<text x="1201.69" y="841.16" font-size="16" fill="#faf8f1" text-anchor="middle" font-weight="600" stroke="#faf8f1" stroke-width="4" stroke-linejoin="round">Office</text>
+<text x="1201.69" y="841.16" font-size="16" fill="#273c34" text-anchor="middle" font-weight="600">Office</text>
+</g>
+<g >
+<text x="1190.74" y="665.96" font-size="12.5" fill="#faf8f1" text-anchor="middle" font-weight="600" stroke="#faf8f1" stroke-width="4" stroke-linejoin="round">Closet</text>
+<text x="1190.74" y="665.96" font-size="12.5" fill="#273c34" text-anchor="middle" font-weight="600">Closet</text>
+</g>
+<g >
+<text x="1195.85" y="519.96" font-size="16" fill="#faf8f1" text-anchor="middle" font-weight="600" stroke="#faf8f1" stroke-width="4" stroke-linejoin="round">Master bath</text>
+<text x="1195.85" y="519.96" font-size="16" fill="#273c34" text-anchor="middle" font-weight="600">Master bath</text>
+</g>
+<g >
+<text x="1150.59" y="325.05" font-size="16" fill="#faf8f1" text-anchor="middle" font-weight="600" stroke="#faf8f1" stroke-width="4" stroke-linejoin="round">Master bedroom</text>
+<text x="1150.59" y="325.05" font-size="16" fill="#273c34" text-anchor="middle" font-weight="600">Master bedroom</text>
+</g>
+<g >
+<text x="936.7" y="259.34" font-size="12.5" fill="#faf8f1" text-anchor="middle" font-weight="600" stroke="#faf8f1" stroke-width="4" stroke-linejoin="round">Master</text>
+<text x="936.7" y="259.34" font-size="12.5" fill="#273c34" text-anchor="middle" font-weight="600">Master</text>
+<text x="936.7" y="278.34" font-size="12.5" fill="#faf8f1" text-anchor="middle" font-weight="600" stroke="#faf8f1" stroke-width="4" stroke-linejoin="round">closet</text>
+<text x="936.7" y="278.34" font-size="12.5" fill="#273c34" text-anchor="middle" font-weight="600">closet</text>
+</g>
+<g >
+<text x="956.41" y="449.15" font-size="14" fill="#faf8f1" text-anchor="middle" font-weight="600" stroke="#faf8f1" stroke-width="4" stroke-linejoin="round">Hall bath</text>
+<text x="956.41" y="449.15" font-size="14" fill="#273c34" text-anchor="middle" font-weight="600">Hall bath</text>
+</g>
+<g >
+<text x="936.7" y="562.3" font-size="12.5" fill="#faf8f1" text-anchor="middle" font-weight="600" stroke="#faf8f1" stroke-width="4" stroke-linejoin="round">Linen closet</text>
+<text x="936.7" y="562.3" font-size="12.5" fill="#273c34" text-anchor="middle" font-weight="600">Linen closet</text>
+</g>
+<text x="666.6" y="419.95" font-size="16" fill="#6f7a70" text-anchor="middle" >Rear courtyard</text>
+<text x="666.6" y="445.5" font-size="11.5" fill="#6f7a70" text-anchor="middle" >Large family-room window</text>
+<text x="75.218" y="383.45" font-size="10.5" fill="#6f7a70" text-anchor="middle" letter-spacing="1" transform="rotate(-90 75.218 383.45)">UTILITY DOOR</text>
+<text x="586.3" y="1305.44" font-size="12" fill="#6f7a70" text-anchor="middle" letter-spacing="1.5">COVERED FRONT PORCH</text>
+<text x="823.55" y="1305.44" font-size="11" fill="#6f7a70" text-anchor="middle" >Front entrance</text>
+<text x="725" y="1382" font-size="12" fill="#6f7a70" text-anchor="middle" letter-spacing="1.7">FRONT YARD / McKNIGHT STREET</text>
+<path d="M70 1411H1380" stroke="#ccd1c5"/>
+<rect x="70" y="1440" width="23" height="19" rx="3" fill="#d4e7e9" stroke="#5d8288"/>
+<text x="104" y="1455" font-size="15" fill="#6f7a70" text-anchor="start" >Plumbing fixtures</text>
+<rect x="395" y="1440" width="23" height="19" rx="3" fill="#eee3c7" stroke="#968963"/>
+<text x="429" y="1455" font-size="15" fill="#6f7a70" text-anchor="start" >Appliances / counters</text>
+<rect x="720" y="1440" width="23" height="19" rx="3" fill="#dcc19b" stroke="#9c7952"/>
+<text x="754" y="1455" font-size="15" fill="#6f7a70" text-anchor="start" >Tables / storage</text>
+<text x="1380" y="1455" font-size="12" fill="#6f7a70" text-anchor="end" >Dashed footprints indicate upper cabinets.</text>
+<text x="70" y="1496" font-size="14" fill="#6f7a70" text-anchor="start" >Wall gaps are the model’s actual openings. Symbols show the placed furniture footprints.</text>
+<text x="70" y="1520" font-size="14" fill="#6f7a70" text-anchor="start" >Bathroom arrangements, fixture sizes and finishes are reasonable first estimates awaiting remembered details.</text>
+<text x="70" y="1544" font-size="14" fill="#6f7a70" text-anchor="start" >The family room has a window; the utility room has the exterior door. No door swing directions are assumed.</text>
+<path d="M71 1583v10m0-5h146m0-5v10" stroke="#273c34" stroke-width="1.8" fill="none"/>
+<text x="144" y="1576" font-size="12" fill="#6f7a70" text-anchor="middle" >2 m / 6.6 ft</text>
+<text x="1380" y="1580" font-size="12" fill="#6f7a70" text-anchor="end" >46 modeled assemblies · same coordinates as the 3D scene</text>
+<text x="1380" y="1607" font-size="11" fill="#6f7a70" text-anchor="end" >Source: IMG_9940.jpeg + approved room geometry. Reconstruction study, not an architectural survey.</text></g></svg>

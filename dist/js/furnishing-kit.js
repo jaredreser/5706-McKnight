@@ -1,0 +1,84 @@
+/* Shared geometry and placement helpers for the first furnishing pass.
+ * Dimensions are in metres. Each item has one documented footprint; visual
+ * details are batched by material after its real bounds have been recorded.
+ */
+const materialCaches=new WeakMap();
+
+function woodTexture(THREE){
+  if(typeof document==='undefined')return null;
+  const canvas=document.createElement('canvas');canvas.width=128;canvas.height=512;
+  const c=canvas.getContext('2d');if(!c)return null;
+  c.fillStyle='#eee6d6';c.fillRect(0,0,128,512);
+  let seed=7056;const rand=()=>{seed=(Math.imul(1664525,seed)+1013904223)|0;return(seed>>>0)/4294967296;};
+  for(let i=0;i<170;i++){
+    const x=rand()*128;c.strokeStyle=`rgba(88,57,30,${.018+rand()*.055})`;c.lineWidth=.3+rand()*1.4;c.beginPath();
+    for(let y=0;y<=512;y+=8){const px=x+Math.sin(y*.015+i)*(.5+rand()*2);if(y===0)c.moveTo(px,y);else c.lineTo(px,y);}c.stroke();
+  }
+  const texture=new THREE.CanvasTexture(canvas);texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.colorSpace=THREE.SRGBColorSpace;return texture;
+}
+
+export function createFurnishingKit(THREE,plan,name='Interior furnishings'){
+  const group=new THREE.Group();group.name=name;
+  const floorY=plan.floorY, pending=[],items=[],colliders=[];
+  if(!materialCaches.has(THREE))materialCaches.set(THREE,new Map());
+  const cache=materialCaches.get(THREE);
+  function material(label,color,options={}){
+    const {wood:woodOption,...rest}=options;
+    const wood=woodOption??/wood|walnut|oak|teak/i.test(label);
+    const key=JSON.stringify([label,color,rest,wood]);
+    if(cache.has(key))return cache.get(key);
+    const m=new THREE.MeshStandardMaterial({color,roughness:.62,...rest});m.name=label;
+    if(wood&&!m.map){
+      let texture=cache.get('__woodTexture');if(!texture){texture=woodTexture(THREE);if(texture)cache.set('__woodTexture',texture);}
+      if(texture)m.map=texture;
+    }
+    cache.set(key,m);return m;
+  }
+  function item(def){
+    const d={yaw:0,bottom:0,category:'furniture',collide:true,...def};
+    if(!d.id||!d.roomId||![d.x,d.z,d.width,d.depth,d.height,d.bottom,d.yaw].every(Number.isFinite)||Math.min(d.width,d.depth,d.height)<=0)throw new Error(`Invalid furnishing ${d.id||d.name}`);
+    const object=new THREE.Group();object.name=d.name||d.id;
+    object.position.set(d.x,floorY+d.bottom,d.z);object.rotation.y=d.yaw;
+    object.userData={furnishingId:d.id,roomId:d.roomId};group.add(object);pending.push({def:d,object});return object;
+  }
+  function mesh(parent,label,geometry,mat,x=0,y=0,z=0){
+    const object=new THREE.Mesh(geometry,mat);object.name=label;object.position.set(x,y,z);object.castShadow=true;object.receiveShadow=true;parent.add(object);return object;
+  }
+  function box(parent,label,width,height,depth,x,y,z,mat){return mesh(parent,label,new THREE.BoxGeometry(width,height,depth),mat,x,y,z);}
+  function cylinder(parent,label,rTop,rBottom,height,x,y,z,mat,segments=24){return mesh(parent,label,new THREE.CylinderGeometry(rTop,rBottom,height,segments),mat,x,y,z);}
+  function finish(){
+    group.updateMatrixWorld(true);
+    for(const {def:d,object} of pending){
+      const bounds=new THREE.Box3().setFromObject(object);
+      if(bounds.isEmpty())throw new Error(`No geometry for furnishing ${d.id}`);
+      const co=Math.cos(d.yaw),si=Math.sin(d.yaw);
+      const footprint=[[-d.width/2,-d.depth/2],[d.width/2,-d.depth/2],[d.width/2,d.depth/2],[-d.width/2,d.depth/2]].map(([x,z])=>[d.x+x*co+z*si,d.z-x*si+z*co]);
+      const xs=footprint.map(p=>p[0]),zs=footprint.map(p=>p[1]);
+      const record={...d,footprint,geometryBounds:{min:bounds.min.toArray(),max:bounds.max.toArray()}};
+      items.push(record);
+      if(d.collide)colliders.push({name:d.name||d.id,type:'furnishing',furnishingId:d.id,roomId:d.roomId,
+        minX:Math.min(...xs),maxX:Math.max(...xs),minZ:Math.min(...zs),maxZ:Math.max(...zs),
+        minY:floorY+d.bottom,maxY:floorY+d.bottom+d.height,enabled:true});
+    }
+    const batches=new Map(),source=[];
+    group.traverse(object=>{
+      if(!object.isMesh)return;
+      if(Array.isArray(object.material))throw new Error(`Furnishing material arrays are unsupported: ${object.name}`);
+      const key=`${object.material.uuid}:${Number(object.castShadow)}:${Number(object.receiveShadow)}`;
+      if(!batches.has(key))batches.set(key,{material:object.material,cast:object.castShadow,receive:object.receiveShadow,positions:[],normals:[],uvs:[],parts:[]});
+      const b=batches.get(key),g=object.geometry.index?object.geometry.toNonIndexed():object.geometry.clone();g.applyMatrix4(object.matrixWorld);
+      const p=g.attributes.position,n=g.attributes.normal,uv=g.attributes.uv;
+      for(let i=0;i<p.count;i++){b.positions.push(p.getX(i),p.getY(i),p.getZ(i));b.normals.push(n?.getX(i)??0,n?.getY(i)??1,n?.getZ(i)??0);b.uvs.push(uv?.getX(i)??0,uv?.getY(i)??0);}
+      b.parts.push(object.name);g.dispose();source.push(object);
+    });
+    for(const object of source){object.parent.remove(object);object.geometry.dispose();}
+    for(const {object} of pending)group.remove(object);
+    for(const b of batches.values()){
+      const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(b.positions,3));geometry.setAttribute('normal',new THREE.Float32BufferAttribute(b.normals,3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(b.uvs,2));geometry.computeBoundingSphere();
+      const object=new THREE.Mesh(geometry,b.material);object.name=`${name}: ${b.material.name}`;object.userData.parts=b.parts;object.castShadow=b.cast;object.receiveShadow=b.receive;group.add(object);
+    }
+    group.userData={...group.userData,furnishingCount:items.length,note:'First furnishing pass from Jared’s drawing. Exact fixture positions and finishes are provisional.'};
+    return {group,items,colliders};
+  }
+  return {group,material,item,mesh,box,cylinder,finish};
+}
