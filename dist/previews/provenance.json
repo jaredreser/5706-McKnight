@@ -1,0 +1,36 @@
+{
+  "sourceHashes": {
+    "site.js": "6f1efcfcccb16b0216d68a001e6ade45cb1c73cb3fa0d238c1b54d9faeb04c90",
+    "house.js": "2d8109db714c0922a34e3d17586f75d4cf269787aab19d6a311e527809e8cf7b",
+    "grounds.js": "517a27a56c3be1e1d3c2c5296286ee8d44beca2e881abcf4913775b92da80181",
+    "materials.js": "dc3d08db9bbdfc5ce66d8d4c58a814af584e50704d4ef25c17efe645d0162392"
+  },
+  "renderer": "Blender 4.3.2 / Cycles CPU",
+  "note": "Actual exported project geometry and procedural texture maps. Lighting and tone mapping are an offline approximation of the interactive renderer.",
+  "renders": [
+    {
+      "view": "front",
+      "path": "/workspace/sites/mcknight-childhood-home/dist/previews/front.webp",
+      "seconds": 28.88,
+      "bytes": 209790
+    },
+    {
+      "view": "aerial",
+      "path": "/workspace/sites/mcknight-childhood-home/dist/previews/aerial.webp",
+      "seconds": 45.0,
+      "bytes": 281542
+    },
+    {
+      "view": "yard",
+      "path": "/workspace/sites/mcknight-childhood-home/dist/previews/yard.webp",
+      "seconds": 38.16,
+      "bytes": 249838
+    },
+    {
+      "view": "plan",
+      "path": "/workspace/sites/mcknight-childhood-home/dist/previews/plan.webp",
+      "seconds": 31.29,
+      "bytes": 366430
+    }
+  ]
+}

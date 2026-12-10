@@ -1,0 +1,93 @@
+/** Export the actual browser model for offline Blender preview rendering. */
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createRequire} from 'node:module';
+import {createHash} from 'node:crypto';
+import * as THREE from '../dist/vendor/three.module.min.js';
+import {site,calibration} from '../dist/js/site.js';
+import {makeMaterials} from '../dist/js/materials.js';
+import {buildHouse} from '../dist/js/house.js';
+import {buildGrounds} from '../dist/js/grounds.js';
+
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const arg=(flag,fallback)=>{const i=process.argv.indexOf(flag);return i<0?fallback:process.argv[i+1];};
+const output=path.resolve(arg('--output','/tmp/mcknight-preview/scene.json'));
+const texturesDir=path.join(path.dirname(output),'textures');
+await fs.mkdir(texturesDir,{recursive:true});
+const require=createRequire(import.meta.url);
+let canvas;
+try{canvas=require('@napi-rs/canvas');}
+catch{canvas=require(path.join(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES||'/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules','@napi-rs/canvas'));}
+globalThis.document={createElement(tag){if(tag!=='canvas')throw new Error('Canvas-only preview DOM');return canvas.createCanvas(1,1);}};
+const mats=makeMaterials(THREE,{capabilities:{getMaxAnisotropy:()=>8}});
+for(const [name,mat] of Object.entries(mats)){mat.name=name;mat.userData.previewKind=name;}
+const group=new THREE.Group();
+const house=buildHouse(THREE,site,mats),grounds=buildGrounds(THREE,site,mats);
+group.add(house.group,grounds.group);group.updateMatrixWorld(true);
+const payload={
+  format:'three-mesh-preview-v1',
+  description:'Exact current buildHouse/buildGrounds geometry, transforms, UVs, instance colors, and original procedural textures. Three Y-up converted to Blender Z-up at import.',
+  calibration,site,materials:[],meshes:[],lines:[],sourceHashes:{},
+};
+for(const name of ['site.js','house.js','grounds.js','materials.js']) {
+  const data=await fs.readFile(path.join(root,'dist/js',name));payload.sourceHashes[name]=createHash('sha256').update(data).digest('hex');
+}
+const materialIds=new Map(),textureIds=new Map();
+async function textureInfo(texture) {
+  if(!texture)return null;
+  if(textureIds.has(texture.uuid))return textureIds.get(texture.uuid);
+  const file=path.join(texturesDir,`texture-${textureIds.size}.png`);
+  const image=texture.image;
+  if(!image?.toBuffer)return null;
+  await fs.writeFile(file,image.toBuffer('image/png'));
+  const item={file,repeat:texture.repeat.toArray(),offset:texture.offset.toArray(),rotation:texture.rotation,flipY:texture.flipY,colorSpace:texture.colorSpace};
+  textureIds.set(texture.uuid,item);return item;
+}
+async function materialInfo(mat) {
+  if(materialIds.has(mat.uuid))return materialIds.get(mat.uuid);
+  const id=payload.materials.length;materialIds.set(mat.uuid,id);
+  const item={id,name:mat.name||mat.userData.previewKind||`material-${id}`,kind:mat.userData.previewKind||null,
+    color:mat.color?.toArray()||[1,1,1],roughness:mat.roughness??0.9,metalness:mat.metalness??0,
+    opacity:mat.opacity??1,transparent:mat.transparent??false,side:mat.side??0,
+    clearcoat:mat.clearcoat??0,clearcoatRoughness:mat.clearcoatRoughness??0.1,bumpScale:mat.bumpScale??0,
+    map:await textureInfo(mat.map),bumpMap:await textureInfo(mat.bumpMap),
+  };
+  payload.materials.push(item);return id;
+}
+const objects=[];group.traverse(o=>{if(o.isMesh||o.isLine)objects.push(o);});
+const vector=new THREE.Vector3(),normal=new THREE.Vector3();
+const instance=new THREE.Matrix4(),matrix=new THREE.Matrix4(),normalMatrix=new THREE.Matrix3();
+let triangleCount=0;
+for(const object of objects) {
+  if(object.isLine){
+    const a=object.geometry.attributes.position,points=[];
+    for(let i=0;i<a.count;i++){vector.fromBufferAttribute(a,i).applyMatrix4(object.matrixWorld);points.push(...vector.toArray());}
+    payload.lines.push({name:object.name,points,color:object.material.color.toArray()});continue;
+  }
+  const geometry=object.geometry;
+  const attributes=geometry.attributes;
+  const sourceIndices=geometry.index?Array.from(geometry.index.array):Array.from({length:attributes.position.count},(_,i)=>i);
+  const mesh={name:object.name||'mesh',material:await materialInfo(object.material),positions:[],normals:[],uvs:[],colors:[],triangles:[],parts:object.userData.parts||[]};
+  const count=object.isInstancedMesh?object.count:1;
+  for(let inst=0;inst<count;inst++){
+    if(object.isInstancedMesh){object.getMatrixAt(inst,instance);matrix.multiplyMatrices(object.matrixWorld,instance);}
+    else matrix.copy(object.matrixWorld);
+    normalMatrix.getNormalMatrix(matrix);
+    const offset=mesh.positions.length/3;
+    let tint=[1,1,1];
+    if(object.instanceColor){const color=new THREE.Color();object.getColorAt(inst,color);tint=color.toArray();}
+    for(let i=0;i<attributes.position.count;i++){
+      vector.fromBufferAttribute(attributes.position,i).applyMatrix4(matrix);mesh.positions.push(...vector.toArray());
+      if(attributes.normal){normal.fromBufferAttribute(attributes.normal,i).applyMatrix3(normalMatrix).normalize();mesh.normals.push(...normal.toArray());}
+      else mesh.normals.push(0,1,0);
+      mesh.uvs.push(attributes.uv?.getX(i)??0,attributes.uv?.getY(i)??0);
+      const c=attributes.color;
+      mesh.colors.push((c?.getX(i)??1)*tint[0],(c?.getY(i)??1)*tint[1],(c?.getZ(i)??1)*tint[2],1);
+    }
+    for(const index of sourceIndices)mesh.triangles.push(index+offset);
+  }
+  triangleCount+=mesh.triangles.length/3;payload.meshes.push(mesh);
+}
+await fs.writeFile(output,JSON.stringify(payload));
+console.log(JSON.stringify({output,meshes:payload.meshes.length,materials:payload.materials.length,triangles:triangleCount,textures:textureIds.size,sourceHashes:payload.sourceHashes}));

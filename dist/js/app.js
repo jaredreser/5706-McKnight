@@ -1,0 +1,159 @@
+import * as THREE from '../vendor/three.module.min.js';
+import {site, calibration, surfaceHeight} from './site.js';
+import {makeMaterials} from './materials.js';
+import {buildHouse} from './house.js';
+import {buildGrounds} from './grounds.js';
+
+const $=s=>document.querySelector(s);
+const world=$('#world');
+const finePointer=matchMedia('(pointer:fine)').matches;
+let renderer;
+try {
+  renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'high-performance'});
+} catch(error) {
+  $('#loading').classList.add('done');$('#error').hidden=false;
+  $('#error-message').textContent='This view needs hardware-accelerated WebGL. Try reopening it in Safari or Chrome with graphics acceleration enabled.';
+  throw error;
+}
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, finePointer?1.75:1.5));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.08;
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+world.append(renderer.domElement);
+renderer.domElement.tabIndex=0;
+renderer.domElement.setAttribute('aria-label','3D view. Drag to look around. Use the view buttons to explore.');
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0xbad1d9);
+scene.fog=new THREE.Fog(0xbad1cf,100,250);
+const perspective=new THREE.PerspectiveCamera(47,innerWidth/innerHeight,.08,500);
+const ortho=new THREE.OrthographicCamera(-30,30,30,-30,.1,250);
+let camera=perspective;
+scene.add(new THREE.HemisphereLight(0xe3eff3,0x7a8055,1.8));
+const sun=new THREE.DirectionalLight(0xffeed3,2.7);
+sun.position.set(-18,29,19);sun.target.position.set(-1,0,-10);scene.add(sun,sun.target);
+sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-35,right:35,top:35,bottom:-35,near:1,far:110});
+sun.shadow.normalBias=.025;sun.shadow.bias=-.00012;sun.shadow.radius=3;
+const fill=new THREE.DirectionalLight(0xd7e9f4,.48);fill.position.set(24,12,-14);scene.add(fill);
+
+// Sky and environment are original gradients, keeping the walkthrough self-contained.
+const skyCanvas=document.createElement('canvas');skyCanvas.width=1024;skyCanvas.height=512;
+const skyCtx=skyCanvas.getContext('2d');const skyGrad=skyCtx.createLinearGradient(0,0,0,512);
+skyGrad.addColorStop(0,'#6faccb');skyGrad.addColorStop(.43,'#c2d9dd');skyGrad.addColorStop(.51,'#e1e5d4');skyGrad.addColorStop(.53,'#a3ac7f');skyGrad.addColorStop(1,'#667c4f');skyCtx.fillStyle=skyGrad;skyCtx.fillRect(0,0,1024,512);
+const envTexture=new THREE.CanvasTexture(skyCanvas);envTexture.mapping=THREE.EquirectangularReflectionMapping;envTexture.colorSpace=THREE.SRGBColorSpace;
+const pmrem=new THREE.PMREMGenerator(renderer);const env=pmrem.fromEquirectangular(envTexture);scene.environment=env.texture;pmrem.dispose();envTexture.dispose();
+const skyMat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:{top:{value:new THREE.Color(0x72b0d2)},bottom:{value:new THREE.Color(0xdce5da)}},vertexShader:'varying vec3 vWorld; void main(){vec4 p=modelMatrix*vec4(position,1.0);vWorld=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',fragmentShader:'uniform vec3 top;uniform vec3 bottom;varying vec3 vWorld;void main(){float h=normalize(vWorld).y;gl_FragColor=vec4(mix(bottom,top,pow(max(h,0.0),0.55)),1.0);}' });
+scene.add(new THREE.Mesh(new THREE.SphereGeometry(350,24,16),skyMat));
+
+const mats=makeMaterials(THREE,renderer);
+const house=buildHouse(THREE,site,mats);
+const grounds=buildGrounds(THREE,site,mats);
+scene.add(grounds.group,house.group);
+const colliders=[...house.colliders,...grounds.colliders];
+const measureGroup=new THREE.Group();measureGroup.name='Dimensions';measureGroup.visible=false;scene.add(measureGroup);
+const lineMat=new THREE.LineBasicMaterial({color:0xf5e4b8,transparent:true,opacity:.95,depthTest:false});
+function label(text,x,z,width=5.2) {
+  const c=document.createElement('canvas');c.width=640;c.height=100;const ctx=c.getContext('2d');
+  ctx.fillStyle='rgba(27,52,42,.94)';ctx.beginPath();ctx.roundRect(3,3,634,94,18);ctx.fill();
+  ctx.font='500 33px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#f1e6ca';ctx.fillText(text,320,51);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,depthWrite:false}));sprite.position.set(x,.8,z);sprite.scale.set(width,width/6.4,1);sprite.renderOrder=20;measureGroup.add(sprite);
+}
+function dim(a,b,text,offset=[0,0],width=5.2) {
+  const pa=new THREE.Vector3(a[0],.44,a[1]),pb=new THREE.Vector3(b[0],.44,b[1]);
+  const delta=pb.clone().sub(pa).normalize();const perp=new THREE.Vector3(-delta.z,0,delta.x).multiplyScalar(.32);
+  for(const pts of [[pa,pb],[pa.clone().sub(perp),pa.clone().add(perp)],[pb.clone().sub(perp),pb.clone().add(perp)]]){const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),lineMat);l.renderOrder=19;measureGroup.add(l);}
+  label(text,(a[0]+b[0])/2+offset[0],(a[1]+b[1])/2+offset[1],width);
+}
+dim([site.house.main.x0,1.3],[site.house.main.x1,1.3],'Roof span · 16.5 m / 54.3 ft',[0,1.1],7);
+dim([site.lot.x0,-31.3],[site.lot.x1,-31.3],'Site width · 21.6 m / 71 ft',[0,-.9],7);
+dim([10.5,site.lot.z0],[10.5,site.lot.z1],'Rear fence to walk · 39 m',[4.1,0],7.6);
+dim([site.garage.x0,-20],[site.garage.x1,-20],'Garage · 7.5 × 7.1 m',[0,1],6);
+dim([13.5,site.street.z0],[13.5,site.street.z1],'Street · 7.6 m',[3.9,0],5.6);
+const values=[['Roof span','16.5 m · 54.3 ft'],['Garage roof','7.5 × 7.1 m'],['Sidewalk','1.1 m · 3.5 ft'],['Grass berm','2.3 m · 7.7 ft'],['Street width','7.6 m · 24.9 ft'],['Oak sapling','0.76 m · 2.5 ft']];
+$('#measure-values').innerHTML=values.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+
+let view='aerial',yaw=.40,pitch=.63,distance=55,target=new THREE.Vector3(-1,0,-8),panTarget=target.clone();
+let walkYaw=0,walkPitch=0,walkPos=new THREE.Vector3(1.35,1.78,8.8);
+const keys=new Set();const touches=new Map();let drag=null,pinchDistance=0,joystick={x:0,y:0};
+function orbitCamera(){const horizontal=distance*Math.cos(pitch);perspective.position.set(target.x+Math.sin(yaw)*horizontal,target.y+distance*Math.sin(pitch),target.z+Math.cos(yaw)*horizontal);perspective.lookAt(target);}
+function resizePlan(){const aspect=innerWidth/innerHeight;const halfHeight=Math.max(27,15/aspect);ortho.left=-halfHeight*aspect;ortho.right=halfHeight*aspect;ortho.top=halfHeight;ortho.bottom=-halfHeight;ortho.updateProjectionMatrix();}
+function chooseView(next){
+  view=next;keys.clear();joystick.x=joystick.y=0;$('#joystick-knob').style.transform='';
+  for(const btn of document.querySelectorAll('[data-view]')){const active=btn.dataset.view===next;btn.classList.toggle('selected',active);btn.setAttribute('aria-pressed',active);}
+  $('#joystick').hidden=next!=='walk';$('#walk-reticle').hidden=next!=='walk';$('#scale-bar').style.display=next==='plan'?'block':'none';
+  $('#hint-text').innerHTML=next==='walk'?(finePointer?'WASD / arrows <b>·</b> Drag to look':'Left pad to move <b>·</b> Drag to look'):next==='plan'?'Drag to pan <b>·</b> Scroll to zoom':finePointer?'Drag to orbit <b>·</b> Scroll to zoom':'Drag to orbit <b>·</b> Pinch to zoom';
+  if(next==='plan'){
+    camera=ortho;resizePlan();ortho.zoom=1;ortho.position.set(-1.5,70,-8);ortho.up.set(0,0,-1);ortho.lookAt(-1.5,0,-8);ortho.updateProjectionMatrix();
+  } else {
+    camera=perspective;perspective.up.set(0,1,0);
+    if(next==='walk'){walkPos.set(1.35,surfaceHeight(1.35,8.8)+1.63,8.8);walkYaw=0;walkPitch=0;}
+    else if(next==='front'){target.set(0,1.85,-1.3);yaw=0;pitch=.015;distance=25.5;orbitCamera();}
+    else if(next==='yard'){target.set(-.6,1.1,-16.5);yaw=Math.PI+.20;pitch=.18;distance=15;orbitCamera();}
+    else{target.set(-1,.2,-8);yaw=.40;pitch=.63;distance=55;orbitCamera();}
+  }
+  renderer.domElement.focus({preventScroll:true});
+}
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>chooseView(b.dataset.view)));
+function showMeasures(visible){measureGroup.visible=visible;$('#measure-panel').hidden=!visible;$('#measure-toggle').setAttribute('aria-pressed',visible);}
+$('#measure-toggle').onclick=()=>showMeasures(!measureGroup.visible);$('#close-measures').onclick=()=>showMeasures(false);
+let lowQuality=false;
+$('#quality-toggle').onclick=()=>{lowQuality=!lowQuality;renderer.setPixelRatio(lowQuality?1:Math.min(devicePixelRatio,finePointer?1.75:1.5));renderer.shadowMap.enabled=!lowQuality;$('#quality-label').textContent=lowQuality?'Lighter detail':'High detail';$('#quality-toggle').setAttribute('aria-pressed',lowQuality);};
+$('#fullscreen').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{});else document.exitFullscreen?.();};
+
+const canvas=renderer.domElement;
+function pointerDown(e){
+  if(e.target!==canvas)return;canvas.setPointerCapture(e.pointerId);touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,button:e.button};
+  if(touches.size===2){const p=[...touches.values()];pinchDistance=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);}
+}
+function pointerMove(e){
+  if(!touches.has(e.pointerId))return;touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(touches.size===2){const p=[...touches.values()],d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);if(pinchDistance>0){const f=pinchDistance/d;if(view==='plan'){ortho.zoom=THREE.MathUtils.clamp(ortho.zoom/f,.45,4);ortho.updateProjectionMatrix();}else distance=THREE.MathUtils.clamp(distance*f,6,110);}pinchDistance=d;drag=null;return;}
+  if(!drag){drag={id:e.pointerId,x:e.clientX,y:e.clientY,button:e.button};return;}
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;
+  if(view==='walk'){walkYaw-=dx*.004;walkPitch=THREE.MathUtils.clamp(walkPitch-dy*.003,-1.15,1.15);}
+  else if(view==='plan'){const scale=(ortho.top-ortho.bottom)/(innerHeight*ortho.zoom);ortho.position.x-=dx*scale;ortho.position.z-=dy*scale;}
+  else if(drag.button===2||keys.has('ShiftLeft')){const s=distance*.0012;target.x-=dx*s*Math.cos(yaw);target.z+=dx*s*Math.sin(yaw);target.y=THREE.MathUtils.clamp(target.y+dy*s,-.1,7);}
+  else{yaw-=dx*.005;pitch=THREE.MathUtils.clamp(pitch+dy*.004,.015,1.47);}
+}
+function pointerUp(e){touches.delete(e.pointerId);drag=null;pinchDistance=0;}
+canvas.addEventListener('pointerdown',pointerDown);canvas.addEventListener('pointermove',pointerMove);canvas.addEventListener('pointerup',pointerUp);canvas.addEventListener('pointercancel',pointerUp);canvas.addEventListener('contextmenu',e=>e.preventDefault());
+canvas.addEventListener('wheel',e=>{e.preventDefault();const f=Math.exp(e.deltaY*.001);if(view==='plan'){ortho.zoom=THREE.MathUtils.clamp(ortho.zoom/f,.45,4);ortho.updateProjectionMatrix();}else if(view==='walk'){moveWalk(0,-Math.sign(e.deltaY)*.35);}else distance=THREE.MathUtils.clamp(distance*f,6,110);},{passive:false});
+window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();keys.add(e.code);if(e.code==='Escape'&&view==='walk')chooseView('aerial');if(e.code==='KeyR')chooseView('front');});
+window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>keys.clear());
+let joyId=null;
+function setJoy(e){const r=$('#joystick').getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/36,y=(e.clientY-r.top-r.height/2)/36;const d=Math.hypot(x,y);if(d>1){x/=d;y/=d;}joystick={x,y};$('#joystick-knob').style.transform=`translate(${x*32}px,${y*32}px)`;}
+$('#joystick').addEventListener('pointerdown',e=>{joyId=e.pointerId;e.currentTarget.setPointerCapture(joyId);setJoy(e);e.preventDefault();});
+$('#joystick').addEventListener('pointermove',e=>{if(e.pointerId===joyId)setJoy(e);});
+for(const ev of ['pointerup','pointercancel'])$('#joystick').addEventListener(ev,()=>{joyId=null;joystick={x:0,y:0};$('#joystick-knob').style.transform='';});
+function blocked(x,z){const r=.22;if(x<site.bounds.x0||x>site.bounds.x1||z<site.bounds.z0||z>site.bounds.z1)return true;return colliders.some(c=>x>c.minX-r&&x<c.maxX+r&&z>c.minZ-r&&z<c.maxZ+r);}
+function moveWalk(strafe,forward){
+  const dx=strafe*Math.cos(walkYaw)-forward*Math.sin(walkYaw),dz=-strafe*Math.sin(walkYaw)-forward*Math.cos(walkYaw);
+  if(!blocked(walkPos.x+dx,walkPos.z))walkPos.x+=dx;
+  if(!blocked(walkPos.x,walkPos.z+dz))walkPos.z+=dz;
+}
+window.addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);perspective.aspect=innerWidth/innerHeight;perspective.updateProjectionMatrix();resizePlan();});
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();$('#error').hidden=false;$('#error-message').textContent='The browser paused its graphics context. Reload the view to continue.';});
+let previous=performance.now(),frames=0;
+function animate(now){
+  requestAnimationFrame(animate);const dt=Math.min((now-previous)/1000,.04);previous=now;
+  if(view==='walk'){
+    let f=(keys.has('KeyW')||keys.has('ArrowUp')?1:0)-(keys.has('KeyS')||keys.has('ArrowDown')?1:0)-joystick.y;
+    let s=(keys.has('KeyD')||keys.has('ArrowRight')?1:0)-(keys.has('KeyA')||keys.has('ArrowLeft')?1:0)+joystick.x;
+    const length=Math.hypot(f,s);if(length>1){f/=length;s/=length;}const speed=keys.has('ShiftLeft')?3.1:1.75;moveWalk(s*dt*speed,f*dt*speed);
+    walkPos.y=THREE.MathUtils.lerp(walkPos.y,surfaceHeight(walkPos.x,walkPos.z)+1.63,Math.min(1,dt*12));
+    perspective.position.copy(walkPos);perspective.rotation.order='YXZ';perspective.rotation.set(walkPitch,walkYaw,0);
+  }else if(view!=='plan')orbitCamera();
+  const a=view==='plan'?0:view==='walk'?walkYaw:yaw;$('#compass svg').style.transform=`rotate(${-a*180/Math.PI}deg)`;
+  if(view==='plan')$('#scale-bar div').style.width=`${5*innerHeight/(ortho.top-ortho.bottom)*ortho.zoom}px`;
+  renderer.render(scene,camera);frames++;
+  if(frames===3){$('#loading').classList.add('done');setTimeout(()=>$('#loading').remove(),800);}
+}
+chooseView('aerial');requestAnimationFrame(animate);
+
+// Small read-only inspection surface for verifying the geometry and running view checks.
+window.mcknight={site,calibration,scene,renderer,get camera(){return camera;},get view(){return view;},chooseView,get statistics(){return{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries};}};

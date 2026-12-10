@@ -1,0 +1,11 @@
+{
+  "name": "5706-mcknight",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "An early 1980s exterior reconstruction of 5706 McKnight",
+  "scripts": {
+    "check": "node scripts/verify_geometry.mjs",
+    "serve": "python3 -m http.server 8080 --directory dist"
+  }
+}

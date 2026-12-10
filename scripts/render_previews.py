@@ -1,0 +1,184 @@
+"""Render the exported Three.js model using Blender CPU Cycles.
+
+Usage:
+  blender -b --python scripts/render_previews.py -- --scene /tmp/mcknight-preview/scene.json --output dist/previews
+
+This renders the actual model. It does not edit or reproduce the reference photos.
+"""
+import argparse
+import json
+import math
+import os
+import pathlib
+import subprocess
+import sys
+import time
+
+import bpy
+from mathutils import Vector
+
+argsv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+p = argparse.ArgumentParser()
+p.add_argument('--scene', default='/tmp/mcknight-preview/scene.json')
+p.add_argument('--output', default='dist/previews')
+p.add_argument('--views', default='front,aerial,yard,plan')
+p.add_argument('--samples', type=int, default=24)
+p.add_argument('--width', type=int, default=1500)
+p.add_argument('--height', type=int, default=950)
+p.add_argument('--validate-only', action='store_true')
+args = p.parse_args(argsv)
+source = json.loads(pathlib.Path(args.scene).read_text())
+out = pathlib.Path(args.output).resolve(); out.mkdir(parents=True, exist_ok=True)
+temporary = pathlib.Path(args.scene).resolve().parent
+bpy.ops.object.select_all(action='SELECT'); bpy.ops.object.delete(use_global=False)
+
+def xyz(v):
+    # Proper rotation, preserving winding and scale: X-right, Y-north, Z-up.
+    return (v[0], -v[2], v[1])
+
+image_cache = {}
+def image_for(info):
+    file = info['file']
+    if file not in image_cache:
+        image_cache[file] = bpy.data.images.load(file, check_existing=True)
+    return image_cache[file]
+
+def material(data):
+    mat = bpy.data.materials.new(data['name'] + '_' + str(data['id']))
+    mat.use_nodes = True
+    nodes, links = mat.node_tree.nodes, mat.node_tree.links
+    bsdf = nodes.get('Principled BSDF')
+    bsdf.inputs['Base Color'].default_value = (*data['color'], 1)
+    bsdf.inputs['Roughness'].default_value = data['roughness']
+    bsdf.inputs['Metallic'].default_value = data['metalness']
+    if 'Coat Weight' in bsdf.inputs:
+        bsdf.inputs['Coat Weight'].default_value = data['clearcoat']
+        bsdf.inputs['Coat Roughness'].default_value = data['clearcoatRoughness']
+    vertex = nodes.new('ShaderNodeVertexColor'); vertex.layer_name = 'Color'
+    multiply = nodes.new('ShaderNodeMixRGB'); multiply.blend_type='MULTIPLY'; multiply.inputs[0].default_value=1
+    multiply.inputs[1].default_value=(*data['color'],1)
+    links.new(vertex.outputs['Color'],multiply.inputs[2])
+    albedo = multiply.outputs[0]
+    texture = None
+    if data.get('map'):
+        texture=nodes.new('ShaderNodeTexImage'); texture.image=image_for(data['map']); texture.extension='REPEAT'
+        texture.interpolation='Linear'
+        uv=nodes.new('ShaderNodeTexCoord')
+        links.new(uv.outputs['UV'],texture.inputs['Vector'])
+        mix=nodes.new('ShaderNodeMixRGB');mix.blend_type='MULTIPLY';mix.inputs[0].default_value=1
+        links.new(albedo,mix.inputs[1]);links.new(texture.outputs['Color'],mix.inputs[2]);albedo=mix.outputs[0]
+        if data['transparent']:
+            links.new(texture.outputs['Alpha'],bsdf.inputs['Alpha'])
+    links.new(albedo,bsdf.inputs['Base Color'])
+    if data.get('bumpMap') and data.get('bumpScale'):
+        height=texture
+        if height is None or data['bumpMap']['file'] != data.get('map',{}).get('file'):
+            height=nodes.new('ShaderNodeTexImage');height.image=image_for(data['bumpMap'])
+        bump=nodes.new('ShaderNodeBump');bump.inputs['Strength'].default_value=0.35;bump.inputs['Distance'].default_value=data['bumpScale']
+        links.new(height.outputs['Color'],bump.inputs['Height']);links.new(bump.outputs['Normal'],bsdf.inputs['Normal'])
+    if data['transparent'] and not texture:
+        bsdf.inputs['Alpha'].default_value=data['opacity']
+    return mat
+
+materials=[material(m) for m in source['materials']]
+attribute_errors=[]
+for data in source['meshes']:
+    positions=data['positions']; indices=data['triangles']
+    vertices=[xyz(positions[i:i+3]) for i in range(0,len(positions),3)]
+    faces=[indices[i:i+3] for i in range(0,len(indices),3)]
+    mesh=bpy.data.meshes.new(data['name']); mesh.from_pydata(vertices,[],faces);mesh.update()
+    obj=bpy.data.objects.new(data['name'],mesh);bpy.context.collection.objects.link(obj)
+    obj.data.materials.append(materials[data['material']])
+    mesh.uv_layers.new(name='UVMap')
+    mesh.color_attributes.new(name='Color',type='FLOAT_COLOR',domain='CORNER')
+    # Creating a second CustomData layer can invalidate an earlier RNA handle.
+    uv=mesh.uv_layers['UVMap']
+    color=mesh.color_attributes['Color']
+    uvs=data['uvs']; colors=data['colors']; normals=data['normals']
+    for loop in mesh.loops:
+        i=loop.vertex_index
+        uv.data[loop.index].uv=(uvs[i*2],uvs[i*2+1])
+        color.data[loop.index].color=colors[i*4:i*4+4]
+    for poly in mesh.polygons: poly.use_smooth=True
+    try:
+        mesh.normals_split_custom_set_from_vertices([xyz(normals[i:i+3]) for i in range(0,len(normals),3)])
+    except (AttributeError,RuntimeError):
+        # Geometric fallback only for Blender versions without custom normals.
+        for poly in mesh.polygons: poly.use_smooth=False
+    if args.validate_only:
+        uv=mesh.uv_layers['UVMap'];color=mesh.color_attributes['Color']
+        for loop in mesh.loops:
+            i=loop.vertex_index
+            a=uv.data[loop.index].uv;b=color.data[loop.index].color
+            if max(abs(a[j]-uvs[i*2+j]) for j in range(2))>0.0001 or max(abs(b[j]-colors[i*4+j]) for j in range(4))>0.0001:
+                attribute_errors.append({'name':data['name'],'loop':loop.index,'uv_actual':list(a),'uv_expected':uvs[i*2:i*2+2],'color_actual':list(b),'color_expected':colors[i*4:i*4+4]})
+                break
+
+if args.validate_only:
+    print('ATTRIBUTE_VALIDATION '+json.dumps({'meshes':len(source['meshes']),'errors':attribute_errors}),flush=True)
+    sys.exit(1 if attribute_errors else 0)
+
+for data in source.get('lines',[]):
+    curve=bpy.data.curves.new(data['name'],'CURVE');curve.dimensions='3D';curve.resolution_u=1;curve.bevel_depth=0.003;curve.bevel_resolution=0
+    pts=data['points'];spline=curve.splines.new('POLY');spline.points.add(len(pts)//3-1)
+    for i,point in enumerate(spline.points):point.co=(*xyz(pts[i*3:i*3+3]),1)
+    obj=bpy.data.objects.new(data['name'],curve);bpy.context.collection.objects.link(obj)
+    mat=bpy.data.materials.new('paving joint');mat.diffuse_color=(*data['color'],1);obj.data.materials.append(mat)
+
+scene=bpy.context.scene;scene.render.engine='CYCLES';scene.cycles.device='CPU'
+scene.cycles.samples=args.samples;scene.cycles.use_denoising=False
+scene.cycles.use_adaptive_sampling=True;scene.cycles.adaptive_threshold=0.06
+scene.cycles.max_bounces=6;scene.cycles.diffuse_bounces=3;scene.cycles.glossy_bounces=3
+scene.render.resolution_percentage=100
+scene.render.image_settings.file_format='PNG';scene.render.image_settings.color_mode='RGB'
+scene.view_settings.view_transform='AgX';scene.view_settings.look='AgX - Medium High Contrast';scene.view_settings.exposure=0.05
+world=bpy.data.worlds.new('Daylight sky');scene.world=world;world.use_nodes=True
+nodes=world.node_tree.nodes;links=world.node_tree.links
+background=nodes.get('Background');background.inputs['Strength'].default_value=0.08
+sky=nodes.new('ShaderNodeTexSky');sky.sky_type='NISHITA';sky.sun_disc=False;sky.sun_elevation=math.radians(40);sky.sun_rotation=math.radians(130);sky.air_density=1;sky.dust_density=0.35
+links.new(sky.outputs['Color'],background.inputs['Color'])
+
+def aim(obj,target):
+    obj.rotation_euler=(Vector(target)-obj.location).to_track_quat('-Z','Y').to_euler()
+
+sun_data=bpy.data.lights.new('Late morning sun','SUN');sun_data.energy=2.5;sun_data.angle=math.radians(2.0);sun_data.color=(1.0,0.93,0.81)
+sun=bpy.data.objects.new('Late morning sun',sun_data);bpy.context.collection.objects.link(sun);sun.location=xyz((-18,29,19));aim(sun,xyz((-1,0,-10)))
+fill_data=bpy.data.lights.new('Soft sky fill','AREA');fill_data.energy=550;fill_data.shape='DISK';fill_data.size=30;fill_data.color=(0.76,0.86,1)
+fill=bpy.data.objects.new('Soft sky fill',fill_data);bpy.context.collection.objects.link(fill);fill.location=xyz((24,12,-14));aim(fill,xyz((0,0,-7)))
+
+camera_data=bpy.data.cameras.new('Preview camera');camera=bpy.data.objects.new('Preview camera',camera_data);bpy.context.collection.objects.link(camera);scene.camera=camera
+camera_data.clip_start=0.05;camera_data.clip_end=500;camera_data.lens=40;camera_data.sensor_width=36
+views={
+    'front':{'position':(0,2.1,24),'target':(0,1.7,-1),'lens':40},
+    'aerial':{'position':(22,32,34),'target':(-1,0,-8),'lens':40},
+    'yard':{'position':(0,4,-32),'target':(0,1.5,-13),'lens':31},
+    'plan':{'position':(-1.5,80,-4.7),'target':(-1.5,0,-4.7),'ortho':56},
+}
+python=os.environ.get('CODEX_PRIMARY_RUNTIME_PYTHON','python3')
+results=[]
+for name in args.views.split(','):
+    name=name.strip();v=views[name]
+    camera.location=xyz(v['position'])
+    if name=='plan':
+        camera.rotation_euler=(0,0,0);camera_data.type='ORTHO';camera_data.ortho_scale=v['ortho']
+        scene.render.resolution_x=1100;scene.render.resolution_y=1400
+    else:
+        camera_data.type='PERSP';camera_data.lens=v['lens'];aim(camera,xyz(v['target']))
+        scene.render.resolution_x=args.width;scene.render.resolution_y=args.height
+    png=temporary/(name+'.png');scene.render.filepath=str(png)
+    start=time.time();bpy.ops.render.render(write_still=True)
+    webp=out/(name+'.webp')
+    subprocess.run([python,'-c','from PIL import Image;import sys;Image.open(sys.argv[1]).save(sys.argv[2],"WEBP",quality=94,method=6)',str(png),str(webp)],check=True)
+    item={'view':name,'path':str(webp),'seconds':round(time.time()-start,2),'bytes':webp.stat().st_size}
+    results.append(item);print('PREVIEW_READY '+json.dumps(item),flush=True)
+prior={}
+try:
+    previous=json.loads((out/'provenance.json').read_text())
+    if previous.get('sourceHashes')==source['sourceHashes']:
+        prior={item['view']:item for item in previous.get('renders',[])}
+except (FileNotFoundError,ValueError):
+    pass
+prior.update({item['view']:item for item in results})
+all_results=[prior[name] for name in views if name in prior]
+(out/'provenance.json').write_text(json.dumps({'sourceHashes':source['sourceHashes'],'renderer':'Blender '+bpy.app.version_string+' / Cycles CPU','note':'Actual exported project geometry and procedural texture maps. Lighting and tone mapping are an offline approximation of the interactive renderer.','renders':all_results},indent=2))
+print('PREVIEWS_COMPLETE '+json.dumps(results),flush=True)

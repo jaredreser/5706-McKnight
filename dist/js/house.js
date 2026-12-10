@@ -1,0 +1,361 @@
+/* Exterior shell reconstructed from Jared's supplied aerial and street views.
+ * Units: metres. X points east, Z points toward the street (south), Y is up.
+ * Roof outlines are the measured bounds; wall offsets are explicit below.
+ */
+export function buildHouse(THREE, site, mats) {
+  const work = new THREE.Group();
+  work.name = 'home';
+  const colliders = [];
+  const h = site.house;
+  const g = site.garage;
+  const fallback = (color, roughness = 0.85) => new THREE.MeshStandardMaterial({color, roughness});
+  const m = {
+    roof: mats.roof || fallback(0x7b8180),
+    brick: mats.brick || fallback(0xb38c70),
+    trim: mats.trim || fallback(0xe7e7d4),
+    siding: mats.siding || mats.trim || fallback(0xe7e6d7),
+    glass: mats.glass || new THREE.MeshStandardMaterial({color:0x637876, roughness:0.22, metalness:0.25}),
+    dark: mats.dark || fallback(0x263232),
+    concrete: mats.concrete || fallback(0xa6a398),
+    metal: mats.metal || fallback(0x6f6b55, 0.45),
+    wood: mats.wood || fallback(0xa19c86),
+    screen: mats.screen || mats.dark || fallback(0x424c43),
+  };
+  const warmMetal = new THREE.MeshStandardMaterial({color:0x776b4b, roughness:0.5, metalness:0.65});
+  const doorPanel = m.trim.clone();
+  doorPanel.color.multiplyScalar(0.94);
+  const foundation = m.concrete.clone();
+  foundation.color.multiplyScalar(0.84);
+  const recess = new THREE.MeshStandardMaterial({color:0x26302e, roughness:0.9});
+  const shutter = new THREE.MeshStandardMaterial({color:0x4e5750, roughness:0.87});
+
+  function addMesh(name, geometry, material, parent = work, shadow = true) {
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.name = name;
+    mesh.castShadow = shadow;
+    mesh.receiveShadow = true;
+    parent.add(mesh);
+    return mesh;
+  }
+  function box(name, x, y, z, w, ht, d, material, parent = work, shadow = true) {
+    const geometry = new THREE.BoxGeometry(w, ht, d);
+    const p = geometry.attributes.position;
+    const n = geometry.attributes.normal;
+    const uv = geometry.attributes.uv;
+    // World-scale UVs keep brick courses the same size on every wall.
+    for (let i = 0; i < p.count; i++) {
+      const nx = Math.abs(n.getX(i)), ny = Math.abs(n.getY(i));
+      if (nx > 0.5) uv.setXY(i, p.getZ(i) + d / 2, p.getY(i) + ht / 2);
+      else if (ny > 0.5) uv.setXY(i, p.getX(i) + w / 2, p.getZ(i) + d / 2);
+      else uv.setXY(i, p.getX(i) + w / 2, p.getY(i) + ht / 2);
+    }
+    const mesh = addMesh(name, geometry, material, parent, shadow);
+    mesh.position.set(x, y, z);
+    return mesh;
+  }
+  function face(name, points, material, parent = work, uvPoints) {
+    const geo = new THREE.BufferGeometry();
+    const vertices = [], uvs = [];
+    for (let i = 1; i < points.length - 1; i++) {
+      for (const j of [0, i, i + 1]) {
+        vertices.push(...points[j]);
+        uvs.push(...(uvPoints ? uvPoints[j] : [points[j][0], points[j][2]]));
+      }
+    }
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+    geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+    geo.computeVertexNormals();
+    return addMesh(name, geo, material, parent);
+  }
+  function beam(name, a, b, width, depth, material, parent = work) {
+    const start = new THREE.Vector3(...a), end = new THREE.Vector3(...b);
+    const delta = end.clone().sub(start);
+    const mesh = box(name, 0, 0, 0, width, delta.length(), depth, material, parent);
+    mesh.position.copy(start.add(end).multiplyScalar(0.5));
+    mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), delta.normalize());
+    return mesh;
+  }
+  function pipe(name, a, b, radius, material, parent = work) {
+    const start = new THREE.Vector3(...a), end = new THREE.Vector3(...b);
+    const delta = end.clone().sub(start);
+    const mesh = addMesh(name, new THREE.CylinderGeometry(radius,radius,delta.length(),10), material, parent);
+    mesh.position.copy(start.add(end).multiplyScalar(0.5));
+    mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), delta.normalize());
+    return mesh;
+  }
+  function volume(name, bounds, base, top, material) {
+    const {x0,x1,z0,z1} = bounds;
+    box(name, (x0+x1)/2, (base+top)/2, (z0+z1)/2, x1-x0, top-base, z1-z0, material);
+    colliders.push({name, minX:x0, maxX:x1, minZ:z0, maxZ:z1, minY:base, maxY:top});
+  }
+  function windowUnit(name, x, bottom, z, width, height, rotation = 0, sections = 2, rails = 2) {
+    const frame = new THREE.Group();
+    frame.name = name;
+    frame.position.set(x,bottom,z);
+    frame.rotation.y = rotation;
+    work.add(frame);
+    box(name+' reveal',0,height/2,0.012,width+0.12,height+0.12,0.055,recess,frame,false);
+    box(name+' glazing',0,height/2,0.048,width,height,0.015,m.glass,frame,false);
+    for (const edgeX of [-width/2,width/2]) box(name+' jamb',edgeX,height/2,0.085,0.065,height+0.14,0.085,m.trim,frame);
+    for (const edgeY of [0,height]) box(name+' rail',0,edgeY,0.085,width+0.14,0.07,0.085,m.trim,frame);
+    box(name+' sill',0,-0.045,0.12,width+0.21,0.065,0.20,m.trim,frame);
+    for (let i=1;i<sections;i++) box(name+' sash',-width/2+width*i/sections,height/2,0.10,0.045,height,0.055,m.trim,frame);
+    for (let i=1;i<rails;i++) box(name+' horizontal muntin',0,height*i/rails,0.107,width,0.025,0.036,m.trim,frame);
+    for (let i=0;i<sections;i++) {
+      const left = -width/2+width*i/sections;
+      box(name+' fine vertical muntin',left+width/sections/2,height/2,0.108,0.021,height,0.03,m.trim,frame);
+    }
+    return frame;
+  }
+  function shuttersAt(x,bottom,z,width,height,rotation=0) {
+    const parent = new THREE.Group();
+    parent.position.set(x,bottom,z); parent.rotation.y=rotation; work.add(parent);
+    for (const sign of [-1,1]) {
+      const sx = sign*(width/2+0.22);
+      box('side window shutter',sx,height/2,0.055,0.34,height+0.04,0.065,shutter,parent);
+      for(let i=0;i<13;i++) box('shutter louvre',sx,0.06+i*(height-0.12)/12,0.093,0.27,0.018,0.028,m.dark,parent,false);
+    }
+  }
+  function gableRoof(name, bounds, eaveY, ridgeY, ridgeZ, rearSegments = null) {
+    const {x0,x1,z0,z1} = bounds;
+    const northSlope = Math.hypot(ridgeZ-z0,ridgeY-eaveY);
+    const southSlope = Math.hypot(z1-ridgeZ,ridgeY-eaveY);
+    face(name+' south slope',[[x0,eaveY,z1],[x1,eaveY,z1],[x1,ridgeY,ridgeZ],[x0,ridgeY,ridgeZ]],m.roof,work,
+      [[0,0],[x1-x0,0],[x1-x0,southSlope],[0,southSlope]]);
+    face(name+' north slope',[[x1,eaveY,z0],[x0,eaveY,z0],[x0,ridgeY,ridgeZ],[x1,ridgeY,ridgeZ]],m.roof,work,
+      [[x1-x0,0],[0,0],[0,northSlope],[x1-x0,northSlope]]);
+    for (const side of [-1,1]) {
+      const x=side<0?x0+0.20:x1-0.20;
+      const tri=side<0?[[x,eaveY-0.08,z0+0.20],[x,eaveY-0.08,z1-0.20],[x,ridgeY-0.08,ridgeZ]]:
+        [[x,eaveY-0.08,z1-0.20],[x,eaveY-0.08,z0+0.20],[x,ridgeY-0.08,ridgeZ]];
+      face(name+' cream gable',tri,m.siding,work,tri.map(p=>[p[2],p[1]]));
+      beam(name+' gable rake north',[side<0?x0:x1,eaveY-0.045,z0],[side<0?x0:x1,ridgeY-0.045,ridgeZ],0.13,0.17,m.trim);
+      beam(name+' gable rake south',[side<0?x0:x1,ridgeY-0.045,ridgeZ],[side<0?x0:x1,eaveY-0.045,z1],0.13,0.17,m.trim);
+      box(name+' gable base',x,eaveY-0.13,(z0+z1)/2,0.10,0.14,z1-z0-0.4,m.trim);
+      // Thin horizontal edges emphasize the photographed clapboard gable.
+      for(let yy=eaveY+0.12;yy<ridgeY-0.10;yy+=0.19){
+        const t=(yy-eaveY)/(ridgeY-eaveY);
+        const a=z0+(ridgeZ-z0)*t+0.19, b=z1-(z1-ridgeZ)*t-0.19;
+        if(b>a) box(name+' gable clapboard edge',x+(side<0?-0.012:0.012),yy,(a+b)/2,0.014,0.012,b-a,m.trim);
+      }
+    }
+    box(name+' front fascia',(x0+x1)/2,eaveY-0.13,z1-0.01,x1-x0,0.21,0.11,m.trim);
+    for (const [a,b] of rearSegments || [[x0,x1]]) {
+      if(b-a>0.025) box(name+' rear fascia',(a+b)/2,eaveY-0.13,z0+0.01,b-a,0.21,0.11,m.trim);
+    }
+    pipe(name+' front gutter',[x0,eaveY-0.01,z1+0.015],[x1,eaveY-0.01,z1+0.015],0.047,m.trim);
+    pipe(name+' ridge cap',[x0,ridgeY+0.015,ridgeZ],[x1,ridgeY+0.015,ridgeZ],0.045,m.roof);
+  }
+  function hipRoof(name,bounds,eaveY,ridgeY) {
+    const {x0,x1,z0,z1}=bounds;
+    const w=x1-x0, d=z1-z0;
+    const pts=[[x0,eaveY,z0],[x1,eaveY,z0],[x1,eaveY,z1],[x0,eaveY,z1]];
+    let a,b;
+    if(w>=d){a=[x0+d*0.40,ridgeY,(z0+z1)/2];b=[x1-d*0.40,ridgeY,(z0+z1)/2];}
+    else{a=[(x0+x1)/2,ridgeY,z0+w*0.40];b=[(x0+x1)/2,ridgeY,z1-w*0.40];}
+    const faces=w>=d?[[pts[1],pts[0],a,b],[pts[2],pts[1],b],[pts[3],pts[2],b,a],[pts[0],pts[3],a]]:
+      [[pts[1],pts[0],a],[pts[2],pts[1],a,b],[pts[3],pts[2],b],[pts[0],pts[3],b,a]];
+    for(let i=0;i<faces.length;i++) face(name+' slope '+i,faces[i],m.roof);
+    for(let i=0;i<4;i++){
+      const p=pts[i], q=pts[(i+1)%4];
+      beam(name+' fascia',[p[0],eaveY-0.10,p[2]],[q[0],eaveY-0.10,q[2]],0.12,0.17,m.trim);
+    }
+    pipe(name+' ridge cap',a,b,0.038,m.roof);
+  }
+  function joinedRearHip(name,bounds,eaveY,pitch,mainRearZ) {
+    // The aerial shows each rear arm running north–south into the main roof.
+    // Their side planes continue beneath the main north slope; the visible
+    // intersections form the two diagonal valleys without stretching the plan.
+    const {x0,x1,z0}=bounds, cx=(x0+x1)/2, half=(x1-x0)/2;
+    const top=eaveY+half*pitch, northApex=z0+half, joinZ=mainRearZ+half;
+    const a=[cx,top,northApex], b=[cx,top,joinZ];
+    face(name+' north hip',[[x1,eaveY,z0],[x0,eaveY,z0],a],m.roof);
+    face(name+' west slope',[[x0,eaveY,z0],[x0,eaveY,joinZ],b,a],m.roof);
+    face(name+' east slope',[[x1,eaveY,joinZ],[x1,eaveY,z0],a,b],m.roof);
+    box(name+' north fascia',cx,eaveY-0.10,z0,x1-x0,0.17,0.12,m.trim);
+    for(const x of [x0,x1]) {
+      box(name+' side fascia',x,eaveY-0.10,(z0+mainRearZ)/2,0.12,0.17,mainRearZ-z0,m.trim);
+    }
+    pipe(name+' ridge cap',a,b,0.038,m.roof);
+  }
+
+  // Main rectangular body and the two rear arms preserve the aerial footprint.
+  const main=h.main, base=h.wallY??0.25, eave=h.eaveY??2.98, ridge=h.ridgeY??4.65;
+  const front=main.z1-(h.porchDepth??1.42), inset=h.wallInset??0.27;
+  const ridgeZ=h.ridgeZ??(main.z0+(main.z1-main.z0)*0.47);
+  const northPitch=(ridge-eave)/(ridgeZ-main.z0);
+  const left=main.x0+inset, right=main.x1-inset, wallTop=eave-0.16;
+  const rear=main.z0+inset;
+  volume('main house walls',{x0:left,x1:right,z0:rear,z1:front},base,wallTop,m.brick);
+  box('main foundation',(left+right)/2,base/2,(rear+front)/2,right-left,Math.max(base,0.1),front-rear,foundation);
+  for(const [label,wing] of [['west rear wing',h.westWing],['east rear wing',h.eastWing]]){
+    if(!wing)continue;
+    const b={x0:wing.x0+inset,x1:wing.x1-inset,z0:wing.z0+inset,z1:Math.max(wing.z1-inset,rear+0.15)};
+    volume(label+' walls',b,base,wallTop,m.brick);
+    box(label+' foundation',(b.x0+b.x1)/2,base/2,(b.z0+b.z1)/2,b.x1-b.x0,Math.max(base,0.1),b.z1-b.z0,foundation);
+    joinedRearHip(label,wing,eave,northPitch,main.z0);
+  }
+  const rearSegments=[];
+  if(h.westWing&&h.eastWing) {
+    rearSegments.push([main.x0,h.westWing.x0],[h.westWing.x1,h.eastWing.x0],[h.eastWing.x1,main.x1]);
+  } else rearSegments.push([main.x0,main.x1]);
+  gableRoof('main roof',main,eave,ridge,ridgeZ,rearSegments);
+
+  // The front roof covers a continuous porch, with slim posts and a low slab.
+  const porchY=base+0.035;
+  box('front porch slab',(left+right)/2,porchY-0.07,(front+main.z1-0.20)/2,right-left,0.14,main.z1-front-0.20,m.concrete);
+  box('porch ceiling',(left+right)/2,eave-0.215,(front+main.z1-0.18)/2,right-left,0.065,main.z1-front-0.18,m.siding);
+  const w=right-left;
+  const doorX=h.frontDoorX??(left+w*0.59);
+  const postPositions=h.porchPostXs??[left+0.08,left+w*.22,left+w*.43,doorX-0.88,doorX+0.88,right-0.08];
+  for(const px of postPositions){
+    box('porch post',px,(porchY+eave-0.22)/2,main.z1-0.24,0.09,eave-0.22-porchY,0.09,m.trim);
+    box('porch post foot',px,porchY+0.055,main.z1-0.24,0.14,0.11,0.14,m.trim);
+    box('porch post capital',px,eave-0.27,main.z1-0.24,0.15,0.095,0.15,m.trim);
+    colliders.push({name:'porch post',minX:px-0.08,maxX:px+0.08,minZ:main.z1-0.32,maxZ:main.z1-0.16});
+  }
+  // Photo-visible low side railing closes only the west edge of the porch.
+  const railX=left+0.05, railZ0=front+0.08, railZ1=main.z1-0.24;
+  for(const yy of [porchY+0.12,porchY+0.78]) box('west porch side rail',railX,yy,(railZ0+railZ1)/2,0.045,0.035,railZ1-railZ0,m.trim);
+  const railCount=Math.max(2,Math.floor((railZ1-railZ0)/0.13));
+  for(let i=0;i<=railCount;i++) box('west porch baluster',railX,porchY+0.45,railZ0+(railZ1-railZ0)*i/railCount,0.022,0.66,0.022,m.trim);
+  box('front entry lower step',doorX,Math.max(0.04,base*0.30),main.z1+0.28,1.78,Math.max(0.08,base*0.60),0.60,m.concrete);
+  box('front entry upper step',doorX,base*0.67,main.z1-0.03,1.68,base*0.66,0.48,m.concrete);
+
+  const windowBottom=base+0.53, windowH=1.48;
+  windowUnit('front west windows',left+w*0.135,windowBottom,front+0.012,w*0.155,windowH,0,2,3);
+  windowUnit('front middle windows',left+w*0.355,windowBottom,front+0.012,w*0.175,windowH,0,3,3);
+  windowUnit('front east windows',left+w*0.80,windowBottom,front+0.012,w*0.225,windowH,0,3,3);
+
+  // Off-white paired entrance doors, with four small upper lights and mail slot.
+  const door=new THREE.Group(); door.name='front entrance'; door.position.set(doorX,porchY,front+0.027); work.add(door);
+  const dw=1.38, dh=2.12;
+  box('entry shadow reveal',0,dh/2,0.006,dw+0.16,dh+0.12,0.04,recess,door,false);
+  for(const side of [-1,1]){
+    const cx=side*dw/4;
+    box('cream entrance leaf',cx,dh/2,0.045,dw/2-0.018,dh,0.07,m.trim,door);
+    for(const yy of [0.47,1.20]){
+      box('recessed entrance panel',cx,yy,0.085,dw/2-0.17,0.55,0.012,doorPanel,door,false);
+      for(const sx of [-1,1]) box('entrance panel stile',cx+sx*(dw/4-0.092),yy,0.098,0.024,0.57,0.018,m.trim,door,false);
+    }
+    for(const sx of [-1,1]){
+      const xx=cx+sx*0.145;
+      box('small upper door glass',xx,1.88,0.089,0.205,0.19,0.012,m.dark,door,false);
+      for(const sy of [-1,1]) box('upper door glass rail',xx,1.88+sy*0.107,0.104,0.234,0.024,0.020,m.trim,door,false);
+    }
+    const knob=addMesh('brass door knob',new THREE.SphereGeometry(0.032,10,7),warmMetal,door);
+    knob.position.set(side*0.08,1.01,0.145);
+    box('brass door backplate',side*0.08,1.01,0.108,0.045,0.15,0.020,warmMetal,door);
+  }
+  for(const xx of [-dw/2-0.055,dw/2+0.055]) box('door jamb',xx,dh/2,0.10,0.085,dh+0.16,0.13,m.trim,door);
+  box('door head casing',0,dh+0.055,0.10,dw+0.19,0.10,0.13,m.trim,door);
+  box('door central astragal',0,dh/2,0.105,0.027,dh,0.035,m.trim,door);
+  box('door sill',0,0.012,0.12,dw+0.15,0.035,0.25,m.metal,door);
+  box('dark letter slot',-dw/4,0.99,0.107,0.26,0.055,0.016,m.dark,door,false);
+  for(const side of [-1,1]){
+    const lampX=doorX+side*(dw/2+0.38), lampY=base+1.68;
+    box('porch lantern wall plate',lampX,lampY,front+0.04,0.12,0.29,0.055,warmMetal);
+    box('porch lantern glass',lampX,lampY,front+0.14,0.13,0.21,0.11,m.glass);
+    for(const yy of [lampY-0.13,lampY+0.13]) box('porch lantern cap',lampX,yy,front+0.14,0.18,0.035,0.16,warmMetal);
+  }
+  if(typeof document!=='undefined'){
+    const canvas=document.createElement('canvas'); canvas.width=256;canvas.height=80;
+    const c=canvas.getContext('2d');c.clearRect(0,0,256,80);c.fillStyle='#494c40';c.font='500 58px Georgia';c.textAlign='center';c.fillText('5706',128,60);
+    const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;
+    const mat=new THREE.MeshStandardMaterial({map:tex,transparent:true,roughness:0.7,depthWrite:false});
+    const number=addMesh('house number 5706',new THREE.PlaneGeometry(0.35,0.11),mat,work,false);
+    number.position.set(doorX-1.03,base+2.17,front+0.066);
+  }
+
+  // West-side window and shutters are clearly visible in the driveway views.
+  const sideWindowZ=rear+(front-rear)*0.31;
+  windowUnit('west side window',left-0.016,base+1.10,sideWindowZ,0.83,1.03,-Math.PI/2,1,2);
+  shuttersAt(left-0.016,base+1.10,sideWindowZ,0.83,1.03,-Math.PI/2);
+  for(const px of [main.x0+0.04,main.x1-0.04]){
+    pipe('front downspout upper',[px,eave-0.05,main.z1-0.03],[px,eave-0.34,main.z1-0.19],0.035,m.trim);
+    pipe('front downspout',[px,eave-0.34,main.z1-0.19],[px,0.22,main.z1-0.19],0.035,m.trim);
+    pipe('front downspout shoe',[px,0.22,main.z1-0.19],[px,0.12,main.z1+0.05],0.035,m.trim);
+  }
+
+  // Rear openings are restrained estimates, kept apart from the photo-matched facade.
+  if(h.westWing){
+    const b=h.westWing, xx=(b.x0+b.x1)/2;
+    windowUnit('estimated west rear window',xx,base+0.92,b.z0+inset-0.016,1.20,1.12,Math.PI,2,2);
+  }
+  if(h.eastWing){
+    const b=h.eastWing;
+    windowUnit('estimated east rear window',(b.x0+b.x1)/2,base+0.76,b.z0+inset-0.016,1.95,1.26,Math.PI,2,2);
+    windowUnit('estimated east side window',b.x1-inset+0.016,base+0.92,(b.z0+main.z0)/2,1.18,1.12,Math.PI/2,2,2);
+  }
+  if(h.westWing&&h.eastWing){
+    const courtX=(h.westWing.x1+h.eastWing.x0)/2;
+    const backDoor=new THREE.Group();backDoor.position.set(courtX,base,rear-0.02);backDoor.rotation.y=Math.PI;work.add(backDoor);
+    box('estimated courtyard door',0,1.02,0.025,0.90,2.04,0.065,m.trim,backDoor);
+    box('estimated courtyard door glazing',0,1.43,0.064,0.65,0.75,0.018,m.dark,backDoor,false);
+    box('courtyard threshold',courtX,base-0.04,rear-0.26,1.08,0.10,0.48,m.concrete);
+  }
+
+  // Detached garage, at the northwest corner of the site. Doors face the drive.
+  if(g){
+    const gb=g.wallY??0.14, ge=g.eaveY??2.75, gr=g.ridgeY??3.95, gi=g.wallInset??0.23;
+    const gx0=g.x0+gi,gx1=g.x1-gi,gz0=g.z0+gi,gz1=g.z1-gi;
+    volume('detached garage walls',{x0:gx0,x1:gx1,z0:gz0,z1:gz1},gb,ge-0.15,m.siding);
+    box('garage foundation',(gx0+gx1)/2,gb/2,(gz0+gz1)/2,gx1-gx0,gb,gz1-gz0,foundation);
+    hipRoof('garage hip roof',g,ge,gr);
+    const garageWidth=gx1-gx0, garageDoorW=(garageWidth-0.88)/2, garageDoorH=Math.min(2.15,ge-gb-0.30);
+    for(const side of [-1,1]){
+      const cx=(gx0+gx1)/2+side*(garageDoorW/2+0.12);
+      box('garage door reveal',cx,gb+garageDoorH/2,gz1+0.018,garageDoorW+0.10,garageDoorH+0.10,0.04,recess);
+      box('white garage door',cx,gb+garageDoorH/2,gz1+0.048,garageDoorW,garageDoorH,0.035,m.trim);
+      for(let row=0;row<4;row++){
+        const yy=gb+(row+0.5)*garageDoorH/4;
+        for(let col=0;col<4;col++){
+          const xx=cx-garageDoorW/2+(col+0.5)*garageDoorW/4;
+          box('garage door recessed panel',xx,yy,gz1+0.072,garageDoorW/4-0.11,garageDoorH/4-0.105,0.018,doorPanel);
+        }
+      }
+      for(const xx of [cx-garageDoorW/2-0.04,cx+garageDoorW/2+0.04])box('garage door jamb',xx,gb+garageDoorH/2,gz1+0.09,0.075,garageDoorH+0.12,0.10,m.trim);
+      box('garage door lintel',cx,gb+garageDoorH+0.04,gz1+0.09,garageDoorW+0.16,0.09,0.10,m.trim);
+      box('garage door bottom seal',cx,gb+0.025,gz1+0.077,garageDoorW,0.045,0.024,m.dark);
+      box('garage door handle',cx,gb+0.81,gz1+0.105,0.14,0.034,0.036,m.metal);
+    }
+    box('garage center pier',(gx0+gx1)/2,gb+1.10,gz1+0.10,0.18,2.20,0.15,m.trim);
+    box('garage threshold',(gx0+gx1)/2,gb-0.04,gz1+0.20,garageWidth,0.11,0.52,m.concrete);
+  }
+
+  // Static pieces are merged by material to keep the detailed facade inexpensive.
+  work.updateMatrixWorld(true);
+  const batches=new Map();
+  work.traverse(o=>{
+    if(!o.isMesh)return;
+    const key=o.material.uuid+'-'+Number(o.castShadow)+'-'+Number(o.receiveShadow);
+    let batch=batches.get(key);
+    if(!batch){batch={material:o.material,shadow:o.castShadow,receive:o.receiveShadow,parts:[],positions:[],normals:[],uvs:[]};batches.set(key,batch);}
+    const geometry=(o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone());
+    geometry.applyMatrix4(o.matrixWorld);
+    const position=geometry.attributes.position, normal=geometry.attributes.normal, uv=geometry.attributes.uv;
+    batch.parts.push(o.name);
+    for(let i=0;i<position.count;i++){
+      batch.positions.push(position.getX(i),position.getY(i),position.getZ(i));
+      batch.normals.push(normal.getX(i),normal.getY(i),normal.getZ(i));
+      batch.uvs.push(uv?uv.getX(i):0,uv?uv.getY(i):0);
+    }
+    geometry.dispose();
+  });
+  const group=new THREE.Group();group.name='home';
+  for(const batch of batches.values()){
+    const geo=new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.Float32BufferAttribute(batch.positions,3));
+    geo.setAttribute('normal',new THREE.Float32BufferAttribute(batch.normals,3));
+    geo.setAttribute('uv',new THREE.Float32BufferAttribute(batch.uvs,2));
+    geo.computeBoundingSphere();
+    const mesh=new THREE.Mesh(geo,batch.material);mesh.name=batch.parts[0];
+    mesh.castShadow=batch.shadow;mesh.receiveShadow=batch.receive;mesh.userData.parts=batch.parts;
+    group.add(mesh);
+  }
+  work.traverse(o=>{if(o.isMesh)o.geometry.dispose();});
+  group.userData.frontDoor={x:doorX,z:front,y:porchY};
+  group.userData.porch={x0:left,x1:right,z0:front,z1:main.z1-0.20,y:porchY};
+  group.userData.referenceNote='Front and west elevations follow supplied photographs. Concealed rear openings and heights are estimates.';
+  return {group,colliders};
+}

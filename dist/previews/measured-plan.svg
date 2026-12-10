@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1370" viewBox="0 0 900 1370" role="img" aria-label="Dimensioned exterior site plan of 5706 McKnight"><g font-family="Arial,Helvetica,sans-serif"><rect width="900" height="1370" fill="#f6f3e8"/>
+<text x="54" y="63" font-family="Georgia,serif" font-size="37" fill="#233f32">5706 McKnight</text>
+<text x="55" y="94" font-size="14" fill="#6c7868" letter-spacing="1.5">EARLY 1980s · MEASURED EXTERIOR PLAN</text>
+<line x1="54" y1="119" x2="846" y2="119" stroke="#bdc5b3"/>
+<path d="M805 196V153m-9 15 9-16 9 16" stroke="#385541" fill="none" stroke-width="2"/><text x="805" y="141" text-anchor="middle" fill="#385541" font-size="14">N</text>
+<rect x="91.69999999999999" y="211.5" width="590.9" height="1008.9" fill="#c8d1ad" stroke="none" stroke-width="0.9"/>
+<rect x="154.77999999999997" y="244.17999999999995" width="410.78000000000003" height="741.3800000000001" fill="#b8c799" stroke="#76846b" stroke-width="1.4"/>
+<polygon points="160.1,1050.35 238.95,1050.35 228.88,1005.89 228.88,486.05 307.35,486.05 307.35,401.5 168.65,401.5 168.65,1005.89" fill="#c4c4b7" stroke="#9a9f91" stroke-width="0.8"/>
+<rect x="91.69999999999999" y="985.56" width="590.9" height="20.330000000000005" fill="#dfdfd1" stroke="#b3b8a7" stroke-width="0.8"/>
+<rect x="91.69999999999999" y="1050.35" width="590.9" height="144.4" fill="#bcbeb6" stroke="#8d9987" stroke-width="1.2"/>
+<line x1="91.69999999999999" y1="1122.55" x2="682.6" y2="1122.55" stroke="#8e998b" stroke-width="0.7" />
+<line x1="105" y1="1050.35" x2="105" y2="1194.75" stroke="#979f93" stroke-width="0.6" />
+<line x1="196.20000000000002" y1="1050.35" x2="196.20000000000002" y2="1194.75" stroke="#979f93" stroke-width="0.6" />
+<line x1="287.4" y1="1050.35" x2="287.4" y2="1194.75" stroke="#979f93" stroke-width="0.6" />
+<line x1="378.6" y1="1050.35" x2="378.6" y2="1194.75" stroke="#979f93" stroke-width="0.6" />
+<line x1="469.8" y1="1050.35" x2="469.8" y2="1194.75" stroke="#979f93" stroke-width="0.6" />
+<line x1="561" y1="1050.35" x2="561" y2="1194.75" stroke="#979f93" stroke-width="0.6" />
+<line x1="652.2" y1="1050.35" x2="652.2" y2="1194.75" stroke="#979f93" stroke-width="0.6" />
+<path d="M 415.65 795.75 C 415.65 830.9,390.95 861.3,391.9 889.8 S 405.2 960.1,405.2 985.56 L 405.2 1050.35" fill="none" stroke="#c5c5b7" stroke-width="19.38"/>
+<polygon points="233.22869955156952,810 547.6233183856502,810 547.6233183856502,498.1614349775785 415.56053811659194,498.1614349775785 415.56053811659194,585.067264573991 333.76681614349775,585.067264573991 333.76681614349775,528.8340807174889 233.22869955156952,528.8340807174889" fill="#9aaba5" stroke="#526b61" stroke-width="1.4"/>
+<rect x="169.3273542600897" y="270.6726457399103" width="143.13901345291478" height="135.47085201793726" fill="#9aaba5" stroke="#526b61" stroke-width="1.4"/>
+<line x1="233.22869955156952" y1="678.7892376681614" x2="547.6233183856502" y2="678.7892376681614" stroke="#5c776c" stroke-width="1.2" />
+<line x1="233.22869955156952" y1="528.8340807174889" x2="283.49775784753365" y2="579.103139013453" stroke="#718571" stroke-width="1" />
+<line x1="333.76681614349775" y1="528.8340807174889" x2="283.49775784753365" y2="579.103139013453" stroke="#718571" stroke-width="1" />
+<line x1="283.49775784753365" y1="579.103139013453" x2="283.49775784753365" y2="635.3363228699552" stroke="#718571" stroke-width="1" />
+<line x1="233.22869955156952" y1="585.067264573991" x2="283.49775784753365" y2="635.3363228699552" stroke="#718571" stroke-width="1" />
+<line x1="333.76681614349775" y1="585.067264573991" x2="283.49775784753365" y2="635.3363228699552" stroke="#718571" stroke-width="1" />
+<line x1="415.56053811659194" y1="498.1614349775785" x2="481.5919282511211" y2="564.1928251121076" stroke="#718571" stroke-width="1" />
+<line x1="547.6233183856502" y1="498.1614349775785" x2="481.5919282511211" y2="564.1928251121076" stroke="#718571" stroke-width="1" />
+<line x1="481.5919282511211" y1="564.1928251121076" x2="481.5919282511211" y2="651.0986547085201" stroke="#718571" stroke-width="1" />
+<line x1="415.56053811659194" y1="585.067264573991" x2="481.5919282511211" y2="651.0986547085201" stroke="#718571" stroke-width="1" />
+<line x1="547.6233183856502" y1="585.067264573991" x2="481.5919282511211" y2="651.0986547085201" stroke="#718571" stroke-width="1" />
+<line x1="169.3273542600897" y1="270.6726457399103" x2="240.8968609865471" y2="338.40807174887897" stroke="#718571" stroke-width="1" />
+<line x1="312.4663677130045" y1="270.6726457399103" x2="240.8968609865471" y2="338.40807174887897" stroke="#718571" stroke-width="1" />
+<line x1="312.4663677130045" y1="406.14349775784757" x2="240.8968609865471" y2="338.40807174887897" stroke="#718571" stroke-width="1" />
+<line x1="169.3273542600897" y1="406.14349775784757" x2="240.8968609865471" y2="338.40807174887897" stroke="#718571" stroke-width="1" />
+<rect x="239.68869955156953" y="779.6" width="301.4746188340807" height="26.6" fill="#e2d9bc" stroke="#9a9d8a" stroke-width="0.8"/>
+<rect x="239.20869955156954" y="803.44" width="4" height="4" fill="#566c5d"/>
+<rect x="302.5" y="803.44" width="4" height="4" fill="#566c5d"/>
+<rect x="367.1" y="803.44" width="4" height="4" fill="#566c5d"/>
+<rect x="396.93" y="803.44" width="4" height="4" fill="#566c5d"/>
+<rect x="430.37" y="803.44" width="4" height="4" fill="#566c5d"/>
+<rect x="537.6433183856502" y="803.44" width="4" height="4" fill="#566c5d"/>
+<line x1="178.8273542600897" y1="401.39349775784757" x2="302.9663677130045" y2="401.39349775784757" stroke="#e9e6d5" stroke-width="4" />
+<ellipse cx="250.32869955156954" cy="815.51" rx="4.8" ry="3.3" fill="#688955"/>
+<ellipse cx="264.5786995515695" cy="815.51" rx="4.8" ry="3.3" fill="#688955"/>
+<ellipse cx="278.8286995515695" cy="815.51" rx="4.8" ry="3.3" fill="#688955"/>
+<ellipse cx="293.0786995515695" cy="815.51" rx="4.8" ry="3.3" fill="#688955"/>
+<ellipse cx="307.3286995515695" cy="815.51" rx="4.8" ry="3.3" fill="#688955"/>
+<ellipse cx="321.5786995515695" cy="815.51" rx="4.8" ry="3.3" fill="#688955"/>
+<ellipse cx="335.8286995515695" cy="815.51" rx="4.8" ry="3.3" fill="#688955"/>
+<ellipse cx="350.0786995515695" cy="815.51" rx="4.8" ry="3.3" fill="#688955"/>
+<ellipse cx="364.3286995515695" cy="815.51" rx="4.8" ry="3.3" fill="#688955"/>
+<ellipse cx="378.5786995515695" cy="815.51" rx="4.8" ry="3.3" fill="#688955"/>
+<ellipse cx="392.8286995515695" cy="815.51" rx="4.8" ry="3.3" fill="#688955"/>
+<ellipse cx="435.5786995515695" cy="815.51" rx="4.8" ry="3.3" fill="#688955"/>
+<ellipse cx="449.8286995515695" cy="815.51" rx="4.8" ry="3.3" fill="#688955"/>
+<ellipse cx="464.0786995515695" cy="815.51" rx="4.8" ry="3.3" fill="#688955"/>
+<ellipse cx="478.3286995515695" cy="815.51" rx="4.8" ry="3.3" fill="#688955"/>
+<ellipse cx="492.5786995515695" cy="815.51" rx="4.8" ry="3.3" fill="#688955"/>
+<ellipse cx="506.8286995515695" cy="815.51" rx="4.8" ry="3.3" fill="#688955"/>
+<ellipse cx="521.0786995515696" cy="815.51" rx="4.8" ry="3.3" fill="#688955"/>
+<circle cx="282.65" cy="900.25" r="4" fill="#5a7e45"/><path d="M290.65 900.25h33" stroke="#6d805d"/>
+<text x="327.3" y="896.83" font-size="12" fill="#34513a" text-anchor="start">Oak sapling</text>
+<text x="327.3" y="912.6" font-size="11" fill="#586c4d" text-anchor="start">2.5 ft high</text>
+<text x="451.75" y="365.40000000000003" font-size="13" fill="#5f7653" text-anchor="middle">BACKYARD</text>
+<text x="240.8968609865471" y="323.208071748879" font-size="11" fill="#f6f3e8" text-anchor="middle">DETACHED</text>
+<text x="240.8968609865471" y="341.25807174887893" font-size="13" fill="#f6f3e8" text-anchor="middle">GARAGE</text>
+<text x="390" y="728.3" font-size="15" fill="#f4f2e4" text-anchor="middle">HOUSE</text>
+<text x="382.4" y="798.22" font-size="11" fill="#556b59" text-anchor="middle">Covered porch</text>
+<text x="483.1" y="933.5" font-size="12" fill="#607851" text-anchor="middle">FRONT YARD</text>
+<text x="390" y="1138.7" font-size="16" fill="#536455" text-anchor="middle">McKNIGHT STREET</text>
+<text x="618" y="1000.5699999999999" font-size="12" fill="#526b59" text-anchor="middle">Sidewalk</text>
+<text x="618" y="1036.1" font-size="12" fill="#526b59" text-anchor="middle">Grass berm</text>
+<line x1="154.77999999999997" y1="186.80000000000007" x2="565.56" y2="186.80000000000007" stroke="#435e4d" stroke-width="1" />
+<line x1="154.77999999999997" y1="181.86000000000013" x2="154.77999999999997" y2="191.74" stroke="#435e4d" stroke-width="1" />
+<line x1="565.56" y1="181.86000000000013" x2="565.56" y2="191.74" stroke="#435e4d" stroke-width="1" />
+<text x="360.55" y="176.35000000000002" font-size="14" fill="#284738" text-anchor="middle">Visible site width ≈ 21.6 m / 70.9 ft</text>
+<line x1="233.22869955156952" y1="849.9" x2="547.6233183856502" y2="849.9" stroke="#435e4d" stroke-width="1" />
+<line x1="233.22869955156952" y1="844.96" x2="233.22869955156952" y2="854.84" stroke="#435e4d" stroke-width="1" />
+<line x1="547.6233183856502" y1="844.96" x2="547.6233183856502" y2="854.84" stroke="#435e4d" stroke-width="1" />
+<text x="390" y="868.9" font-size="14" fill="#284738" text-anchor="middle">Roof span ≈ 16.5 m / 54.3 ft</text>
+<line x1="599" y1="244.17999999999995" x2="599" y2="985.56" stroke="#435e4d" stroke-width="1" />
+<line x1="603.94" y1="244.17999999999995" x2="594.06" y2="244.17999999999995" stroke="#435e4d" stroke-width="1" />
+<line x1="603.94" y1="985.56" x2="594.06" y2="985.56" stroke="#435e4d" stroke-width="1" />
+<text x="390" y="810" font-size="14" fill="#284738" text-anchor="middle"></text>
+<text x="617" y="616.2" font-size="13" fill="#435e4d" transform="rotate(90 617 616.2)" text-anchor="middle">Rear fence to sidewalk ≈ 39.0 m / 128 ft</text>
+<line x1="701.5999999999999" y1="1050.35" x2="701.5999999999999" y2="1194.75" stroke="#435e4d" stroke-width="1" />
+<line x1="706.54" y1="1050.35" x2="696.66" y2="1050.35" stroke="#435e4d" stroke-width="1" />
+<line x1="706.54" y1="1194.75" x2="696.66" y2="1194.75" stroke="#435e4d" stroke-width="1" />
+<text x="732" y="1121.6" font-size="14" fill="#284738" text-anchor="middle">7.6 m</text>
+<path d="M55 1270v10m0-5h95m0-5v10" stroke="#435e4d" stroke-width="2" fill="none"/><text x="102.5" y="1262" text-anchor="middle" font-size="13" fill="#435e4d">5 meters</text>
+<text x="55" y="1320" fill="#61705c" font-size="12">One uniform aerial calibration: approximately 22.3 pixels per meter. Initial scale uncertainty ≈ 5%.</text>
+<text x="55" y="1342" fill="#61705c" font-size="12">Roof edges and visible fences are traced separately. This drawing is not a property-boundary survey.</text></g></svg>

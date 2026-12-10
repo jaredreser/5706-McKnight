@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#203b32">
+  <meta name="description" content="Explore an early 1980s reconstruction of 5706 McKnight: the house, yards, driveway, and detached garage.">
+  <title>5706 McKnight · Coming home</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23203b32'/%3E%3Cpath d='M12 30 32 13 52 30v24H12Z' fill='%23e6d9b9'/%3E%3Cpath d='M28 37h9v17h-9Z' fill='%23203b32'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="world" aria-label="Interactive 3D reconstruction of 5706 McKnight"></main>
+  <header class="identity">
+    <span class="house-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 19 20 7 35 19M9 16v18h22V16M17 34V23h7v11"/></svg></span>
+    <div><h1>5706 <span>McKnight</span></h1><p>Houston <span>·</span> Early 1980s</p></div>
+  </header>
+
+  <nav class="views" aria-label="Choose a view">
+    <button data-view="aerial" class="selected" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>Aerial</span></button>
+    <button data-view="plan" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 10h7V4M11 10v10M11 14h9"/></svg><span>Plan</span></button>
+    <button data-view="front" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v12h14V9M10 21v-7h4v7"/></svg><span>Front</span></button>
+    <button data-view="yard" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 21V10M12 15C4 14 3 8 4 4c7-1 10 4 8 11ZM12 18c0-7 4-11 9-10 1 6-3 10-9 10Z"/></svg><span>Backyard</span></button>
+    <button data-view="walk" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="13" cy="4" r="2"/><path d="m10 8 4-1 3 5h4M10 8l-3 5H3M13 8l-2 7-4 6M11 15l5 2 2 4"/></svg><span>Walk</span></button>
+  </nav>
+
+  <aside class="tools" aria-label="View settings">
+    <button id="measure-toggle" aria-pressed="false" title="Show approximate dimensions"><svg viewBox="0 0 24 24"><path d="m3 16 13-13 5 5L8 21 3 16ZM8 11l3 3M12 7l3 3M5 14l2 2"/></svg><span>Dimensions</span></button>
+    <button id="quality-toggle" aria-pressed="false" title="Change visual quality"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M8 4v6M16 14v6"/></svg><span id="quality-label">High detail</span></button>
+    <button id="fullscreen" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </aside>
+
+  <aside id="measure-panel" class="measure-panel" hidden>
+    <div class="panel-head"><h2>The lay of the land</h2><button id="close-measures" aria-label="Close dimensions">×</button></div>
+    <p class="measurement-note">Approximate dimensions from the aerial scale.</p>
+    <dl id="measure-values"></dl>
+    <p class="small-note">Ground proportions share one scale. Tree cover and image resolution leave some edges uncertain.</p>
+  </aside>
+
+  <div class="compass" id="compass" aria-label="North compass"><span>N</span><svg viewBox="0 0 50 50"><path class="north" d="M25 7 31 29 25 25 19 29Z"/><path class="south" d="m25 43 6-14-6-4-6 4Z"/></svg></div>
+  <div class="hint" id="hint"><span class="hint-dot"></span><span id="hint-text">Drag to orbit <b>·</b> Scroll to zoom</span></div>
+  <div class="scale-bar" id="scale-bar"><span>5 m</span><div></div></div>
+  <div id="joystick" aria-label="Move around the house" hidden><div id="joystick-knob"></div></div>
+  <div id="walk-reticle" hidden aria-hidden="true"></div>
+  <div id="loading" class="loading"><div class="loading-house">5706</div><p>Coming home</p><span>Preparing the house and yard</span></div>
+  <div id="error" class="error" hidden><h2>The 3D view could not start</h2><p id="error-message"></p><button onclick="location.reload()">Try again</button></div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
