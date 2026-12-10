@@ -7,8 +7,11 @@
     "floorplan.js": "a5879cbe13faa44521177a4f37f294d11ede599c2d01b0437073921f2f6317ec",
     "interior.js": "29ab6465fbabb90b31c8cad219ee407fe3c864b6ea870bf201d5f8a2d325b225",
     "vehicles.js": "4e52506d16144fc6ff027caa198fe15aef159cd5ad226b91d8ed67fcb31e2b4f",
-    "period-cars.js": "acf7d6ee9657c809b380e3e066a6af88b85a82806965cad5e3d1c678a860d658",
-    "army-jeep.js": "2dfc618a0d05cf095cb89454153e52df14e69f4d922d718418636d3ca82537b2",
+    "period-cars.js": "af9666fadae49d58e1128425fc35c3d430a0ee54d604858313a9bdde59fe9d8c",
+    "vehicle-kit.js": "d633f95a63425ffdf8df3d5a3b9f81e64cd5cff688ce48d1f45c2e1989528471",
+    "mustang-ii.js": "982fdf24bed21d646041c994e04b92ab6ea5863ecc1c930248973817f79ba0ee",
+    "volvo-240.js": "6bf18b2ae7b0b4eb7abe2f7614bffe3e5f151bbe861d755573b80317c3288e7f",
+    "army-jeep.js": "c7c9c680765b1750f78211dffd406b63d5623a9af281e1808207a9e3cec0eace",
     "furnishings.js": "5142fe66f86663d2ae5e615467f14998bedc03c6901ee83c695eef8ad61d4168",
     "furnishing-kit.js": "edc04acd37e94c8b5eaeed28b93e7be51f1aa0cbecbd86b15f1313fadb355c5f",
     "bathroom-fixtures.js": "5509611e33632240cffb963c0eed8b12e16f9bffd60a14010aabedd5358c7635",
@@ -21,27 +24,51 @@
   "note": "Actual exported project geometry and procedural texture maps. Lighting and tone mapping are an offline approximation of the interactive renderer.",
   "renders": [
     {
-      "view": "backyard",
-      "path": "/workspace/sites/mcknight-childhood-home/dist/previews/backyard.webp",
-      "seconds": 33.64,
-      "bytes": 397466,
-      "sceneMode": "exterior",
+      "view": "mustang-detail",
+      "path": "/workspace/sites/mcknight-childhood-home/dist/previews/mustang-detail.webp",
+      "seconds": 25.65,
+      "bytes": 287544,
+      "sceneMode": "vehicle-details",
       "includeLabels": false
     },
     {
-      "view": "interior",
-      "path": "/workspace/sites/mcknight-childhood-home/dist/previews/interior.webp",
-      "seconds": 35.23,
-      "bytes": 442320,
-      "sceneMode": "interior-cutaway",
+      "view": "mustang-rear",
+      "path": "/workspace/sites/mcknight-childhood-home/dist/previews/mustang-rear.webp",
+      "seconds": 28.81,
+      "bytes": 315868,
+      "sceneMode": "vehicle-details",
       "includeLabels": false
     },
     {
-      "view": "rooms",
-      "path": "/workspace/sites/mcknight-childhood-home/dist/previews/rooms.webp",
-      "seconds": 35.69,
-      "bytes": 441476,
-      "sceneMode": "interior-cutaway",
+      "view": "volvo-detail",
+      "path": "/workspace/sites/mcknight-childhood-home/dist/previews/volvo-detail.webp",
+      "seconds": 22.79,
+      "bytes": 284636,
+      "sceneMode": "vehicle-details",
+      "includeLabels": false
+    },
+    {
+      "view": "volvo-rear",
+      "path": "/workspace/sites/mcknight-childhood-home/dist/previews/volvo-rear.webp",
+      "seconds": 27.25,
+      "bytes": 342558,
+      "sceneMode": "vehicle-details",
+      "includeLabels": false
+    },
+    {
+      "view": "jeep-detail",
+      "path": "/workspace/sites/mcknight-childhood-home/dist/previews/jeep-detail.webp",
+      "seconds": 26.12,
+      "bytes": 252098,
+      "sceneMode": "vehicle-details",
+      "includeLabels": false
+    },
+    {
+      "view": "jeep-rear",
+      "path": "/workspace/sites/mcknight-childhood-home/dist/previews/jeep-rear.webp",
+      "seconds": 26.21,
+      "bytes": 308920,
+      "sceneMode": "vehicle-details",
       "includeLabels": false
     }
   ]

@@ -19,6 +19,7 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const arg=(flag,fallback)=>{const i=process.argv.indexOf(flag);return i<0?fallback:process.argv[i+1];};
 const output=path.resolve(arg('--output','/tmp/mcknight-preview/scene.json'));
 const interiorView=process.argv.includes('--interior');
+const vehiclesOnly=process.argv.includes('--vehicles-only');
 const includeLabels=process.argv.includes('--labels');
 const texturesDir=path.join(path.dirname(output),'textures');
 await fs.mkdir(texturesDir,{recursive:true});
@@ -42,14 +43,24 @@ if(interiorView){
 // Floating labels help interactive review; clean model renders omit them unless
 // requested. The separate generated floor plan provides annotated dimensions.
 interior.labelsGroup.visible=interiorView&&includeLabels;
-group.add(house.group,grounds.group,interior.group,vehicles.group,furnishings.group,backyard.group);group.updateMatrixWorld(true);
+if(vehiclesOnly){
+  // Product-style detail views use the unchanged authored car geometry and
+  // placements with a plain floor, so house walls cannot obscure the side view.
+  group.add(vehicles.group);
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(120,100),new THREE.MeshStandardMaterial({color:0xb9b7aa,roughness:.88}));
+  floor.name='Neutral vehicle review floor';floor.rotation.x=-Math.PI/2;floor.position.set(0,0,0);floor.receiveShadow=true;group.add(floor);
+  // The Volvo's driveway is 171 mm above the street in the real scene.
+  const plinth=new THREE.Mesh(new THREE.BoxGeometry(6,.171,8),new THREE.MeshStandardMaterial({color:0xb9b7aa,roughness:.88}));
+  plinth.name='Driveway-height vehicle review floor';plinth.position.set(-10.065,.171/2,-6.25);plinth.receiveShadow=true;group.add(plinth);
+}else group.add(house.group,grounds.group,interior.group,vehicles.group,furnishings.group,backyard.group);
+group.updateMatrixWorld(true);
 const payload={
   format:'three-mesh-preview-v1',
   description:'Exact current house, grounds, interior, and family-vehicle geometry, transforms, UVs, instance colors, and original procedural textures. Three Y-up converted to Blender Z-up at import.',
-  sceneMode:interiorView?'interior-cutaway':'exterior',includeLabels,
+  sceneMode:vehiclesOnly?'vehicle-details':interiorView?'interior-cutaway':'exterior',includeLabels,
   calibration,site,floorPlan,furnishings:furnishings.items,backyard:backyard.items,materials:[],meshes:[],lines:[],sourceHashes:{},
 };
-for(const name of ['site.js','house.js','grounds.js','materials.js','floorplan.js','interior.js','vehicles.js','period-cars.js','army-jeep.js','furnishings.js','furnishing-kit.js','bathroom-fixtures.js','kitchen-utility.js','tables-storage.js','remembered-interior.js','backyard-memories.js']) {
+for(const name of ['site.js','house.js','grounds.js','materials.js','floorplan.js','interior.js','vehicles.js','period-cars.js','vehicle-kit.js','mustang-ii.js','volvo-240.js','army-jeep.js','furnishings.js','furnishing-kit.js','bathroom-fixtures.js','kitchen-utility.js','tables-storage.js','remembered-interior.js','backyard-memories.js']) {
   const data=await fs.readFile(path.join(root,'dist/js',name));payload.sourceHashes[name]=createHash('sha256').update(data).digest('hex');
 }
 const materialIds=new Map(),textureIds=new Map();

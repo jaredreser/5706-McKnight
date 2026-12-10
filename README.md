@@ -16,6 +16,10 @@ Three period vehicles start parked at the house: a tan 1977 Mustang II at the fr
 
 The Mustang coupe and Volvo sedan body styles are working interpretations pending Jared's confirmation. The curb placements leave the front walk and driveway entrance clear, and the Volvo leaves a walking route along the house side of the driveway.
 
+The latest vehicle pass refines the silhouettes and period details. The Mustang has a crowned hardtop, filled rear sail panels, sculpted hood, recessed round headlights, tapered grille and running-pony emblems. The Volvo has U.S.-style paired rectangular headlights, the diagonal grille badge, black mirrors, four-door glazing and period wheel covers. The Jeep has real grille openings, more convincing canvas seats and instruments, windshield hardware, pioneer tools, and a detailed spare and jerry can. These details are authored geometry and small original textures, with no external model downloads required at runtime.
+
+[Mustang detail](dist/previews/mustang-detail.webp) · [Volvo detail](dist/previews/volvo-detail.webp) · [Jeep detail](dist/previews/jeep-detail.webp) · [Rear views and reference notes](docs/VEHICLES.md)
+
 Jared's correction replaces the family room's inferred exterior door with a large window. The utility room now has an exterior door, provisionally placed on its driveway-facing wall. The room diagram and walkthrough share the updated opening configuration.
 
 ### Interior furnishings
@@ -103,7 +107,10 @@ node scripts/verify_app_dom.mjs
 | `dist/js/vehicles.js` | Starting placements and mutable vehicle collision bounds |
 | `dist/js/driving.js` | Vehicle movement, collision, safe entry/exit, and chase-camera placement |
 | `dist/js/game-input.js` | Shared keyboard/touch intent and forward tap-then-hold boost |
-| `dist/js/period-cars.js` | Original Mustang II and Volvo 240 geometry |
+| `dist/js/period-cars.js` | Stable entry points for the two period car models |
+| `dist/js/vehicle-kit.js` | Shared car materials, wheels, lettering, and geometry batching |
+| `dist/js/mustang-ii.js` | Detailed Mustang II bodywork, cabin, lights, trim, and emblems |
+| `dist/js/volvo-240.js` | Detailed Volvo 240 bodywork, glazing, lights, trim, and badges |
 | `dist/js/army-jeep.js` | Original WWII-style Jeep and decorative gun geometry |
 | `dist/js/grounds.js` | Pavement, yards, fences, low shrubs, and sapling |
 | `dist/js/materials.js` | Original procedural surface textures |
@@ -123,7 +130,7 @@ All 16 deterministic driving checks pass, including all three cars, right/left a
 
 Model renders provide visual checks of the same scene geometry. The available cloud preview environment has reported `GL_VENDOR = Disabled` and `GL_RENDERER = Disabled`, so live WebGL rendering and mobile performance remain unverified there. Deterministic behavior checks, DOM event checks and offline model renders are used for this pass. The furnished room drawing can be viewed without WebGL.
 
-Regenerate the room drawing with `node scripts/create_floorplan.mjs` and the furnished drawing and inventory with `node scripts/create_furnishing_plan.mjs`. To render the actual interior offline, run `node scripts/export_preview_scene.mjs --interior --output /tmp/mcknight-interior-preview/scene.json`, then the Blender script with `--views interior,rooms`. For the backyard, export without `--interior` and render with `--views backyard`. These previews use the project's authored mesh data.
+Regenerate the room drawing with `node scripts/create_floorplan.mjs` and the furnished drawing and inventory with `node scripts/create_furnishing_plan.mjs`. To render the actual interior offline, run `node scripts/export_preview_scene.mjs --interior --output /tmp/mcknight-interior-preview/scene.json`, then the Blender script with `--views interior,rooms`. For the backyard, export without `--interior` and render with `--views backyard`. For vehicle close-ups, export with `--vehicles-only` and render `--views mustang-detail,mustang-rear,volvo-detail,volvo-rear,jeep-detail,jeep-rear`. These previews use the project's authored mesh data.
 
 ## Next passes
 
