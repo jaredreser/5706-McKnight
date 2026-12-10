@@ -82,7 +82,7 @@ for(const match of html.matchAll(/<([a-z-]+)[^>]*?\bid="([^"]+)"[^>]*>/g)){
 const views=[...html.matchAll(/<button[^>]+data-view="([^"]+)"[^>]*>/g)].map(match=>{
   const element=new ElementMock('button');element.dataset.view=match[1];return element;
 });
-elements.set('#compass svg',new ElementMock('svg'));
+elements.set('#scale-bar div',new ElementMock('div'));
 globalThis.Element=ElementMock;
 globalThis.document={
   activeElement:null,body:new ElementMock('body'),documentElement:new ElementMock('html'),hidden:false,events:{},
@@ -123,8 +123,11 @@ try{
   const spawn=()=>model.chooseView('walk',[1.35,8.8]);
 
   tick(2);const start=player();
+  const compassDirection=document.querySelector('#compass-direction'),compassBearing=document.querySelector('#compass-bearing');
+  assert.equal(compassDirection.textContent,'N');assert.equal(compassBearing.textContent,'000°');
   key('ArrowRight');tick(10);key('ArrowRight',false);
   const turned=player();near(turned.x,start.x);near(turned.z,start.z);assert(turned.yaw<0,'Right turns clockwise without strafing');
+  assert(parseInt(compassBearing.textContent)>0&&parseInt(compassBearing.textContent)<45,'Turning right from north increases the clockwise compass bearing');
   key('ArrowUp');tick(10);key('ArrowUp',false);
   assert(model.player.x>start.x&&model.player.z<start.z,'Forward follows the turned heading');
 
@@ -143,6 +146,7 @@ try{
     assert.fail(`No reachable entry point for ${id}`);
   }
   approachCar('mustang');key('Space');tick(2);assert.equal(model.driving.active?.vehicle.id,'mustang');
+  assert.equal(compassDirection.textContent,'W');assert.equal(compassBearing.textContent,'270°','The west-facing parked Mustang and chase camera agree');
   key('Space',true,true);tick(2);assert.equal(model.driving.active?.vehicle.id,'mustang','Held Space repeat must not exit');key('Space',false);
   const car=model.driving.active.vehicle,startYaw=car.group.rotation.y;
   key('ArrowUp');key('ArrowRight');tick(45);key('ArrowRight',false);key('ArrowUp',false);
@@ -166,7 +170,8 @@ try{
   // Explicit room navigation must leave the paused car parked, then move the
   // visitor on foot. It is different from returning to Walk to resume driving.
   const parkedCar=approachCar('mustang');key('Space');key('Space',false);tick(2);
-  model.chooseView('rooms');assert(model.driving.active);assert.equal(model.driving.active.speed,0);
+  model.chooseView('rooms');tick(1);assert(model.driving.active);assert.equal(model.driving.active.speed,0);
+  assert.equal(compassDirection.textContent,'N');assert.equal(compassBearing.textContent,'000°','Orthographic room view remains north-up');
   const parkedPosition=parkedCar.group.position.clone();document.querySelector('#enter-room').fire('click');tick(2);
   assert.equal(model.driving.active,null);assert.equal(model.view,'walk');assert.equal(document.body.dataset.mode,'walk');
   assert.equal(parkedCar.group.userData.parked,true);assert(parkedCar.group.position.equals(parkedPosition));
@@ -194,8 +199,12 @@ try{
   }
   assert(reachablePrompts.includes('family-tv-power')&&reachablePrompts.includes('office-computer-power'));
   model.chooseView('walk',[-1.58,-12.15]);assert.equal(document.querySelector('#interact').disabled,true,'Cannot operate the TV through the rear window');
+  model.chooseView('front');tick(2);assert.equal(compassBearing.textContent,'000°','Front viewpoint looks north toward the house');
+  model.chooseView('yard');tick(2);assert.equal(compassDirection.textContent,'S');
+  assert(parseInt(compassBearing.textContent)>135&&parseInt(compassBearing.textContent)<225,'Backyard viewpoint looks south toward the house');
+  assert(document.querySelector('#compass').getAttribute('aria-label').includes('south'),'Compass direction is accessible');
 
-  console.log(JSON.stringify({passed:true,scope:'Actual app event/state integration with mocked DOM and renderer, not a WebGL or browser-layout test',checks:['startup','turn rather than strafe','forward heading','tap then hold 2x','Space enter and safe exit','no repeated Space activation','car acceleration and right steering','pause/resume across views','keyboard boost focus and ARIA','touch cancellation','room navigation releases paused car','reachable TV and computer Space prompts','window blocks interaction'],reachablePrompts},null,2));
+  console.log(JSON.stringify({passed:true,scope:'Actual app event/state integration with mocked DOM and renderer, not a WebGL or browser-layout test',checks:['startup','turn rather than strafe','forward heading','tap then hold 2x','Space enter and safe exit','no repeated Space activation','car acceleration and right steering','pause/resume across views','keyboard boost focus and ARIA','touch cancellation','room navigation releases paused car','reachable TV and computer Space prompts','window blocks interaction','Galleria compass across walking, driving, plans and orbit views'],reachablePrompts},null,2));
 }finally{
   await fs.rm(temp,{recursive:true,force:true});
 }

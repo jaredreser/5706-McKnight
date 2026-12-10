@@ -10,8 +10,11 @@ import {buildFurnishings,findRoomWalkPoint,furnishingRoomSummaries} from './furn
 import {buildBackyardMemories} from './backyard-memories.js';
 import {createDrivingController} from './driving.js';
 import {createGameInput} from './game-input.js';
+import {createCompass} from './compass.js';
 
 const $=s=>document.querySelector(s);
+const compass=createCompass({element:$('#compass'),direction:$('#compass-direction'),bearing:$('#compass-bearing')});
+const compassDirection=new THREE.Vector3();
 const world=$('#world');
 const finePointer=matchMedia('(pointer:fine)').matches;
 let renderer;
@@ -301,7 +304,10 @@ function animate(now){
     if(frames%8===0)updatePlayHUD();
   }else if(!isPlan())orbitCamera();
   if(!$('#interaction-message').hidden&&now>messageUntil)$('#interaction-message').hidden=true;
-  const a=isPlan()?0:view==='walk'?(driving.active?.vehicle.group.rotation.y??walkYaw):yaw;$('#compass svg').style.transform=`rotate(${-a*180/Math.PI}deg)`;
+  // A plan is north-up. Other views report the actual viewing direction,
+  // avoiding opposite yaw conventions between walking and a car chase camera.
+  if(isPlan())compass.update(0);
+  else{camera.getWorldDirection(compassDirection);compass.update(Math.atan2(compassDirection.x,-compassDirection.z));}
   if(isPlan())$('#scale-bar div').style.width=`${5*innerHeight/(ortho.top-ortho.bottom)*ortho.zoom}px`;
   renderer.render(scene,camera);frames++;
   if(frames===3){$('#loading').classList.add('done');setTimeout(()=>$('#loading').remove(),800);}

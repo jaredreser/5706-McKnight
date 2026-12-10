@@ -16,7 +16,7 @@ const horizontal=(id,z,x0,x1,openings=[])=>({id,a:[x0,z],b:[x1,z],openings:openi
 const vertical=(id,x,z0,z1,openings=[])=>({id,a:[x,z0],b:[x,z1],openings:openings.map(([id,z,width,kind='door'])=>({id,center:z-z0,width,height:2.04,kind}))});
 
 export const floorPlan={
-  version:4,
+  version:5,
   source:'Jared’s hand-drawn plan, IMG_3787.jpeg and IMG_9940.jpeg',
   status:'First interpretation: room connections follow the sketch; dimensions remain provisional.',
   floorY:h.wallY+.035,
@@ -53,7 +53,10 @@ export const floorPlan={
     vertical('dining-return',-3.4,-6.75,-6.30),
     horizontal('family-living',-6.75,-3.4,.49),
     vertical('living-entry-hall',.49,-6.75,F,[['living-entry',-3.55,1.50,'opening']]),
-    vertical('family-hall',.49,-9.90,-6.75,[['family-entry',-7.6,1.02]]),
+    // Jared confirmed that the space north of the bookcase, beside the TV and
+    // linen closet, is a solid wall. Continue to the courtyard's inner face;
+    // the lower family-room doorway remains the intentional hall connection.
+    vertical('family-hall',.49,B,-6.75,[['family-entry',-7.6,1.02]]),
     vertical('entry-private-divider',2.35,-7.10,F),
     vertical('office-hall',3.55,-8.85,-4.85,[['office-entry',-8.15,.90]]),
     horizontal('child-north',-4.85,2.35,R,[['child-entry',2.95,.90],['child-closet-entry',4.60,1.20]]),
@@ -84,6 +87,7 @@ export const floorPlan={
   reviewNotes:[
     'Room positions and connections follow the sketch; wall lines have been squared inside the existing exterior.',
     'The front living and dining spaces are open to each other; the family room has a dividing wall and a separate hall entry.',
+    'Jared confirmed a solid wall beside the television and linen closet, north of the family-room bookcase. The family/hall partition now meets the courtyard wall, closing the extra 1.40 m northern bypass while retaining the 1.02 m hall doorway and the kitchen opening.',
     'The entry hall and private corridor remain distinct. A wider junction accommodates the fixed rear wing.',
     'The west rear bathroom is interpreted as the hall bath; the east bathroom is entered from the master bedroom.',
     'The two closets between office and child’s room are interpreted as opening into opposite rooms.',

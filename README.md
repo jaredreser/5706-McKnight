@@ -34,7 +34,17 @@ Space or the touch action button switches the TV and computer on and off when ne
 
 ### Backyard memories
 
-The yard now includes the remembered round pool, wooden fort, slide, two swings, tire swing and tree, canvas hammock, cable-car line and suspended seat, corner garden, patio table and chairs, two basketball hoops, and a basketball. The 3.0 m pool diameter and 1.30 m fort platform height are initial interpretations of the sketch, not measured historical dimensions. These are static props for this pass; elevated climbing and swing/cable-car ride physics are not implemented. Trunks and solid equipment block movement, while tree crowns do not form invisible barriers.
+The yard includes the remembered round pool, wooden fort, slide, two swings, tire swing and tree, canvas hammock, corner garden, patio table and chairs, and a basketball. Jared's correction replaces the cable-car seat with a yellow triangular hanging frame and two hand grips. Its cable reaches a tree whose trunk stands beyond the east fence in the neighbor's yard. The small basketball goal is a low plastic toy facing the street; the large goal is fixed to the center of the garage and also faces the street. Small red glass fragments lie behind the garage, inside the rear fence.
+
+The 3.0 m pool diameter, 1.30 m fort platform height, toy-hoop dimensions and exact accessory designs are initial interpretations, not measured historical dimensions. These are static props for this pass; elevated climbing and swing/cable-car ride physics are not implemented. Trunks and solid equipment block movement, while tree crowns do not form invisible barriers.
+
+### Open garage
+
+Both garage doors are raised on overhead tracks. The garage now has a hollow interior and passable bays, with the tricycle at the back left, a compact table saw and workbench along the rear, two bicycles by the east wall, and a broom, rake and mop toward the front of that wall. A vise, pegboard, toolbox and small bench tools give the work area detail. Exact equipment models and colors are interpretations of the drawing's labels. The family vehicles keep their existing outdoor parking positions.
+
+The garage preserves its calibrated exterior and roof. Interior objects have collision bounds, while both bay entrances and the central aisle remain accessible. [Garage notes](docs/GARAGE.md) record the placement decisions. The extra northern opening beside the family TV, bookcase and linen closet is now closed by a continuous wall; the intended family-room entry and kitchen passage remain.
+
+[Open garage](dist/previews/garage-open.webp) · [Garage contents with roof hidden](dist/previews/garage-cutaway.webp) · [Yellow cable handle](dist/previews/cable-car.webp)
 
 ### Explore
 
@@ -47,6 +57,7 @@ The yard now includes the remembered round pool, wooden fort, slide, two swings,
 - **Double speed:** quickly tap forward, release, then press and hold forward again. The second held press enables 2× walking speed or boosted driving speed until released. Touch also has a hold-to-boost **2×** button. Shift remains an optional keyboard shortcut.
 - **Space / Interact:** enter a nearby car, safely exit a car, or switch the television/computer on and off. The action label changes with context.
 - **Driving:** Up/W accelerates, Down/S brakes then reverses, and Left/Right or A/D steers. A chase camera follows. Cars coast when released and stop against the house, fences, other cars, pool and equipment. A normal 6 m/s speed cap and 12 m/s boost suit the small site; these are arcade controls, not a simulation of each vehicle's real performance.
+- **Compass:** the Galleria-style green readout shows facing direction and degrees clockwise from north. It follows the viewing camera while walking, driving and orbiting; room plans remain north-up.
 - **Changing views:** pauses the car in its current position. Returning to Walk resumes that car. Choosing **Enter this room** parks the car and moves the visitor to clear floor inside the selected room. Losing focus or hiding the browser tab clears held controls and stops the car.
 - **Walk inside:** starts in the entrance hall. The front and utility exterior doors open in walking mode; interior doorways remain open during this room-layout pass.
 - **Dimensions:** show approximate metric dimensions and selected imperial equivalents.
@@ -95,6 +106,7 @@ node scripts/verify_app_dom.mjs
 | --- | --- |
 | `dist/js/site.js` | Uniform calibration, traced plan geometry, dimensions, and ground heights |
 | `dist/js/house.js` | House, connected roofs, porch, windows, doors, and garage |
+| `dist/js/garage-contents.js` | Workbench, saw, bicycles, tricycle, broom, rake, mop, and garage object collisions |
 | `dist/js/floorplan.js` | Editable room polygons, shared partitions, openings, and interpretation notes |
 | `dist/js/interior.js` | Floors, wall segments, doorway headers, ceilings, labels, and collision geometry |
 | `dist/js/furnishings.js` | Assembled furnishings, comparison visibility, and clear room-entry positions |
@@ -107,6 +119,7 @@ node scripts/verify_app_dom.mjs
 | `dist/js/vehicles.js` | Starting placements and mutable vehicle collision bounds |
 | `dist/js/driving.js` | Vehicle movement, collision, safe entry/exit, and chase-camera placement |
 | `dist/js/game-input.js` | Shared keyboard/touch intent and forward tap-then-hold boost |
+| `dist/js/compass.js` | Galleria-style cardinal direction and clockwise degree readout |
 | `dist/js/period-cars.js` | Stable entry points for the two period car models |
 | `dist/js/vehicle-kit.js` | Shared car materials, wheels, lettering, and geometry batching |
 | `dist/js/mustang-ii.js` | Detailed Mustang II bodywork, cabin, lights, trim, and emblems |
@@ -124,13 +137,15 @@ The supplied photographs remain reference material. The scene's geometry and tex
 
 ## Verification
 
-All 21 geometry checks pass. They cover the original exterior invariants, room floors and doorways, the corrected family-window/utility-door arrangement, starting vehicles, furnishing bounds, power-interaction state, backyard placement, and visibility/collision agreement. A 5 cm navigation grid using the actual collision boxes and a 22 cm avatar radius reaches clear entry positions in all 17 rooms, closets, and halls, plus an approach to all 53 solid interior furnishings. There are 61 interior assemblies and 17 backyard objects. Passage widths include the partition thickness.
+The geometry checks cover the original exterior invariants, room floors and doorways, the corrected family-window/utility-door arrangement, starting vehicles, furnishing bounds, power-interaction state, backyard placement, and visibility/collision agreement. They also verify the closed family-room bypass, street-facing hoops, the neighbor-yard tree exception, and walkable open garage bays with approaches to their contents. A 5 cm navigation grid using the actual collision boxes and a 22 cm avatar radius reaches clear entry positions in all 17 rooms, closets, and halls, plus an approach to all 53 solid interior furnishings. There are 61 interior assemblies, 18 backyard objects, and six garage assemblies. Passage widths include the partition thickness.
 
-All 16 deterministic driving checks pass, including all three cars, right/left and reverse steering, braking, boost limits, rotated collision, thin-wall tunneling, moving shared bounds, entry through walls, safe rotated exits, blocked exits, world bounds, pause/release, the Volvo driving out of the actual driveway, and the Jeep stopping at the pool. Eight input checks cover turning intent, keyboard aliases and autorepeat, tap timing, touch boost, release and blur resets, and one Space action per press. The app integration harness executes the actual app logic with minimal DOM and renderer mocks; it checks initialization, keyboard/touch event wiring, interaction reachability, pause/room navigation, and the speed button's keyboard focus behavior. It does not establish browser layout or graphics rendering.
+The 17 deterministic driving checks include all three cars, right/left and reverse steering, braking, boost limits, rotated collision, thin-wall tunneling, moving shared bounds, entry through walls, safe rotated exits, blocked exits, world bounds, pause/release, the Volvo driving out of the actual driveway and entering both open garage bays, and the Jeep stopping at the pool. Eight input checks cover turning intent, keyboard aliases and autorepeat, tap timing, touch boost, release and blur resets, and one Space action per press. The app integration harness executes the actual app logic with minimal DOM and renderer mocks; it checks initialization, keyboard/touch event wiring, interaction reachability, pause/room navigation, the speed button's keyboard focus behavior, and compass direction across camera modes. It does not establish browser layout or graphics rendering.
 
 Model renders provide visual checks of the same scene geometry. The available cloud preview environment has reported `GL_VENDOR = Disabled` and `GL_RENDERER = Disabled`, so live WebGL rendering and mobile performance remain unverified there. Deterministic behavior checks, DOM event checks and offline model renders are used for this pass. The furnished room drawing can be viewed without WebGL.
 
 Regenerate the room drawing with `node scripts/create_floorplan.mjs` and the furnished drawing and inventory with `node scripts/create_furnishing_plan.mjs`. To render the actual interior offline, run `node scripts/export_preview_scene.mjs --interior --output /tmp/mcknight-interior-preview/scene.json`, then the Blender script with `--views interior,rooms`. For the backyard, export without `--interior` and render with `--views backyard`. For vehicle close-ups, export with `--vehicles-only` and render `--views mustang-detail,mustang-rear,volvo-detail,volvo-rear,jeep-detail,jeep-rear`. These previews use the project's authored mesh data.
+
+Garage review views are `garage-open` and `garage-interior` on the normal scene, or `garage-cutaway` with an export using `--garage` to remove only the garage roof and ceiling for inspection.
 
 ## Next passes
 

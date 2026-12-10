@@ -72,6 +72,7 @@ Jared clarified that the family room had no outside door. Its courtyard wall now
 
 - Room positions and connections follow the sketch; wall lines have been squared inside the existing exterior.
 - The front living and dining spaces are open to each other; the family room has a dividing wall and a separate hall entry.
+- Jared confirmed a solid wall beside the television and linen closet, north of the family-room bookcase. The family/hall partition now meets the courtyard wall, closing the extra 1.40 m northern bypass while retaining the 1.02 m hall doorway and the kitchen opening.
 - The entry hall and private corridor remain distinct. A wider junction accommodates the fixed rear wing.
 - The west rear bathroom is interpreted as the hall bath; the east bathroom is entered from the master bedroom.
 - The two closets between office and child’s room are interpreted as opening into opposite rooms.

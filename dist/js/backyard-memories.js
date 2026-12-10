@@ -32,6 +32,10 @@ export function buildBackyardMemories(THREE,site){
     orange:kit.material('Backyard orange basketball',0xb36e37,{roughness:1}),
     backboard:kit.material('Backyard pale backboard',0xe2e0cd,{roughness:.85}),
     rim:kit.material('Backyard red basketball rim',0x9f4834,{roughness:.6,metalness:.4}),
+    yellow:kit.material('Cable car yellow molded body',0xf4c526,{roughness:.43}),
+    toyBlue:kit.material('Toy basketball hoop blue plastic',0x418eb3,{roughness:.56}),
+    toyRed:kit.material('Toy basketball hoop red plastic',0xd4543e,{roughness:.51}),
+    redGlass:[0xbb242d,0x8b1524,0xe13c36].map((color,i)=>kit.material(`Broken ruby glass ${i}`,color,{roughness:.18,metalness:.06,transparent:true,opacity:.75,depthWrite:false,side:THREE.DoubleSide})),
   };
   let seed=57061984;
   const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
@@ -94,8 +98,8 @@ export function buildBackyardMemories(THREE,site){
     collision('backyard-pool','Pool east curve',2.8,-26.35,.55,1.7,0,.48);
   }
 
-  function backyardTree(id,name,x,z,height,spread){
-    const tree=makeItem(id,name,x,z,spread*2.15,spread*2.15,height,{symbol:'tree',notes:'Backyard tree location follows the memory drawing; species, age and crown shape are provisional. Only its trunk blocks movement.'});
+  function backyardTree(id,name,x,z,height,spread,extra={}){
+    const tree=makeItem(id,name,x,z,spread*2.15,spread*2.15,height,{symbol:'tree',notes:'Backyard tree location follows the memory drawing; species, age and crown shape are provisional. Only its trunk blocks movement.',...extra});
     const trunkHeight=height*.58;
     cylinder(tree,'Tapered backyard trunk',.095,.18,trunkHeight,0,trunkHeight/2,0,materials.bark,11);
     for(let i=0;i<7;i++){
@@ -122,7 +126,11 @@ export function buildBackyardMemories(THREE,site){
     return tree;
   }
   const tireTree=backyardTree('backyard-tire-tree','Tree beside the tire swing',-.8,-19.65,5.2,1.9);
-  backyardTree('backyard-cable-tree','Tree beside the cable car',7.35,-25.35,5.7,1.65);
+  const cableTreeX=site.lot.x1+1.31,cableTreeZ=-25.35;
+  backyardTree('backyard-cable-tree','Cable support tree in the east neighbor’s yard',cableTreeX,cableTreeZ,5.7,1.65,{
+    spatialScope:'east-neighbor',confirmedPlacement:true,
+    notes:'Jared confirmed that the east cable-support tree stood in the neighbor’s yard. Its trunk is now 1.31 m beyond the east fence; species, crown and exact offset are provisional.'
+  });
   // A low horizontal limb gives the tire a believable attachment.
   rod(tireTree,'Tire-swing support limb',[0,2.6,0],[1.65,2.85,.12],.085,materials.bark,.04,9);
   {
@@ -233,19 +241,44 @@ export function buildBackyardMemories(THREE,site){
     }
   }
 
-  // The remembered cable car is displayed as a light cable, trolley and seat.
-  // It intentionally has no transport or zipline physics in this geometry pass.
+  // Jared's cable car was a yellow triangle with two hand grips. The trolley
+  // hangs directly from the cable, and there is no seat underneath the rider.
   {
-    const x0=-.8,z0=-19.65,x1=7.35,z1=-25.35;
-    const p=makeItem('backyard-cable-car','Cable car line and hanging seat',(x0+x1)/2,(z0+z1)/2,8.35,5.9,3.12,{symbol:'cable',notes:'Static interpretation of the cable-car line between the two remembered backyard trees. Exact route, height and seat shape unconfirmed.'});
+    const x0=-.8,z0=-19.65,x1=cableTreeX,z1=cableTreeZ;
+    const p=makeItem('backyard-cable-car','Yellow triangular cable car and two handles',(x0+x1)/2,(z0+z1)/2,x1-x0+.1,5.9,3.12,{
+      symbol:'cable',spatialScope:'cable-to-east-neighbor',confirmedPlacement:true,
+      notes:'Jared confirmed a yellow triangular hanging handhold with two handles and no seat. The cable now reaches the support tree beyond the east fence. Cable height, trolley details and handle dimensions are provisional; the prop is static.'
+    });
     const a=[x0-p.position.x,2.80,z0-p.position.z],b=[x1-p.position.x,3.02,z1-p.position.z];
     const mid=[(a[0]+b[0])/2,2.63,(a[2]+b[2])/2];
-    curveRod(p,'Suspended cable',[a,mid,b],.010,materials.darkmetal,48);
-    const t=.68,tx=a[0]+(b[0]-a[0])*t,tz=a[2]+(b[2]-a[2])*t,ty=2.66;
-    const trolley=torus(p,'Cable trolley wheel',.058,.017,tx,ty+.045,tz,materials.metal,false,16);trolley.rotation.y=.96;
-    rod(p,'Cable seat hanging rope',[tx,ty-.01,tz],[tx,ty-.78,tz],.012,materials.rope,.012,6);
-    box(p,'Cable car wooden seat',.32,.055,.22,tx,ty-.80,tz,materials.endgrain);
-    const handle=rod(p,'Cable car handhold',[tx-.18,ty-.39,tz],[tx+.18,ty-.39,tz],.017,materials.darkwood,.017,8);handle.rotation.y=.61;
+    const cableCurve=new THREE.CatmullRomCurve3([v(a),v(mid),v(b)]);
+    kit.mesh(p,'Cable reaching the neighbor’s tree',new THREE.TubeGeometry(cableCurve,56,.010,6,false),materials.darkmetal);
+    // Sample the same actual curve for the trolley to keep its wheel on the wire.
+    const trolleyAt=cableCurve.getPoint(.66),tangent=cableCurve.getTangent(.66).normalize();
+    const side=new THREE.Vector3(-tangent.z,0,tangent.x).normalize();
+    const frame=new THREE.Group();frame.name='Yellow triangular hanging handhold';frame.position.copy(trolleyAt);
+    frame.rotation.y=Math.atan2(side.z*-1,side.x);p.add(frame);
+    const wheel=torus(frame,'Cable trolley flanged wheel',.052,.015,0,.043,0,materials.metal,false,20);wheel.rotation.y=Math.PI/2;
+    for(const s of [-1,1]){
+      box(frame,'Yellow trolley side plate',.015,.154,.145,s*.035,-.012,0,materials.yellow);
+      const axle=cylinder(frame,'Trolley axle cap',.018,.018,.015,s*.046,.041,0,materials.darkmetal,12);axle.rotation.z=Math.PI/2;
+      rod(frame,'Trolley lower cheek',[s*.035,-.065,0],[s*.015,-.17,0],.015,materials.yellow,.015,8);
+    }
+    rod(frame,'Short yellow hanging link',[0,-.13,0],[0,-.31,0],.022,materials.yellow,.022,10);
+    const top=[0,-.30,0],left=[-.185,-.61,0],right=[.185,-.61,0];
+    for(const [start,end] of [[top,left],[left,right],[right,top]])rod(frame,'Yellow triangular handhold frame',start,end,.031,materials.yellow,.031,10);
+    for(const s of [-1,1]){
+      rod(frame,'Yellow hand grip',[s*.17,-.61,0],[s*.34,-.61,0],.043,materials.yellow,.043,12);
+      const stop=cylinder(frame,'Rounded yellow hand grip end stop',.047,.047,.019,s*.345,-.61,0,materials.yellow,12);stop.rotation.z=Math.PI/2;
+      for(let j=0;j<5;j++){
+        const grip=torus(frame,'Molded hand grip ridge',.043,.0025,s*(.21+j*.024),-.61,0,materials.yellow,false,16);grip.rotation.y=Math.PI/2;
+      }
+    }
+    // Straps wrap the supporting trunks at the cable's two attachment heights.
+    for(const endpoint of [a,b]){
+      torus(p,'Cable anchor strap around tree',.132,.012,endpoint[0],endpoint[1],endpoint[2],materials.darkmetal,true,24);
+      rod(p,'Cable anchor eye',[endpoint[0],endpoint[1],endpoint[2]],[endpoint[0]-.12,endpoint[1],endpoint[2]],.016,materials.metal,.016,8);
+    }
   }
 
   {
@@ -291,32 +324,82 @@ export function buildBackyardMemories(THREE,site){
     }
   }
 
-  function hoop(id,name,x,z,rimHeight,scale){
-    // Posts sit west of the paving, and the rims face into the apron. Nothing
-    // stands on the main driveway centreline or blocks either garage doorway.
-    const p=makeItem(id,name,x,z,.90*scale,1.25*scale,rimHeight+.57*scale,{symbol:'hoop',notes:'Hoop stands at the west driveway edge, matching the sketch. Height and mounting are inferred.'});
-    cylinder(p,'Basketball hoop post',.038*scale,.049*scale,rimHeight+.36*scale,-.21*scale,(rimHeight+.36*scale)/2,0,materials.darkmetal,9);
-    rod(p,'Backboard metal support',[-.21*scale,rimHeight+.3*scale,0],[.16*scale,rimHeight+.3*scale,0],.03*scale,materials.darkmetal);
-    box(p,'Basketball backboard',.045*scale,.73*scale,1.18*scale,.15*scale,rimHeight+.25*scale,0,materials.backboard);
-    // Painted target rectangle on the east-facing board.
-    for(const zz of [-.22,.22])box(p,'Backboard target stripe',.009*scale,.28*scale,.016*scale,.176*scale,rimHeight+.22*scale,zz*scale,materials.rim);
-    for(const yy of [rimHeight+.08*scale,rimHeight+.36*scale])box(p,'Backboard target stripe',.009*scale,.016*scale,.46*scale,.176*scale,yy,0,materials.rim);
-    rod(p,'Basketball rim mount',[.17*scale,rimHeight,0],[.29*scale,rimHeight,0],.022*scale,materials.rim);
-    torus(p,'Basketball hoop rim',.225*scale,.014*scale,.49*scale,rimHeight,0,materials.rim,true,32);
+  function hoop(id,name,x,z,rimHeight,scale,{toy=false}={}){
+    // Both boards lie in the X/Y plane; their target and rim project toward +Z,
+    // which is the street in the aerial-calibrated property coordinate system.
+    const p=makeItem(id,name,x,z,1.20*scale,.9*scale,rimHeight+.63*scale,{
+      symbol:'hoop',confirmedPlacement:true,spatialScope:toy?'lot':'garage-mounted',facing:'south-to-street',
+      notes:toy?'Jared confirmed a small toy basketball hoop facing the street. A low plastic base, post, 0.48 m board and 0.92 m rim are provisional size and color interpretations.':'Jared confirmed the large hoop was fixed to the center of the garage, facing the street. Metal brackets connect it to the front-center pier/header; the two door bays remain open beneath it. Board dimensions and rim height are provisional.'
+    });
+    const faceMaterial=toy?materials.toyRed:materials.rim;
+    const rimRadius=.225*scale,boardY=rimHeight+.25*scale,boardZ=0;
+    if(toy){
+      // A little molded toy, not a scaled-down regulation steel goal.
+      const base=box(p,'Toy hoop low plastic base',.47,.075,.43,0,.042,-.105,materials.toyBlue);
+      cylinder(p,'Toy hoop rounded base cap',.17,.20,.035,0,.095,-.10,materials.toyBlue,24);
+      cylinder(p,'Toy hoop plastic upright',.023,.037,rimHeight+.15*scale,0,(rimHeight+.15*scale)/2,-.13,materials.toyRed,12);
+      rod(p,'Toy backboard support',[0,rimHeight+.14*scale,-.13],[0,boardY,-.018],.025,materials.toyRed,.025,9);
+      collision(id,'Toy hoop low plastic base',x,z-.105,.47,.43,0,.115);
+      collision(id,'Toy basketball upright',x,z-.13,.09,.09,.10,rimHeight+.15*scale);
+      base.userData.toy=true;
+    }else{
+      // The roof is not moved. A compact bracket rises from the existing center
+      // pier/header just in front of the eave, clear of both open door portals.
+      const garage=site.garage,wallFront=garage.z1-garage.wallInset;
+      const pierZ=wallFront+.06-z,attachY=2.55-floorY;
+      for(const xx of [-.10,.10]){
+        box(p,'Garage hoop mounting plate',.09,.20,.024,xx,attachY,pierZ,materials.darkmetal);
+        rod(p,'Garage-mounted vertical hoop bracket',[xx,attachY-.05,pierZ],[xx,boardY+.22*scale,-.065],.028,materials.darkmetal,.028,10);
+        rod(p,'Garage hoop diagonal brace',[xx,attachY,pierZ],[xx,boardY-.15*scale,-.065],.025,materials.darkmetal,.025,10);
+        for(const dy of [-.062,.062]){
+          const bolt=cylinder(p,'Garage mounting bolt',.014,.014,.012,xx,attachY+dy,pierZ+.018,materials.metal,8);bolt.rotation.x=Math.PI/2;
+        }
+      }
+      box(p,'Garage hoop rear cross bracket',.66*scale,.055,.055,0,boardY,-.065,materials.darkmetal);
+      collision(id,'Garage-mounted backboard',x,z,1.18*scale,.055*scale,boardY-.365*scale,boardY+.365*scale);
+    }
+    box(p,toy?'Toy basketball backboard':'Garage basketball backboard',1.18*scale,.73*scale,.045*scale,0,boardY,boardZ,materials.backboard);
+    for(const xx of [-.573,.573])box(p,'Backboard colored edge',.022*scale,.73*scale,.012*scale,xx*scale,boardY,.026*scale,faceMaterial);
+    for(const yy of [boardY-.354*scale,boardY+.354*scale])box(p,'Backboard colored edge',1.18*scale,.022*scale,.012*scale,0,yy,.026*scale,faceMaterial);
+    for(const xx of [-.22,.22])box(p,'South-facing backboard target stripe',.016*scale,.28*scale,.009*scale,xx*scale,rimHeight+.22*scale,.027*scale,faceMaterial);
+    for(const yy of [rimHeight+.08*scale,rimHeight+.36*scale])box(p,'South-facing backboard target stripe',.46*scale,.016*scale,.009*scale,0,yy,.027*scale,faceMaterial);
+    rod(p,'South-facing basketball rim mount',[0,rimHeight,.025*scale],[0,rimHeight,.13*scale],.022*scale,faceMaterial);
+    const rimZ=.335*scale;
+    torus(p,'South-facing basketball hoop rim',rimRadius,.014*scale,0,rimHeight,rimZ,faceMaterial,true,32);
     for(let i=0;i<12;i++){
       const a=i*Math.PI*2/12,b=a+Math.PI/6;
-      rod(p,'Basketball net cord',[.49*scale+Math.cos(a)*.22*scale,rimHeight-.015,Math.sin(a)*.22*scale],[.49*scale+Math.cos(b)*.135*scale,rimHeight-.34*scale,Math.sin(b)*.135*scale],.0037*scale,materials.rope,.0037*scale,4);
+      rod(p,'Basketball net cord',[Math.cos(a)*.22*scale,rimHeight-.015*scale,rimZ+Math.sin(a)*.22*scale],[Math.cos(b)*.135*scale,rimHeight-.34*scale,rimZ+Math.sin(b)*.135*scale],.0037*scale,materials.rope,.0037*scale,4);
     }
-    torus(p,'Basketball net lower loop',.135*scale,.0037*scale,.49*scale,rimHeight-.34*scale,0,materials.rope,true,24);
-    collision(id,`${name} post`,x-.21*scale,z,.13*scale,.13*scale,0,rimHeight+.36*scale);
+    torus(p,'Basketball net lower loop',.135*scale,.0037*scale,0,rimHeight-.34*scale,rimZ,materials.rope,true,24);
   }
-  hoop('backyard-large-hoop','Large driveway basketball hoop',-11.80,-20.25,3.05,1);
-  hoop('backyard-small-hoop','Small driveway basketball hoop',-11.80,-17.75,1.55,.60);
+  hoop('backyard-large-hoop','Basketball hoop fixed to the garage center',(site.garage.x0+site.garage.x1)/2,site.garage.z1+.22,3.05,1);
+  hoop('backyard-small-hoop','Little toy basketball hoop',-11.80,-17.75,.92,.40,{toy:true});
   {
     const p=makeItem('backyard-basketball','Basketball beside the drive',-11.52,-18.65,.24,.24,.24,{symbol:'ball',notes:'A small loose basketball makes the two remembered hoops readable.'});
     sphere(p,'Orange basketball',.12,0,.12,0,materials.orange);
     for(const angle of [0,Math.PI/2]){const seam=torus(p,'Basketball dark seam',.1205,.0025,0,.12,0,materials.rubber,false,24);seam.rotation.y=angle;}
     torus(p,'Basketball equator seam',.1205,.0025,0,.12,0,materials.rubber,true,24);
+  }
+
+  // Small angular pieces of remembered red glass lie in the narrow strip north
+  // of the garage. They remain a visual detail, without movement or damage code.
+  {
+    const garage=site.garage,x=(garage.x0+garage.x1)/2,z=(site.lot.z0+garage.z0)/2;
+    const p=makeItem('backyard-red-glass','Broken red glass behind the garage',x,z,4.10,.72,.065,{
+      symbol:'glass',confirmedPlacement:true,spatialScope:'behind-garage',
+      notes:'Jared remembers broken red shards of glass behind the garage. The angular translucent pieces are placed north of its rear wall; quantity, size and exact scatter are interpreted.'
+    });
+    for(let i=0;i<34;i++){
+      const xx=(random()-.5)*3.90,zz=(random()-.5)*.60,size=.035+random()*.095;
+      const y=.008+random()*.009,thickness=.004+random()*.004;
+      const points=[[-size,y,-size*.42],[size*.84,y+random()*.015,-size*.23],[size*.22,y+random()*.012,size*.68]];
+      const vertices=[],indices=[];
+      for(const dy of [0,thickness])for(const point of points)vertices.push(point[0],point[1]+dy,point[2]);
+      indices.push(0,2,1,3,4,5);
+      for(let j=0;j<3;j++){const k=(j+1)%3;indices.push(j,k,k+3,j,k+3,j+3);}
+      const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));geometry.setIndex(indices);geometry.computeVertexNormals();
+      const shard=kit.mesh(p,'Angular broken red glass shard',geometry,materials.redGlass[i%3],xx,0,zz);shard.rotation.y=random()*Math.PI*2;shard.castShadow=false;
+    }
   }
 
   const result=kit.finish();
@@ -327,7 +410,8 @@ export function buildBackyardMemories(THREE,site){
     const actualFootprint=[[min[0],min[2]],[max[0],min[2]],[max[0],max[2]],[min[0],max[2]]];
     item.metadata={
       source:'Jared’s annotated childhood layout',
-      status:'provisional-memory-placement',
+      status:item.confirmedPlacement?'user-confirmed-feature-with-provisional-dimensions':'provisional-memory-placement',
+      spatialScope:item.spatialScope||'lot',
       footprint:actualFootprint,
       footprintKind:'World-axis bounds of all visible geometry, including overhanging and hanging parts. Movement uses the separate solid-part colliders.',
       bounds:item.geometryBounds,
@@ -343,6 +427,9 @@ export function buildBackyardMemories(THREE,site){
     'Pool, fort, swings, hammock, cable car, garden, patio furniture and hoops follow the hand-drawn layout; their dimensions, exact positions and finishes are provisional.',
     'The round pool is interpreted as a 3.0 m diameter, 0.44 m high shallow pool pending photographs or dimensions.',
     'The fort is a 2.0 m timber platform with a 1.30 m deck, metal slide and two rope swings. It is a static object; elevated climbing is not enabled.',
+    'Both basketball hoops face the street. The large hoop is mounted at the center of the garage; the other is a low plastic toy.',
+    'The yellow cable car is a triangular hanging handhold with two handles, without a seat. Its east support tree stands beyond the fence in the neighboring yard.',
+    'Red glass fragments lie behind the garage. Their scatter is decorative and does not block movement.',
     'Only solid trunks, pool water/sidewalls, play-structure parts and furniture block movement. Tree crowns, suspension ropes and the cable are visual.',
     'The aerial-calibrated house, garage, paving and lot remain unchanged. The front oak remains a 0.762 m sapling and there is no palm.'
   ]};

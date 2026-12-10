@@ -2,6 +2,8 @@
  * Units: metres. X points east, Z points toward the street (south), Y is up.
  * Roof outlines are the measured bounds; wall offsets are explicit below.
  */
+import {buildGarageContents} from './garage-contents.js';
+
 export function buildHouse(THREE, site, mats) {
   const work = new THREE.Group();
   work.name = 'home';
@@ -9,6 +11,7 @@ export function buildHouse(THREE, site, mats) {
   let category = 'shell';
   const h = site.house;
   const g = site.garage;
+  let garageInfo=null;
   const fallback = (color, roughness = 0.85) => new THREE.MeshStandardMaterial({color, roughness});
   const m = {
     roof: mats.roof || fallback(0x7b8180),
@@ -393,32 +396,72 @@ export function buildHouse(THREE, site, mats) {
     minZ:utilityDoor.z-uw/2,maxZ:utilityDoor.z+uw/2,minY:porchY,maxY:porchY+uh,enabled:true};
   colliders.push(utilityDoorCollider);
 
-  // Detached garage, at the northwest corner of the site. Doors face the drive.
+  // Detached garage. Jared confirmed both doors should be open, so this is a
+  // hollow wall shell with real passable bays, not the former solid volume.
   if(g){
     const gb=g.wallY??0.14, ge=g.eaveY??2.75, gr=g.ridgeY??3.95, gi=g.wallInset??0.23;
     const gx0=g.x0+gi,gx1=g.x1-gi,gz0=g.z0+gi,gz1=g.z1-gi;
-    volume('detached garage walls',{x0:gx0,x1:gx1,z0:gz0,z1:gz1},gb,ge-0.15,m.siding);
+    const thickness=.18,garageTop=ge-.15;
+    volume('garage west wall',{x0:gx0,x1:gx0+thickness,z0:gz0,z1:gz1},gb,garageTop,m.siding);
+    volume('garage east wall',{x0:gx1-thickness,x1:gx1,z0:gz0,z1:gz1},gb,garageTop,m.siding);
+    volume('garage rear wall',{x0:gx0+thickness,x1:gx1-thickness,z0:gz0,z1:gz0+thickness},gb,garageTop,m.siding);
+    box('garage west interior finish',gx0+thickness+.006,(gb+garageTop)/2,(gz0+gz1)/2,.012,garageTop-gb,gz1-gz0-thickness,insideWall);
+    box('garage east interior finish',gx1-thickness-.006,(gb+garageTop)/2,(gz0+gz1)/2,.012,garageTop-gb,gz1-gz0-thickness,insideWall);
+    box('garage rear interior finish',(gx0+gx1)/2,(gb+garageTop)/2,gz0+thickness+.006,gx1-gx0-thickness*2,garageTop-gb,.012,insideWall);
     box('garage foundation',(gx0+gx1)/2,gb/2,(gz0+gz1)/2,gx1-gx0,gb,gz1-gz0,foundation);
+    category='garageRoof';
     hipRoof('garage hip roof',g,ge,gr);
+    box('garage flat ceiling',(gx0+gx1)/2,ge-.10,(gz0+gz1)/2,gx1-gx0,.10,gz1-gz0,insideWall);
+    category='shell';
+    for(let z=gz0+.56;z<gz1-.3;z+=1.37)box('garage ceiling joist',(gx0+gx1)/2,ge-.24,z,gx1-gx0-.36,.14,.075,m.wood);
     const garageWidth=gx1-gx0, garageDoorW=(garageWidth-0.88)/2, garageDoorH=Math.min(2.15,ge-gb-0.30);
+    const center=(gx0+gx1)/2,doorways=[];
+    const centers=[center-(garageDoorW/2+.12),center+(garageDoorW/2+.12)];
+    const pierRanges=[[gx0,centers[0]-garageDoorW/2],[centers[0]+garageDoorW/2,centers[1]-garageDoorW/2],[centers[1]+garageDoorW/2,gx1]];
+    for(const [i,[x0,x1]]of pierRanges.entries()){
+      volume('garage front '+(i===1?'center pier':'side pier'),{x0,x1,z0:gz1-thickness,z1:gz1},gb,garageTop,m.siding);
+      box('garage front pier interior finish',(x0+x1)/2,(gb+garageTop)/2,gz1-thickness-.006,x1-x0,garageTop-gb,.012,insideWall);
+    }
     for(const side of [-1,1]){
-      const cx=(gx0+gx1)/2+side*(garageDoorW/2+0.12);
-      box('garage door reveal',cx,gb+garageDoorH/2,gz1+0.018,garageDoorW+0.10,garageDoorH+0.10,0.04,recess);
-      box('white garage door',cx,gb+garageDoorH/2,gz1+0.048,garageDoorW,garageDoorH,0.035,m.trim);
+      const cx=center+side*(garageDoorW/2+0.12),a=cx-garageDoorW/2,b=cx+garageDoorW/2;
+      volume('garage open bay header',{x0:a,x1:b,z0:gz1-thickness,z1:gz1},gb+garageDoorH,garageTop,m.siding);
+      box('garage header interior finish',cx,(gb+garageDoorH+garageTop)/2,gz1-thickness-.006,garageDoorW,garageTop-gb-garageDoorH,.012,insideWall);
+      const raisedY=gb+garageDoorH+.16,raisedZ=gz1-garageDoorH/2-.16;
+      // The four sectional panels lie overhead on their tracks. Their visible
+      // underside stays more than 2.2 m above the garage floor.
+      box('raised white garage door',cx,raisedY,raisedZ,garageDoorW,.045,garageDoorH,m.trim);
       for(let row=0;row<4;row++){
-        const yy=gb+(row+0.5)*garageDoorH/4;
+        const zz=gz1-.16-(row+.5)*garageDoorH/4;
+        box('raised garage door section joint',cx,raisedY-.027,gz1-.16-row*garageDoorH/4,garageDoorW,.008,.015,recess);
         for(let col=0;col<4;col++){
           const xx=cx-garageDoorW/2+(col+0.5)*garageDoorW/4;
-          box('garage door recessed panel',xx,yy,gz1+0.072,garageDoorW/4-0.11,garageDoorH/4-0.105,0.018,doorPanel);
+          box('raised garage door recessed panel',xx,raisedY-.034,zz,garageDoorW/4-.11,.018,garageDoorH/4-.105,doorPanel);
         }
       }
-      for(const xx of [cx-garageDoorW/2-0.04,cx+garageDoorW/2+0.04])box('garage door jamb',xx,gb+garageDoorH/2,gz1+0.09,0.075,garageDoorH+0.12,0.10,m.trim);
+      for(const xx of [a-.04,b+.04]){
+        box('garage door jamb',xx,gb+garageDoorH/2,gz1+.09,.075,garageDoorH+.12,.10,m.trim);
+        colliders.push({name:'garage doorway jamb',minX:xx-.0375,maxX:xx+.0375,minZ:gz1+.04,maxZ:gz1+.14,minY:gb,maxY:gb+garageDoorH+.06});
+        box('garage vertical door track',xx,gb+garageDoorH/2,gz1-.10,.032,garageDoorH,.042,m.metal);
+        beam('garage horizontal door track',[xx,raisedY+.05,gz1-.16],[xx,raisedY+.05,gz1-garageDoorH-.36],.033,.042,m.metal);
+        // Short curved sections connect the upright and overhead track ends.
+        for(let k=0;k<7;k++){
+          const t0=k*Math.PI/14,t1=(k+1)*Math.PI/14,r=.18;
+          pipe('garage curved track bend',[xx,raisedY+.05-r+r*Math.sin(t0),gz1-.16+r*Math.cos(t0)],[xx,raisedY+.05-r+r*Math.sin(t1),gz1-.16+r*Math.cos(t1)],.018,m.metal);
+        }
+        for(const zz of [gz1-.42,gz1-garageDoorH-.18])beam('garage door track ceiling hanger',[xx,raisedY+.05,zz],[xx,ge-.15,zz],.027,.027,m.metal);
+        for(let row=0;row<4;row++)pipe('garage door roller axle',[xx-.045,raisedY+.03,gz1-.16-(row+.5)*garageDoorH/4],[xx+.045,raisedY+.03,gz1-.16-(row+.5)*garageDoorH/4],.014,m.metal);
+      }
       box('garage door lintel',cx,gb+garageDoorH+0.04,gz1+0.09,garageDoorW+0.16,0.09,0.10,m.trim);
-      box('garage door bottom seal',cx,gb+0.025,gz1+0.077,garageDoorW,0.045,0.024,m.dark);
-      box('garage door handle',cx,gb+0.81,gz1+0.105,0.14,0.034,0.036,m.metal);
+      box('raised garage door rubber seal',cx,raisedY-.024,gz1-.15,garageDoorW,.024,.035,m.dark);
+      box('raised garage door handle',cx,raisedY-.065,raisedZ+.45,.14,.034,.036,m.metal);
+      doorways.push({id:side<0?'garage-west-bay':'garage-east-bay',centerX:cx,minX:a+.015,maxX:b-.015,outerZ:gz1+.14,innerZ:gz1-thickness,floorY:gb,clearHeight:garageDoorH,raisedDoorBottom:raisedY-.082,faces:[0,0,1]});
     }
-    box('garage center pier',(gx0+gx1)/2,gb+1.10,gz1+0.10,0.18,2.20,0.15,m.trim);
-    box('garage threshold',(gx0+gx1)/2,gb-0.04,gz1+0.20,garageWidth,0.11,0.52,m.concrete);
+    box('garage center pier bright face',center,gb+garageDoorH/2,gz1+.07,.18,garageDoorH,.12,m.trim);
+    box('garage threshold',center,gb-.045,gz1+.12,garageWidth,.09,.42,m.concrete);
+    const fitting=new THREE.MeshStandardMaterial({color:0xe8e3cc,roughness:.6,emissive:0xddd7ba,emissiveIntensity:.10});
+    box('garage ceiling fluorescent housing',center,ge-.28,(gz0+gz1)/2,1.17,.065,.19,m.trim);
+    for(const x of [center-.037,center+.037])pipe('garage ceiling fluorescent tube',[x,ge-.32,(gz0+gz1)/2-.48],[x,ge-.32,(gz0+gz1)/2+.48],.018,fitting);
+    garageInfo={floorY:gb,wallThickness:thickness,innerBounds:{x0:gx0+thickness,x1:gx1-thickness,z0:gz0+thickness,z1:gz1-thickness},frontZ:gz1,centerX:center,doorways,doorsOpen:true};
   }
 
   // Batch by visibility category as well as material. Roof-off review and open
@@ -444,7 +487,7 @@ export function buildHouse(THREE, site, mats) {
   });
   const group=new THREE.Group();group.name='home';
   const categories={};
-  for(const name of ['shell','roof','ceiling','frontDoor','utilityDoor']){
+  for(const name of ['shell','roof','ceiling','garageRoof','frontDoor','utilityDoor']){
     const child=new THREE.Group();child.name='house-'+name;child.userData.category=name;categories[name]=child;group.add(child);
   }
   for(const batch of batches.values()){
@@ -465,11 +508,17 @@ export function buildHouse(THREE, site, mats) {
   group.userData.outerWallThickness=.20;
   group.userData.utilityDoor={x:left,z:utilityDoor.z,y:porchY,width:uw,height:uh,normal:[-1,0,0],axis:'z'};
   group.userData.familyWindow={x:courtX,z:rear,bottom:porchY+familyWindow.sillAboveFloor,width:familyWindow.width,height:familyWindow.height};
+  let garage=null;
+  if(garageInfo){
+    const contents=buildGarageContents(THREE,site);group.add(contents.group);colliders.push(...contents.colliders);
+    garage={...garageInfo,...contents,roofGroup:categories.garageRoof};
+    group.userData.garage={...garageInfo,items:contents.items,notes:contents.notes};
+  }
   function setDoorsOpen(open){
     categories.frontDoor.visible=!open;categories.utilityDoor.visible=!open;
     frontDoorCollider.enabled=!open;utilityDoorCollider.enabled=!open;
     group.userData.doorsOpen=!!open;
   }
   setDoorsOpen(false);
-  return {group,colliders,roofGroup:categories.roof,ceilingGroup:categories.ceiling,setDoorsOpen};
+  return {group,colliders,roofGroup:categories.roof,ceilingGroup:categories.ceiling,garage,setDoorsOpen};
 }

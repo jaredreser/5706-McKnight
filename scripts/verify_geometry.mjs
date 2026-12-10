@@ -158,6 +158,38 @@ check('sapling actual total height is 0.762 m and period foliage remains low',()
   assert.ok(vertexBounds(shrubs).max.y<=site.yardHeight+0.51,'Shrubs block the period facade');
 });
 
+check('both raised garage doors admit a walking route to the remembered belongings',()=>{
+  const garage=house.garage;assert.ok(garage?.doorsOpen&&garage.doorways.length===2,'Both garage doors must be open');
+  const radius=.22,inside=garage.innerBounds,step=.08;
+  const blocked=(x,z)=>colliders.some(c=>c.enabled!==false&&(c.maxY??Infinity)>garage.floorY+.06&&(c.minY??-Infinity)<garage.floorY+1.85&&x>c.minX-radius&&x<c.maxX+radius&&z>c.minZ-radius&&z<c.maxZ+radius);
+  for(const bay of garage.doorways){
+    assert.ok(bay.maxX-bay.minX>2.8&&bay.raisedDoorBottom-bay.floorY>=2.1,'Raised panels or jambs obstruct the bay');
+    for(let z=bay.outerZ+.6;z>=bay.innerZ-2.3;z-=.10)assert.equal(blocked(bay.centerX,z),false,`${bay.id} walking approach is blocked`);
+    ray.set(new THREE.Vector3(bay.centerX,bay.floorY+1.25,bay.outerZ+.3),new THREE.Vector3(0,0,-1));ray.far=.8;
+    assert.equal(ray.intersectObject(house.group,true).filter(h=>h.object.isMesh).length,0,'A hidden garage door or wall still fills the opening');
+  }
+  ray.far=Infinity;
+  const nx=Math.floor((inside.x1-inside.x0)/step)+1,nz=Math.floor((inside.z1-inside.z0)/step)+1;
+  const valid=new Uint8Array(nx*nz),seen=new Uint8Array(nx*nz),queue=[];
+  const position=i=>[inside.x0+(i%nx)*step,inside.z0+Math.floor(i/nx)*step];
+  for(let i=0;i<valid.length;i++){const [x,z]=position(i);valid[i]=!blocked(x,z);}
+  function nearest(x,z){return Math.round((z-inside.z0)/step)*nx+Math.round((x-inside.x0)/step);}
+  const seed=nearest(garage.doorways[0].centerX,inside.z1-.4);assert.ok(valid[seed]);seen[seed]=1;queue.push(seed);
+  for(let head=0;head<queue.length;head++){
+    const i=queue[head],x=i%nx,z=Math.floor(i/nx),next=[];
+    if(x)next.push(i-1);if(x<nx-1)next.push(i+1);if(z)next.push(i-nx);if(z<nz-1)next.push(i+nx);
+    for(const n of next)if(valid[n]&&!seen[n]){seen[n]=1;queue.push(n);}
+  }
+  assert.ok(seen[nearest(garage.doorways[1].centerX,inside.z1-.4)],'Garage bays must connect through the central interior');
+  assert.ok(garage.items.length>=6,'Remembered garage belongings are missing');
+  for(const item of garage.items){
+    const {min,max}=item.geometryBounds;
+    assert.ok(min[0]>=inside.x0-.03&&max[0]<=inside.x1+.03&&min[2]>=inside.z0-.03&&max[2]<=inside.z1+.03,`${item.id} crosses a garage wall`);
+    const near=queue.some(i=>{const [x,z]=position(i);return Math.hypot(Math.max(min[0]-x,0,x-max[0]),Math.max(min[2]-z,0,z-max[2]))<.85;});
+    assert.ok(near,`${item.name} has no accessible approach inside the garage`);
+  }
+});
+
 check('west driveway retains a walking route beside the parked Volvo',()=>{
   const x=-8.68, radius=0.3;
   for(let z=site.street.z0+0.4;z>=site.garage.z1+0.55;z-=0.25){
@@ -349,13 +381,22 @@ check('TV and computer power interactions retain their state after geometry batc
   }
 });
 
-check('backyard memories stay inside the lot and clear the buildings and driveway',()=>{
+check('backyard placement respects the confirmed neighbor tree and garage hoop attachments',()=>{
   const h=site.house,g=site.garage,buildings=[h.main,h.westWing,h.eastWing,g];
   assert.ok(backyard.items.length>=14,'Expected the remembered pool, play equipment, garden and patio');
   for(const item of backyard.items){
     const {min,max}=item.geometryBounds;
-    assert.ok(min[0]>=site.lot.x0-.01&&max[0]<=site.lot.x1+.01&&min[2]>=site.lot.z0-.01&&max[2]<=site.lot.z1+.01,`${item.id} leaves the lot`);
-    for(const building of buildings)assert.ok(max[0]<=building.x0||min[0]>=building.x1||max[2]<=building.z0||min[2]>=building.z1,`${item.id} overlaps a building roof`);
+    const neighborTree=item.id==='backyard-cable-tree',neighborCable=item.id==='backyard-cable-car';
+    const eastLimit=neighborTree?site.lot.x1+3.05:neighborCable?site.lot.x1+1.50:site.lot.x1+.01;
+    assert.ok(min[0]>=site.lot.x0-.01&&max[0]<=eastLimit&&min[2]>=site.lot.z0-.01&&max[2]<=site.lot.z1+.01,`${item.id} leaves its documented lot or east-neighbor placement`);
+    if(neighborTree||neighborCable)assert.ok(max[0]>site.lot.x1,'The east support must extend past the fence');
+    for(const building of buildings){
+      if(item.id==='backyard-large-hoop'&&building===g){
+        assert.ok(min[1]>=2.40,'Garage-mounted hoop hardware must clear the open bays');
+        continue;
+      }
+      assert.ok(max[0]<=building.x0||min[0]>=building.x1||max[2]<=building.z0||min[2]>=building.z1,`${item.id} overlaps a building roof`);
+    }
   }
   for(const c of backyard.colliders){
     assert.ok(backyard.items.some(i=>i.id===c.itemId),`Undocumented backyard collider ${c.name}`);
@@ -363,6 +404,35 @@ check('backyard memories stay inside the lot and clear the buildings and drivewa
     assert.equal(inDrive,false,`${c.name} obstructs the driveway corridor`);
     if(/trunk/.test(c.name))assert.ok(c.maxX-c.minX<.6&&c.maxZ-c.minZ<.6,'A tree canopy became a solid barrier');
   }
+  const eastTrunk=backyard.colliders.find(c=>c.itemId==='backyard-cable-tree'&&/trunk/.test(c.name));
+  assert.ok(eastTrunk&&eastTrunk.minX>site.lot.x1,'Cable support tree trunk must stand in the east neighbor yard');
+  const glass=backyard.items.find(i=>i.id==='backyard-red-glass');
+  assert.ok(glass&&glass.geometryBounds.max[2]<g.z0&&glass.geometryBounds.min[2]>site.lot.z0,'Red glass belongs behind the garage, within the rear fence');
+});
+
+check('both basketball hoops face the street and the small goal is toy-sized',()=>{
+  for(const [x,y,z] of [[-11.8,1.17,-17.75],[(site.garage.x0+site.garage.x1)/2,3.45,site.garage.z1+.22]]){
+    ray.set(new THREE.Vector3(x,y,z+1.5),new THREE.Vector3(0,0,-1));ray.far=1.7;
+    const hit=ray.intersectObject(backyard.group,true).find(h=>h.object.isMesh);
+    assert.ok(hit&&hit.face.normal.z>.9,'Backboard front must be visible from the street side');
+    close(hit.point.z,z,.05,'backboard depth');
+  }
+  ray.far=Infinity;
+  const toy=backyard.items.find(i=>i.id==='backyard-small-hoop');
+  assert.ok(toy.geometryBounds.max[1]<1.45,'Toy hoop must remain below child-sized standing height');
+  const mounted=backyard.colliders.filter(c=>c.itemId==='backyard-large-hoop');
+  assert.ok(mounted.every(c=>c.minY>2.4),'Garage hoop must not create a freestanding pole or block bay access');
+});
+
+check('the family bookcase wall closes the unintended northern bypass',()=>{
+  for(const z of [-10.05,-10.55,-11.15]){
+    assert.ok(interior.colliders.some(c=>c.minX<.49&&c.maxX>.49&&c.minZ<z&&c.maxZ>z&&c.maxY>2),'Missing full-height wall above the bookcase');
+    for(const side of [-1,1]){
+      ray.set(new THREE.Vector3(.49+side*.6,1.45,z),new THREE.Vector3(-side,0,0));ray.far=.8;
+      assert.ok(ray.intersectObject(interior.group,true).some(h=>h.object.isMesh),'Closed bypass has no visible wall face');
+    }
+  }
+  ray.far=Infinity;
 });
 
 let reachableRoomCount=0,navigationNodeCount=0,reachableFixtureCount=0;

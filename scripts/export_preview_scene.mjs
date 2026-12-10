@@ -20,6 +20,7 @@ const arg=(flag,fallback)=>{const i=process.argv.indexOf(flag);return i<0?fallba
 const output=path.resolve(arg('--output','/tmp/mcknight-preview/scene.json'));
 const interiorView=process.argv.includes('--interior');
 const vehiclesOnly=process.argv.includes('--vehicles-only');
+const garageView=process.argv.includes('--garage');
 const includeLabels=process.argv.includes('--labels');
 const texturesDir=path.join(path.dirname(output),'textures');
 await fs.mkdir(texturesDir,{recursive:true});
@@ -36,6 +37,7 @@ const interior=buildInterior(THREE,site,floorPlan);
 const vehicles=buildVehicles(THREE,site);
 const furnishings=buildFurnishings(THREE,site,floorPlan);
 const backyard=buildBackyardMemories(THREE,site);
+if(garageView&&house.garage?.roofGroup)house.garage.roofGroup.visible=false;
 if(interiorView){
   house.roofGroup.visible=false;house.ceilingGroup.visible=false;
   house.setDoorsOpen(true);interior.setCutaway(true);
@@ -57,10 +59,10 @@ group.updateMatrixWorld(true);
 const payload={
   format:'three-mesh-preview-v1',
   description:'Exact current house, grounds, interior, and family-vehicle geometry, transforms, UVs, instance colors, and original procedural textures. Three Y-up converted to Blender Z-up at import.',
-  sceneMode:vehiclesOnly?'vehicle-details':interiorView?'interior-cutaway':'exterior',includeLabels,
-  calibration,site,floorPlan,furnishings:furnishings.items,backyard:backyard.items,materials:[],meshes:[],lines:[],sourceHashes:{},
+  sceneMode:vehiclesOnly?'vehicle-details':garageView?'garage-cutaway':interiorView?'interior-cutaway':'exterior',includeLabels,
+  calibration,site,floorPlan,furnishings:furnishings.items,backyard:backyard.items,garage:house.garage?.items||[],materials:[],meshes:[],lines:[],sourceHashes:{},
 };
-for(const name of ['site.js','house.js','grounds.js','materials.js','floorplan.js','interior.js','vehicles.js','period-cars.js','vehicle-kit.js','mustang-ii.js','volvo-240.js','army-jeep.js','furnishings.js','furnishing-kit.js','bathroom-fixtures.js','kitchen-utility.js','tables-storage.js','remembered-interior.js','backyard-memories.js']) {
+for(const name of ['site.js','house.js','garage-contents.js','grounds.js','materials.js','floorplan.js','interior.js','vehicles.js','period-cars.js','vehicle-kit.js','mustang-ii.js','volvo-240.js','army-jeep.js','furnishings.js','furnishing-kit.js','bathroom-fixtures.js','kitchen-utility.js','tables-storage.js','remembered-interior.js','backyard-memories.js']) {
   const data=await fs.readFile(path.join(root,'dist/js',name));payload.sourceHashes[name]=createHash('sha256').update(data).digest('hex');
 }
 const materialIds=new Map(),textureIds=new Map();

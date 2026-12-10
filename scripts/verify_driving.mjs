@@ -242,5 +242,18 @@ check('the real backyard pool remains solid even though low street curbs are dri
   controller.release();
 });
 
+check('a car can pass through each open garage bay without a hidden volume barrier',()=>{
+  for(const bay of house.garage.doorways){
+    const controller=propertyController(),volvo=vehicles.instances.find(v=>v.id==='volvo');
+    vehicles.updatePose(volvo,{x:bay.centerX,z:house.garage.frontZ+3.1,y:site.yardHeight,yaw:0});
+    assert.equal(controller.enter(volvo,sidePoint(volvo)),true,'Driver can approach on the clear garage apron');
+    run(controller,1.8,{forward:1});controller.stop();
+    assert.ok(volvo.group.position.z<house.garage.frontZ-1,`${bay.id} remains blocked by an old garage volume`);
+    near(volvo.group.position.x,bay.centerX,.005);
+    near(volvo.group.position.y,house.garage.floorY,.01);
+    controller.release();
+  }
+});
+
 restoreParked();
 console.log(`\n${passed} driving checks passed.`);

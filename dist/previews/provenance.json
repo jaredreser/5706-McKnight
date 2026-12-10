@@ -1,10 +1,11 @@
 {
   "sourceHashes": {
     "site.js": "7d0c24afc1bbb4eb39885606e53039ba95b85fab781219b9d1e72fe3af1c63d4",
-    "house.js": "1cccd3194f67b7b287a7c8f358a7284dd25043ddc2e6ab6f396e3552017a75ac",
+    "house.js": "0fa158b07279d9468f42e49ee88ec3b0228d2fe9845168006e6a9d9a21ad4774",
+    "garage-contents.js": "986e744db3f4b75139c7a1a88f10e2e967b9229a97eafd68a2b7677f6691af41",
     "grounds.js": "517a27a56c3be1e1d3c2c5296286ee8d44beca2e881abcf4913775b92da80181",
     "materials.js": "dc3d08db9bbdfc5ce66d8d4c58a814af584e50704d4ef25c17efe645d0162392",
-    "floorplan.js": "a5879cbe13faa44521177a4f37f294d11ede599c2d01b0437073921f2f6317ec",
+    "floorplan.js": "e7d85cb34196c9962e26dd066f494f24b93c902c9c7a6b0e080f50ed44baf8df",
     "interior.js": "29ab6465fbabb90b31c8cad219ee407fe3c864b6ea870bf201d5f8a2d325b225",
     "vehicles.js": "4e52506d16144fc6ff027caa198fe15aef159cd5ad226b91d8ed67fcb31e2b4f",
     "period-cars.js": "af9666fadae49d58e1128425fc35c3d430a0ee54d604858313a9bdde59fe9d8c",
@@ -18,57 +19,49 @@
     "kitchen-utility.js": "c61e39a108566eec3a7ec12b935d485a7f4712b29d40d98969b2cbfce8976aaf",
     "tables-storage.js": "58abb7f09b6528cc8b14a1851d7badeb75f87c346269a754463d67d4a8c5d3a3",
     "remembered-interior.js": "abe720795f171ebe6f2fa18f93657020eed57aeb1be5cc17d19394d0363e045e",
-    "backyard-memories.js": "144d7719ad85fadd910fa9d35b049e40aba66e6e19b814d7d8c82ce575d5eab3"
+    "backyard-memories.js": "6705a5a8b206ca2f9422029999d0c8a74732d62be57215ac083cd9b59aa250d4"
   },
   "renderer": "Blender 4.3.2 / Cycles CPU",
   "note": "Actual exported project geometry and procedural texture maps. Lighting and tone mapping are an offline approximation of the interactive renderer.",
   "renders": [
     {
-      "view": "mustang-detail",
-      "path": "/workspace/sites/mcknight-childhood-home/dist/previews/mustang-detail.webp",
-      "seconds": 25.65,
-      "bytes": 287544,
-      "sceneMode": "vehicle-details",
+      "view": "backyard",
+      "path": "/workspace/sites/mcknight-childhood-home/dist/previews/backyard.webp",
+      "seconds": 30.9,
+      "bytes": 391908,
+      "sceneMode": "exterior",
       "includeLabels": false
     },
     {
-      "view": "mustang-rear",
-      "path": "/workspace/sites/mcknight-childhood-home/dist/previews/mustang-rear.webp",
-      "seconds": 28.81,
-      "bytes": 315868,
-      "sceneMode": "vehicle-details",
+      "view": "garage-open",
+      "path": "/workspace/sites/mcknight-childhood-home/dist/previews/garage-open.webp",
+      "seconds": 40.61,
+      "bytes": 405964,
+      "sceneMode": "exterior",
       "includeLabels": false
     },
     {
-      "view": "volvo-detail",
-      "path": "/workspace/sites/mcknight-childhood-home/dist/previews/volvo-detail.webp",
-      "seconds": 22.79,
-      "bytes": 284636,
-      "sceneMode": "vehicle-details",
+      "view": "garage-cutaway",
+      "path": "/workspace/sites/mcknight-childhood-home/dist/previews/garage-cutaway.webp",
+      "seconds": 32.29,
+      "bytes": 356558,
+      "sceneMode": "garage-cutaway",
       "includeLabels": false
     },
     {
-      "view": "volvo-rear",
-      "path": "/workspace/sites/mcknight-childhood-home/dist/previews/volvo-rear.webp",
-      "seconds": 27.25,
-      "bytes": 342558,
-      "sceneMode": "vehicle-details",
+      "view": "cable-car",
+      "path": "/workspace/sites/mcknight-childhood-home/dist/previews/cable-car.webp",
+      "seconds": 31.28,
+      "bytes": 396132,
+      "sceneMode": "exterior",
       "includeLabels": false
     },
     {
-      "view": "jeep-detail",
-      "path": "/workspace/sites/mcknight-childhood-home/dist/previews/jeep-detail.webp",
-      "seconds": 26.12,
-      "bytes": 252098,
-      "sceneMode": "vehicle-details",
-      "includeLabels": false
-    },
-    {
-      "view": "jeep-rear",
-      "path": "/workspace/sites/mcknight-childhood-home/dist/previews/jeep-rear.webp",
-      "seconds": 26.21,
-      "bytes": 308920,
-      "sceneMode": "vehicle-details",
+      "view": "interior",
+      "path": "/workspace/sites/mcknight-childhood-home/dist/previews/interior.webp",
+      "seconds": 34.34,
+      "bytes": 441552,
+      "sceneMode": "interior-cutaway",
       "includeLabels": false
     }
   ]
