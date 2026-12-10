@@ -155,6 +155,12 @@ views={
     'plan':{'position':(-1.5,80,-4.7),'target':(-1.5,0,-4.7),'ortho':56},
     'interior':{'position':(18,24,17),'target':(0,.4,-8.8),'lens':50},
     'rooms':{'position':(0,75,-8.8),'target':(0,0,-8.8),'ortho':19.5},
+    'arrival':{'position':(-25,27,41),'target':(-1,.7,-4),'lens':42},
+    'mustang':{'position':(-9.2,2.8,18.8),'target':(-4.5,.72,13.77),'lens':47},
+    'jeep':{'position':(.1,2.9,18.1),'target':(4.3,.95,13.72),'lens':51},
+    'volvo':{'position':(-11.8,3.4,.5),'target':(-10.065,.80,-6.25),'lens':44},
+    'utility':{'position':(-14.9,3.1,-18),'target':(-7.1,1.45,-12.8),'lens':45},
+    'family-window':{'position':(-.8,2.5,-18.0),'target':(-.8,1.65,-11.4),'lens':35},
 }
 python=os.environ.get('CODEX_PRIMARY_RUNTIME_PYTHON','python3')
 results=[]

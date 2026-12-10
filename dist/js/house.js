@@ -230,12 +230,13 @@ export function buildHouse(THREE, site, mats) {
   const left=main.x0+inset, right=main.x1-inset, wallTop=eave-0.16;
   const rear=main.z0+inset;
   const w=right-left, porchY=base+0.035;
-  const doorX=h.frontDoorX??(left+w*0.59), dw=1.38, dh=2.12;
+  const doorX=h.frontDoorX??(left+w*0.59), dw=h.exteriorOpenings.frontDoor.width, dh=h.exteriorOpenings.frontDoor.height;
   const windowBottom=base+0.53, windowH=1.48;
   const sideWindowZ=rear+(front-rear)*0.31;
   const west=h.westWing?{x0:h.westWing.x0+inset,x1:h.westWing.x1-inset,z0:h.westWing.z0+inset,z1:rear}:null;
   const east=h.eastWing?{x0:h.eastWing.x0+inset,x1:h.eastWing.x1-inset,z0:h.eastWing.z0+inset,z1:rear}:null;
   const courtX=h.westWing&&h.eastWing?(h.westWing.x1+h.eastWing.x0)/2:(left+right)/2;
+  const familyWindow=h.exteriorOpenings.familyWindow,utilityDoor=h.exteriorOpenings.utilityDoor;
   const windowOpening=(center,width,bottom,height)=>({kind:'window',center,width,bottom,top:bottom+height});
   const doorOpening=(center,width,height)=>({kind:'door',center,width,bottom:porchY,top:porchY+height});
   exteriorWall('front exterior wall',[left,front],[right,front],[
@@ -254,7 +255,7 @@ export function buildHouse(THREE, site, mats) {
     exteriorWall('east courtyard return',[east.x0,east.z0],[east.x0,rear],[],base,wallTop);
   }
   exteriorWall('courtyard exterior wall',[east?east.x0:right,rear],[west?west.x1:left,rear],[
-    doorOpening(courtX,.90,2.04)
+    windowOpening(courtX,familyWindow.width,porchY+familyWindow.sillAboveFloor,familyWindow.height)
   ],base,wallTop);
   if(west){
     exteriorWall('west courtyard return',[west.x1,rear],[west.x1,west.z0],[],base,wallTop);
@@ -263,7 +264,8 @@ export function buildHouse(THREE, site, mats) {
     ],base,wallTop);
   }
   exteriorWall('west exterior wall',[left,west?west.z0:rear],[left,front],[
-    windowOpening(sideWindowZ,.83,base+1.10,1.03)
+    windowOpening(sideWindowZ,.83,base+1.10,1.03),
+    doorOpening(utilityDoor.z,utilityDoor.width,utilityDoor.height)
   ],base,wallTop);
   box('main foundation',(left+right)/2,base/2,(rear+front)/2,right-left,Math.max(base,0.1),front-rear,foundation);
   for(const [label,wing] of [['west rear wing',h.westWing],['east rear wing',h.eastWing]]){
@@ -367,17 +369,29 @@ export function buildHouse(THREE, site, mats) {
     windowUnit('estimated east rear window',h.eastRearWindowX??(b.x0+b.x1)/2,base+0.76,b.z0+inset-0.016,1.95,1.26,Math.PI,2,2);
     windowUnit('estimated east side window',b.x1-inset+0.016,base+0.92,(b.z0+main.z0)/2,1.18,1.12,Math.PI/2,2,2);
   }
-  let backDoorCollider=null;
-  if(h.westWing&&h.eastWing){
-    const backDoor=new THREE.Group();backDoor.name='courtyard door leaf';backDoor.userData.category='backDoor';backDoor.position.set(courtX,porchY,rear-0.02);backDoor.rotation.y=Math.PI;work.add(backDoor);
-    box('estimated courtyard door',0,1.02,0.025,0.90,2.04,0.065,m.trim,backDoor);
-    box('estimated courtyard door glazing',0,1.43,0.064,0.65,0.75,0.018,m.dark,backDoor,false);
-    for(const xx of [courtX-.485,courtX+.485])box('courtyard door jamb',xx,porchY+1.02,rear-.025,.07,2.12,.24,m.trim);
-    box('courtyard door head',courtX,porchY+2.08,rear-.025,1.04,.08,.24,m.trim);
-    box('courtyard threshold',courtX,porchY-.04,rear-.26,1.08,.08,.52,m.concrete);
-    backDoorCollider={name:'closed courtyard door',minX:courtX-.45,maxX:courtX+.45,minZ:rear-.12,maxZ:rear+.20,minY:porchY,maxY:porchY+2.04,enabled:true};
-    colliders.push(backDoorCollider);
-  }
+  // Jared's correction: the family room looks into the courtyard through a
+  // broad window. The outside doorway belongs to the utility room instead.
+  windowUnit('family room picture window',courtX,porchY+familyWindow.sillAboveFloor,rear-.016,
+    familyWindow.width,familyWindow.height,Math.PI,3,1);
+  const utilityFrame=new THREE.Group();utilityFrame.name='utility exterior doorway';
+  utilityFrame.position.set(left-.02,porchY,utilityDoor.z);utilityFrame.rotation.y=-Math.PI/2;work.add(utilityFrame);
+  const utilityLeaf=new THREE.Group();utilityLeaf.name='utility exterior door leaf';utilityLeaf.userData.category='utilityDoor';utilityFrame.add(utilityLeaf);
+  const uw=utilityDoor.width,uh=utilityDoor.height;
+  box('utility exterior door',0,uh/2,.025,uw,uh,.065,m.trim,utilityLeaf);
+  box('utility door upper glazing',0,uh*.70,.064,uw-.25,.67,.018,m.glass,utilityLeaf,false);
+  box('utility door lower panel',0,.48,.064,uw-.22,.65,.018,doorPanel,utilityLeaf,false);
+  const utilityKnob=addMesh('utility door brass knob',new THREE.SphereGeometry(.031,10,7),warmMetal,utilityLeaf);
+  utilityKnob.position.set(uw/2-.11,.97,.105);
+  for(const xx of [-uw/2-.035,uw/2+.035])box('utility door jamb',xx,uh/2,-.005,.07,uh+.08,.24,m.trim,utilityFrame);
+  box('utility door head',0,uh+.04,-.005,uw+.14,.08,.24,m.trim,utilityFrame);
+  const driveY=site.yardHeight+.018,stepTop=(driveY+porchY)/2;
+  box('utility exterior landing',left-utilityDoor.landingDepth/2,(driveY+porchY)/2,utilityDoor.z,
+    utilityDoor.landingDepth,porchY-driveY,uw+.20,m.concrete);
+  box('utility exterior lower step',left-utilityDoor.landingDepth-utilityDoor.stepDepth/2,(driveY+stepTop)/2,utilityDoor.z,
+    utilityDoor.stepDepth,stepTop-driveY,uw+.20,m.concrete);
+  const utilityDoorCollider={name:'closed utility exterior door',minX:left-.12,maxX:left+.20,
+    minZ:utilityDoor.z-uw/2,maxZ:utilityDoor.z+uw/2,minY:porchY,maxY:porchY+uh,enabled:true};
+  colliders.push(utilityDoorCollider);
 
   // Detached garage, at the northwest corner of the site. Doors face the drive.
   if(g){
@@ -430,7 +444,7 @@ export function buildHouse(THREE, site, mats) {
   });
   const group=new THREE.Group();group.name='home';
   const categories={};
-  for(const name of ['shell','roof','ceiling','frontDoor','backDoor']){
+  for(const name of ['shell','roof','ceiling','frontDoor','utilityDoor']){
     const child=new THREE.Group();child.name='house-'+name;child.userData.category=name;categories[name]=child;group.add(child);
   }
   for(const batch of batches.values()){
@@ -447,12 +461,13 @@ export function buildHouse(THREE, site, mats) {
   work.traverse(o=>{if(o.isMesh)o.geometry.dispose();});
   group.userData.frontDoor={x:doorX,z:front,y:porchY};
   group.userData.porch={x0:left,x1:right,z0:front,z1:main.z1-0.20,y:porchY};
-  group.userData.referenceNote='Front and west elevations follow supplied photographs. Concealed rear openings and heights are estimates.';
+  group.userData.referenceNote='Photographed facade retained. Family window and utility exterior access follow Jared’s correction; utility door wall and exact opening sizes remain estimates.';
   group.userData.outerWallThickness=.20;
-  group.userData.courtyardDoor={x:courtX,z:rear,y:porchY,width:.90};
+  group.userData.utilityDoor={x:left,z:utilityDoor.z,y:porchY,width:uw,height:uh,normal:[-1,0,0],axis:'z'};
+  group.userData.familyWindow={x:courtX,z:rear,bottom:porchY+familyWindow.sillAboveFloor,width:familyWindow.width,height:familyWindow.height};
   function setDoorsOpen(open){
-    categories.frontDoor.visible=!open;categories.backDoor.visible=!open;
-    frontDoorCollider.enabled=!open;if(backDoorCollider)backDoorCollider.enabled=!open;
+    categories.frontDoor.visible=!open;categories.utilityDoor.visible=!open;
+    frontDoorCollider.enabled=!open;utilityDoorCollider.enabled=!open;
     group.userData.doorsOpen=!!open;
   }
   setDoorsOpen(false);

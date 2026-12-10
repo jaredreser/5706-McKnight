@@ -6,7 +6,7 @@ This pass divides the existing measured exterior into rooms, closets, halls, and
 
 The room polygons, partition lines, and clear doorway intervals live in `dist/js/floorplan.js`. Both the interactive interior and `dist/previews/interior-plan.svg` use this source. The drawing also imports `dist/js/site.js` for the measured exterior. Run `node scripts/create_floorplan.mjs` to regenerate the diagram and this document after editing the layout.
 
-The courtyard door and front entrance shown on the diagram match the current exterior shell: 0.90 m and 1.38 m respectively. These exterior openings are currently configured in `house.js`; their centers are derived from `site.js`.
+The front entrance and utility exterior door use shared dimensions from `site.house.exteriorOpenings`: 1.38 m and 0.90 m wide respectively. The family room has a 2.60 m wide by 1.40 m high window in the former inferred courtyard-door position. Jared confirmed the family window and utility outside access; the utility door is provisionally placed on its driveway-facing west wall.
 
 ## Confidence and dimensional approach
 
@@ -60,9 +60,13 @@ These widths are the actual clear intervals cut out of the modeled partition wal
 | Private hall ↔ Hall bath | 0.80 m / 2.6 ft | Doorway, swing not assigned |
 | Private hall ↔ Linen closet | 0.90 m / 3.0 ft | Doorway, swing not assigned |
 | Outside ↔ Entrance hall | 1.38 m / 4.5 ft | Paired front entrance |
-| Outside ↔ Family room | 0.90 m / 3.0 ft | Inferred courtyard doorway |
+| Outside ↔ Utility | 0.90 m / 3.0 ft | Exterior door confirmed; driveway-facing placement provisional |
 | Living ↔ Dining | Broad open zone | No full dividing wall |
 | Entrance hall ↔ Private hall | Open junction | No door leaf |
+
+## Confirmed exterior correction
+
+Jared clarified that the family room had no outside door. Its courtyard wall now contains a large window instead. Outside access is through the utility room; the model places that door toward the driveway with a small landing and step. The exact utility wall and window/door sizes remain adjustable pending a photograph or a more specific recollection.
 
 ## Interpretation of the sketch
 
@@ -72,6 +76,8 @@ These widths are the actual clear intervals cut out of the modeled partition wal
 - The west rear bathroom is interpreted as the hall bath; the east bathroom is entered from the master bedroom.
 - The two closets between office and child’s room are interpreted as opening into opposite rooms.
 - The doorway into the closet above the office is inferred from circulation needs.
+- Jared confirmed a large family-room window facing the courtyard, with no outside door there.
+- The utility room has an exterior door. Its driveway-facing wall and precise position are provisional.
 - Finishes, wall thicknesses, exact door positions and dimensions are provisional. Furniture is deferred.
 
 The entrance hall and private hall are adjacent spaces separated by a wall near the front rooms. The narrower private corridor reaches the child’s room through a doorway at its south end, the office through a west-facing door, and the rear rooms through a wider junction. The rear corridor shifts east to fit between the two bathroom zones inside the fixed rear wing. That shift regularizes the sketch’s proportions and is a first-pass assumption.

@@ -5,6 +5,7 @@ import {buildHouse} from './house.js';
 import {buildGrounds} from './grounds.js';
 import {floorPlan,roomAt,roomArea} from './floorplan.js';
 import {buildInterior} from './interior.js';
+import {buildVehicles} from './vehicles.js';
 
 const $=s=>document.querySelector(s);
 const world=$('#world');
@@ -55,8 +56,9 @@ const mats=makeMaterials(THREE,renderer);
 const house=buildHouse(THREE,site,mats);
 const grounds=buildGrounds(THREE,site,mats);
 const interior=buildInterior(THREE,site,floorPlan);
-scene.add(grounds.group,house.group,interior.group);
-const colliders=[...house.colliders,...grounds.colliders,...interior.colliders];
+const vehicles=buildVehicles(THREE,site);
+scene.add(grounds.group,house.group,interior.group,vehicles.group);
+const colliders=[...house.colliders,...grounds.colliders,...interior.colliders,...vehicles.colliders];
 scene.add(new THREE.AmbientLight(0xfff1de,.20));
 const selectedOutline=new THREE.Group();selectedOutline.name='Selected room';scene.add(selectedOutline);
 const measureGroup=new THREE.Group();measureGroup.name='Dimensions';measureGroup.visible=false;scene.add(measureGroup);
@@ -210,4 +212,4 @@ const initialView=new URL(location.href).searchParams.get('view');
 chooseView(['rooms','cutaway','front','yard','walk','plan'].includes(initialView)?initialView:'aerial');requestAnimationFrame(animate);
 
 // Small read-only inspection surface for verifying the geometry and running view checks.
-window.mcknight={site,calibration,floorPlan,scene,renderer,house,interior,get camera(){return camera;},get view(){return view;},chooseView,get statistics(){return{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries};}};
+window.mcknight={site,calibration,floorPlan,scene,renderer,house,interior,vehicles,get camera(){return camera;},get view(){return view;},chooseView,get statistics(){return{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries};}};

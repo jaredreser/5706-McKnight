@@ -8,6 +8,7 @@ import {buildHouse} from '../dist/js/house.js';
 import {buildGrounds} from '../dist/js/grounds.js';
 import {buildInterior} from '../dist/js/interior.js';
 import {floorPlan, pointInPolygon, roomArea} from '../dist/js/floorplan.js';
+import {buildVehicles} from '../dist/js/vehicles.js';
 
 const results = [];
 function check(name, fn) { fn(); results.push(name); console.log(`PASS ${name}`); }
@@ -27,8 +28,9 @@ for (const [name, color] of Object.entries({roof:0x777b7a,brick:0xb38c70,trim:0x
 const house = buildHouse(THREE,site,mats);
 const grounds = buildGrounds(THREE,site,mats);
 const interior = buildInterior(THREE,site,floorPlan);
-const scene = new THREE.Group(); scene.add(house.group, grounds.group, interior.group); scene.updateMatrixWorld(true);
-const colliders = [...house.colliders, ...grounds.colliders, ...interior.colliders];
+const vehicles = buildVehicles(THREE,site);
+const scene = new THREE.Group(); scene.add(house.group, grounds.group, interior.group,vehicles.group); scene.updateMatrixWorld(true);
+const colliders = [...house.colliders, ...grounds.colliders, ...interior.colliders,...vehicles.colliders];
 const ray = new THREE.Raycaster();
 function hitsAt(x,z,root=scene) {
   ray.set(new THREE.Vector3(x,30,z),new THREE.Vector3(0,-1,0));
@@ -152,8 +154,8 @@ check('sapling actual total height is 0.762 m and period foliage remains low',()
   assert.ok(vertexBounds(shrubs).max.y<=site.yardHeight+0.51,'Shrubs block the period facade');
 });
 
-check('west driveway provides a clear walking corridor from street to garage',()=>{
-  const x=-10.065, radius=0.3;
+check('west driveway retains a walking route beside the parked Volvo',()=>{
+  const x=-8.68, radius=0.3;
   for(let z=site.street.z0+0.4;z>=site.garage.z1+0.55;z-=0.25){
     for(const c of colliders){
       const blocked=x>c.minX-radius&&x<c.maxX+radius&&z>c.minZ-radius&&z<c.maxZ+radius;
@@ -246,18 +248,52 @@ check('roof-off review hides ceilings and door headers while preserving floors, 
 });
 
 check('closed exterior doors block and open apertures admit the full avatar below their headers',()=>{
-  const doors=[house.group.userData.frontDoor,house.group.userData.courtyardDoor];
+  const doors=[house.group.userData.frontDoor,house.group.userData.utilityDoor];
   house.setDoorsOpen(false);
   for(const door of doors)assert.ok(blockers(door.x,door.z).some(c=>c.name.startsWith('closed')),'Closed door has no collision');
   house.setDoorsOpen(true);
   for(const door of doors){
-    for(let dz=-.6;dz<=.6;dz+=.04){
-      const blocked=blockers(door.x,door.z+dz);
-      assert.equal(blocked.length,0,`Open exterior threshold blocked by ${blocked.map(c=>c.name).join(', ')} at (${door.x},${door.z+dz})`);
+    const normal=door.normal||[0,0,1];
+    for(let d=-.6;d<=.6;d+=.04){
+      const x=door.x+normal[0]*d,z=door.z+normal[2]*d;
+      const blocked=blockers(x,z);
+      assert.equal(blocked.length,0,`Open exterior threshold blocked by ${blocked.map(c=>c.name).join(', ')} at (${x},${z})`);
     }
   }
   assert.ok(!isVisible(house.group.getObjectByName('house-frontDoor')),'Open entrance still has a solid visual leaf');
-  assert.ok(!isVisible(house.group.getObjectByName('house-backDoor')),'Open courtyard doorway still has a solid visual leaf');
+  assert.ok(!isVisible(house.group.getObjectByName('house-utilityDoor')),'Open utility doorway still has a solid visual leaf');
+});
+
+check('family room has a window barrier and outside access is through utility',()=>{
+  const window=house.group.userData.familyWindow,door=house.group.userData.utilityDoor;
+  assert.ok(window&&window.width>2.3&&window.height>1.2,'Expected the large family-room window');
+  assert.ok(blockers(window.x,window.z).length>0,'Former courtyard door remains passable');
+  assert.ok(!house.group.userData.courtyardDoor,'Obsolete exterior door metadata remains');
+  assert.ok(floorPlan.connections.some(([a,b])=>a==='outside'&&b==='utility'),'Utility lacks exterior access in plan');
+  assert.ok(!floorPlan.connections.some(([a,b])=>a==='outside'&&b==='family'),'Plan still claims an exterior family doorway');
+  const utility=floorPlan.rooms.find(room=>room.id==='utility');
+  assert.ok(pointInPolygon(door.x+.40,door.z,utility.polygon),'The exterior opening does not enter the utility room');
+  close(surfaceHeight(door.x-.25,door.z),floorPlan.floorY,1e-6,'utility landing height');
+});
+
+check('parked vehicles fit their real-world scale and remain outside the house',()=>{
+  assert.equal(vehicles.instances.length,3,'Expected Mustang, Volvo, and Jeep');
+  for(const car of vehicles.instances){
+    const b=bounds(car.group),size=b.getSize(new THREE.Vector3());
+    const length=car.id==='volvo'?size.z:size.x;
+    assert.ok(length>=car.dimensions.length*.90&&length<=car.dimensions.length*1.15,`${car.name} length is out of scale`);
+    const ground=car.id==='volvo'?site.yardHeight+.021:site.roadY;
+    close(b.min.y,ground,.045,`${car.name} tire contact with pavement`);
+    assert.ok(size.y>.9&&size.y<2.8,`${car.name} implausible overall height`);
+    const c=car.collider;
+    for(const [x,z] of [[c.minX,c.minZ],[c.maxX,c.minZ],[c.minX,c.maxZ],[c.maxX,c.maxZ]])
+      assert.ok(!pointInPolygon(x,z,floorPlan.footprint),`${car.name} intersects the house`);
+    if(car.id!=='volvo'){
+      assert.ok(b.min.z>site.street.z0+.05&&b.max.z<site.street.z1,'Curbside vehicle overlaps sidewalk or far curb');
+      assert.ok(b.max.x<.8-site.walkway.width/2-.45||b.min.x>.8+site.walkway.width/2+.45,'Vehicle blocks the front-path curb opening');
+      assert.ok(b.min.x>-7.45,'Vehicle obstructs the driveway entrance');
+    }
+  }
 });
 
 check('private corridor clear widths include actual partition thickness',()=>{

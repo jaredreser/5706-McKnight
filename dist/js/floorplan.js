@@ -16,7 +16,7 @@ const horizontal=(id,z,x0,x1,openings=[])=>({id,a:[x0,z],b:[x1,z],openings:openi
 const vertical=(id,x,z0,z1,openings=[])=>({id,a:[x,z0],b:[x,z1],openings:openings.map(([id,z,width,kind='door'])=>({id,center:z-z0,width,height:2.04,kind}))});
 
 export const floorPlan={
-  version:2,
+  version:3,
   source:'Jared’s hand-drawn plan, IMG_3787.jpeg',
   status:'First interpretation: room connections follow the sketch; dimensions remain provisional.',
   floorY:h.wallY+.035,
@@ -70,7 +70,7 @@ export const floorPlan={
     vertical('linen-west',E,h.main.z0+h.wallInset,-10.55),
   ],
   connections:[
-    ['outside','entry','front-entrance'],['outside','family','courtyard-entry'],
+    ['outside','entry','front-entrance'],['outside','utility','utility-exterior-entry'],
     ['entry','living','living-entry'],['entry','hall','hall-junction'],
     ['living','dining','open-living-dining'],['dining','kitchen','kitchen-dining-entry'],
     ['kitchen','utility','utility-entry'],['kitchen','family','kitchen-family-opening'],
@@ -88,6 +88,8 @@ export const floorPlan={
     'The west rear bathroom is interpreted as the hall bath; the east bathroom is entered from the master bedroom.',
     'The two closets between office and child’s room are interpreted as opening into opposite rooms.',
     'The doorway into the closet above the office is inferred from circulation needs.',
+    'Jared confirmed a large family-room window facing the courtyard, with no outside door there.',
+    'The utility room has an exterior door. Its driveway-facing wall and precise position are provisional.',
     'Finishes, wall thicknesses, exact door positions and dimensions are provisional. Furniture is deferred.',
   ],
 };

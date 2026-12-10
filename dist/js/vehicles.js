@@ -1,0 +1,36 @@
+/* Parked family vehicles, drawn in the same metre scale as the house.
+ * Local model noses point -Z. Placement is independent of vehicle geometry.
+ */
+import {buildMustang,buildVolvo} from './period-cars.js';
+import {buildJeep} from './army-jeep.js';
+
+export const vehiclePlacements=[
+  {id:'mustang',name:'1977 Mustang II',color:'tan',builder:'mustang',bodyStyle:'coupe',x:-4.50,z:13.77,y:0,yaw:Math.PI/2,location:'curb in front of the house'},
+  {id:'volvo',name:'1982 Volvo 240',color:'tan',builder:'volvo',bodyStyle:'sedan',x:-10.065,z:-6.25,y:.171,yaw:Math.PI,location:'driveway beside the house'},
+  {id:'jeep',name:'WWII army Jeep',color:'olive green',builder:'jeep',x:4.30,z:13.72,y:0,yaw:Math.PI/2,location:'curb in front of the house'},
+];
+
+export function buildVehicles(THREE,site){
+  const group=new THREE.Group();group.name='family vehicles';
+  const builders={mustang:buildMustang,volvo:buildVolvo,jeep:buildJeep};
+  const colliders=[],instances=[];
+  for(const placement of vehiclePlacements){
+    const model=builders[placement.builder](THREE,{bodyStyle:placement.bodyStyle});
+    const car=model.group;car.name=`parked-${placement.id}`;
+    car.position.set(placement.x,placement.id==='volvo'?site.yardHeight+.021:site.roadY,placement.z);
+    car.rotation.y=placement.yaw;
+    car.userData={...car.userData,id:placement.id,displayName:placement.name,location:placement.location,dimensions:model.dimensions,parked:true};
+    group.add(car);car.updateWorldMatrix(true,true);
+    const bounds=new THREE.Box3().setFromObject(car);
+    // Each parked vehicle is a solid obstacle to the walking avatar. Camera
+    // movement uses the same world-space bounds as the visible model.
+    const collider={name:`parked ${placement.name}`,type:'vehicle',vehicleId:placement.id,
+      minX:bounds.min.x,maxX:bounds.max.x,minZ:bounds.min.z,maxZ:bounds.max.z,
+      minY:bounds.min.y,maxY:bounds.max.y,enabled:true};
+    colliders.push(collider);
+    instances.push({id:placement.id,name:placement.name,group:car,placement,dimensions:model.dimensions,
+      referenceNotes:model.referenceNotes||[],bounds:bounds.clone(),collider});
+  }
+  group.userData.note='Parked recollection-based vehicles. Mustang and Volvo body styles are first-pass interpretations pending confirmation.';
+  return {group,colliders,instances};
+}

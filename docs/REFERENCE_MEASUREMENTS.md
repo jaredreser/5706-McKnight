@@ -136,7 +136,9 @@ Jared's recollections override the modern planting visible in the screenshots:
 
 ## Interior integration
 
-The room pass retains the exterior footprint and adds hollow 0.20 m perimeter walls, photographed front/side window apertures, and openable front/courtyard door passages. Interior partitions are 0.12 m thick and the finished walking floor is y0.465 m. These thicknesses and exact interior heights remain assumptions.
+The room pass retains the exterior footprint and adds hollow 0.20 m perimeter walls, photographed front/side window apertures, and openable front/utility door passages. Interior partitions are 0.12 m thick and the finished walking floor is y0.465 m. These thicknesses and exact interior heights remain assumptions.
+
+Jared subsequently confirmed that the family room had a large window in the position initially modeled as a courtyard door, and that the utility room had the exterior door. The family window is provisionally 2.60 × 1.40 m. The 0.90 m utility door is placed on the west wall facing the driveway, with its center at z−13.35 m. Its exact wall position and the window size are estimates; the room-level correction is directly from Jared. Shared `site.house.exteriorOpenings` metadata drives the shell and the generated floor-plan drawing.
 
 The concealed rear bedroom window is an inferred opening. Its center is now x5.83 m so that it sits wholly inside the master bedroom rather than intersecting the master/closet partition. This does not change a photograph-matched front or west facade feature. The exterior door and window treatment remains subject to future interior/rear photographs.
 

@@ -32,6 +32,13 @@ export const site = {
     porchDepth: 1.6, frontDoorX: 1.35, wallInset: 0.34,
     // Concealed rear glazing is inferred; keep it wholly within the master.
     eastRearWindowX: 5.83,
+    exteriorOpenings: {
+      frontDoor: {width:1.38,height:2.12},
+      // Jared confirmed the family room had a large window here, not a door.
+      familyWindow: {width:2.60,height:1.40,sillAboveFloor:.65},
+      // Outside access is confirmed; the driveway-facing wall is provisional.
+      utilityDoor: {z:-13.35,width:.90,height:2.04,landingDepth:.50,stepDepth:.32},
+    },
   },
   garage: {
     ...boxFromPixels(110, 331, 278, 490),
@@ -61,6 +68,11 @@ export function surfaceHeight(x, z) {
   const inMain=x>h.main.x0+h.wallInset&&x<h.main.x1-h.wallInset&&z>h.main.z0+h.wallInset&&z<h.main.z1-h.porchDepth;
   const inWing=[h.westWing,h.eastWing].some(b=>x>b.x0+h.wallInset&&x<b.x1-h.wallInset&&z>b.z0+h.wallInset&&z<h.main.z0+h.wallInset+.15);
   if(inMain||inWing)return h.wallY+.035;
+  const utility=h.exteriorOpenings.utilityDoor,west=h.main.x0+h.wallInset;
+  if(Math.abs(z-utility.z)<utility.width/2+.11){
+    if(x>=west-utility.landingDepth&&x<=west+.20)return h.wallY+.035;
+    if(x>=west-utility.landingDepth-utility.stepDepth&&x<west-utility.landingDepth)return (site.yardHeight+.018+h.wallY+.035)/2;
+  }
   if (x > h.main.x0 + .34 && x < h.main.x1 - .34 && z > h.main.z1 - h.porchDepth && z < h.main.z1 - .20) return h.wallY + .035;
   if (Math.abs(x - h.frontDoorX) < .84 && z >= -.27 && z <= .21) return h.wallY;
   if (Math.abs(x - h.frontDoorX) < .89 && z > .21 && z < .58) return h.wallY * .60;
