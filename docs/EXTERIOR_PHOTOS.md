@@ -50,7 +50,7 @@ These architectural details appear in **both 1982 and 1986**. No photo establish
 
 ## Yard and boundary details
 
-The rear boundary now uses red-brown horizontal boards woven around upright supports, based on the fence behind the hammock in `IMG_9952.jpeg`. This changes its visible construction and stain, while preserving the existing fence line and collision boundary. The side boundaries retain their vertical-board treatment because these images do not establish that the woven pattern continued around the full lot.
+The rear boundary uses red-brown horizontal boards woven around upright supports, based on the fence behind the hammock in `IMG_9952.jpeg`. The newer `IMG_0023.jpeg` and `IMG_0024.jpeg` establish the east side's natural vertical timber, clipped board tops, narrow gaps and supporting rails. These changes preserve the existing fence lines and collision boundaries. The west boundary retains its earlier vertical-board interpretation. See [new backyard-photo details](BACKYARD_PHOTO_DETAILS.md).
 
 The pool is approximately 1.80 m across and 0.20 m high, with a soft white inflated rim, shallow water, and small original blue aquatic drawings. The rope hammock has genuine openings in its diamond net, wooden spreaders, a wall-mounted eye on the garage, and a binding around the existing tree. The separate garden post is removed. A small slatted child swing, blue/cream chair webbing, raised green planter and terracotta flower pot are also supported by the photographs. See [backyard notes](BACKYARD_MEMORIES.md) for placements and remaining uncertainty.
 

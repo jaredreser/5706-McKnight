@@ -42,7 +42,7 @@ const scene = new THREE.Group(); scene.add(house.group, grounds.group, interior.
 const colliders = [...house.colliders, ...grounds.colliders, ...interior.colliders,...vehicles.colliders,...furnishings.colliders,...backyard.colliders,...photoProps.colliders];
 const defaultYear=1986,eraYears=[1986,1982];
 const activeItems=model=>model.items.filter(item=>item.active!==false);
-function setSceneEra(year){furnishings.setEra(year);photoProps.setEra(year);}
+function setSceneEra(year){furnishings.setEra(year);photoProps.setEra(year);backyard.setEra(year);}
 assert.equal(furnishings.getEra(),defaultYear);assert.equal(photoProps.getEra(),defaultYear);
 const ray = new THREE.Raycaster();
 function hitsAt(x,z,root=scene) {
@@ -574,7 +574,7 @@ function verifyOutdoorNavigation(year){
     if(x)next.push(i-1);if(x<nx-1)next.push(i+1);if(z)next.push(i-nx);if(z<nz-1)next.push(i+nx);
     for(const n of next)if(valid[n]&&!seen[n]){seen[n]=1;queue.push(n);}
   }
-  const targets=[...activeItems(photoProps),...activeItems(backyard).filter(i=>['backyard-pool','backyard-hammock','backyard-child-swing'].includes(i.id)||i.spatialScope==='rear-wall-planter')];
+  const targets=[...activeItems(photoProps),...activeItems(backyard).filter(i=>['backyard-pool','backyard-hammock','backyard-child-swing','backyard-child-picnic-table','backyard-toddler-swing','backyard-horse-swing'].includes(i.id)||i.spatialScope==='rear-wall-planter')];
   for(const item of targets){
     const {min,max}=item.geometryBounds;
     assert.ok(queue.some(i=>{const [x,z]=position(i);return Math.hypot(Math.max(min[0]-x,0,x-max[0]),Math.max(min[2]-z,0,z-max[2]))<.75;}),`${item.name} has no reachable walking approach from the street`);

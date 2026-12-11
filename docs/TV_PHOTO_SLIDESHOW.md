@@ -1,5 +1,9 @@
 # Family photographs on the television
 
+The existing in-room television shows **31 unique supplied photographs**, including the two new backyard views of the playset, swings, east fence and yellow child's table. Each displayed image receives **five seconds**. A complete uninterrupted cycle with images ready on time takes **155 seconds**, or 2 minutes 35 seconds; pauses and loading waits extend the elapsed time. The photos remain exclusive to the television slideshow.
+
+The full-frame WebP catalog totals **2,591,676 bytes**. Its groups contain 10 exterior/aerial images, 2 layout images, 8 outdoor family images, 6 bedroom/bath images and 5 TV-room images. The outdoor family group includes Mom's front-yard bicycle photograph. See [the ordered asset inventory and reproduction instructions](TV_PHOTO_SLIDESHOW_ASSETS.md) for source names, hashes, dimensions and the `--append` workflow that preserves earlier assets when their originals are unavailable.
+
 ## Runtime controller
 
 `dist/js/tv-photo-slideshow.js` exports a reusable controller:

@@ -13,6 +13,12 @@ export function buildBackyardMemories(THREE,site){
     timber:kit.material('Backyard weathered cedar wood',0x8b694a,{roughness:.9}),
     endgrain:kit.material('Backyard warm cedar trim wood',0xa88158,{roughness:.85}),
     darkwood:kit.material('Backyard shaded wood',0x67513d,{roughness:.94}),
+    fortWood:[0xb9946a,0xc3a078,0xad835d,0xcaae88].map((color,i)=>kit.material(`Photographed natural fort wood ${i}`,color,{roughness:.93})),
+    fortFrame:kit.material('Photographed pale rough timber frame wood',0xb59168,{roughness:.94}),
+    fortKnot:kit.material('Fort small dark timber knots',0x79593c,{roughness:1,wood:false}),
+    childTableYellow:kit.material('Photographed child table warm yellow plastic',0xefbd22,{roughness:.5,wood:false}),
+    childTableOrange:kit.material('Photographed child table orange red plastic',0xcf4c27,{roughness:.53,wood:false}),
+    beltBlack:kit.material('Photographed black flexible belt swing',0x20231f,{roughness:.87,wood:false}),
     metal:kit.material('Backyard galvanized metal',0xa6b2b1,{roughness:.35,metalness:.65}),
     darkmetal:kit.material('Backyard dark metal',0x424b44,{roughness:.6,metalness:.5}),
     cream:kit.material('Backyard cream enamel',0xddd9ba,{roughness:.52,metalness:.2}),
@@ -67,6 +73,33 @@ export function buildBackyardMemories(THREE,site){
   function curveRod(parent,name,points,r,mat,segments=24){
     const curve=new THREE.CatmullRomCurve3(points.map(v));
     return kit.mesh(parent,name,new THREE.TubeGeometry(curve,segments,r,6,false),mat);
+  }
+  function roundedBlock(parent,name,w,h,d,r,x,y,z,mat){
+    // Rounded molding is actual geometry, rather than sharp boxes painted plastic.
+    const geometry=new THREE.BoxGeometry(w,h,d,6,6,6),positions=geometry.attributes.position;
+    const radius=Math.min(r,w/2-.0001,h/2-.0001,d/2-.0001),half=[w/2,h/2,d/2];
+    for(let i=0;i<positions.count;i++){
+      const point=new THREE.Vector3(positions.getX(i),positions.getY(i),positions.getZ(i));
+      const core=new THREE.Vector3(...point.toArray().map((value,axis)=>Math.max(-half[axis]+radius,Math.min(half[axis]-radius,value))));
+      point.sub(core).normalize().multiplyScalar(radius).add(core);positions.setXYZ(i,point.x,point.y,point.z);
+    }
+    geometry.computeVertexNormals();return kit.mesh(parent,name,geometry,mat,x,y,z);
+  }
+  function woodenToddlerSeat(parent,{seatY=.58,topY=2.70,prefix='Child swing'}={}){
+    for(let j=0;j<4;j++)box(parent,`${prefix} seat slat`,.40,.032,.075,0,seatY,-.135+j*.09,materials.fortWood[j%4]);
+    for(const xx of [-.175,.175]){
+      box(parent,`${prefix} back upright`,.027,.36,.027,xx,seatY+.17,.184,materials.fortFrame);
+      box(parent,`${prefix} wooden side arm`,.041,.039,.39,xx,seatY+.21,.005,materials.fortWood[1]);
+      box(parent,`${prefix} front upright`,.025,.22,.025,xx,seatY+.115,-.15,materials.fortFrame);
+      for(const zz of [-.13,.16])rod(parent,`${prefix} pale suspension rope`,[xx,seatY+.025,zz],[xx,topY,0],.0058,materials.hammockRope,.0058,6);
+      for(const zz of [-.14,.17]){
+        const fastening=torus(parent,`${prefix} rope eye`,.014,.004,xx,seatY+.035,zz,materials.metal,false,10);fastening.rotation.y=Math.PI/2;
+      }
+    }
+    for(let j=0;j<3;j++)box(parent,`${prefix} broad back slat`,.39,.065,.024,0,seatY+.12+j*.085,.197,materials.fortWood[(j+1)%4]);
+    box(parent,`${prefix} front safety rail`,.39,.035,.035,0,seatY+.21,-.185,materials.fortFrame);
+    // The light strap hanging from the front bar is visible in the new photograph.
+    const strap=box(parent,`${prefix} ivory front strap`,.024,.235,.008,.015,seatY+.09,-.204,materials.chairCream);strap.rotation.z=.045;
   }
   // Colliders represent actual solid parts, never tree canopies or hanging cable.
   function collision(id,name,x,z,w,d,y0,y1,yaw=0){
@@ -247,56 +280,64 @@ export function buildBackyardMemories(THREE,site){
   {
     rod(tireTree,'Child-swing supporting branch',[0,2.56,0],[.8,2.72,-1.25],.066,materials.bark,.029,8);
     for(const xx of [.625,.975])rod(tireTree,'Child-swing forked attachment limb',[.60,2.65,-1.0],[xx,2.72,-1.25],.033,materials.bark,.020,7);
-    const p=makeItem('backyard-child-swing','Small wooden child swing',0,-20.90,.43,.40,2.72,{
-      symbol:'swing',confirmedPlacement:true,sourcePhotos:['IMG_9952.jpeg'],
-      notes:'A small slatted wood child swing is visible next to the tree in the March 1982 photo. The 0.40 m seat, nearby branch position and suspension height are provisional. It is a static prop.'
+    const p=makeItem('backyard-child-swing','Small wooden child swing',0,-20.90,.43,.42,2.72,{
+      symbol:'swing',confirmedPlacement:true,sourcePhotos:['IMG_9952.jpeg','IMG_0023.jpeg'],
+      notes:'The March 1982 photo establishes this separate swing beside the hammock tree. Slatted wood, arms, back and pale suspension ropes are refined using the new backyard seat photograph. This original attachment is retained; seat dimensions and height remain inferred.'
     });
-    for(let j=0;j<4;j++)box(p,'Child swing seat slat',.40,.035,.075,0,.58,-.135+j*.09,materials.endgrain);
-    for(const xx of [-.175,.175]){
-      rod(p,'Child swing back upright',[xx,.58,.17],[xx,.92,.20],.018,materials.endgrain,.018,7);
-      rod(p,'Child swing side arm',[xx,.77,-.17],[xx,.80,.19],.015,materials.endgrain,.015,7);
-      rod(p,'Child swing front support',[xx,.58,-.14],[xx,.78,-.14],.014,materials.endgrain,.014,7);
-      for(const zz of [-.13,.16])rod(p,'Child swing suspension cord',[xx,.60,zz],[xx,2.70,0],.006,materials.hammockRope,.006,6);
-    }
-    for(let j=0;j<3;j++)box(p,'Child swing back slat',.39,.052,.022,0,.70+j*.075,.185+j*.007,materials.endgrain);
-    rod(p,'Child swing front safety bar',[-.18,.78,-.17],[.18,.78,-.17],.016,materials.endgrain,.016,7);
-    collision('backyard-child-swing','Small suspended child seat',0,-20.90,.43,.40,.55,.96);
+    woodenToddlerSeat(p);
+    collision('backyard-child-swing','Small suspended child seat',0,-20.90,.43,.42,.55,.97);
   }
 
   // The raised timber fort is a visible memory prop. Elevated movement is not
   // enabled; the platform and ladder are solid instead of walk-through geometry.
-  const fort=makeItem('backyard-fort','Wooden fort with slide',6.0,-20.7,2.16,5.12,3.20,{yaw:.55,symbol:'fort',notes:'Provisional 2.0 m square timber fort, deck 1.30 m high, with north-facing metal slide. Decorative, not climbable in this pass.'});
+  const fort=makeItem('backyard-fort','Natural timber fort with slide',6.0,-20.7,2.16,5.12,3.20,{yaw:.55,symbol:'fort',sourcePhotos:['IMG_0023.jpeg'],notes:'Natural light tan vertical-board sides, visible posts, slatted platform and lower open entrance follow the new backyard photograph. The existing 2.0 m footprint, 1.30 m deck, north-facing slide and partly open canopy are retained estimates. Hidden construction is inferred; elevated climbing is not enabled.'});
   {
     const p=fort,deck=1.3;
     for(const x of [-.91,.91])for(const z of [-.91,.91]){
-      box(p,'Fort square timber post',.115,3.05,.115,x,1.525,z,materials.timber);
-      localCollision('backyard-fort','Fort timber post',p,x,z,.14,.14,0,3.05);
+      box(p,'Fort substantial square timber post',.135,3.05,.135,x,1.525,z,materials.fortFrame);
+      localCollision('backyard-fort','Fort timber post',p,x,z,.15,.15,0,3.05);
     }
-    for(let i=0;i<13;i++)box(p,'Fort deck plank',1.98,.075,.145,0,deck,-.90+i*.15,i%3===0?materials.endgrain:materials.timber);
-    for(const x of [-.84,.84])box(p,'Fort deck bearer',.12,.18,2.04,x,deck-.12,0,materials.darkwood);
-    for(const z of [-.84,.84])box(p,'Fort deck cross bearer',2.03,.18,.12,0,deck-.20,z,materials.darkwood);
+    for(let i=0;i<13;i++)box(p,'Fort upper deck plank',1.98,.075,.145,0,deck,-.90+i*.15,materials.fortWood[i%4]);
+    for(const x of [-.84,.84])box(p,'Fort deck bearer',.12,.18,2.04,x,deck-.12,0,materials.fortFrame);
+    for(const z of [-.84,.84])box(p,'Fort deck cross bearer',2.03,.18,.12,0,deck-.20,z,materials.fortFrame);
+    // Broad long boards replace the earlier thin picket interpretation. The
+    // photographed side is enclosed, while the ends still open onto the ladder
+    // and slide. Narrow uneven gaps keep individual pieces of lumber readable.
     for(const x of [-1.0,1.0]){
-      box(p,'Fort side handrail',.08,.09,2.08,x,2.13,0,materials.endgrain);
-      for(let i=0;i<10;i++)box(p,'Fort side rail picket',.045,.74,.055,x,1.72,-.90+i*.2,materials.timber);
-      rod(p,'Fort diagonal brace',[x*.90,.22,-.90],[x*.90,1.2,.10],.038,materials.timber,.038,5);
+      for(let i=0;i<12;i++){
+        const z=-.913+i*.166,height=2.08+(i%3)*.019;
+        box(p,'Fort rough vertical side board',.045,height,.153,x,.10+height/2,z,materials.fortWood[(i+(x>0?1:0))%4]);
+        if(i%4===1){
+          const knot=sphere(p,'Fort small visible board knot',1,x+Math.sign(x)*.025,.54+(i%3)*.43,z,materials.fortKnot,.002,.027,.012);knot.castShadow=false;
+        }
+        for(const y of [.38,1.23,2.05]){
+          const nail=cylinder(p,'Fort weathered board nail',.0032,.0032,.003,x+Math.sign(x)*.024,y,z,materials.darkmetal,6);nail.rotation.z=Math.PI/2;nail.castShadow=false;
+        }
+      }
+      for(const y of [.38,1.20,2.08])box(p,'Fort visible inner wall rail',.065,.10,2.04,x-Math.sign(x)*.050,y,0,materials.fortFrame);
+      box(p,'Fort side top rail',.09,.085,2.09,x,2.23,0,materials.fortWood[1]);
+      localCollision('backyard-fort','Fort solid boarded side',p,x,0,.055,2.04,.10,2.24);
     }
+    // A small low slatted landing at the open end echoes the platform visible
+    // next to the adult in IMG_0023; its hidden depth is an interpretation.
+    for(let i=0;i<7;i++)box(p,'Fort lower open entrance landing',1.78,.055,.145,0,.115,.06+i*.15,materials.fortWood[(i+1)%4]);
     // Both slide and ladder have a real gap in the front/back handrail.
     for(const z of [-1,1])for(const x of [-.73,.73]){
-      box(p,'Fort short end handrail',.55,.09,.08,x,2.13,z,materials.endgrain);
-      for(const dx of [-.18,0,.18])box(p,'Fort end rail picket',.055,.74,.045,x+dx,1.72,z,materials.timber);
+      box(p,'Fort short end handrail',.55,.09,.08,x,2.13,z,materials.fortWood[1]);
+      for(const dx of [-.18,0,.18])box(p,'Fort end rail picket',.055,.74,.045,x+dx,1.72,z,materials.fortFrame);
     }
     // A light slatted roof supplies shade without hiding the platform in aerial view.
     for(let i=0;i<14;i++){
       const x=-1.06+i*.163,y=3.05+.18*(1-Math.abs(x)/1.14);
-      box(p,'Fort slatted timber canopy',.13,.045,2.24,x,y,0,materials.endgrain);
+      box(p,'Fort slatted timber canopy',.13,.045,2.24,x,y,0,materials.fortWood[1]);
     }
     for(const z of [-1.04,1.04]){
-      rod(p,'Fort roof frame',[-1.12,3.04,z],[0,3.24,z],.04,materials.timber,.04,5);
-      rod(p,'Fort roof frame',[0,3.24,z],[1.12,3.04,z],.04,materials.timber,.04,5);
+      rod(p,'Fort roof frame',[-1.12,3.04,z],[0,3.24,z],.04,materials.fortFrame,.04,5);
+      rod(p,'Fort roof frame',[0,3.24,z],[1.12,3.04,z],.04,materials.fortFrame,.04,5);
     }
     // Five shallow wooden ladder treads lean toward the south opening.
-    for(const x of [-.37,.37])rod(p,'Fort ladder stringer',[x,.06,2.02],[x,1.32,1.01],.044,materials.timber,.044,6);
-    for(let i=0;i<5;i++){const t=(i+1)/5;box(p,'Fort ladder tread',.78,.055,.18,0,.06+t*1.24,2.02-t*1.01,materials.endgrain);}
+    for(const x of [-.37,.37])rod(p,'Fort ladder stringer',[x,.06,2.02],[x,1.32,1.01],.044,materials.fortFrame,.044,6);
+    for(let i=0;i<5;i++){const t=(i+1)/5;box(p,'Fort ladder tread',.78,.055,.18,0,.06+t*1.24,2.02-t*1.01,materials.fortWood[1]);}
     localCollision('backyard-fort','Raised fort platform',p,0,0,2.03,2.03,1.18,1.4);
     localCollision('backyard-fort','Fort ladder',p,0,1.52,.84,1.15,0,1.36);
     // A galvanized slide has a rolled bottom, turned-up sides and top handles.
@@ -316,28 +357,51 @@ export function buildBackyardMemories(THREE,site){
     localCollision('backyard-fort','Fort slide runout',p,0,-3.12,.73,1.32,0,.62);
   }
   {
-    const p=makeItem('backyard-fort-swings','Wooden swing and brown horse glider',6.0,-20.7,4.70,1.82,2.47,{
-      yaw:.55,symbol:'swing',confirmedPlacement:true,
-      notes:'Jared remembers one brown horse among the two playset swings. IMG_9959 shows a separate white spring horse and informs the horse anatomy only. Brown color and the horse-swing identity are confirmed; tandem saddles, suspended glider frame, exact size and mounting are interpreted pending the friend photograph.'
+    const p=makeItem('backyard-fort-swings','Two-place playset frame and black belt swing',6.0,-20.7,4.70,1.82,2.47,{
+      yaw:.55,symbol:'swing',confirmedPlacement:true,sourcePhotos:['IMG_0023.jpeg'],
+      notes:'The regular seat is a deeply curved black belt on silver chains, as photographed. The existing two-place beam and footprint are preserved. Its other slot has the photographed wood toddler seat in 1982 and the remembered brown horse glider in 1986; this age-based assignment is provisional because the new image is undated.'
     });
-    box(p,'Swing beam',3.56,.14,.14,-2.65,2.36,.1,materials.timber);
+    box(p,'Swing beam',3.56,.14,.14,-2.65,2.36,.1,materials.fortFrame);
     for(const z of [-.70,.90]){
-      rod(p,'Swing end A-frame',[-4.34,.03,z],[-4.34,2.38,.1],.065,materials.timber,.065,8);
+      rod(p,'Swing end A-frame',[-4.34,.03,z],[-4.34,2.38,.1],.065,materials.fortFrame,.065,8);
       localCollision('backyard-fort-swings','Swing A-frame foot',p,-4.34,z,.18,.18,0,.55);
     }
-    rod(p,'Swing A-frame brace',[-4.34,.85,-.42],[-4.34,.85,.62],.035,materials.endgrain,.035,6);
-    for(const x of [-2.02]){
-      box(p,'Wooden swing seat',.48,.045,.23,x,.53,.1,materials.darkwood);
-      for(const dx of [-.20,.20]){
-        rod(p,'Swing hanging rope',[x+dx,.55,.10],[x+dx,2.31,.10],.009,materials.rope,.009,6);
-        torus(p,'Swing eye bolt',.025,.007,x+dx,2.3,.10,materials.darkmetal,false,12);
+    rod(p,'Swing A-frame brace',[-4.34,.85,-.42],[-4.34,.85,.62],.035,materials.fortWood[1],.035,6);
+    {
+      const x=-2.02,half=.285,seatY=xx=>.52+.24*Math.pow(Math.abs(xx)/half,2.35),shape=new THREE.Shape();
+      for(let i=0;i<=32;i++){const xx=-half+i*half/16;i?shape.lineTo(xx,seatY(xx)):shape.moveTo(xx,seatY(xx));}
+      for(let i=32;i>=0;i--){const xx=-half+i*half/16;shape.lineTo(xx,seatY(xx)-.015);}shape.closePath();
+      const belt=new THREE.ExtrudeGeometry(shape,{depth:.205,bevelEnabled:true,bevelThickness:.002,bevelSize:.002,bevelSegments:2,curveSegments:24});
+      kit.mesh(p,'Photographed U-shaped black rubber belt seat',belt,materials.beltBlack,x,0,-.0025);
+      for(const side of [-1,1]){
+        const xx=x+side*.279;
+        const clip=box(p,'Belt seat galvanized end clip',.060,.014,.212,xx,.754,.10,materials.metal);clip.rotation.z=side*.92;
+        // Alternating oval links make the chains legible even close to the seat.
+        for(let k=0;k<38;k++){
+          const link=torus(p,'Alternating silver swing chain link',.012,.0029,xx,.792+k*.040,.10,materials.metal,false,10);
+          link.scale.y=1.62;link.rotation.y=(k%2)*Math.PI/2;
+        }
+        torus(p,'Swing beam eye bolt',.025,.007,xx,2.315,.10,materials.darkmetal,false,12);
       }
-      localCollision('backyard-fort-swings','Suspended swing seat',p,x,.1,.5,.27,.49,.59);
+      localCollision('backyard-fort-swings','Curved black belt swing seat',p,x,.1,.60,.23,.50,.80);
     }
+  }
+  const secondSwingX=6.0-3.32*Math.cos(.55)+.10*Math.sin(.55);
+  const secondSwingZ=-20.7+3.32*Math.sin(.55)+.10*Math.cos(.55);
+  {
+    const p=makeItem('backyard-toddler-swing','Wooden slatted playset toddler swing',secondSwingX,secondSwingZ,.45,.44,2.34,{
+      yaw:.55,symbol:'swing',sourcePhotos:['IMG_0023.jpeg'],eras:[1982],
+      notes:'Wooden seat with broad back slats, side arms, pale ropes and a light front strap follows IMG_0023. Shares the second playset position with the 1986 horse glider so the original two-seat beam is retained. The 1982 assignment is a provisional age-based interpretation of an undated photo; the separate tree swing remains at its earlier photographed anchor.'
+    });
+    woodenToddlerSeat(p,{seatY:.49,topY:2.31,prefix:'Playset toddler swing'});
+    for(const xx of [-.175,.175])torus(p,'Toddler swing beam eye bolt',.024,.007,xx,2.31,0,materials.darkmetal,false,12);
+    localCollision('backyard-toddler-swing','Wooden playset toddler seat',p,0,0,.43,.43,.46,.88);
+  }
+  {
     // One swing is a brown horse, with a long tandem saddle and front/rear
     // handholds. The photographed white spring horse is a shape reference,
     // not evidence that this suspended glider had the same frame or finish.
-    const horse=new THREE.Group();horse.name='Brown tandem horse swing';horse.position.set(-3.32,0,.1);p.add(horse);
+    const horse=makeItem('backyard-horse-swing','Brown tandem horse swing',secondSwingX,secondSwingZ,.61,1.42,2.34,{yaw:.55,symbol:'swing',eras:[1986],confirmedPlacement:true,notes:'Jared confirmed a brown horse among the two playset swings. Its sculpted body, tandem saddles, handholds, footrests and suspension remain interpreted. It occupies the same beam slot as the 1982 toddler seat; the era change is provisional pending more precise dating.'});
     const horseEllipsoid=(name,x,y,z,sx,sy,sz,mat)=>{
       const mesh=kit.mesh(horse,name,new THREE.SphereGeometry(1,20,14),mat,x,y,z);mesh.scale.set(sx,sy,sz);return mesh;
     };
@@ -370,7 +434,32 @@ export function buildBackyardMemories(THREE,site){
       rod(horse,'Horse horizontal footrest',[-.29,.39,z+.02],[.29,.39,z+.02],.017,materials.metal,.017,10);
       for(const side of [-1,1])rod(horse,'Horse rubber footrest end',[side*.20,.39,z+.02],[side*.29,.39,z+.02],.024,materials.horseDark,.024,10);
     }
-    localCollision('backyard-fort-swings','Brown horse swing body',p,-3.32,.08,.61,1.42,.35,1.39);
+    localCollision('backyard-horse-swing','Brown horse swing body',horse,0,-.02,.61,1.42,.35,1.39);
+  }
+
+  // IMG_0024 clearly shows a chunky yellow tabletop and rounded orange-red
+  // ends. The lower bench structure is partly cropped, so this stays a simple
+  // child-sized interpretation rather than inventing a manufacturer or model.
+  {
+    const p=makeItem('backyard-child-picnic-table','Orange and yellow child table with benches',5.25,-26.10,1.35,1.10,.57,{
+      yaw:-.14,symbol:'table',sourcePhotos:['IMG_0024.jpeg'],
+      notes:'The thick yellow top and rounded orange-red ends follow IMG_0024. Two low yellow bench seats, their hidden braces, estimated 0.55 m tabletop height and lawn location are interpreted from the cropped view. The set remains outdoors in both years; its food bowl and handled water cup are separately placed in the kitchen as requested.'
+    });
+    roundedBlock(p,'Thick rounded yellow child tabletop',1.20,.085,.62,.035,0,.525,0,materials.childTableYellow);
+    for(const x of [-.61,.61]){
+      roundedBlock(p,'Orange rounded table end cap',.17,.17,.69,.064,x,.485,0,materials.childTableOrange);
+      roundedBlock(p,'Orange lower bench support crossbar',.15,.10,1.05,.040,x,.235,0,materials.childTableOrange);
+      for(const side of [-1,1]){
+        const leg=roundedBlock(p,'Orange splayed molded child table leg',.15,.43,.19,.055,x,.235,side*.29,materials.childTableOrange);leg.rotation.x=side*.27;
+        roundedBlock(p,'Orange rounded child table foot',.18,.065,.27,.029,x,.040,side*.357,materials.childTableOrange);
+      }
+    }
+    for(const side of [-1,1]){
+      roundedBlock(p,'Yellow child bench seat',1.20,.072,.235,.030,0,.300,side*.43,materials.childTableYellow);
+      roundedBlock(p,'Orange bench underside brace',1.10,.052,.12,.023,0,.252,side*.43,materials.childTableOrange);
+    }
+    localCollision('backyard-child-picnic-table','Child picnic table top and rounded end supports',p,0,0,1.36,.70,0,.57);
+    for(const side of [-1,1])localCollision('backyard-child-picnic-table','Low yellow outdoor child bench',p,0,side*.43,1.22,.24,0,.34);
   }
 
   // Jared's cable car was a yellow triangle with two hand grips. The trolley
@@ -625,12 +714,19 @@ export function buildBackyardMemories(THREE,site){
     item.footprint=actualFootprint;
   }
   result.group.userData={...result.group.userData,source:'Jared’s childhood layout and family photographs',frontYardUnchanged:true};
-  return {...result,colliders,notes:[
+  let outdoorVisible=true;
+  for(const collider of colliders)collider.eras=[...result.items.find(item=>item.id===collider.itemId).eras];
+  const applyColliderEra=()=>{for(const collider of colliders)collider.enabled=outdoorVisible&&collider.eras.includes(result.getEra());};
+  const setEra=year=>{const activeYear=result.setEra(year);applyColliderEra();return activeYear;};
+  const setVisible=on=>{outdoorVisible=Boolean(on);result.setVisible(on);applyColliderEra();};
+  applyColliderEra();
+  return {...result,colliders,setEra,setVisible,notes:[
     'Outdoor objects follow the hand-drawn layout, later recollections and family photographs. Dimensions and concealed placement details remain provisional.',
     'The white inflatable pool follows IMG_9949, with an estimated 1.80 m outside diameter, 0.20 m rim height and about 0.10 m of shallow water. Original little blue fish and boat marks evoke its printed vinyl.',
     'The photographed hammock is an open cotton rope net with wooden spreaders, anchored directly to the garage east wall and nearby tree. Jared requested that its bed allow walking through; the garage wall and tree trunk remain solid. A small slatted child swing hangs nearby as in the March 1982 image.',
     'Pale turquoise and cream web chairs, a sage-green planter on thin folding legs, and a terracotta pot with red flowers follow visible backyard photo details. Their exact positions and arrangement are inferred within the established courtyard.',
-    'The fort is a 2.0 m timber platform with a 1.30 m deck, metal slide, one wooden rope swing and a brown tandem horse glider. Jared confirmed the brown horse swing; its long saddle, two handholds, footrests and suspended frame are interpreted. Elevated climbing is not enabled.',
+    'The fort keeps its established 2.0 m footprint and 1.30 m deck, with light natural vertical-board sides and an open lower entrance from IMG_0023. Its regular swing is a black curved belt on silver chains. The other slot has a wooden toddler seat in 1982 and Jared’s brown horse glider in 1986; that age-based allocation is provisional. Elevated climbing is not enabled.',
+    'The orange-and-yellow child table and low benches from IMG_0024 sit on the backyard lawn in both years. The tabletop color, thick rounded edge and orange ends are photo-supported; dimensions, hidden bench structure and placement are inferred. The matching food bowl and cup belong in the kitchen.',
     'Both basketball hoops face the street. The large hoop is mounted at the center of the garage; the other is a low plastic toy.',
     'The yellow cable car is a triangular hanging handhold with two handles, without a seat. Its east support tree stands beyond the fence in the neighboring yard.',
     'Red glass fragments lie behind the garage. Their scatter is decorative and does not block movement.',

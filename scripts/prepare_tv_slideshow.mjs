@@ -1,7 +1,9 @@
 /** Full-photo assets for the existing television slideshow.
- * Usage: node scripts/prepare_tv_slideshow.mjs /path/to/original-uploads [--verify]
+ * Usage: node scripts/prepare_tv_slideshow.mjs /path/to/original-uploads [--append] [--verify]
  * --verify checks source hashes, reproducible output bytes, dimensions, manifest
  * and catalog without writing files. Original uploads are always read-only.
+ * --append retains and verifies existing assets whose originals are unavailable,
+ * then prepares new sources. It never regenerates an already recorded asset.
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -11,9 +13,9 @@ import {createRequire} from 'node:module';
 import {createHash} from 'node:crypto';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-const sourceDirectory=process.argv[2],verifyOnly=process.argv.includes('--verify');
+const sourceDirectory=process.argv[2],verifyOnly=process.argv.includes('--verify'),appendOnly=process.argv.includes('--append');
 if(!sourceDirectory)throw new Error('Pass the directory containing the original house photographs.');
-if(process.argv.slice(3).some(value=>value!=='--verify'))throw new Error('Only --verify is supported after the input directory.');
+if(process.argv.slice(3).some(value=>!['--verify','--append'].includes(value)))throw new Error('Only --append and --verify are supported after the input directory.');
 const outputDirectory=path.join(root,'dist/assets/tv-slideshow');
 const catalogPath=path.join(root,'dist/js/tv-photo-catalog.js');
 const manifestPath=path.join(outputDirectory,'manifest.json');
@@ -57,30 +59,62 @@ const sourcePlan=[
   ['tv-room-fish-pillow','IMG_9946.jpeg','tv-room','Fish-pattern pillow in the TV room'],
   ['tv-room-drawings','IMG_9961.jpeg','tv-room','Childhood drawings on the paneled wall'],
   ['mothers-bicycle','IMG_9950.jpeg','backyard','Mom’s green bicycle with the yellow child seat'],
+  ['backyard-playset','IMG_0023.jpeg','backyard','Wooden playset, swings and the east fence'],
+  ['childs-outdoor-table','IMG_0024.jpeg','backyard','Yellow child’s table, food dish and water cup'],
 ];
 
 const duplicateAliases=new Map([['IMG_9949(1).jpeg','IMG_9949.jpeg'],['IMG_9959(1).jpeg','IMG_9959.jpeg']]);
-assert.equal(sourcePlan.length,29,'Expected all 29 unique supplied photographs.');
+assert.equal(sourcePlan.length,31,'Expected all 31 unique supplied photographs.');
 assert.equal(new Set(sourcePlan.map(item=>item[0])).size,sourcePlan.length,'Slide IDs must be unique.');
 assert.equal(new Set(sourcePlan.map(item=>item[1])).size,sourcePlan.length,'Source filenames must appear once.');
 const found=(await fs.readdir(sourceDirectory)).filter(name=>/\.(?:jpe?g|png|webp)$/i.test(name)).sort();
-assert.deepEqual(found.filter(name=>!duplicateAliases.has(name)),sourcePlan.map(item=>item[1]).sort(),'Unique input images and the full catalog must match exactly.');
-const duplicates=[];
-for(const [alias,original]of duplicateAliases){
-  if(!found.includes(alias))continue;
-  const aliasHash=hash(await fs.readFile(path.join(sourceDirectory,alias)));
-  assert.equal(aliasHash,hash(await fs.readFile(path.join(sourceDirectory,original))),'A known duplicate must remain byte-identical: '+alias);
-  duplicates.push({sourceFilename:alias,duplicateOf:original,sourceSha256:aliasHash,reason:'Byte-identical reupload; the original already appears once in the slideshow.'});
-}
+const expectedSources=new Set(sourcePlan.map(item=>item[1]));
+if(appendOnly)assert(found.every(name=>expectedSources.has(name)||duplicateAliases.has(name)),'Append input may contain only known source photographs and duplicate reuploads.');
+else assert.deepEqual(found.filter(name=>!duplicateAliases.has(name)),sourcePlan.map(item=>item[1]).sort(),'Unique input images and the full catalog must match exactly.');
 
 let previous=null;
 try{previous=JSON.parse(await fs.readFile(manifestPath,'utf8'));}
-catch(error){if(error.code!=='ENOENT')throw error;if(verifyOnly)throw new Error('No existing slideshow manifest to verify.');}
+catch(error){if(error.code!=='ENOENT')throw error;if(verifyOnly||appendOnly)throw new Error('An existing slideshow manifest is required to verify or append.');}
+const previousSlides=new Map(previous?.slides?.map(slide=>[slide.sourceFilename,slide])||[]);
+const duplicates=[];
+for(const [alias,original]of duplicateAliases){
+  const recordedAlias=appendOnly?previous?.duplicates?.find(item=>item.sourceFilename===alias):null;
+  if(!found.includes(alias)&&!recordedAlias)continue;
+  const aliasHash=found.includes(alias)?hash(await fs.readFile(path.join(sourceDirectory,alias))):recordedAlias.sourceSha256;
+  const originalHash=found.includes(original)?hash(await fs.readFile(path.join(sourceDirectory,original))):previousSlides.get(original)?.sourceSha256;
+  assert.equal(aliasHash,originalHash,'A known duplicate must remain byte-identical: '+alias);
+  duplicates.push({sourceFilename:alias,duplicateOf:original,sourceSha256:aliasHash,reason:'Byte-identical reupload; the original already appears once in the slideshow.'});
+}
+
 const previousSources=new Map(previous?.slides?.map(slide=>[slide.sourceFilename,slide.sourceSha256])||[]);
 const slides=[],sourceHashes=new Map();
+let retainedAssets=0,resizedSources=0;
 if(!verifyOnly)await fs.mkdir(outputDirectory,{recursive:true});
 
 for(const [index,[id,sourceFilename,section,title]] of sourcePlan.entries()){
+  const filename=String(index+1).padStart(2,'0')+'-'+id+'.webp',target=path.join(outputDirectory,filename);
+  const retained=appendOnly?previousSlides.get(sourceFilename):null;
+  if(retained){
+    for(const [key,value]of Object.entries({id,index,sourceFilename,section,title,filename,url:'assets/tv-slideshow/'+filename}))assert.equal(retained[key],value,'Retained slide metadata must match: '+key+' of '+sourceFilename);
+    const stored=await fs.readFile(target),decoded=await canvas.loadImage(stored);
+    assert.equal(hash(stored),retained.outputSha256,'Retained asset bytes changed: '+filename);
+    assert.equal(stored.length,retained.bytes);assert.equal(decoded.width,retained.width);assert.equal(decoded.height,retained.height);
+    assert.ok(Math.max(decoded.width,decoded.height)<=maxEdge);
+    if(found.includes(sourceFilename)){
+      const sourceBytes=await fs.readFile(path.join(sourceDirectory,sourceFilename));
+      assert.equal(hash(sourceBytes),retained.sourceSha256,'Original source has changed: '+sourceFilename);
+      if(verifyOnly){
+        const image=await canvas.loadImage(sourceBytes),scale=Math.min(1,maxEdge/Math.max(image.width,image.height));
+        const width=Math.max(1,Math.round(image.width*scale)),height=Math.max(1,Math.round(image.height*scale));
+        const output=canvas.createCanvas(width,height),context=output.getContext('2d');
+        context.imageSmoothingEnabled=true;context.imageSmoothingQuality='high';context.drawImage(image,0,0,width,height);
+        assert.deepEqual(stored,output.toBuffer('image/webp',quality),'Retained output differs from a fresh full-image resize: '+filename);
+        resizedSources++;
+      }
+    }
+    if(sourceHashes.has(retained.sourceSha256))throw new Error('Retained photographs must have unique source hashes: '+sourceFilename);
+    sourceHashes.set(retained.sourceSha256,sourceFilename);slides.push(retained);retainedAssets++;continue;
+  }
   const sourceBytes=await fs.readFile(path.join(sourceDirectory,sourceFilename)),sourceSha256=hash(sourceBytes);
   if(previousSources.has(sourceFilename))assert.equal(sourceSha256,previousSources.get(sourceFilename),'Original source has changed: '+sourceFilename);
   if(sourceHashes.has(sourceSha256))throw new Error('Byte-identical sources require explicit review: '+sourceFilename+' and '+sourceHashes.get(sourceSha256));
@@ -93,8 +127,7 @@ for(const [index,[id,sourceFilename,section,title]] of sourcePlan.entries()){
   // The entire decoded image is mapped to the entire output. No source crop,
   // perspective correction, artwork extraction, overlays or color filters.
   context.drawImage(image,0,0,width,height);
-  const bytes=output.toBuffer('image/webp',quality),filename=String(index+1).padStart(2,'0')+'-'+id+'.webp';
-  const target=path.join(outputDirectory,filename);
+  const bytes=output.toBuffer('image/webp',quality);resizedSources++;
   if(verifyOnly)assert.deepEqual(await fs.readFile(target),bytes,'Output differs from a fresh full-image resize: '+filename);
   else await fs.writeFile(target,bytes);
   const stored=await fs.readFile(target),decoded=await canvas.loadImage(stored);
@@ -128,6 +161,7 @@ if(verifyOnly){
 const outputFiles=(await fs.readdir(outputDirectory)).filter(name=>name.endsWith('.webp')).sort();
 assert.deepEqual(outputFiles,slides.map(slide=>slide.filename).sort(),'Unexpected or missing slideshow image files.');
 console.log(JSON.stringify({mode:verifyOnly?'verified':'prepared and verified',slideCount:slides.length,
+  retainedAssets,resizedSources,
   uniqueSourceHashes:sourceHashes.size,secondsPerSlide:5,loopDurationSeconds:slides.length*5,
   sourceTotalBytes:manifest.sourceTotalBytes,outputTotalBytes:manifest.outputTotalBytes,
   manifestSha256:hash(Buffer.from(manifestText)),catalogSha256:hash(Buffer.from(catalogText)),

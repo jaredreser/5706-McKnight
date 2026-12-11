@@ -29,4 +29,6 @@ export const tvPhotoSlides = [
   {"id":"tv-room-fish-pillow","filename":"27-tv-room-fish-pillow.webp","width":720,"height":960,"sourceFilename":"IMG_9946.jpeg","title":"Fish-pattern pillow in the TV room",url:new URL("../assets/tv-slideshow/27-tv-room-fish-pillow.webp",import.meta.url).href},
   {"id":"tv-room-drawings","filename":"28-tv-room-drawings.webp","width":960,"height":720,"sourceFilename":"IMG_9961.jpeg","title":"Childhood drawings on the paneled wall",url:new URL("../assets/tv-slideshow/28-tv-room-drawings.webp",import.meta.url).href},
   {"id":"mothers-bicycle","filename":"29-mothers-bicycle.webp","width":720,"height":960,"sourceFilename":"IMG_9950.jpeg","title":"Mom’s green bicycle with the yellow child seat",url:new URL("../assets/tv-slideshow/29-mothers-bicycle.webp",import.meta.url).href},
+  {"id":"backyard-playset","filename":"30-backyard-playset.webp","width":960,"height":720,"sourceFilename":"IMG_0023.jpeg","title":"Wooden playset, swings and the east fence",url:new URL("../assets/tv-slideshow/30-backyard-playset.webp",import.meta.url).href},
+  {"id":"childs-outdoor-table","filename":"31-childs-outdoor-table.webp","width":960,"height":720,"sourceFilename":"IMG_0024.jpeg","title":"Yellow child’s table, food dish and water cup",url:new URL("../assets/tv-slideshow/31-childs-outdoor-table.webp",import.meta.url).href},
 ];

@@ -281,7 +281,7 @@ The drawing does not provide furniture measurements, reliable cabinet dimensions
 |---|---|---:|
 ${roomSummaryRows}
 
-The furnished model includes the master and child beds, family-room couch and two armchairs, console television, small rectangular table, living corner chair, office computer and printer, keyboard, answering machine and comics. The TV and computer can be switched on and off with Space or the touch Interact button. The TV starts on and loops through all 29 unique supplied pictures at five seconds each. Space pauses the sequence by switching the TV off and resumes it when switched back on. The computer starts off with its generic green text display. Both displays are silent. Backyard objects are documented separately in \`docs/BACKYARD_MEMORIES.md\`.
+The furnished model includes the master and child beds, family-room couch and two armchairs, console television, small rectangular table, living corner chair, office computer and printer, keyboard, answering machine and comics. The TV and computer can be switched on and off with Space or the touch Interact button. The TV starts on and loops through all 31 unique supplied pictures at five seconds each. Space pauses the sequence by switching the TV off and resumes it when switched back on. The computer starts off with its generic green text display. Both displays are silent. Backyard objects are documented separately in \`docs/BACKYARD_MEMORIES.md\`.
 
 ## Bedroom photographs
 
@@ -316,6 +316,8 @@ The kitchen work area includes a double sink, electric stove, dishwasher with co
 The kitchen counter tops and visible edges now use deep navy square tile with light grout, following the counter edge visible behind the striped chair in \`IMG_9960.jpeg\`. Extending that finish to the other existing counter surfaces is an interpretation. The sink apertures and counter layout remain unchanged.
 
 The buffet holds a cream Pepperidge Farm Goldfish bag, a red-and-cream animal-cracker carton with a carry cord, and a yellow-and-red Nilla Wafers box. A 22 cm plate holds seven fish-shaped crackers, three animal crackers and four round wafers. The older Goldfish package in \`IMG_9955.jpeg\` guides its authored printing; the other cartons are period-inspired interpretations. These nonblocking tabletop details appear in both years and rest on the existing buffet tile surface.
+
+The new backyard photo supplies a small pale-yellow handled water cup and a rounded red food dish on a light base. They are placed on the existing kids table in the kitchen, as requested, with a small spoon. Both rest at the table's 0.52 m height above the floor and appear in both years. Their sizes, the food dish lid and precise positions remain interpretations. See \`docs/BACKYARD_PHOTO_DETAILS.md\` for the photo evidence and measured model bounds.
 
 The narrow utility room is arranged with washer, dryer and sewing table along the back side and a cylindrical water heater toward the east. This arrangement preserves the exterior doorway on the west and the kitchen connection toward the east. The equipment grouping comes from the drawing; its exact arrangement is adjusted to fit the existing room and usable circulation. Laundry appliance controls, sewing machine and table, and the water heater’s exterior fittings are included as recognizable visual details.
 

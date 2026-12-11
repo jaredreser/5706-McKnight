@@ -75,7 +75,7 @@ const furnishings=buildFurnishings(THREE,site,floorPlan,{...photoAssets,tvSlides
 tvSlideshow.setPlaying(false,0);
 const backyard=buildBackyardMemories(THREE,site);
 const photoProps=buildPhotoProps(THREE,site);
-furnishings.setEra(year);photoProps.setEra(year);grounds.setEra(year);
+furnishings.setEra(year);photoProps.setEra(year);grounds.setEra(year);backyard.setEra(year);
 if(garageView&&house.garage?.roofGroup)house.garage.roofGroup.visible=false;
 if(roomPhotoView||tvRoomView){house.roofGroup.visible=false;house.ceilingGroup.visible=false;interior.ceilingGroup.visible=false;house.setDoorsOpen(true);}
 if(interiorView){

@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "slideCount": 29,
+  "slideCount": 31,
   "secondsPerSlide": 5,
-  "loopDurationSeconds": 145,
+  "loopDurationSeconds": 155,
   "settings": {
     "format": "image/webp",
     "maxEdge": 960,
@@ -29,9 +29,9 @@
       "reason": "Byte-identical reupload; the original already appears once in the slideshow."
     }
   ],
-  "uniqueSourceHashes": 29,
-  "sourceTotalBytes": 10608555,
-  "outputTotalBytes": 2404372,
+  "uniqueSourceHashes": 31,
+  "sourceTotalBytes": 11604859,
+  "outputTotalBytes": 2591676,
   "slides": [
     {
       "id": "aerial-block",
@@ -525,6 +525,40 @@
       "height": 960,
       "bytes": 75350,
       "outputSha256": "78fbe9df3e7a2770585f34c3aa04765a0625596a43d81439cd1950cbbddd9276"
+    },
+    {
+      "id": "backyard-playset",
+      "index": 29,
+      "section": "backyard",
+      "title": "Wooden playset, swings and the east fence",
+      "sourceFilename": "IMG_0023.jpeg",
+      "sourceSha256": "42e134cf748f31b49e7a03a6a299302a03c65329c7a783fc844e9d571282ded9",
+      "sourceBytes": 535864,
+      "sourceWidth": 1536,
+      "sourceHeight": 1152,
+      "filename": "30-backyard-playset.webp",
+      "url": "assets/tv-slideshow/30-backyard-playset.webp",
+      "width": 960,
+      "height": 720,
+      "bytes": 105322,
+      "outputSha256": "ade4842d03e15b9cbc29f57f982ac63922f19d0cc65f3f6844b4962a07f30204"
+    },
+    {
+      "id": "childs-outdoor-table",
+      "index": 30,
+      "section": "backyard",
+      "title": "Yellow child’s table, food dish and water cup",
+      "sourceFilename": "IMG_0024.jpeg",
+      "sourceSha256": "dbefba359c719c881b50536ebd8b92f8f9d4b35f6d0a97461f30fb0bf18e706d",
+      "sourceBytes": 460440,
+      "sourceWidth": 1536,
+      "sourceHeight": 1152,
+      "filename": "31-childs-outdoor-table.webp",
+      "url": "assets/tv-slideshow/31-childs-outdoor-table.webp",
+      "width": 960,
+      "height": 720,
+      "bytes": 81982,
+      "outputSha256": "ffc8ce0754ead8b0497c84611031388502ba2422d0e121fc2525b88d947438fc"
     }
   ]
 }

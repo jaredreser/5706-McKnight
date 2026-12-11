@@ -1,8 +1,8 @@
 {
   "sourceHashes": {
-    "app.js": "a1bca0ca1d5c20152f3d058a321c6f57bf46a020e4295f1c4c6df2c97ab5cb2a",
+    "app.js": "e9c15da1af3c5801694c1f04d0492db745011af84055264d1cb194440111bb34",
     "army-jeep.js": "c7c9c680765b1750f78211dffd406b63d5623a9af281e1808207a9e3cec0eace",
-    "backyard-memories.js": "3af4caa4cbb28434d454e8edf44b00fdceb6f1576ecec890aaf9f8d3dbad6ee1",
+    "backyard-memories.js": "3691ac2bffc874cb31e1667b32364f475fb0142fbb2ddb991e6a372ddef120f7",
     "bathroom-fixtures.js": "a8039eb6f9cc80ae190e824051aa9abfece2eccdb326e05a56bc7742ccf8f3f6",
     "bedroom-folk-textile.js": "48aebf6e490c1bd11395c26f386291ebf5660bfea3d73c0c41ca6f577d773e44",
     "bedroom-photo-assets.js": "a476deb5520b8ba1dd224ef885daf9e6de19e64d3ca5f03070ba0ef98debce72",
@@ -13,17 +13,18 @@
     "childhood-wardrobe.js": "e786dbc3b78796700e648df38c07200c7a17273c9efa482c262e892ef8e342bf",
     "compass.js": "5a10b3bed28c33ee8ece4c4fd93bd64bd2d99212b7553fd800b87adcac19e045",
     "driving.js": "1983ff0e967354d1d5bbb3ee4917586a9ff5f61c7bf564f069d0425aacf840dd",
+    "east-fence.js": "a9758d5b1f73ccc297b7778926ba8520502e709429e8ac2acff1cebf952b734a",
     "era-controls.js": "87e10b792d0ccb995eeb2b34a0dcc611092f68be5dd2c01c2ff7c3df51dbb4da",
     "floorplan.js": "e7d85cb34196c9962e26dd066f494f24b93c902c9c7a6b0e080f50ed44baf8df",
     "furnishing-kit.js": "615727d193ca7f1aa375c81ed73fdd3d3a49bc986364082d2ba4d6840c3df640",
     "furnishings.js": "2b5708fa30936cc1692c2e81efef15a410b51be2cf0916bf2b1578dc36ad0d8c",
     "game-input.js": "789a3742aa963ff6e47c607b5adaca8aba1bba1dffec3d4822e73c0807958085",
     "garage-contents.js": "01d8c11a043a2225931565c4bc4e309cab90029faddcf07ef1c2b60f92cdc3cf",
-    "grounds.js": "5dc35e0e0cd826df33e7a1c6de87bdbdcbfcb1a9b7602e64d0934ca9ca5a27b1",
+    "grounds.js": "a2229e7ec8f222125a3554fc26c2aa37dca05c23d6be0a260b41c80e3c87beee",
     "house.js": "9b1a84543075ab41dc32b3d3ba0acc1e5acee97daafe6a0ef48690ce529dd1e2",
     "interior.js": "29ab6465fbabb90b31c8cad219ee407fe3c864b6ea870bf201d5f8a2d325b225",
     "kitchen-snacks.js": "88001a89557a11dbf772c7d31b11e41dbaad518e71be6d62e0bc621ea84acad6",
-    "kitchen-utility.js": "5f28fd413ab3a3efb7f8a2c48cba76fe828ca571e68865fb9382db5f933dd5c7",
+    "kitchen-utility.js": "9011981cd11df64fa67a488b26eb4e20cc9dfb17636fc4f765c1e11e8be8a29f",
     "materials.js": "d46d1489eaff0b88ae802a424cfd5485e33344b18901a4cbb89d730aa02db7b7",
     "mothers-bicycle.js": "a12bc1299bc3fb3eba81e785730d5157a05608edd653b0d7c0c6acc3ddd50ccd",
     "mustang-emblem.js": "5af472c72f08af6fa54af696e864fd389a4eb7cec8d585a3f8a9f41a114e7189",
@@ -35,7 +36,7 @@
     "remembered-interior.js": "1f66182d10a38e60b9c583db2125a7bc8034529662880cd42f97f40a7b4fb183",
     "site.js": "968e16b9df4da39a91651b22974aec5e67ff9ff01f2394b354c270cbda2d8f6f",
     "tables-storage.js": "bb61085bc755b5be1f681c6a43a1f30a439009319a12324bac479937bf52cdba",
-    "tv-photo-catalog.js": "7b1ba383742077cf3c66586bf14882dbf5d5da5eadb49e29394696929f94b784",
+    "tv-photo-catalog.js": "08e2f1dd726cff016f55183b157434798dc75c8b9ff25f3f04066126c7c2470a",
     "tv-photo-slideshow.js": "dfa3f936bc5a0139cc3b79386e05675c7d2b81f164cccef58725e4e04cd272e0",
     "tv-room-furniture.js": "abad4f2cc8e88b0c880fe75f6f68217496eb544d3ba4bb27b9bdeb47c99a387d",
     "tv-room-photo-assets.js": "24186871330c05995f4288c5d82293f438dbba569535c74a55101df4e692d0b3",
@@ -80,10 +81,12 @@
     "assets/tv-slideshow/26-tv-room-panda.webp": "218246ebbe5965004ddb50364db5e5faeb30e2b22de4d22b3f986f0366882287",
     "assets/tv-slideshow/27-tv-room-fish-pillow.webp": "dc69a6404e3d0c5042b09ac3d0ae204d0974e8714d4ee89c5ea713c1c91aa33a",
     "assets/tv-slideshow/28-tv-room-drawings.webp": "fb9b277f614ac2506bfa5cd32ea7def4c869f776c1cb9cc6cb57232802e73e62",
-    "assets/tv-slideshow/29-mothers-bicycle.webp": "78fbe9df3e7a2770585f34c3aa04765a0625596a43d81439cd1950cbbddd9276"
+    "assets/tv-slideshow/29-mothers-bicycle.webp": "78fbe9df3e7a2770585f34c3aa04765a0625596a43d81439cd1950cbbddd9276",
+    "assets/tv-slideshow/30-backyard-playset.webp": "ade4842d03e15b9cbc29f57f982ac63922f19d0cc65f3f6844b4962a07f30204",
+    "assets/tv-slideshow/31-childs-outdoor-table.webp": "ffc8ce0754ead8b0497c84611031388502ba2422d0e121fc2525b88d947438fc"
   },
   "renderer": "Blender 4.3.2 / Cycles CPU",
-  "note": "Actual exported project meshes and texture maps. Each view records its exact source and image-asset hashes. The v16 whole-bedroom, TV panda/table and kitchen-counter views use the complete final 1986 model with roof and ceiling hidden for lighting. Racing/bath close views and the isolated wardrobe have documented unchanged dependency checks. Older views retain their original hashes and years. Offline lighting, tone mapping and transparency approximate the browser renderer.",
+  "note": "Offline Blender review renders exported from the actual Three.js model. Lighting and tone mapping approximate the browser. Per-view source and asset hashes retain the exact model version used for each image; older views remain historical.",
   "renders": [
     {
       "view": "backyard-photo",
@@ -15545,6 +15548,4306 @@
       },
       "imageSha256": "27780f825f71a3d1c544d155b9176c59491ee80e3b8cc2cbebab37a853769d15",
       "reviewNote": "These close views were rendered before the unrelated final bedroom scroll/fan/textile/toy refinements. The racing set, comic placement, bathroom, closet, shell and visible table geometry are unchanged; exact original source hashes are retained."
+    },
+    {
+      "view": "backyard-playset-1982",
+      "path": "dist/previews/backyard-playset-1982.webp",
+      "seconds": 38.02,
+      "bytes": 300726,
+      "sceneMode": "property-details",
+      "year": 1982,
+      "propertyColor": {
+        "schema": "mcknight-property-color-v1",
+        "disposed": false,
+        "affectedObjects": 197,
+        "keptObjects": 369,
+        "patchedMaterials": 167,
+        "unsupportedMaterials": [],
+        "skippedObjects": [],
+        "metadata": {
+          "schema": "mcknight-property-color-v1",
+          "lot": {
+            "x0": -12.38,
+            "x1": 9.24,
+            "z0": -29.78,
+            "z1": 9.24
+          },
+          "weights": [
+            0.2126,
+            0.7152,
+            0.0722
+          ],
+          "stage": "final-output-after-fog",
+          "boundary": "inclusive",
+          "alpha": "preserve"
+        }
+      },
+      "neighborhood": {
+        "status": "Photographed street character with generic neighboring ranch houses; positions and trees are approximate.",
+        "buildings": [
+          {
+            "id": "north-west-1",
+            "type": "ranch",
+            "side": "north",
+            "roof": "gable",
+            "frontGable": true,
+            "bounds": {
+              "x0": -30.14,
+              "x1": -14.740000000000002,
+              "z0": -10.45,
+              "z1": -0.25
+            },
+            "frontZ": -0.25,
+            "estimated": true
+          },
+          {
+            "id": "north-west-1-garage",
+            "type": "detached-garage",
+            "bounds": {
+              "x0": -33.915,
+              "x1": -27.764999999999997,
+              "z0": -27.4,
+              "z1": -21.3
+            },
+            "estimated": true
+          },
+          {
+            "id": "north-west-2",
+            "type": "ranch",
+            "side": "north",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -53.415000000000006,
+              "x1": -37.665000000000006,
+              "z0": -10.499999999999998,
+              "z1": 0.15
+            },
+            "frontZ": 0.15,
+            "estimated": true
+          },
+          {
+            "id": "north-west-2-garage",
+            "type": "detached-garage",
+            "bounds": {
+              "x0": -40.21500000000001,
+              "x1": -34.065000000000005,
+              "z0": -27.4,
+              "z1": -21.3
+            },
+            "estimated": true
+          },
+          {
+            "id": "north-west-3",
+            "type": "ranch",
+            "side": "north",
+            "roof": "hip",
+            "frontGable": false,
+            "bounds": {
+              "x0": -73.69,
+              "x1": -57.59,
+              "z0": -11.65,
+              "z1": -0.55
+            },
+            "frontZ": -0.55,
+            "estimated": true
+          },
+          {
+            "id": "north-west-4",
+            "type": "ranch",
+            "side": "north",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -94.94000000000001,
+              "x1": -79.54,
+              "z0": -11.799999999999999,
+              "z1": -0.25
+            },
+            "frontZ": -0.25,
+            "estimated": true
+          },
+          {
+            "id": "north-west-4-garage",
+            "type": "detached-garage",
+            "bounds": {
+              "x0": -98.71500000000002,
+              "x1": -92.56500000000001,
+              "z0": -27.4,
+              "z1": -21.3
+            },
+            "estimated": true
+          },
+          {
+            "id": "north-west-5",
+            "type": "ranch",
+            "side": "north",
+            "roof": "gable",
+            "frontGable": true,
+            "bounds": {
+              "x0": -118.215,
+              "x1": -102.465,
+              "z0": -10.049999999999999,
+              "z1": 0.15
+            },
+            "frontZ": 0.15,
+            "estimated": true
+          },
+          {
+            "id": "north-west-6",
+            "type": "ranch",
+            "side": "north",
+            "roof": "hip",
+            "frontGable": false,
+            "bounds": {
+              "x0": -138.49,
+              "x1": -122.39,
+              "z0": -11.2,
+              "z1": -0.55
+            },
+            "frontZ": -0.55,
+            "estimated": true
+          },
+          {
+            "id": "north-west-7",
+            "type": "ranch",
+            "side": "north",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -159.74,
+              "x1": -144.34000000000003,
+              "z0": -11.35,
+              "z1": -0.25
+            },
+            "frontZ": -0.25,
+            "estimated": true
+          },
+          {
+            "id": "north-east-corner",
+            "type": "ranch",
+            "side": "north",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": 11.25,
+              "x1": 27.35,
+              "z0": -10.499999999999998,
+              "z1": 0.15
+            },
+            "frontZ": 0.15,
+            "estimated": true
+          },
+          {
+            "id": "north-east-corner-garage",
+            "type": "detached-garage",
+            "bounds": {
+              "x0": 25.575,
+              "x1": 31.724999999999998,
+              "z0": -27.4,
+              "z1": -21.3
+            },
+            "estimated": true
+          },
+          {
+            "id": "south-1",
+            "type": "ranch",
+            "side": "south",
+            "roof": "hip",
+            "frontGable": false,
+            "bounds": {
+              "x0": 13.7,
+              "x1": 29.8,
+              "z0": 32.7,
+              "z1": 43.800000000000004
+            },
+            "frontZ": 32.7,
+            "estimated": true
+          },
+          {
+            "id": "south-2",
+            "type": "ranch",
+            "side": "south",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -7.550000000000002,
+              "x1": 7.849999999999999,
+              "z0": 33,
+              "z1": 44.55
+            },
+            "frontZ": 33,
+            "estimated": true
+          },
+          {
+            "id": "south-2-garage",
+            "type": "detached-garage",
+            "bounds": {
+              "x0": -11.325000000000003,
+              "x1": -5.175000000000002,
+              "z0": 54.1,
+              "z1": 60.2
+            },
+            "estimated": true
+          },
+          {
+            "id": "south-3",
+            "type": "ranch",
+            "side": "south",
+            "roof": "gable",
+            "frontGable": true,
+            "bounds": {
+              "x0": -30.825000000000003,
+              "x1": -15.075000000000003,
+              "z0": 33.5,
+              "z1": 43.7
+            },
+            "frontZ": 33.5,
+            "estimated": true
+          },
+          {
+            "id": "south-4",
+            "type": "ranch",
+            "side": "south",
+            "roof": "hip",
+            "frontGable": false,
+            "bounds": {
+              "x0": -51.10000000000001,
+              "x1": -35.000000000000014,
+              "z0": 32.7,
+              "z1": 43.35
+            },
+            "frontZ": 32.7,
+            "estimated": true
+          },
+          {
+            "id": "south-5",
+            "type": "ranch",
+            "side": "south",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -72.35000000000001,
+              "x1": -56.95,
+              "z0": 33,
+              "z1": 44.1
+            },
+            "frontZ": 33,
+            "estimated": true
+          },
+          {
+            "id": "south-6",
+            "type": "ranch",
+            "side": "south",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -95.625,
+              "x1": -79.875,
+              "z0": 33.5,
+              "z1": 45.05
+            },
+            "frontZ": 33.5,
+            "estimated": true
+          },
+          {
+            "id": "south-7",
+            "type": "ranch",
+            "side": "south",
+            "roof": "hip",
+            "frontGable": true,
+            "bounds": {
+              "x0": -115.90000000000002,
+              "x1": -99.80000000000003,
+              "z0": 32.7,
+              "z1": 42.900000000000006
+            },
+            "frontZ": 32.7,
+            "estimated": true
+          },
+          {
+            "id": "south-8",
+            "type": "ranch",
+            "side": "south",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -137.15,
+              "x1": -121.75000000000001,
+              "z0": 33,
+              "z1": 43.65
+            },
+            "frontZ": 33,
+            "estimated": true
+          },
+          {
+            "id": "south-8-garage",
+            "type": "detached-garage",
+            "bounds": {
+              "x0": -140.925,
+              "x1": -134.77500000000003,
+              "z0": 54.1,
+              "z1": 60.2
+            },
+            "estimated": true
+          },
+          {
+            "id": "south-9",
+            "type": "ranch",
+            "side": "south",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -160.425,
+              "x1": -144.675,
+              "z0": 33.5,
+              "z1": 44.6
+            },
+            "frontZ": 33.5,
+            "estimated": true
+          },
+          {
+            "id": "beyond-junction-north",
+            "type": "ranch",
+            "side": "north",
+            "roof": "hip",
+            "frontGable": false,
+            "bounds": {
+              "x0": 56.7,
+              "x1": 72.8,
+              "z0": -11.2,
+              "z1": -0.55
+            },
+            "frontZ": -0.55,
+            "estimated": true
+          },
+          {
+            "id": "beyond-junction-south",
+            "type": "ranch",
+            "side": "south",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": 57.05,
+              "x1": 72.45,
+              "z0": 33,
+              "z1": 44.1
+            },
+            "frontZ": 33,
+            "estimated": true
+          }
+        ],
+        "trees": [
+          {
+            "id": "north-west-1-front-oak",
+            "x": -19.540000000000003,
+            "z": 5.2,
+            "height": 8.76276565594878,
+            "crownRadius": 5.392716078869999,
+            "trunkRadius": 0.3250561541423667,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-1-back-oak",
+            "x": -18.64,
+            "z": -17.2,
+            "height": 8.124272892340086,
+            "crownRadius": 4.182529165735469,
+            "trunkRadius": 0.271867410764331,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-2-front-oak",
+            "x": -49.040000000000006,
+            "z": 5.65,
+            "height": 8.921983523835427,
+            "crownRadius": 4.944684980018065,
+            "trunkRadius": 0.2932300071186852,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-3-front-oak",
+            "x": -62.74,
+            "z": 6.1000000000000005,
+            "height": 8.662214327073656,
+            "crownRadius": 5.14788504190743,
+            "trunkRadius": 0.37162213857290344,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-4-front-oak",
+            "x": -90.74000000000001,
+            "z": 5.2,
+            "height": 9.049741054066457,
+            "crownRadius": 5.446355981798843,
+            "trunkRadius": 0.36138109659045003,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-5-front-oak",
+            "x": -107.44,
+            "z": 5.65,
+            "height": 9.758135873283258,
+            "crownRadius": 5.036609786543996,
+            "trunkRadius": 0.2826457418559585,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-5-back-oak",
+            "x": -106.54,
+            "z": -17.2,
+            "height": 8.637071864814498,
+            "crownRadius": 4.210116926394403,
+            "trunkRadius": 0.2481178164936137,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-6-front-oak",
+            "x": -133.94,
+            "z": 6.1000000000000005,
+            "height": 9.907550894471816,
+            "crownRadius": 5.30224527714774,
+            "trunkRadius": 0.3053953776764218,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-7-front-oak",
+            "x": -149.14000000000001,
+            "z": 5.2,
+            "height": 9.690001037961803,
+            "crownRadius": 4.7139634271711115,
+            "trunkRadius": 0.35137217238214796,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-east-corner-front-oak",
+            "x": 15.8,
+            "z": 5.65,
+            "height": 10.119280443887225,
+            "crownRadius": 5.162378990817815,
+            "trunkRadius": 0.3040624462699984,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-1-front-oak",
+            "x": 24.65,
+            "z": 26.8,
+            "height": 9.236130407319402,
+            "crownRadius": 4.782039078501985,
+            "trunkRadius": 0.27577616332410837,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-2-front-oak",
+            "x": -3.3500000000000014,
+            "z": 27.6,
+            "height": 7.773966172228566,
+            "crownRadius": 4.453475425578653,
+            "trunkRadius": 0.2661064764174167,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-3-front-oak",
+            "x": -20.050000000000004,
+            "z": 27.200000000000003,
+            "height": 8.92175660230685,
+            "crownRadius": 4.832156566651538,
+            "trunkRadius": 0.35013124095234094,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-4-front-oak",
+            "x": -46.55000000000001,
+            "z": 26.8,
+            "height": 8.716060879363678,
+            "crownRadius": 4.269249909352511,
+            "trunkRadius": 0.3574449548062403,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-5-front-oak",
+            "x": -61.75000000000001,
+            "z": 27.6,
+            "height": 8.974989369862712,
+            "crownRadius": 4.234609856819734,
+            "trunkRadius": 0.28289747908241114,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-6-front-oak",
+            "x": -91.25,
+            "z": 27.200000000000003,
+            "height": 8.965417957502416,
+            "crownRadius": 4.243965956196189,
+            "trunkRadius": 0.3454683762601111,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-7-front-oak",
+            "x": -104.95000000000002,
+            "z": 26.8,
+            "height": 8.571160322573967,
+            "crownRadius": 4.611866357186809,
+            "trunkRadius": 0.27981303484360687,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-8-front-oak",
+            "x": -132.95000000000002,
+            "z": 27.6,
+            "height": 8.36581231753621,
+            "crownRadius": 5.056263318983838,
+            "trunkRadius": 0.32568161075650714,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-9-front-oak",
+            "x": -149.65,
+            "z": 27.200000000000003,
+            "height": 7.740322255020028,
+            "crownRadius": 4.828313458459451,
+            "trunkRadius": 0.31767499475139194,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "beyond-junction-north-front-oak",
+            "x": 61.25,
+            "z": 6.1000000000000005,
+            "height": 8.269365257286466,
+            "crownRadius": 5.116839869981631,
+            "trunkRadius": 0.35214305908358656,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "beyond-junction-south-front-oak",
+            "x": 67.65,
+            "z": 27.6,
+            "height": 9.246026536452582,
+            "crownRadius": 4.250008748546242,
+            "trunkRadius": 0.27253011778653596,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "distant-context-oak-0",
+            "x": -176,
+            "z": 5,
+            "height": 8.133294078714679,
+            "crownRadius": 4.468086972809396,
+            "trunkRadius": 0.3132295339313569,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "distant-context-oak-1",
+            "x": -180,
+            "z": 29,
+            "height": 8.141423100789542,
+            "crownRadius": 4.268347618286498,
+            "trunkRadius": 0.25484819427656474,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "distant-context-oak-2",
+            "x": 30,
+            "z": -40,
+            "height": 8.040960113469044,
+            "crownRadius": 4.116142256441526,
+            "trunkRadius": 0.3224579440626549,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "distant-context-oak-3",
+            "x": 49,
+            "z": -36,
+            "height": 7.456728083805646,
+            "crownRadius": 4.511044773668982,
+            "trunkRadius": 0.2850813881127397,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "distant-context-oak-4",
+            "x": 29,
+            "z": 68,
+            "height": 8.157554228424559,
+            "crownRadius": 4.654584660916589,
+            "trunkRadius": 0.29558809513237794,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "distant-context-oak-5",
+            "x": 50,
+            "z": 72,
+            "height": 7.431530633640941,
+            "crownRadius": 4.568969547864981,
+            "trunkRadius": 0.28960130547324664,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          }
+        ],
+        "houseCount": 19,
+        "treeCount": 27,
+        "references": [
+          "IMG_9923.webp",
+          "IMG_9924.webp",
+          "IMG_9925.webp",
+          "IMG_9926.webp",
+          "IMG_9927.webp",
+          "IMG_9928.webp",
+          "IMG_9929.webp"
+        ],
+        "bounds": {
+          "min": [
+            -184.82806625289723,
+            -0.539141409437768,
+            -43.988572404890455
+          ],
+          "max": [
+            73.20999908447266,
+            10.181669290757144,
+            76.46729092185089
+          ]
+        },
+        "junction": {
+          "x": 39.3,
+          "width": 7.6,
+          "z0": -60,
+          "z1": 85,
+          "cornerRadius": 3.2,
+          "status": "Approximate Landsdowne junction from the supplied aerial; not a surveyed intersection."
+        },
+        "protectedParcel": {
+          "x0": -12.38,
+          "x1": 9.24,
+          "z0": -29.78,
+          "z1": 9.24
+        },
+        "protectedNeighborTree": {
+          "x": 10.55,
+          "z": -25.35
+        },
+        "streetViews": {
+          "west": {
+            "position": [
+              0,
+              1.95,
+              9
+            ],
+            "target": [
+              -80,
+              2.8,
+              15.5
+            ]
+          },
+          "east": {
+            "position": [
+              0,
+              1.95,
+              9
+            ],
+            "target": [
+              39,
+              2.5,
+              16.5
+            ]
+          },
+          "blockAerial": {
+            "position": [
+              -48,
+              100,
+              115
+            ],
+            "target": [
+              -48,
+              0,
+              14
+            ]
+          }
+        },
+        "interpretation": "Nearby gabled ranch massing, low roof rhythm, mature spreading trees and street lamps follow the photos. Exact neighboring plans, tree species/positions and historical details are generic approximations. No historical address numbers are authored."
+      },
+      "includeLabels": false,
+      "televisionSlideshow": {
+        "supported": true,
+        "status": "paused",
+        "playing": false,
+        "disposed": false,
+        "ready": true,
+        "index": 0,
+        "slideId": "aerial-block",
+        "sourceFilename": "IMG_9929.webp",
+        "total": 31,
+        "intervalMs": 5000,
+        "elapsedMs": 0,
+        "remainingMs": 5000,
+        "nextIndex": 1,
+        "loading": true,
+        "cacheSize": 2,
+        "failedIndices": [],
+        "displayedCount": 1,
+        "frame": {
+          "x": 49.920000000000016,
+          "y": 91.184,
+          "width": 668.16,
+          "height": 307.632,
+          "imageWidth": 960,
+          "imageHeight": 442
+        },
+        "width": 768,
+        "height": 490,
+        "safeMargin": 0.065,
+        "lastError": null
+      },
+      "sourceHashes": {
+        "app.js": "e9c15da1af3c5801694c1f04d0492db745011af84055264d1cb194440111bb34",
+        "army-jeep.js": "c7c9c680765b1750f78211dffd406b63d5623a9af281e1808207a9e3cec0eace",
+        "backyard-memories.js": "3691ac2bffc874cb31e1667b32364f475fb0142fbb2ddb991e6a372ddef120f7",
+        "bathroom-fixtures.js": "a8039eb6f9cc80ae190e824051aa9abfece2eccdb326e05a56bc7742ccf8f3f6",
+        "bedroom-folk-textile.js": "48aebf6e490c1bd11395c26f386291ebf5660bfea3d73c0c41ca6f577d773e44",
+        "bedroom-photo-assets.js": "a476deb5520b8ba1dd224ef885daf9e6de19e64d3ca5f03070ba0ef98debce72",
+        "bedroom-racing-set.js": "6a4db73892eaf7c847b564d0cfc0272d98466648081bb7fe82d7e85c6242bb0d",
+        "childhood-bedroom.js": "bfaf2f5fd64c8042a2a40bd27a9ef043b15a69913cd131c571eda7fe1936b3b4",
+        "childhood-crib.js": "ff24b29c182d35c52951f0484189dd3c1c764e6cccacb8fe441f46dec69ba462",
+        "childhood-keepsakes.js": "18e33601f9f1f6c1b8236b2a276fcc0d38ebab3bdb6000774572d8690c1fb536",
+        "childhood-wardrobe.js": "e786dbc3b78796700e648df38c07200c7a17273c9efa482c262e892ef8e342bf",
+        "compass.js": "5a10b3bed28c33ee8ece4c4fd93bd64bd2d99212b7553fd800b87adcac19e045",
+        "driving.js": "1983ff0e967354d1d5bbb3ee4917586a9ff5f61c7bf564f069d0425aacf840dd",
+        "east-fence.js": "a9758d5b1f73ccc297b7778926ba8520502e709429e8ac2acff1cebf952b734a",
+        "era-controls.js": "87e10b792d0ccb995eeb2b34a0dcc611092f68be5dd2c01c2ff7c3df51dbb4da",
+        "floorplan.js": "e7d85cb34196c9962e26dd066f494f24b93c902c9c7a6b0e080f50ed44baf8df",
+        "furnishing-kit.js": "615727d193ca7f1aa375c81ed73fdd3d3a49bc986364082d2ba4d6840c3df640",
+        "furnishings.js": "2b5708fa30936cc1692c2e81efef15a410b51be2cf0916bf2b1578dc36ad0d8c",
+        "game-input.js": "789a3742aa963ff6e47c607b5adaca8aba1bba1dffec3d4822e73c0807958085",
+        "garage-contents.js": "01d8c11a043a2225931565c4bc4e309cab90029faddcf07ef1c2b60f92cdc3cf",
+        "grounds.js": "a2229e7ec8f222125a3554fc26c2aa37dca05c23d6be0a260b41c80e3c87beee",
+        "house.js": "9b1a84543075ab41dc32b3d3ba0acc1e5acee97daafe6a0ef48690ce529dd1e2",
+        "interior.js": "29ab6465fbabb90b31c8cad219ee407fe3c864b6ea870bf201d5f8a2d325b225",
+        "kitchen-snacks.js": "88001a89557a11dbf772c7d31b11e41dbaad518e71be6d62e0bc621ea84acad6",
+        "kitchen-utility.js": "9011981cd11df64fa67a488b26eb4e20cc9dfb17636fc4f765c1e11e8be8a29f",
+        "materials.js": "d46d1489eaff0b88ae802a424cfd5485e33344b18901a4cbb89d730aa02db7b7",
+        "mothers-bicycle.js": "a12bc1299bc3fb3eba81e785730d5157a05608edd653b0d7c0c6acc3ddd50ccd",
+        "mustang-emblem.js": "5af472c72f08af6fa54af696e864fd389a4eb7cec8d585a3f8a9f41a114e7189",
+        "mustang-ii.js": "6ff9410d51194bd7465b8a982410b1611b0112b40b0617d0fb40f0820c7c38d1",
+        "neighborhood.js": "6976a1d6ea6b65fb5380990ef0aada3d01ad9dd7d11cc2563e4096d48baa312c",
+        "period-cars.js": "af9666fadae49d58e1128425fc35c3d430a0ee54d604858313a9bdde59fe9d8c",
+        "photo-props.js": "1256016ccfc4a97e36ea79b23b0b958408e0607dbe3cbfef262e514fe50cbd2b",
+        "property-color.js": "b838b09906e7011c2159d598d9ed5acad4dbaf75dd8e0b8e5047d3556420079f",
+        "remembered-interior.js": "1f66182d10a38e60b9c583db2125a7bc8034529662880cd42f97f40a7b4fb183",
+        "site.js": "968e16b9df4da39a91651b22974aec5e67ff9ff01f2394b354c270cbda2d8f6f",
+        "tables-storage.js": "bb61085bc755b5be1f681c6a43a1f30a439009319a12324bac479937bf52cdba",
+        "tv-photo-catalog.js": "08e2f1dd726cff016f55183b157434798dc75c8b9ff25f3f04066126c7c2470a",
+        "tv-photo-slideshow.js": "dfa3f936bc5a0139cc3b79386e05675c7d2b81f164cccef58725e4e04cd272e0",
+        "tv-room-furniture.js": "abad4f2cc8e88b0c880fe75f6f68217496eb544d3ba4bb27b9bdeb47c99a387d",
+        "tv-room-photo-assets.js": "24186871330c05995f4288c5d82293f438dbba569535c74a55101df4e692d0b3",
+        "tv-room-shell.js": "f664804d2f541db929f0c5a7c9a89d6a84ce171e32e2a93754386172bd9f5c96",
+        "vehicle-kit.js": "d633f95a63425ffdf8df3d5a3b9f81e64cd5cff688ce48d1f45c2e1989528471",
+        "vehicles.js": "4e52506d16144fc6ff027caa198fe15aef159cd5ad226b91d8ed67fcb31e2b4f",
+        "volvo-240.js": "6bf18b2ae7b0b4eb7abe2f7614bffe3e5f151bbe861d755573b80317c3288e7f"
+      },
+      "assetHashes": {
+        "assets/bedroom/airplane-needlepoint.webp": "51eabc18e6caadba72d0285f53b38ff761b45f5600ab61fd11134b10d218adf3",
+        "assets/comics/the-time-machine.webp": "f59ebfcfec886f30556386542e6390ae531cabde90e718306942d904d2d6d6bb",
+        "assets/comics/off-on-a-comet.webp": "0ab8aff8bb81781ffb0b9208a4c8bf3c663c051dbb6aac3421ccc9600f265d7e",
+        "assets/tv-room/drawing-portrait.webp": "3c7ed255c208d0a3a23eca94f7960f78c6a04fa958da3c77f934d5a716916233",
+        "assets/tv-room/drawing-landscape.webp": "e953e4ebe309cb3c34902852624cafa2d11405ac316e45a7901dd7e51249df52",
+        "assets/tv-room/drawing-abstract.webp": "457e20e5b2202a13e692bd4da366c114c3e3a4b8869fb6f7dbe12c9b7a7e51ac",
+        "assets/tv-room/fish-pillow.webp": "d51924e9d52c6cd1e1a3d223f0ef0150c73313b8e64618100002671486329a7a",
+        "assets/tv-slideshow/01-aerial-block.webp": "0631f7946d0e618d9be3d7abdb2c54a9fa5db8faa1f4acf889f2028d3970a8b7",
+        "assets/tv-slideshow/02-aerial-lot.webp": "2c1ba0855ea1cfb83b2dc9a50d1eab6454901c417438963debf2e65f9dd351d4",
+        "assets/tv-slideshow/03-front-walk.webp": "df27296d02747007cb9ef642d0b017a2a5bfd1e1f3d73ab08381217cef92c891",
+        "assets/tv-slideshow/04-front-house.webp": "f557fa61b73d51afd6a8adc5ab1de83cf3a05a9ee9ea83ac263c13b1771ba4b9",
+        "assets/tv-slideshow/05-front-yard.webp": "0fa735db054a4a90a7ff4a91804c833952606394d5c53cbedb20af29f9b6d796",
+        "assets/tv-slideshow/06-house-side.webp": "98e1095d60c966b7ebdccb1c64a06c29c232ea92021271eed7db991ffac5f89c",
+        "assets/tv-slideshow/07-driveway-garage.webp": "2d163b04998ccea94527e3ad789594cec4642b3e51e59cef1cfb4ff3593d9162",
+        "assets/tv-slideshow/08-street-east.webp": "bbcdec410199c4977221e5b2100b9c09936b06dd27b666cf59b64dbe79595d28",
+        "assets/tv-slideshow/09-street-west.webp": "64f869397514f19b1376a7500a3776653634d4f797d7882dbe6c55fbf6cbccbb",
+        "assets/tv-slideshow/10-red-bicycle.webp": "2c966ded1534e9eb3e96bd01f29e0116169e20786c9519cee614811d76cee7f3",
+        "assets/tv-slideshow/11-layout-original.webp": "e123633cc7b9bf6810425717dad555f6b8ee6e7ef4a42490cf90058ea814152c",
+        "assets/tv-slideshow/12-layout-detail.webp": "df94392ce668655144ec596b6e6aa205b9ec76c330ad82b0125f333fd7f2678d",
+        "assets/tv-slideshow/13-backyard-gathering.webp": "76b0070f97e4c265721efcab9d7223198903a2addc4fb39a295fb7718bfc6204",
+        "assets/tv-slideshow/14-spring-horse.webp": "b43bd5a31ec2e4d3860cd66ea9a8bfda08da3676c874b4e35d4bcc865e444e81",
+        "assets/tv-slideshow/15-hammock-carriage.webp": "f28cd85128c12388fb30e6b9802ddbb368d7f866defc3a8fc72100293297cc0a",
+        "assets/tv-slideshow/16-hammock-family.webp": "fc3ebd5f9e5cc95c13503e7009a95246b0297723d47ddd69173b4e8fefbaf35f",
+        "assets/tv-slideshow/17-inflatable-pool.webp": "9aa61ce6c15681de6051de5064cba68ebdf8593bd108c75a86906726ce442324",
+        "assets/tv-slideshow/18-bedroom-wide.webp": "ae47ec640b50852e681138d1ee11e0af2bf3ba3ce5d6fc0851e06a1c22db1c9b",
+        "assets/tv-slideshow/19-bedroom-headboard.webp": "3fec13aad78e5217a8bbbacb5c08ff2fef8b1ec18ae4b944562858a3310f2a5a",
+        "assets/tv-slideshow/20-bedroom-stuffed-animals.webp": "e22c97afaa740acbde2206abe4a11460270c87439774af3f7aea097cede3c47a",
+        "assets/tv-slideshow/21-bedroom-lamp.webp": "dee7c4dd5d06077dfeea6e79651a3debd9b2d2b009ee85d881fb31bc27827bc8",
+        "assets/tv-slideshow/22-bedroom-airplanes.webp": "558fed6e1bf270ebc0f7f59dce9d1006518234559e641b1be26d4c383b4f3909",
+        "assets/tv-slideshow/23-bathroom-white-tiles.webp": "252a5f44000cfe558647b0c82d20fb3d12c70daf9fb14f43815bb2bf70d387ef",
+        "assets/tv-slideshow/24-tv-room-table.webp": "7af94c5bd4d6f1d2d51b306f2974585e3b0d24d7f45f2d7b8ef90688a2dcd51d",
+        "assets/tv-slideshow/25-tv-room-striped-chair.webp": "2e78f57b9b7e5c33534f19cb63d8b8d091e30de64034a95df8dec5f74889ba99",
+        "assets/tv-slideshow/26-tv-room-panda.webp": "218246ebbe5965004ddb50364db5e5faeb30e2b22de4d22b3f986f0366882287",
+        "assets/tv-slideshow/27-tv-room-fish-pillow.webp": "dc69a6404e3d0c5042b09ac3d0ae204d0974e8714d4ee89c5ea713c1c91aa33a",
+        "assets/tv-slideshow/28-tv-room-drawings.webp": "fb9b277f614ac2506bfa5cd32ea7def4c869f776c1cb9cc6cb57232802e73e62",
+        "assets/tv-slideshow/29-mothers-bicycle.webp": "78fbe9df3e7a2770585f34c3aa04765a0625596a43d81439cd1950cbbddd9276",
+        "assets/tv-slideshow/30-backyard-playset.webp": "ade4842d03e15b9cbc29f57f982ac63922f19d0cc65f3f6844b4962a07f30204",
+        "assets/tv-slideshow/31-childs-outdoor-table.webp": "ffc8ce0754ead8b0497c84611031388502ba2422d0e121fc2525b88d947438fc"
+      }
+    },
+    {
+      "view": "child-picnic-table",
+      "path": "dist/previews/child-picnic-table.webp",
+      "seconds": 29.24,
+      "bytes": 370844,
+      "sceneMode": "property-details",
+      "year": 1982,
+      "propertyColor": {
+        "schema": "mcknight-property-color-v1",
+        "disposed": false,
+        "affectedObjects": 197,
+        "keptObjects": 369,
+        "patchedMaterials": 167,
+        "unsupportedMaterials": [],
+        "skippedObjects": [],
+        "metadata": {
+          "schema": "mcknight-property-color-v1",
+          "lot": {
+            "x0": -12.38,
+            "x1": 9.24,
+            "z0": -29.78,
+            "z1": 9.24
+          },
+          "weights": [
+            0.2126,
+            0.7152,
+            0.0722
+          ],
+          "stage": "final-output-after-fog",
+          "boundary": "inclusive",
+          "alpha": "preserve"
+        }
+      },
+      "neighborhood": {
+        "status": "Photographed street character with generic neighboring ranch houses; positions and trees are approximate.",
+        "buildings": [
+          {
+            "id": "north-west-1",
+            "type": "ranch",
+            "side": "north",
+            "roof": "gable",
+            "frontGable": true,
+            "bounds": {
+              "x0": -30.14,
+              "x1": -14.740000000000002,
+              "z0": -10.45,
+              "z1": -0.25
+            },
+            "frontZ": -0.25,
+            "estimated": true
+          },
+          {
+            "id": "north-west-1-garage",
+            "type": "detached-garage",
+            "bounds": {
+              "x0": -33.915,
+              "x1": -27.764999999999997,
+              "z0": -27.4,
+              "z1": -21.3
+            },
+            "estimated": true
+          },
+          {
+            "id": "north-west-2",
+            "type": "ranch",
+            "side": "north",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -53.415000000000006,
+              "x1": -37.665000000000006,
+              "z0": -10.499999999999998,
+              "z1": 0.15
+            },
+            "frontZ": 0.15,
+            "estimated": true
+          },
+          {
+            "id": "north-west-2-garage",
+            "type": "detached-garage",
+            "bounds": {
+              "x0": -40.21500000000001,
+              "x1": -34.065000000000005,
+              "z0": -27.4,
+              "z1": -21.3
+            },
+            "estimated": true
+          },
+          {
+            "id": "north-west-3",
+            "type": "ranch",
+            "side": "north",
+            "roof": "hip",
+            "frontGable": false,
+            "bounds": {
+              "x0": -73.69,
+              "x1": -57.59,
+              "z0": -11.65,
+              "z1": -0.55
+            },
+            "frontZ": -0.55,
+            "estimated": true
+          },
+          {
+            "id": "north-west-4",
+            "type": "ranch",
+            "side": "north",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -94.94000000000001,
+              "x1": -79.54,
+              "z0": -11.799999999999999,
+              "z1": -0.25
+            },
+            "frontZ": -0.25,
+            "estimated": true
+          },
+          {
+            "id": "north-west-4-garage",
+            "type": "detached-garage",
+            "bounds": {
+              "x0": -98.71500000000002,
+              "x1": -92.56500000000001,
+              "z0": -27.4,
+              "z1": -21.3
+            },
+            "estimated": true
+          },
+          {
+            "id": "north-west-5",
+            "type": "ranch",
+            "side": "north",
+            "roof": "gable",
+            "frontGable": true,
+            "bounds": {
+              "x0": -118.215,
+              "x1": -102.465,
+              "z0": -10.049999999999999,
+              "z1": 0.15
+            },
+            "frontZ": 0.15,
+            "estimated": true
+          },
+          {
+            "id": "north-west-6",
+            "type": "ranch",
+            "side": "north",
+            "roof": "hip",
+            "frontGable": false,
+            "bounds": {
+              "x0": -138.49,
+              "x1": -122.39,
+              "z0": -11.2,
+              "z1": -0.55
+            },
+            "frontZ": -0.55,
+            "estimated": true
+          },
+          {
+            "id": "north-west-7",
+            "type": "ranch",
+            "side": "north",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -159.74,
+              "x1": -144.34000000000003,
+              "z0": -11.35,
+              "z1": -0.25
+            },
+            "frontZ": -0.25,
+            "estimated": true
+          },
+          {
+            "id": "north-east-corner",
+            "type": "ranch",
+            "side": "north",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": 11.25,
+              "x1": 27.35,
+              "z0": -10.499999999999998,
+              "z1": 0.15
+            },
+            "frontZ": 0.15,
+            "estimated": true
+          },
+          {
+            "id": "north-east-corner-garage",
+            "type": "detached-garage",
+            "bounds": {
+              "x0": 25.575,
+              "x1": 31.724999999999998,
+              "z0": -27.4,
+              "z1": -21.3
+            },
+            "estimated": true
+          },
+          {
+            "id": "south-1",
+            "type": "ranch",
+            "side": "south",
+            "roof": "hip",
+            "frontGable": false,
+            "bounds": {
+              "x0": 13.7,
+              "x1": 29.8,
+              "z0": 32.7,
+              "z1": 43.800000000000004
+            },
+            "frontZ": 32.7,
+            "estimated": true
+          },
+          {
+            "id": "south-2",
+            "type": "ranch",
+            "side": "south",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -7.550000000000002,
+              "x1": 7.849999999999999,
+              "z0": 33,
+              "z1": 44.55
+            },
+            "frontZ": 33,
+            "estimated": true
+          },
+          {
+            "id": "south-2-garage",
+            "type": "detached-garage",
+            "bounds": {
+              "x0": -11.325000000000003,
+              "x1": -5.175000000000002,
+              "z0": 54.1,
+              "z1": 60.2
+            },
+            "estimated": true
+          },
+          {
+            "id": "south-3",
+            "type": "ranch",
+            "side": "south",
+            "roof": "gable",
+            "frontGable": true,
+            "bounds": {
+              "x0": -30.825000000000003,
+              "x1": -15.075000000000003,
+              "z0": 33.5,
+              "z1": 43.7
+            },
+            "frontZ": 33.5,
+            "estimated": true
+          },
+          {
+            "id": "south-4",
+            "type": "ranch",
+            "side": "south",
+            "roof": "hip",
+            "frontGable": false,
+            "bounds": {
+              "x0": -51.10000000000001,
+              "x1": -35.000000000000014,
+              "z0": 32.7,
+              "z1": 43.35
+            },
+            "frontZ": 32.7,
+            "estimated": true
+          },
+          {
+            "id": "south-5",
+            "type": "ranch",
+            "side": "south",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -72.35000000000001,
+              "x1": -56.95,
+              "z0": 33,
+              "z1": 44.1
+            },
+            "frontZ": 33,
+            "estimated": true
+          },
+          {
+            "id": "south-6",
+            "type": "ranch",
+            "side": "south",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -95.625,
+              "x1": -79.875,
+              "z0": 33.5,
+              "z1": 45.05
+            },
+            "frontZ": 33.5,
+            "estimated": true
+          },
+          {
+            "id": "south-7",
+            "type": "ranch",
+            "side": "south",
+            "roof": "hip",
+            "frontGable": true,
+            "bounds": {
+              "x0": -115.90000000000002,
+              "x1": -99.80000000000003,
+              "z0": 32.7,
+              "z1": 42.900000000000006
+            },
+            "frontZ": 32.7,
+            "estimated": true
+          },
+          {
+            "id": "south-8",
+            "type": "ranch",
+            "side": "south",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -137.15,
+              "x1": -121.75000000000001,
+              "z0": 33,
+              "z1": 43.65
+            },
+            "frontZ": 33,
+            "estimated": true
+          },
+          {
+            "id": "south-8-garage",
+            "type": "detached-garage",
+            "bounds": {
+              "x0": -140.925,
+              "x1": -134.77500000000003,
+              "z0": 54.1,
+              "z1": 60.2
+            },
+            "estimated": true
+          },
+          {
+            "id": "south-9",
+            "type": "ranch",
+            "side": "south",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -160.425,
+              "x1": -144.675,
+              "z0": 33.5,
+              "z1": 44.6
+            },
+            "frontZ": 33.5,
+            "estimated": true
+          },
+          {
+            "id": "beyond-junction-north",
+            "type": "ranch",
+            "side": "north",
+            "roof": "hip",
+            "frontGable": false,
+            "bounds": {
+              "x0": 56.7,
+              "x1": 72.8,
+              "z0": -11.2,
+              "z1": -0.55
+            },
+            "frontZ": -0.55,
+            "estimated": true
+          },
+          {
+            "id": "beyond-junction-south",
+            "type": "ranch",
+            "side": "south",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": 57.05,
+              "x1": 72.45,
+              "z0": 33,
+              "z1": 44.1
+            },
+            "frontZ": 33,
+            "estimated": true
+          }
+        ],
+        "trees": [
+          {
+            "id": "north-west-1-front-oak",
+            "x": -19.540000000000003,
+            "z": 5.2,
+            "height": 8.76276565594878,
+            "crownRadius": 5.392716078869999,
+            "trunkRadius": 0.3250561541423667,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-1-back-oak",
+            "x": -18.64,
+            "z": -17.2,
+            "height": 8.124272892340086,
+            "crownRadius": 4.182529165735469,
+            "trunkRadius": 0.271867410764331,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-2-front-oak",
+            "x": -49.040000000000006,
+            "z": 5.65,
+            "height": 8.921983523835427,
+            "crownRadius": 4.944684980018065,
+            "trunkRadius": 0.2932300071186852,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-3-front-oak",
+            "x": -62.74,
+            "z": 6.1000000000000005,
+            "height": 8.662214327073656,
+            "crownRadius": 5.14788504190743,
+            "trunkRadius": 0.37162213857290344,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-4-front-oak",
+            "x": -90.74000000000001,
+            "z": 5.2,
+            "height": 9.049741054066457,
+            "crownRadius": 5.446355981798843,
+            "trunkRadius": 0.36138109659045003,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-5-front-oak",
+            "x": -107.44,
+            "z": 5.65,
+            "height": 9.758135873283258,
+            "crownRadius": 5.036609786543996,
+            "trunkRadius": 0.2826457418559585,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-5-back-oak",
+            "x": -106.54,
+            "z": -17.2,
+            "height": 8.637071864814498,
+            "crownRadius": 4.210116926394403,
+            "trunkRadius": 0.2481178164936137,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-6-front-oak",
+            "x": -133.94,
+            "z": 6.1000000000000005,
+            "height": 9.907550894471816,
+            "crownRadius": 5.30224527714774,
+            "trunkRadius": 0.3053953776764218,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-7-front-oak",
+            "x": -149.14000000000001,
+            "z": 5.2,
+            "height": 9.690001037961803,
+            "crownRadius": 4.7139634271711115,
+            "trunkRadius": 0.35137217238214796,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-east-corner-front-oak",
+            "x": 15.8,
+            "z": 5.65,
+            "height": 10.119280443887225,
+            "crownRadius": 5.162378990817815,
+            "trunkRadius": 0.3040624462699984,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-1-front-oak",
+            "x": 24.65,
+            "z": 26.8,
+            "height": 9.236130407319402,
+            "crownRadius": 4.782039078501985,
+            "trunkRadius": 0.27577616332410837,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-2-front-oak",
+            "x": -3.3500000000000014,
+            "z": 27.6,
+            "height": 7.773966172228566,
+            "crownRadius": 4.453475425578653,
+            "trunkRadius": 0.2661064764174167,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-3-front-oak",
+            "x": -20.050000000000004,
+            "z": 27.200000000000003,
+            "height": 8.92175660230685,
+            "crownRadius": 4.832156566651538,
+            "trunkRadius": 0.35013124095234094,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-4-front-oak",
+            "x": -46.55000000000001,
+            "z": 26.8,
+            "height": 8.716060879363678,
+            "crownRadius": 4.269249909352511,
+            "trunkRadius": 0.3574449548062403,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-5-front-oak",
+            "x": -61.75000000000001,
+            "z": 27.6,
+            "height": 8.974989369862712,
+            "crownRadius": 4.234609856819734,
+            "trunkRadius": 0.28289747908241114,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-6-front-oak",
+            "x": -91.25,
+            "z": 27.200000000000003,
+            "height": 8.965417957502416,
+            "crownRadius": 4.243965956196189,
+            "trunkRadius": 0.3454683762601111,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-7-front-oak",
+            "x": -104.95000000000002,
+            "z": 26.8,
+            "height": 8.571160322573967,
+            "crownRadius": 4.611866357186809,
+            "trunkRadius": 0.27981303484360687,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-8-front-oak",
+            "x": -132.95000000000002,
+            "z": 27.6,
+            "height": 8.36581231753621,
+            "crownRadius": 5.056263318983838,
+            "trunkRadius": 0.32568161075650714,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-9-front-oak",
+            "x": -149.65,
+            "z": 27.200000000000003,
+            "height": 7.740322255020028,
+            "crownRadius": 4.828313458459451,
+            "trunkRadius": 0.31767499475139194,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "beyond-junction-north-front-oak",
+            "x": 61.25,
+            "z": 6.1000000000000005,
+            "height": 8.269365257286466,
+            "crownRadius": 5.116839869981631,
+            "trunkRadius": 0.35214305908358656,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "beyond-junction-south-front-oak",
+            "x": 67.65,
+            "z": 27.6,
+            "height": 9.246026536452582,
+            "crownRadius": 4.250008748546242,
+            "trunkRadius": 0.27253011778653596,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "distant-context-oak-0",
+            "x": -176,
+            "z": 5,
+            "height": 8.133294078714679,
+            "crownRadius": 4.468086972809396,
+            "trunkRadius": 0.3132295339313569,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "distant-context-oak-1",
+            "x": -180,
+            "z": 29,
+            "height": 8.141423100789542,
+            "crownRadius": 4.268347618286498,
+            "trunkRadius": 0.25484819427656474,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "distant-context-oak-2",
+            "x": 30,
+            "z": -40,
+            "height": 8.040960113469044,
+            "crownRadius": 4.116142256441526,
+            "trunkRadius": 0.3224579440626549,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "distant-context-oak-3",
+            "x": 49,
+            "z": -36,
+            "height": 7.456728083805646,
+            "crownRadius": 4.511044773668982,
+            "trunkRadius": 0.2850813881127397,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "distant-context-oak-4",
+            "x": 29,
+            "z": 68,
+            "height": 8.157554228424559,
+            "crownRadius": 4.654584660916589,
+            "trunkRadius": 0.29558809513237794,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "distant-context-oak-5",
+            "x": 50,
+            "z": 72,
+            "height": 7.431530633640941,
+            "crownRadius": 4.568969547864981,
+            "trunkRadius": 0.28960130547324664,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          }
+        ],
+        "houseCount": 19,
+        "treeCount": 27,
+        "references": [
+          "IMG_9923.webp",
+          "IMG_9924.webp",
+          "IMG_9925.webp",
+          "IMG_9926.webp",
+          "IMG_9927.webp",
+          "IMG_9928.webp",
+          "IMG_9929.webp"
+        ],
+        "bounds": {
+          "min": [
+            -184.82806625289723,
+            -0.539141409437768,
+            -43.988572404890455
+          ],
+          "max": [
+            73.20999908447266,
+            10.181669290757144,
+            76.46729092185089
+          ]
+        },
+        "junction": {
+          "x": 39.3,
+          "width": 7.6,
+          "z0": -60,
+          "z1": 85,
+          "cornerRadius": 3.2,
+          "status": "Approximate Landsdowne junction from the supplied aerial; not a surveyed intersection."
+        },
+        "protectedParcel": {
+          "x0": -12.38,
+          "x1": 9.24,
+          "z0": -29.78,
+          "z1": 9.24
+        },
+        "protectedNeighborTree": {
+          "x": 10.55,
+          "z": -25.35
+        },
+        "streetViews": {
+          "west": {
+            "position": [
+              0,
+              1.95,
+              9
+            ],
+            "target": [
+              -80,
+              2.8,
+              15.5
+            ]
+          },
+          "east": {
+            "position": [
+              0,
+              1.95,
+              9
+            ],
+            "target": [
+              39,
+              2.5,
+              16.5
+            ]
+          },
+          "blockAerial": {
+            "position": [
+              -48,
+              100,
+              115
+            ],
+            "target": [
+              -48,
+              0,
+              14
+            ]
+          }
+        },
+        "interpretation": "Nearby gabled ranch massing, low roof rhythm, mature spreading trees and street lamps follow the photos. Exact neighboring plans, tree species/positions and historical details are generic approximations. No historical address numbers are authored."
+      },
+      "includeLabels": false,
+      "televisionSlideshow": {
+        "supported": true,
+        "status": "paused",
+        "playing": false,
+        "disposed": false,
+        "ready": true,
+        "index": 0,
+        "slideId": "aerial-block",
+        "sourceFilename": "IMG_9929.webp",
+        "total": 31,
+        "intervalMs": 5000,
+        "elapsedMs": 0,
+        "remainingMs": 5000,
+        "nextIndex": 1,
+        "loading": true,
+        "cacheSize": 2,
+        "failedIndices": [],
+        "displayedCount": 1,
+        "frame": {
+          "x": 49.920000000000016,
+          "y": 91.184,
+          "width": 668.16,
+          "height": 307.632,
+          "imageWidth": 960,
+          "imageHeight": 442
+        },
+        "width": 768,
+        "height": 490,
+        "safeMargin": 0.065,
+        "lastError": null
+      },
+      "sourceHashes": {
+        "app.js": "e9c15da1af3c5801694c1f04d0492db745011af84055264d1cb194440111bb34",
+        "army-jeep.js": "c7c9c680765b1750f78211dffd406b63d5623a9af281e1808207a9e3cec0eace",
+        "backyard-memories.js": "3691ac2bffc874cb31e1667b32364f475fb0142fbb2ddb991e6a372ddef120f7",
+        "bathroom-fixtures.js": "a8039eb6f9cc80ae190e824051aa9abfece2eccdb326e05a56bc7742ccf8f3f6",
+        "bedroom-folk-textile.js": "48aebf6e490c1bd11395c26f386291ebf5660bfea3d73c0c41ca6f577d773e44",
+        "bedroom-photo-assets.js": "a476deb5520b8ba1dd224ef885daf9e6de19e64d3ca5f03070ba0ef98debce72",
+        "bedroom-racing-set.js": "6a4db73892eaf7c847b564d0cfc0272d98466648081bb7fe82d7e85c6242bb0d",
+        "childhood-bedroom.js": "bfaf2f5fd64c8042a2a40bd27a9ef043b15a69913cd131c571eda7fe1936b3b4",
+        "childhood-crib.js": "ff24b29c182d35c52951f0484189dd3c1c764e6cccacb8fe441f46dec69ba462",
+        "childhood-keepsakes.js": "18e33601f9f1f6c1b8236b2a276fcc0d38ebab3bdb6000774572d8690c1fb536",
+        "childhood-wardrobe.js": "e786dbc3b78796700e648df38c07200c7a17273c9efa482c262e892ef8e342bf",
+        "compass.js": "5a10b3bed28c33ee8ece4c4fd93bd64bd2d99212b7553fd800b87adcac19e045",
+        "driving.js": "1983ff0e967354d1d5bbb3ee4917586a9ff5f61c7bf564f069d0425aacf840dd",
+        "east-fence.js": "a9758d5b1f73ccc297b7778926ba8520502e709429e8ac2acff1cebf952b734a",
+        "era-controls.js": "87e10b792d0ccb995eeb2b34a0dcc611092f68be5dd2c01c2ff7c3df51dbb4da",
+        "floorplan.js": "e7d85cb34196c9962e26dd066f494f24b93c902c9c7a6b0e080f50ed44baf8df",
+        "furnishing-kit.js": "615727d193ca7f1aa375c81ed73fdd3d3a49bc986364082d2ba4d6840c3df640",
+        "furnishings.js": "2b5708fa30936cc1692c2e81efef15a410b51be2cf0916bf2b1578dc36ad0d8c",
+        "game-input.js": "789a3742aa963ff6e47c607b5adaca8aba1bba1dffec3d4822e73c0807958085",
+        "garage-contents.js": "01d8c11a043a2225931565c4bc4e309cab90029faddcf07ef1c2b60f92cdc3cf",
+        "grounds.js": "a2229e7ec8f222125a3554fc26c2aa37dca05c23d6be0a260b41c80e3c87beee",
+        "house.js": "9b1a84543075ab41dc32b3d3ba0acc1e5acee97daafe6a0ef48690ce529dd1e2",
+        "interior.js": "29ab6465fbabb90b31c8cad219ee407fe3c864b6ea870bf201d5f8a2d325b225",
+        "kitchen-snacks.js": "88001a89557a11dbf772c7d31b11e41dbaad518e71be6d62e0bc621ea84acad6",
+        "kitchen-utility.js": "9011981cd11df64fa67a488b26eb4e20cc9dfb17636fc4f765c1e11e8be8a29f",
+        "materials.js": "d46d1489eaff0b88ae802a424cfd5485e33344b18901a4cbb89d730aa02db7b7",
+        "mothers-bicycle.js": "a12bc1299bc3fb3eba81e785730d5157a05608edd653b0d7c0c6acc3ddd50ccd",
+        "mustang-emblem.js": "5af472c72f08af6fa54af696e864fd389a4eb7cec8d585a3f8a9f41a114e7189",
+        "mustang-ii.js": "6ff9410d51194bd7465b8a982410b1611b0112b40b0617d0fb40f0820c7c38d1",
+        "neighborhood.js": "6976a1d6ea6b65fb5380990ef0aada3d01ad9dd7d11cc2563e4096d48baa312c",
+        "period-cars.js": "af9666fadae49d58e1128425fc35c3d430a0ee54d604858313a9bdde59fe9d8c",
+        "photo-props.js": "1256016ccfc4a97e36ea79b23b0b958408e0607dbe3cbfef262e514fe50cbd2b",
+        "property-color.js": "b838b09906e7011c2159d598d9ed5acad4dbaf75dd8e0b8e5047d3556420079f",
+        "remembered-interior.js": "1f66182d10a38e60b9c583db2125a7bc8034529662880cd42f97f40a7b4fb183",
+        "site.js": "968e16b9df4da39a91651b22974aec5e67ff9ff01f2394b354c270cbda2d8f6f",
+        "tables-storage.js": "bb61085bc755b5be1f681c6a43a1f30a439009319a12324bac479937bf52cdba",
+        "tv-photo-catalog.js": "08e2f1dd726cff016f55183b157434798dc75c8b9ff25f3f04066126c7c2470a",
+        "tv-photo-slideshow.js": "dfa3f936bc5a0139cc3b79386e05675c7d2b81f164cccef58725e4e04cd272e0",
+        "tv-room-furniture.js": "abad4f2cc8e88b0c880fe75f6f68217496eb544d3ba4bb27b9bdeb47c99a387d",
+        "tv-room-photo-assets.js": "24186871330c05995f4288c5d82293f438dbba569535c74a55101df4e692d0b3",
+        "tv-room-shell.js": "f664804d2f541db929f0c5a7c9a89d6a84ce171e32e2a93754386172bd9f5c96",
+        "vehicle-kit.js": "d633f95a63425ffdf8df3d5a3b9f81e64cd5cff688ce48d1f45c2e1989528471",
+        "vehicles.js": "4e52506d16144fc6ff027caa198fe15aef159cd5ad226b91d8ed67fcb31e2b4f",
+        "volvo-240.js": "6bf18b2ae7b0b4eb7abe2f7614bffe3e5f151bbe861d755573b80317c3288e7f"
+      },
+      "assetHashes": {
+        "assets/bedroom/airplane-needlepoint.webp": "51eabc18e6caadba72d0285f53b38ff761b45f5600ab61fd11134b10d218adf3",
+        "assets/comics/the-time-machine.webp": "f59ebfcfec886f30556386542e6390ae531cabde90e718306942d904d2d6d6bb",
+        "assets/comics/off-on-a-comet.webp": "0ab8aff8bb81781ffb0b9208a4c8bf3c663c051dbb6aac3421ccc9600f265d7e",
+        "assets/tv-room/drawing-portrait.webp": "3c7ed255c208d0a3a23eca94f7960f78c6a04fa958da3c77f934d5a716916233",
+        "assets/tv-room/drawing-landscape.webp": "e953e4ebe309cb3c34902852624cafa2d11405ac316e45a7901dd7e51249df52",
+        "assets/tv-room/drawing-abstract.webp": "457e20e5b2202a13e692bd4da366c114c3e3a4b8869fb6f7dbe12c9b7a7e51ac",
+        "assets/tv-room/fish-pillow.webp": "d51924e9d52c6cd1e1a3d223f0ef0150c73313b8e64618100002671486329a7a",
+        "assets/tv-slideshow/01-aerial-block.webp": "0631f7946d0e618d9be3d7abdb2c54a9fa5db8faa1f4acf889f2028d3970a8b7",
+        "assets/tv-slideshow/02-aerial-lot.webp": "2c1ba0855ea1cfb83b2dc9a50d1eab6454901c417438963debf2e65f9dd351d4",
+        "assets/tv-slideshow/03-front-walk.webp": "df27296d02747007cb9ef642d0b017a2a5bfd1e1f3d73ab08381217cef92c891",
+        "assets/tv-slideshow/04-front-house.webp": "f557fa61b73d51afd6a8adc5ab1de83cf3a05a9ee9ea83ac263c13b1771ba4b9",
+        "assets/tv-slideshow/05-front-yard.webp": "0fa735db054a4a90a7ff4a91804c833952606394d5c53cbedb20af29f9b6d796",
+        "assets/tv-slideshow/06-house-side.webp": "98e1095d60c966b7ebdccb1c64a06c29c232ea92021271eed7db991ffac5f89c",
+        "assets/tv-slideshow/07-driveway-garage.webp": "2d163b04998ccea94527e3ad789594cec4642b3e51e59cef1cfb4ff3593d9162",
+        "assets/tv-slideshow/08-street-east.webp": "bbcdec410199c4977221e5b2100b9c09936b06dd27b666cf59b64dbe79595d28",
+        "assets/tv-slideshow/09-street-west.webp": "64f869397514f19b1376a7500a3776653634d4f797d7882dbe6c55fbf6cbccbb",
+        "assets/tv-slideshow/10-red-bicycle.webp": "2c966ded1534e9eb3e96bd01f29e0116169e20786c9519cee614811d76cee7f3",
+        "assets/tv-slideshow/11-layout-original.webp": "e123633cc7b9bf6810425717dad555f6b8ee6e7ef4a42490cf90058ea814152c",
+        "assets/tv-slideshow/12-layout-detail.webp": "df94392ce668655144ec596b6e6aa205b9ec76c330ad82b0125f333fd7f2678d",
+        "assets/tv-slideshow/13-backyard-gathering.webp": "76b0070f97e4c265721efcab9d7223198903a2addc4fb39a295fb7718bfc6204",
+        "assets/tv-slideshow/14-spring-horse.webp": "b43bd5a31ec2e4d3860cd66ea9a8bfda08da3676c874b4e35d4bcc865e444e81",
+        "assets/tv-slideshow/15-hammock-carriage.webp": "f28cd85128c12388fb30e6b9802ddbb368d7f866defc3a8fc72100293297cc0a",
+        "assets/tv-slideshow/16-hammock-family.webp": "fc3ebd5f9e5cc95c13503e7009a95246b0297723d47ddd69173b4e8fefbaf35f",
+        "assets/tv-slideshow/17-inflatable-pool.webp": "9aa61ce6c15681de6051de5064cba68ebdf8593bd108c75a86906726ce442324",
+        "assets/tv-slideshow/18-bedroom-wide.webp": "ae47ec640b50852e681138d1ee11e0af2bf3ba3ce5d6fc0851e06a1c22db1c9b",
+        "assets/tv-slideshow/19-bedroom-headboard.webp": "3fec13aad78e5217a8bbbacb5c08ff2fef8b1ec18ae4b944562858a3310f2a5a",
+        "assets/tv-slideshow/20-bedroom-stuffed-animals.webp": "e22c97afaa740acbde2206abe4a11460270c87439774af3f7aea097cede3c47a",
+        "assets/tv-slideshow/21-bedroom-lamp.webp": "dee7c4dd5d06077dfeea6e79651a3debd9b2d2b009ee85d881fb31bc27827bc8",
+        "assets/tv-slideshow/22-bedroom-airplanes.webp": "558fed6e1bf270ebc0f7f59dce9d1006518234559e641b1be26d4c383b4f3909",
+        "assets/tv-slideshow/23-bathroom-white-tiles.webp": "252a5f44000cfe558647b0c82d20fb3d12c70daf9fb14f43815bb2bf70d387ef",
+        "assets/tv-slideshow/24-tv-room-table.webp": "7af94c5bd4d6f1d2d51b306f2974585e3b0d24d7f45f2d7b8ef90688a2dcd51d",
+        "assets/tv-slideshow/25-tv-room-striped-chair.webp": "2e78f57b9b7e5c33534f19cb63d8b8d091e30de64034a95df8dec5f74889ba99",
+        "assets/tv-slideshow/26-tv-room-panda.webp": "218246ebbe5965004ddb50364db5e5faeb30e2b22de4d22b3f986f0366882287",
+        "assets/tv-slideshow/27-tv-room-fish-pillow.webp": "dc69a6404e3d0c5042b09ac3d0ae204d0974e8714d4ee89c5ea713c1c91aa33a",
+        "assets/tv-slideshow/28-tv-room-drawings.webp": "fb9b277f614ac2506bfa5cd32ea7def4c869f776c1cb9cc6cb57232802e73e62",
+        "assets/tv-slideshow/29-mothers-bicycle.webp": "78fbe9df3e7a2770585f34c3aa04765a0625596a43d81439cd1950cbbddd9276",
+        "assets/tv-slideshow/30-backyard-playset.webp": "ade4842d03e15b9cbc29f57f982ac63922f19d0cc65f3f6844b4962a07f30204",
+        "assets/tv-slideshow/31-childs-outdoor-table.webp": "ffc8ce0754ead8b0497c84611031388502ba2422d0e121fc2525b88d947438fc"
+      }
+    },
+    {
+      "view": "east-fence-photo",
+      "path": "dist/previews/east-fence-photo.webp",
+      "seconds": 18.74,
+      "bytes": 314718,
+      "sceneMode": "property-details",
+      "year": 1982,
+      "propertyColor": {
+        "schema": "mcknight-property-color-v1",
+        "disposed": false,
+        "affectedObjects": 197,
+        "keptObjects": 369,
+        "patchedMaterials": 167,
+        "unsupportedMaterials": [],
+        "skippedObjects": [],
+        "metadata": {
+          "schema": "mcknight-property-color-v1",
+          "lot": {
+            "x0": -12.38,
+            "x1": 9.24,
+            "z0": -29.78,
+            "z1": 9.24
+          },
+          "weights": [
+            0.2126,
+            0.7152,
+            0.0722
+          ],
+          "stage": "final-output-after-fog",
+          "boundary": "inclusive",
+          "alpha": "preserve"
+        }
+      },
+      "neighborhood": {
+        "status": "Photographed street character with generic neighboring ranch houses; positions and trees are approximate.",
+        "buildings": [
+          {
+            "id": "north-west-1",
+            "type": "ranch",
+            "side": "north",
+            "roof": "gable",
+            "frontGable": true,
+            "bounds": {
+              "x0": -30.14,
+              "x1": -14.740000000000002,
+              "z0": -10.45,
+              "z1": -0.25
+            },
+            "frontZ": -0.25,
+            "estimated": true
+          },
+          {
+            "id": "north-west-1-garage",
+            "type": "detached-garage",
+            "bounds": {
+              "x0": -33.915,
+              "x1": -27.764999999999997,
+              "z0": -27.4,
+              "z1": -21.3
+            },
+            "estimated": true
+          },
+          {
+            "id": "north-west-2",
+            "type": "ranch",
+            "side": "north",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -53.415000000000006,
+              "x1": -37.665000000000006,
+              "z0": -10.499999999999998,
+              "z1": 0.15
+            },
+            "frontZ": 0.15,
+            "estimated": true
+          },
+          {
+            "id": "north-west-2-garage",
+            "type": "detached-garage",
+            "bounds": {
+              "x0": -40.21500000000001,
+              "x1": -34.065000000000005,
+              "z0": -27.4,
+              "z1": -21.3
+            },
+            "estimated": true
+          },
+          {
+            "id": "north-west-3",
+            "type": "ranch",
+            "side": "north",
+            "roof": "hip",
+            "frontGable": false,
+            "bounds": {
+              "x0": -73.69,
+              "x1": -57.59,
+              "z0": -11.65,
+              "z1": -0.55
+            },
+            "frontZ": -0.55,
+            "estimated": true
+          },
+          {
+            "id": "north-west-4",
+            "type": "ranch",
+            "side": "north",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -94.94000000000001,
+              "x1": -79.54,
+              "z0": -11.799999999999999,
+              "z1": -0.25
+            },
+            "frontZ": -0.25,
+            "estimated": true
+          },
+          {
+            "id": "north-west-4-garage",
+            "type": "detached-garage",
+            "bounds": {
+              "x0": -98.71500000000002,
+              "x1": -92.56500000000001,
+              "z0": -27.4,
+              "z1": -21.3
+            },
+            "estimated": true
+          },
+          {
+            "id": "north-west-5",
+            "type": "ranch",
+            "side": "north",
+            "roof": "gable",
+            "frontGable": true,
+            "bounds": {
+              "x0": -118.215,
+              "x1": -102.465,
+              "z0": -10.049999999999999,
+              "z1": 0.15
+            },
+            "frontZ": 0.15,
+            "estimated": true
+          },
+          {
+            "id": "north-west-6",
+            "type": "ranch",
+            "side": "north",
+            "roof": "hip",
+            "frontGable": false,
+            "bounds": {
+              "x0": -138.49,
+              "x1": -122.39,
+              "z0": -11.2,
+              "z1": -0.55
+            },
+            "frontZ": -0.55,
+            "estimated": true
+          },
+          {
+            "id": "north-west-7",
+            "type": "ranch",
+            "side": "north",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -159.74,
+              "x1": -144.34000000000003,
+              "z0": -11.35,
+              "z1": -0.25
+            },
+            "frontZ": -0.25,
+            "estimated": true
+          },
+          {
+            "id": "north-east-corner",
+            "type": "ranch",
+            "side": "north",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": 11.25,
+              "x1": 27.35,
+              "z0": -10.499999999999998,
+              "z1": 0.15
+            },
+            "frontZ": 0.15,
+            "estimated": true
+          },
+          {
+            "id": "north-east-corner-garage",
+            "type": "detached-garage",
+            "bounds": {
+              "x0": 25.575,
+              "x1": 31.724999999999998,
+              "z0": -27.4,
+              "z1": -21.3
+            },
+            "estimated": true
+          },
+          {
+            "id": "south-1",
+            "type": "ranch",
+            "side": "south",
+            "roof": "hip",
+            "frontGable": false,
+            "bounds": {
+              "x0": 13.7,
+              "x1": 29.8,
+              "z0": 32.7,
+              "z1": 43.800000000000004
+            },
+            "frontZ": 32.7,
+            "estimated": true
+          },
+          {
+            "id": "south-2",
+            "type": "ranch",
+            "side": "south",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -7.550000000000002,
+              "x1": 7.849999999999999,
+              "z0": 33,
+              "z1": 44.55
+            },
+            "frontZ": 33,
+            "estimated": true
+          },
+          {
+            "id": "south-2-garage",
+            "type": "detached-garage",
+            "bounds": {
+              "x0": -11.325000000000003,
+              "x1": -5.175000000000002,
+              "z0": 54.1,
+              "z1": 60.2
+            },
+            "estimated": true
+          },
+          {
+            "id": "south-3",
+            "type": "ranch",
+            "side": "south",
+            "roof": "gable",
+            "frontGable": true,
+            "bounds": {
+              "x0": -30.825000000000003,
+              "x1": -15.075000000000003,
+              "z0": 33.5,
+              "z1": 43.7
+            },
+            "frontZ": 33.5,
+            "estimated": true
+          },
+          {
+            "id": "south-4",
+            "type": "ranch",
+            "side": "south",
+            "roof": "hip",
+            "frontGable": false,
+            "bounds": {
+              "x0": -51.10000000000001,
+              "x1": -35.000000000000014,
+              "z0": 32.7,
+              "z1": 43.35
+            },
+            "frontZ": 32.7,
+            "estimated": true
+          },
+          {
+            "id": "south-5",
+            "type": "ranch",
+            "side": "south",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -72.35000000000001,
+              "x1": -56.95,
+              "z0": 33,
+              "z1": 44.1
+            },
+            "frontZ": 33,
+            "estimated": true
+          },
+          {
+            "id": "south-6",
+            "type": "ranch",
+            "side": "south",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -95.625,
+              "x1": -79.875,
+              "z0": 33.5,
+              "z1": 45.05
+            },
+            "frontZ": 33.5,
+            "estimated": true
+          },
+          {
+            "id": "south-7",
+            "type": "ranch",
+            "side": "south",
+            "roof": "hip",
+            "frontGable": true,
+            "bounds": {
+              "x0": -115.90000000000002,
+              "x1": -99.80000000000003,
+              "z0": 32.7,
+              "z1": 42.900000000000006
+            },
+            "frontZ": 32.7,
+            "estimated": true
+          },
+          {
+            "id": "south-8",
+            "type": "ranch",
+            "side": "south",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -137.15,
+              "x1": -121.75000000000001,
+              "z0": 33,
+              "z1": 43.65
+            },
+            "frontZ": 33,
+            "estimated": true
+          },
+          {
+            "id": "south-8-garage",
+            "type": "detached-garage",
+            "bounds": {
+              "x0": -140.925,
+              "x1": -134.77500000000003,
+              "z0": 54.1,
+              "z1": 60.2
+            },
+            "estimated": true
+          },
+          {
+            "id": "south-9",
+            "type": "ranch",
+            "side": "south",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -160.425,
+              "x1": -144.675,
+              "z0": 33.5,
+              "z1": 44.6
+            },
+            "frontZ": 33.5,
+            "estimated": true
+          },
+          {
+            "id": "beyond-junction-north",
+            "type": "ranch",
+            "side": "north",
+            "roof": "hip",
+            "frontGable": false,
+            "bounds": {
+              "x0": 56.7,
+              "x1": 72.8,
+              "z0": -11.2,
+              "z1": -0.55
+            },
+            "frontZ": -0.55,
+            "estimated": true
+          },
+          {
+            "id": "beyond-junction-south",
+            "type": "ranch",
+            "side": "south",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": 57.05,
+              "x1": 72.45,
+              "z0": 33,
+              "z1": 44.1
+            },
+            "frontZ": 33,
+            "estimated": true
+          }
+        ],
+        "trees": [
+          {
+            "id": "north-west-1-front-oak",
+            "x": -19.540000000000003,
+            "z": 5.2,
+            "height": 8.76276565594878,
+            "crownRadius": 5.392716078869999,
+            "trunkRadius": 0.3250561541423667,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-1-back-oak",
+            "x": -18.64,
+            "z": -17.2,
+            "height": 8.124272892340086,
+            "crownRadius": 4.182529165735469,
+            "trunkRadius": 0.271867410764331,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-2-front-oak",
+            "x": -49.040000000000006,
+            "z": 5.65,
+            "height": 8.921983523835427,
+            "crownRadius": 4.944684980018065,
+            "trunkRadius": 0.2932300071186852,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-3-front-oak",
+            "x": -62.74,
+            "z": 6.1000000000000005,
+            "height": 8.662214327073656,
+            "crownRadius": 5.14788504190743,
+            "trunkRadius": 0.37162213857290344,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-4-front-oak",
+            "x": -90.74000000000001,
+            "z": 5.2,
+            "height": 9.049741054066457,
+            "crownRadius": 5.446355981798843,
+            "trunkRadius": 0.36138109659045003,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-5-front-oak",
+            "x": -107.44,
+            "z": 5.65,
+            "height": 9.758135873283258,
+            "crownRadius": 5.036609786543996,
+            "trunkRadius": 0.2826457418559585,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-5-back-oak",
+            "x": -106.54,
+            "z": -17.2,
+            "height": 8.637071864814498,
+            "crownRadius": 4.210116926394403,
+            "trunkRadius": 0.2481178164936137,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-6-front-oak",
+            "x": -133.94,
+            "z": 6.1000000000000005,
+            "height": 9.907550894471816,
+            "crownRadius": 5.30224527714774,
+            "trunkRadius": 0.3053953776764218,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-7-front-oak",
+            "x": -149.14000000000001,
+            "z": 5.2,
+            "height": 9.690001037961803,
+            "crownRadius": 4.7139634271711115,
+            "trunkRadius": 0.35137217238214796,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-east-corner-front-oak",
+            "x": 15.8,
+            "z": 5.65,
+            "height": 10.119280443887225,
+            "crownRadius": 5.162378990817815,
+            "trunkRadius": 0.3040624462699984,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-1-front-oak",
+            "x": 24.65,
+            "z": 26.8,
+            "height": 9.236130407319402,
+            "crownRadius": 4.782039078501985,
+            "trunkRadius": 0.27577616332410837,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-2-front-oak",
+            "x": -3.3500000000000014,
+            "z": 27.6,
+            "height": 7.773966172228566,
+            "crownRadius": 4.453475425578653,
+            "trunkRadius": 0.2661064764174167,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-3-front-oak",
+            "x": -20.050000000000004,
+            "z": 27.200000000000003,
+            "height": 8.92175660230685,
+            "crownRadius": 4.832156566651538,
+            "trunkRadius": 0.35013124095234094,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-4-front-oak",
+            "x": -46.55000000000001,
+            "z": 26.8,
+            "height": 8.716060879363678,
+            "crownRadius": 4.269249909352511,
+            "trunkRadius": 0.3574449548062403,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-5-front-oak",
+            "x": -61.75000000000001,
+            "z": 27.6,
+            "height": 8.974989369862712,
+            "crownRadius": 4.234609856819734,
+            "trunkRadius": 0.28289747908241114,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-6-front-oak",
+            "x": -91.25,
+            "z": 27.200000000000003,
+            "height": 8.965417957502416,
+            "crownRadius": 4.243965956196189,
+            "trunkRadius": 0.3454683762601111,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-7-front-oak",
+            "x": -104.95000000000002,
+            "z": 26.8,
+            "height": 8.571160322573967,
+            "crownRadius": 4.611866357186809,
+            "trunkRadius": 0.27981303484360687,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-8-front-oak",
+            "x": -132.95000000000002,
+            "z": 27.6,
+            "height": 8.36581231753621,
+            "crownRadius": 5.056263318983838,
+            "trunkRadius": 0.32568161075650714,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-9-front-oak",
+            "x": -149.65,
+            "z": 27.200000000000003,
+            "height": 7.740322255020028,
+            "crownRadius": 4.828313458459451,
+            "trunkRadius": 0.31767499475139194,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "beyond-junction-north-front-oak",
+            "x": 61.25,
+            "z": 6.1000000000000005,
+            "height": 8.269365257286466,
+            "crownRadius": 5.116839869981631,
+            "trunkRadius": 0.35214305908358656,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "beyond-junction-south-front-oak",
+            "x": 67.65,
+            "z": 27.6,
+            "height": 9.246026536452582,
+            "crownRadius": 4.250008748546242,
+            "trunkRadius": 0.27253011778653596,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "distant-context-oak-0",
+            "x": -176,
+            "z": 5,
+            "height": 8.133294078714679,
+            "crownRadius": 4.468086972809396,
+            "trunkRadius": 0.3132295339313569,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "distant-context-oak-1",
+            "x": -180,
+            "z": 29,
+            "height": 8.141423100789542,
+            "crownRadius": 4.268347618286498,
+            "trunkRadius": 0.25484819427656474,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "distant-context-oak-2",
+            "x": 30,
+            "z": -40,
+            "height": 8.040960113469044,
+            "crownRadius": 4.116142256441526,
+            "trunkRadius": 0.3224579440626549,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "distant-context-oak-3",
+            "x": 49,
+            "z": -36,
+            "height": 7.456728083805646,
+            "crownRadius": 4.511044773668982,
+            "trunkRadius": 0.2850813881127397,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "distant-context-oak-4",
+            "x": 29,
+            "z": 68,
+            "height": 8.157554228424559,
+            "crownRadius": 4.654584660916589,
+            "trunkRadius": 0.29558809513237794,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "distant-context-oak-5",
+            "x": 50,
+            "z": 72,
+            "height": 7.431530633640941,
+            "crownRadius": 4.568969547864981,
+            "trunkRadius": 0.28960130547324664,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          }
+        ],
+        "houseCount": 19,
+        "treeCount": 27,
+        "references": [
+          "IMG_9923.webp",
+          "IMG_9924.webp",
+          "IMG_9925.webp",
+          "IMG_9926.webp",
+          "IMG_9927.webp",
+          "IMG_9928.webp",
+          "IMG_9929.webp"
+        ],
+        "bounds": {
+          "min": [
+            -184.82806625289723,
+            -0.539141409437768,
+            -43.988572404890455
+          ],
+          "max": [
+            73.20999908447266,
+            10.181669290757144,
+            76.46729092185089
+          ]
+        },
+        "junction": {
+          "x": 39.3,
+          "width": 7.6,
+          "z0": -60,
+          "z1": 85,
+          "cornerRadius": 3.2,
+          "status": "Approximate Landsdowne junction from the supplied aerial; not a surveyed intersection."
+        },
+        "protectedParcel": {
+          "x0": -12.38,
+          "x1": 9.24,
+          "z0": -29.78,
+          "z1": 9.24
+        },
+        "protectedNeighborTree": {
+          "x": 10.55,
+          "z": -25.35
+        },
+        "streetViews": {
+          "west": {
+            "position": [
+              0,
+              1.95,
+              9
+            ],
+            "target": [
+              -80,
+              2.8,
+              15.5
+            ]
+          },
+          "east": {
+            "position": [
+              0,
+              1.95,
+              9
+            ],
+            "target": [
+              39,
+              2.5,
+              16.5
+            ]
+          },
+          "blockAerial": {
+            "position": [
+              -48,
+              100,
+              115
+            ],
+            "target": [
+              -48,
+              0,
+              14
+            ]
+          }
+        },
+        "interpretation": "Nearby gabled ranch massing, low roof rhythm, mature spreading trees and street lamps follow the photos. Exact neighboring plans, tree species/positions and historical details are generic approximations. No historical address numbers are authored."
+      },
+      "includeLabels": false,
+      "televisionSlideshow": {
+        "supported": true,
+        "status": "paused",
+        "playing": false,
+        "disposed": false,
+        "ready": true,
+        "index": 0,
+        "slideId": "aerial-block",
+        "sourceFilename": "IMG_9929.webp",
+        "total": 31,
+        "intervalMs": 5000,
+        "elapsedMs": 0,
+        "remainingMs": 5000,
+        "nextIndex": 1,
+        "loading": true,
+        "cacheSize": 2,
+        "failedIndices": [],
+        "displayedCount": 1,
+        "frame": {
+          "x": 49.920000000000016,
+          "y": 91.184,
+          "width": 668.16,
+          "height": 307.632,
+          "imageWidth": 960,
+          "imageHeight": 442
+        },
+        "width": 768,
+        "height": 490,
+        "safeMargin": 0.065,
+        "lastError": null
+      },
+      "sourceHashes": {
+        "app.js": "e9c15da1af3c5801694c1f04d0492db745011af84055264d1cb194440111bb34",
+        "army-jeep.js": "c7c9c680765b1750f78211dffd406b63d5623a9af281e1808207a9e3cec0eace",
+        "backyard-memories.js": "3691ac2bffc874cb31e1667b32364f475fb0142fbb2ddb991e6a372ddef120f7",
+        "bathroom-fixtures.js": "a8039eb6f9cc80ae190e824051aa9abfece2eccdb326e05a56bc7742ccf8f3f6",
+        "bedroom-folk-textile.js": "48aebf6e490c1bd11395c26f386291ebf5660bfea3d73c0c41ca6f577d773e44",
+        "bedroom-photo-assets.js": "a476deb5520b8ba1dd224ef885daf9e6de19e64d3ca5f03070ba0ef98debce72",
+        "bedroom-racing-set.js": "6a4db73892eaf7c847b564d0cfc0272d98466648081bb7fe82d7e85c6242bb0d",
+        "childhood-bedroom.js": "bfaf2f5fd64c8042a2a40bd27a9ef043b15a69913cd131c571eda7fe1936b3b4",
+        "childhood-crib.js": "ff24b29c182d35c52951f0484189dd3c1c764e6cccacb8fe441f46dec69ba462",
+        "childhood-keepsakes.js": "18e33601f9f1f6c1b8236b2a276fcc0d38ebab3bdb6000774572d8690c1fb536",
+        "childhood-wardrobe.js": "e786dbc3b78796700e648df38c07200c7a17273c9efa482c262e892ef8e342bf",
+        "compass.js": "5a10b3bed28c33ee8ece4c4fd93bd64bd2d99212b7553fd800b87adcac19e045",
+        "driving.js": "1983ff0e967354d1d5bbb3ee4917586a9ff5f61c7bf564f069d0425aacf840dd",
+        "east-fence.js": "a9758d5b1f73ccc297b7778926ba8520502e709429e8ac2acff1cebf952b734a",
+        "era-controls.js": "87e10b792d0ccb995eeb2b34a0dcc611092f68be5dd2c01c2ff7c3df51dbb4da",
+        "floorplan.js": "e7d85cb34196c9962e26dd066f494f24b93c902c9c7a6b0e080f50ed44baf8df",
+        "furnishing-kit.js": "615727d193ca7f1aa375c81ed73fdd3d3a49bc986364082d2ba4d6840c3df640",
+        "furnishings.js": "2b5708fa30936cc1692c2e81efef15a410b51be2cf0916bf2b1578dc36ad0d8c",
+        "game-input.js": "789a3742aa963ff6e47c607b5adaca8aba1bba1dffec3d4822e73c0807958085",
+        "garage-contents.js": "01d8c11a043a2225931565c4bc4e309cab90029faddcf07ef1c2b60f92cdc3cf",
+        "grounds.js": "a2229e7ec8f222125a3554fc26c2aa37dca05c23d6be0a260b41c80e3c87beee",
+        "house.js": "9b1a84543075ab41dc32b3d3ba0acc1e5acee97daafe6a0ef48690ce529dd1e2",
+        "interior.js": "29ab6465fbabb90b31c8cad219ee407fe3c864b6ea870bf201d5f8a2d325b225",
+        "kitchen-snacks.js": "88001a89557a11dbf772c7d31b11e41dbaad518e71be6d62e0bc621ea84acad6",
+        "kitchen-utility.js": "9011981cd11df64fa67a488b26eb4e20cc9dfb17636fc4f765c1e11e8be8a29f",
+        "materials.js": "d46d1489eaff0b88ae802a424cfd5485e33344b18901a4cbb89d730aa02db7b7",
+        "mothers-bicycle.js": "a12bc1299bc3fb3eba81e785730d5157a05608edd653b0d7c0c6acc3ddd50ccd",
+        "mustang-emblem.js": "5af472c72f08af6fa54af696e864fd389a4eb7cec8d585a3f8a9f41a114e7189",
+        "mustang-ii.js": "6ff9410d51194bd7465b8a982410b1611b0112b40b0617d0fb40f0820c7c38d1",
+        "neighborhood.js": "6976a1d6ea6b65fb5380990ef0aada3d01ad9dd7d11cc2563e4096d48baa312c",
+        "period-cars.js": "af9666fadae49d58e1128425fc35c3d430a0ee54d604858313a9bdde59fe9d8c",
+        "photo-props.js": "1256016ccfc4a97e36ea79b23b0b958408e0607dbe3cbfef262e514fe50cbd2b",
+        "property-color.js": "b838b09906e7011c2159d598d9ed5acad4dbaf75dd8e0b8e5047d3556420079f",
+        "remembered-interior.js": "1f66182d10a38e60b9c583db2125a7bc8034529662880cd42f97f40a7b4fb183",
+        "site.js": "968e16b9df4da39a91651b22974aec5e67ff9ff01f2394b354c270cbda2d8f6f",
+        "tables-storage.js": "bb61085bc755b5be1f681c6a43a1f30a439009319a12324bac479937bf52cdba",
+        "tv-photo-catalog.js": "08e2f1dd726cff016f55183b157434798dc75c8b9ff25f3f04066126c7c2470a",
+        "tv-photo-slideshow.js": "dfa3f936bc5a0139cc3b79386e05675c7d2b81f164cccef58725e4e04cd272e0",
+        "tv-room-furniture.js": "abad4f2cc8e88b0c880fe75f6f68217496eb544d3ba4bb27b9bdeb47c99a387d",
+        "tv-room-photo-assets.js": "24186871330c05995f4288c5d82293f438dbba569535c74a55101df4e692d0b3",
+        "tv-room-shell.js": "f664804d2f541db929f0c5a7c9a89d6a84ce171e32e2a93754386172bd9f5c96",
+        "vehicle-kit.js": "d633f95a63425ffdf8df3d5a3b9f81e64cd5cff688ce48d1f45c2e1989528471",
+        "vehicles.js": "4e52506d16144fc6ff027caa198fe15aef159cd5ad226b91d8ed67fcb31e2b4f",
+        "volvo-240.js": "6bf18b2ae7b0b4eb7abe2f7614bffe3e5f151bbe861d755573b80317c3288e7f"
+      },
+      "assetHashes": {
+        "assets/bedroom/airplane-needlepoint.webp": "51eabc18e6caadba72d0285f53b38ff761b45f5600ab61fd11134b10d218adf3",
+        "assets/comics/the-time-machine.webp": "f59ebfcfec886f30556386542e6390ae531cabde90e718306942d904d2d6d6bb",
+        "assets/comics/off-on-a-comet.webp": "0ab8aff8bb81781ffb0b9208a4c8bf3c663c051dbb6aac3421ccc9600f265d7e",
+        "assets/tv-room/drawing-portrait.webp": "3c7ed255c208d0a3a23eca94f7960f78c6a04fa958da3c77f934d5a716916233",
+        "assets/tv-room/drawing-landscape.webp": "e953e4ebe309cb3c34902852624cafa2d11405ac316e45a7901dd7e51249df52",
+        "assets/tv-room/drawing-abstract.webp": "457e20e5b2202a13e692bd4da366c114c3e3a4b8869fb6f7dbe12c9b7a7e51ac",
+        "assets/tv-room/fish-pillow.webp": "d51924e9d52c6cd1e1a3d223f0ef0150c73313b8e64618100002671486329a7a",
+        "assets/tv-slideshow/01-aerial-block.webp": "0631f7946d0e618d9be3d7abdb2c54a9fa5db8faa1f4acf889f2028d3970a8b7",
+        "assets/tv-slideshow/02-aerial-lot.webp": "2c1ba0855ea1cfb83b2dc9a50d1eab6454901c417438963debf2e65f9dd351d4",
+        "assets/tv-slideshow/03-front-walk.webp": "df27296d02747007cb9ef642d0b017a2a5bfd1e1f3d73ab08381217cef92c891",
+        "assets/tv-slideshow/04-front-house.webp": "f557fa61b73d51afd6a8adc5ab1de83cf3a05a9ee9ea83ac263c13b1771ba4b9",
+        "assets/tv-slideshow/05-front-yard.webp": "0fa735db054a4a90a7ff4a91804c833952606394d5c53cbedb20af29f9b6d796",
+        "assets/tv-slideshow/06-house-side.webp": "98e1095d60c966b7ebdccb1c64a06c29c232ea92021271eed7db991ffac5f89c",
+        "assets/tv-slideshow/07-driveway-garage.webp": "2d163b04998ccea94527e3ad789594cec4642b3e51e59cef1cfb4ff3593d9162",
+        "assets/tv-slideshow/08-street-east.webp": "bbcdec410199c4977221e5b2100b9c09936b06dd27b666cf59b64dbe79595d28",
+        "assets/tv-slideshow/09-street-west.webp": "64f869397514f19b1376a7500a3776653634d4f797d7882dbe6c55fbf6cbccbb",
+        "assets/tv-slideshow/10-red-bicycle.webp": "2c966ded1534e9eb3e96bd01f29e0116169e20786c9519cee614811d76cee7f3",
+        "assets/tv-slideshow/11-layout-original.webp": "e123633cc7b9bf6810425717dad555f6b8ee6e7ef4a42490cf90058ea814152c",
+        "assets/tv-slideshow/12-layout-detail.webp": "df94392ce668655144ec596b6e6aa205b9ec76c330ad82b0125f333fd7f2678d",
+        "assets/tv-slideshow/13-backyard-gathering.webp": "76b0070f97e4c265721efcab9d7223198903a2addc4fb39a295fb7718bfc6204",
+        "assets/tv-slideshow/14-spring-horse.webp": "b43bd5a31ec2e4d3860cd66ea9a8bfda08da3676c874b4e35d4bcc865e444e81",
+        "assets/tv-slideshow/15-hammock-carriage.webp": "f28cd85128c12388fb30e6b9802ddbb368d7f866defc3a8fc72100293297cc0a",
+        "assets/tv-slideshow/16-hammock-family.webp": "fc3ebd5f9e5cc95c13503e7009a95246b0297723d47ddd69173b4e8fefbaf35f",
+        "assets/tv-slideshow/17-inflatable-pool.webp": "9aa61ce6c15681de6051de5064cba68ebdf8593bd108c75a86906726ce442324",
+        "assets/tv-slideshow/18-bedroom-wide.webp": "ae47ec640b50852e681138d1ee11e0af2bf3ba3ce5d6fc0851e06a1c22db1c9b",
+        "assets/tv-slideshow/19-bedroom-headboard.webp": "3fec13aad78e5217a8bbbacb5c08ff2fef8b1ec18ae4b944562858a3310f2a5a",
+        "assets/tv-slideshow/20-bedroom-stuffed-animals.webp": "e22c97afaa740acbde2206abe4a11460270c87439774af3f7aea097cede3c47a",
+        "assets/tv-slideshow/21-bedroom-lamp.webp": "dee7c4dd5d06077dfeea6e79651a3debd9b2d2b009ee85d881fb31bc27827bc8",
+        "assets/tv-slideshow/22-bedroom-airplanes.webp": "558fed6e1bf270ebc0f7f59dce9d1006518234559e641b1be26d4c383b4f3909",
+        "assets/tv-slideshow/23-bathroom-white-tiles.webp": "252a5f44000cfe558647b0c82d20fb3d12c70daf9fb14f43815bb2bf70d387ef",
+        "assets/tv-slideshow/24-tv-room-table.webp": "7af94c5bd4d6f1d2d51b306f2974585e3b0d24d7f45f2d7b8ef90688a2dcd51d",
+        "assets/tv-slideshow/25-tv-room-striped-chair.webp": "2e78f57b9b7e5c33534f19cb63d8b8d091e30de64034a95df8dec5f74889ba99",
+        "assets/tv-slideshow/26-tv-room-panda.webp": "218246ebbe5965004ddb50364db5e5faeb30e2b22de4d22b3f986f0366882287",
+        "assets/tv-slideshow/27-tv-room-fish-pillow.webp": "dc69a6404e3d0c5042b09ac3d0ae204d0974e8714d4ee89c5ea713c1c91aa33a",
+        "assets/tv-slideshow/28-tv-room-drawings.webp": "fb9b277f614ac2506bfa5cd32ea7def4c869f776c1cb9cc6cb57232802e73e62",
+        "assets/tv-slideshow/29-mothers-bicycle.webp": "78fbe9df3e7a2770585f34c3aa04765a0625596a43d81439cd1950cbbddd9276",
+        "assets/tv-slideshow/30-backyard-playset.webp": "ade4842d03e15b9cbc29f57f982ac63922f19d0cc65f3f6844b4962a07f30204",
+        "assets/tv-slideshow/31-childs-outdoor-table.webp": "ffc8ce0754ead8b0497c84611031388502ba2422d0e121fc2525b88d947438fc"
+      }
+    },
+    {
+      "view": "backyard-playset-1986",
+      "path": "dist/previews/backyard-playset-1986.webp",
+      "seconds": 31.84,
+      "bytes": 303292,
+      "sceneMode": "property-details",
+      "year": 1986,
+      "propertyColor": {
+        "schema": "mcknight-property-color-v1",
+        "disposed": false,
+        "affectedObjects": 197,
+        "keptObjects": 369,
+        "patchedMaterials": 167,
+        "unsupportedMaterials": [],
+        "skippedObjects": [],
+        "metadata": {
+          "schema": "mcknight-property-color-v1",
+          "lot": {
+            "x0": -12.38,
+            "x1": 9.24,
+            "z0": -29.78,
+            "z1": 9.24
+          },
+          "weights": [
+            0.2126,
+            0.7152,
+            0.0722
+          ],
+          "stage": "final-output-after-fog",
+          "boundary": "inclusive",
+          "alpha": "preserve"
+        }
+      },
+      "neighborhood": {
+        "status": "Photographed street character with generic neighboring ranch houses; positions and trees are approximate.",
+        "buildings": [
+          {
+            "id": "north-west-1",
+            "type": "ranch",
+            "side": "north",
+            "roof": "gable",
+            "frontGable": true,
+            "bounds": {
+              "x0": -30.14,
+              "x1": -14.740000000000002,
+              "z0": -10.45,
+              "z1": -0.25
+            },
+            "frontZ": -0.25,
+            "estimated": true
+          },
+          {
+            "id": "north-west-1-garage",
+            "type": "detached-garage",
+            "bounds": {
+              "x0": -33.915,
+              "x1": -27.764999999999997,
+              "z0": -27.4,
+              "z1": -21.3
+            },
+            "estimated": true
+          },
+          {
+            "id": "north-west-2",
+            "type": "ranch",
+            "side": "north",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -53.415000000000006,
+              "x1": -37.665000000000006,
+              "z0": -10.499999999999998,
+              "z1": 0.15
+            },
+            "frontZ": 0.15,
+            "estimated": true
+          },
+          {
+            "id": "north-west-2-garage",
+            "type": "detached-garage",
+            "bounds": {
+              "x0": -40.21500000000001,
+              "x1": -34.065000000000005,
+              "z0": -27.4,
+              "z1": -21.3
+            },
+            "estimated": true
+          },
+          {
+            "id": "north-west-3",
+            "type": "ranch",
+            "side": "north",
+            "roof": "hip",
+            "frontGable": false,
+            "bounds": {
+              "x0": -73.69,
+              "x1": -57.59,
+              "z0": -11.65,
+              "z1": -0.55
+            },
+            "frontZ": -0.55,
+            "estimated": true
+          },
+          {
+            "id": "north-west-4",
+            "type": "ranch",
+            "side": "north",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -94.94000000000001,
+              "x1": -79.54,
+              "z0": -11.799999999999999,
+              "z1": -0.25
+            },
+            "frontZ": -0.25,
+            "estimated": true
+          },
+          {
+            "id": "north-west-4-garage",
+            "type": "detached-garage",
+            "bounds": {
+              "x0": -98.71500000000002,
+              "x1": -92.56500000000001,
+              "z0": -27.4,
+              "z1": -21.3
+            },
+            "estimated": true
+          },
+          {
+            "id": "north-west-5",
+            "type": "ranch",
+            "side": "north",
+            "roof": "gable",
+            "frontGable": true,
+            "bounds": {
+              "x0": -118.215,
+              "x1": -102.465,
+              "z0": -10.049999999999999,
+              "z1": 0.15
+            },
+            "frontZ": 0.15,
+            "estimated": true
+          },
+          {
+            "id": "north-west-6",
+            "type": "ranch",
+            "side": "north",
+            "roof": "hip",
+            "frontGable": false,
+            "bounds": {
+              "x0": -138.49,
+              "x1": -122.39,
+              "z0": -11.2,
+              "z1": -0.55
+            },
+            "frontZ": -0.55,
+            "estimated": true
+          },
+          {
+            "id": "north-west-7",
+            "type": "ranch",
+            "side": "north",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -159.74,
+              "x1": -144.34000000000003,
+              "z0": -11.35,
+              "z1": -0.25
+            },
+            "frontZ": -0.25,
+            "estimated": true
+          },
+          {
+            "id": "north-east-corner",
+            "type": "ranch",
+            "side": "north",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": 11.25,
+              "x1": 27.35,
+              "z0": -10.499999999999998,
+              "z1": 0.15
+            },
+            "frontZ": 0.15,
+            "estimated": true
+          },
+          {
+            "id": "north-east-corner-garage",
+            "type": "detached-garage",
+            "bounds": {
+              "x0": 25.575,
+              "x1": 31.724999999999998,
+              "z0": -27.4,
+              "z1": -21.3
+            },
+            "estimated": true
+          },
+          {
+            "id": "south-1",
+            "type": "ranch",
+            "side": "south",
+            "roof": "hip",
+            "frontGable": false,
+            "bounds": {
+              "x0": 13.7,
+              "x1": 29.8,
+              "z0": 32.7,
+              "z1": 43.800000000000004
+            },
+            "frontZ": 32.7,
+            "estimated": true
+          },
+          {
+            "id": "south-2",
+            "type": "ranch",
+            "side": "south",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -7.550000000000002,
+              "x1": 7.849999999999999,
+              "z0": 33,
+              "z1": 44.55
+            },
+            "frontZ": 33,
+            "estimated": true
+          },
+          {
+            "id": "south-2-garage",
+            "type": "detached-garage",
+            "bounds": {
+              "x0": -11.325000000000003,
+              "x1": -5.175000000000002,
+              "z0": 54.1,
+              "z1": 60.2
+            },
+            "estimated": true
+          },
+          {
+            "id": "south-3",
+            "type": "ranch",
+            "side": "south",
+            "roof": "gable",
+            "frontGable": true,
+            "bounds": {
+              "x0": -30.825000000000003,
+              "x1": -15.075000000000003,
+              "z0": 33.5,
+              "z1": 43.7
+            },
+            "frontZ": 33.5,
+            "estimated": true
+          },
+          {
+            "id": "south-4",
+            "type": "ranch",
+            "side": "south",
+            "roof": "hip",
+            "frontGable": false,
+            "bounds": {
+              "x0": -51.10000000000001,
+              "x1": -35.000000000000014,
+              "z0": 32.7,
+              "z1": 43.35
+            },
+            "frontZ": 32.7,
+            "estimated": true
+          },
+          {
+            "id": "south-5",
+            "type": "ranch",
+            "side": "south",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -72.35000000000001,
+              "x1": -56.95,
+              "z0": 33,
+              "z1": 44.1
+            },
+            "frontZ": 33,
+            "estimated": true
+          },
+          {
+            "id": "south-6",
+            "type": "ranch",
+            "side": "south",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -95.625,
+              "x1": -79.875,
+              "z0": 33.5,
+              "z1": 45.05
+            },
+            "frontZ": 33.5,
+            "estimated": true
+          },
+          {
+            "id": "south-7",
+            "type": "ranch",
+            "side": "south",
+            "roof": "hip",
+            "frontGable": true,
+            "bounds": {
+              "x0": -115.90000000000002,
+              "x1": -99.80000000000003,
+              "z0": 32.7,
+              "z1": 42.900000000000006
+            },
+            "frontZ": 32.7,
+            "estimated": true
+          },
+          {
+            "id": "south-8",
+            "type": "ranch",
+            "side": "south",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -137.15,
+              "x1": -121.75000000000001,
+              "z0": 33,
+              "z1": 43.65
+            },
+            "frontZ": 33,
+            "estimated": true
+          },
+          {
+            "id": "south-8-garage",
+            "type": "detached-garage",
+            "bounds": {
+              "x0": -140.925,
+              "x1": -134.77500000000003,
+              "z0": 54.1,
+              "z1": 60.2
+            },
+            "estimated": true
+          },
+          {
+            "id": "south-9",
+            "type": "ranch",
+            "side": "south",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -160.425,
+              "x1": -144.675,
+              "z0": 33.5,
+              "z1": 44.6
+            },
+            "frontZ": 33.5,
+            "estimated": true
+          },
+          {
+            "id": "beyond-junction-north",
+            "type": "ranch",
+            "side": "north",
+            "roof": "hip",
+            "frontGable": false,
+            "bounds": {
+              "x0": 56.7,
+              "x1": 72.8,
+              "z0": -11.2,
+              "z1": -0.55
+            },
+            "frontZ": -0.55,
+            "estimated": true
+          },
+          {
+            "id": "beyond-junction-south",
+            "type": "ranch",
+            "side": "south",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": 57.05,
+              "x1": 72.45,
+              "z0": 33,
+              "z1": 44.1
+            },
+            "frontZ": 33,
+            "estimated": true
+          }
+        ],
+        "trees": [
+          {
+            "id": "north-west-1-front-oak",
+            "x": -19.540000000000003,
+            "z": 5.2,
+            "height": 8.76276565594878,
+            "crownRadius": 5.392716078869999,
+            "trunkRadius": 0.3250561541423667,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-1-back-oak",
+            "x": -18.64,
+            "z": -17.2,
+            "height": 8.124272892340086,
+            "crownRadius": 4.182529165735469,
+            "trunkRadius": 0.271867410764331,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-2-front-oak",
+            "x": -49.040000000000006,
+            "z": 5.65,
+            "height": 8.921983523835427,
+            "crownRadius": 4.944684980018065,
+            "trunkRadius": 0.2932300071186852,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-3-front-oak",
+            "x": -62.74,
+            "z": 6.1000000000000005,
+            "height": 8.662214327073656,
+            "crownRadius": 5.14788504190743,
+            "trunkRadius": 0.37162213857290344,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-4-front-oak",
+            "x": -90.74000000000001,
+            "z": 5.2,
+            "height": 9.049741054066457,
+            "crownRadius": 5.446355981798843,
+            "trunkRadius": 0.36138109659045003,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-5-front-oak",
+            "x": -107.44,
+            "z": 5.65,
+            "height": 9.758135873283258,
+            "crownRadius": 5.036609786543996,
+            "trunkRadius": 0.2826457418559585,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-5-back-oak",
+            "x": -106.54,
+            "z": -17.2,
+            "height": 8.637071864814498,
+            "crownRadius": 4.210116926394403,
+            "trunkRadius": 0.2481178164936137,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-6-front-oak",
+            "x": -133.94,
+            "z": 6.1000000000000005,
+            "height": 9.907550894471816,
+            "crownRadius": 5.30224527714774,
+            "trunkRadius": 0.3053953776764218,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-7-front-oak",
+            "x": -149.14000000000001,
+            "z": 5.2,
+            "height": 9.690001037961803,
+            "crownRadius": 4.7139634271711115,
+            "trunkRadius": 0.35137217238214796,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-east-corner-front-oak",
+            "x": 15.8,
+            "z": 5.65,
+            "height": 10.119280443887225,
+            "crownRadius": 5.162378990817815,
+            "trunkRadius": 0.3040624462699984,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-1-front-oak",
+            "x": 24.65,
+            "z": 26.8,
+            "height": 9.236130407319402,
+            "crownRadius": 4.782039078501985,
+            "trunkRadius": 0.27577616332410837,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-2-front-oak",
+            "x": -3.3500000000000014,
+            "z": 27.6,
+            "height": 7.773966172228566,
+            "crownRadius": 4.453475425578653,
+            "trunkRadius": 0.2661064764174167,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-3-front-oak",
+            "x": -20.050000000000004,
+            "z": 27.200000000000003,
+            "height": 8.92175660230685,
+            "crownRadius": 4.832156566651538,
+            "trunkRadius": 0.35013124095234094,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-4-front-oak",
+            "x": -46.55000000000001,
+            "z": 26.8,
+            "height": 8.716060879363678,
+            "crownRadius": 4.269249909352511,
+            "trunkRadius": 0.3574449548062403,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-5-front-oak",
+            "x": -61.75000000000001,
+            "z": 27.6,
+            "height": 8.974989369862712,
+            "crownRadius": 4.234609856819734,
+            "trunkRadius": 0.28289747908241114,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-6-front-oak",
+            "x": -91.25,
+            "z": 27.200000000000003,
+            "height": 8.965417957502416,
+            "crownRadius": 4.243965956196189,
+            "trunkRadius": 0.3454683762601111,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-7-front-oak",
+            "x": -104.95000000000002,
+            "z": 26.8,
+            "height": 8.571160322573967,
+            "crownRadius": 4.611866357186809,
+            "trunkRadius": 0.27981303484360687,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-8-front-oak",
+            "x": -132.95000000000002,
+            "z": 27.6,
+            "height": 8.36581231753621,
+            "crownRadius": 5.056263318983838,
+            "trunkRadius": 0.32568161075650714,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-9-front-oak",
+            "x": -149.65,
+            "z": 27.200000000000003,
+            "height": 7.740322255020028,
+            "crownRadius": 4.828313458459451,
+            "trunkRadius": 0.31767499475139194,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "beyond-junction-north-front-oak",
+            "x": 61.25,
+            "z": 6.1000000000000005,
+            "height": 8.269365257286466,
+            "crownRadius": 5.116839869981631,
+            "trunkRadius": 0.35214305908358656,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "beyond-junction-south-front-oak",
+            "x": 67.65,
+            "z": 27.6,
+            "height": 9.246026536452582,
+            "crownRadius": 4.250008748546242,
+            "trunkRadius": 0.27253011778653596,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "distant-context-oak-0",
+            "x": -176,
+            "z": 5,
+            "height": 8.133294078714679,
+            "crownRadius": 4.468086972809396,
+            "trunkRadius": 0.3132295339313569,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "distant-context-oak-1",
+            "x": -180,
+            "z": 29,
+            "height": 8.141423100789542,
+            "crownRadius": 4.268347618286498,
+            "trunkRadius": 0.25484819427656474,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "distant-context-oak-2",
+            "x": 30,
+            "z": -40,
+            "height": 8.040960113469044,
+            "crownRadius": 4.116142256441526,
+            "trunkRadius": 0.3224579440626549,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "distant-context-oak-3",
+            "x": 49,
+            "z": -36,
+            "height": 7.456728083805646,
+            "crownRadius": 4.511044773668982,
+            "trunkRadius": 0.2850813881127397,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "distant-context-oak-4",
+            "x": 29,
+            "z": 68,
+            "height": 8.157554228424559,
+            "crownRadius": 4.654584660916589,
+            "trunkRadius": 0.29558809513237794,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "distant-context-oak-5",
+            "x": 50,
+            "z": 72,
+            "height": 7.431530633640941,
+            "crownRadius": 4.568969547864981,
+            "trunkRadius": 0.28960130547324664,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          }
+        ],
+        "houseCount": 19,
+        "treeCount": 27,
+        "references": [
+          "IMG_9923.webp",
+          "IMG_9924.webp",
+          "IMG_9925.webp",
+          "IMG_9926.webp",
+          "IMG_9927.webp",
+          "IMG_9928.webp",
+          "IMG_9929.webp"
+        ],
+        "bounds": {
+          "min": [
+            -184.82806625289723,
+            -0.539141409437768,
+            -43.988572404890455
+          ],
+          "max": [
+            73.20999908447266,
+            10.181669290757144,
+            76.46729092185089
+          ]
+        },
+        "junction": {
+          "x": 39.3,
+          "width": 7.6,
+          "z0": -60,
+          "z1": 85,
+          "cornerRadius": 3.2,
+          "status": "Approximate Landsdowne junction from the supplied aerial; not a surveyed intersection."
+        },
+        "protectedParcel": {
+          "x0": -12.38,
+          "x1": 9.24,
+          "z0": -29.78,
+          "z1": 9.24
+        },
+        "protectedNeighborTree": {
+          "x": 10.55,
+          "z": -25.35
+        },
+        "streetViews": {
+          "west": {
+            "position": [
+              0,
+              1.95,
+              9
+            ],
+            "target": [
+              -80,
+              2.8,
+              15.5
+            ]
+          },
+          "east": {
+            "position": [
+              0,
+              1.95,
+              9
+            ],
+            "target": [
+              39,
+              2.5,
+              16.5
+            ]
+          },
+          "blockAerial": {
+            "position": [
+              -48,
+              100,
+              115
+            ],
+            "target": [
+              -48,
+              0,
+              14
+            ]
+          }
+        },
+        "interpretation": "Nearby gabled ranch massing, low roof rhythm, mature spreading trees and street lamps follow the photos. Exact neighboring plans, tree species/positions and historical details are generic approximations. No historical address numbers are authored."
+      },
+      "includeLabels": false,
+      "televisionSlideshow": {
+        "supported": true,
+        "status": "paused",
+        "playing": false,
+        "disposed": false,
+        "ready": true,
+        "index": 0,
+        "slideId": "aerial-block",
+        "sourceFilename": "IMG_9929.webp",
+        "total": 31,
+        "intervalMs": 5000,
+        "elapsedMs": 0,
+        "remainingMs": 5000,
+        "nextIndex": 1,
+        "loading": true,
+        "cacheSize": 2,
+        "failedIndices": [],
+        "displayedCount": 1,
+        "frame": {
+          "x": 49.920000000000016,
+          "y": 91.184,
+          "width": 668.16,
+          "height": 307.632,
+          "imageWidth": 960,
+          "imageHeight": 442
+        },
+        "width": 768,
+        "height": 490,
+        "safeMargin": 0.065,
+        "lastError": null
+      },
+      "sourceHashes": {
+        "app.js": "e9c15da1af3c5801694c1f04d0492db745011af84055264d1cb194440111bb34",
+        "army-jeep.js": "c7c9c680765b1750f78211dffd406b63d5623a9af281e1808207a9e3cec0eace",
+        "backyard-memories.js": "3691ac2bffc874cb31e1667b32364f475fb0142fbb2ddb991e6a372ddef120f7",
+        "bathroom-fixtures.js": "a8039eb6f9cc80ae190e824051aa9abfece2eccdb326e05a56bc7742ccf8f3f6",
+        "bedroom-folk-textile.js": "48aebf6e490c1bd11395c26f386291ebf5660bfea3d73c0c41ca6f577d773e44",
+        "bedroom-photo-assets.js": "a476deb5520b8ba1dd224ef885daf9e6de19e64d3ca5f03070ba0ef98debce72",
+        "bedroom-racing-set.js": "6a4db73892eaf7c847b564d0cfc0272d98466648081bb7fe82d7e85c6242bb0d",
+        "childhood-bedroom.js": "bfaf2f5fd64c8042a2a40bd27a9ef043b15a69913cd131c571eda7fe1936b3b4",
+        "childhood-crib.js": "ff24b29c182d35c52951f0484189dd3c1c764e6cccacb8fe441f46dec69ba462",
+        "childhood-keepsakes.js": "18e33601f9f1f6c1b8236b2a276fcc0d38ebab3bdb6000774572d8690c1fb536",
+        "childhood-wardrobe.js": "e786dbc3b78796700e648df38c07200c7a17273c9efa482c262e892ef8e342bf",
+        "compass.js": "5a10b3bed28c33ee8ece4c4fd93bd64bd2d99212b7553fd800b87adcac19e045",
+        "driving.js": "1983ff0e967354d1d5bbb3ee4917586a9ff5f61c7bf564f069d0425aacf840dd",
+        "east-fence.js": "a9758d5b1f73ccc297b7778926ba8520502e709429e8ac2acff1cebf952b734a",
+        "era-controls.js": "87e10b792d0ccb995eeb2b34a0dcc611092f68be5dd2c01c2ff7c3df51dbb4da",
+        "floorplan.js": "e7d85cb34196c9962e26dd066f494f24b93c902c9c7a6b0e080f50ed44baf8df",
+        "furnishing-kit.js": "615727d193ca7f1aa375c81ed73fdd3d3a49bc986364082d2ba4d6840c3df640",
+        "furnishings.js": "2b5708fa30936cc1692c2e81efef15a410b51be2cf0916bf2b1578dc36ad0d8c",
+        "game-input.js": "789a3742aa963ff6e47c607b5adaca8aba1bba1dffec3d4822e73c0807958085",
+        "garage-contents.js": "01d8c11a043a2225931565c4bc4e309cab90029faddcf07ef1c2b60f92cdc3cf",
+        "grounds.js": "a2229e7ec8f222125a3554fc26c2aa37dca05c23d6be0a260b41c80e3c87beee",
+        "house.js": "9b1a84543075ab41dc32b3d3ba0acc1e5acee97daafe6a0ef48690ce529dd1e2",
+        "interior.js": "29ab6465fbabb90b31c8cad219ee407fe3c864b6ea870bf201d5f8a2d325b225",
+        "kitchen-snacks.js": "88001a89557a11dbf772c7d31b11e41dbaad518e71be6d62e0bc621ea84acad6",
+        "kitchen-utility.js": "9011981cd11df64fa67a488b26eb4e20cc9dfb17636fc4f765c1e11e8be8a29f",
+        "materials.js": "d46d1489eaff0b88ae802a424cfd5485e33344b18901a4cbb89d730aa02db7b7",
+        "mothers-bicycle.js": "a12bc1299bc3fb3eba81e785730d5157a05608edd653b0d7c0c6acc3ddd50ccd",
+        "mustang-emblem.js": "5af472c72f08af6fa54af696e864fd389a4eb7cec8d585a3f8a9f41a114e7189",
+        "mustang-ii.js": "6ff9410d51194bd7465b8a982410b1611b0112b40b0617d0fb40f0820c7c38d1",
+        "neighborhood.js": "6976a1d6ea6b65fb5380990ef0aada3d01ad9dd7d11cc2563e4096d48baa312c",
+        "period-cars.js": "af9666fadae49d58e1128425fc35c3d430a0ee54d604858313a9bdde59fe9d8c",
+        "photo-props.js": "1256016ccfc4a97e36ea79b23b0b958408e0607dbe3cbfef262e514fe50cbd2b",
+        "property-color.js": "b838b09906e7011c2159d598d9ed5acad4dbaf75dd8e0b8e5047d3556420079f",
+        "remembered-interior.js": "1f66182d10a38e60b9c583db2125a7bc8034529662880cd42f97f40a7b4fb183",
+        "site.js": "968e16b9df4da39a91651b22974aec5e67ff9ff01f2394b354c270cbda2d8f6f",
+        "tables-storage.js": "bb61085bc755b5be1f681c6a43a1f30a439009319a12324bac479937bf52cdba",
+        "tv-photo-catalog.js": "08e2f1dd726cff016f55183b157434798dc75c8b9ff25f3f04066126c7c2470a",
+        "tv-photo-slideshow.js": "dfa3f936bc5a0139cc3b79386e05675c7d2b81f164cccef58725e4e04cd272e0",
+        "tv-room-furniture.js": "abad4f2cc8e88b0c880fe75f6f68217496eb544d3ba4bb27b9bdeb47c99a387d",
+        "tv-room-photo-assets.js": "24186871330c05995f4288c5d82293f438dbba569535c74a55101df4e692d0b3",
+        "tv-room-shell.js": "f664804d2f541db929f0c5a7c9a89d6a84ce171e32e2a93754386172bd9f5c96",
+        "vehicle-kit.js": "d633f95a63425ffdf8df3d5a3b9f81e64cd5cff688ce48d1f45c2e1989528471",
+        "vehicles.js": "4e52506d16144fc6ff027caa198fe15aef159cd5ad226b91d8ed67fcb31e2b4f",
+        "volvo-240.js": "6bf18b2ae7b0b4eb7abe2f7614bffe3e5f151bbe861d755573b80317c3288e7f"
+      },
+      "assetHashes": {
+        "assets/bedroom/airplane-needlepoint.webp": "51eabc18e6caadba72d0285f53b38ff761b45f5600ab61fd11134b10d218adf3",
+        "assets/comics/the-time-machine.webp": "f59ebfcfec886f30556386542e6390ae531cabde90e718306942d904d2d6d6bb",
+        "assets/comics/off-on-a-comet.webp": "0ab8aff8bb81781ffb0b9208a4c8bf3c663c051dbb6aac3421ccc9600f265d7e",
+        "assets/tv-room/drawing-portrait.webp": "3c7ed255c208d0a3a23eca94f7960f78c6a04fa958da3c77f934d5a716916233",
+        "assets/tv-room/drawing-landscape.webp": "e953e4ebe309cb3c34902852624cafa2d11405ac316e45a7901dd7e51249df52",
+        "assets/tv-room/drawing-abstract.webp": "457e20e5b2202a13e692bd4da366c114c3e3a4b8869fb6f7dbe12c9b7a7e51ac",
+        "assets/tv-room/fish-pillow.webp": "d51924e9d52c6cd1e1a3d223f0ef0150c73313b8e64618100002671486329a7a",
+        "assets/tv-slideshow/01-aerial-block.webp": "0631f7946d0e618d9be3d7abdb2c54a9fa5db8faa1f4acf889f2028d3970a8b7",
+        "assets/tv-slideshow/02-aerial-lot.webp": "2c1ba0855ea1cfb83b2dc9a50d1eab6454901c417438963debf2e65f9dd351d4",
+        "assets/tv-slideshow/03-front-walk.webp": "df27296d02747007cb9ef642d0b017a2a5bfd1e1f3d73ab08381217cef92c891",
+        "assets/tv-slideshow/04-front-house.webp": "f557fa61b73d51afd6a8adc5ab1de83cf3a05a9ee9ea83ac263c13b1771ba4b9",
+        "assets/tv-slideshow/05-front-yard.webp": "0fa735db054a4a90a7ff4a91804c833952606394d5c53cbedb20af29f9b6d796",
+        "assets/tv-slideshow/06-house-side.webp": "98e1095d60c966b7ebdccb1c64a06c29c232ea92021271eed7db991ffac5f89c",
+        "assets/tv-slideshow/07-driveway-garage.webp": "2d163b04998ccea94527e3ad789594cec4642b3e51e59cef1cfb4ff3593d9162",
+        "assets/tv-slideshow/08-street-east.webp": "bbcdec410199c4977221e5b2100b9c09936b06dd27b666cf59b64dbe79595d28",
+        "assets/tv-slideshow/09-street-west.webp": "64f869397514f19b1376a7500a3776653634d4f797d7882dbe6c55fbf6cbccbb",
+        "assets/tv-slideshow/10-red-bicycle.webp": "2c966ded1534e9eb3e96bd01f29e0116169e20786c9519cee614811d76cee7f3",
+        "assets/tv-slideshow/11-layout-original.webp": "e123633cc7b9bf6810425717dad555f6b8ee6e7ef4a42490cf90058ea814152c",
+        "assets/tv-slideshow/12-layout-detail.webp": "df94392ce668655144ec596b6e6aa205b9ec76c330ad82b0125f333fd7f2678d",
+        "assets/tv-slideshow/13-backyard-gathering.webp": "76b0070f97e4c265721efcab9d7223198903a2addc4fb39a295fb7718bfc6204",
+        "assets/tv-slideshow/14-spring-horse.webp": "b43bd5a31ec2e4d3860cd66ea9a8bfda08da3676c874b4e35d4bcc865e444e81",
+        "assets/tv-slideshow/15-hammock-carriage.webp": "f28cd85128c12388fb30e6b9802ddbb368d7f866defc3a8fc72100293297cc0a",
+        "assets/tv-slideshow/16-hammock-family.webp": "fc3ebd5f9e5cc95c13503e7009a95246b0297723d47ddd69173b4e8fefbaf35f",
+        "assets/tv-slideshow/17-inflatable-pool.webp": "9aa61ce6c15681de6051de5064cba68ebdf8593bd108c75a86906726ce442324",
+        "assets/tv-slideshow/18-bedroom-wide.webp": "ae47ec640b50852e681138d1ee11e0af2bf3ba3ce5d6fc0851e06a1c22db1c9b",
+        "assets/tv-slideshow/19-bedroom-headboard.webp": "3fec13aad78e5217a8bbbacb5c08ff2fef8b1ec18ae4b944562858a3310f2a5a",
+        "assets/tv-slideshow/20-bedroom-stuffed-animals.webp": "e22c97afaa740acbde2206abe4a11460270c87439774af3f7aea097cede3c47a",
+        "assets/tv-slideshow/21-bedroom-lamp.webp": "dee7c4dd5d06077dfeea6e79651a3debd9b2d2b009ee85d881fb31bc27827bc8",
+        "assets/tv-slideshow/22-bedroom-airplanes.webp": "558fed6e1bf270ebc0f7f59dce9d1006518234559e641b1be26d4c383b4f3909",
+        "assets/tv-slideshow/23-bathroom-white-tiles.webp": "252a5f44000cfe558647b0c82d20fb3d12c70daf9fb14f43815bb2bf70d387ef",
+        "assets/tv-slideshow/24-tv-room-table.webp": "7af94c5bd4d6f1d2d51b306f2974585e3b0d24d7f45f2d7b8ef90688a2dcd51d",
+        "assets/tv-slideshow/25-tv-room-striped-chair.webp": "2e78f57b9b7e5c33534f19cb63d8b8d091e30de64034a95df8dec5f74889ba99",
+        "assets/tv-slideshow/26-tv-room-panda.webp": "218246ebbe5965004ddb50364db5e5faeb30e2b22de4d22b3f986f0366882287",
+        "assets/tv-slideshow/27-tv-room-fish-pillow.webp": "dc69a6404e3d0c5042b09ac3d0ae204d0974e8714d4ee89c5ea713c1c91aa33a",
+        "assets/tv-slideshow/28-tv-room-drawings.webp": "fb9b277f614ac2506bfa5cd32ea7def4c869f776c1cb9cc6cb57232802e73e62",
+        "assets/tv-slideshow/29-mothers-bicycle.webp": "78fbe9df3e7a2770585f34c3aa04765a0625596a43d81439cd1950cbbddd9276",
+        "assets/tv-slideshow/30-backyard-playset.webp": "ade4842d03e15b9cbc29f57f982ac63922f19d0cc65f3f6844b4962a07f30204",
+        "assets/tv-slideshow/31-childs-outdoor-table.webp": "ffc8ce0754ead8b0497c84611031388502ba2422d0e121fc2525b88d947438fc"
+      }
+    },
+    {
+      "view": "kitchen-child-cups",
+      "path": "dist/previews/kitchen-child-cups.webp",
+      "seconds": 55.89,
+      "bytes": 335984,
+      "sceneMode": "room-photo-review",
+      "year": 1986,
+      "propertyColor": {
+        "schema": "mcknight-property-color-v1",
+        "disposed": false,
+        "affectedObjects": 0,
+        "keptObjects": 354,
+        "patchedMaterials": 0,
+        "unsupportedMaterials": [],
+        "skippedObjects": [],
+        "metadata": {
+          "schema": "mcknight-property-color-v1",
+          "lot": {
+            "x0": -12.38,
+            "x1": 9.24,
+            "z0": -29.78,
+            "z1": 9.24
+          },
+          "weights": [
+            0.2126,
+            0.7152,
+            0.0722
+          ],
+          "stage": "final-output-after-fog",
+          "boundary": "inclusive",
+          "alpha": "preserve"
+        }
+      },
+      "neighborhood": {
+        "status": "Photographed street character with generic neighboring ranch houses; positions and trees are approximate.",
+        "buildings": [
+          {
+            "id": "north-west-1",
+            "type": "ranch",
+            "side": "north",
+            "roof": "gable",
+            "frontGable": true,
+            "bounds": {
+              "x0": -30.14,
+              "x1": -14.740000000000002,
+              "z0": -10.45,
+              "z1": -0.25
+            },
+            "frontZ": -0.25,
+            "estimated": true
+          },
+          {
+            "id": "north-west-1-garage",
+            "type": "detached-garage",
+            "bounds": {
+              "x0": -33.915,
+              "x1": -27.764999999999997,
+              "z0": -27.4,
+              "z1": -21.3
+            },
+            "estimated": true
+          },
+          {
+            "id": "north-west-2",
+            "type": "ranch",
+            "side": "north",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -53.415000000000006,
+              "x1": -37.665000000000006,
+              "z0": -10.499999999999998,
+              "z1": 0.15
+            },
+            "frontZ": 0.15,
+            "estimated": true
+          },
+          {
+            "id": "north-west-2-garage",
+            "type": "detached-garage",
+            "bounds": {
+              "x0": -40.21500000000001,
+              "x1": -34.065000000000005,
+              "z0": -27.4,
+              "z1": -21.3
+            },
+            "estimated": true
+          },
+          {
+            "id": "north-west-3",
+            "type": "ranch",
+            "side": "north",
+            "roof": "hip",
+            "frontGable": false,
+            "bounds": {
+              "x0": -73.69,
+              "x1": -57.59,
+              "z0": -11.65,
+              "z1": -0.55
+            },
+            "frontZ": -0.55,
+            "estimated": true
+          },
+          {
+            "id": "north-west-4",
+            "type": "ranch",
+            "side": "north",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -94.94000000000001,
+              "x1": -79.54,
+              "z0": -11.799999999999999,
+              "z1": -0.25
+            },
+            "frontZ": -0.25,
+            "estimated": true
+          },
+          {
+            "id": "north-west-4-garage",
+            "type": "detached-garage",
+            "bounds": {
+              "x0": -98.71500000000002,
+              "x1": -92.56500000000001,
+              "z0": -27.4,
+              "z1": -21.3
+            },
+            "estimated": true
+          },
+          {
+            "id": "north-west-5",
+            "type": "ranch",
+            "side": "north",
+            "roof": "gable",
+            "frontGable": true,
+            "bounds": {
+              "x0": -118.215,
+              "x1": -102.465,
+              "z0": -10.049999999999999,
+              "z1": 0.15
+            },
+            "frontZ": 0.15,
+            "estimated": true
+          },
+          {
+            "id": "north-west-6",
+            "type": "ranch",
+            "side": "north",
+            "roof": "hip",
+            "frontGable": false,
+            "bounds": {
+              "x0": -138.49,
+              "x1": -122.39,
+              "z0": -11.2,
+              "z1": -0.55
+            },
+            "frontZ": -0.55,
+            "estimated": true
+          },
+          {
+            "id": "north-west-7",
+            "type": "ranch",
+            "side": "north",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -159.74,
+              "x1": -144.34000000000003,
+              "z0": -11.35,
+              "z1": -0.25
+            },
+            "frontZ": -0.25,
+            "estimated": true
+          },
+          {
+            "id": "north-east-corner",
+            "type": "ranch",
+            "side": "north",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": 11.25,
+              "x1": 27.35,
+              "z0": -10.499999999999998,
+              "z1": 0.15
+            },
+            "frontZ": 0.15,
+            "estimated": true
+          },
+          {
+            "id": "north-east-corner-garage",
+            "type": "detached-garage",
+            "bounds": {
+              "x0": 25.575,
+              "x1": 31.724999999999998,
+              "z0": -27.4,
+              "z1": -21.3
+            },
+            "estimated": true
+          },
+          {
+            "id": "south-1",
+            "type": "ranch",
+            "side": "south",
+            "roof": "hip",
+            "frontGable": false,
+            "bounds": {
+              "x0": 13.7,
+              "x1": 29.8,
+              "z0": 32.7,
+              "z1": 43.800000000000004
+            },
+            "frontZ": 32.7,
+            "estimated": true
+          },
+          {
+            "id": "south-2",
+            "type": "ranch",
+            "side": "south",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -7.550000000000002,
+              "x1": 7.849999999999999,
+              "z0": 33,
+              "z1": 44.55
+            },
+            "frontZ": 33,
+            "estimated": true
+          },
+          {
+            "id": "south-2-garage",
+            "type": "detached-garage",
+            "bounds": {
+              "x0": -11.325000000000003,
+              "x1": -5.175000000000002,
+              "z0": 54.1,
+              "z1": 60.2
+            },
+            "estimated": true
+          },
+          {
+            "id": "south-3",
+            "type": "ranch",
+            "side": "south",
+            "roof": "gable",
+            "frontGable": true,
+            "bounds": {
+              "x0": -30.825000000000003,
+              "x1": -15.075000000000003,
+              "z0": 33.5,
+              "z1": 43.7
+            },
+            "frontZ": 33.5,
+            "estimated": true
+          },
+          {
+            "id": "south-4",
+            "type": "ranch",
+            "side": "south",
+            "roof": "hip",
+            "frontGable": false,
+            "bounds": {
+              "x0": -51.10000000000001,
+              "x1": -35.000000000000014,
+              "z0": 32.7,
+              "z1": 43.35
+            },
+            "frontZ": 32.7,
+            "estimated": true
+          },
+          {
+            "id": "south-5",
+            "type": "ranch",
+            "side": "south",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -72.35000000000001,
+              "x1": -56.95,
+              "z0": 33,
+              "z1": 44.1
+            },
+            "frontZ": 33,
+            "estimated": true
+          },
+          {
+            "id": "south-6",
+            "type": "ranch",
+            "side": "south",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -95.625,
+              "x1": -79.875,
+              "z0": 33.5,
+              "z1": 45.05
+            },
+            "frontZ": 33.5,
+            "estimated": true
+          },
+          {
+            "id": "south-7",
+            "type": "ranch",
+            "side": "south",
+            "roof": "hip",
+            "frontGable": true,
+            "bounds": {
+              "x0": -115.90000000000002,
+              "x1": -99.80000000000003,
+              "z0": 32.7,
+              "z1": 42.900000000000006
+            },
+            "frontZ": 32.7,
+            "estimated": true
+          },
+          {
+            "id": "south-8",
+            "type": "ranch",
+            "side": "south",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -137.15,
+              "x1": -121.75000000000001,
+              "z0": 33,
+              "z1": 43.65
+            },
+            "frontZ": 33,
+            "estimated": true
+          },
+          {
+            "id": "south-8-garage",
+            "type": "detached-garage",
+            "bounds": {
+              "x0": -140.925,
+              "x1": -134.77500000000003,
+              "z0": 54.1,
+              "z1": 60.2
+            },
+            "estimated": true
+          },
+          {
+            "id": "south-9",
+            "type": "ranch",
+            "side": "south",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": -160.425,
+              "x1": -144.675,
+              "z0": 33.5,
+              "z1": 44.6
+            },
+            "frontZ": 33.5,
+            "estimated": true
+          },
+          {
+            "id": "beyond-junction-north",
+            "type": "ranch",
+            "side": "north",
+            "roof": "hip",
+            "frontGable": false,
+            "bounds": {
+              "x0": 56.7,
+              "x1": 72.8,
+              "z0": -11.2,
+              "z1": -0.55
+            },
+            "frontZ": -0.55,
+            "estimated": true
+          },
+          {
+            "id": "beyond-junction-south",
+            "type": "ranch",
+            "side": "south",
+            "roof": "gable",
+            "frontGable": false,
+            "bounds": {
+              "x0": 57.05,
+              "x1": 72.45,
+              "z0": 33,
+              "z1": 44.1
+            },
+            "frontZ": 33,
+            "estimated": true
+          }
+        ],
+        "trees": [
+          {
+            "id": "north-west-1-front-oak",
+            "x": -19.540000000000003,
+            "z": 5.2,
+            "height": 8.76276565594878,
+            "crownRadius": 5.392716078869999,
+            "trunkRadius": 0.3250561541423667,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-1-back-oak",
+            "x": -18.64,
+            "z": -17.2,
+            "height": 8.124272892340086,
+            "crownRadius": 4.182529165735469,
+            "trunkRadius": 0.271867410764331,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-2-front-oak",
+            "x": -49.040000000000006,
+            "z": 5.65,
+            "height": 8.921983523835427,
+            "crownRadius": 4.944684980018065,
+            "trunkRadius": 0.2932300071186852,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-3-front-oak",
+            "x": -62.74,
+            "z": 6.1000000000000005,
+            "height": 8.662214327073656,
+            "crownRadius": 5.14788504190743,
+            "trunkRadius": 0.37162213857290344,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-4-front-oak",
+            "x": -90.74000000000001,
+            "z": 5.2,
+            "height": 9.049741054066457,
+            "crownRadius": 5.446355981798843,
+            "trunkRadius": 0.36138109659045003,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-5-front-oak",
+            "x": -107.44,
+            "z": 5.65,
+            "height": 9.758135873283258,
+            "crownRadius": 5.036609786543996,
+            "trunkRadius": 0.2826457418559585,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-5-back-oak",
+            "x": -106.54,
+            "z": -17.2,
+            "height": 8.637071864814498,
+            "crownRadius": 4.210116926394403,
+            "trunkRadius": 0.2481178164936137,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-6-front-oak",
+            "x": -133.94,
+            "z": 6.1000000000000005,
+            "height": 9.907550894471816,
+            "crownRadius": 5.30224527714774,
+            "trunkRadius": 0.3053953776764218,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-west-7-front-oak",
+            "x": -149.14000000000001,
+            "z": 5.2,
+            "height": 9.690001037961803,
+            "crownRadius": 4.7139634271711115,
+            "trunkRadius": 0.35137217238214796,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "north-east-corner-front-oak",
+            "x": 15.8,
+            "z": 5.65,
+            "height": 10.119280443887225,
+            "crownRadius": 5.162378990817815,
+            "trunkRadius": 0.3040624462699984,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-1-front-oak",
+            "x": 24.65,
+            "z": 26.8,
+            "height": 9.236130407319402,
+            "crownRadius": 4.782039078501985,
+            "trunkRadius": 0.27577616332410837,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-2-front-oak",
+            "x": -3.3500000000000014,
+            "z": 27.6,
+            "height": 7.773966172228566,
+            "crownRadius": 4.453475425578653,
+            "trunkRadius": 0.2661064764174167,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-3-front-oak",
+            "x": -20.050000000000004,
+            "z": 27.200000000000003,
+            "height": 8.92175660230685,
+            "crownRadius": 4.832156566651538,
+            "trunkRadius": 0.35013124095234094,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-4-front-oak",
+            "x": -46.55000000000001,
+            "z": 26.8,
+            "height": 8.716060879363678,
+            "crownRadius": 4.269249909352511,
+            "trunkRadius": 0.3574449548062403,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-5-front-oak",
+            "x": -61.75000000000001,
+            "z": 27.6,
+            "height": 8.974989369862712,
+            "crownRadius": 4.234609856819734,
+            "trunkRadius": 0.28289747908241114,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-6-front-oak",
+            "x": -91.25,
+            "z": 27.200000000000003,
+            "height": 8.965417957502416,
+            "crownRadius": 4.243965956196189,
+            "trunkRadius": 0.3454683762601111,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-7-front-oak",
+            "x": -104.95000000000002,
+            "z": 26.8,
+            "height": 8.571160322573967,
+            "crownRadius": 4.611866357186809,
+            "trunkRadius": 0.27981303484360687,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-8-front-oak",
+            "x": -132.95000000000002,
+            "z": 27.6,
+            "height": 8.36581231753621,
+            "crownRadius": 5.056263318983838,
+            "trunkRadius": 0.32568161075650714,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "south-9-front-oak",
+            "x": -149.65,
+            "z": 27.200000000000003,
+            "height": 7.740322255020028,
+            "crownRadius": 4.828313458459451,
+            "trunkRadius": 0.31767499475139194,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "beyond-junction-north-front-oak",
+            "x": 61.25,
+            "z": 6.1000000000000005,
+            "height": 8.269365257286466,
+            "crownRadius": 5.116839869981631,
+            "trunkRadius": 0.35214305908358656,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "beyond-junction-south-front-oak",
+            "x": 67.65,
+            "z": 27.6,
+            "height": 9.246026536452582,
+            "crownRadius": 4.250008748546242,
+            "trunkRadius": 0.27253011778653596,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "distant-context-oak-0",
+            "x": -176,
+            "z": 5,
+            "height": 8.133294078714679,
+            "crownRadius": 4.468086972809396,
+            "trunkRadius": 0.3132295339313569,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "distant-context-oak-1",
+            "x": -180,
+            "z": 29,
+            "height": 8.141423100789542,
+            "crownRadius": 4.268347618286498,
+            "trunkRadius": 0.25484819427656474,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "distant-context-oak-2",
+            "x": 30,
+            "z": -40,
+            "height": 8.040960113469044,
+            "crownRadius": 4.116142256441526,
+            "trunkRadius": 0.3224579440626549,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "distant-context-oak-3",
+            "x": 49,
+            "z": -36,
+            "height": 7.456728083805646,
+            "crownRadius": 4.511044773668982,
+            "trunkRadius": 0.2850813881127397,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "distant-context-oak-4",
+            "x": 29,
+            "z": 68,
+            "height": 8.157554228424559,
+            "crownRadius": 4.654584660916589,
+            "trunkRadius": 0.29558809513237794,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          },
+          {
+            "id": "distant-context-oak-5",
+            "x": 50,
+            "z": 72,
+            "height": 7.431530633640941,
+            "crownRadius": 4.568969547864981,
+            "trunkRadius": 0.28960130547324664,
+            "estimated": true,
+            "kind": "spreading-deciduous-oak"
+          }
+        ],
+        "houseCount": 19,
+        "treeCount": 27,
+        "references": [
+          "IMG_9923.webp",
+          "IMG_9924.webp",
+          "IMG_9925.webp",
+          "IMG_9926.webp",
+          "IMG_9927.webp",
+          "IMG_9928.webp",
+          "IMG_9929.webp"
+        ],
+        "bounds": {
+          "min": [
+            -184.82806625289723,
+            -0.539141409437768,
+            -43.988572404890455
+          ],
+          "max": [
+            73.20999908447266,
+            10.181669290757144,
+            76.46729092185089
+          ]
+        },
+        "junction": {
+          "x": 39.3,
+          "width": 7.6,
+          "z0": -60,
+          "z1": 85,
+          "cornerRadius": 3.2,
+          "status": "Approximate Landsdowne junction from the supplied aerial; not a surveyed intersection."
+        },
+        "protectedParcel": {
+          "x0": -12.38,
+          "x1": 9.24,
+          "z0": -29.78,
+          "z1": 9.24
+        },
+        "protectedNeighborTree": {
+          "x": 10.55,
+          "z": -25.35
+        },
+        "streetViews": {
+          "west": {
+            "position": [
+              0,
+              1.95,
+              9
+            ],
+            "target": [
+              -80,
+              2.8,
+              15.5
+            ]
+          },
+          "east": {
+            "position": [
+              0,
+              1.95,
+              9
+            ],
+            "target": [
+              39,
+              2.5,
+              16.5
+            ]
+          },
+          "blockAerial": {
+            "position": [
+              -48,
+              100,
+              115
+            ],
+            "target": [
+              -48,
+              0,
+              14
+            ]
+          }
+        },
+        "interpretation": "Nearby gabled ranch massing, low roof rhythm, mature spreading trees and street lamps follow the photos. Exact neighboring plans, tree species/positions and historical details are generic approximations. No historical address numbers are authored."
+      },
+      "includeLabels": false,
+      "televisionSlideshow": {
+        "supported": true,
+        "status": "paused",
+        "playing": false,
+        "disposed": false,
+        "ready": true,
+        "index": 0,
+        "slideId": "aerial-block",
+        "sourceFilename": "IMG_9929.webp",
+        "total": 31,
+        "intervalMs": 5000,
+        "elapsedMs": 0,
+        "remainingMs": 5000,
+        "nextIndex": 1,
+        "loading": true,
+        "cacheSize": 2,
+        "failedIndices": [],
+        "displayedCount": 1,
+        "frame": {
+          "x": 49.920000000000016,
+          "y": 91.184,
+          "width": 668.16,
+          "height": 307.632,
+          "imageWidth": 960,
+          "imageHeight": 442
+        },
+        "width": 768,
+        "height": 490,
+        "safeMargin": 0.065,
+        "lastError": null
+      },
+      "sourceHashes": {
+        "app.js": "e9c15da1af3c5801694c1f04d0492db745011af84055264d1cb194440111bb34",
+        "army-jeep.js": "c7c9c680765b1750f78211dffd406b63d5623a9af281e1808207a9e3cec0eace",
+        "backyard-memories.js": "3691ac2bffc874cb31e1667b32364f475fb0142fbb2ddb991e6a372ddef120f7",
+        "bathroom-fixtures.js": "a8039eb6f9cc80ae190e824051aa9abfece2eccdb326e05a56bc7742ccf8f3f6",
+        "bedroom-folk-textile.js": "48aebf6e490c1bd11395c26f386291ebf5660bfea3d73c0c41ca6f577d773e44",
+        "bedroom-photo-assets.js": "a476deb5520b8ba1dd224ef885daf9e6de19e64d3ca5f03070ba0ef98debce72",
+        "bedroom-racing-set.js": "6a4db73892eaf7c847b564d0cfc0272d98466648081bb7fe82d7e85c6242bb0d",
+        "childhood-bedroom.js": "bfaf2f5fd64c8042a2a40bd27a9ef043b15a69913cd131c571eda7fe1936b3b4",
+        "childhood-crib.js": "ff24b29c182d35c52951f0484189dd3c1c764e6cccacb8fe441f46dec69ba462",
+        "childhood-keepsakes.js": "18e33601f9f1f6c1b8236b2a276fcc0d38ebab3bdb6000774572d8690c1fb536",
+        "childhood-wardrobe.js": "e786dbc3b78796700e648df38c07200c7a17273c9efa482c262e892ef8e342bf",
+        "compass.js": "5a10b3bed28c33ee8ece4c4fd93bd64bd2d99212b7553fd800b87adcac19e045",
+        "driving.js": "1983ff0e967354d1d5bbb3ee4917586a9ff5f61c7bf564f069d0425aacf840dd",
+        "east-fence.js": "a9758d5b1f73ccc297b7778926ba8520502e709429e8ac2acff1cebf952b734a",
+        "era-controls.js": "87e10b792d0ccb995eeb2b34a0dcc611092f68be5dd2c01c2ff7c3df51dbb4da",
+        "floorplan.js": "e7d85cb34196c9962e26dd066f494f24b93c902c9c7a6b0e080f50ed44baf8df",
+        "furnishing-kit.js": "615727d193ca7f1aa375c81ed73fdd3d3a49bc986364082d2ba4d6840c3df640",
+        "furnishings.js": "2b5708fa30936cc1692c2e81efef15a410b51be2cf0916bf2b1578dc36ad0d8c",
+        "game-input.js": "789a3742aa963ff6e47c607b5adaca8aba1bba1dffec3d4822e73c0807958085",
+        "garage-contents.js": "01d8c11a043a2225931565c4bc4e309cab90029faddcf07ef1c2b60f92cdc3cf",
+        "grounds.js": "a2229e7ec8f222125a3554fc26c2aa37dca05c23d6be0a260b41c80e3c87beee",
+        "house.js": "9b1a84543075ab41dc32b3d3ba0acc1e5acee97daafe6a0ef48690ce529dd1e2",
+        "interior.js": "29ab6465fbabb90b31c8cad219ee407fe3c864b6ea870bf201d5f8a2d325b225",
+        "kitchen-snacks.js": "88001a89557a11dbf772c7d31b11e41dbaad518e71be6d62e0bc621ea84acad6",
+        "kitchen-utility.js": "9011981cd11df64fa67a488b26eb4e20cc9dfb17636fc4f765c1e11e8be8a29f",
+        "materials.js": "d46d1489eaff0b88ae802a424cfd5485e33344b18901a4cbb89d730aa02db7b7",
+        "mothers-bicycle.js": "a12bc1299bc3fb3eba81e785730d5157a05608edd653b0d7c0c6acc3ddd50ccd",
+        "mustang-emblem.js": "5af472c72f08af6fa54af696e864fd389a4eb7cec8d585a3f8a9f41a114e7189",
+        "mustang-ii.js": "6ff9410d51194bd7465b8a982410b1611b0112b40b0617d0fb40f0820c7c38d1",
+        "neighborhood.js": "6976a1d6ea6b65fb5380990ef0aada3d01ad9dd7d11cc2563e4096d48baa312c",
+        "period-cars.js": "af9666fadae49d58e1128425fc35c3d430a0ee54d604858313a9bdde59fe9d8c",
+        "photo-props.js": "1256016ccfc4a97e36ea79b23b0b958408e0607dbe3cbfef262e514fe50cbd2b",
+        "property-color.js": "b838b09906e7011c2159d598d9ed5acad4dbaf75dd8e0b8e5047d3556420079f",
+        "remembered-interior.js": "1f66182d10a38e60b9c583db2125a7bc8034529662880cd42f97f40a7b4fb183",
+        "site.js": "968e16b9df4da39a91651b22974aec5e67ff9ff01f2394b354c270cbda2d8f6f",
+        "tables-storage.js": "bb61085bc755b5be1f681c6a43a1f30a439009319a12324bac479937bf52cdba",
+        "tv-photo-catalog.js": "08e2f1dd726cff016f55183b157434798dc75c8b9ff25f3f04066126c7c2470a",
+        "tv-photo-slideshow.js": "dfa3f936bc5a0139cc3b79386e05675c7d2b81f164cccef58725e4e04cd272e0",
+        "tv-room-furniture.js": "abad4f2cc8e88b0c880fe75f6f68217496eb544d3ba4bb27b9bdeb47c99a387d",
+        "tv-room-photo-assets.js": "24186871330c05995f4288c5d82293f438dbba569535c74a55101df4e692d0b3",
+        "tv-room-shell.js": "f664804d2f541db929f0c5a7c9a89d6a84ce171e32e2a93754386172bd9f5c96",
+        "vehicle-kit.js": "d633f95a63425ffdf8df3d5a3b9f81e64cd5cff688ce48d1f45c2e1989528471",
+        "vehicles.js": "4e52506d16144fc6ff027caa198fe15aef159cd5ad226b91d8ed67fcb31e2b4f",
+        "volvo-240.js": "6bf18b2ae7b0b4eb7abe2f7614bffe3e5f151bbe861d755573b80317c3288e7f"
+      },
+      "assetHashes": {
+        "assets/bedroom/airplane-needlepoint.webp": "51eabc18e6caadba72d0285f53b38ff761b45f5600ab61fd11134b10d218adf3",
+        "assets/comics/the-time-machine.webp": "f59ebfcfec886f30556386542e6390ae531cabde90e718306942d904d2d6d6bb",
+        "assets/comics/off-on-a-comet.webp": "0ab8aff8bb81781ffb0b9208a4c8bf3c663c051dbb6aac3421ccc9600f265d7e",
+        "assets/tv-room/drawing-portrait.webp": "3c7ed255c208d0a3a23eca94f7960f78c6a04fa958da3c77f934d5a716916233",
+        "assets/tv-room/drawing-landscape.webp": "e953e4ebe309cb3c34902852624cafa2d11405ac316e45a7901dd7e51249df52",
+        "assets/tv-room/drawing-abstract.webp": "457e20e5b2202a13e692bd4da366c114c3e3a4b8869fb6f7dbe12c9b7a7e51ac",
+        "assets/tv-room/fish-pillow.webp": "d51924e9d52c6cd1e1a3d223f0ef0150c73313b8e64618100002671486329a7a",
+        "assets/tv-slideshow/01-aerial-block.webp": "0631f7946d0e618d9be3d7abdb2c54a9fa5db8faa1f4acf889f2028d3970a8b7",
+        "assets/tv-slideshow/02-aerial-lot.webp": "2c1ba0855ea1cfb83b2dc9a50d1eab6454901c417438963debf2e65f9dd351d4",
+        "assets/tv-slideshow/03-front-walk.webp": "df27296d02747007cb9ef642d0b017a2a5bfd1e1f3d73ab08381217cef92c891",
+        "assets/tv-slideshow/04-front-house.webp": "f557fa61b73d51afd6a8adc5ab1de83cf3a05a9ee9ea83ac263c13b1771ba4b9",
+        "assets/tv-slideshow/05-front-yard.webp": "0fa735db054a4a90a7ff4a91804c833952606394d5c53cbedb20af29f9b6d796",
+        "assets/tv-slideshow/06-house-side.webp": "98e1095d60c966b7ebdccb1c64a06c29c232ea92021271eed7db991ffac5f89c",
+        "assets/tv-slideshow/07-driveway-garage.webp": "2d163b04998ccea94527e3ad789594cec4642b3e51e59cef1cfb4ff3593d9162",
+        "assets/tv-slideshow/08-street-east.webp": "bbcdec410199c4977221e5b2100b9c09936b06dd27b666cf59b64dbe79595d28",
+        "assets/tv-slideshow/09-street-west.webp": "64f869397514f19b1376a7500a3776653634d4f797d7882dbe6c55fbf6cbccbb",
+        "assets/tv-slideshow/10-red-bicycle.webp": "2c966ded1534e9eb3e96bd01f29e0116169e20786c9519cee614811d76cee7f3",
+        "assets/tv-slideshow/11-layout-original.webp": "e123633cc7b9bf6810425717dad555f6b8ee6e7ef4a42490cf90058ea814152c",
+        "assets/tv-slideshow/12-layout-detail.webp": "df94392ce668655144ec596b6e6aa205b9ec76c330ad82b0125f333fd7f2678d",
+        "assets/tv-slideshow/13-backyard-gathering.webp": "76b0070f97e4c265721efcab9d7223198903a2addc4fb39a295fb7718bfc6204",
+        "assets/tv-slideshow/14-spring-horse.webp": "b43bd5a31ec2e4d3860cd66ea9a8bfda08da3676c874b4e35d4bcc865e444e81",
+        "assets/tv-slideshow/15-hammock-carriage.webp": "f28cd85128c12388fb30e6b9802ddbb368d7f866defc3a8fc72100293297cc0a",
+        "assets/tv-slideshow/16-hammock-family.webp": "fc3ebd5f9e5cc95c13503e7009a95246b0297723d47ddd69173b4e8fefbaf35f",
+        "assets/tv-slideshow/17-inflatable-pool.webp": "9aa61ce6c15681de6051de5064cba68ebdf8593bd108c75a86906726ce442324",
+        "assets/tv-slideshow/18-bedroom-wide.webp": "ae47ec640b50852e681138d1ee11e0af2bf3ba3ce5d6fc0851e06a1c22db1c9b",
+        "assets/tv-slideshow/19-bedroom-headboard.webp": "3fec13aad78e5217a8bbbacb5c08ff2fef8b1ec18ae4b944562858a3310f2a5a",
+        "assets/tv-slideshow/20-bedroom-stuffed-animals.webp": "e22c97afaa740acbde2206abe4a11460270c87439774af3f7aea097cede3c47a",
+        "assets/tv-slideshow/21-bedroom-lamp.webp": "dee7c4dd5d06077dfeea6e79651a3debd9b2d2b009ee85d881fb31bc27827bc8",
+        "assets/tv-slideshow/22-bedroom-airplanes.webp": "558fed6e1bf270ebc0f7f59dce9d1006518234559e641b1be26d4c383b4f3909",
+        "assets/tv-slideshow/23-bathroom-white-tiles.webp": "252a5f44000cfe558647b0c82d20fb3d12c70daf9fb14f43815bb2bf70d387ef",
+        "assets/tv-slideshow/24-tv-room-table.webp": "7af94c5bd4d6f1d2d51b306f2974585e3b0d24d7f45f2d7b8ef90688a2dcd51d",
+        "assets/tv-slideshow/25-tv-room-striped-chair.webp": "2e78f57b9b7e5c33534f19cb63d8b8d091e30de64034a95df8dec5f74889ba99",
+        "assets/tv-slideshow/26-tv-room-panda.webp": "218246ebbe5965004ddb50364db5e5faeb30e2b22de4d22b3f986f0366882287",
+        "assets/tv-slideshow/27-tv-room-fish-pillow.webp": "dc69a6404e3d0c5042b09ac3d0ae204d0974e8714d4ee89c5ea713c1c91aa33a",
+        "assets/tv-slideshow/28-tv-room-drawings.webp": "fb9b277f614ac2506bfa5cd32ea7def4c869f776c1cb9cc6cb57232802e73e62",
+        "assets/tv-slideshow/29-mothers-bicycle.webp": "78fbe9df3e7a2770585f34c3aa04765a0625596a43d81439cd1950cbbddd9276",
+        "assets/tv-slideshow/30-backyard-playset.webp": "ade4842d03e15b9cbc29f57f982ac63922f19d0cc65f3f6844b4962a07f30204",
+        "assets/tv-slideshow/31-childs-outdoor-table.webp": "ffc8ce0754ead8b0497c84611031388502ba2422d0e121fc2525b88d947438fc"
+      }
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 This pass fills the approved room layout using Jared’s drawing, `IMG_9940.jpeg`, and refines the child’s bedroom, closet clothes, hall bath, television room and kitchen counters using the supplied family photographs. The exterior footprint, partitions, door openings, family-room window and utility exterior entrance stay fixed. Family vehicles retain their approved starting locations and driving controls.
 
-The default 1986 view contains **98 active furnishing assemblies**, including **54 solid furniture or fixture obstacles** and 44 nonblocking floor finishes and tabletop details. Each major assembly can contain many small parts: for example, a vanity includes its basin, faucet and mirror, and the preparation counter includes a toaster and blender. The separate 1982 view substitutes an inferred crib and hides later bed-supported keepsakes, child-sized outfits and comics; see `docs/ERAS.md`.
+The default 1986 view contains **120 active furnishing assemblies**, including **56 solid furniture or fixture obstacles** and 64 nonblocking floor finishes and tabletop details. Each major assembly can contain many small parts: for example, a vanity includes its basin, faucet and mirror, and the preparation counter includes a toaster and blender. The separate 1982 view substitutes an inferred crib and hides later bed-supported keepsakes, child-sized outfits and comics; see `docs/ERAS.md`.
 
 ## What the drawing establishes
 
@@ -16,17 +16,17 @@ The drawing does not provide furniture measurements, reliable cabinet dimensions
 |---|---|---:|
 | Dining | Oval dining table and chairs. | 7 |
 | Living | Coffee table, front-wall buffet, and corner armchair. | 3 |
-| Kitchen | Navy tiled counters with light grout, sink, appliances, pantry, breakfast table, children’s table, and Goldfish crackers, animal crackers and Nilla Wafers. | 20 |
+| Kitchen | Navy tiled counters, appliances, two wooden counter stools, brown pottery, breakfast and children’s tables, and Goldfish crackers, animal crackers and Nilla Wafers. | 27 |
 | Utility | Washer, dryer, water heater, and sewing table. | 4 |
-| Family room | Blue ribbed sofa and fish pillow, striped wooden armchairs, small table, paneled walls with childhood drawings, and the console TV playing a five-second family-photo slideshow. | 14 |
-| Child’s room | Yellow bed and ribboned bolster, headboard shelves, soldier lamps, stuffed animals, The Time Machine on the low wooden table, rocking chair, red curtains, and airplane needlepoint. | 27 |
-| Child closet | Mirrored RESER shirt, striped bicycle shirt, taekwondo uniform with yin-yang patches, and a comic stack topped by Off on a Comet. | 6 |
+| Family room | Blue ribbed sofa with the fish pillow and panda, striped wooden armchairs, a small table with popcorn and toy figures, childhood drawings, and the TV’s five-second family-photo slideshow. | 20 |
+| Child’s room | Yellow bed, ribboned bolster, headboard keepsakes and textile, soldier lamps, stuffed animals, playable racing set and The Time Machine on the low table, curled rocking chair, red curtains, fan-shaped hanging, and airplane needlepoint. | 32 |
+| Child closet | Mirrored RESER shirt, striped bicycle polo, light-blue shirt with suspenders, navy tracksuit, taekwondo uniform with yin-yang patches, and comics topped by Off on a Comet. | 8 |
 | Office | L-shaped desk with CRT computer, keyboard, printer, answering machine, chair, and shelves. | 8 |
 | Master bath | Shower, toilet, and sink vanity. | 4 |
 | Master bedroom | Bed with pillows, cover, and wooden headboard. | 1 |
-| Hall bath | White tiled tub and shower with the photographed ceramic soap holder, toilet, and sink vanity. | 4 |
+| Hall bath | White tiled tub and shower with the photographed ceramic soap holder, orange bath cup and turquoise pouring cup, toilet, and sink vanity. | 6 |
 
-The furnished model includes the master and child beds, family-room couch and two armchairs, console television, small rectangular table, living corner chair, office computer and printer, keyboard, answering machine and comics. The TV and computer can be switched on and off with Space or the touch Interact button. The TV starts on and loops through all 29 unique supplied pictures at five seconds each. Space pauses the sequence by switching the TV off and resumes it when switched back on. The computer starts off with its generic green text display. Both displays are silent. Backyard objects are documented separately in `docs/BACKYARD_MEMORIES.md`.
+The furnished model includes the master and child beds, family-room couch and two armchairs, console television, small rectangular table, living corner chair, office computer and printer, keyboard, answering machine and comics. The TV and computer can be switched on and off with Space or the touch Interact button. The TV starts on and loops through all 31 unique supplied pictures at five seconds each. Space pauses the sequence by switching the TV off and resumes it when switched back on. The computer starts off with its generic green text display. Both displays are silent. Backyard objects are documented separately in `docs/BACKYARD_MEMORIES.md`.
 
 ## Bedroom photographs
 
@@ -62,6 +62,8 @@ The kitchen counter tops and visible edges now use deep navy square tile with li
 
 The buffet holds a cream Pepperidge Farm Goldfish bag, a red-and-cream animal-cracker carton with a carry cord, and a yellow-and-red Nilla Wafers box. A 22 cm plate holds seven fish-shaped crackers, three animal crackers and four round wafers. The older Goldfish package in `IMG_9955.jpeg` guides its authored printing; the other cartons are period-inspired interpretations. These nonblocking tabletop details appear in both years and rest on the existing buffet tile surface.
 
+The new backyard photo supplies a small pale-yellow handled water cup and a rounded red food dish on a light base. They are placed on the existing kids table in the kitchen, as requested, with a small spoon. Both rest at the table's 0.52 m height above the floor and appear in both years. Their sizes, the food dish lid and precise positions remain interpretations. See `docs/BACKYARD_PHOTO_DETAILS.md` for the photo evidence and measured model bounds.
+
 The narrow utility room is arranged with washer, dryer and sewing table along the back side and a cylindrical water heater toward the east. This arrangement preserves the exterior doorway on the west and the kitchen connection toward the east. The equipment grouping comes from the drawing; its exact arrangement is adjusted to fit the existing room and usable circulation. Laundry appliance controls, sewing machine and table, and the water heater’s exterior fittings are included as recognizable visual details.
 
 ## Tables and storage interpretation
@@ -93,8 +95,15 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 | Kitchen | Red and cream animal-cracker carton | 0.17 × 0.07 × 0.15 | -6.57, -12.25 | -2° | 0.90 m |
 | Kitchen | Kitchen breakfast table | 1.05 × 0.85 × 0.75 | -5.85, -10.60 | 0° | Floor |
 | Kitchen | Kitchen buffet | 1.50 × 0.62 × 0.96 | -6.55, -12.18 | 0° | Floor |
+| Kitchen | Orange-red childhood food cup with pale base | 0.29 × 0.18 × 0.12 | -4.96, -12.03 | 0° | 0.52 m |
 | Kitchen | Small kitchen stool | 0.33 × 0.33 × 0.34 | -5.00, -11.48 | 0° | Floor |
+| Kitchen | Pale yellow handled childhood water cup | 0.13 × 0.09 × 0.09 | -5.19, -12.03 | 0° | 0.52 m |
 | Kitchen | Counter with cookie jar | 0.43 × 0.72 × 1.24 | -3.84, -9.09 | -90° | Floor |
+| Kitchen | Rounded brown pottery crock on the kitchen counter | 0.21 × 0.21 × 0.26 | -6.80, -12.30 | 0° | 0.90 m |
+| Kitchen | Low dark lidded dish on the kitchen counter | 0.19 × 0.19 × 0.08 | -7.05, -12.04 | 0° | 0.90 m |
+| Kitchen | Small rounded brown jar with a dark lid | 0.15 × 0.15 × 0.21 | -6.33, -12.32 | 0° | 0.90 m |
+| Kitchen | East dark wooden kitchen counter stool | 0.43 × 0.39 × 1.03 | -6.47, -11.66 | 180° | Floor |
+| Kitchen | West dark wooden kitchen counter stool | 0.43 × 0.39 × 1.03 | -7.04, -11.66 | 180° | Floor |
 | Kitchen | Dishwasher and countertop microwave | 0.62 × 0.70 × 1.31 | -7.34, -9.20 | 90° | Floor |
 | Kitchen | Top freezer refrigerator | 0.78 × 0.76 × 1.82 | -3.85, -8.47 | -90° | Floor |
 | Kitchen | Cream Pepperidge Farm Goldfish Cheddar bag | 0.17 × 0.10 × 0.27 | -7.02, -12.24 | 3° | 0.90 m |
@@ -123,14 +132,21 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 | Family room | Muted geometric TV-room rug | 3.02 × 3.14 × 0.01 | -1.46, -9.02 | 0° | 0.00 m |
 | Family room | Honey oak TV-room paneling | 3.88 × 4.54 × 2.35 | -1.46, -9.02 | 0° | Floor |
 | Family room | Photographed blue family-room sofa | 2.08 × 0.86 × 0.98 | -1.59, -7.32 | 180° | Floor |
-| Family room | Clear glass bowl on the small table | 0.23 × 0.23 × 0.14 | -1.78, -8.68 | 0° | 0.51 m |
+| Family room | Photographed black and white plush panda on the blue sofa | 0.34 × 0.29 × 0.42 | -1.04, -7.37 | 180° | 0.50 m |
+| Family room | Clear glass bowl filled with popcorn on the small table | 0.23 × 0.23 × 0.17 | -1.78, -8.68 | 0° | 0.51 m |
+| Family room | Tiny painted figure on the photographed table | 0.04 × 0.03 × 0.08 | -1.65, -8.50 | 23° | 0.51 m |
+| Family room | Tiny painted figure on the photographed table | 0.04 × 0.03 × 0.08 | -1.66, -8.86 | 6° | 0.51 m |
+| Family room | Tiny painted figure on the photographed table | 0.04 × 0.03 × 0.08 | -1.42, -8.44 | -18° | 0.51 m |
+| Family room | Tiny toy horse on the small table | 0.11 × 0.05 × 0.07 | -1.78, -8.47 | 10° | 0.51 m |
 | Family room | Tiny toy horse on the small table | 0.11 × 0.05 × 0.07 | -1.49, -8.51 | 6° | 0.51 m |
-| Family room | Tiny toy horse on the small table | 0.11 × 0.05 × 0.07 | -1.48, -8.75 | -26° | 0.51 m |
+| Family room | Tiny toy horse on the small table | 0.11 × 0.05 × 0.07 | -1.43, -8.66 | -26° | 0.51 m |
+| Family room | Small white bowl with colored decoration | 0.17 × 0.17 × 0.08 | -1.55, -8.79 | 0° | 0.51 m |
 | Child’s room | Framed airplane needlepoint | 0.48 × 0.04 × 1.46 | 2.68, -1.83 | 0° | 0.55 m |
 | Child’s room | Child’s yellow bed | 1.02 × 1.98 × 0.86 | 7.10, -3.18 | 180° | Floor |
 | Child’s room | Reddish bedside radio clock | 0.23 × 0.10 × 0.10 | 6.72, -2.01 | 180° | 0.73 m |
 | Child’s room | Blue globe toy on a stand | 0.17 × 0.14 × 0.30 | 7.51, -2.01 | 180° | 0.73 m |
 | Child’s room | Blue soldier lamp | 0.25 × 0.25 × 0.58 | 2.65, -2.92 | 180° | 1.08 m |
+| Child’s room | Cream upright toy with red top and yellow curved piece | 0.22 × 0.14 × 0.32 | 6.28, -2.54 | -90° | 0.01 m |
 | Child’s room | Child’s drawer chest | 1.40 × 0.46 × 0.82 | 5.98, -4.45 | 0° | Floor |
 | Child’s room | Gray cat figure | 0.14 × 0.13 × 0.30 | 6.59, -2.00 | 180° | 1.13 m |
 | Child’s room | Books behind the pillow | 0.24 × 0.16 × 0.06 | 7.25, -2.01 | 180° | 0.73 m |
@@ -142,23 +158,29 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 | Child’s room | Folded rust and yellow patchwork quilt | 0.99 × 0.34 × 0.06 | 7.10, -3.94 | 0° | 0.60 m |
 | Child’s room | Warm brown bedroom carpet | 5.28 × 2.98 × 0.00 | 5.05, -3.32 | 0° | 0.00 m |
 | Child’s room | Pale blue bedroom wall finish | 5.40 × 3.04 × 2.35 | 5.05, -3.32 | 0° | Floor |
+| Child’s room | Yellow wired toy-car controller | 0.08 × 0.10 × 0.03 | 4.64, -2.98 | 0° | 0.36 m |
+| Child’s room | Toy controller lead | 0.09 × 0.25 × 0.01 | 4.64, -3.14 | 0° | 0.36 m |
 | Child’s room | Red yarn-haired rag doll | 0.27 × 0.22 × 0.48 | 7.48, -3.54 | -90° | 0.60 m |
 | Child’s room | Dark wooden rocking chair | 0.74 × 0.94 × 1.12 | 3.65, -2.47 | 0° | 0.00 m |
 | Child’s room | Child’s low shelf | 1.35 × 0.30 × 1.08 | 2.65, -2.92 | 90° | Floor |
+| Child’s room | Two-lane toy racing circuit | 0.94 × 0.43 × 0.09 | 5.05, -3.37 | 0° | 0.36 m |
 | Child’s room | Small brown plush toy | 0.22 × 0.14 × 0.28 | 7.60, -4.41 | -90° | 0.01 m |
 | Child’s room | Small handled shelf case | 0.16 × 0.10 × 0.14 | 7.00, -2.00 | 180° | 1.13 m |
 | Child’s room | Large orange and black stuffed tiger | 0.46 × 0.30 × 0.56 | 7.44, -3.13 | -90° | 0.60 m |
 | Child’s room | Low wooden play table | 1.08 × 0.80 × 0.36 | 5.05, -3.22 | 0° | Floor |
-| Child’s room | The Time Machine on child’s desk table | 0.23 × 0.33 × 0.01 | 5.18, -3.24 | 5° | 0.36 m |
+| Child’s room | The Time Machine on child’s desk table | 0.23 × 0.33 × 0.01 | 5.19, -2.98 | 90° | 0.36 m |
 | Child’s room | White shutters and tied red curtains | 3.70 × 0.10 × 2.15 | 4.77, -1.86 | 0° | 0.03 m |
+| Child’s room | Cream pleated fan-shaped window hanging | 0.27 × 0.10 × 0.32 | 5.78, -1.89 | 180° | 1.57 m |
 | Child’s room | Yellow floppy cloth animal | 0.24 × 0.21 × 0.45 | 7.48, -3.98 | -90° | 0.66 m |
 | Child’s room | Yellow drummer soldier lamp | 0.25 × 0.25 × 0.58 | 7.51, -2.00 | 180° | 1.13 m |
-| Child closet | Child closet clothes rail | 1.88 × 0.23 × 0.14 | 4.60, -5.41 | 0° | 1.70 m |
+| Child closet | Light-blue button-down shirt with dark suspenders | 0.62 × 0.13 × 0.78 | 4.60, -5.19 | 50° | 1.03 m |
+| Child closet | Child closet clothes rail | 1.88 × 0.31 × 0.14 | 4.60, -5.35 | 0° | 1.70 m |
 | Child closet | Low closet comic shelf | 0.62 × 0.40 × 0.28 | 4.00, -5.17 | 0° | Floor |
 | Child closet | Comics topped by Off on a Comet | 0.23 × 0.33 × 0.04 | 4.14, -5.17 | 0° | 0.28 m |
-| Child closet | Red striped bicycle polo shirt | 0.58 × 0.16 × 0.78 | 4.58, -5.30 | 0° | 1.03 m |
-| Child closet | Mirrored RESER ringer shirt | 0.59 × 0.16 × 0.78 | 3.94, -5.30 | 0° | 1.03 m |
-| Child closet | White taekwondo uniform with yin-yang patches | 0.64 × 0.16 × 1.40 | 5.23, -5.30 | 0° | 0.41 m |
+| Child closet | Navy tracksuit with thin pale piping | 0.64 × 0.13 × 1.40 | 4.98, -5.19 | 50° | 0.41 m |
+| Child closet | Red striped bicycle polo shirt | 0.58 × 0.13 × 0.78 | 4.22, -5.19 | 50° | 1.03 m |
+| Child closet | Mirrored RESER ringer shirt | 0.59 × 0.13 × 0.78 | 3.84, -5.19 | 50° | 1.03 m |
+| Child closet | White taekwondo uniform with yin-yang patches | 0.64 × 0.13 × 1.40 | 5.36, -5.19 | 50° | 0.41 m |
 | Office | Office answering machine | 0.34 × 0.25 × 0.12 | 4.16, -5.95 | 180° | 0.75 m |
 | Office | Office swivel chair | 0.59 × 0.59 × 0.98 | 5.15, -6.96 | 0° | Floor |
 | Office | Office CRT and desktop computer | 0.58 × 0.43 × 0.57 | 4.95, -5.86 | 180° | 0.75 m |
@@ -172,7 +194,9 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 | Master bath | Master bathroom toilet | 0.44 × 0.72 × 0.96 | 5.40, -10.72 | 90° | Floor |
 | Master bath | Master bathroom sink and vanity | 1.08 × 0.54 × 2.09 | 5.62, -11.96 | 0° | Floor |
 | Master bedroom | Master bed | 1.68 × 2.08 × 0.94 | 5.72, -14.69 | 0° | Floor |
+| Hall bath | Orange plastic bath cup | 0.10 × 0.10 × 0.12 | 2.58, -13.78 | 0° | 0.51 m |
 | Hall bath | Hall bathroom tile floor | 1.88 × 2.56 × 0.01 | 2.89, -12.60 | 0° | 0.00 m |
+| Hall bath | Pale turquoise bath pouring container | 0.18 × 0.15 × 0.19 | 3.12, -13.78 | 0° | 0.51 m |
 | Hall bath | Hall bath tub and shower | 1.80 × 0.85 × 2.16 | 2.88, -13.45 | 0° | Floor |
 | Hall bath | Hall bathroom toilet | 0.44 × 0.72 × 0.96 | 2.31, -12.60 | 90° | Floor |
 | Hall bath | Hall bathroom sink and vanity | 0.85 × 0.54 × 2.09 | 2.22, -11.84 | 90° | Floor |
@@ -180,6 +204,7 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 ## Placement notes recorded in the model
 
 - IMG_9954 establishes the hall tub’s white square glazed tiles and projecting ceramic soap holder centered along the long wall. The estimated tile module is 108 mm; the holder center is 1.12 m above the bathroom floor.
+- The orange beaker and pale turquoise pouring container from IMG_9954 are hollow plastic geometry resting on the back tub rim near the soap holder. Both remain in the two remembered years, add no collision, and contain no guessed handles or brands.
 - Other fixture positions and finishes retain the practical first interpretation from the sketch; no family photo is used as a bathroom texture.
 - Hall bath: tub/shower on north wall, toilet and sink on west wall. Master bath: north-west vanity, south-west toilet, south-east shower.
 - Doors, partitions, exterior windows and the measured building footprint are unchanged.
@@ -187,6 +212,8 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - The tile finish replaces existing kitchen countertop tops and cut-tile fascias. The metal sink rim, two recessed basins, appliances, cabinet footprints and all circulation openings remain unchanged.
 - Applying the same tile to the preparation counter, dishwasher top, cookie-jar counter and buffet is an inferred continuation of the photographed finish. No floor retiling or new bar across the kitchen-family passage is added.
 - Goldfish Cheddar, a generic circus-style animal-cracker carton, and Nilla Wafers sit on the buffet with a small plate of individually modeled crackers in both years. Package sizes and placement are inferred. The original Goldfish artwork follows the cream/red/black bag in IMG_9955.jpeg; other package graphics are authored period-inspired interpretations.
+- IMG_9960 supplies two tall dark wooden stools and partially visible brown pottery/dark lidded counter objects. The stools use a 0.665 m seat height for the existing 0.900 m buffet; this counter placement is inferred to preserve the approved kitchen-family passage. All remain in both eras, and the snack packages are unchanged.
+- IMG_0024 supplies a pale yellow loop-handled water cup and a rounded red-orange food dish with a light base. Both sit on the existing 0.520 m-high kitchen kids table in both eras, with a small pale spoon. Their colors and broad silhouettes follow the photo; size, hidden surfaces, water level and the lid interpretation are estimates.
 - The master bed, family couch and paired armchairs, console TV, office equipment and comics follow IMG_9940.jpeg. The photographed child bedroom and closet have dedicated builders.
 - Furniture models and textiles are authored interpretations. The television alone displays the full reference photographs; the office computer keeps its generic green text screen.
 - The child drawer chest moves 0.72 m west along the same wall to provide access beside the east-wall bed. No room geometry changes.
@@ -194,24 +221,29 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - North-facing seated portrait establishes the headboard and keepsakes to the south. Photo-left corresponds to east.
 - Yellow mattress cover, dark bolster tied yellow, red gathered curtains and white louvers follow the family photographs.
 - The low table is .36 m high; rocking chair placement and exact furniture dimensions are inferred within the existing room.
+- The rocker has open rolled scroll ends. A cream pleated fan with dark V backing follows the photographed window hanging; its identity is unknown and it has no lamp behavior.
+- The folk textile retains its wall position but has more specific stitched figures, roof shapes and olive/gold motifs, with obscured portions explicitly interpreted.
 - Pale blue inner finish panels preserve every existing entry, closet and window opening. They hide in cutaway views.
 - The yellow bed, its pillow/bolster, folded quilt and headboard shelves belong to the 1986 view. Walls, curtains, rocking chair, table, wall art and carpet remain available in both eras.
+- Racing set follows the loops, pale cars, barriers and yellow controller in IMG_9962. Circuit routing and dimensions are interpreted; the bridge gives the crossing real clearance. Space or the existing Interact button starts/stops the cars in 1986.
 - The 1982 crib replaces the 1986 yellow bed in the same bedroom area. The original crib is not visible in the supplied photographs, so its restrained cream/wood appearance is inferred.
 - The crib has a low flat yellow mattress and no pillows, bolster, quilt or bulky plush toys. Its model and collision volume are built once and toggled by era.
 - Jared faces north while sitting on the bed, so the photographed headboard and its keepsakes stand on the south side. Photograph-left maps to world east.
 - Yellow drummer and blue soldier lamps, four plush toys, two boats, handled case, gray cat, pale owl, globe toy, books and radio follow the supplied photographs.
 - Both soldier lamps are 82% of their previous size, scaled about their supported shelf bases.
 - All four plush faces look west from the east side of the room. Tiger and rag doll sit on the mattress, yellow cloth animal on the quilt, and small brown companion on the carpet beyond the bed foot.
+- A small cream/tan upright toy with a red top and yellow curved piece rests on the carpet beside the bed in 1986. Its identity and hidden construction remain unspecified.
 - Visible transformed vertex bounds determine the resized lamps and relocated plush footprints and heights. They add no separate walking collision volumes.
 - In 1982 the later headboard keepsakes and mattress/quilt-supported toys are hidden. The yellow drummer lamp moves to a separate, supported west-shelf position; the blue lamp and floor-supported brown toy remain.
 - Toy identities, exact dimensions, reverse sides and the blue lamp’s resting location remain inferred.
-- The child closet contains the photographed mirrored RESER ringer shirt and red striped bicycle polo, plus a remembered white taekwondo uniform with basic yin-yang patches.
-- Shirts are original 3D geometry with simple procedural cloth and patch textures. Family photographs are references only and are not published.
-- The three outfits hang in the existing closet footprint. Their soft, thin cloth is non-blocking so the closet doorway and walk point stay accessible.
-- The three child-sized outfits and their hangers appear in 1986 only as a later-childhood inference. The shared closet rail remains in both years.
+- The child closet contains the photographed mirrored RESER ringer shirt, red striped bicycle polo, blue button-down shirt with dark suspenders, navy tracksuit with pale piping, and a remembered white taekwondo uniform with basic yin-yang patches.
+- The clothes are original 3D geometry with procedural cloth and patch textures; the reference portraits are not used as garment artwork.
+- Five angled hangers fit inside the existing closet footprint. The original shirt sizes, RESER lettering and polo stripe artwork are preserved. Soft, thin cloth is non-blocking so the doorway and walk point stay accessible.
+- The five child-sized outfits and their hangers appear in 1986 only as a later-childhood inference. The shared closet rail remains in both years.
 - Blue sofa fabric, piped cushions and floor skirt follow IMG_9946.jpeg and IMG_9947.jpeg. The fish-pillow front is a cropped texture supplied by the asset loader.
 - The striped high-back wood-framed chairs and plain blue cushion follow IMG_9944.jpeg and IMG_9960.jpeg. The right chair is moved north of the hall doorway to preserve circulation.
 - The little honey-wood table is estimated at 0.70×0.55×0.51 m. The geometric rug and tiny table details are restrained interpretations of partially visible objects.
+- IMG_9947 supplies the sofa’s black-and-white plush panda. IMG_9960 supplies a fuller clear popcorn bowl, second decorated white bowl, and a cluster of small painted figures and horses; their exact identities and placements are inferred. Both eras retain these general household objects.
 - The TV room is the existing family room. Honey oak vertical paneling, fine grain and narrow dark grooves follow IMG_9946, IMG_9947, IMG_9960 and IMG_9961. Panel widths and unseen wall coverage are estimates.
 - Four-millimetre inside skins and wood trim preserve both existing doorways and the large north window. No curtain, new opening, room boundary or collision volume is added.
 - The three unframed childhood drawings use exact separate crop textures in the photographed left-to-right order. Their physical sizes and south-wall placement above the sofa are inferred.
@@ -219,6 +251,13 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - **Living-room corner chair:** Angled chair in the front-right corner follows the sketch and leaves the living-room entrance open.
 - **Front-wall buffet:** Buffet follows the front-wall position in the drawing.
 - **Red and cream animal-cracker carton:** Generic authored circus-themed animal-cracker carton with elephant, lion and camel illustrations. Brand, exact package art, dimensions and placement are inferred.
+- **Orange-red childhood food cup with pale base:** Rounded red-orange feeding dish and pale pedestal/base visible in IMG_0024. The low domed top is interpreted as a lid, with a small spoon beside it. The 172 mm dish diameter and exact base profile are estimates; the asymmetrical spoon is contained on the existing kids table. No product identity or contents are inferred.
+- **Pale yellow handled childhood water cup:** The pale yellow loop-handled cup in IMG_0024, placed on the existing kitchen kids table as requested. Hollow 86 mm body, rolled lip and small loop handle are modeled; dimensions, water level and indoor placement are estimates. No brand is assumed.
+- **Rounded brown pottery crock on the kitchen counter:** Rounded brown pottery silhouette partly visible on the counter in IMG_9960. Its size, rim, unseen reverse and buffet placement are estimates; no maker or contents are assumed.
+- **Low dark lidded dish on the kitchen counter:** A low dark lid-like counter object appears between the rounded vessels in IMG_9960. This small covered dish is an estimated interpretation, with no assumed brand or function.
+- **Small rounded brown jar with a dark lid:** The small rounded brown counter object and dark top in IMG_9960 guide this plain glazed vessel. Exact lid profile, dimensions and placement are inferred.
+- **East dark wooden kitchen counter stool:** Pair of tall dark wooden stools visible at the counter in IMG_9960. Seat height is 0.665 m for the existing 0.900 m buffet. Their placement along this buffet is inferred so the remembered kitchen-family passage stays open.
+- **West dark wooden kitchen counter stool:** Pair of tall dark wooden stools visible at the counter in IMG_9960. Seat height is 0.665 m for the existing 0.900 m buffet. Their placement along this buffet is inferred so the remembered kitchen-family passage stays open.
 - **Dishwasher and countertop microwave:** Microwave placed on the short counter above the dishwasher to preserve working space.
 - **Cream Pepperidge Farm Goldfish Cheddar bag:** Original cream/red/black paper-bag artwork follows the bag visible in IMG_9955.jpeg. Dimensions and buffet placement are estimates; no modern mascot is used.
 - **Yellow and red Nilla Wafers box:** Original yellow/red NILLA WAFERS artwork with round wafer illustrations. Recognizable period-inspired treatment, not an exact archival carton; size and buffet placement are estimates.
@@ -238,37 +277,49 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - **Muted geometric TV-room rug:** Low blue-gray, ivory and dark geometric rug interpreted from the visible borders and diamonds in IMG_9944/9946/9960; the full original motif is not visible.
 - **Honey oak TV-room paneling:** Four-millimetre oak skins cover only existing family-room interior wall faces. Doorways and the courtyard picture window retain their original clear apertures. Extent and panel widths are inferred from the supplied photographs.
 - **Photographed blue family-room sofa:** Dusty teal-blue narrow-channel woven upholstery, separate piped cushions and floor skirt from IMG_9946/9947. Existing south-wall position is retained; dimensions remain approximate.
-- **Clear glass bowl on the small table:** Small clear snack bowl seen in IMG_9960. Contents are a sparse, understated interpretation.
+- **Photographed black and white plush panda on the blue sofa:** Black and white stuffed panda from IMG_9947, nestled on the opposite sofa cushion from the fish pillow. The reconstructed seated toy is approximately 42 cm tall; hidden shape and placement are inferred.
+- **Clear glass bowl filled with popcorn on the small table:** Clear glass popcorn bowl from IMG_9960. The original bowl footprint is retained, with a full mound of small irregular warm-white popcorn pieces inside the lip.
+- **Tiny painted figure on the photographed table:** Small painted figure interpreted from the miniatures in IMG_9960. Exact characters and manufacturers are not legible in the photograph.
+- **Tiny painted figure on the photographed table:** Small painted figure interpreted from the miniatures in IMG_9960. Exact characters and manufacturers are not legible in the photograph.
+- **Tiny painted figure on the photographed table:** Small painted figure interpreted from the miniatures in IMG_9960. Exact characters and manufacturers are not legible in the photograph.
 - **Tiny toy horse on the small table:** Small original toy-horse form, inspired by the handful of miniatures on the photographed table.
 - **Tiny toy horse on the small table:** Small original toy-horse form, inspired by the handful of miniatures on the photographed table.
+- **Tiny toy horse on the small table:** Small original toy-horse form, inspired by the handful of miniatures on the photographed table.
+- **Small white bowl with colored decoration:** The second white bowl and its small colored decoration are visible in IMG_9960. The exact motif and unseen interior are interpreted without assigning a brand.
 - **Framed airplane needlepoint:** Photo texture supplied by the root artwork extraction. Tall red frame follows IMG_9963(1).jpeg; exact hidden portions are not invented by this model.
 - **Child’s yellow bed:** Head and pillow face south. Yellow cover, navy skirt, ivory pillow and dark yellow-tied bolster follow the photographs; size remains twin-scale.
 - **Reddish bedside radio clock:** Low red-brown radio or alarm-clock case with a dark front and cream square control, as visible beside the owl.
 - **Blue globe toy on a stand:** Blue orb and little suspended details on a round colorful stand, interpreted from the small object at the shelf’s left.
 - **Blue soldier lamp:** Blue uniform, red cap, white band and yellow pleated shade follow the close photograph. Position on west shelf is inferred.
+- **Cream upright toy with red top and yellow curved piece:** The small object beside the bed has a cream/tan upright, a red rounded top and a yellow curved piece. Its hidden faces, dimensions and placement are estimated. No brand or operating mechanism is assigned.
 - **Child’s drawer chest:** Drawer chest stays beneath the paired closets; shifted 0.72 m west to keep drawers approachable beside the east-wall bed.
 - **Gray cat figure:** A seated gray cat figure is visible at the right end of the photographed headboard.
 - **Books behind the pillow:** Small stack of books on the lower headboard shelf; no invented publication titles.
 - **South headboard bookshelf:** Two open shelves behind the north-facing child, with original lamps and keepsakes on their separate support levels.
-- **Small folk textile above headboard:** Original procedural village/figure pattern follows the visible colors and motif relationships above the headboard, not an exact reproduction.
+- **Small folk textile above headboard:** Authored stitched-scene interpretation follows the exposed red/ochre/blue roofs, cream walls, dotted dress and carrying-bar figures, olive branching forms and gold patches. Family members and other occluders are excluded; hidden portions and the complete narrative are not established.
 - **Little painted sailboat:** Small painted model boat on the upper headboard shelf. Fine rigging and hull proportions are inferred.
 - **Small red and white model boat:** Small painted model boat on the upper headboard shelf. Fine rigging and hull proportions are inferred.
 - **Pale owl keepsake:** Small pale owl-like figure on the lower headboard shelf, beside the radio.
 - **Folded rust and yellow patchwork quilt:** The dark, rust-red and yellow geometric patchwork is based on IMG_9948.jpeg. Its resting position at the foot is inferred.
 - **Pale blue bedroom wall finish:** Thin inside finish planes only. North door/closet intervals and the original south window remain open.
+- **Yellow wired toy-car controller:** Yellow wired controller visible near the front edge in the bedroom photo. Shape and control mechanism are interpreted.
 - **Red yarn-haired rag doll:** Cloth rag doll with orange-red yarn hair, rosy cheeks, stitched smile and a faded blue dress.
-- **Dark wooden rocking chair:** Curved runners and arms, turned posts and red cushions follow the chair beside the curtained window. Placement is estimated on the window’s west side.
+- **Dark wooden rocking chair:** Curved runners, pronounced rolled scroll ends on the arms, turned posts and red cushions follow the chair beside the curtained window. Placement is estimated on the window’s west side.
+- **Two-lane toy racing circuit:** Two loops, small white cars, white barriers and crossing supports follow IMG_9962. The compact bridge circuit is an interpretation fitted to the established low table.
 - **Small brown plush toy:** Small brown plush companion based on the partially visible soft toy. It sits on the carpet against the east wall beyond the bed foot, facing west, so the quilt and pillow remain clear.
 - **Small handled shelf case:** Small brown case between the model boats; finish and latch details are inferred.
 - **Large orange and black stuffed tiger:** Large orange tiger with dark stripes and broad white muzzle. Seated at the bed’s east edge, facing west into the room as requested.
 - **Low wooden play table:** A low .36 m wooden table replaces the earlier .59 m interpretation. Width and length preserve the established placement.
-- **The Time Machine on child’s desk table:** The Time Machine painted Classics Illustrated cover on the existing low wooden table, with its original cover proportions and no white scan border.
+- **The Time Machine on child’s desk table:** The Time Machine Classics Illustrated cover rests at the front edge of the low wooden table, clear of the toy racetrack, with its original cover proportions and no white scan border.
 - **White shutters and tied red curtains:** White horizontal louvers and red cloth with dark ties fit the existing south window without changing its aperture.
+- **Cream pleated fan-shaped window hanging:** The wide bedroom photograph shows a cream fan of folds above a dark V-shaped backing near the photograph-left window edge. Dimensions and hidden attachment are estimated. The object remains in both years because its date is unknown.
 - **Yellow floppy cloth animal:** Yellow printed-cloth animal with long drooping ears and a gathered dress. Its precise species is not established by the photograph.
 - **Yellow drummer soldier lamp:** Yellow drummer, green hat and base, front drum and pleated yellow shade follow the headboard photograph.
-- **Child closet clothes rail:** Short shared rail holds the three child-sized outfits. Its height and spacing are practical estimates within the existing closet.
+- **Light-blue button-down shirt with dark suspenders:** Pale blue long sleeves, pointed collar, small buttons, and dark navy suspenders with metal adjustment slides follow the bedroom photographs. Hanger arrangement is inferred.
+- **Child closet clothes rail:** Five angled hangers share a rail within the original closet. The rail sits slightly forward to keep the full-size sleeves off the rear wall; dimensions and spacing are practical estimates.
 - **Low closet comic shelf:** A low inferred wooden shelf beneath the short shirts supports the requested comic stack and keeps the closet entry clear.
 - **Comics topped by Off on a Comet:** Six thin comics in the child closet, topped by the full-bleed Classics Illustrated Off on a Comet cover. The exact owned printing is not established.
+- **Navy tracksuit with thin pale piping:** Dark navy jacket and trousers with fine pale lines along the high collar and outside sleeves and legs, as seen beside the TV-room snack table. Concealed seams and exact jacket closure are interpreted.
 - **Red striped bicycle polo shirt:** Bicycle photograph: rust-red, cream, muted slate-blue, cream bands repeat in a 14:5:7:5 width ratio. A compact cream collar, short placket and bound cuffs finish the polo.
 - **Mirrored RESER ringer shirt:** White cotton shirt with blue-gray collar and sleeve bands. Small rounded heavy RESER glyphs follow the photographed ink shapes, mirrored and about 54% of the torso width.
 - **White taekwondo uniform with yin-yang patches:** White jacket, trousers and unranked white belt. Neutral black/white yin-yang and red/blue Taegeuk circles recall the requested basic patches without adding a school or rank.
@@ -279,6 +330,8 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - **Master bathroom toilet:** Conventional tank toilet, provisional position.
 - **Master bathroom sink and vanity:** Wood vanity, recessed ivory basin, mirror and globe lights are provisional finishes.
 - **Master bed:** Headboard against the north side as drawn. Queen-scale bed and subdued cover are provisional.
+- **Orange plastic bath cup:** Small open orange beaker from the bath photograph. The resting position on the back tub rim and estimated 12 cm height are inferred; no unseen handle is added.
+- **Pale turquoise bath pouring container:** The photograph shows a broad, nearly square mouth and tapered pale turquoise sides. The open vessel follows those visible features; it has no guessed handle, label or decorative motif. Position on the back tub rim is inferred.
 - **Hall bath tub and shower:** Tub/shower across the north wall retains the approved position. IMG_9954 supplies white square wall tiles and the ceramic soap holder centered along its long wall; exact tile size and mounting height are estimates.
 - **Hall bathroom toilet:** Conventional tank toilet, provisional position.
 - **Hall bathroom sink and vanity:** Wood vanity, recessed ivory basin, mirror and globe lights are provisional finishes.

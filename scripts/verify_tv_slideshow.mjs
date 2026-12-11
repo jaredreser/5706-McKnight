@@ -77,14 +77,16 @@ function harness(options={}){
 }
 async function ready(h){assert.equal(await settled(h.controller.ready,'First photo did not settle'),true);await flush();return h.state();}
 
-await check('29 unique full-frame photo entries and duplicate reuploads match their on-disk hashes and provenance',async()=>{
+await check('31 unique full-frame photo entries and duplicate reuploads match their on-disk hashes and provenance',async()=>{
   const manifest=JSON.parse(await fs.readFile(path.join(root,'dist/assets/tv-slideshow/manifest.json'),'utf8'));
-  assert.equal(tvPhotoSlides.length,29);assert.equal(manifest.slides.length,tvPhotoSlides.length);
+  assert.equal(tvPhotoSlides.length,31);assert.equal(manifest.slides.length,tvPhotoSlides.length);
   assert.equal(manifest.slideCount,tvPhotoSlides.length);assert.equal(manifest.secondsPerSlide,5);assert.equal(manifest.loopDurationSeconds,tvPhotoSlides.length*5);
   assert.equal(new Set(tvPhotoSlides.map(slide=>slide.id)).size,tvPhotoSlides.length);
   assert.equal(new Set(tvPhotoSlides.map(slide=>slide.url)).size,tvPhotoSlides.length);
   assert.equal(new Set(manifest.slides.map(slide=>slide.sourceSha256)).size,tvPhotoSlides.length,'Each source photograph appears once');
   assert(tvPhotoSlides.some(slide=>slide.id==='mothers-bicycle'&&slide.sourceFilename==='IMG_9950.jpeg'));
+  assert(tvPhotoSlides.some(slide=>slide.id==='backyard-playset'&&slide.sourceFilename==='IMG_0023.jpeg'));
+  assert(tvPhotoSlides.some(slide=>slide.id==='childs-outdoor-table'&&slide.sourceFilename==='IMG_0024.jpeg'));
   for(const alias of manifest.duplicates){
     const original=manifest.slides.find(slide=>slide.sourceFilename===alias.duplicateOf);
     assert(original);assert.equal(alias.sourceSha256,original.sourceSha256,'An omitted reupload is an exact copy of a displayed photo');

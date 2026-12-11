@@ -352,7 +352,7 @@ function clearWalkingPosition(){
 function applyYear(year,{announce=true}={}){
   const disabled=new Set(colliders.filter(c=>c.enabled===false));
   resetControls();driving.pause();
-  furnishings.setEra(year);photoProps.setEra(year);grounds.setEra(year);
+  furnishings.setEra(year);photoProps.setEra(year);grounds.setEra(year);backyard.setEra(year);
   $('#room-drawing').setAttribute('href',year===1982?'./previews/furnished-plan-1982.svg':'./previews/furnished-plan.svg');
   // A newly visible crib or outdoor toy must not trap a visitor or parked car.
   driving.clearNewObstacles(colliders.filter(c=>disabled.has(c)&&c.enabled!==false));

@@ -295,6 +295,42 @@ export function buildKitchenUtility(THREE,site,plan){
   C(liddedDish,'Dark dish small lid handle stem',.007,.009,.010,0,.065,0,potteryDark,10);
   const lidKnob=M(liddedDish,'Dark dish oval lid knob',new THREE.SphereGeometry(1,12,8),potteryDark,0,.072,0);lidKnob.scale.set(.015,.006,.011);
 
+  // IMG_0024 resolves Jared's two small feeding pieces: a pale handled cup
+  // and a rounded orange-red dish on a light base. They move indoors at his
+  // request, onto the existing low kids table rather than the busy buffet.
+  // The photograph does not identify a brand, contents or precise dimensions.
+  const childCupPlastic=kit.material('Photographed pale yellow child water cup',0xe8d59d,{roughness:.35,wood:false});
+  const childCupLip=kit.material('Child cup softly rolled cream rim',0xf4e3b4,{roughness:.31,wood:false});
+  const childCupWater=kit.material('Still water inside child handled cup',0x7d9c99,{roughness:.20,transparent:true,opacity:.43,depthWrite:false,wood:false});
+  const childDishRed=kit.material('Photographed orange red child food dish',0xcb492a,{roughness:.33,wood:false});
+  const childDishLid=kit.material('Photographed red domed food dish lid',0xd7482e,{roughness:.30,wood:false});
+  const childDishSeam=kit.material('Child food dish fine lid seam',0xb73723,{roughness:.43,wood:false});
+  const childDishBase=kit.material('Photographed pale food dish base',0xeee7d4,{roughness:.41,wood:false});
+  const childSpoon=kit.material('Small pale feeding spoon',0xe8dfca,{roughness:.36,wood:false});
+  const childTableTop=.520;
+  function feedingPiece(def){return kit.item({roomId:'kitchen',bottom:childTableTop,category:'detail',symbol:'bowl',collide:false,eras:[1982,1986],supportId:'kitchen-kids-table',supportTopAboveFloor:childTableTop,sourcePhoto:'IMG_0024.jpeg',...def});}
+  const waterCup=feedingPiece({id:'kitchen-child-water-cup',name:'Pale yellow handled childhood water cup',x:-5.19,z:-12.030,width:.130,depth:.092,height:.091,
+    notes:'The pale yellow loop-handled cup in IMG_0024, placed on the existing kitchen kids table as requested. Hollow 86 mm body, rolled lip and small loop handle are modeled; dimensions, water level and indoor placement are estimates. No brand is assumed.'});
+  const cupBodyX=.017;
+  const cupProfile=[[0,0],[.027,0],[.032,.003],[.034,.014],[.039,.065],[.042,.078],[.044,.082],[.043,.087],[.038,.087],[.036,.082],[.035,.074],[.030,.019],[.027,.010],[0,.010]];
+  M(waterCup,'Child water cup hollow tapered plastic body',new THREE.LatheGeometry(cupProfile.map(p=>new THREE.Vector2(...p)),32),childCupPlastic,cupBodyX,0,0);
+  const cupRim=M(waterCup,'Child water cup rounded thin lip',new THREE.TorusGeometry(.0409,.0022,7,32),childCupLip,cupBodyX,.0861,0);cupRim.rotation.x=Math.PI/2;
+  pipe(waterCup,'Child water cup curved loop handle',[[-.036+cupBodyX,.068,0],[-.061+cupBodyX,.072,0],[-.073+cupBodyX,.055,0],[-.069+cupBodyX,.034,0],[-.040+cupBodyX,.024,0]],.0045,childCupPlastic);
+  const waterSurface=M(waterCup,'Child water cup still water surface',new THREE.CircleGeometry(.0342,32),childCupWater,cupBodyX,.062,0);waterSurface.rotation.x=-Math.PI/2;
+
+  const foodCup=feedingPiece({id:'kitchen-child-food-cup',name:'Orange-red childhood food cup with pale base',x:-4.96,z:-12.030,width:.290,depth:.182,height:.118,
+    notes:'Rounded red-orange feeding dish and pale pedestal/base visible in IMG_0024. The low domed top is interpreted as a lid, with a small spoon beside it. The 172 mm dish diameter and exact base profile are estimates; the asymmetrical spoon is contained on the existing kids table. No product identity or contents are inferred.'});
+  potteryShell(foodCup,'Child food dish broad pale resting base',[[0,0],[.047,0],[.060,.0015],[.066,.004],[.064,.010],[.049,.014],[.042,.021],[.043,.028],[0,.028]],childDishBase);
+  potteryShell(foodCup,'Child food dish rounded orange red bowl',[[0,.022],[.045,.022],[.050,.028],[.065,.036],[.078,.052],[.083,.071],[.084,.078],[.081,.083],[0,.083]],childDishRed);
+  potteryShell(foodCup,'Child food dish smooth low red domed top',[[0,.083],[.078,.083],[.085,.084],[.086,.088],[.082,.094],[.073,.103],[.056,.110],[.031,.114],[0,.116]],childDishLid);
+  const foodSeam=M(foodCup,'Child food cup narrow darker lid seam',new THREE.TorusGeometry(.083,.0015,6,32),childDishSeam,0,.084,0);foodSeam.rotation.x=Math.PI/2;
+  // A short pale spoon rests alongside the bowl, with a slightly cupped head.
+  // Its dimensions and resting angle are inferred from the slender utensil
+  // visible behind the red cup, without adding another floor obstacle.
+  const spoon=group(foodCup,'Small spoon beside the red child food cup',.101,.004,-.018);spoon.rotation.y=-.18;
+  const spoonHandle=M(spoon,'Small feeding spoon rounded handle',new THREE.SphereGeometry(1,16,8),childSpoon,0,.004,.013);spoonHandle.scale.set(.006,.0035,.040);
+  const spoonBowl=M(spoon,'Small feeding spoon oval head',new THREE.SphereGeometry(1,16,8),childSpoon,0,.005,-.034);spoonBowl.scale.set(.012,.004,.017);
+
   // UTILITY: a clear strip is retained along the south side between both
   // doorways. The north-wall laundry arrangement adapts the sketch to the
   // shallow room and to Jared's confirmed west exterior entrance.
@@ -361,11 +397,15 @@ export function buildKitchenUtility(THREE,site,plan){
     potteryIds:['kitchen-counter-brown-crock','kitchen-counter-small-lidded-jar','kitchen-counter-dark-lidded-dish'],
     placement:'Two stools along the south edge of the existing north buffet and pottery in unused counter space. Placement is inferred; the approved floor plan and wide kitchen-family opening are retained.',
     collisions:'Stools have their own compact floor colliders. Pottery is nonblocking on the already-solid buffet.'};
+  result.group.userData.childFeedingPieces={sourcePhoto:'IMG_0024.jpeg',eras:[1982,1986],itemIds:['kitchen-child-water-cup','kitchen-child-food-cup'],supportId:'kitchen-kids-table',supportTopAboveFloor:childTableTop,
+    placement:'Pale handled water cup to the left of the red food dish on the existing low kitchen kids table, as requested. Their indoor location and dimensions are inferred from the backyard photograph.',
+    collisions:'Nonblocking tabletop details use the existing kids table collider. The outside orange-and-yellow table/bench is built separately in the backyard.'};
   return {...result,notes:[
     'IMG_9960 shows dark navy glazed square tiles with pale joints along the kitchen counter/pass-through edge. The modeled 100 mm tile pitch and 2.4 mm ivory joints are estimates.',
     'The tile finish replaces existing kitchen countertop tops and cut-tile fascias. The metal sink rim, two recessed basins, appliances, cabinet footprints and all circulation openings remain unchanged.',
     'Applying the same tile to the preparation counter, dishwasher top, cookie-jar counter and buffet is an inferred continuation of the photographed finish. No floor retiling or new bar across the kitchen-family passage is added.',
     'Goldfish Cheddar, a generic circus-style animal-cracker carton, and Nilla Wafers sit on the buffet with a small plate of individually modeled crackers in both years. Package sizes and placement are inferred. The original Goldfish artwork follows the cream/red/black bag in IMG_9955.jpeg; other package graphics are authored period-inspired interpretations.',
-    'IMG_9960 supplies two tall dark wooden stools and partially visible brown pottery/dark lidded counter objects. The stools use a 0.665 m seat height for the existing 0.900 m buffet; this counter placement is inferred to preserve the approved kitchen-family passage. All remain in both eras, and the snack packages are unchanged.'
+    'IMG_9960 supplies two tall dark wooden stools and partially visible brown pottery/dark lidded counter objects. The stools use a 0.665 m seat height for the existing 0.900 m buffet; this counter placement is inferred to preserve the approved kitchen-family passage. All remain in both eras, and the snack packages are unchanged.',
+    'IMG_0024 supplies a pale yellow loop-handled water cup and a rounded red-orange food dish with a light base. Both sit on the existing 0.520 m-high kitchen kids table in both eras, with a small pale spoon. Their colors and broad silhouettes follow the photo; size, hidden surfaces, water level and the lid interpretation are estimates.'
   ]};
 }

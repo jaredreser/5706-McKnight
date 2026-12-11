@@ -1,3 +1,5 @@
+import {buildEastFence} from './east-fence.js';
+
 /**
  * Exterior ground surfaces and period planting. All coordinates are metres.
  * x points east, z points south toward the street, and y points upward.
@@ -322,8 +324,8 @@ export function buildGrounds(THREE, site, mats = {}) {
   }
 
   // The 1982 hammock photograph shows a red-brown, horizontal woven rear
-  // fence. Side boundaries retain weathered vertical boards because those
-  // photographs do not establish that the woven treatment continued there.
+  // fence. New IMG_0023/0024 show the east boundary's natural vertical
+  // boards and clipped tops; they do not change the north woven fence.
   // The aerial-derived parcel edges and collision boundaries stay fixed.
   const fenceHeight=site.fenceHeight??1.6;
   const eastFront=site.fenceEastFrontZ ?? main.z1-house.porchDepth;
@@ -347,6 +349,12 @@ export function buildGrounds(THREE, site, mats = {}) {
     const yaw=Math.atan2(-dz,dx);
     const posts=Math.ceil(length/2.35);
     const isRear=Math.abs(z0-lot.z0)<.01&&Math.abs(z1-lot.z0)<.01;
+    const isEast=Math.abs(x0-lot.x1)<.01&&Math.abs(x1-lot.x1)<.01;
+    if(isEast){
+      group.add(buildEastFence(THREE,{x:lot.x1,z0,z1,groundY:Y,height:fenceHeight}));
+      colliders.push({minX:Math.min(x0,x1)-0.075,maxX:Math.max(x0,x1)+0.075,minZ:Math.min(z0,z1)-0.075,maxZ:Math.max(z0,z1)+0.075,minY:Y,maxY:Y+fenceHeight,type:'fence'});
+      continue;
+    }
     if(isRear){
       const courses=8,slices=8,ux=dx/length,uz=dz/length,nx=-uz,nz=ux;
       const courseStep=(fenceHeight-.04)/courses;

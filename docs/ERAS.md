@@ -22,9 +22,12 @@ The distinction comes from Jared's explicit baby-era and little-boy-era request.
 | `photo-baby-carriage`, `photo-spring-horse` | Visible | Hidden | Jared explicitly requested both objects only in 1982. The carriage album photograph is labeled March 1982. |
 | `photo-mothers-bicycle` | Visible | Hidden | Mom's dark green adult bicycle with the yellow rear child carrier follows `IMG_9950.jpeg` and Jared's baby-era request. Its dimensions and west-apron resting location are inferred. |
 | `photo-red-bicycle` | Hidden | Visible | Later-childhood inference from the photograph of Jared riding the red bicycle. |
+| `backyard-toddler-swing` | Visible | Hidden | The wooden slatted seat is visible in IMG_0023. Assigning it to the baby era is an interpretation, since this photograph is undated. |
+| `backyard-horse-swing` | Hidden | Visible | Jared's remembered brown tandem horse occupies the same playset slot in the later era. Its acquisition date is unknown; this keeps the existing two-seat frame. |
+| `backyard-child-picnic-table`, `kitchen-child-water-cup`, `kitchen-child-food-cup` | Visible | Visible | The new photo establishes their appearance but no exact dates. Cups are placed indoors as requested; the child table stays outdoors. |
 | Other furnishings, walls, curtains, rocking chair, low table, closet rail, drawer storage and room artwork | Visible | Visible | No unsupported date assignment is made. |
 
-The television's complete 29-photo slideshow remains the same in both years. It presents the reference collection rather than claiming that each photograph was taken in the selected year.
+The television's complete 31-photo slideshow remains the same in both years. It presents the reference collection rather than claiming that each photograph was taken in the selected year.
 
 ## Crib and support geometry
 

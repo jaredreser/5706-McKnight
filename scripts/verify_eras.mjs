@@ -47,6 +47,27 @@ check('same-material meshes separate by era and neighbor ownership before batchi
   assert.equal(model.getEra(),1982);
 });
 
+check('playset alternates toddler and horse seats without hidden collision or extra slots',()=>{
+  const backyard=buildBackyardMemories(THREE,site),originalColliders=[...backyard.colliders];
+  for(const year of [1986,1982,1986,1982]){
+    backyard.setEra(year);eraState(backyard,year);
+    visible(backyard,'backyard-fort-swings',true);
+    visible(backyard,'backyard-toddler-swing',year===1982);
+    visible(backyard,'backyard-horse-swing',year===1986);
+    visible(backyard,'backyard-child-picnic-table',true);
+    for(const [id,expected] of [['backyard-toddler-swing',year===1982],['backyard-horse-swing',year===1986]]){
+      const solids=backyard.colliders.filter(c=>c.itemId===id);assert(solids.length>0);
+      assert(solids.every(c=>c.enabled===expected),`${id}: invisible seat must not obstruct the visitor`);
+    }
+    assert.equal(backyard.colliders.length,originalColliders.length);
+    backyard.colliders.forEach((c,i)=>assert.equal(c,originalColliders[i]));
+  }
+  backyard.setVisible(false);backyard.setEra(1986);eraState(backyard,1986,false);
+  backyard.setVisible(true);eraState(backyard,1986);
+  assert.throws(()=>backyard.setEra(1984),/1982 or 1986/);
+  assert.equal(backyard.getEra(),1986);
+});
+
 const tvTexture=new THREE.Texture(),powerCalls=[];
 const furnishings=buildFurnishings(THREE,site,floorPlan,{tvSlideshow:{texture:tvTexture},onTVPowerChange:on=>powerCalls.push(on)});
 const props=buildPhotoProps(THREE,site);
