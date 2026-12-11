@@ -1,0 +1,33 @@
+{
+  "reference": "IMG_9963(1).jpeg",
+  "sourceSha256": "084c8f782bfef7112c4a9dd6c6cc9bcceb6ed7b5567ddab98391e25e6163eba3",
+  "originalDimensions": [
+    1152,
+    1536
+  ],
+  "sourceQuadrilateral": [
+    [
+      318,
+      154
+    ],
+    [
+      551,
+      161
+    ],
+    [
+      559,
+      932
+    ],
+    [
+      324,
+      926
+    ]
+  ],
+  "outputDimensions": [
+    256,
+    840
+  ],
+  "method": "Perspective-rectified photographic pixels with bilinear resampling. No generated or repainted content.",
+  "coverage": "Four upper airplanes, the largest complete unobstructed section. The two lower airplanes and occluded corner are outside this crop.",
+  "peopleIncluded": false
+}

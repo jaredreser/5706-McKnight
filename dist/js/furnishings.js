@@ -2,30 +2,35 @@ import {buildBathrooms} from './bathroom-fixtures.js';
 import {buildKitchenUtility} from './kitchen-utility.js';
 import {buildTablesStorage} from './tables-storage.js';
 import {buildRememberedInterior} from './remembered-interior.js';
+import {buildChildhoodBedroom} from './childhood-bedroom.js';
+import {buildChildhoodKeepsakes} from './childhood-keepsakes.js';
+import {buildChildhoodWardrobe} from './childhood-wardrobe.js';
+import {airplaneArtwork} from './bedroom-photo-assets.js';
 import {pointInPolygon} from './floorplan.js';
 
 export const furnishingRoomSummaries={
-  'hall-bath':'Bathtub and shower, toilet, and sink vanity.',
+  'hall-bath':'White tiled tub and shower with the photographed ceramic soap holder, toilet, and sink vanity.',
   ensuite:'Shower, toilet, and sink vanity.',
   kitchen:'Counters, sink, appliances, pantry, breakfast table, and children’s table.',
   utility:'Washer, dryer, water heater, and sewing table.',
   dining:'Oval dining table and chairs.',
   living:'Coffee table, front-wall buffet, and corner armchair.',
   family:'Couch, two armchairs, wood console TV, end table, and bookcase.',
-  child:'Bed, small table, chair, drawers, shelf, and comics.',
-  'child-closet':'Hanging karate uniform from your drawing.',
+  child:'Yellow bed and ribboned bolster, headboard shelves, soldier lamps, stuffed animals, low wooden table, rocking chair, red curtains, and airplane needlepoint.',
+  'child-closet':'Mirrored RESER shirt, striped bicycle shirt, and taekwondo uniform with yin-yang patches.',
   master:'Bed with pillows, cover, and wooden headboard.',
   office:'L-shaped desk with CRT computer, keyboard, printer, answering machine, chair, and shelves.',
 };
 
-export function buildFurnishings(THREE,site,plan){
-  const parts=[buildBathrooms(THREE,site,plan),buildKitchenUtility(THREE,site,plan),buildTablesStorage(THREE,site,plan),buildRememberedInterior(THREE,site,plan)];
+export function buildFurnishings(THREE,site,plan,assets={}){
+  const bedroom=buildChildhoodBedroom(THREE,site,plan,{airplaneAspect:airplaneArtwork.width/airplaneArtwork.height,...assets});
+  const parts=[buildBathrooms(THREE,site,plan),buildKitchenUtility(THREE,site,plan),buildTablesStorage(THREE,site,plan),buildRememberedInterior(THREE,site,plan,{childTableHeight:bedroom.anchors.table.topY}),bedroom,buildChildhoodKeepsakes(THREE,site,plan,bedroom.anchors),buildChildhoodWardrobe(THREE,site,plan)];
   const group=new THREE.Group();group.name='Remembered interior furnishings';
   group.add(...parts.map(part=>part.group));
   const items=parts.flatMap(part=>part.items),colliders=parts.flatMap(part=>part.colliders);
   const seen=new Set();for(const item of items){if(seen.has(item.id))throw new Error(`Duplicate furnishing ${item.id}`);seen.add(item.id);}
-  group.userData={itemCount:items.length,source:'Jared’s IMG_9940.jpeg drawing',note:'The sketch establishes furniture relationships. Exact sizes, bathroom layouts and finishes are first-pass interpretations.'};
-  return {group,items,colliders,interactives:parts.flatMap(part=>part.interactives||[]),notes:parts.flatMap(part=>part.notes||[]),setVisible(on){group.visible=Boolean(on);for(const c of colliders)c.enabled=Boolean(on);}};
+  group.userData={itemCount:items.length,source:'Jared’s layout and family photographs',note:'The sketch establishes room relationships; family photographs refine the child bedroom, closet clothes and hall-bath finishes. Some dimensions and positions remain estimates.'};
+  return {group,items,colliders,bedroomAnchors:bedroom.anchors,interactives:parts.flatMap(part=>part.interactives||[]),notes:parts.flatMap(part=>part.notes||[]),setCutaway(on){for(const part of parts)part.setCutaway?.(on);},setVisible(on){group.visible=Boolean(on);for(const c of colliders)c.enabled=Boolean(on);}};
 }
 
 // A table can occupy a room's old label center. Enter-room controls therefore

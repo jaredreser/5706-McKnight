@@ -1,6 +1,7 @@
-/* Original bathroom geometry for Jared's first furnishing pass.
- * The sketch fixes the two bathroom locations, but does not resolve their
- * fittings. The two practical layouts below are therefore provisional.
+/* Bathroom geometry from Jared's drawing and family photographs.
+ * The drawing fixes the bathroom locations. IMG_9954 resolves the hall tub's
+ * white square wall tiles and central ceramic soap holder; other fittings
+ * retain their practical first-pass layouts.
  * Local fixture front is +Z; all dimensions are metres.
  */
 import {createFurnishingKit} from './furnishing-kit.js';
@@ -38,6 +39,20 @@ export function buildBathrooms(THREE,site,plan){
   const tile=tileMaterial('bathroom pale glazed square tile',0xd8e0d6,'#aab3aa');
   const floorTile=tileMaterial('bathroom small cream floor tile',0xd4d0ba,'#a09e91');
   const border=kit.material('muted sage tile border',0x7c9990,{roughness:.5});
+  const whiteTubTile=kit.material('photographed white glazed tub tile',0xffffff,{roughness:.28});
+  const whiteCeramic=kit.material('photographed white ceramic soap holder',0xf0efe7,{roughness:.22});
+  if(!whiteTubTile.map&&typeof document!=='undefined'){
+    const canvas=document.createElement('canvas');canvas.width=canvas.height=128;
+    const c=canvas.getContext('2d');
+    if(c){
+      c.fillStyle='#b9bdb9';c.fillRect(0,0,128,128);
+      c.fillStyle='#f0f0e9';c.fillRect(1.05,1.05,125.9,125.9);
+      c.fillStyle='rgba(255,255,255,.32)';c.fillRect(2.1,2.1,123.8,1.2);c.fillRect(2.1,2.1,1.2,123.8);
+      c.fillStyle='rgba(130,136,130,.10)';c.fillRect(2.1,124.8,123.8,1.0);c.fillRect(124.8,2.1,1.0,123.8);
+      const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;
+      map.wrapS=map.wrapT=THREE.RepeatWrapping;map.repeat.set(1/.108,1/.108);whiteTubTile.map=map;
+    }
+  }
 
   // Every outline has the same winding. Lofted rings form true recesses,
   // leaving the bathtub, sinks, toilet bowls and shower tray visibly hollow.
@@ -95,13 +110,61 @@ export function buildBathrooms(THREE,site,plan){
   function tilePanel(parent,name,w,h,d,x,y,z){
     kit.box(parent,name,w,h,d,x,y,z,tile);
   }
+  function photoTilePanel(parent,name,w,h,d,x,y,z){
+    const geometry=new THREE.BoxGeometry(w,h,d),p=geometry.attributes.position,n=geometry.attributes.normal,uv=geometry.attributes.uv;
+    // UV coordinates are metres, keeping the estimated 108 mm modules square
+    // on both the long wall and end wall rather than stretching an 8x8 image.
+    for(let i=0;i<p.count;i++){
+      const nx=Math.abs(n.getX(i)),ny=Math.abs(n.getY(i));
+      if(nx>.5)uv.setXY(i,p.getZ(i)+z+.414,p.getY(i)+y-.455);
+      else if(ny>.5)uv.setXY(i,p.getX(i)+x+.9,p.getZ(i)+z+.414);
+      else uv.setXY(i,p.getX(i)+x+.9,p.getY(i)+y-.455);
+    }
+    kit.mesh(parent,name,geometry,whiteTubTile,x,y,z);
+  }
+  function roundedRect(w,h,r){
+    const s=new THREE.Shape(),x=w/2,y=h/2;
+    s.moveTo(-x+r,-y);s.lineTo(x-r,-y);s.quadraticCurveTo(x,-y,x,-y+r);
+    s.lineTo(x,y-r);s.quadraticCurveTo(x,y,x-r,y);s.lineTo(-x+r,y);
+    s.quadraticCurveTo(-x,y,-x,y-r);s.lineTo(-x,-y+r);s.quadraticCurveTo(-x,-y,-x+r,-y);return s;
+  }
+  function photographedSoapHolder(parent){
+    const holder=new THREE.Group();holder.name='Photographed central ceramic tub soap holder';
+    holder.position.set(0,1.12,-.402);parent.add(holder);
+    const plate=new THREE.ExtrudeGeometry(roundedRect(.278,.237,.031),{depth:.018,bevelEnabled:true,bevelSize:.005,bevelThickness:.004,bevelSegments:3,curveSegments:8});
+    kit.mesh(holder,'soap holder rounded ceramic wall flange',plate,whiteCeramic);
+    const positions=[],uvs=[],indices=[],nx=18,ny=14;
+    for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){
+      const u=i/nx*2-1,v=j/ny*2-1;
+      positions.push(u*.112,v*.074-.003,.023+.059*(Math.pow(Math.abs(u),2.5)+Math.pow(Math.abs(v),3))*.5);
+      uvs.push(i/nx,j/ny);
+    }
+    for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+      const a=j*(nx+1)+i,b=a+nx+1;indices.push(a,a+1,b,a+1,b+1,b);
+    }
+    const bowl=new THREE.BufferGeometry();bowl.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));bowl.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));bowl.setIndex(indices);bowl.computeVertexNormals();
+    kit.mesh(holder,'soap holder shallow concave ceramic recess',bowl,whiteCeramic);
+    // The broad rounded upper lip and the curved lower dish are the distinctive
+    // profile visible beside Jared in the bath photograph.
+    tube(holder,'soap holder curved upper grab lip',[
+      [-.123,.075,.019],[-.133,.098,.063],[-.105,.107,.100],
+      [0,.112,.109],[.105,.107,.100],[.133,.098,.063],[.123,.075,.019]
+    ],.024,whiteCeramic);
+    for(const s of [-1,1])tube(holder,'soap holder curved ceramic side',[
+      [s*.123,.076,.035],[s*.117,.025,.063],[s*.115,-.035,.058],[s*.127,-.080,.077]
+    ],.012,whiteCeramic);
+    const tray=new THREE.Group();tray.position.set(0,-.102,.062);holder.add(tray);
+    roundedSolid(tray,'soap holder rounded lower tray',.272,.125,0,.023,.025,whiteCeramic);
+    tube(holder,'soap holder rounded front tray rim',[[-.123,-.082,.102],[-.09,-.079,.123],[0,-.079,.126],[.09,-.079,.123],[.123,-.082,.102]],.009,whiteCeramic);
+    for(const x of [-.065,0,.065])tube(holder,'soap dish shallow drainage ridge',[[x,-.075,.039],[x,-.074,.068],[x,-.075,.104]],.0035,whiteCeramic);
+  }
   function bathFloor(roomId,x,z,w,d){
     const o=kit.item({id:roomId+'-tile-floor',name:roomId==='hall-bath'?'Hall bathroom tile floor':'Master bathroom tile floor',roomId,x,z,width:w,depth:d,height:.006,bottom:.002,category:'bathroom',symbol:'floor',collide:false});
     kit.box(o,'small square floor tiles',w,.006,d,0,.003,0,floorTile);
   }
 
   function bathtub(){
-    const o=kit.item({id:'hall-bathtub',name:'Hall bath tub and shower',roomId:'hall-bath',x:2.88,z:-13.45,width:1.80,depth:.85,height:2.16,category:'bathroom',symbol:'bathtub',notes:'Provisional tub/shower across the north wall, with the bathroom aisle on its south side.'});
+    const o=kit.item({id:'hall-bathtub',name:'Hall bath tub and shower',roomId:'hall-bath',x:2.88,z:-13.45,width:1.80,depth:.85,height:2.16,category:'bathroom',symbol:'bathtub',notes:'Tub/shower across the north wall retains the approved position. IMG_9954 supplies white square wall tiles and the ceramic soap holder centered along its long wall; exact tile size and mounting height are estimates.'});
     const shellBottom=roundedOutline(1.69,.70,.11),shellTop=roundedOutline(1.76,.77,.12),opening=roundedOutline(1.51,.54,.16),bottom=roundedOutline(1.25,.35,.13);
     kit.mesh(o,'tub apron and rounded exterior',loft([{points:shellBottom,y:.025},{points:shellBottom,y:.10},{points:shellTop,y:.51}]),porcelain);
     kit.mesh(o,'tub hollow sloping basin',loft([{points:bottom,y:.16},{points:roundedOutline(1.35,.42,.15),y:.22},{points:opening,y:.51}],true),inner);
@@ -109,10 +172,9 @@ export function buildBathrooms(THREE,site,plan){
     kit.mesh(o,'tub flat rim',flatRing(shellTop,opening,.51),porcelain);
     kit.box(o,'tub apron lower seam',1.54,.018,.015,0,.09,.359,laminate);
     drain(o,-.51,.167,0,.029);
-    tilePanel(o,'tiled tub back wall',1.80,1.65,.018,0,1.28,-.414);
-    tilePanel(o,'tiled shower end wall',.018,1.65,.82,-.889,1.28,0);
-    kit.box(o,'tub surround sage tile band',1.79,.06,.019,0,1.62,-.402,border);
-    kit.box(o,'shower end sage tile band',.019,.06,.81,-.878,1.62,0,border);
+    photoTilePanel(o,'photographed white tiled tub back wall',1.80,1.65,.018,0,1.28,-.414);
+    photoTilePanel(o,'photographed white tiled shower end wall',.018,1.65,.82,-.889,1.28,0);
+    photographedSoapHolder(o);
     // The fixtures sit on the west end, with the shower head aimed into the tub.
     tube(o,'tub wall shower riser',[[-.858,.72,-.10],[-.858,1.87,-.10],[-.82,1.99,-.10],[-.67,1.98,-.10]],.012);
     const head=kit.cylinder(o,'tub shower head',.065,.043,.07,-.65,1.95,-.10,chrome,24);head.rotation.z=.75;
@@ -229,7 +291,8 @@ export function buildBathrooms(THREE,site,plan){
   shower();
   const result=kit.finish();
   result.notes=[
-    'The sketch specifies bathroom locations but not fixture positions, styles or colours. All bathroom furnishings are a practical first interpretation.',
+    'IMG_9954 establishes the hall tub’s white square glazed tiles and projecting ceramic soap holder centered along the long wall. The estimated tile module is 108 mm; the holder center is 1.12 m above the bathroom floor.',
+    'Other fixture positions and finishes retain the practical first interpretation from the sketch; no family photo is used as a bathroom texture.',
     'Hall bath: tub/shower on north wall, toilet and sink on west wall. Master bath: north-west vanity, south-west toilet, south-east shower.',
     'Doors, partitions, exterior windows and the measured building footprint are unchanged.'
   ];

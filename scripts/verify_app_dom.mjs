@@ -176,6 +176,26 @@ try{
   assert.equal(model.driving.active,null);assert.equal(model.view,'walk');assert.equal(document.body.dataset.mode,'walk');
   assert.equal(parkedCar.group.userData.parked,true);assert(parkedCar.group.position.equals(parkedPosition));
 
+  // Exercise the app's view transition against the actual batched meshes. A
+  // hidden ancestor also counts, so hiding the whole bedroom cannot pass.
+  const bedroom=model.furnishings.group.children.find(group=>group.userData.bedHeadDirection==='south');
+  assert(bedroom,'The photographed bedroom is present in the live scene');
+  const bedroomMeshes=[];bedroom.traverse(object=>{if(object.isMesh)bedroomMeshes.push(object);});
+  const wallFinish=bedroomMeshes.filter(mesh=>mesh.material.name==='child pale blue photo wall finish');
+  const bedroomProps=bedroomMeshes.filter(mesh=>!wallFinish.includes(mesh));
+  assert(wallFinish.length&&bedroomProps.length,'The bedroom contains wall finishes and independent prop geometry');
+  const visibleInScene=mesh=>{for(let object=mesh;object;object=object.parent)if(!object.visible)return false;return true;};
+  const bedroomViewStates=['walk','rooms','cutaway','walk'].map(view=>{
+    model.chooseView(view);tick(1);
+    return {view:model.view,walls:wallFinish.map(visibleInScene),propsVisible:bedroomProps.every(visibleInScene)};
+  });
+  assert.deepEqual(bedroomViewStates,[
+    {view:'walk',walls:Array(wallFinish.length).fill(true),propsVisible:true},
+    {view:'rooms',walls:Array(wallFinish.length).fill(false),propsVisible:true},
+    {view:'cutaway',walls:Array(wallFinish.length).fill(false),propsVisible:true},
+    {view:'walk',walls:Array(wallFinish.length).fill(true),propsVisible:true},
+  ],'Bedroom walls hide in Rooms and Cutaway, restore in Walk, and leave every bedroom prop visible');
+
   const {surfaceHeight}=await import(pathToFileURL(path.join(dist,'js/site.js')).href);
   assert.equal(model.photoProps.items.length,3,'Photo-based bike, horse and pram are integrated into the actual app');
   const solid=[...model.house.colliders,...model.interior.colliders,...model.vehicles.colliders,...model.furnishings.colliders,...model.backyard.colliders,...model.photoProps.colliders];
@@ -205,7 +225,7 @@ try{
   assert(parseInt(compassBearing.textContent)>135&&parseInt(compassBearing.textContent)<225,'Backyard viewpoint looks south toward the house');
   assert(document.querySelector('#compass').getAttribute('aria-label').includes('south'),'Compass direction is accessible');
 
-  console.log(JSON.stringify({passed:true,scope:'Actual app event/state integration with mocked DOM and renderer, not a WebGL or browser-layout test',checks:['startup','turn rather than strafe','forward heading','tap then hold 2x','Space enter and safe exit','no repeated Space activation','car acceleration and right steering','pause/resume across views','keyboard boost focus and ARIA','touch cancellation','room navigation releases paused car','reachable TV and computer Space prompts','window blocks interaction','Galleria compass across walking, driving, plans and orbit views'],reachablePrompts},null,2));
+  console.log(JSON.stringify({passed:true,scope:'Actual app event/state integration with mocked DOM and renderer, not a WebGL or browser-layout test',checks:['startup','turn rather than strafe','forward heading','tap then hold 2x','Space enter and safe exit','no repeated Space activation','car acceleration and right steering','pause/resume across views','keyboard boost focus and ARIA','touch cancellation','room navigation releases paused car','bedroom wall cutaway visibility and walking restoration','reachable TV and computer Space prompts','window blocks interaction','Galleria compass across walking, driving, plans and orbit views'],reachablePrompts},null,2));
 }finally{
   await fs.rm(temp,{recursive:true,force:true});
 }

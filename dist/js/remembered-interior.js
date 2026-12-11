@@ -5,7 +5,7 @@
  */
 import {createFurnishingKit} from './furnishing-kit.js';
 
-export function buildRememberedInterior(THREE,site,plan){
+export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36}={}){
   const kit=createFurnishingKit(THREE,plan,'Remembered furniture and electronics');
   const wood=kit.material('remembered walnut furniture',0x79563c,{roughness:.53});
   const trim=kit.material('remembered dark walnut edges',0x4c3829,{roughness:.57});
@@ -17,7 +17,6 @@ export function buildRememberedInterior(THREE,site,plan){
   const keyDark=kit.material('remembered grey keyboard keys',0x8a8b7d,{roughness:.68});
   const paper=kit.material('remembered warm paper edges',0xe1d7b9,{roughness:.93});
   const sheet=kit.material('remembered ivory sheets and pillows',0xe8e1ca,{roughness:.98});
-  const uniformCloth=kit.material('remembered karate uniform cotton',0xe4dfcc,{roughness:1});
   const uniformSeam=kit.material('remembered karate lapels and belt',0xbfb9a4,{roughness:.98});
   const metal=kit.material('remembered dark equipment hardware',0x686d68,{roughness:.43,metalness:.60});
   const sage=kit.material('remembered moss seating fabric',0x7e8161,{roughness:.97});
@@ -130,8 +129,6 @@ export function buildRememberedInterior(THREE,site,plan){
 
   bed({id:'master-bed',name:'Master bed',roomId:'master',x:5.72,z:-14.69,width:1.68,depth:2.08,height:.94,
     notes:'Headboard against the north side as drawn. Queen-scale bed and subdued cover are provisional.'});
-  bed({id:'child-bed',name:'Child’s bed',roomId:'child',x:7.08,z:-2.96,width:1.02,depth:1.98,height:.94,yaw:Math.PI,
-    notes:'Twin-scale bed along the east wall with its head at the porch end, matching the drawing.'},{child:true});
   upholsteredSeat({id:'family-sofa',name:'Family-room couch',roomId:'family',x:-1.59,z:-7.32,width:2.08,depth:.86,height:.91,yaw:Math.PI,
     notes:'Couch backs onto the living-room partition and faces the television across the family room.'},{sofa:true,mat:woven});
   upholsteredSeat({id:'family-armchair-west',name:'Family-room west armchair',roomId:'family',x:-2.74,z:-10.38,width:.72,depth:.76,height:.86,
@@ -236,23 +233,9 @@ export function buildRememberedInterior(THREE,site,plan){
   }
   comicStack({id:'child-comic-stack',name:'Classic comic stack',roomId:'child',x:6.20,z:-4.43,width:.25,depth:.32,height:.041,bottom:.82,yaw:-.08,
     notes:'A small stack on the drawer chest recalls the classic comics marked in the drawing. Covers are original, generic artwork.'},3);
-  comicStack({id:'child-table-comic',name:'Comic on child’s table',roomId:'child',x:5.18,z:-3.24,width:.25,depth:.32,height:.018,bottom:.59,yaw:.09},1);
+  comicStack({id:'child-table-comic',name:'Comic on child’s table',roomId:'child',x:5.18,z:-3.24,width:.25,depth:.32,height:.018,bottom:childTableHeight,yaw:.09},1);
 
-  const gi=kit.item({id:'child-karate-uniform',name:'Hanging karate uniform',roomId:'child-closet',x:5.20,z:-5.34,width:.70,depth:.20,height:1.64,bottom:.18,symbol:'clothes',
-    notes:'Plain cotton karate jacket, trousers and belt hang in the east end of the child closet, leaving its opening approachable.'});
-  rod(gi,'short closet hanging rail',[-.32,1.60,-.025],[.32,1.60,-.025],.013,metal,10);
-  const hook=kit.mesh(gi,'clothes hanger hook',new THREE.TorusGeometry(.044,.005,5,16,Math.PI*1.6),metal,0,1.548,-.025);hook.rotation.z=-.45;
-  for(const [a,b] of [[[-.23,1.395,0],[0,1.49,0]],[[0,1.49,0],[.23,1.395,0]],[[-.23,1.395,0],[.23,1.395,0]]])rod(gi,'wooden clothes hanger',a,b,.010,oak);
-  const jacket=new THREE.Shape();jacket.moveTo(-.15,.76);jacket.lineTo(-.15,1.18);jacket.lineTo(-.28,1.01);jacket.lineTo(-.33,1.08);jacket.lineTo(-.20,1.36);jacket.lineTo(-.07,1.40);jacket.lineTo(0,1.31);jacket.lineTo(.07,1.40);jacket.lineTo(.20,1.36);jacket.lineTo(.33,1.08);jacket.lineTo(.28,1.01);jacket.lineTo(.15,1.18);jacket.lineTo(.15,.76);jacket.closePath();
-  const jacketGeometry=new THREE.ExtrudeGeometry(jacket,{depth:.05,bevelEnabled:true,bevelSize:.007,bevelThickness:.006,bevelSegments:1,curveSegments:3});jacketGeometry.translate(0,0,-.025);kit.mesh(gi,'hanging cotton karate jacket',jacketGeometry,uniformCloth);
-  for(const sx of [-1,1]){
-    roundedBox(gi,'karate trouser leg',.127,.60,.045,sx*.077,.50,-.025,uniformCloth,.015);
-    rod(gi,'karate jacket diagonal lapel',[sx*.06,1.37,.041],[-sx*.09,.96,.041],.010,uniformSeam,6);
-    kit.box(gi,'karate trouser pressed seam',.005,.52,.004,sx*.077,.49,.001,uniformSeam);
-  }
-  kit.box(gi,'white karate belt',.31,.035,.067,0,.96,.014,uniformSeam);
-  roundedBox(gi,'karate belt knot',.04,.043,.027,.015,.953,.060,uniformCloth,.008);
-  for(const sx of [-1,1]){const tail=kit.box(gi,'hanging karate belt end',.026,.19,.012,.015+sx*.025,.86,.063,uniformSeam);tail.rotation.z=sx*.13;}
+  // The photographed wardrobe is built in childhood-wardrobe.js.
 
   const televisionImage=canvasTexture(384,288,(c,w,h)=>{
     const colors=['#bfc3b6','#c4b954','#66a6a4','#6e9b62','#ae6c97','#985748','#536e9b'];
@@ -280,7 +263,7 @@ export function buildRememberedInterior(THREE,site,plan){
     powerSwitch({id:'office-computer-power',name:'Office computer',label:'computer',roomId:'office',x:4.963,z:-6.07,y:plan.floorY+1.141,range:1.65,furnishingIds:['office-computer','office-desk-main','office-keyboard'],screen:computerScreen,lamp:computerLamp,texture:computerImage,offColor:0x1d3027,onColor:0x54b769}),
   ];
   return {...kit.finish(),interactives,notes:[
-    'Beds, family couch and paired armchairs, console TV, office equipment, comics and karate uniform follow the relationships in IMG_9940.jpeg.',
+    'The master bed, family couch and paired armchairs, console TV, office equipment and comics follow IMG_9940.jpeg. The photographed child bedroom and closet have dedicated builders.',
     'Furniture models, textiles and electronic displays are original procedural interpretations; their exact early-1980s appearance remains provisional.',
     'The child drawer chest moves 0.72 m west along the same wall to provide access beside the east-wall bed. No room geometry changes.',
     'The television and office CRT power on with Space when approached. Both start off, have no autoplay audio, and support headless rendering.',

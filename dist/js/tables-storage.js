@@ -172,8 +172,7 @@ export function buildTablesStorage(THREE,site,plan){
   for(const sx of [-1,1])for(const sz of [-1,1])kit.box(stool,'small stool leg',.028,.30,.028,sx*.115,.15,sz*.115,oak);
   for(const sx of [-1,1])kit.box(stool,'stool side stretcher',.022,.022,.23,sx*.115,.125,0,oak);
 
-  table({id:'child-table',name:'Child’s room table',roomId:'child',x:5.05,z:-3.22,width:1.08,depth:.80,height:.59},{top:lightWood,legs:oak});
-  chair({id:'child-chair',name:'Child’s wooden chair',roomId:'child',x:4.18,z:-3.22,yaw:Math.PI/2},{mat:oak,small:true});
+  // The low photographed play table and rocking chair are built in childhood-bedroom.js.
   cabinet({id:'child-drawers',name:'Child’s drawer chest',roomId:'child',x:5.98,z:-4.45,width:1.40,depth:.46,height:.82,notes:'Drawer chest stays beneath the paired closets; shifted 0.72 m west to keep drawers approachable beside the east-wall bed.'},{drawers:3,mat:oak,drawerOnly:true});
   bookshelf({id:'child-shelf',name:'Child’s low shelf',roomId:'child',x:2.65,z:-2.92,width:1.35,depth:.30,height:1.08,yaw:Math.PI/2},{mat:oak,levels:3});
 

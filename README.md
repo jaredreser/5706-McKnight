@@ -24,13 +24,27 @@ Jared's correction replaces the family room's inferred exterior door with a larg
 
 ### Interior furnishings
 
-The hall bathroom has a tub/shower, sink vanity and toilet. The master bathroom has a separate shower, vanity and toilet. Both include recessed basins, chrome fittings, mirrors, and modest tile finishes. Their precise fixture positions are inferred because the sketch locates the rooms without resolving their fittings.
+The hall bathroom has a tub/shower, sink vanity and toilet. The master bathroom has a separate shower, vanity and toilet. Both include recessed basins, chrome fittings and mirrors. The childhood bath photograph now supplies the hall tub's white square wall tiles and central ceramic soap holder. Other finishes and precise fixture positions remain inferred because the sketch locates the rooms without resolving their fittings.
 
 The kitchen follows the drawing's west-side sink and stove, east-side refrigerator/oven/pantry and cookie-jar counter, rear buffet, breakfast table and smaller children's table. The utility room contains a washer, dryer, cylindrical water heater, and sewing table with a sewing machine. Laundry appliances are placed along its rear wall to keep the confirmed west exterior doorway accessible within the approved room dimensions.
 
-The dining table and chairs, living coffee table and front buffet, child's table and storage, office L-shaped desk and shelves, and family bookcase follow the indicated furniture relationships. Beds now occupy the master and child's rooms. The family couch faces a wood console television, with two armchairs along the window side. The office includes a beige CRT and desktop CPU, keyboard, dot-matrix printer, and answering machine. A corner chair, comics and hanging karate uniform add smaller details from the drawing. The child's drawer chest shifts 0.72 m along its original wall to keep the new bed and drawers accessible.
+The dining table and chairs, living coffee table and front buffet, child's table and storage, office L-shaped desk and shelves, and family bookcase follow the indicated furniture relationships. Beds occupy the master and child's rooms. The family couch faces a wood console television, with two armchairs along the window side. The office includes a beige CRT and desktop CPU, keyboard, dot-matrix printer, and answering machine. A corner chair and comics add smaller details from the drawing. The child's drawer chest retains its earlier 0.72 m shift along its original wall to keep the bed and drawers accessible.
 
-Space or the touch action button switches the TV and computer on and off when nearby. Their original screen images are a television test pattern and green text display. Both begin off and have no audio. Wood, ivory, fabrics, and muted tile colors are provisional. The models are original Three.js geometry with common metric scale and walking collision bounds.
+Space or the touch action button switches the TV and computer on and off when nearby. Their original screen images are a television test pattern and green text display. Both begin off and have no audio. Finishes without photographic evidence remain provisional. The models are original Three.js geometry with common metric scale and walking collision bounds.
+
+### Childhood bedroom, closet and bath photographs
+
+The v9 interior pass follows Jared's orientation correction: he faces north while sitting on the bed, placing the headboard and its shelves at the south end. The bed now has a golden yellow mattress cover, dark navy lower fabric, an ivory pillow and a dark cylindrical bolster tied with yellow ribbons. A folded rust, gold and dark blue-gray geometric quilt leaves the yellow cover visible. The bedroom has pale blue walls, warm brown carpet, white window louvers, red curtains gathered with dark ties, a wooden play table with its top 0.36 m above the floor, and a dark wooden rocking chair with red upholstery. Existing room boundaries, doors and the exterior window opening remain unchanged.
+
+The headboard shelves hold the yellow drummer lamp, boats, a small handled case, globe toy, radio, books, gray cat and pale owl. The blue soldier lamp stands on the existing western shelf. Stuffed animals reproduce the photographed colors and silhouettes, including the yarn-haired rag doll, striped tiger, yellow cloth animal and small brown plush toy. The two lamps have modeled figures and pleated yellow shades. Dimensions, the quilt's resting position and some small-object placements remain estimates from the photographs.
+
+The closet contains the white and blue-gray ringer shirt with **RESER mirrored across the whole word and its letters**, the red striped polo from the bicycle photograph, and a white taekwondo jacket and trousers. The uniform has a plain white belt and basic black-and-white yin-yang and red-and-blue taegeuk patches. The garments and patch textures are authored for this reconstruction.
+
+The airplane needlepoint uses an **original-pixel crop of the upper four unobstructed airplanes**, placed in a red frame beside the curtains. The full panel's lower-right portion is hidden in the photograph, so the unseen portion has not been reconstructed. Only this isolated artwork texture ships with the site; the complete family photographs and portraits remain private reference material. The small folk textile and geometric quilt are procedural interpretations, rather than extracted photographs.
+
+The hall bathtub retains its approved position. Its surround now has white glazed square tiles and a centered white ceramic soap holder with a curved upper lip, shallow recess and ridged lower tray. Tile size and holder height are estimated from the bath photograph.
+
+[Bedroom](dist/previews/childhood-room.webp) · [Headboard and keepsakes](dist/previews/child-headboard.webp) · [Airplane picture and blue lamp](dist/previews/child-window-details.webp) · [Closet garments](dist/previews/child-wardrobe.webp) · [White-tile bath](dist/previews/white-tile-bath.webp) · [Photo interpretation and dimensions](docs/CHILD_BEDROOM.md)
 
 ### Backyard memories
 
@@ -42,7 +56,7 @@ The family photographs refine the pool to a white inflatable paddling pool about
 
 Six early family photographs now inform the warmer brick, brown roof shingles, creamy fascia and gutters, narrow metal rear-window frames, and broad cream garage siding with fine vertical grain. The rear boundary has reddish horizontal woven boards matching the hammock photograph. Side fences retain their earlier vertical-board interpretation. The aerial calibration, building footprints and interior layout stay fixed; the photographs refine appearance and object construction without supplying survey measurements. Photo aging and warm color casts make exact paint and stain colors uncertain.
 
-The red child's bicycle stands on the street with silver handlebars, a red front shield, spokes, pedals and a kickstand. The separate white spring-mounted horse and dark navy/cream baby carriage reproduce their photographed silhouettes and small hardware. Their backyard positions are inferred within the remembered layout. A little hanging child swing, pale blue/cream patio-chair webbing, a planter on a slender stand and a terracotta pot with a red flower add details visible in the backyard photographs. Family members and the source photographs are not included as public scene assets.
+The red child's bicycle stands on the street with silver handlebars, a red front shield, spokes, pedals and a kickstand. The separate white spring-mounted horse and dark navy/cream baby carriage reproduce their photographed silhouettes and small hardware. Their backyard positions are inferred within the remembered layout. A little hanging child swing, pale blue/cream patio-chair webbing, a planter on a slender stand and a terracotta pot with a red flower add details visible in the backyard photographs. Family members and the complete source photographs are not included as public scene assets.
 
 [Photo interpretation notes](docs/EXTERIOR_PHOTOS.md) · [Bicycle, spring horse and carriage](docs/PHOTO_PROPS.md)
 
@@ -79,7 +93,7 @@ The interactive walkthrough requires WebGL. Rendered views of the same model are
 
 ![Backyard details refined from the family photographs](dist/previews/backyard-photo.webp)
 
-The rendered previews use the actual scene geometry and original procedural textures. Their offline lighting is an approximation of the interactive renderer.
+The rendered previews use the actual scene geometry, authored procedural textures and, in the bedroom, the isolated airplane-art crop. Their offline lighting is an approximation of the interactive renderer. The wardrobe detail view isolates the garments at their actual closet positions against a neutral backing for inspection.
 
 ## Scale and evidence
 
@@ -122,7 +136,12 @@ node scripts/verify_app_dom.mjs
 | `dist/js/bathroom-fixtures.js` | Tub/shower, shower enclosure, hollow sinks and toilets, vanities, and tile |
 | `dist/js/kitchen-utility.js` | Kitchen cabinets and appliances, laundry, water heater, and sewing machine |
 | `dist/js/tables-storage.js` | Tables, chairs, buffets, desk, drawers, and shelves |
-| `dist/js/remembered-interior.js` | Beds, seating, TV, office equipment, comics, uniform, and power interactions |
+| `dist/js/remembered-interior.js` | Master bed, seating, TV, office equipment, comics, and power interactions |
+| `dist/js/childhood-bedroom.js` | Photo-based child's bed, bolster, quilt, headboard, low table, rocker, wall finishes, curtains and frame |
+| `dist/js/childhood-keepsakes.js` | Two soldier lamps, shelf keepsakes, boats, radio, globe toy and stuffed animals |
+| `dist/js/childhood-wardrobe.js` | Mirrored RESER shirt, red striped bicycle polo and patched taekwondo uniform |
+| `dist/js/bedroom-photo-assets.js` | Loading and attribution for the isolated airplane needlepoint texture |
+| `dist/assets/bedroom/airplane-needlepoint.webp` | Original-pixel crop containing the four unobstructed upper airplanes |
 | `dist/js/backyard-memories.js` | Pool, trees, fort, slide, swings, hammock, cable car, garden, patio furniture, and hoops |
 | `dist/js/photo-props.js` | Photo-based red child's bicycle, white spring horse and navy/cream baby carriage |
 | `dist/js/vehicles.js` | Starting placements and mutable vehicle collision bounds |
@@ -140,15 +159,16 @@ node scripts/verify_app_dom.mjs
 | `docs/REFERENCE_MEASUREMENTS.md` | Source interpretation and uncertainty |
 | `docs/INTERIOR_LAYOUT.md` | Sketch interpretation, room dimensions, and review points |
 | `docs/INTERIOR_FURNISHINGS.md` | Furnishing placement inventory and inferred details |
+| `docs/CHILD_BEDROOM.md` | Bedroom, closet and bath photo evidence, dimensions, source handling and review views |
 | `scripts/` | Geometry checks and reproducible model preview rendering |
 
-The supplied photographs remain reference material. The scene's geometry and textures are authored for this reconstruction.
+The scene geometry and most textures are authored for this reconstruction. The only source-photograph texture in the public asset bundle is the isolated airplane needlepoint crop. The complete family photographs and portraits are not distributed. The crop contains no reconstructed portion of the obscured lower panel.
 
 ## Verification
 
-The 27 geometry checks cover the original exterior invariants, room floors and doorways, the corrected family-window/utility-door arrangement, starting vehicles, furnishing bounds, power-interaction state, backyard placement, and visibility/collision agreement. They also verify the closed family-room bypass, street-facing hoops, the neighbor-yard tree exception, and walkable open garage bays with approaches to their contents. The photo pass adds checks for the reduced pool footprint, garage-to-tree hammock attachment, grounded photo props and walking approaches from the street. A 5 cm interior navigation grid using the actual collision boxes and a 22 cm avatar radius reaches clear entry positions in all 17 rooms, closets, and halls, plus an approach to all 53 solid interior furnishings. There are 61 interior assemblies, six garage assemblies, 21 backyard objects and three photo-based props. Passage widths include the partition thickness.
+The 27 geometry check groups cover the original exterior invariants, room floors and doorways, the corrected family-window/utility-door arrangement, starting vehicles, furnishing bounds, power-interaction state, backyard placement, and visibility/collision agreement. They also verify the closed family-room bypass, street-facing hoops, the neighbor-yard tree exception, and walkable open garage bays with approaches to their contents. Photo checks cover the reduced pool footprint, garage-to-tree hammock attachment, grounded photo props, bedroom orientation and furnishing bounds, and walking approaches. A 5 cm interior navigation grid using the actual collision boxes and a 22 cm avatar radius reaches clear entry positions in all **17 rooms, closets, and halls**, plus an approach to all **53 solid interior furnishings**. The current scene contains **85 interior assemblies**, six garage assemblies, 21 backyard objects and three photo-based outdoor props. Passage widths include the partition thickness.
 
-The 17 deterministic driving checks include all three cars, right/left and reverse steering, braking, boost limits, rotated collision, thin-wall tunneling, moving shared bounds, entry through walls, safe rotated exits, blocked exits, world bounds, pause/release, the Volvo driving out of the actual driveway and entering both open garage bays, and the Jeep stopping at the pool. Eight input checks cover turning intent, keyboard aliases and autorepeat, tap timing, touch boost, release and blur resets, and one Space action per press. The app integration harness executes the actual app logic with minimal DOM and renderer mocks; it checks initialization, keyboard/touch event wiring, interaction reachability, pause/room navigation, the speed button's keyboard focus behavior, and compass direction across camera modes. It does not establish browser layout or graphics rendering.
+The 17 deterministic driving checks include all three cars, right/left and reverse steering, braking, boost limits, rotated collision, thin-wall tunneling, moving shared bounds, entry through walls, safe rotated exits, blocked exits, world bounds, pause/release, the Volvo driving out of the actual driveway and entering both open garage bays, and the Jeep stopping at the pool. Eight input checks cover turning intent, keyboard aliases and autorepeat, tap timing, touch boost, release and blur resets, and one Space action per press. The **15 app DOM integration groups** execute the actual app logic with minimal DOM and renderer mocks; they check initialization, keyboard/touch event wiring, interaction reachability, pause/room navigation, the speed button's keyboard focus behavior, compass direction across camera modes, and the bedroom wall finish's cutaway visibility. They do not establish browser layout or graphics rendering.
 
 Model renders provide visual checks of the same scene geometry. The available cloud preview environment has reported `GL_VENDOR = Disabled` and `GL_RENDERER = Disabled`, so live WebGL rendering and mobile performance remain unverified there. Deterministic behavior checks, DOM event checks and offline model renders are used for this pass. The furnished room drawing can be viewed without WebGL.
 
@@ -157,6 +177,16 @@ Regenerate the room drawing with `node scripts/create_floorplan.mjs` and the fur
 Garage review views are `garage-open` and `garage-interior` on the normal scene, or `garage-cutaway` with an export using `--garage` to remove only the garage roof and ceiling for inspection.
 
 Photo-review views on the normal exterior export are `backyard-photo`, `hammock-photo`, `pool-photo`, `spring-horse` and `red-bicycle`.
+
+For the bedroom and bath photo views, export with `--room-photos`. This removes the roof and ceilings for offline lighting while retaining the room wall finishes. Use `--wardrobe-only` for an isolated garment review at the actual closet positions:
+
+```sh
+node scripts/export_preview_scene.mjs --room-photos --output /tmp/mcknight-room-photos/scene.json
+blender -b --python scripts/render_previews.py -- --scene /tmp/mcknight-room-photos/scene.json --output dist/previews --views childhood-room,child-headboard
+blender -b --python scripts/render_previews.py -- --scene /tmp/mcknight-room-photos/scene.json --output dist/previews --views white-tile-bath,child-window-details
+node scripts/export_preview_scene.mjs --wardrobe-only --output /tmp/mcknight-wardrobe/scene.json
+blender -b --python scripts/render_previews.py -- --scene /tmp/mcknight-wardrobe/scene.json --output dist/previews --views child-wardrobe
+```
 
 ## Next passes
 

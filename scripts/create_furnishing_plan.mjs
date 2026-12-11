@@ -32,7 +32,7 @@ const courtX=(h.westWing.x1+h.eastWing.x0)/2;
 add(`<rect width="${width}" height="${height}" fill="${palette.paper}"/>`);
 text('5706 McKnight',70,65,40,palette.ink,'start','font-family="Georgia,serif"');
 text('FURNISHED INTERIOR · A HOUSE REMEMBERED',72,96,13,palette.muted,'start','letter-spacing="2"');
-text('From Jared’s hand-drawn plan',1380,63,16,palette.muted,'end');
+text('From Jared’s plan and family photographs',1380,63,16,palette.muted,'end');
 text('Early 1980s · room layout retained',1380,91,13,palette.muted,'end');
 add(`<path d="M70 118H1380" stroke="#ccd1c5"/>`);
 text('BACKYARD',725,156,12,palette.muted,'middle','letter-spacing="2"');
@@ -45,6 +45,7 @@ polygon(floorPlan.footprint,palette.floor);
 for(const room of floorPlan.rooms)polygon(room.polygon,room.kind==='closet'?'#eae8dd':room.kind==='hall'?'#fcfaf5':palette.floor);
 
 function itemSymbol(item){
+  if(['wall-finish','window-dressing','wall-art'].includes(item.category))return;
   const w=item.width,d=item.depth,s=item.symbol||item.category,blue=['bathtub','shower','toilet','sink','water-heater'].includes(s);
   const appliance=item.category==='appliance'||s==='wall-cabinet'||s==='counter'||s==='pantry';
   const fill=blue?palette.blue:appliance?palette.cream:palette.wood;
@@ -55,9 +56,12 @@ function itemSymbol(item){
   const e=(cx,cy,rx,ry,ef='none',extra='')=>add(`<ellipse cx="${n(cx)}" cy="${n(cy)}" rx="${n(rx)}" ry="${n(ry)}" fill="${ef}" ${extra}/>`);
   const label=(s,sz=.13)=>add(`<text x="0" y="${n(sz*.34)}" text-anchor="middle" font-size="${sz}" font-family="DejaVu Sans,Arial,sans-serif" fill="${stroke}" stroke="none">${esc(s)}</text>`);
   if(s==='floor'){
-    r(-w/2,-d/2,w,d,'#edf3f1',0,'stroke="#d5e1dc"');
-    for(let x=-w/2+.15;x<w/2;x+=.15)l(x,-d/2,x,d/2,'stroke="#dce7e2" stroke-width=".005"');
-    for(let z=-d/2+.15;z<d/2;z+=.15)l(-w/2,z,w/2,z,'stroke="#dce7e2" stroke-width=".005"');
+    const carpet=item.id==='child-photo-carpet';
+    r(-w/2,-d/2,w,d,carpet?'#d5c1a1':'#edf3f1',0,'stroke="#d5e1dc"');
+    if(!carpet){
+      for(let x=-w/2+.15;x<w/2;x+=.15)l(x,-d/2,x,d/2,'stroke="#dce7e2" stroke-width=".005"');
+      for(let z=-d/2+.15;z<d/2;z+=.15)l(-w/2,z,w/2,z,'stroke="#dce7e2" stroke-width=".005"');
+    }
   }else if(s==='toilet'){
     r(-w/2,-d/2,w,d*.25,fill,.035);
     e(0,d*.11,w*.43,d*.35,'#f9fcfb');e(0,d*.10,w*.28,d*.25);
@@ -213,14 +217,14 @@ const legend=[['Plumbing fixtures',palette.blue,palette.blueLine],['Appliances /
 legend.forEach(([s,c,stroke],i)=>{const x=70+i*325;add(`<rect x="${x}" y="1440" width="23" height="19" rx="3" fill="${c}" stroke="${stroke}"/>`);text(s,x+34,1455,15,palette.muted,'start');});
 text('Dashed footprints indicate upper cabinets.',1380,1455,12,palette.muted,'end');
 text('Wall gaps are the model’s actual openings. Symbols show the placed furniture footprints.',70,1496,14,palette.muted,'start');
-text('Bathroom arrangements, fixture sizes and finishes are reasonable first estimates awaiting remembered details.',70,1520,14,palette.muted,'start');
+text('Family photos refine the child’s room, closet clothes and tub surround; some dimensions remain estimates.',70,1520,14,palette.muted,'start');
 text('The family room has a window; the utility room has the exterior door. No door swing directions are assumed.',70,1544,14,palette.muted,'start');
 add(`<path d="M71 1583v10m0-5h${2*scale}m0-5v10" stroke="${palette.ink}" stroke-width="1.8" fill="none"/>`);
 text('2 m / 6.6 ft',71+scale,1576,12,palette.muted);
 text(`${furnishings.items.length} modeled assemblies · same coordinates as the 3D scene`,1380,1580,12,palette.muted,'end');
-text('Source: IMG_9940.jpeg + approved room geometry. Reconstruction study, not an architectural survey.',1380,1607,11,palette.muted,'end');
+text('Source: family layout and photographs + approved room geometry. Reconstruction study, not an architectural survey.',1380,1607,11,palette.muted,'end');
 
-const sourceFiles=['site.js','floorplan.js','furnishing-kit.js','furnishings.js','bathroom-fixtures.js','kitchen-utility.js','tables-storage.js','remembered-interior.js'];
+const sourceFiles=['site.js','floorplan.js','furnishing-kit.js','furnishings.js','bathroom-fixtures.js','kitchen-utility.js','tables-storage.js','remembered-interior.js','childhood-bedroom.js','childhood-keepsakes.js','childhood-wardrobe.js','bedroom-photo-assets.js'];
 const sourceHashes={};for(const file of sourceFiles)sourceHashes[file]=createHash('sha256').update(await fs.readFile(path.join(root,'dist/js',file))).digest('hex');
 const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title description"><title id="title">5706 McKnight furnished interior plan</title><desc id="description">Scaled plan with beds, seating, television, office equipment, bathroom fixtures, kitchen appliances, utility equipment, tables and storage. Furniture footprints and door gaps match the 3D model. Backyard is up and front porch down. Exact fixture choices and finishes are provisional.</desc><metadata>${esc(JSON.stringify({source:'IMG_9940.jpeg',floorPlanVersion:floorPlan.version,scalePixelsPerMeter:scale,assemblies:furnishings.items.length,sourceHashes}))}</metadata><g font-family="DejaVu Sans,Arial,Helvetica,sans-serif">${out.join('\n')}</g></svg>`;
 await fs.mkdir(path.join(root,'dist/previews'),{recursive:true});
@@ -235,7 +239,7 @@ const inventory=ordered.map(i=>`| ${quote(roomById[i.roomId])} | ${quote(i.name)
 const notes=[...(furnishings.notes||[]).map(note=>`- ${note}`),...ordered.filter(i=>i.notes).map(i=>`- **${i.name}:** ${i.notes}`)].join('\n');
 const doc=`# 5706 McKnight: remembered interior furnishings
 
-This pass fills the approved room layout using Jared’s drawing, \`IMG_9940.jpeg\`. The exterior footprint, partitions, door openings, family-room window and utility exterior entrance stay fixed. Family vehicles keep their original starting locations and are now drivable.
+This pass fills the approved room layout using Jared’s drawing, \`IMG_9940.jpeg\`, and refines the child’s bedroom, closet clothes and hall-bath finishes using the supplied family photographs. The exterior footprint, partitions, door openings, family-room window and utility exterior entrance stay fixed. Family vehicles retain their approved starting locations and driving controls.
 
 The current model contains **${furnishings.items.length} furnishing assemblies**, including **${furnishings.colliders.length} solid furniture or fixture obstacles** and ${furnishings.items.length-furnishings.colliders.length} nonblocking floor finishes and tabletop details. Each major assembly can contain many small parts: for example, a vanity includes its basin, faucet and mirror, and the preparation counter includes a toaster and blender.
 
@@ -243,7 +247,7 @@ The current model contains **${furnishings.items.length} furnishing assemblies**
 
 The drawing establishes the broad arrangements: the west kitchen work area, the refrigerator/oven/pantry bank on the kitchen’s east side, the kitchen buffet and two small tables, utility equipment and sewing area, west-side oval dining table, front-wall buffet and living table, the child’s table/drawers/shelf, and the office desk and shelving. These relationships guide the furnishing placement within the already approved room shapes.
 
-The drawing does not provide furniture measurements, reliable cabinet dimensions, bathroom fixture positions, detailed appliance models, or exact materials. Those details are first-pass interpretations. The fixtures and furniture are original procedural meshes, not claims to reproduce a specific manufacturer or remembered product exactly.
+The drawing does not provide furniture measurements, reliable cabinet dimensions, bathroom fixture positions, detailed appliance models, or exact materials. Those details remain interpretations. The photographs establish more specific shapes, colors and arrangements in the child’s room and the white tiled bathtub surround. Furniture and fixtures use authored meshes. The airplane needlepoint uses an isolated crop of the actual photographed artwork, with no family members included.
 
 ## Covered rooms
 
@@ -251,15 +255,21 @@ The drawing does not provide furniture measurements, reliable cabinet dimensions
 |---|---|---:|
 ${roomSummaryRows}
 
-The second pass adds the master and child beds, family-room couch and two armchairs, console television, small end table, living corner chair, office computer and printer, keyboard, answering machine, a hanging karate uniform and comics. The TV and computer can be switched on and off with Space or the touch Interact button. The computer display is a generic green text screen; neither device plays audio or reproduces a specific remembered program. Backyard objects are documented separately in \`docs/BACKYARD_MEMORIES.md\`.
+The furnished model includes the master and child beds, family-room couch and two armchairs, console television, small end table, living corner chair, office computer and printer, keyboard, answering machine and comics. The TV and computer can be switched on and off with Space or the touch Interact button. The computer display is a generic green text screen; neither device plays audio or reproduces a specific remembered program. Backyard objects are documented separately in \`docs/BACKYARD_MEMORIES.md\`.
 
-The child’s drawer chest moves 0.72 m left along the same wall to keep it and the new east-wall bed approachable. Bed, upholstery, cabinet and electronics designs remain provisional; no room walls are moved to fit them.
+## Bedroom photographs
+
+Jared’s stated north-facing position establishes a south-side headboard. The child’s bed now has a yellow mattress cover, a dark skirt, white pillow, dark bolster with yellow ties, and a folded geometric quilt. Behind it are shelves with two model boats, a handled case, gray cat, globe toy, books, pale owl and radio. Two distinct soldier lamps have pleated yellow shades. The large striped tiger, red-haired rag doll, yellow floppy cloth animal and small brown plush follow the visible toys. A 0.36 m high wooden table, dark wooden rocking chair with red upholstery, brown carpet, and red curtains with dark ties and white louvers complete this pass.
+
+The closet contains the mirrored RESER ringer shirt, the striped bicycle shirt, and a white taekwondo uniform with basic yin-yang patches and a white belt. The red-framed airplane picture contains original image pixels from the unobstructed upper portion of the needlepoint photograph. The hidden lower-right part of the full panel is not reconstructed. Full family photographs are not public assets. See \`docs/CHILD_BEDROOM.md\`, \`docs/CHILD_KEEPSAKES.md\` and \`docs/CHILD_CLOTHES_AND_BATH.md\` for the individual decisions and uncertainties.
+
+The child’s drawer chest remains in its approved position to preserve an approach beside the east-wall bed. Object sizes and the placement of details not established by a photograph remain estimates; no room walls are moved to fit them.
 
 ## Bathroom interpretation
 
 The hall bathroom receives a bathtub with shower hardware along its north end, a toilet and a sink vanity. The master bathroom receives a separate shower, toilet and sink vanity. These are practical layouts fitted inside the existing bathroom polygons and clear doorways. The sketch establishes two bathrooms but does not establish this tub/shower allocation or their precise positions.
 
-Porcelain, chrome, light tile and wood vanity finishes are provisional. Basin recesses, toilet bowls, tub interiors, drains, taps and shower fittings are modeled as visible geometry so the spaces can be reviewed from both a cutaway and normal walking height.
+The hall tub now has white square tiles with narrow gray grout and a centered rounded ceramic soap holder, following the bath photograph. The holder has a recessed dish, rounded upper lip, side returns and ridged tray. Tile size, holder dimensions and the other porcelain, chrome and wood finishes remain estimates. Basin recesses, toilet bowls, tub interiors, drains, taps and shower fittings are modeled as visible geometry so the spaces can be reviewed from both a cutaway and normal walking height.
 
 ## Kitchen and utility interpretation
 
@@ -269,9 +279,9 @@ The narrow utility room is arranged with washer, dryer and sewing table along th
 
 ## Tables and storage interpretation
 
-The oval dining table has six wooden chairs. The kitchen breakfast table has two chairs, and the smaller kids table has a stool. The living room has a low coffee table and front-wall buffet. The child’s room has a low table, chair, drawer chest and shelf. The office has an L-shaped desk, swivel chair and north-wall shelf; the family room has the bookcase drawn along its east side.
+The oval dining table has six wooden chairs. The kitchen breakfast table has two chairs, and the smaller kids table has a stool. The living room has a low coffee table and front-wall buffet. The child’s room has the photographed low wooden table and rocking chair, drawer chest and shelf. The office has an L-shaped desk, swivel chair and north-wall shelf; the family room has the bookcase drawn along its east side.
 
-Chair counts, wood colors, cabinet fronts and individual furniture designs are assumptions. Book spines are plain and unmarked. The office desk is built from two touching rectangular segments so the empty working space inside the L remains open for walking.
+Chair counts, wood colors, cabinet fronts and furniture details not established by photographs remain assumptions. Book spines are plain and unmarked. The office desk is built from two touching rectangular segments so the empty working space inside the L remains open for walking.
 
 ## Coordinates and dimensions
 
@@ -291,7 +301,7 @@ ${notes||'Item positions and finishes are provisional and use the shared room ge
 
 \`dist/previews/furnished-plan.svg\` uses the actual room polygons, partition intervals, exterior opening configuration and furnishing metadata. It preserves true door gaps, the family window and the utility exterior door. Blue symbols identify plumbing fixtures, cream symbols appliances and counters, and wood-colored symbols tables and storage. Dashed outlines represent upper cabinets. Furniture symbols are schematic plan views placed on their exact modeled footprints; the diagram is not a separate manually redrawn layout.
 
-Run \`node scripts/create_furnishing_plan.mjs\` to regenerate the SVG, PNG when the raster dependency is available, and this document. The script imports \`dist/js/furnishings.js\`, which combines the bathroom, kitchen/utility, tables/storage, and remembered-interior modules. The SVG metadata records SHA-256 hashes of the source modules used for that generation.
+Run \`node scripts/create_furnishing_plan.mjs\` to regenerate the SVG, PNG when the raster dependency is available, and this document. The script imports \`dist/js/furnishings.js\`, which combines the bathroom, kitchen/utility, tables/storage, remembered-interior, childhood-bedroom, childhood-keepsakes and childhood-wardrobe modules. The SVG metadata records SHA-256 hashes of the source modules used for that generation.
 
 The plan uses ${scale} drawing pixels per metre. Interior dimensions and finishes remain reconstruction estimates, not an architectural survey. Walking clearance and collision checks are performed by the project’s geometry validation script rather than inferred from the drawing alone.
 `;

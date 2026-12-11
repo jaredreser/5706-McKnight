@@ -9,6 +9,7 @@ import {buildVehicles} from './vehicles.js';
 import {buildFurnishings,findRoomWalkPoint,furnishingRoomSummaries} from './furnishings.js';
 import {buildBackyardMemories} from './backyard-memories.js';
 import {buildPhotoProps} from './photo-props.js';
+import {createBedroomPhotoAssets} from './bedroom-photo-assets.js';
 import {createDrivingController} from './driving.js';
 import {createGameInput} from './game-input.js';
 import {createCompass} from './compass.js';
@@ -65,7 +66,8 @@ const house=buildHouse(THREE,site,mats);
 const grounds=buildGrounds(THREE,site,mats);
 const interior=buildInterior(THREE,site,floorPlan);
 const vehicles=buildVehicles(THREE,site);
-const furnishings=buildFurnishings(THREE,site,floorPlan);
+const bedroomPhotoAssets=createBedroomPhotoAssets(THREE);
+const furnishings=buildFurnishings(THREE,site,floorPlan,bedroomPhotoAssets);
 const backyard=buildBackyardMemories(THREE,site);
 const photoProps=buildPhotoProps(THREE,site);
 scene.add(grounds.group,house.group,interior.group,vehicles.group,furnishings.group,backyard.group,photoProps.group);
@@ -110,7 +112,7 @@ function chooseView(next,spawn=null){
   for(const btn of document.querySelectorAll('[data-view]')){const active=btn.dataset.view===next;btn.classList.toggle('selected',active);btn.setAttribute('aria-pressed',active);}
   const cutaway=next==='rooms'||next==='cutaway';
   house.roofGroup.visible=!cutaway;house.ceilingGroup.visible=!cutaway;
-  house.setDoorsOpen(cutaway||next==='walk');interior.setCutaway(cutaway);
+  house.setDoorsOpen(cutaway||next==='walk');interior.setCutaway(cutaway);furnishings.setCutaway(cutaway);
   interior.labelsGroup.visible=cutaway&&showRoomNames;
   selectedOutline.visible=cutaway;
   $('#room-panel').hidden=!cutaway;$('#walk-location').hidden=next!=='walk';

@@ -15,6 +15,8 @@ import {buildVehicles} from '../dist/js/vehicles.js';
 import {buildFurnishings} from '../dist/js/furnishings.js';
 import {buildBackyardMemories} from '../dist/js/backyard-memories.js';
 import {buildPhotoProps} from '../dist/js/photo-props.js';
+import {airplaneArtwork} from '../dist/js/bedroom-photo-assets.js';
+import {buildChildhoodWardrobe} from '../dist/js/childhood-wardrobe.js';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const arg=(flag,fallback)=>{const i=process.argv.indexOf(flag);return i<0?fallback:process.argv[i+1];};
@@ -22,6 +24,8 @@ const output=path.resolve(arg('--output','/tmp/mcknight-preview/scene.json'));
 const interiorView=process.argv.includes('--interior');
 const vehiclesOnly=process.argv.includes('--vehicles-only');
 const garageView=process.argv.includes('--garage');
+const roomPhotoView=process.argv.includes('--room-photos');
+const wardrobeOnly=process.argv.includes('--wardrobe-only');
 const includeLabels=process.argv.includes('--labels');
 const texturesDir=path.join(path.dirname(output),'textures');
 await fs.mkdir(texturesDir,{recursive:true});
@@ -36,18 +40,30 @@ const group=new THREE.Group();
 const house=buildHouse(THREE,site,mats),grounds=buildGrounds(THREE,site,mats);
 const interior=buildInterior(THREE,site,floorPlan);
 const vehicles=buildVehicles(THREE,site);
-const furnishings=buildFurnishings(THREE,site,floorPlan);
+const artworkImage=await canvas.loadImage(fileURLToPath(airplaneArtwork.url));
+const artworkCanvas=canvas.createCanvas(artworkImage.width,artworkImage.height);
+artworkCanvas.getContext('2d').drawImage(artworkImage,0,0);
+const airplaneTexture=new THREE.CanvasTexture(artworkCanvas);airplaneTexture.colorSpace=THREE.SRGBColorSpace;airplaneTexture.name='Photographed airplane needlepoint';
+const furnishings=buildFurnishings(THREE,site,floorPlan,{airplaneTexture,airplaneAspect:airplaneArtwork.width/airplaneArtwork.height});
 const backyard=buildBackyardMemories(THREE,site);
 const photoProps=buildPhotoProps(THREE,site);
 if(garageView&&house.garage?.roofGroup)house.garage.roofGroup.visible=false;
+if(roomPhotoView){house.roofGroup.visible=false;house.ceilingGroup.visible=false;interior.ceilingGroup.visible=false;house.setDoorsOpen(true);}
 if(interiorView){
   house.roofGroup.visible=false;house.ceilingGroup.visible=false;
-  house.setDoorsOpen(true);interior.setCutaway(true);
+  house.setDoorsOpen(true);interior.setCutaway(true);furnishings.setCutaway(true);
 }
 // Floating labels help interactive review; clean model renders omit them unless
 // requested. The separate generated floor plan provides annotated dimensions.
 interior.labelsGroup.visible=interiorView&&includeLabels;
-if(vehiclesOnly){
+if(wardrobeOnly){
+  // Isolated review of the authored clothes at their actual closet positions.
+  // A neutral floor/backing makes details visible without the doorway piers.
+  group.add(buildChildhoodWardrobe(THREE,site,floorPlan).group);
+  const backing=new THREE.MeshStandardMaterial({color:0xc9cbc2,roughness:.95});
+  const floor=new THREE.Mesh(new THREE.BoxGeometry(3,.03,2.8),backing);floor.position.set(4.6,floorPlan.floorY-.015,-4.5);floor.receiveShadow=true;group.add(floor);
+  const wall=new THREE.Mesh(new THREE.BoxGeometry(3,2.5,.03),backing);wall.position.set(4.6,floorPlan.floorY+1.25,-5.54);wall.receiveShadow=true;group.add(wall);
+}else if(vehiclesOnly){
   // Product-style detail views use the unchanged authored car geometry and
   // placements with a plain floor, so house walls cannot obscure the side view.
   group.add(vehicles.group);
@@ -60,13 +76,14 @@ if(vehiclesOnly){
 group.updateMatrixWorld(true);
 const payload={
   format:'three-mesh-preview-v1',
-  description:'Exact current house, grounds, interior, and family-vehicle geometry, transforms, UVs, instance colors, and original procedural textures. Three Y-up converted to Blender Z-up at import.',
-  sceneMode:vehiclesOnly?'vehicle-details':garageView?'garage-cutaway':interiorView?'interior-cutaway':'exterior',includeLabels,
+  description:'Exact current house, grounds, interior, and family-vehicle geometry, transforms, UVs, instance colors, authored textures, and cropped airplane artwork. Three Y-up converted to Blender Z-up at import.',
+  sceneMode:wardrobeOnly?'wardrobe-details':roomPhotoView?'room-photo-review':vehiclesOnly?'vehicle-details':garageView?'garage-cutaway':interiorView?'interior-cutaway':'exterior',includeLabels,
   calibration,site,floorPlan,furnishings:furnishings.items,backyard:backyard.items,photoProps:photoProps.items,garage:house.garage?.items||[],materials:[],meshes:[],lines:[],sourceHashes:{},
 };
-for(const name of ['site.js','house.js','garage-contents.js','grounds.js','materials.js','floorplan.js','interior.js','vehicles.js','period-cars.js','vehicle-kit.js','mustang-ii.js','volvo-240.js','army-jeep.js','furnishings.js','furnishing-kit.js','bathroom-fixtures.js','kitchen-utility.js','tables-storage.js','remembered-interior.js','backyard-memories.js','photo-props.js']) {
+for(const name of ['site.js','house.js','garage-contents.js','grounds.js','materials.js','floorplan.js','interior.js','vehicles.js','period-cars.js','vehicle-kit.js','mustang-ii.js','volvo-240.js','army-jeep.js','furnishings.js','furnishing-kit.js','bathroom-fixtures.js','kitchen-utility.js','tables-storage.js','remembered-interior.js','backyard-memories.js','photo-props.js','childhood-bedroom.js','childhood-keepsakes.js','childhood-wardrobe.js','bedroom-photo-assets.js']) {
   const data=await fs.readFile(path.join(root,'dist/js',name));payload.sourceHashes[name]=createHash('sha256').update(data).digest('hex');
 }
+payload.assetHashes={'assets/bedroom/airplane-needlepoint.webp':createHash('sha256').update(await fs.readFile(fileURLToPath(airplaneArtwork.url))).digest('hex')};
 const materialIds=new Map(),textureIds=new Map();
 async function textureInfo(texture) {
   if(!texture)return null;

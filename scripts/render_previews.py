@@ -164,6 +164,12 @@ fill=bpy.data.objects.new('Soft sky fill',fill_data);bpy.context.collection.obje
 
 camera_data=bpy.data.cameras.new('Preview camera');camera=bpy.data.objects.new('Preview camera',camera_data);bpy.context.collection.objects.link(camera);scene.camera=camera
 camera_data.clip_start=0.05;camera_data.clip_end=500;camera_data.lens=40;camera_data.sensor_width=36
+detail_fill=None
+if source.get('sceneMode') in ('room-photo-review','wardrobe-details'):
+    # Soft photographic fill exposes the small interior details. This belongs
+    # only to the offline review setup, not to the interactive scene geometry.
+    detail_data=bpy.data.lights.new('Interior review soft fill','AREA');detail_data.energy=125;detail_data.shape='DISK';detail_data.size=2.4;detail_data.color=(1.0,.97,.91)
+    detail_fill=bpy.data.objects.new('Interior review soft fill',detail_data);bpy.context.collection.objects.link(detail_fill)
 views={
     'front':{'position':(0,2.1,24),'target':(0,1.7,-1),'lens':40},
     'aerial':{'position':(22,32,34),'target':(-1,0,-8),'lens':40},
@@ -178,6 +184,11 @@ views={
     'pool-photo':{'position':(4.4,1.6,-29.0),'target':(1.55,.26,-26.35),'lens':40},
     'spring-horse':{'position':(2.0,1.7,-19.5),'target':(-.45,.65,-16.65),'lens':48},
     'red-bicycle':{'position':(-3.4,1.5,18.5),'target':(-.6,.60,15.4),'lens':48},
+    'childhood-room':{'position':(2.90,2.10,-4.52),'target':(5.65,1.31,-2.16),'lens':23},
+    'child-headboard':{'position':(6.85,1.95,-4.60),'target':(7.05,1.48,-2.03),'lens':33},
+    'child-window-details':{'position':(5.8,1.95,-4.45),'target':(3.45,1.55,-2.00),'lens':27},
+    'child-wardrobe':{'position':(4.60,1.55,-2.95),'target':(4.60,1.52,-5.30),'lens':36},
+    'white-tile-bath':{'position':(3.30,1.95,-11.65),'target':(2.88,1.39,-13.72),'lens':30},
     'plan':{'position':(-1.5,80,-4.7),'target':(-1.5,0,-4.7),'ortho':56},
     'interior':{'position':(18,24,17),'target':(0,.4,-8.8),'lens':50},
     'rooms':{'position':(0,75,-8.8),'target':(0,0,-8.8),'ortho':19.5},
@@ -212,11 +223,14 @@ def save_provenance():
     # Checkpoint every finished image so a long render job can resume without
     # losing its completed views. Per-view hashes preserve their exact source.
     all_results=[prior[name] for name in views if name in prior]
-    (out/'provenance.json').write_text(json.dumps({'sourceHashes':source['sourceHashes'],'renderer':'Blender '+bpy.app.version_string+' / Cycles CPU','note':'Actual exported project geometry and procedural texture maps. Each render records its own source hashes. Lighting and tone mapping are an offline approximation of the interactive renderer.','renders':all_results},indent=2))
+    (out/'provenance.json').write_text(json.dumps({'sourceHashes':source['sourceHashes'],'assetHashes':source.get('assetHashes',{}),'renderer':'Blender '+bpy.app.version_string+' / Cycles CPU','note':'Actual exported project geometry and texture maps. Each render records its own source and image-asset hashes. Lighting and tone mapping are an offline approximation of the interactive renderer.','renders':all_results},indent=2))
 
 for name in args.views.split(','):
     name=name.strip();v=views[name]
     camera.location=xyz(v['position'])
+    if detail_fill is not None:
+        light_position=list(v['position']);light_position[1]+=.45
+        detail_fill.location=xyz(light_position);aim(detail_fill,xyz(v['target']))
     if name in ('plan','rooms'):
         camera.rotation_euler=(0,0,0);camera_data.type='ORTHO';camera_data.ortho_scale=v['ortho']
         scene.render.resolution_x=1100;scene.render.resolution_y=1100 if name=='rooms' else 1400
@@ -228,7 +242,7 @@ for name in args.views.split(','):
     webp=out/(name+'.webp')
     subprocess.run([python,'-c','from PIL import Image;import sys;Image.open(sys.argv[1]).save(sys.argv[2],"WEBP",quality=94,method=6)',str(png),str(webp)],check=True)
     item={'view':name,'path':str(webp),'seconds':round(time.time()-start,2),'bytes':webp.stat().st_size,
-          'sceneMode':source.get('sceneMode','exterior'),'includeLabels':source.get('includeLabels',False),'sourceHashes':source['sourceHashes']}
+          'sceneMode':source.get('sceneMode','exterior'),'includeLabels':source.get('includeLabels',False),'sourceHashes':source['sourceHashes'],'assetHashes':source.get('assetHashes',{})}
     prior[name]=item;save_provenance()
     results.append(item);print('PREVIEW_READY '+json.dumps(item),flush=True)
 print('PREVIEWS_COMPLETE '+json.dumps(results),flush=True)
