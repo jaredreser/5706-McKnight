@@ -2,13 +2,23 @@
 
 A browser walkthrough reconstructing Jared Reser's childhood home in **1982 and 1986**.
 
-## Latest: complete TV-room corner and more open floor
+## Latest: photographed baby furnishings for 1982
+
+Three additional family photographs guide the **dark wooden changing dresser and pale changing pad**, **pink-lid powder container**, **hanging mobile**, **white wicker bassinet** and **cream baby walker**. These additions appear only in **1982**. The mobile's enlarged colored motifs make its photographed shapes easier to see in the walkthrough. Their exact sizes and hidden construction remain reconstruction estimates.
+
+The changing dresser occupies the west side of the child's room. A pale side cabinet supports the existing blue soldier lamp in the baby-era arrangement, and the yellow drummer lamp moves to the existing north drawers. The later west shelf remains exclusive to 1986. The bassinet sits near the crib beneath the street-facing window, an inferred position because its photograph does not establish the room. The walker stands at the northeast edge of the television room, with the photographed wood paneling supporting that room assignment. Its precise placement is also inferred. Returning to **1986** restores the established bed, shelves, lamps and childhood belongings.
+
+The television includes **48 unique pictures**, shown for **five seconds each**, for a nominal **four-minute loop**. The three new baby prints have their surrounding album margins removed and their photographic rectangles straightened. The earlier 45 prepared pictures, their source records and every original upload remain unchanged.
+
+[1982 nursery](dist/previews/child-nursery-1982-v26.webp) · [Changing table and mobile](dist/previews/changing-table-mobile-v26.webp) · [Wicker bassinet](dist/previews/wicker-bassinet-v26.webp) · [Baby walker](dist/previews/baby-walker-v26.webp) · [Changing-table evidence](docs/CHILD_CHANGING_TABLE.md) · [Bassinet and walker evidence](docs/BABY_PHOTO_PROPS.md) · [Year assignments](docs/ERAS.md)
+
+## Previous addition: complete TV-room corner and more open floor
 
 The two new family photographs add the **green padded chair with its zigzag afghan**, a **six-sided dark wood table and brass lamp**, and the **small telephone table with a cream corded phone and pale glass reading lamp**. The room now has the remembered couch and **three chairs**, with the two new side tables plus the existing snack table in front of the sofa. The photographed corner details appear in both years.
 
 The furniture follows a revised perimeter arrangement: the green-chair group occupies the west side, the east striped chair sits square to its wall, and the snack table moves toward the sofa. The sofa retains its plausible **2.08 × 0.86 m** footprint. The **3.89 × 4.55 m** room polygon remains unchanged; its interior dimensions and the new furniture sizes are reconstruction estimates, not historical measurements. The actual-model audit verifies a **2.46 × 1.85 m continuous clear-floor rectangle** and a hall-to-kitchen route for both the normal visitor and a **0.70 m clearance probe**. The central space also serves circulation.
 
-The television now includes **45 pictures**, shown for **five seconds each**, for a nominal **3:45 loop**. The two new prints are cropped to their photographic edges and straightened; all original uploads remain unchanged.
+That v25 update brought the television to **45 pictures**, shown for **five seconds each**, for its then-current **3:45 loop**. Its two new prints were cropped to their photographic edges and straightened, with all original uploads preserved. The current 48-picture sequence also includes the three baby photographs described above.
 
 [Complete TV room](dist/previews/tv-room-complete-v25.webp) · [Corner details](dist/previews/tv-corner-details-v25.webp) · [Cream telephone](dist/previews/tv-telephone-v25.webp) · [Open-floor view](dist/previews/tv-room-open-floor-v25.webp) · [Room scale and clearances](docs/ROOM_SCALE_REVIEW.md) · [Furniture dimensions](docs/TV_ROOM_FURNITURE.md) · [New corner evidence](docs/TV_ROOM_CORNER.md)
 
@@ -28,7 +38,7 @@ One continuous white-background image above the bedroom closet clothes brings **
 
 The scene fills a **1.82 × 0.435 m** white-backed display above a single shallow wooden tray. The earlier separate cards and intermediate shelf are removed. A **3640 × 870 PNG** supplies one stable **2184 × 522 runtime texture**; the photographic figures share one flat image surface. Original source files remain byte-for-byte intact. The wardrobe and comics remain accessible. In 1982 the tray and blank white backing remain visible. **Pretender Bumblebee dates to 1989** and is intentionally included in the requested remembered collection, rather than presented as a documented 1986 release.
 
-The toy-scene update preserved the then-current **43-picture television sequence**; the latest two TV-room photographs bring it to 45. Its four supplied toy-reference photographs retain their places in that sequence. Downloaded web references, isolated toy cutouts and the combined closet scene are excluded from the TV slideshow.
+The toy-scene update preserved the then-current **43-picture television sequence**. The two v25 TV-room photographs brought it to 45, and the three v26 baby photographs bring the current total to 48. Its four supplied toy-reference photographs retain their places in that sequence. Downloaded web references, isolated toy cutouts and the combined closet scene are excluded from the TV slideshow.
 
 [Combined closet toy scene](dist/previews/closet-toy-scene.webp) · [Doorway view](dist/previews/closet-toy-scene-walking.webp) · [Collection, sources and limitations](docs/CLOSET_TOYS.md)
 
@@ -40,7 +50,7 @@ Jared’s low wooden bedroom table stands on **four stacks of colored open-front
 
 Goldfish, animal-cracker and Nilla Wafers package lettering and graphics are refined using family photographs and older package references. Exact package editions are distinguished from period interpretations in [the packaging notes](docs/KITCHEN_SNACKS.md). The modern surroundings in the new object photos are not added to the period rooms.
 
-That update brought the television to 39 photographs. Four later toy references brought it to 43, followed by the two latest TV-room photographs for the current total of 45.
+That update brought the television to 39 photographs. Four later toy references brought it to 43, the two v25 TV-room photographs to 45, and the three v26 baby photographs to the current total of 48.
 
 [Cookie jar](dist/previews/kitchen-ceramic-cookie-jar.webp) · [Colored bin table supports](dist/previews/child-table-colored-bins.webp) · [Period snack packages](dist/previews/kitchen-period-snacks.webp) · [Cookie jar photo notes](docs/COOKIE_JAR.md) · [Bedroom construction](docs/CHILD_BEDROOM.md)
 
@@ -50,7 +60,7 @@ The backyard photograph, `IMG_0032.jpeg`, adds a green-and-cream woven folding l
 
 Jared identifies the photo's left glass-paneled door as the **kitchen door** and the farther-right screened door as the **utility door**. The kitchen opens through the west courtyard return, and the utility opens through the north wall of the projecting west wing. The old inferred driveway-facing utility aperture is closed. The family room retains its broad window. Washer and dryer remain at the west end of the utility room but now face north from the opposite partition, and the sewing table shifts 0.25 m east to keep the real entrance usable. The raised planter moves beneath the broad window to clear the kitchen landing.
 
-These shared architectural and garden details appear in both years. That update expanded the TV to 37 photographs. The later object and family-photo additions bring the current total to 45.
+These shared architectural and garden details appear in both years. That update expanded the TV to 37 photographs. The later object and family-photo additions bring the current total to 48.
 
 [Rear courtyard](dist/previews/rear-photo-courtyard.webp) · [Kitchen and utility doors](dist/previews/rear-photo-doors.webp) · [Roof fittings](dist/previews/rear-photo-roof.webp) · [Photo evidence and placement notes](docs/REAR_COURTYARD_PHOTO.md)
 
@@ -114,7 +124,8 @@ The year buttons beneath the address switch between **1982 · Baby** and **1986 
 
 | Detail | 1982 | 1986 |
 |---|---|---|
-| Childhood bedroom | Cream-and-wood crib with a flat yellow mattress | Yellow bed, quilt, bolster and headboard keepsakes |
+| Childhood bedroom | Cream-and-wood crib, changing dresser and mobile, pale lamp cabinet and wicker bassinet | Yellow bed, quilt, bolster, headboard keepsakes and west shelf |
+| Baby walker | At the television-room northeast edge | Removed |
 | Outdoor baby carriage and white spring horse | Present | Removed |
 | Mom’s green bicycle with yellow child carrier | On the garage apron | Removed |
 | Red child's bicycle | Removed | On the street |
@@ -123,13 +134,13 @@ The year buttons beneath the address switch between **1982 · Baby** and **1986 
 | Photographed childhood outfits and comics | Removed | In the closet and on the low table |
 | Front oak | 0.762 m / 2.5 ft high | 1.3716 m / 4.5 ft high |
 
-The crib substitution and baby-only outdoor objects follow Jared's instructions. The crib's precise appearance, the bicycle/clothing/comic era split, and gradual tree growth are working interpretations. Undated household furnishings remain shared between both years. The two soldier lamps have supported positions in both arrangements; the 1982 room does not leave keepsakes floating where the later headboard stood. [Year-by-year details](docs/ERAS.md).
+The crib substitution, baby-era furnishings and baby-only outdoor objects follow Jared's instructions. The crib's precise appearance, the new baby props' concealed structure and room placement, the bicycle/clothing/comic era split, and gradual tree growth are working interpretations. Undated household furnishings remain shared between both years. The two soldier lamps have supported positions in both arrangements; the 1982 room does not leave keepsakes floating where the later headboard stood. [Year-by-year details](docs/ERAS.md).
 
 The surrounding street now contains generic neighboring ranch houses, garages, narrow sidewalks, driveways, low hedges, curved street lamps and mature spreading oak trees, with an approximate eastern junction. House shapes and street character follow the supplied photographs; neighboring footprints, tree locations and historical appearances are approximate. They do not alter the measured home or its lot. [Neighborhood notes](docs/NEIGHBORHOOD.md).
 
 **Our home and property stay in full color. Off-property houses, trees and objects are grayscale, while all grass and street surfaces keep their color.** Neighbor-owned trees stay entirely gray even where branches extend over the property. Neighboring sidewalks and private driveways follow the grayscale treatment. The three family cars, child's red bicycle and yellow zip-wire handhold are explicit color exceptions, preserving their original colors anywhere in the scene. This treatment is applied after lighting and fog so warm light cannot tint the gray buildings. The interface and TV photographs retain their colors. [Color-rendering details](docs/PROPERTY_COLOR.md).
 
-Current model previews: [neighborhood and home](dist/previews/neighborhood-front.webp) · [looking west](dist/previews/street-west.webp) · [1982 bedroom](dist/previews/childhood-1982.webp) · [1986 bedroom](dist/previews/childhood-1986.webp).
+Model previews: [neighborhood and home](dist/previews/neighborhood-front.webp) · [looking west](dist/previews/street-west.webp) · [1982 nursery](dist/previews/child-nursery-1982-v26.webp) · [earlier 1982 bedroom](dist/previews/childhood-1982.webp) · [1986 bedroom](dist/previews/childhood-1986.webp).
 
 ## A house, yard, and family cars to explore
 
@@ -159,7 +170,7 @@ The kitchen follows the drawing's west-side sink and stove, east-side refrigerat
 
 The dining table and chairs, living coffee table and front buffet, child's table and storage, office L-shaped desk and shelves, and family bookcase follow the indicated furniture relationships. Beds occupy the master and child's rooms. The blue family couch faces a wood console television. Two striped wooden chairs occupy the north and east sides; the green chair and its two side tables occupy the west side. The small snack table remains in front of the sofa, with the central floor and hall route clear. The office includes a beige CRT and desktop CPU, keyboard, dot-matrix printer, and answering machine. A corner chair and comics add smaller details from the drawing. The child's drawer chest retains its earlier 0.72 m shift along its original wall to keep the bed and drawers accessible.
 
-Space or the touch action button switches the TV and computer on and off when nearby. The TV starts on with all 45 unique supplied pictures in a silent, five-second slideshow with a nominal 3:45 loop. The computer starts off and retains its generic green text display. Finishes without photographic evidence remain provisional. The models are original Three.js geometry with common metric scale and walking collision bounds.
+Space or the touch action button switches the TV and computer on and off when nearby. The TV starts on with all 48 unique supplied pictures in a silent, five-second slideshow with a nominal four-minute loop. The computer starts off and retains its generic green text display. Finishes without photographic evidence remain provisional. The models are original Three.js geometry with common metric scale and walking collision bounds.
 
 ### Childhood bedroom, closet and bath photographs
 
@@ -229,13 +240,13 @@ Warm oak paneling with vertical grooves and grain covers the television room's i
 
 ### Family-photo television slideshow
 
-The existing television starts on and displays all **45 unique pictures supplied for this house**, one at a time for **five seconds** before looping. The collection includes the two new green-chair and telephone photographs, the four toy pictures, the cookie-jar and colored-bin object references, the historical rear-courtyard photograph and both historical front-house views, the front-room curtains, TV-room rug/cabinet and wooden tandem-swing photographs, following the earlier backyard playset and child-table additions. The two earlier byte-identical reuploads do not repeat. The ordered sequence contains the supplied exterior/aerial views, layout sketches, backyard scenes, bedroom/bath scenes, TV-room photographs, front-room portrait and Mom’s bicycle photograph. A complete normally loaded loop takes **three minutes and forty-five seconds**.
+The existing television starts on and displays all **48 unique pictures supplied for this house**, one at a time for **five seconds** before looping. The collection includes the three new bassinet, changing-table/mobile and walker photographs, the two green-chair and telephone photographs, the four toy pictures, the cookie-jar and colored-bin object references, the historical rear-courtyard photograph and both historical front-house views, the front-room curtains, TV-room rug/cabinet and wooden tandem-swing photographs, following the earlier backyard playset and child-table additions. The two earlier byte-identical reuploads do not repeat. The ordered sequence contains the supplied exterior/aerial views, layout sketches, backyard scenes, bedroom/bath scenes, TV-room photographs, front-room portrait and Mom’s bicycle photograph. A complete normally loaded loop takes **four minutes**.
 
 The prepared photos appear only on the existing curved TV screen. Portrait and landscape images retain their proportions, with black margins that keep their corners inside the rounded tube. The small picture crops already used on the walls, books and fish pillow remain separate materials. There is no separate gallery or slideshow overlay.
 
 Space or touch **Interact** still switches the TV off and on. Turning it off pauses the current photo and its remaining display time; turning it back on resumes that position. Hiding the browser tab also pauses the slideshow. The next photo loads ahead of time, and a slow load retains the current picture until the next is ready. Each displayed picture receives its full five seconds.
 
-The first 43 photo copies retain their complete source framing. The two new prints have their surrounding desk/speaker margins removed and their photographic rectangles straightened. Every prepared image fits within a 960-pixel maximum edge. Together the 45 copies use **3,499,236 bytes**, with one reusable GPU canvas texture and a two-image decoded cache. The display is silent. [Asset inventory](docs/TV_PHOTO_SLIDESHOW_ASSETS.md) and [runtime behavior](docs/TV_PHOTO_SLIDESHOW.md) document the source coverage and implementation.
+The first 43 photo copies retain their complete source framing. Prints 44–48 have their surrounding album or desk/speaker margins removed and their photographic rectangles straightened. Every prepared image fits within a 960-pixel maximum edge. Together the 48 copies use **3,595,008 bytes**, with one reusable GPU canvas texture and a two-image decoded cache. The display is silent. [Asset inventory](docs/TV_PHOTO_SLIDESHOW_ASSETS.md) and [runtime behavior](docs/TV_PHOTO_SLIDESHOW.md) document the source coverage and implementation.
 
 The dedicated slideshow verification runs with `node scripts/verify_tv_slideshow.mjs` and covers ordered five-second playback, looping, pause/resume, slow and failed loads, full-image framing, texture reuse, cache limits and headless construction. The application checks exercise the existing power interaction and animation/visibility wiring.
 
@@ -308,6 +319,8 @@ node scripts/verify_neighborhood.mjs
 | `dist/js/property-color.js` | Final-output grayscale outside the property, with grass, streets, family cars and yellow grip exemptions |
 | `dist/js/era-controls.js` | Accessible 1982/1986 selector that retains the current view |
 | `dist/js/childhood-crib.js` | Inferred 1982 crib in the later bed's footprint |
+| `dist/js/childhood-changing-table.js` | Photo-based 1982 changing dresser, pad, powder container, mobile and pale lamp cabinet |
+| `dist/js/baby-photo-props.js` | Photo-based 1982 wicker bassinet and cream baby walker, with inferred room placements |
 | `dist/js/house.js` | House, connected roofs, porch, windows, doors, and garage |
 | `dist/js/garage-contents.js` | Workbench, saw, bicycles, tricycle, broom, rake, mop, and garage object collisions |
 | `dist/js/floorplan.js` | Editable room polygons, shared partitions, openings, and interpretation notes |
@@ -333,10 +346,10 @@ node scripts/verify_neighborhood.mjs
 | `dist/js/closet-toy-shelf.js` | Single photographic scene, white backing, lower tray, 17 member records and era visibility |
 | `dist/js/closet-toy-catalog.js` | Original reference metadata, 17 collection members and combined-scene dimensions |
 | `dist/js/closet-toy-assets.js` | One stable 2184 × 522 texture loaded from the combined scene |
-| `dist/js/tv-photo-catalog.js` | Ordered catalog of all 45 unique supplied reference photographs |
+| `dist/js/tv-photo-catalog.js` | Ordered catalog of all 48 unique supplied reference photographs |
 | `dist/js/tv-photo-slideshow.js` | Five-second TV playback, full-frame fitting, pause/resume, and bounded image loading |
 | `dist/js/mothers-bicycle.js` | Photo-based 1982 green bicycle and yellow molded child carrier |
-| `dist/assets/tv-slideshow/` | Compact full-frame photo copies and their source/output manifest |
+| `dist/assets/tv-slideshow/` | Compact prepared photo copies and their source/output and crop manifest |
 | `dist/assets/bedroom/airplane-needlepoint.webp` | Original-pixel crop containing the four unobstructed upper airplanes |
 | `dist/js/backyard-memories.js` | Pool, trees, fort, slide, swings, hammock, cable car, garden, patio furniture, and hoops |
 | `dist/js/photo-props.js` | Photo-based red child's bicycle, white spring horse and navy/cream baby carriage |
@@ -356,21 +369,23 @@ node scripts/verify_neighborhood.mjs
 | `docs/INTERIOR_LAYOUT.md` | Sketch interpretation, room dimensions, and review points |
 | `docs/INTERIOR_FURNISHINGS.md` | Furnishing placement inventory and inferred details |
 | `docs/CHILD_BEDROOM.md` | Bedroom, closet and bath photo evidence, dimensions, source handling and review views |
+| `docs/CHILD_CHANGING_TABLE.md` | 1982 dresser, mobile, powder container and lamp-cabinet photo evidence and support geometry |
+| `docs/BABY_PHOTO_PROPS.md` | Wicker bassinet and baby walker photo evidence, inferred positions, dimensions and era behavior |
 | `scripts/` | Geometry checks and reproducible model preview rendering |
 
-The scene geometry and most textures are authored for this reconstruction. The closet toy scene combines manually isolated toys on white while preserving every original reference file. `dist/assets/closet-toys/sources.json` retains the unchanged original-reference provenance and hashes. `dist/assets/closet-toys/unified-scene.json` records the combined image's provenance, with source cutouts and composition scripts in `assets/source/closet-toy-scene`. Original-pixel photo crops supply the airplane needlepoint, fish pillow and three childhood drawings. At Jared's request, compact prepared copies of all 45 unique supplied photographs are also included for display on the television only. Their source/output hashes and complete inventory are recorded in `dist/assets/tv-slideshow/manifest.json`. The combined toy scene and downloaded toy references do not enter that sequence. The airplane crop contains no reconstructed portion of the obscured lower panel. Two small printed comic-cover scans are included separately; their image sources, crop rectangles and hashes are recorded in `dist/assets/comics/sources.json`.
+The scene geometry and most textures are authored for this reconstruction. The closet toy scene combines manually isolated toys on white while preserving every original reference file. `dist/assets/closet-toys/sources.json` retains the unchanged original-reference provenance and hashes. `dist/assets/closet-toys/unified-scene.json` records the combined image's provenance, with source cutouts and composition scripts in `assets/source/closet-toy-scene`. Original-pixel photo crops supply the airplane needlepoint, fish pillow and three childhood drawings. At Jared's request, compact prepared copies of all 48 unique supplied photographs are also included for display on the television only. Their source/output hashes and complete inventory are recorded in `dist/assets/tv-slideshow/manifest.json`. The combined toy scene and downloaded toy references do not enter that sequence. The airplane crop contains no reconstructed portion of the obscured lower panel. Two small printed comic-cover scans are included separately; their image sources, crop rectangles and hashes are recorded in `dist/assets/comics/sources.json`.
 
 ## Verification
 
-The **34 geometry check groups pass**, covering property dimensions, room floors and doorways, corrected exterior openings, vehicles, furnishing bounds, power interaction, backyard placement, and visibility/collision agreement in both years. Its 5 cm navigation grid uses actual collision boxes and a 22 cm avatar radius to check **17 rooms, closets and halls** and the active solid interior furnishings. Passage widths include partition thickness. The v25 era suite passes **10 groups**, reporting **139 built interior records and 61 stable furnishing colliders**. The focused actual-model TV-room audit passes **13 groups** in both years, checking the three chairs, three tables, open floor, support-relative accessory positions and both 0.44 m and 0.70 m hall-to-kitchen clearance probes. The focused comparison uses the preserved [v24 room baseline](docs/reference/tv-room-layout-v24.json); its command appears above.
+The v26 checks pass **34 geometry groups**, covering property dimensions, room floors and doorways, corrected exterior openings, vehicles, furnishing bounds, power interaction, backyard placement, and visibility/collision agreement in both years. Its 5 cm navigation grid uses actual collision boxes and a 22 cm avatar radius to check **17 rooms, closets and halls** and the active solid interior furnishings. Passage widths include partition thickness. The v26 era suite passes **10 groups**, reporting **148 built interior records and 65 stable furnishing colliders**. In 1982, 121 interior records and 62 furnishing colliders are active; in 1986, 137 records and 60 colliders are active. Both years reach all 17 rooms, closets and halls. The actual-model TV-room audit passes **13 groups** in both years, checking the three chairs, three tables, open floor, support-relative accessory positions and both 0.44 m and 0.70 m hall-to-kitchen clearance probes. The focused comparison uses the preserved [v24 room baseline](docs/reference/tv-room-layout-v24.json); its command appears above.
 
-The 17 deterministic driving checks cover all three cars, steering and braking, collision, safe entry/exit, world bounds, and the actual driveway and garage approaches. Eight input checks cover turning, keyboard aliases, tap/hold boost, touch release and one Space action per press. The **35 application integration groups** run for both desktop and touch inputs using the actual application logic with minimal DOM and renderer mocks. They cover both year buttons, immediate keyboard focus after any year selection, era-specific objects and collisions, safe recovery when an appearing object overlaps the player or a car, view and position retention, active-year room drawings, color-boundary behavior, and preserved television power and slideshow timing. They also exercise the two toy cars through the actual app update loop, Space and touch activation, held-key protection, page-visibility pause, and suppression of the racing prompt in 1982. Four additional racing-set checks cover tabletop support, comic clearance, real raised-track surfaces, bridge clearance and stable moving resources. These checks do not establish browser layout or GPU rendering.
+The 17 deterministic driving checks cover all three cars, steering and braking, collision, safe entry/exit, world bounds, and the actual driveway and garage approaches. Eight input checks cover turning, keyboard aliases, tap/hold boost, touch release and one Space action per press. The v26 checks pass **35 application integration groups** for each of desktop and touch inputs using the actual application logic with minimal DOM and renderer mocks. They cover both year buttons, immediate keyboard focus after any year selection, era-specific objects and collisions, safe recovery when an appearing object overlaps the player or a car, view and position retention, active-year room drawings, color-boundary behavior, and preserved television power and slideshow timing. They also exercise the two toy cars through the actual app update loop, Space and touch activation, held-key protection, page-visibility pause, and suppression of the racing prompt in 1982. Four additional racing-set checks cover tabletop support, comic clearance, real raised-track surfaces, bridge clearance and stable moving resources. These checks do not establish browser layout or GPU rendering.
 
-The separate era suite covers stable mesh/material resources, supported crib and lamp geometry, year-specific props and collider state. Property-color checks cover the inclusive lot boundary, fully gray neighbor trees, grass/road exemptions, texture retention, and the shader's final-output placement. Neighborhood checks cover all 19 driveway ramps, both original curb openings, clear roads and the cable-support tree, and exact front-oak dimensions in both years. The surrounding block contains 19 generic houses, 25 total house/garage assemblies and 27 mature trees in 12 draw meshes.
+The separate era suite covers stable mesh/material resources, supported crib and lamp geometry, year-specific props and collider state. Focused baby-furnishing checks verify the changing dresser and pale cabinet supports, the suspended mobile below the ceiling, the bassinet and walker bounds, and their exclusive 1982 visibility. The full collision-grid and application checks retain clear bedroom and TV-room routes in both years. Property-color checks cover the inclusive lot boundary, fully gray neighbor trees, grass/road exemptions, texture retention, and the shader's final-output placement. Neighborhood checks cover all 19 driveway ramps, both original curb openings, clear roads and the cable-support tree, and exact front-oak dimensions in both years. The surrounding block contains 19 generic houses, 25 total house/garage assemblies and 27 mature trees in 12 draw meshes.
 
 Model renders provide visual checks of the same scene geometry, with exact source and image hashes recorded per view. The available cloud preview environment reports `GL_VENDOR = Disabled` and `GL_RENDERER = Disabled`, so live WebGL rendering and mobile GPU performance remain unverified there. The v14 controls were checked in a native browser at desktop size and in 390 px and 320 px portrait and 667 px landscape frames using the live HTML/CSS over a static scene background. Native year-button clicks updated the year label and selected state. Both furnished room drawings are also available without WebGL. Offline previews approximate interactive lighting and reproduce selective monochrome with a per-material property mask.
 
-The v13 photo player was additionally exercised in Chrome with native image loading and its real canvas texture: consecutive photos loaded in order, the five-second timer advanced, and pause/resume preserved the current photo and remaining time. The dedicated 12-check slideshow suite exercises the complete catalog, now 45 photos, slow and failed loads, real portrait/landscape canvas pixels, and the two-image cache limit. A temporary playback-check page was removed before publication.
+The v13 photo player was additionally exercised in Chrome with native image loading and its real canvas texture: consecutive photos loaded in order, the five-second timer advanced, and pause/resume preserved the current photo and remaining time. The dedicated 12-check slideshow suite exercises the complete catalog, now 48 photos, slow and failed loads, real portrait/landscape canvas pixels, and the two-image cache limit. A temporary playback-check page was removed before publication.
 
 Regenerate the room drawing with `node scripts/create_floorplan.mjs`. Generate the two furnished drawings with `node scripts/create_furnishing_plan.mjs --year 1986 --diagrams-only` and the same command with `--year 1982`. To render the actual interior offline, run `node scripts/export_preview_scene.mjs --interior --year 1986 --output /tmp/mcknight-interior-preview/scene.json`, then the Blender script with `--views interior,rooms`. Childhood bedroom review uses `--room-photos --year 1982` with the `childhood-1982` view, or the equivalent 1986 pair. Exterior exports use `--year 1986` and views `neighborhood-front,street-west,street-east`. Vehicle close-ups use `--vehicles-only` and views `mustang-detail,mustang-rear,volvo-detail,volvo-rear,jeep-detail,jeep-rear`. These previews use the project's authored mesh data.
 
@@ -403,7 +418,7 @@ blender -b --python scripts/render_previews.py -- --scene /tmp/mcknight-tv-room/
 
 The TV-room export includes the actual house, partitions and interior furnishings, with roofs and ceilings hidden for inspection. Street, vehicle and garden geometry is omitted from this interior review export. The interactive scene retains those elements.
 
-To reproduce the slideshow review, use `--tv-photo-index 23` when exporting the TV room, then render `--views television-slideshow,family-seating`. The zero-based index selects the family-at-the-table photograph and freezes that exact image for the offline render. Each new view records the selected slide and the hashes of all 45 photo assets.
+To reproduce the slideshow review, use `--tv-photo-index 23` when exporting the TV room, then render `--views television-slideshow,family-seating`. The zero-based index selects the family-at-the-table photograph and freezes that exact image for the offline render. Each new view records the selected slide and the hashes of all 48 photo assets.
 
 ### Closet toy review
 

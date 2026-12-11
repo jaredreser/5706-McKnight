@@ -174,7 +174,7 @@ export function buildTablesStorage(THREE,site,plan){
 
   // The low photographed play table and rocking chair are built in childhood-bedroom.js.
   cabinet({id:'child-drawers',name:'Child’s drawer chest',roomId:'child',x:5.98,z:-4.45,width:1.40,depth:.46,height:.82,notes:'Drawer chest stays beneath the paired closets; shifted 0.72 m west to keep drawers approachable beside the east-wall bed.'},{drawers:3,mat:oak,drawerOnly:true});
-  bookshelf({id:'child-shelf',name:'Child’s low shelf',roomId:'child',x:2.65,z:-2.92,width:1.35,depth:.30,height:1.08,yaw:Math.PI/2},{mat:oak,levels:3});
+  bookshelf({id:'child-shelf',name:'Child’s low shelf',roomId:'child',x:2.65,z:-2.92,width:1.35,depth:.30,height:1.08,yaw:Math.PI/2,eras:[1986],notes:'The later-childhood west shelf remains in 1986. The photographed changing dresser occupies this west-wall area in 1982.'},{mat:oak,levels:3});
 
   // Two touching desk segments form the L without reserving the empty inside
   // of the L as a solid collision box. Closet access stays clear to the east.

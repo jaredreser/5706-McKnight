@@ -12,6 +12,7 @@ Jared explicitly identifies his seated position in `IMG_9956.jpeg` as facing nor
 | `IMG_9955.jpeg` | Red yarn-haired rag doll; large orange and black tiger with white muzzle; yellow printed-cloth animal with drooping ears and gathered clothing; small brown plush toy |
 | `IMG_9948.jpeg` | Blue-uniform toy-soldier lamp, red cap and white hat band, black boots, round dark base and pleated yellow shade |
 | `IMG_9962.jpeg` | The yellow mattress and shelving relationship, with small objects supported by actual furniture |
+| `IMG_0043.jpeg` | In 1982, the blue soldier lamp stands on a small pale cabinet beside the changing dresser |
 
 The yellow cloth animal's exact species and the small brown plush toy's full appearance are not established by the photographs. Their unseen surfaces are restrained interpretations. The keepsakes use authored model textures. Full-frame family photographs appear separately on the television through its slideshow.
 
@@ -32,7 +33,9 @@ All heights below are relative to the child's room floor, which is at world Y = 
 | --- | --- |
 | South headboard upper shelf | Y = 1.13 m. Yellow lamp at X = 7.51 m; boats, case and cat distributed toward smaller X |
 | South headboard lower shelf | Y = 0.73 m. Globe toy, books, owl and radio occupy the space below the upper shelf |
-| Existing west low shelf | Y = 1.08 m. Blue soldier lamp at X = 2.65 m, Z = -2.92 m. Its placement is inferred because the close photograph does not establish its room coordinate |
+| Existing west low shelf, 1986 only | Y = 1.08 m. Blue soldier lamp at X = 2.65 m, Z = -2.92 m. Its placement is inferred because the close photograph does not establish its room coordinate |
+| Pale cabinet beside changing dresser, 1982 only | Y = 0.82 m. Blue soldier lamp near X = 2.68 m, Z = -3.91 m, facing east. This cabinet and its relationship to the changing dresser follow IMG_0043; exact dimensions remain estimated |
+| Northern drawer chest, 1982 only | Y = 0.82 m. Yellow drummer lamp near X = 5.98 m, Z = -4.45 m. This position is inferred to retain the second lamp on an existing support |
 | Yellow mattress | Y = 0.60 m. Tiger and rag doll sit along the east bed edge, facing west into the room |
 | Folded quilt | Y = 0.66 m. Yellow cloth animal sits at the east side of the bed foot, facing west |
 | Bedroom carpet | Y = 0.006 m. Small brown plush sits beyond the bed foot against the east wall, facing west, with its back 0.08 m from the wall |
@@ -41,7 +44,7 @@ The three larger plush toys remain fully supported by the mattress or quilt, wit
 
 ### Version 10 placement refinement
 
-Both soldier lamps are uniformly scaled to **82% of their previous dimensions**, an 18% reduction, about their supported bases. Their shelf coordinates and base support heights remain unchanged. Their measured height is now approximately 0.576 m, and the widest shade span is approximately 0.248 m. The shade pleats, soldier details, drumsticks, and cords scale together.
+Both soldier lamps are uniformly scaled to **82% of their previous dimensions**, an 18% reduction, about their supported bases. Their 1986 shelf coordinates and base support heights remain unchanged. Their measured height is now approximately 0.576 m, and the widest shade span is approximately 0.248 m. The shade pleats, soldier details, drumsticks, and cords scale together. Version 26 gives the 1982 lamps separate supported placements described above.
 
 The following bounds describe the visible transformed toy geometry, not the earlier nominal footprints. Heights are above each object's support surface. Coordinates are in metres; displayed bounds are rounded to three decimal places.
 
@@ -56,6 +59,6 @@ The toy bounds are separated from one another. The tiger stops before the pillow
 
 ## Integration
 
-`buildChildhoodKeepsakes(THREE, site, plan, anchors)` returns the standard furnishing group, item records, collider array, and notes. `anchors.headboard`, `anchors.bed`, and `anchors.westShelf` are accepted from the bedroom builder. Per-item geometry bounds and photographs are recorded before material batching.
+`buildChildhoodKeepsakes(THREE, site, plan, anchors)` returns the standard furnishing group, item records, collider array, and notes. `anchors.headboard`, `anchors.bed`, and `anchors.westShelf` are accepted from the bedroom builder. Version 26 also accepts `anchors.nursery.lampStand` from the changing-table builder. Per-item geometry bounds and photographs are recorded before material batching.
 
-For the two resized lamps and four reoriented plush toys, `fitSupportedItem` measures transformed vertices after scaling and rotation, aligns the lowest vertex with the intended support surface, and records the matching center, oriented width/depth, footprint, height, and geometry bounds. `uniformScale`, `facingDirection`, `support`, `supportId`, `supportSurfaceY`, and `placementOrigin` preserve the placement rationale. Other keepsakes retain their previous positions and geometry. The module still contains 14 item records, 25 material batches, 61,200 triangles, and zero additional colliders.
+For the resized lamps and four reoriented plush toys, `fitSupportedItem` measures transformed vertices after scaling and rotation, aligns the lowest vertex with the intended support surface, and records the matching center, oriented width/depth, footprint, height, and geometry bounds. `uniformScale`, `facingDirection`, `support`, `supportId`, `supportSurfaceY`, and `placementOrigin` preserve the placement rationale. Other keepsakes retain their previous positions and geometry. Lamp details add no additional colliders; their supporting furniture supplies the walking obstacles.

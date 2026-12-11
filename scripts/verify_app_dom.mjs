@@ -146,7 +146,7 @@ try{
   assert(tvProbe.controller&&model.tvSlideshow,'The app creates and exposes its real slideshow controller');
   assert.equal(await tvProbe.controller.ready,true,'The actual app supplies a nonempty photo catalog');
   for(let i=0;i<16;i++)await Promise.resolve();
-  assert.equal(model.tvSlideshow.getState().total,45,'All 45 unique photos reach the actual app controller');
+  assert.equal(model.tvSlideshow.getState().total,48,'All 48 unique photos reach the actual app controller');
   assert.equal(model.furnishings.interactives.length,3,'TV, computer and toy racing set retain independent interactions');
   const television=model.furnishings.interactives.find(target=>target.id==='family-tv-power');
   const computer=model.furnishings.interactives.find(target=>target.id==='office-computer-power');
@@ -203,9 +203,9 @@ try{
   }
   function assertEraItems(year){
     assertYearUI(year);assert.equal(model.furnishings.getEra(),year);assert.equal(model.photoProps.getEra(),year);assert.equal(Number(model.grounds.getEra()),year);
-    for(const id of ['child-crib-1982','child-yellow-drummer-lamp-1982'])assertItemEra(model.furnishings,id,year===1982);
-    for(const id of ['child-bed','child-patchwork-quilt','child-headboard-shelves','child-yellow-drummer-lamp','child-reser-shirt','child-red-striped-polo','child-taekwondo-uniform','child-comic-stack','child-table-comic','child-slot-car-racing-set','child-racing-controller','child-racing-controller-cord','child-cream-upright-toy'])assertItemEra(model.furnishings,id,year===1986);
-    for(const id of ['child-blue-soldier-lamp','child-small-brown-plush','hall-bath-orange-cup','hall-bath-turquoise-container'])assertItemEra(model.furnishings,id,true);
+    for(const id of ['child-crib-1982','child-yellow-drummer-lamp-1982','child-blue-soldier-lamp-1982','child-changing-dresser-1982','child-changing-top-cloth-1982','child-changing-pad-1982','child-baby-powder-1982','child-nursery-lamp-stand-1982','child-rainbow-mobile-1982','baby-woven-bassinet-1982','baby-walker-1982'])assertItemEra(model.furnishings,id,year===1982);
+    for(const id of ['child-bed','child-patchwork-quilt','child-headboard-shelves','child-yellow-drummer-lamp','child-shelf','child-blue-soldier-lamp','child-reser-shirt','child-red-striped-polo','child-taekwondo-uniform','child-comic-stack','child-table-comic','child-slot-car-racing-set','child-racing-controller','child-racing-controller-cord','child-cream-upright-toy'])assertItemEra(model.furnishings,id,year===1986);
+    for(const id of ['child-small-brown-plush','hall-bath-orange-cup','hall-bath-turquoise-container'])assertItemEra(model.furnishings,id,true);
     for(const id of ['photo-baby-carriage','photo-spring-horse','photo-mothers-bicycle'])assertItemEra(model.photoProps,id,year===1982);
     assertItemEra(model.photoProps,'photo-red-bicycle',year===1986);
     assert(model.furnishings.getRoomSummary('child').includes(year===1982?'crib':'bed'),'Room description follows the visible bed/crib era');
@@ -595,7 +595,7 @@ try{
     'grass/road and family-car color exceptions, world-masked paving, and grayscale neighboring trees',
     'TV on and computer off at startup',
     'racing set reachable with Space and touch, real car movement, repeat protection, hidden-page pause and 1982 suppression',
-    '45-photo slideshow on the TV screen only',
+    '48-photo slideshow on the TV screen only',
     'slideshow updates from the actual app RAF',
     'hidden-page pause and visible-page resume respect TV power',
     'year switching preserves an off TV and its paused slideshow',

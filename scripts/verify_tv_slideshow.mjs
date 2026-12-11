@@ -77,9 +77,9 @@ function harness(options={}){
 }
 async function ready(h){assert.equal(await settled(h.controller.ready,'First photo did not settle'),true);await flush();return h.state();}
 
-await check('45 unique photo entries, documented print crops and duplicate reuploads match their on-disk hashes and provenance',async()=>{
+await check('48 unique photo entries, documented print crops and duplicate reuploads match their on-disk hashes and provenance',async()=>{
   const manifest=JSON.parse(await fs.readFile(path.join(root,'dist/assets/tv-slideshow/manifest.json'),'utf8'));
-  assert.equal(tvPhotoSlides.length,45);assert.equal(manifest.slides.length,tvPhotoSlides.length);
+  assert.equal(tvPhotoSlides.length,48);assert.equal(manifest.slides.length,tvPhotoSlides.length);
   assert.equal(manifest.slideCount,tvPhotoSlides.length);assert.equal(manifest.secondsPerSlide,5);assert.equal(manifest.loopDurationSeconds,tvPhotoSlides.length*5);
   assert.equal(new Set(tvPhotoSlides.map(slide=>slide.id)).size,tvPhotoSlides.length);
   assert.equal(new Set(tvPhotoSlides.map(slide=>slide.url)).size,tvPhotoSlides.length);
@@ -99,11 +99,12 @@ await check('45 unique photo entries, documented print crops and duplicate reupl
     ['childhood-toy-collection','IMG_0034.jpeg'],['rancor-toy','IMG_0038.jpeg'],
     ['wicket-toy','IMG_0037.jpeg'],['tie-pilot-toy','IMG_0039.png'],
     ['tv-room-green-chair-family','IMG_0040.jpeg'],['tv-room-chair-telephone','IMG_0041.jpeg'],
+    ['baby-wicker-bassinet','IMG_0042.jpeg'],['baby-changing-table-mobile','IMG_0043.jpeg'],['baby-super-coupe-walker','IMG_0044.jpeg'],
   ])assert(tvPhotoSlides.some(slide=>slide.id===id&&slide.sourceFilename===sourceFilename));
-  const croppedSources=['IMG_0040.jpeg','IMG_0041.jpeg'];
+  const croppedSources=['IMG_0040.jpeg','IMG_0041.jpeg','IMG_0042.jpeg','IMG_0043.jpeg','IMG_0044.jpeg'];
   assert.deepEqual(manifest.settings.croppedSources,croppedSources);
   assert.equal(manifest.settings.sourceOriginalsModified,false);
-  assert.deepEqual(manifest.slides.filter(slide=>slide.sourceTreatment).map(slide=>slide.sourceFilename),croppedSources,'Only the two new prints are cropped');
+  assert.deepEqual(manifest.slides.filter(slide=>slide.sourceTreatment).map(slide=>slide.sourceFilename),croppedSources,'Only the five explicitly documented prints are cropped');
   for(const alias of manifest.duplicates){
     const original=manifest.slides.find(slide=>slide.sourceFilename===alias.duplicateOf);
     assert(original);assert.equal(alias.sourceSha256,original.sourceSha256,'An omitted reupload is an exact copy of a displayed photo');

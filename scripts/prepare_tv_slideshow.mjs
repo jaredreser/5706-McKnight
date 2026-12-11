@@ -27,13 +27,16 @@ catch{canvas=require(path.join(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES||'
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const maxEdge=960,quality=86;
 
-// Jared authorized manual border cropping. Only these two newly supplied
-// prints are rectified; the first 43 image files and records remain unchanged.
+// Jared authorized manual border cropping. Only these explicitly listed
+// prints are rectified. Append mode preserves every previously recorded asset.
 // Points are observed source-pixel print corners, inset a few pixels to exclude
 // the surrounding desk/speaker. The 3:2 print aspect is a visual estimate.
 const photoCrops=new Map([
   ['IMG_0040.jpeg',[[13,137],[1458,155],[1318,984],[140,999]]],
   ['IMG_0041.jpeg',[[40,187],[1511,134],[1433,1032],[150,1098]]],
+  ['IMG_0042.jpeg',[[42,137],[1484,112],[1436,991],[155,1067]]],
+  ['IMG_0043.jpeg',[[2,177],[1486,160],[1431,1079],[75,1149]]],
+  ['IMG_0044.jpeg',[[2,139],[1432,146],[1339,1016],[93,1036]]],
 ]);
 const rectifyPhotoPython=String.raw`
 import io,json,sys
@@ -136,10 +139,13 @@ const sourcePlan=[
   ['tie-pilot-toy','IMG_0039.png','object-reference','Reference photograph of the Imperial TIE Fighter Pilot toy'],
   ['tv-room-green-chair-family','IMG_0040.jpeg','tv-room','Family in the green chair beside the TV-room end table'],
   ['tv-room-chair-telephone','IMG_0041.jpeg','tv-room','Family in the green chair beside the telephone and globe lamp'],
+  ['baby-wicker-bassinet','IMG_0042.jpeg','baby-memories','Baby in the white wicker bassinet with a colorful liner'],
+  ['baby-changing-table-mobile','IMG_0043.jpeg','baby-memories','Baby on the changing table below the hanging mobile'],
+  ['baby-super-coupe-walker','IMG_0044.jpeg','baby-memories','Baby in the white Super Coupe walker'],
 ];
 
 const duplicateAliases=new Map([['IMG_9949(1).jpeg','IMG_9949.jpeg'],['IMG_9959(1).jpeg','IMG_9959.jpeg']]);
-assert.equal(sourcePlan.length,45,'Expected all 45 unique supplied photographs.');
+assert.equal(sourcePlan.length,48,'Expected all 48 unique supplied photographs.');
 assert.equal(new Set(sourcePlan.map(item=>item[0])).size,sourcePlan.length,'Slide IDs must be unique.');
 assert.equal(new Set(sourcePlan.map(item=>item[1])).size,sourcePlan.length,'Source filenames must appear once.');
 const found=(await fs.readdir(sourceDirectory)).filter(name=>/\.(?:jpe?g|png|webp)$/i.test(name)).sort();
@@ -212,7 +218,7 @@ const manifest={version:1,slideCount:slides.length,secondsPerSlide:5,loopDuratio
   settings:{format:'image/webp',maxEdge,quality,resize:'Complete source frame fitted to the maximum edge unless sourceTreatment records an authorized print-boundary crop and perspective correction.',
     colorTreatment:'Original image colors retained through normal image decoding and WebP encoding; no color enhancements or creative edits.',
     cropping:true,perspectiveCorrection:true,albumFramesPreserved:false,sourceOriginalsModified:false,
-    croppedSources:[...photoCrops.keys()],retainedFrames:'The first 43 slides retain their complete existing frames and encoded bytes. Only IMG_0040.jpeg and IMG_0041.jpeg have the surrounding display margins removed.'},
+    croppedSources:[...photoCrops.keys()],retainedFrames:'The first 45 slides retain their existing frames, encoded bytes and per-slide records. The first 43 preserve full source frames; IMG_0040.jpeg and IMG_0041.jpeg retain their earlier print crops. Only the three new IMG_0042.jpeg, IMG_0043.jpeg and IMG_0044.jpeg prints are prepared in this extension.'},
   display:'Existing in-scene television only; slideshow timing and framing are handled by the television runtime.',
   duplicates,uniqueSourceHashes:sourceHashes.size,sourceTotalBytes:slides.reduce((sum,slide)=>sum+slide.sourceBytes,0),
   outputTotalBytes:slides.reduce((sum,slide)=>sum+slide.bytes,0),slides};

@@ -73,9 +73,9 @@ check('playset alternates toddler and horse seats without hidden collision or ex
 const tvTexture=new THREE.Texture(),powerCalls=[];
 const furnishings=buildFurnishings(THREE,site,floorPlan,{tvSlideshow:{texture:tvTexture},onTVPowerChange:on=>powerCalls.push(on)});
 const props=buildPhotoProps(THREE,site);
-const laterIds=['child-bed','child-patchwork-quilt','child-headboard-shelves','child-yellow-drummer-lamp','child-stuffed-tiger','child-red-yarn-rag-doll','child-yellow-cloth-animal','child-reser-shirt','child-red-striped-polo','child-taekwondo-uniform','child-comic-stack','child-table-comic','child-slot-car-racing-set','child-racing-controller','child-racing-controller-cord','child-cream-upright-toy'];
-const babyIds=['child-crib-1982','child-yellow-drummer-lamp-1982'];
-const sharedIds=['family-green-padded-chair','family-corner-hex-table','family-telephone-table','family-corner-brass-urn-lamp','child-shelf','child-photo-carpet','child-blue-soldier-lamp','child-small-brown-plush','child-table','hall-bath-orange-cup','hall-bath-turquoise-container','family-sofa-panda','family-table-white-bowl','kitchen-counter-stool-west','kitchen-counter-stool-east','kitchen-counter-brown-crock','kitchen-counter-small-lidded-jar','kitchen-counter-dark-lidded-dish'];
+const laterIds=['child-bed','child-patchwork-quilt','child-headboard-shelves','child-yellow-drummer-lamp','child-shelf','child-blue-soldier-lamp','child-stuffed-tiger','child-red-yarn-rag-doll','child-yellow-cloth-animal','child-reser-shirt','child-red-striped-polo','child-taekwondo-uniform','child-comic-stack','child-table-comic','child-slot-car-racing-set','child-racing-controller','child-racing-controller-cord','child-cream-upright-toy'];
+const babyIds=['child-crib-1982','child-yellow-drummer-lamp-1982','child-blue-soldier-lamp-1982','child-changing-dresser-1982','child-changing-top-cloth-1982','child-changing-pad-1982','child-baby-powder-1982','child-nursery-lamp-stand-1982','child-rainbow-mobile-1982','baby-woven-bassinet-1982','baby-walker-1982'];
+const sharedIds=['family-green-padded-chair','family-corner-hex-table','family-telephone-table','family-corner-brass-urn-lamp','child-photo-carpet','child-small-brown-plush','child-table','hall-bath-orange-cup','hall-bath-turquoise-container','family-sofa-panda','family-table-white-bowl','kitchen-counter-stool-west','kitchen-counter-stool-east','kitchen-counter-brown-crock','kitchen-counter-small-lidded-jar','kitchen-counter-dark-lidded-dish'];
 
 check('1986 defaults and 1982 substitutions show exactly the intended sleeping furniture and outfits',()=>{
   assert.equal(furnishings.getEra(),1986);assert.equal(props.getEra(),1986);
@@ -106,14 +106,15 @@ check('crib remains inside the existing bed footprint with a flat low mattress a
   assert(!horizontalOverlap(a,footprintBounds(item(furnishings,'child-small-brown-plush'))));
 });
 
-check('both 1982 lamps have non-overlapping footprints supported by the existing west shelf',()=>{
-  const shelf=item(furnishings,'child-shelf'),support=footprintBounds(shelf),lamps=['child-blue-soldier-lamp','child-yellow-drummer-lamp-1982'].map(id=>item(furnishings,id));
-  for(const lamp of lamps){
-    const bounds=footprintBounds(lamp);assert.equal(lamp.supportId,shelf.id);
+check('1982 lamps rest on the photographed pale cabinet and the northern drawer chest',()=>{
+  const lamps=[];
+  for(const [lampId,supportId] of [['child-blue-soldier-lamp-1982','child-nursery-lamp-stand-1982'],['child-yellow-drummer-lamp-1982','child-drawers']]){
+    const lamp=item(furnishings,lampId),shelf=item(furnishings,supportId),support=footprintBounds(shelf),bounds=footprintBounds(lamp);lamps.push(lamp);
+    assert.equal(lamp.supportId,shelf.id);
     assert(bounds.minX>=support.minX&&bounds.maxX<=support.maxX&&bounds.minZ>=support.minZ&&bounds.maxZ<=support.maxZ);
     close(lamp.geometryBounds.min[1],floorPlan.floorY+shelf.height);
     close(lamp.uniformScale,.82);
-    assert(lamp.eras.includes(1982));
+    assert.deepEqual(lamp.eras,[1982]);assert(shelf.eras.includes(1982));
   }
   assert(!horizontalOverlap(...lamps.map(footprintBounds)));
 });

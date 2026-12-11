@@ -5,6 +5,8 @@ import {buildRememberedInterior} from './remembered-interior.js';
 import {buildChildhoodBedroom} from './childhood-bedroom.js';
 import {buildBedroomRacingSet} from './bedroom-racing-set.js';
 import {buildChildhoodCrib} from './childhood-crib.js';
+import {buildChildhoodChangingTable} from './childhood-changing-table.js';
+import {buildBabyPhotoProps} from './baby-photo-props.js';
 import {buildChildhoodKeepsakes} from './childhood-keepsakes.js';
 import {buildChildhoodWardrobe} from './childhood-wardrobe.js';
 import {buildClosetToyShelf} from './closet-toy-shelf.js';
@@ -32,7 +34,8 @@ export const furnishingRoomSummaries={
 
 export const furnishingEraRoomSummaries={
   1982:{
-    child:'Cream and wood baby crib with a flat yellow mattress, soldier lamps on the west shelf, curled rocking chair, low wooden table supported by four red/yellow/blue bin stacks, red curtains and airplane needlepoint.',
+    child:'Cream and wood crib, white woven bassinet, dark changing dresser on the west wall with a pale pad and pink-lidded powder tub, hanging rainbow mobile, blue soldier lamp on a pale side cabinet, yellow drummer lamp on the drawer chest, rocking chair, low wooden table on colored bins, red curtains and airplane needlepoint.',
+    family:`${furnishingRoomSummaries.family} A cream wheeled baby walker with a red seat is parked beside the television in 1982.`,
     'child-closet':'Closet rail, drawer storage, low wooden shelf, and an empty upper display shelf with a white backing.',
   },
   1986:{child:furnishingRoomSummaries.child,'child-closet':furnishingRoomSummaries['child-closet']},
@@ -40,7 +43,9 @@ export const furnishingEraRoomSummaries={
 
 export function buildFurnishings(THREE,site,plan,assets={}){
   const bedroom=buildChildhoodBedroom(THREE,site,plan,{airplaneAspect:airplaneArtwork.width/airplaneArtwork.height,...assets});
-  const parts=[buildBathrooms(THREE,site,plan),buildKitchenUtility(THREE,site,plan),buildTablesStorage(THREE,site,plan),buildRememberedInterior(THREE,site,plan,{...assets,childTableHeight:bedroom.anchors.table.topY}),bedroom,buildBedroomRacingSet(THREE,site,plan,bedroom.anchors),buildChildhoodCrib(THREE,site,plan,bedroom.anchors),buildChildhoodKeepsakes(THREE,site,plan,bedroom.anchors),buildChildhoodWardrobe(THREE,site,plan),buildClosetToyShelf(THREE,site,plan,assets),buildTVRoomFurniture(THREE,site,plan,assets),buildTVRoomCorner(THREE,site,plan,{layout:tvRoomLayout.corner}),buildTVRoomShell(THREE,site,plan,assets),buildFrontRoomCurtains(THREE,site,plan)];
+  const nursery=buildChildhoodChangingTable(THREE,site,plan);
+  const babyProps=buildBabyPhotoProps(THREE,site,plan);
+  const parts=[buildBathrooms(THREE,site,plan),buildKitchenUtility(THREE,site,plan),buildTablesStorage(THREE,site,plan),buildRememberedInterior(THREE,site,plan,{...assets,childTableHeight:bedroom.anchors.table.topY}),bedroom,buildBedroomRacingSet(THREE,site,plan,bedroom.anchors),buildChildhoodCrib(THREE,site,plan,bedroom.anchors),nursery,babyProps,buildChildhoodKeepsakes(THREE,site,plan,{...bedroom.anchors,nursery:nursery.anchors}),buildChildhoodWardrobe(THREE,site,plan),buildClosetToyShelf(THREE,site,plan,assets),buildTVRoomFurniture(THREE,site,plan,assets),buildTVRoomCorner(THREE,site,plan,{layout:tvRoomLayout.corner}),buildTVRoomShell(THREE,site,plan,assets),buildFrontRoomCurtains(THREE,site,plan)];
   const group=new THREE.Group();group.name='Remembered interior furnishings';
   group.add(...parts.map(part=>part.group));
   const items=parts.flatMap(part=>part.items),colliders=parts.flatMap(part=>part.colliders);

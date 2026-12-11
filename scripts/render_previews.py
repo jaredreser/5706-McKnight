@@ -209,6 +209,10 @@ if source.get('sceneMode') in ('room-photo-review','wardrobe-details','closet-to
     detail_data=bpy.data.lights.new('Interior review soft fill','AREA');detail_data.energy=125;detail_data.shape='DISK';detail_data.size=2.4;detail_data.color=(1.0,.97,.91)
     detail_fill=bpy.data.objects.new('Interior review soft fill',detail_data);bpy.context.collection.objects.link(detail_fill)
 views={
+    'child-nursery-1982-v26':{'position':(6.60,1.965,-2.08),'target':(3.50,1.35,-3.10),'lens':23},
+    'changing-table-mobile-v26':{'position':(5.30,1.80,-3.06),'target':(2.74,1.66,-3.15),'lens':24},
+    'wicker-bassinet-v26':{'position':(6.35,1.72,-3.13),'target':(5.78,.80,-2.20),'lens':38},
+    'baby-walker-v26':{'position':(-1.05,1.48,-9.62),'target':(-.43,.78,-10.90),'lens':33},
     'tv-room-complete-v25':{'position':(-.55,1.965,-10.10),'target':(-1.60,1.12,-8.0),'lens':22},
     'tv-corner-details-v25':{'position':(-.75,1.85,-8.85),'target':(-2.83,1.13,-7.95),'lens':33},
     'tv-telephone-v25':{'position':(-2.50,1.24,-10.00),'target':(-3.02,1.12,-8.95),'lens':32},

@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "slideCount": 45,
+  "slideCount": 48,
   "secondsPerSlide": 5,
-  "loopDurationSeconds": 225,
+  "loopDurationSeconds": 240,
   "settings": {
     "format": "image/webp",
     "maxEdge": 960,
@@ -15,9 +15,12 @@
     "sourceOriginalsModified": false,
     "croppedSources": [
       "IMG_0040.jpeg",
-      "IMG_0041.jpeg"
+      "IMG_0041.jpeg",
+      "IMG_0042.jpeg",
+      "IMG_0043.jpeg",
+      "IMG_0044.jpeg"
     ],
-    "retainedFrames": "The first 43 slides retain their complete existing frames and encoded bytes. Only IMG_0040.jpeg and IMG_0041.jpeg have the surrounding display margins removed."
+    "retainedFrames": "The first 45 slides retain their existing frames, encoded bytes and per-slide records. The first 43 preserve full source frames; IMG_0040.jpeg and IMG_0041.jpeg retain their earlier print crops. Only the three new IMG_0042.jpeg, IMG_0043.jpeg and IMG_0044.jpeg prints are prepared in this extension."
   },
   "display": "Existing in-scene television only; slideshow timing and framing are handled by the television runtime.",
   "duplicates": [
@@ -34,9 +37,9 @@
       "reason": "Byte-identical reupload; the original already appears once in the slideshow."
     }
   ],
-  "uniqueSourceHashes": 45,
-  "sourceTotalBytes": 16929067,
-  "outputTotalBytes": 3499236,
+  "uniqueSourceHashes": 48,
+  "sourceTotalBytes": 17914893,
+  "outputTotalBytes": 3595008,
   "slides": [
     {
       "id": "aerial-block",
@@ -852,6 +855,153 @@
           [
             150,
             1098
+          ]
+        ],
+        "pointOrder": "top-left, top-right, bottom-right, bottom-left; source pixels",
+        "outputAspectRatio": [
+          3,
+          2
+        ],
+        "aspectBasis": "Visual estimate of the landscape print, not a measured original size.",
+        "rectifiedWidth": 960,
+        "rectifiedHeight": 640,
+        "interpolation": "Pillow bicubic projective transform, followed by the existing Canvas WebP encoder.",
+        "scope": "Surrounding display margins removed; original photographed people and room content retained. No invented pixels, recoloring or retouching.",
+        "sourceOriginalModified": false
+      }
+    },
+    {
+      "id": "baby-wicker-bassinet",
+      "index": 45,
+      "section": "baby-memories",
+      "title": "Baby in the white wicker bassinet with a colorful liner",
+      "sourceFilename": "IMG_0042.jpeg",
+      "sourceSha256": "f3a1a5c1ed6590641f0fa4e462c2ed849a33b6da13b5e56a15ce82a10183100f",
+      "sourceBytes": 361696,
+      "sourceWidth": 1536,
+      "sourceHeight": 1152,
+      "filename": "46-baby-wicker-bassinet.webp",
+      "url": "assets/tv-slideshow/46-baby-wicker-bassinet.webp",
+      "width": 960,
+      "height": 640,
+      "bytes": 38822,
+      "outputSha256": "2e1b5a97d620d05e09bd83b225ee407dbe3511c7c2828942117530f1da363558",
+      "sourceTreatment": {
+        "method": "manual-photo-quadrilateral",
+        "quadrilateral": [
+          [
+            42,
+            137
+          ],
+          [
+            1484,
+            112
+          ],
+          [
+            1436,
+            991
+          ],
+          [
+            155,
+            1067
+          ]
+        ],
+        "pointOrder": "top-left, top-right, bottom-right, bottom-left; source pixels",
+        "outputAspectRatio": [
+          3,
+          2
+        ],
+        "aspectBasis": "Visual estimate of the landscape print, not a measured original size.",
+        "rectifiedWidth": 960,
+        "rectifiedHeight": 640,
+        "interpolation": "Pillow bicubic projective transform, followed by the existing Canvas WebP encoder.",
+        "scope": "Surrounding display margins removed; original photographed people and room content retained. No invented pixels, recoloring or retouching.",
+        "sourceOriginalModified": false
+      }
+    },
+    {
+      "id": "baby-changing-table-mobile",
+      "index": 46,
+      "section": "baby-memories",
+      "title": "Baby on the changing table below the hanging mobile",
+      "sourceFilename": "IMG_0043.jpeg",
+      "sourceSha256": "fc74eadf3141bc33d66dbde22a44368c44acc4dbf748c8a12f54d857d174c25d",
+      "sourceBytes": 313908,
+      "sourceWidth": 1536,
+      "sourceHeight": 1152,
+      "filename": "47-baby-changing-table-mobile.webp",
+      "url": "assets/tv-slideshow/47-baby-changing-table-mobile.webp",
+      "width": 960,
+      "height": 640,
+      "bytes": 24552,
+      "outputSha256": "a80f030169d527c8d88711b8282ce947f3239fce4667e5c0076c6da8365a3a83",
+      "sourceTreatment": {
+        "method": "manual-photo-quadrilateral",
+        "quadrilateral": [
+          [
+            2,
+            177
+          ],
+          [
+            1486,
+            160
+          ],
+          [
+            1431,
+            1079
+          ],
+          [
+            75,
+            1149
+          ]
+        ],
+        "pointOrder": "top-left, top-right, bottom-right, bottom-left; source pixels",
+        "outputAspectRatio": [
+          3,
+          2
+        ],
+        "aspectBasis": "Visual estimate of the landscape print, not a measured original size.",
+        "rectifiedWidth": 960,
+        "rectifiedHeight": 640,
+        "interpolation": "Pillow bicubic projective transform, followed by the existing Canvas WebP encoder.",
+        "scope": "Surrounding display margins removed; original photographed people and room content retained. No invented pixels, recoloring or retouching.",
+        "sourceOriginalModified": false
+      }
+    },
+    {
+      "id": "baby-super-coupe-walker",
+      "index": 47,
+      "section": "baby-memories",
+      "title": "Baby in the white Super Coupe walker",
+      "sourceFilename": "IMG_0044.jpeg",
+      "sourceSha256": "67bed9969bdb2f17d0d741fc5e8d097ab4125df60db951aeada43f2f81b7f1bc",
+      "sourceBytes": 310222,
+      "sourceWidth": 1536,
+      "sourceHeight": 1152,
+      "filename": "48-baby-super-coupe-walker.webp",
+      "url": "assets/tv-slideshow/48-baby-super-coupe-walker.webp",
+      "width": 960,
+      "height": 640,
+      "bytes": 32398,
+      "outputSha256": "0d25217d6bbf77596de87189a44cbf30979f213de5ba067e37521e69dc4d23dc",
+      "sourceTreatment": {
+        "method": "manual-photo-quadrilateral",
+        "quadrilateral": [
+          [
+            2,
+            139
+          ],
+          [
+            1432,
+            146
+          ],
+          [
+            1339,
+            1016
+          ],
+          [
+            93,
+            1036
           ]
         ],
         "pointOrder": "top-left, top-right, bottom-right, bottom-left; source pixels",
