@@ -77,9 +77,9 @@ function harness(options={}){
 }
 async function ready(h){assert.equal(await settled(h.controller.ready,'First photo did not settle'),true);await flush();return h.state();}
 
-await check('36 unique full-frame photo entries and duplicate reuploads match their on-disk hashes and provenance',async()=>{
+await check('37 unique full-frame photo entries and duplicate reuploads match their on-disk hashes and provenance',async()=>{
   const manifest=JSON.parse(await fs.readFile(path.join(root,'dist/assets/tv-slideshow/manifest.json'),'utf8'));
-  assert.equal(tvPhotoSlides.length,36);assert.equal(manifest.slides.length,tvPhotoSlides.length);
+  assert.equal(tvPhotoSlides.length,37);assert.equal(manifest.slides.length,tvPhotoSlides.length);
   assert.equal(manifest.slideCount,tvPhotoSlides.length);assert.equal(manifest.secondsPerSlide,5);assert.equal(manifest.loopDurationSeconds,tvPhotoSlides.length*5);
   assert.equal(new Set(tvPhotoSlides.map(slide=>slide.id)).size,tvPhotoSlides.length);
   assert.equal(new Set(tvPhotoSlides.map(slide=>slide.url)).size,tvPhotoSlides.length);
@@ -92,6 +92,7 @@ await check('36 unique full-frame photo entries and duplicate reuploads match th
   assert(tvPhotoSlides.some(slide=>slide.id==='tandem-wooden-swing'&&slide.sourceFilename==='IMG_9945.jpeg'));
   assert(tvPhotoSlides.some(slide=>slide.id==='historical-front-house'&&slide.sourceFilename==='IMG_0031.jpeg'));
   assert(tvPhotoSlides.some(slide=>slide.id==='historical-front-street'&&slide.sourceFilename==='IMG_0033.jpeg'));
+  assert(tvPhotoSlides.some(slide=>slide.id==='historical-rear-courtyard'&&slide.sourceFilename==='IMG_0032.jpeg'));
   for(const alias of manifest.duplicates){
     const original=manifest.slides.find(slide=>slide.sourceFilename===alias.duplicateOf);
     assert(original);assert.equal(alias.sourceSha256,original.sourceSha256,'An omitted reupload is an exact copy of a displayed photo');

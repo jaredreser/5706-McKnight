@@ -270,6 +270,38 @@ export function buildGrounds(THREE, site, mats = {}) {
     group.add(line);
   }
 
+  // IMG_0032 shows a narrow concrete strip between the rear brickwork and
+  // lawn. The width and hidden return are estimates within the existing court.
+  // Keep it nearly flush with the lawn, with no raised walking barrier.
+  let rearCourtyardPaving=null;
+  if(house.westWing&&house.eastWing){
+    const inset=house.wallInset??.34;
+    const x0=house.westWing.x1-inset,x1=house.eastWing.x0+inset;
+    const wallZ=main.z0+inset,returnZ=house.westWing.z0+inset;
+    const width=.86,top=Y+.002,utilityWest=main.x0+inset;
+    const points=[[utilityWest,returnZ-width],[x0+width,returnZ-width],
+      [x0+width,wallZ-width],[x1,wallZ-width],[x1,wallZ],[x0,wallZ],
+      [x0,returnZ],[utilityWest,returnZ]];
+    const mat=concrete.clone();mat.name='Photographed pale weathered rear concrete';
+    mat.color.set(0xb9b6a5);mat.roughness=.98;
+    polygon(points,top,mat,'photographed-rear-courtyard-concrete');
+    box(x1-x0-width,.018,.018,(x0+width+x1)/2,top-.010,wallZ-width,
+      mat,'rear-courtyard-low-lawn-edge');
+    box(.018,.018,wallZ-returnZ,x0+width,top-.010,(returnZ+wallZ)/2-width,
+      mat,'rear-courtyard-return-low-edge');
+    box(x0+width-utilityWest,.018,.018,(utilityWest+x0+width)/2,top-.010,returnZ-width,
+      mat,'rear-courtyard-utility-low-edge');
+    for(const x of [x0+1.75,x0+3.45])rect(x-.003,x+.003,wallZ-width+.006,wallZ-.008,
+      top+.001,narrowJointMat,'rear-courtyard-fine-expansion-joint');
+    rect(x0+.008,x0+width-.008,returnZ+1.32-.003,returnZ+1.32+.003,
+      top+.001,narrowJointMat,'rear-courtyard-fine-return-joint');
+    rect(utilityWest+2.10-.003,utilityWest+2.10+.003,returnZ-width+.008,returnZ-.008,
+      top+.001,narrowJointMat,'rear-courtyard-utility-fine-joint');
+    rearCourtyardPaving={sourcePhoto:'IMG_0032.jpeg',points,width,top,
+      heightAboveLawn:.002,walkingCollision:false,
+      note:'The photo establishes a narrow light concrete margin beside the rear wall. The inferred 0.86 m strip follows the existing court and meets the photo-confirmed kitchen and utility doors. Concealed extent and joints are estimates.'};
+  }
+
   // Rolled curbs are extruded along x, interrupted at the driveway and footpath.
   // Cross section rises from roadway to the grass without a square concrete wall.
   const driveAtCurb=spansAtZ(drivewayPoints,street.z0-0.03);
@@ -635,6 +667,7 @@ export function buildGrounds(THREE, site, mats = {}) {
     const mesh=new THREE.Mesh(geometry,material);mesh.name=category;if(meshes.every(m=>m.userData.keepColor))mesh.userData.keepColor=true;mesh.receiveShadow=true;mesh.castShadow=category==='rolled-curb';group.add(mesh);
   }
   group.userData.units='metres';
+  group.userData.rearCourtyardPaving=rearCourtyardPaving;
   group.userData.periodPlanting={saplingHeight:site.sapling?.height??1.3716,saplingCrownWidth:site.sapling?.crownWidth??0.90,shrubHeight:maxShrubHeight,shrubStyle:'Continuous layered evergreen hedge with pointed sweeping sprays',shrubSourcePhotos:['IMG_0031.jpeg','IMG_0033.jpeg'],shrubHeightBasis:'Photo-informed 1.25 m maximum estimate, tapering to approximately 0.95–1.05 m by the entrance; neither historical height nor species is measured.',palm:false};
   group.userData.periodFence={rear:'Red-brown horizontal woven boards from IMG_9952.jpeg',sides:'Weathered vertical boards; full historical treatment not resolved',boundaryChanged:false};
   let era='1986';

@@ -3,12 +3,14 @@
 // Uses the model builders without a DOM, WebGL context, source photos or network.
 import assert from 'node:assert/strict';
 import * as THREE from '../dist/vendor/three.module.min.js';
-import {site} from '../dist/js/site.js';
+import {site,surfaceHeight} from '../dist/js/site.js';
 import {floorPlan} from '../dist/js/floorplan.js';
 import {createFurnishingKit} from '../dist/js/furnishing-kit.js';
 import {buildFurnishings} from '../dist/js/furnishings.js';
 import {buildPhotoProps} from '../dist/js/photo-props.js';
 import {buildBackyardMemories} from '../dist/js/backyard-memories.js';
+import {buildHouse} from '../dist/js/house.js';
+import {buildInterior} from '../dist/js/interior.js';
 
 const results=[];
 function check(name,fn){fn();results.push(name);console.log(`PASS ${name}`);}
@@ -168,6 +170,40 @@ check('the actual east-neighbor cable tree has separate forced-monochrome batche
   for(const mesh of batchesFor(backyard,tree.id)){
     assert.equal(mesh.userData.monochrome,true);
     for(const id of mesh.userData.furnishingIds)assert.equal(item(backyard,id).monochrome,true);
+  }
+});
+
+check('both eras retain clear furnished kitchen and utility entrances with stable door colliders and a sealed old opening',()=>{
+  const materials={};
+  for(const name of ['roof','brick','trim','siding','glass','dark','concrete','metal','wood','screen']){
+    const material=new THREE.MeshStandardMaterial({color:0x777777});material.name=`era-door-${name}`;material.userData.role=name;materials[name]=material;
+  }
+  const house=buildHouse(THREE,site,materials),interior=buildInterior(THREE,site,floorPlan),backyard=buildBackyardMemories(THREE,site);
+  const originalArray=house.colliders,originalReferences=[...originalArray];
+  // This snapshot models app.js, which collects collider references once.
+  const colliders=[...house.colliders,...interior.colliders,...furnishings.colliders,...props.colliders,...backyard.colliders];
+  const blockers=(x,z)=>{
+    const floor=surfaceHeight(x,z);
+    return colliders.filter(c=>c.enabled!==false&&(c.maxY??Infinity)>floor+.06&&(c.minY??-Infinity)<floor+1.85&&x>c.minX-.22&&x<c.maxX+.22&&z>c.minZ-.22&&z<c.maxZ+.22);
+  };
+  const doors=[['kitchenDoor',[1,0,0]],['utilityDoor',[0,0,-1]]];
+  for(const year of [1986,1982,1986]){
+    furnishings.setEra(year);props.setEra(year);backyard.setEra(year);
+    for(const open of [false,true]){
+      house.setDoorsOpen(open);
+      assert.equal(house.colliders,originalArray);originalReferences.forEach((c,i)=>assert.equal(house.colliders[i],c,'Door toggles must update the originally registered collider objects'));
+      for(const [key,normal]of doors){
+        const door=house.group.userData[key],leaf=house.group.getObjectByName('house-'+key);assert(door&&leaf,`Missing ${key}`);assert.deepEqual(door.normal,normal);
+        assert.equal(effectiveVisible(leaf),!open);
+        if(!open)assert(blockers(door.x,door.z).some(c=>c.name.startsWith('closed')),`${year}: closed ${key} loses collision`);
+        else for(let d=-.70;d<=.80;d+=.05){
+          const hits=blockers(door.x+normal[0]*d,door.z+normal[2]*d);
+          assert.equal(hits.length,0,`${year}: ${key} is blocked by active furniture or an obsolete wall: ${hits.map(c=>c.name).join(', ')}`);
+        }
+      }
+      const west=site.house.main.x0+site.house.wallInset;
+      assert(blockers(west,-13.35).some(c=>!c.name.startsWith('closed')),`${year}: door visibility state reopened the former driveway hole`);
+    }
   }
 });
 

@@ -190,9 +190,32 @@ for(const wall of floorPlan.walls){
 const doors=h.exteriorOpenings;
 rect(h.frontDoorX-doors.frontDoor.width/2,front-t-.012,h.frontDoorX+doors.frontDoor.width/2,front+.012,palette.floor);
 line([h.frontDoorX-doors.frontDoor.width/2,front-.02],[h.frontDoorX+doors.frontDoor.width/2,front-.02],'#a3b3a3',1.4);
-rect(left-.012,doors.utilityDoor.z-doors.utilityDoor.width/2,left+t+.012,doors.utilityDoor.z+doors.utilityDoor.width/2,palette.floor);
-rect(left-doors.utilityDoor.landingDepth,doors.utilityDoor.z-doors.utilityDoor.width/2-.10,left-.015,doors.utilityDoor.z+doors.utilityDoor.width/2+.10,'#e1e1d7','#b8beb3',1);
-rect(left-doors.utilityDoor.landingDepth-doors.utilityDoor.stepDepth,doors.utilityDoor.z-doors.utilityDoor.width/2-.10,left-doors.utilityDoor.landingDepth,doors.utilityDoor.z+doors.utilityDoor.width/2+.10,'#ece9df','#b8beb3',1);
+// Rear exits follow their actual outward normals, rather than assuming that
+// the utility door is on the west driveway wall. The old west wall stays solid.
+const rearDoorDiagrams=[];
+function rearExteriorDoor(id,room,config,style){
+  const {x,z,width,normal,axis,landingDepth,stepDepth}=config;
+  if(!['x','z'].includes(axis)||![x,z,width,landingDepth,stepDepth,...normal].every(Number.isFinite))throw new Error(`Invalid exterior door configuration: ${id}`);
+  const tangent=axis==='x'?[1,0]:[0,1];
+  const point=(across,outward)=>[x+tangent[0]*across+normal[0]*outward,z+tangent[1]*across+normal[2]*outward];
+  const area=(halfWidth,start,end)=>[point(-halfWidth,start),point(halfWidth,start),point(halfWidth,end),point(-halfWidth,end)];
+  const opening=area(width/2,-t-.012,.012),landing=area((width+.20)/2,0,landingDepth),step=area((width+.20)/2,landingDepth,landingDepth+stepDepth);
+  add(`<g data-exterior-door="${id}"><title>${room} exterior exit: ${style}</title>`);
+  polygon(opening,palette.floor);
+  polygon(landing,'#e1e1d7','#b8beb3',1);
+  polygon(step,'#ece9df','#b8beb3',1);
+  line(point(-width/2,0),point(width/2,0),'#a3b3a3',1.4);
+  // Narrow door inserts identify glazing or screening without inventing hinges
+  // or a swing arc. Clear floor remains visible around each insert in the gap.
+  const innerWidth=width-.16;
+  polygon(area(innerWidth/2,-t*.76,-t*.24),style==='screen door'?'#d8ded4':'#d4e7e9',style==='screen door'?'#7c8b7c':palette.blueLine,.7);
+  const sections=style==='screen door'?9:3;
+  for(let i=1;i<sections;i++)line(point(-innerWidth/2+innerWidth*i/sections,-t*.76),point(-innerWidth/2+innerWidth*i/sections,-t*.24),style==='screen door'?'#a2afa0':'#faf8f1',style==='screen door'?.45:1.1);
+  add('</g>');
+  rearDoorDiagrams.push({id,room,style,x,z,width,normal:[...normal],axis,landingDepth,stepDepth,opening,landing,step});
+}
+rearExteriorDoor('kitchen-exterior-entry','Kitchen',doors.kitchenDoor,'multi-light glazed door');
+rearExteriorDoor('utility-exterior-entry','Utility',doors.utilityDoor,'screen door');
 
 function windowHorizontal(x,z,w,direction=1,divisions=2){
   const z1=z+t*direction;rect(x-w/2,Math.min(z,z1)-.003,x+w/2,Math.max(z,z1)+.003,'#e6f1f0');
@@ -233,8 +256,12 @@ for(const room of floorPlan.rooms){
 }
 text('Rear courtyard',X(-.8),Y(-12.85),16,palette.muted);
 text('Large family-room window',X(-.8),Y(-12.50),11.5,palette.muted);
-const dx=X(left-.99),dy=Y(doors.utilityDoor.z);
-text('UTILITY DOOR',dx,dy,10.5,palette.muted,'middle',`letter-spacing="1" transform="rotate(-90 ${n(dx)} ${n(dy)})"`);
+const kitchenLabelX=doors.kitchenDoor.x+doors.kitchenDoor.landingDepth+doors.kitchenDoor.stepDepth+.16;
+text('KITCHEN EXIT',X(kitchenLabelX),Y(doors.kitchenDoor.z)-3,10.5,palette.muted,'start','letter-spacing="1"');
+text('Glazed door',X(kitchenLabelX),Y(doors.kitchenDoor.z)+12,9.5,palette.muted,'start');
+const utilityLabelZ=doors.utilityDoor.z-doors.utilityDoor.landingDepth-doors.utilityDoor.stepDepth-.25;
+text('UTILITY EXIT',X(doors.utilityDoor.x),Y(utilityLabelZ)-3,10.5,palette.muted,'middle','letter-spacing="1"');
+text('Screen door',X(doors.utilityDoor.x),Y(utilityLabelZ)+12,9.5,palette.muted);
 text('COVERED FRONT PORCH',X(-1.9),Y(-.72),12,palette.muted,'middle','letter-spacing="1.5"');
 text('Front entrance',X(h.frontDoorX),Y(-.72),11,palette.muted);
 text('FRONT YARD / McKNIGHT STREET',725,1382,12,palette.muted,'middle','letter-spacing="1.7"');
@@ -245,7 +272,7 @@ legend.forEach(([s,c,stroke],i)=>{const x=70+i*325;add(`<rect x="${x}" y="1440" 
 text('Dashed footprints indicate upper cabinets.',1380,1455,12,palette.muted,'end');
 text('Wall gaps are the model’s actual openings. Symbols show the placed furniture footprints.',70,1496,14,palette.muted,'start');
 text(year===1982?'1982 crib appearance and west-shelf lamp placement are inferred; other uncertain furnishings remain shared.':'Family photos refine the bedrooms, TV-room furnishings and kitchen finishes; some dimensions remain estimates.',70,1520,14,palette.muted,'start');
-text('The family room has a window; the utility room has the exterior door. No door swing directions are assumed.',70,1544,14,palette.muted,'start');
+text('Separate kitchen and utility exits follow the photograph; the family-room window remains. Door swing directions are not assumed.',70,1544,14,palette.muted,'start');
 add(`<path d="M71 1583v10m0-5h${2*scale}m0-5v10" stroke="${palette.ink}" stroke-width="1.8" fill="none"/>`);
 text('2 m / 6.6 ft',71+scale,1576,12,palette.muted);
 text(`${activeItems.length} active ${year} assemblies · same coordinates as the 3D scene`,1380,1580,12,palette.muted,'end');
@@ -253,7 +280,7 @@ text('Source: family layout and photographs + approved room geometry. Reconstruc
 
 const sourceFiles=['site.js','floorplan.js','furnishing-kit.js','furnishings.js','bathroom-fixtures.js','kitchen-utility.js','kitchen-snacks.js','tables-storage.js','remembered-interior.js','childhood-bedroom.js','bedroom-folk-textile.js','bedroom-racing-set.js','childhood-crib.js','childhood-keepsakes.js','childhood-wardrobe.js','bedroom-photo-assets.js','tv-room-furniture.js','tv-room-shell.js','tv-room-photo-assets.js','front-room-curtains.js'];
 const sourceHashes={};for(const file of sourceFiles)sourceHashes[file]=createHash('sha256').update(await fs.readFile(path.join(root,'dist/js',file))).digest('hex');
-const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title description"><title id="title">5706 McKnight furnished interior plan, ${year}</title><desc id="description">Scaled ${year} plan showing only this era's active furnishings: ${year===1982?'an inferred cream and wood crib with flat yellow mattress':'the photographed yellow child bed'}, seating, television, office equipment, bathroom fixtures, kitchen appliances, utility equipment, tables and storage. Furniture footprints and door gaps match the 3D model. Backyard is up and front porch down. Exact fixture choices and finishes are provisional.</desc><metadata>${esc(JSON.stringify({source:'IMG_9940.jpeg',year,floorPlanVersion:floorPlan.version,scalePixelsPerMeter:scale,assemblies:activeItems.length,activeItemIds:activeItems.map(item=>item.id),sourceHashes}))}</metadata><g font-family="DejaVu Sans,Arial,Helvetica,sans-serif">${out.join('\n')}</g></svg>`;
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title description"><title id="title">5706 McKnight furnished interior plan, ${year}</title><desc id="description">Scaled ${year} plan showing only this era's active furnishings: ${year===1982?'an inferred cream and wood crib with flat yellow mattress':'the photographed yellow child bed'}, seating, television, office equipment, bathroom fixtures, kitchen appliances, utility equipment, tables and storage. Furniture footprints and door gaps match the 3D model. Separate exits connect the kitchen east to the courtyard and the utility north to the backyard; the former west utility opening is closed. The family-room opening remains a large window. Backyard is up and front porch down. Exact fixture choices and finishes are provisional.</desc><metadata>${esc(JSON.stringify({source:'IMG_9940.jpeg',year,floorPlanVersion:floorPlan.version,rearExteriorDoors:rearDoorDiagrams,scalePixelsPerMeter:scale,assemblies:activeItems.length,activeItemIds:activeItems.map(item=>item.id),sourceHashes}))}</metadata><g font-family="DejaVu Sans,Arial,Helvetica,sans-serif">${out.join('\n')}</g></svg>`;
 await fs.mkdir(path.join(root,'dist/previews'),{recursive:true});
 await fs.writeFile(path.join(root,`dist/previews/${basename}.svg`),svg);
 
@@ -266,7 +293,7 @@ const inventory=ordered.map(i=>`| ${quote(roomById[i.roomId])} | ${quote(i.name)
 const notes=[...(furnishings.notes||[]).map(note=>`- ${note}`),...ordered.filter(i=>i.notes).map(i=>`- **${i.name}:** ${i.notes}`)].join('\n');
 const doc=`# 5706 McKnight: remembered interior furnishings, 1986
 
-This pass fills the approved room layout using Jared’s drawing, \`IMG_9940.jpeg\`, and refines the child’s bedroom, closet clothes, hall bath, television room and kitchen counters using the supplied family photographs. The exterior footprint, partitions, door openings, family-room window and utility exterior entrance stay fixed. Family vehicles retain their approved starting locations and driving controls.
+This pass fills the approved room layout using Jared’s drawing, \`IMG_9940.jpeg\`, and refines the child’s bedroom, closet clothes, hall bath, television room and kitchen counters using the supplied family photographs. The exterior footprint, room partitions and large family-room window are retained. IMG_0032 and Jared’s clarification establish separate kitchen and utility rear exits: the kitchen opens east into the courtyard and the utility opens north from the projecting west wing. The former inferred utility opening on the driveway side is closed; exact door coordinates and widths remain reconstruction estimates. Family vehicles retain their approved starting locations and driving controls.
 
 The default 1986 view contains **${activeItems.length} active furnishing assemblies**, including **${activeColliders.length} solid furniture or fixture obstacles** and ${activeItems.length-activeColliders.length} nonblocking floor finishes and tabletop details. Each major assembly can contain many small parts: for example, a vanity includes its basin, faucet and mirror, and the preparation counter includes a toaster and blender. The separate 1982 view substitutes an inferred crib and hides later bed-supported keepsakes, child-sized outfits and comics; see \`docs/ERAS.md\`.
 
@@ -320,7 +347,9 @@ The buffet holds a cream Pepperidge Farm Goldfish bag, a red-and-cream animal-cr
 
 The new backyard photo supplies a small pale-yellow handled water cup and a rounded red food dish on a light base. They are placed on the existing kids table in the kitchen, as requested, with a small spoon. Both rest at the table's 0.52 m height above the floor and appear in both years. Their sizes, the food dish lid and precise positions remain interpretations. See \`docs/BACKYARD_PHOTO_DETAILS.md\` for the photo evidence and measured model bounds.
 
-The narrow utility room is arranged with washer, dryer and sewing table along the back side and a cylindrical water heater toward the east. This arrangement preserves the exterior doorway on the west and the kitchen connection toward the east. The equipment grouping comes from the drawing; its exact arrangement is adjusted to fit the existing room and usable circulation. Laundry appliance controls, sewing machine and table, and the water heater’s exterior fittings are included as recognizable visual details.
+Jared identifies the photograph’s white multi-light door as the **kitchen exit** and the separate screened door as the **utility exit**. Within the fixed room footprint, the kitchen door is placed in the east-facing courtyard return at X = ${m(doors.kitchenDoor.x)}, Z = ${m(doors.kitchenDoor.z)}, with width ${m(doors.kitchenDoor.width)} m. The utility door is placed in the west wing’s north wall at X = ${m(doors.utilityDoor.x)}, Z = ${m(doors.utilityDoor.z)}, with width ${m(doors.utilityDoor.width)} m. Room identities and the distinct doors are confirmed; these positions, widths, landings and step depths are estimates. The family room retains its large courtyard-facing window.
+
+The washer and dryer remain grouped at the west end shown in the sketch, moved against the south utility partition at X = −7.34 and −6.53, Z = −12.94, facing north. The sewing table stays along the rear wall with a small 0.25 m eastward shift to X = −5.00; the water heater remains toward the east. These limited furniture moves leave a route from the north exterior door through the narrow room to the existing kitchen connection. Appliance controls, the sewing machine and table, and water-heater fittings are retained; no room wall is moved to make them fit.
 
 ## Tables and storage interpretation
 
@@ -344,7 +373,7 @@ ${notes||'Item positions and finishes are provisional and use the shared room ge
 
 ## Diagram and regeneration
 
-\`dist/previews/furnished-plan.svg\` uses the actual room polygons, partition intervals, exterior opening configuration and furnishing metadata. It preserves true door gaps, the family window and the utility exterior door. Blue symbols identify plumbing fixtures, cream symbols appliances and counters, and wood-colored symbols tables and storage. Dashed outlines represent upper cabinets. Furniture symbols are schematic plan views placed on their exact modeled footprints; the diagram is not a separate manually redrawn layout.
+\`dist/previews/furnished-plan.svg\` uses the actual room polygons, partition intervals, exterior opening configuration and furnishing metadata. It preserves true door gaps and the family window, with the east-facing kitchen exit and north-facing utility exit drawn directly from their configured coordinates, axes and outward normals. Both rear doors have their correctly oriented landings and lower steps, labeled glazing/screen symbols and no invented swing arc. The former driveway-side utility opening is solid wall. Blue symbols identify plumbing fixtures, cream symbols appliances and counters, and wood-colored symbols tables and storage. Dashed outlines represent upper cabinets. Furniture symbols are schematic plan views placed on their exact modeled footprints; the diagram is not a separate manually redrawn layout.
 
 Run \`node scripts/create_furnishing_plan.mjs\` to regenerate the default 1986 SVG, PNG when the raster dependency is available, and this document. Add \`--year 1982\` to create the separate \`furnished-plan-1982.svg\` and PNG without replacing this 1986 inventory, or add \`--diagrams-only\` to avoid document changes. The script imports \`dist/js/furnishings.js\`, which combines the bathroom, kitchen/utility, tables/storage, remembered-interior, childhood-bedroom, childhood-crib, childhood-keepsakes and childhood-wardrobe modules. The SVG metadata records the year, active item IDs and SHA-256 hashes of the source modules used for that generation.
 

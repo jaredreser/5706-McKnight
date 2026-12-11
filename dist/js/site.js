@@ -103,8 +103,13 @@ export const site = {
       // Jared confirmed two master windows on the north/backyard wall.
       // Their exact spacing and dimensions are estimates within that room.
       masterRearWindows: {centers:[4.85,6.85],width:1.12,height:1.26,sillAboveFloor:.725},
-      // Outside access is confirmed; the driveway-facing wall is provisional.
-      utilityDoor: {z:-13.35,width:.90,height:2.04,landingDepth:.50,stepDepth:.32},
+      // IMG_0032 and Jared identify the glass kitchen door on the courtyard
+      // return and the screened utility door on the projecting rear wing.
+      // Positions and widths are estimated within the calibrated shell.
+      kitchenDoor: {x:(303-369)/22.3-.34,z:-12.00,width:.82,height:2.04,
+        normal:[1,0,0],axis:'z',landingDepth:.50,stepDepth:.32},
+      utilityDoor: {x:-7.17,z:(634-964)/22.3+.34,width:.90,height:2.04,
+        normal:[0,0,-1],axis:'x',landingDepth:.50,stepDepth:.32},
     },
   },
   garage: {
@@ -143,10 +148,14 @@ export function surfaceHeight(x, z) {
   const inMain=x>h.main.x0+h.wallInset&&x<h.main.x1-h.wallInset&&z>h.main.z0+h.wallInset&&z<h.main.z1-h.porchDepth;
   const inWing=[h.westWing,h.eastWing].some(b=>x>b.x0+h.wallInset&&x<b.x1-h.wallInset&&z>b.z0+h.wallInset&&z<h.main.z0+h.wallInset+.15);
   if(inMain||inWing)return h.wallY+.035;
-  const utility=h.exteriorOpenings.utilityDoor,west=h.main.x0+h.wallInset;
-  if(Math.abs(z-utility.z)<utility.width/2+.11){
-    if(x>=west-utility.landingDepth&&x<=west+.20)return h.wallY+.035;
-    if(x>=west-utility.landingDepth-utility.stepDepth&&x<west-utility.landingDepth)return (site.yardHeight+.018+h.wallY+.035)/2;
+  for(const door of [h.exteriorOpenings.kitchenDoor,h.exteriorOpenings.utilityDoor]){
+    const dx=x-door.x,dz=z-door.z,n=door.normal;
+    const outward=dx*n[0]+dz*n[2],across=dx*n[2]-dz*n[0];
+    if(Math.abs(across)<door.width/2+.11){
+      if(outward>=-.20&&outward<=door.landingDepth)return h.wallY+.035;
+      if(outward>door.landingDepth&&outward<=door.landingDepth+door.stepDepth)
+        return (site.yardHeight+.018+h.wallY+.035)/2;
+    }
   }
   if (x > h.main.x0 + .34 && x < h.main.x1 - .34 && z > h.main.z1 - h.porchDepth && z < h.main.z1 - .20) return h.wallY + .035;
   if (Math.abs(x - h.frontDoorX) < .84 && z >= -.27 && z <= .21) return h.wallY;

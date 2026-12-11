@@ -114,6 +114,45 @@ export function buildTVRoomShell(THREE,site,plan,assets={}){
     a:windowX-window.width/2,b:windowX+window.width/2,bottom:windowBottom,top:windowBottom+window.height,kind:'window',id:'family-picture-window'
   }]);
 
+  // The outside view IMG_0032 resolves pale gathered side curtains behind the
+  // large courtyard window. Only the visible silhouette and subdued hue are
+  // reproduced; a small fabric pattern cannot be established from the print.
+  const curtainLeft=windowX-window.width/2-.025;
+  const curtainRight=Math.min(windowX+window.width/2+.025,R-t/2-.008);
+  const curtainX=(curtainLeft+curtainRight)/2,curtainZ=N+.065;
+  const curtainLow=windowBottom-.025,curtainHigh=windowBottom+window.height+.075;
+  const cloth=kit.material('Rear window pale warm linen curtains',0xc6b5a8,{wood:false,roughness:1,side:THREE.DoubleSide});
+  const binding=kit.material('Rear curtain pale gathered tiebacks',0xa99583,{wood:false,roughness:1});
+  const pole=kit.material('Rear window small aged metal curtain rod',0xa6a18f,{wood:false,roughness:.62,metalness:.24});
+  const dressing=kit.item({id:'family-rear-window-curtains',name:'Pale gathered courtyard-window curtains',roomId:'family',
+    x:curtainX,z:curtainZ,width:curtainRight-curtainLeft,depth:.11,height:curtainHigh+.045,
+    collide:false,category:'window-dressing',symbol:'window',sourcePhoto:'IMG_0032.jpeg',
+    notes:'Pale warm side curtains gathered at mid-height follow the visible rear-window photograph. Exact cloth color and pattern are uncertain. The dressing lies inside the existing window and does not alter its aperture, window barrier or room boundaries.'});
+  const rod=kit.cylinder(dressing,'Small rear curtain horizontal rod',.009,.009,curtainRight-curtainLeft,
+    0,curtainHigh+.025,.028,pole,10);rod.rotation.z=Math.PI/2;
+  for(const side of [-1,1]){
+    const outer=side<0?curtainLeft:curtainRight,positions=[],uvs=[],indices=[],rows=20,cols=24;
+    for(let row=0;row<=rows;row++)for(let col=0;col<=cols;col++){
+      const v=row/rows,u=col/cols,y=curtainLow+(curtainHigh-curtainLow)*v;
+      const width=.13+.29*(1-Math.exp(-Math.pow((v-.43)/.18,2)));
+      const x=outer-side*u*width;
+      const z=.018+Math.sin(u*Math.PI*10)*.014*(width/.42)+.004*Math.sin(v*4.2+u);
+      positions.push(x-curtainX,y,z);uvs.push(u,v);
+    }
+    for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){
+      const a=row*(cols+1)+col,b=a+cols+1;indices.push(a,b,a+1,b,b+1,a+1);
+    }
+    const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+    geo.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));geo.setIndex(indices);geo.computeVertexNormals();
+    kit.mesh(dressing,'Pale rear curtain gathered pleats',geo,cloth);
+    kit.box(dressing,'Narrow rear curtain fabric tie',.136,.023,.024,
+      outer-side*.065-curtainX,curtainLow+(curtainHigh-curtainLow)*.43,.012,binding);
+    for(let i=0;i<5;i++){
+      const ring=kit.mesh(dressing,'Tiny rear curtain hanging ring',new THREE.TorusGeometry(.014,.002,5,10),pole,
+        outer-side*(.035+i*.083)-curtainX,curtainHigh+.020,.028);ring.rotation.y=Math.PI/2;
+    }
+  }
+
   const artworks=[
     {key:'Portrait',id:'portrait',name:'Smiling figure childhood drawing',aspect:12/17,referenceHeight:.48,top:1.99},
     {key:'Landscape',id:'landscape',name:'Large childhood painting',aspect:24/17,referenceHeight:.48,top:1.99},
@@ -137,10 +176,10 @@ export function buildTVRoomShell(THREE,site,plan,assets={}){
     right-=art.width+gap;
   }
   const result=kit.finish();
-  result.group.userData={...result.group.userData,referencePhotos:['IMG_9946.jpeg','IMG_9947.jpeg','IMG_9960.jpeg','IMG_9961.jpeg'],panelSkinThickness:skin,panelCount:placedPanels.length,panels:placedPanels,apertures,doorsUnchanged:true,windowUnchanged:true,artOrderFromRoom:['portrait','landscape','abstract']};
+  result.group.userData={...result.group.userData,referencePhotos:['IMG_9946.jpeg','IMG_9947.jpeg','IMG_9960.jpeg','IMG_9961.jpeg','IMG_0032.jpeg'],panelSkinThickness:skin,panelCount:placedPanels.length,panels:placedPanels,apertures,doorsUnchanged:true,windowUnchanged:true,artOrderFromRoom:['portrait','landscape','abstract'],rearCurtains:{sourcePhoto:'IMG_0032.jpeg',x0:curtainLeft,x1:curtainRight,z:curtainZ,bottom:curtainLow,top:curtainHigh,centralGlazingClear:true}};
   return {...result,setCutaway(on){result.group.visible=!on;},notes:[
     'The TV room is the existing family room. Honey oak vertical paneling, fine grain and narrow dark grooves follow IMG_9946, IMG_9947, IMG_9960 and IMG_9961. Panel widths and unseen wall coverage are estimates.',
-    'Four-millimetre inside skins and wood trim preserve both existing doorways and the large north window. No curtain, new opening, room boundary or collision volume is added.',
+    'Four-millimetre inside skins and wood trim preserve the existing doorways and large north window. IMG_0032 adds pale gathered curtains at the window sides; the central glazing stays clear. No family-room exterior door or new collision volume is added.',
     'The three unframed childhood drawings use exact separate crop textures in the photographed left-to-right order. Their physical sizes and south-wall placement above the sofa are inferred.'
   ]};
 }

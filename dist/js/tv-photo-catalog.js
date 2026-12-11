@@ -36,4 +36,5 @@ export const tvPhotoSlides = [
   {"id":"tandem-wooden-swing","filename":"34-tandem-wooden-swing.webp","width":720,"height":960,"sourceFilename":"IMG_9945.jpeg","title":"Two children on the wooden tandem swing",url:new URL("../assets/tv-slideshow/34-tandem-wooden-swing.webp",import.meta.url).href},
   {"id":"historical-front-house","filename":"35-historical-front-house.webp","width":960,"height":720,"sourceFilename":"IMG_0031.jpeg","title":"Historical front porch, shrubs and tall pine trees",url:new URL("../assets/tv-slideshow/35-historical-front-house.webp",import.meta.url).href},
   {"id":"historical-front-street","filename":"36-historical-front-street.webp","width":960,"height":720,"sourceFilename":"IMG_0033.jpeg","title":"Historical street view of the house and front lawn",url:new URL("../assets/tv-slideshow/36-historical-front-street.webp",import.meta.url).href},
+  {"id":"historical-rear-courtyard","filename":"37-historical-rear-courtyard.webp","width":706,"height":960,"sourceFilename":"IMG_0032.jpeg","title":"Historical rear courtyard, window and green chair",url:new URL("../assets/tv-slideshow/37-historical-rear-courtyard.webp",import.meta.url).href},
 ];

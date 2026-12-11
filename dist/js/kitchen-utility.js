@@ -331,11 +331,11 @@ export function buildKitchenUtility(THREE,site,plan){
   const spoonHandle=M(spoon,'Small feeding spoon rounded handle',new THREE.SphereGeometry(1,16,8),childSpoon,0,.004,.013);spoonHandle.scale.set(.006,.0035,.040);
   const spoonBowl=M(spoon,'Small feeding spoon oval head',new THREE.SphereGeometry(1,16,8),childSpoon,0,.005,-.034);spoonBowl.scale.set(.012,.004,.017);
 
-  // UTILITY: a clear strip is retained along the south side between both
-  // doorways. The north-wall laundry arrangement adapts the sketch to the
-  // shallow room and to Jared's confirmed west exterior entrance.
+  // UTILITY: IMG_0032 establishes the screened north exterior entrance.
+  // Keep the sketch's laundry at the west end, now against the south
+  // partition, leaving a route past the sewing table to the kitchen doorway.
   function laundryItem(id,name,x,isDryer){
-    const item=kit.item({id,name,roomId:'utility',x,z:-13.91,width:.70,depth:.66,height:1.10,category:'appliance',symbol:isDryer?'dryer':'washer',notes:'Rear-wall alignment at the west end is inferred to keep the utility exterior door and through-route clear.'});
+    const item=kit.item({id,name,roomId:'utility',x,z:-12.94,width:.70,depth:.66,height:1.10,yaw:Math.PI,category:'appliance',symbol:isDryer?'dryer':'washer',notes:'Placed at the west end against the south utility partition, facing north, to keep the photo-confirmed north exterior door usable. The equipment remains at the west end shown in the sketch; exact positions are inferred.'});
     enamelBody(item,'laundry enamel body',.67,.90,.605,0,.47,-.015,ivory);
     B(item,'laundry toe shadow',.61,.045,.55,0,.023,-.015,dark);
     B(item,'laundry machine top',.685,.035,.625,0,.937,-.014,almond);
@@ -354,10 +354,10 @@ export function buildKitchenUtility(THREE,site,plan){
     }
     return item;
   }
-  laundryItem('utility-washer','Top loading washing machine',-7.18,false);
-  laundryItem('utility-dryer','Clothes dryer',-6.40,true);
+  laundryItem('utility-washer','Top loading washing machine',-7.34,false);
+  laundryItem('utility-dryer','Clothes dryer',-6.53,true);
 
-  const sewing=kit.item({id:'utility-sewing-table',name:'Sewing table and sewing machine',roomId:'utility',x:-5.25,z:-13.94,width:1.06,depth:.56,height:1.18,category:'table',symbol:'table',notes:'Sewing machine retained in the utility room; table position shifted along the rear wall for circulation.'});
+  const sewing=kit.item({id:'utility-sewing-table',name:'Sewing table and sewing machine',roomId:'utility',x:-5.00,z:-13.94,width:1.06,depth:.56,height:1.18,category:'table',symbol:'table',notes:'Sewing machine retained along the rear utility wall; table shifted 0.25 m east to leave a route between the north exterior door, laundry equipment and kitchen connection.'});
   B(sewing,'sewing cabinet top',1.05,.04,.55,0,.755,0,wood);
   for(const x of [-.46,.46])for(const z of [-.20,.20])B(sewing,'sewing table leg',.045,.725,.045,x,.3625,z,wood);
   B(sewing,'sewing table apron',.98,.12,.025,0,.68,.23,wood);handle(sewing,.30,.68,.259,.14);

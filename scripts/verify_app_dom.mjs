@@ -146,7 +146,7 @@ try{
   assert(tvProbe.controller&&model.tvSlideshow,'The app creates and exposes its real slideshow controller');
   assert.equal(await tvProbe.controller.ready,true,'The actual app supplies a nonempty photo catalog');
   for(let i=0;i<16;i++)await Promise.resolve();
-  assert.equal(model.tvSlideshow.getState().total,36,'All 36 unique photos reach the actual app controller');
+  assert.equal(model.tvSlideshow.getState().total,37,'All 37 unique photos reach the actual app controller');
   assert.equal(model.furnishings.interactives.length,3,'TV, computer and toy racing set retain independent interactions');
   const television=model.furnishings.interactives.find(target=>target.id==='family-tv-power');
   const computer=model.furnishings.interactives.find(target=>target.id==='office-computer-power');
@@ -240,8 +240,8 @@ try{
   const coloredGround=[],boundaryGround=[],roadJointBatches=[],neighborMeshes=[],neighborTree=[];
   model.grounds.group.traverse(object=>{
     if(!object.isMesh)return;
-    if(/lawn|berm|McKnight-Street|approximate-Landsdowne-junction/i.test(object.name))coloredGround.push(object);
-    else if(/sidewalk|curb|driveway|walk|neighborhood-paving/i.test(object.name))boundaryGround.push(object);
+    if(/^(?:north-lawn|south-lawn|grass-berms?|opposite-grass-berm|McKnight-Street|approximate-Landsdowne-junction)$/i.test(object.name))coloredGround.push(object);
+    else if(/sidewalk|curb|driveway|walk|neighborhood-paving|rear-courtyard-(?:low-lawn|return-low|utility-low)-edge|photographed-rear-courtyard-concrete/i.test(object.name))boundaryGround.push(object);
     if(object.name==='pavement-joints')roadJointBatches.push(object);
   });
   model.neighborhood.group.traverse(object=>{if(object.isMesh)neighborMeshes.push(object);});
@@ -508,6 +508,48 @@ try{
     near(model.player.x,-.96);
   }
 
+  // Exercise the confirmed rear entrances through the actual view handlers,
+  // key events, RAF movement and furnished collision set in both eras.
+  const rearDoors=[['kitchenDoor','kitchen',[1,0,0]],['utilityDoor','utility',[0,0,-1]]];
+  const doorCategories=['frontDoor','kitchenDoor','utilityDoor'].map(id=>{
+    const group=model.house.group.getObjectByName('house-'+id);assert(group,`Actual house exposes ${id} visibility`);return group;
+  });
+  const closedDoorColliders=['closed front entrance','closed kitchen exterior door','closed utility exterior door'].map(name=>{
+    const collider=model.house.colliders.find(c=>c.name===name);assert(collider,`Missing ${name}`);return collider;
+  });
+  const faceDirection=(dx,dz)=>{
+    const desired=Math.atan2(-dx,-dz),frames=Math.round(Math.abs(desired)/(1.85*.016));
+    if(frames){const code=desired>0?'ArrowLeft':'ArrowRight';key(code);tick(frames);key(code,false);}
+  };
+  for(const year of [1982,1986]){
+    clickYear(year);
+    for(const view of ['front','rooms','yard','cutaway','walk']){
+      model.chooseView(view);tick(1);
+      const open=['rooms','cutaway','walk'].includes(view);
+      for(const group of doorCategories)assert.equal(visibleInScene(group),!open,`${year}: ${group.name} follows actual ${view} visibility`);
+      for(const collider of closedDoorColliders)assert.equal(collider.enabled,!open,`${year}: ${collider.name} follows actual ${view} collision state`);
+    }
+    for(const [keyName,roomId,normal]of rearDoors){
+      const door=model.house.group.userData[keyName];assert(door,`Missing ${keyName} metadata`);assert.deepEqual(door.normal,normal);
+      const room=model.floorPlan.rooms.find(room=>room.id===roomId),start=[door.x+normal[0]*.78,door.z+normal[2]*.78];
+      assert.equal(blocked(...start),false,`${year}: outside ${roomId} approach is blocked`);
+      model.chooseView('walk',start);faceDirection(-normal[0],-normal[2]);
+      key('ArrowUp');for(let frame=0;frame<54;frame++){tick();assert.equal(blocked(model.player.x,model.player.z),false,`${year}: full avatar overlaps a solid while entering ${roomId}`);}key('ArrowUp',false);
+      const progress=(model.player.x-door.x)*normal[0]+(model.player.z-door.z)*normal[2];
+      assert(progress<-.62,`${year}: real walking stops before crossing the ${roomId} threshold`);
+      assert(pointInPolygon(model.player.x,model.player.z,room.polygon),`${year}: ${keyName} enters a room other than ${roomId}`);
+      key('ArrowDown');for(let frame=0;frame<54;frame++){tick();assert.equal(blocked(model.player.x,model.player.z),false,`${year}: full avatar overlaps a solid while leaving ${roomId}`);}key('ArrowDown',false);
+      const outward=(model.player.x-door.x)*normal[0]+(model.player.z-door.z)*normal[2];
+      assert(outward>.65,`${year}: real walking cannot leave through ${keyName}`);
+    }
+    const west=model.site.house.main.x0+model.site.house.wallInset,oldDoorZ=-13.35;
+    model.chooseView('walk',[west-.65,oldDoorZ]);faceDirection(1,0);key('ArrowUp');tick(55);key('ArrowUp',false);
+    assert(model.player.x<west-.20,`${year}: real walking still passes through the superseded west utility opening`);
+    const window=model.house.group.userData.familyWindow;
+    model.chooseView('walk',[window.x,window.z-.70]);faceDirection(0,1);key('ArrowUp');tick(55);key('ArrowUp',false);
+    assert(model.player.z<window.z-.20,`${year}: the family-room window incorrectly admits the avatar`);
+  }
+
   // The walking lens responds to actual view transitions and viewport changes.
   // These are camera/projection checks, not a claim of live-browser rendering.
   const resize=(width,height)=>{globalThis.innerWidth=width;globalThis.innerHeight=height;for(const fn of window.events.resize||[])fn({type:'resize'});};
@@ -543,7 +585,7 @@ try{
     'grass/road and family-car color exceptions, world-masked paving, and grayscale neighboring trees',
     'TV on and computer off at startup',
     'racing set reachable with Space and touch, real car movement, repeat protection, hidden-page pause and 1982 suppression',
-    '36-photo slideshow on the TV screen only',
+    '37-photo slideshow on the TV screen only',
     'slideshow updates from the actual app RAF',
     'hidden-page pause and visible-page resume respect TV power',
     'year switching preserves an off TV and its paused slideshow',
@@ -556,6 +598,9 @@ try{
     'Galleria compass across walking, driving, plans and orbit views',
     'lower walking eye, responsive portrait/landscape lens, and unchanged orbit/driving lens',
     'both eras allow actual walking through the formerly blocked TV-room table/chair passage',
+    'both eras walk through the real kitchen and relocated utility doors with full avatar collision',
+    'all three exterior door leaves and colliders follow Walk, orbit and cutaway transitions',
+    'the old west utility opening and family-room window remain impassable in both eras',
   ];
   console.log(JSON.stringify({passed:true,pointer:touchMode?'coarse':'fine',scope:'Actual app event/state integration with mocked DOM/renderer and fixture slideshow image I/O, not a WebGL or browser-layout test',checks,reachablePrompts,recoveredWalkers,recoveredCar:'jeep'},null,2));
 }finally{

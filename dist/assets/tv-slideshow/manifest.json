@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "slideCount": 36,
+  "slideCount": 37,
   "secondsPerSlide": 5,
-  "loopDurationSeconds": 180,
+  "loopDurationSeconds": 185,
   "settings": {
     "format": "image/webp",
     "maxEdge": 960,
@@ -29,9 +29,9 @@
       "reason": "Byte-identical reupload; the original already appears once in the slideshow."
     }
   ],
-  "uniqueSourceHashes": 36,
-  "sourceTotalBytes": 13847421,
-  "outputTotalBytes": 2980202,
+  "uniqueSourceHashes": 37,
+  "sourceTotalBytes": 14378025,
+  "outputTotalBytes": 3091504,
   "slides": [
     {
       "id": "aerial-block",
@@ -644,6 +644,23 @@
       "height": 720,
       "bytes": 82336,
       "outputSha256": "4d8b969718f0f7e037021c1bc8cbe41f391f2a602f29513d307fb27985e071a4"
+    },
+    {
+      "id": "historical-rear-courtyard",
+      "index": 36,
+      "section": "backyard",
+      "title": "Historical rear courtyard, window and green chair",
+      "sourceFilename": "IMG_0032.jpeg",
+      "sourceSha256": "eda2147ad48dbe89f2e524513618cd91bc12a45fbf37c4c21c09f2f921710cad",
+      "sourceBytes": 530604,
+      "sourceWidth": 1130,
+      "sourceHeight": 1536,
+      "filename": "37-historical-rear-courtyard.webp",
+      "url": "assets/tv-slideshow/37-historical-rear-courtyard.webp",
+      "width": 706,
+      "height": 960,
+      "bytes": 111302,
+      "outputSha256": "3b78cab23b8f0b78b36e1cbc5958bdf7b761a1fb1818cc87da2f4cc8d055b4d9"
     }
   ]
 }

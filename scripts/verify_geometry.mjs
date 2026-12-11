@@ -299,32 +299,69 @@ check('roof-off review hides ceilings and door headers while preserving floors, 
 });
 
 check('closed exterior doors block and open apertures admit the full avatar below their headers',()=>{
-  const doors=[house.group.userData.frontDoor,house.group.userData.utilityDoor];
+  const names=['frontDoor','kitchenDoor','utilityDoor'];
+  const doors=names.map(name=>{const door=house.group.userData[name];assert.ok(door,`Missing ${name}`);return door;});
   house.setDoorsOpen(false);
-  for(const door of doors)assert.ok(blockers(door.x,door.z).some(c=>c.name.startsWith('closed')),'Closed door has no collision');
+  for(const [index,door]of doors.entries()){
+    assert.ok(blockers(door.x,door.z).some(c=>c.name.startsWith('closed')),`${names[index]} has no closed-door collision`);
+    assert.ok(isVisible(house.group.getObjectByName('house-'+names[index])),`${names[index]} has no visible closed leaf`);
+  }
   house.setDoorsOpen(true);
-  for(const door of doors){
-    const normal=door.normal||[0,0,1];
-    for(let d=-.6;d<=.6;d+=.04){
-      const x=door.x+normal[0]*d,z=door.z+normal[2]*d;
-      const blocked=blockers(x,z);
-      assert.equal(blocked.length,0,`Open exterior threshold blocked by ${blocked.map(c=>c.name).join(', ')} at (${x},${z})`);
+  for(const year of eraYears){
+    setSceneEra(year);
+    for(const [index,door]of doors.entries()){
+      const normal=door.normal||[0,0,1],tangent=[normal[2],0,-normal[0]];
+      for(const offset of [-.06,0,.06])for(let d=-.70;d<=.90;d+=.04){
+        const x=door.x+normal[0]*d+tangent[0]*offset,z=door.z+normal[2]*d+tangent[2]*offset,floor=surfaceHeight(x,z);
+        const blocked=colliders.filter(c=>c.enabled!==false&&(c.maxY??Infinity)>floor+.06&&(c.minY??-Infinity)<floor+1.85&&x>c.minX-avatarRadius&&x<c.maxX+avatarRadius&&z>c.minZ-avatarRadius&&z<c.maxZ+avatarRadius);
+        assert.equal(blocked.length,0,`${year} ${names[index]} full avatar blocked by ${blocked.map(c=>c.name).join(', ')} at (${x},${z})`);
+      }
+      // Test actual visible triangles from both sides, at three body heights;
+      // clear collider metadata alone cannot excuse an uncut brick/render face.
+      for(const side of [-1,1])for(const offset of [-.12,0,.12])for(const y of [.35,1.10,1.78]){
+        const origin=new THREE.Vector3(door.x+normal[0]*side*.45+tangent[0]*offset,floorPlan.floorY+y,door.z+normal[2]*side*.45+tangent[2]*offset);
+        const cast=new THREE.Raycaster(origin,new THREE.Vector3(-normal[0]*side,0,-normal[2]*side),0,.90);
+        const hits=cast.intersectObject(house.group,true).filter(hit=>hit.object.isMesh&&isVisible(hit.object));
+        assert.equal(hits.length,0,`${year} ${names[index]} has a visible obstruction across its opening: ${hits.map(hit=>hit.object.name).join(', ')}`);
+      }
     }
   }
-  assert.ok(!isVisible(house.group.getObjectByName('house-frontDoor')),'Open entrance still has a solid visual leaf');
-  assert.ok(!isVisible(house.group.getObjectByName('house-utilityDoor')),'Open utility doorway still has a solid visual leaf');
+  for(const name of names)assert.ok(!isVisible(house.group.getObjectByName('house-'+name)),`Open ${name} still has a solid visual leaf`);
+  setSceneEra(defaultYear);
 });
 
-check('family room has a window barrier and outside access is through utility',()=>{
-  const window=house.group.userData.familyWindow,door=house.group.userData.utilityDoor;
+check('photographed kitchen and utility doors enter their named rooms while the family window stays a barrier',()=>{
+  const window=house.group.userData.familyWindow;
   assert.ok(window&&window.width>2.3&&window.height>1.2,'Expected the large family-room window');
   assert.ok(blockers(window.x,window.z).length>0,'Former courtyard door remains passable');
   assert.ok(!house.group.userData.courtyardDoor,'Obsolete exterior door metadata remains');
-  assert.ok(floorPlan.connections.some(([a,b])=>a==='outside'&&b==='utility'),'Utility lacks exterior access in plan');
   assert.ok(!floorPlan.connections.some(([a,b])=>a==='outside'&&b==='family'),'Plan still claims an exterior family doorway');
-  const utility=floorPlan.rooms.find(room=>room.id==='utility');
-  assert.ok(pointInPolygon(door.x+.40,door.z,utility.polygon),'The exterior opening does not enter the utility room');
-  close(surfaceHeight(door.x-.25,door.z),floorPlan.floorY,1e-6,'utility landing height');
+  for(const [key,id,normal,axis]of [['kitchenDoor','kitchen',[1,0,0],'z'],['utilityDoor','utility',[0,0,-1],'x']]){
+    const door=house.group.userData[key],room=floorPlan.rooms.find(room=>room.id===id);
+    assert.deepEqual(door.normal,normal,`${id} must face its photographed courtyard side`);assert.equal(door.axis,axis);
+    assert.ok(pointInPolygon(door.x-normal[0]*.40,door.z-normal[2]*.40,room.polygon),`${id} exterior opening enters the wrong room`);
+    assert.ok(!pointInPolygon(door.x+normal[0]*.40,door.z+normal[2]*.40,floorPlan.footprint),`${id} outer landing is not outside`);
+    assert.ok(floorPlan.connections.some(([a,b])=>a==='outside'&&b===id),`${id} lacks its confirmed exterior connection`);
+    close(surfaceHeight(door.x+normal[0]*.25,door.z+normal[2]*.25),floorPlan.floorY,1e-6,`${id} landing height`);
+  }
+  close(house.group.userData.kitchenDoor.z,-12.00,.001,'confirmed kitchen door is on the short west courtyard return');
+  close(house.group.userData.utilityDoor.x,-7.17,.001,'confirmed utility screen door is at the north end of the west wing');
+});
+
+check('the superseded west driveway utility opening is a solid rendered and colliding wall',()=>{
+  const x=site.house.main.x0+site.house.wallInset,z=-13.35;
+  house.setDoorsOpen(true);
+  for(const year of eraYears){
+    setSceneEra(year);
+    assert.ok(blockers(x,z).some(c=>!c.name.startsWith('closed')),'Opening all real doors reopens the old west utility hole');
+    for(const side of [-1,1])for(const height of [.40,1.25,1.80]){
+      const cast=new THREE.Raycaster(new THREE.Vector3(x+side*.42,floorPlan.floorY+height,z),new THREE.Vector3(-side,0,0),0,.84);
+      const hits=cast.intersectObject(house.group,true).filter(hit=>hit.object.isMesh&&isVisible(hit.object)&&!hit.object.material.transparent);
+      assert.ok(hits.length,`${year}: old west opening has no opaque wall at body height ${height}`);
+      if(side<0)assert.equal(hits[0].object.material.userData.role,'brick','Old west opening must restore exterior brick, not a hidden door leaf');
+    }
+  }
+  setSceneEra(defaultYear);
 });
 
 check('two master-bedroom openings face north and the former east window is a solid wall',()=>{
@@ -664,6 +701,21 @@ function verifyIndoorNavigation(year){
     else reachableRoomCount++;
   }
   assert.equal(failures.length,0,failures.join('\n'));
+  // The new rear entrances must join this same indoor-only component. A route
+  // through the yard cannot conceal a washer blocking the utility threshold.
+  for(const key of ['kitchenDoor','utilityDoor']){
+    const door=house.group.userData[key],normal=door.normal;
+    const target=nearestValid(door.x-normal[0]*.65,door.z-normal[2]*.65);
+    assert.ok(target>=0&&visited[target],`${year}: ${key} cannot reach the entrance hall through the furnished interior`);
+  }
+  const utilityWall=floorPlan.walls.find(wall=>wall.id==='utility-kitchen');
+  const utilityOpening=utilityWall.openings.find(opening=>opening.id==='utility-entry');
+  assert.ok(utilityOpening,'The original utility-to-kitchen opening must remain');
+  const utilityEntryX=utilityWall.a[0]+utilityOpening.center,utilityEntryZ=utilityWall.a[1];
+  for(const side of [-1,1]){
+    const target=nearestValid(utilityEntryX,utilityEntryZ+side*.35);
+    assert.ok(target>=0&&visited[target],`${year}: relocated utility exterior door cannot reach the original utility-kitchen doorway`);
+  }
   // Furnishings must also be approachable from the connected indoor floor.
   // This checks the actual collision grid rather than only item coordinates.
   for(const item of activeItems(furnishings).filter(i=>i.collide)){

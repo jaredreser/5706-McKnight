@@ -65,6 +65,10 @@ export function buildHouse(THREE, site, mats) {
   const frontWindowStyle={frame:rearWindowFrame,glass:windowGlass,sill:m.trim,screen:rearScreen,meeting:.47};
   const windowDetails=[];
   const roofPhotoDetails={downspouts:[],pairedLight:null};
+  const rearPhotoDetails={sourcePhotos:['IMG_0032.jpeg'],roofFittings:[],electricalService:null,
+    eraAssignment:[1982,1986],openingChanges:true,
+    doorMapping:'Jared identifies the narrow white multi-light door as the kitchen exit and the separate screen door as the utility exit. Their placement within the fixed room footprint follows those confirmed room assignments.',
+    uncertainty:'Fitting sizes and positions are photo-informed estimates. The utility-wing mapping of the service assembly is provisional, and hidden construction is interpreted.'};
 
   function addMesh(name, geometry, material, parent = work, shadow = true) {
     const mesh = new THREE.Mesh(geometry, material);
@@ -397,7 +401,7 @@ export function buildHouse(THREE, site, mats) {
   const west=h.westWing?{x0:h.westWing.x0+inset,x1:h.westWing.x1-inset,z0:h.westWing.z0+inset,z1:rear}:null;
   const east=h.eastWing?{x0:h.eastWing.x0+inset,x1:h.eastWing.x1-inset,z0:h.eastWing.z0+inset,z1:rear}:null;
   const courtX=h.westWing&&h.eastWing?(h.westWing.x1+h.eastWing.x0)/2:(left+right)/2;
-  const familyWindow=h.exteriorOpenings.familyWindow,utilityDoor=h.exteriorOpenings.utilityDoor;
+  const familyWindow=h.exteriorOpenings.familyWindow,utilityDoor=h.exteriorOpenings.utilityDoor,kitchenDoor=h.exteriorOpenings.kitchenDoor;
   const masterRearWindows=h.exteriorOpenings.masterRearWindows;
   const windowOpening=(center,width,bottom,height)=>({kind:'window',center,width,bottom,top:bottom+height});
   const doorOpening=(center,width,height)=>({kind:'door',center,width,bottom:porchY,top:porchY+height});
@@ -445,14 +449,16 @@ export function buildHouse(THREE, site, mats) {
     windowOpening(courtX,familyWindow.width,porchY+familyWindow.sillAboveFloor,familyWindow.height)
   ],base,wallTop);
   if(west){
-    exteriorWall('west courtyard return',[west.x1,rear],[west.x1,west.z0],[],base,wallTop);
+    exteriorWall('west courtyard return',[west.x1,rear],[west.x1,west.z0],[
+      doorOpening(kitchenDoor.z,kitchenDoor.width,kitchenDoor.height)
+    ],base,wallTop);
     exteriorWall('west wing rear wall',[west.x1,west.z0],[left,west.z0],[
-      windowOpening((h.westWing.x0+h.westWing.x1)/2,1.20,base+.92,1.12)
+      windowOpening((h.westWing.x0+h.westWing.x1)/2,1.20,base+.92,1.12),
+      doorOpening(utilityDoor.x,utilityDoor.width,utilityDoor.height)
     ],base,wallTop);
   }
   exteriorWall('west exterior wall',[left,west?west.z0:rear],[left,front],[
-    windowOpening(sideWindowZ,.83,base+1.10,1.03),
-    doorOpening(utilityDoor.z,utilityDoor.width,utilityDoor.height)
+    windowOpening(sideWindowZ,.83,base+1.10,1.03)
   ],base,wallTop);
   box('main foundation',(left+right)/2,base/2,(rear+front)/2,right-left,Math.max(base,0.1),front-rear,foundation);
   for(const [label,wing] of [['west rear wing',h.westWing],['east rear wing',h.eastWing]]){
@@ -469,6 +475,84 @@ export function buildHouse(THREE, site, mats) {
   } else rearSegments.push([main.x0,main.x1]);
   category='roof';
   gableRoof('main roof',main,eave,ridge,ridgeZ,rearSegments);
+  // IMG_0032 resolves a ribbed turbine, capped vent and short dark pipe.
+  // All boots follow the actual existing roof plane rather than a guessed
+  // horizontal height. These details remain in the roof cutaway category.
+  {
+    const galvanized=new THREE.MeshStandardMaterial({color:0xb1b5ae,roughness:.50,metalness:.68});
+    galvanized.name='Rear roof weathered silver galvanized fittings';
+    const metalSeam=new THREE.MeshStandardMaterial({color:0x707a76,roughness:.63,metalness:.52});
+    metalSeam.name='Rear roof turbine narrow folded vane seams';
+    const ventWeathered=new THREE.MeshStandardMaterial({color:0x76655b,roughness:.83,metalness:.26});
+    ventWeathered.name='Rear roof small weathered capped vent';
+    const ventDark=new THREE.MeshStandardMaterial({color:0x3f3936,roughness:.88,metalness:.12});
+    ventDark.name='Rear roof dark pipe and collar';
+    const mainNorthY=(x,z)=>eave+(z-main.z0)*northPitch;
+    const wingRoofY=(wing,x,z)=>eave+Math.min(x-wing.x0,wing.x1-x,z-wing.z0)*northPitch;
+    function roofFlash(name,x,z,width,depth,heightAt,material){
+      const corners=[[-width/2,-depth/2],[-width/2,depth/2],[width/2,depth/2],[width/2,-depth/2]];
+      face(name,corners.map(([dx,dz])=>[x+dx,heightAt(x+dx,z+dz)+.012,z+dz]),material);
+    }
+    function roofCollar(name,x,z,radius,height,heightAt,material){
+      const baseY=heightAt(x,z),positions=[],uvs=[],indices=[],segments=24;
+      for(let ring=0;ring<2;ring++)for(let i=0;i<=segments;i++){
+        const a=i/segments*Math.PI*2,xx=x+Math.cos(a)*radius,zz=z+Math.sin(a)*radius;
+        positions.push(xx,ring?baseY+height:heightAt(xx,zz)+.014,zz);uvs.push(i/segments,ring);
+      }
+      for(let i=0;i<segments;i++){const a=i,b=i+1,c=i+segments+1,d=c+1;indices.push(a,c,b,b,c,d);}
+      const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+      geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));geometry.setIndex(indices);geometry.computeVertexNormals();
+      addMesh(name,geometry,material);
+    }
+    function ring(name,x,y,z,radius,tube,material){
+      const mesh=addMesh(name,new THREE.TorusGeometry(radius,tube,5,28),material);mesh.rotation.x=Math.PI/2;mesh.position.set(x,y,z);return mesh;
+    }
+    const turbine={x:.30,z:-8.40},turbineY=mainNorthY(turbine.x,turbine.z);
+    roofFlash('historical turbine sloped flashing',turbine.x,turbine.z,.66,.62,mainNorthY,galvanized);
+    roofCollar('historical turbine slope-fitted throat',turbine.x,turbine.z,.145,.235,mainNorthY,galvanized);
+    const profile=[[.145,.222],[.202,.247],[.265,.302],[.288,.405],[.277,.493],[.224,.566],[.119,.620],[.035,.642],[0,.646]];
+    const head=addMesh('historical silver turbine curved head',new THREE.LatheGeometry(profile.map(([r,y])=>new THREE.Vector2(r,y)),36),galvanized);
+    head.position.set(turbine.x,turbineY,turbine.z);
+    for(let i=0;i<18;i++){
+      const angle=i/18*Math.PI*2;
+      const points=profile.slice(1,-1).map(([r,y],j)=>{
+        const a=angle+(j/(profile.length-3)-.5)*.48;
+        return new THREE.Vector3(turbine.x+Math.cos(a)*(r+.0025),turbineY+y,turbine.z+Math.sin(a)*(r+.0025));
+      });
+      addMesh('historical turbine curved folded vane seam',new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),13,.0038,4,false),metalSeam);
+    }
+    ring('historical turbine lower rolled rim',turbine.x,turbineY+.247,turbine.z,.203,.006,galvanized);
+    ring('historical turbine throat seam',turbine.x,turbineY+.214,turbine.z,.147,.004,metalSeam);
+    rearPhotoDetails.roofFittings.push({id:'rear-roof-turbine',type:'silver ribbed turbine ventilator',
+      x:turbine.x,z:turbine.z,baseY:turbineY,roofPlane:'main north slope',height:.646,headDiameter:.576,
+      flashing:[.66,.62],vaneCount:18,category:'roof',placement:'Estimated from photograph; base sampled from the unchanged roof plane'});
+
+    const capped={x:-2.55,z:-7.95},cappedY=mainNorthY(capped.x,capped.z);
+    roofFlash('historical capped vent sloped flashing',capped.x,capped.z,.30,.32,mainNorthY,ventWeathered);
+    roofCollar('historical capped vent slope-fitted base',capped.x,capped.z,.070,.11,mainNorthY,ventWeathered);
+    pipe('historical capped vent narrow stem',[capped.x,cappedY+.085,capped.z],[capped.x,cappedY+.285,capped.z],.055,ventWeathered);
+    ring('historical capped vent shadow opening',capped.x,cappedY+.282,capped.z,.058,.007,ventDark);
+    const hood=addMesh('historical capped vent weathered rain hood',new THREE.LatheGeometry([[.102,.310],[.105,.322],[.078,.357],[.028,.377],[0,.383]].map(([r,y])=>new THREE.Vector2(r,y)),24),ventWeathered);
+    hood.position.set(capped.x,cappedY,capped.z);
+    for(const dx of [-.052,.052])box('historical capped vent hood support',capped.x+dx,cappedY+.300,capped.z,.010,.046,.015,ventWeathered);
+    rearPhotoDetails.roofFittings.push({id:'rear-roof-capped-vent',type:'small weathered capped vent',
+      x:capped.x,z:capped.z,baseY:cappedY,roofPlane:'main north slope',height:.383,capDiameter:.210,
+      flashing:[.30,.32],category:'roof',placement:'Estimated position and weathered color; exact vent function is unconfirmed'});
+
+    if(h.westWing){
+      const vent={x:-4.25,z:-12.60},heightAt=(x,z)=>wingRoofY(h.westWing,x,z),ventY=heightAt(vent.x,vent.z);
+      roofFlash('historical short vent sloped flashing',vent.x,vent.z,.30,.32,heightAt,ventDark);
+      roofCollar('historical short vent slope-fitted boot',vent.x,vent.z,.075,.105,heightAt,ventDark);
+      const pipeMesh=addMesh('historical short open dark roof pipe',new THREE.CylinderGeometry(.044,.044,.23,20,1,true),ventDark);
+      pipeMesh.position.set(vent.x,ventY+.205,vent.z);
+      ring('historical short roof pipe open rim',vent.x,ventY+.320,vent.z,.043,.004,ventDark);
+      const throat=addMesh('historical short roof pipe recessed dark bore',new THREE.CircleGeometry(.040,20),m.dark,work,false);
+      throat.rotation.x=-Math.PI/2;throat.position.set(vent.x,ventY+.258,vent.z);
+      rearPhotoDetails.roofFittings.push({id:'rear-wing-dark-pipe',type:'short open dark pipe',x:vent.x,z:vent.z,
+        baseY:ventY,roofPlane:'west wing east slope',height:.324,pipeDiameter:.088,flashing:[.30,.32],
+        category:'roof',placement:'Provisional wing mapping; base follows the existing joined hip slope'});
+    }
+  }
   category='shell';
 
   // The front roof covers a continuous porch, with slim posts and a low slab.
@@ -640,25 +724,110 @@ export function buildHouse(THREE, site, mats) {
       reference:'IMG_9959(1).jpeg',location:'North eave near the east/master wing northwest corner',
       separateCourtyardGlobe:true,positionStatus:'Photo relationship, exact wall position inferred'};
   }
-  const utilityFrame=new THREE.Group();utilityFrame.name='utility exterior doorway';
-  utilityFrame.position.set(left-.02,porchY,utilityDoor.z);utilityFrame.rotation.y=-Math.PI/2;work.add(utilityFrame);
-  const utilityLeaf=new THREE.Group();utilityLeaf.name='utility exterior door leaf';utilityLeaf.userData.category='utilityDoor';utilityFrame.add(utilityLeaf);
-  const uw=utilityDoor.width,uh=utilityDoor.height;
-  box('utility exterior door',0,uh/2,.025,uw,uh,.065,m.trim,utilityLeaf);
-  box('utility door upper glazing',0,uh*.70,.064,uw-.25,.67,.018,m.glass,utilityLeaf,false);
-  box('utility door lower panel',0,.48,.064,uw-.22,.65,.018,doorPanel,utilityLeaf,false);
-  const utilityKnob=addMesh('utility door brass knob',new THREE.SphereGeometry(.031,10,7),warmMetal,utilityLeaf);
-  utilityKnob.position.set(uw/2-.11,.97,.105);
-  for(const xx of [-uw/2-.035,uw/2+.035])box('utility door jamb',xx,uh/2,-.005,.07,uh+.08,.24,m.trim,utilityFrame);
-  box('utility door head',0,uh+.04,-.005,uw+.14,.08,.24,m.trim,utilityFrame);
-  const driveY=site.yardHeight+.018,stepTop=(driveY+porchY)/2;
-  box('utility exterior landing',left-utilityDoor.landingDepth/2,(driveY+porchY)/2,utilityDoor.z,
-    utilityDoor.landingDepth,porchY-driveY,uw+.20,m.concrete);
-  box('utility exterior lower step',left-utilityDoor.landingDepth-utilityDoor.stepDepth/2,(driveY+stepTop)/2,utilityDoor.z,
-    utilityDoor.stepDepth,stepTop-driveY,uw+.20,m.concrete);
-  const utilityDoorCollider={name:'closed utility exterior door',minX:left-.12,maxX:left+.20,
-    minZ:utilityDoor.z-uw/2,maxZ:utilityDoor.z+uw/2,minY:porchY,maxY:porchY+uh,enabled:true};
-  colliders.push(utilityDoorCollider);
+  // The new photograph resolves the utility-wing meter and weathered service
+  // enclosure. The room assignment is confirmed; this narrow mounting area
+  // between door and window remains a practical interpretation of the photo.
+  if(west){
+    const sx=-6.45,wallZ=west.z0;
+    const service=new THREE.Group();service.name='photographed rear electrical service';
+    service.position.set(sx,0,wallZ);service.rotation.y=Math.PI;service.userData.category='shell';work.add(service);
+    const serviceMetal=new THREE.MeshStandardMaterial({color:0x969a91,roughness:.78,metalness:.38});
+    serviceMetal.name='Rear service weathered gray metal';
+    const serviceDark=new THREE.MeshStandardMaterial({color:0x666b63,roughness:.88,metalness:.24});
+    serviceDark.name='Rear service gray seams and wear';
+    const meterFace=new THREE.MeshStandardMaterial({color:0xc9c9b7,roughness:.66});
+    meterFace.name='Rear service pale unreadable meter face';
+    const meterGlass=new THREE.MeshStandardMaterial({color:0xaab6ad,roughness:.26,metalness:.08,transparent:true,opacity:.38,depthWrite:false});
+    meterGlass.name='Rear service meter glass cover';
+    function serviceTube(name,points,radius,material){
+      return addMesh(name,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p))),28,radius,6,false),material,service);
+    }
+    box('rear service cabinet body',0,1.22,.065,.30,.62,.14,serviceMetal,service);
+    box('rear service cabinet recessed door seam',0,1.22,.139,.278,.588,.009,serviceDark,service,false);
+    box('rear service cabinet weathered cover',0,1.22,.147,.266,.575,.012,serviceMetal,service);
+    box('rear service cabinet folded top lip',0,1.541,.079,.318,.023,.167,serviceMetal,service);
+    for(const y of [1.025,1.415])box('rear service cabinet small hinge',-.139,y,.156,.019,.047,.023,serviceDark,service);
+    box('rear service cabinet simple latch',.105,1.18,.160,.018,.063,.014,serviceDark,service);
+    for(const [x,y,height]of [[-.092,1.24,.28],[-.048,1.07,.12],[.041,1.35,.19],[.079,1.15,.25]])
+      box('rear service cabinet subtle vertical weathering',x,y,.1545,.0035,height,.002,serviceDark,service,false);
+    box('rear meter rectangular mounting plate',0,1.93,.024,.236,.285,.068,serviceMetal,service);
+    const housing=addMesh('rear meter circular metal housing',new THREE.CylinderGeometry(.109,.109,.070,28),serviceMetal,service);
+    housing.rotation.x=Math.PI/2;housing.position.set(0,1.93,.092);
+    const dial=addMesh('rear meter pale face without invented readings',new THREE.CircleGeometry(.094,28),meterFace,service,false);dial.position.set(0,1.93,.130);
+    for(let i=0;i<4;i++){
+      const dot=addMesh('rear meter tiny dark indicator',new THREE.CircleGeometry(.010,10),serviceDark,service,false);dot.position.set((i-1.5)*.033,1.948,.132);
+    }
+    box('rear meter tiny unreadable register',0,1.905,.133,.061,.010,.002,serviceDark,service,false);
+    const dome=addMesh('rear meter rounded clear cover',new THREE.LatheGeometry([[.099,0],[.101,.013],[.093,.041],[.071,.056],[.033,.063],[0,.065]].map(([r,y])=>new THREE.Vector2(r,y)),28),meterGlass,service,false);
+    dome.rotation.x=Math.PI/2;dome.position.set(0,1.93,.128);
+    pipe('rear meter lower connecting conduit',[0,1.53,.055],[0,1.79,.055],.022,serviceMetal,service);
+    serviceTube('rear service lower conduit',[[.045,.91,.060],[.045,.83,.060],[-.045,.75,.047],[-.045,.23,.047]],.017,serviceMetal);
+    serviceTube('rear service eave offset conduit',[[0,2.065,.055],[0,2.56,.055],[0,2.73,.120],[0,2.87,.410],[0,3.24,.48]],.021,serviceMetal);
+    for(const y of [2.24,2.54]){
+      box('rear service conduit wall saddle',0,y,.050,.076,.028,.063,serviceMetal,service);
+      for(const x of [-.031,.031])box('rear service saddle screw',x,y,.084,.007,.007,.004,serviceDark,service,false);
+    }
+    serviceTube('rear service short downturned weatherhead',[[0,3.24,.48],[0,3.31,.49],[0,3.32,.54],[0,3.27,.57]],.027,serviceMetal);
+    serviceTube('rear service dark drip loop',[[0,3.27,.575],[.10,3.14,.58],[.16,3.02,.55],[.10,2.94,.51],[-.035,3.05,.485],[0,3.23,.48]],.009,m.dark);
+    rearPhotoDetails.electricalService={id:'rear-utility-electrical-service',wall:'west wing north wall',normal:[0,0,-1],
+      x:sx,z:wallZ,cabinetCenterY:1.22,cabinetDimensions:[.30,.62,.14],meterCenterY:1.93,meterDiameter:.218,
+      cabinetFaceBounds:{minX:sx-.159,maxX:sx+.159},serviceHeadY:3.32,category:'shell',
+      collisionAdded:false,positionStatus:'Provisional placement between the user-confirmed utility doorway and existing north window; no wiring or product identity is asserted'};
+  }
+
+  // Jared identifies the narrow multi-light doorway as the kitchen exit and
+  // the screen doorway as the utility exit. Both use the existing room shell;
+  // the former provisional west-facing utility aperture is closed above.
+  const outsideDoors=[];
+  function rearDoor(label,config,screenDoor){
+    const {x,z,width:width,height:height,normal,axis}=config;
+    const frame=new THREE.Group();frame.name=label+' exterior doorway';
+    frame.position.set(x,porchY,z);frame.rotation.y=Math.atan2(normal[0],normal[2]);work.add(frame);
+    const leaf=new THREE.Group();leaf.name=label+' exterior door leaf';leaf.userData.category=label+'Door';frame.add(leaf);
+    if(screenDoor){
+      const meshScreen=new THREE.MeshStandardMaterial({color:0x48524d,roughness:.94,transparent:true,opacity:.27,depthWrite:false});
+      meshScreen.name='Photographed utility dark insect screen';
+      for(const xx of [-width/2+.027,width/2-.027])box(label+' white screen-door stile',xx,height/2,.036,.054,height,.064,m.trim,leaf);
+      for(const [y,railHeight]of [[.105,.21],[1.03,.046],[height-.027,.054]])box(label+' white screen-door rail',0,y,.036,width,railHeight,.064,m.trim,leaf);
+      for(const [low,high]of [[.21,1.006],[1.054,height-.054]]){
+        box(label+' fine dark screen',0,(low+high)/2,.033,width-.108,high-low,.004,meshScreen,leaf,false);
+        for(let xx=-width/2+.075;xx<width/2-.06;xx+=.027)box(label+' sparse screen vertical thread',xx,(low+high)/2,.037,.0012,high-low,.0012,windowTrack,leaf,false);
+        for(let yy=low+.025;yy<high;yy+=.027)box(label+' sparse screen horizontal thread',0,yy,.037,width-.108,.0012,.0012,windowTrack,leaf,false);
+      }
+      box(label+' screen latch',width/2-.072,1.03,.081,.027,.105,.030,m.dark,leaf);
+    }else{
+      const glassBottom=.84,glassTop=height-.12,glassWidth=width-.22;
+      box(label+' white lower door leaf',0,glassBottom/2,.030,width,glassBottom,.065,m.trim,leaf);
+      for(const xx of [-width/2+.055,width/2-.055])box(label+' white glazed-door stile',xx,(glassBottom+height)/2,.030,.11,height-glassBottom,.065,m.trim,leaf);
+      box(label+' white glazed-door top rail',0,height-.060,.030,width,.12,.065,m.trim,leaf);
+      box(label+' narrow upper glazing',0,(glassBottom+glassTop)/2,.030,glassWidth,glassTop-glassBottom,.012,rearWindowGlass,leaf,false);
+      for(let i=1;i<3;i++)box(label+' white vertical glazing bar',-glassWidth/2+glassWidth*i/3,(glassBottom+glassTop)/2,.049,.022,glassTop-glassBottom,.029,m.trim,leaf);
+      for(let i=0;i<=4;i++)box(label+' white horizontal glazing bar',0,glassBottom+(glassTop-glassBottom)*i/4,.049,glassWidth,.022,.029,m.trim,leaf);
+      box(label+' subtle lower door panel',0,.42,.066,width-.22,.55,.012,doorPanel,leaf,false);
+      const knob=addMesh(label+' exterior brass knob',new THREE.SphereGeometry(.028,10,7),warmMetal,leaf);knob.position.set(width/2-.068,.96,.094);
+    }
+    for(const xx of [-width/2-.035,width/2+.035])box(label+' door jamb',xx,height/2,-.005,.070,height+.08,.24,m.trim,frame);
+    box(label+' door head',0,height+.040,-.005,width+.14,.080,.24,m.trim,frame);
+    box(label+' shallow metal threshold',0,.012,.020,width+.10,.025,.23,m.metal,frame);
+    const driveY=site.yardHeight+.018,stepTop=(driveY+porchY)/2,landingWidth=width+.20;
+    const landingCenter={x:x+normal[0]*config.landingDepth/2,z:z+normal[2]*config.landingDepth/2};
+    const stepCenter={x:x+normal[0]*(config.landingDepth+config.stepDepth/2),z:z+normal[2]*(config.landingDepth+config.stepDepth/2)};
+    box(label+' exterior landing',landingCenter.x,(driveY+porchY)/2,landingCenter.z,
+      axis==='x'?landingWidth:config.landingDepth,porchY-driveY,axis==='x'?config.landingDepth:landingWidth,m.concrete);
+    box(label+' exterior lower step',stepCenter.x,(driveY+stepTop)/2,stepCenter.z,
+      axis==='x'?landingWidth:config.stepDepth,stepTop-driveY,axis==='x'?config.stepDepth:landingWidth,m.concrete);
+    const collider={name:'closed '+label+' exterior door',
+      minX:axis==='x'?x-width/2:x-Math.max(normal[0],0)*.20-Math.max(-normal[0],0)*.12,
+      maxX:axis==='x'?x+width/2:x+Math.max(normal[0],0)*.12+Math.max(-normal[0],0)*.20,
+      minZ:axis==='z'?z-width/2:z-Math.max(normal[2],0)*.20-Math.max(-normal[2],0)*.12,
+      maxZ:axis==='z'?z+width/2:z+Math.max(normal[2],0)*.12+Math.max(-normal[2],0)*.20,
+      minY:porchY,maxY:porchY+height,enabled:true};
+    colliders.push(collider);outsideDoors.push(collider);
+    return {x,z,y:porchY,width,height,normal:[...normal],axis,landingDepth:config.landingDepth,stepDepth:config.stepDepth,
+      landingWidth,landingCenter,stepCenter,stepTop,style:screenDoor?'white frame with two dark screen panels':'white multi-light glazed kitchen door'};
+  }
+  const utilityDoorDetails=rearDoor('utility',utilityDoor,true);
+  const kitchenDoorDetails=rearDoor('kitchen',kitchenDoor,false);
 
   // Detached garage. Jared confirmed both doors should be open, so this is a
   // hollow wall shell with real passable bays, not the former solid volume.
@@ -767,7 +936,7 @@ export function buildHouse(THREE, site, mats) {
   });
   const group=new THREE.Group();group.name='home';
   const categories={};
-  for(const name of ['shell','roof','ceiling','garageRoof','frontDoor','utilityDoor']){
+  for(const name of ['shell','roof','ceiling','garageRoof','frontDoor','utilityDoor','kitchenDoor']){
     const child=new THREE.Group();child.name='house-'+name;child.userData.category=name;categories[name]=child;group.add(child);
   }
   for(const batch of batches.values()){
@@ -786,15 +955,26 @@ export function buildHouse(THREE, site, mats) {
   group.userData.porch={x0:left,x1:right,z0:front,z1:main.z1-0.20,y:porchY};
   group.userData.referenceNote='Approved footprint and rooms retained. Jared confirmed two north-facing master windows and a white wall at the front-hall sightline. Family photographs guide muted reddish brick, dark reddish-brown roof, cream garage lap siding, pale metal window frames, sash tracks, upper divisions above clear lower lights, folded gutters, offset downspouts and a paired eave light. IMG_0031/0033 refine the front with plain slim cream-white posts, a pale gable, continuous plain porch header and white paired doors with four dark upper lights. Window dimensions, hidden details, fixture locations and exact colors remain estimates.';
   group.userData.photoExterior={references:['IMG_9958.jpeg','IMG_9959.jpeg','IMG_9949.jpeg','IMG_9952.jpeg','IMG_9951.jpeg','IMG_9964(1).jpeg','IMG_9949(1).jpeg','IMG_9950.jpeg','IMG_9959(1).jpeg','IMG_0031.jpeg','IMG_0033.jpeg'],brickModule:[.23,.075],garageLapExposure:.25,colors:'Photo-informed muted reddish brick and darker reddish-brown roof; aged print color remains uncertain',footprintChanged:false,openingsChanged:true,openingCorrection:'Two master windows face north; the inferred east-facing opening is closed.',latestRefinement:{openingBoundsChanged:false,windowConstruction:'Pale inset sash tracks, separate meeting rails, upper divisions and broad lower lights; courtyard center wider than side units.',roofFittings:'Open folded gutter channels, rectangular offset downspouts, and a separate two-direction lamp under the north eave.',frontReferences:['IMG_0031.jpeg','IMG_0033.jpeg'],frontFinish:'Plain cream-white porch posts and header, pale main gable without unconfirmed coarse lap-edge strips, and soft white paired entry leaves with four dark upper lights.',preserved:'Calibrated roof and wall surfaces, porch-post positions, all window/door apertures and collision extents; front-room curtains remain untouched.'}};
+  group.userData.photoExterior.references.push('IMG_0032.jpeg');
+  group.userData.photoExterior.latestRearRefinement={sourcePhoto:'IMG_0032.jpeg',roomAssignments:'Kitchen glazed door and utility screen door confirmed by Jared',
+    openingsChanged:['Kitchen doorway added on west courtyard return','Utility doorway moved to north wall of west wing','Former west driveway-facing utility aperture closed'],
+    preserved:'Family picture window, all other window apertures, interior room boundaries, front entrance and facade, roof planes and footprint',
+    roofFittings:rearPhotoDetails.roofFittings.map(({id})=>id),electricalService:'Round meter, narrow weathered cabinet, conduits and short drip loop'};
   group.userData.frontPhotoDetails={sourcePhotos:['IMG_0031.jpeg','IMG_0033.jpeg'],door:{x:doorX,z:front,width:dw,height:dh,leaves:2,upperLights:4,decorativeLowerPanels:false},porchPosts:{centers:postPositions,width:.09,decorativeCapitals:false},header:{height:.13,depth:.13},mainGable:'Plain pale painted interpretation; the photos do not resolve a board joint pattern',roofAndWallGeometryChanged:false,windowConstructionChanged:false,collidersChanged:false,eraAssignment:[1982,1986],uncertainty:'Photo colors are affected by age and exposure. Exact paint/roof product, porch connection details and hidden door construction remain estimates.'};
   group.userData.windowDetails=windowDetails;
   group.userData.roofPhotoDetails=roofPhotoDetails;
+  group.userData.rearPhotoDetails=rearPhotoDetails;
   group.userData.outerWallThickness=.20;
   group.userData.interiorCornerJoints=interiorCornerJoints;
   group.userData.masterRearWindows=east?masterRearWindows.centers.map(x=>({x,z:east.z0,
     bottom:porchY+masterRearWindows.sillAboveFloor,width:masterRearWindows.width,
     height:masterRearWindows.height,normal:[0,0,-1],axis:'x'})):[];
-  group.userData.utilityDoor={x:left,z:utilityDoor.z,y:porchY,width:uw,height:uh,normal:[-1,0,0],axis:'z'};
+  group.userData.utilityDoor=utilityDoorDetails;
+  group.userData.kitchenDoor=kitchenDoorDetails;
+  group.userData.rearDoorCorrection={sourcePhoto:'IMG_0032.jpeg',roomAssignmentsConfirmed:true,
+    kitchen:{x:kitchenDoor.x,z:kitchenDoor.z,normal:[...kitchenDoor.normal]},utility:{x:utilityDoor.x,z:utilityDoor.z,normal:[...utilityDoor.normal]},
+    formerUtilityOpening:{x:left,z:-13.35,axis:'z',width:.90,status:'Closed with continuous exterior brick and interior finish'},
+    familyRoomExteriorDoor:false,exactDimensionsStatus:'Proportions estimated inside the unchanged kitchen and utility footprints'};
   group.userData.familyWindow={x:courtX,z:rear,bottom:porchY+familyWindow.sillAboveFloor,width:familyWindow.width,height:familyWindow.height};
   let garage=null;
   if(garageInfo){
@@ -803,8 +983,8 @@ export function buildHouse(THREE, site, mats) {
     group.userData.garage={...garageInfo,items:contents.items,notes:contents.notes};
   }
   function setDoorsOpen(open){
-    categories.frontDoor.visible=!open;categories.utilityDoor.visible=!open;
-    frontDoorCollider.enabled=!open;utilityDoorCollider.enabled=!open;
+    categories.frontDoor.visible=!open;categories.utilityDoor.visible=!open;categories.kitchenDoor.visible=!open;
+    frontDoorCollider.enabled=!open;for(const collider of outsideDoors)collider.enabled=!open;
     group.userData.doorsOpen=!!open;
   }
   setDoorsOpen(false);

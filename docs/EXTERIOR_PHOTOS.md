@@ -1,6 +1,6 @@
 # Exterior refinement from family photographs
 
-Jared's historical backyard and street-facing photographs provide evidence for the original finishes and small details. The later additions `IMG_0031.jpeg` and `IMG_0033.jpeg` show the front entrance, porch and west gable more clearly. The already calibrated aerial footprint remains the geometric reference.
+Jared's historical backyard and street-facing photographs provide evidence for the original finishes and small details. `IMG_0031.jpeg` and `IMG_0033.jpeg` show the front entrance, porch and west gable more clearly. `IMG_0032.jpeg` adds the rear roof fittings, electrical service and two rear doors, whose room assignments Jared confirmed. The already calibrated aerial footprint remains the geometric reference.
 
 ## Building evidence
 
@@ -14,6 +14,7 @@ Jared's historical backyard and street-facing photographs provide evidence for t
 | `IMG_9964(1).jpeg` | The warm reddish-brown appearance of period roofs in the front setting, together with cream trim; this view was not used to change the house footprint |
 | `IMG_0031.jpeg` | White paired front entrance leaves with four small dark upper lights, slim plain porch posts, cream fascia, muted reddish brick and divided front windows |
 | `IMG_0033.jpeg` | Long low reddish-brown shingle roof, pale west gable, cream rake and eaves, and the relationship between the side brick wall and front porch |
+| `IMG_0032.jpeg` | Silver ribbed roof turbine, small weathered capped vent, short dark roof pipe, round electrical meter above a gray cabinet, cream gutters, a narrow white glazed kitchen door and a separate white-framed utility screen door |
 
 The photographs are aged color prints, with differing light and noticeable warm color casts. The reconstruction follows the relationships between brick, roof, metal, and cream paint without applying the print's yellow cast to the entire scene. Exact paint colors and the original roofing material are not established by these images.
 
@@ -34,13 +35,13 @@ The main gable keeps its existing triangular surface and rake outlines. Its fini
 
 The front entrance retains its existing **1.38 m by 2.12 m** opening at **X 1.35 m, Z −1.60 m**. The paired leaves are soft white with four small dark upper lights and narrow white glazing beads. The generic raised lower-panel mouldings are removed because the photograph shows a much plainer face. Existing hardware, mail slot, casing, threshold, door operation and collision bounds remain in place. The new photos do not justify changing window openings or sash arrangements; the existing front-room curtains are preserved.
 
-These refinements apply to **both 1982 and 1986**. The exact paint and roofing products, door construction and porch connections are uncertain, and faded prints do not establish precise colors. No roof plane, wall boundary, window aperture or door position changes in this pass. A fresh geometry build matches all **74 house/garage collider records**, all **8 window-unit metadata records**, and the prior front-door, porch, family-window, master-window and utility-door data. Geometry and transforms contain no non-finite values. `house.group.userData.frontPhotoDetails` records the new references, modeled dimensions and uncertainties.
+These refinements apply to **both 1982 and 1986**. The exact paint and roofing products, door construction and porch connections are uncertain, and faded prints do not establish precise colors. That front-only pass changed no roof plane, wall boundary, window aperture or door position and retained all **74 house/garage collider records** then present. The later rear-door correction below deliberately changes three wall runs and the rear entrances. `house.group.userData.frontPhotoDetails` records the front references, modeled dimensions and uncertainties.
 
 ## Master-window correction
 
 The two north-facing master windows are confirmed by Jared's recollection. Each modeled aperture is provisionally 1.12 m wide and 1.26 m high, with a sill 0.725 m above the interior floor. Their centers are at X = 4.85 m and 6.85 m on the existing north wall, Z = -16.073 m. Both openings lie within the master bedroom, to the east of the closet partition. Their size and spacing are estimates, while their count and shared north-facing orientation are confirmed. The thin metal construction follows the historical backyard photographs. The plan drawings import the same opening configuration as the interactive geometry.
 
-The open garage bays, stored garage belongings, house doors, room connections, calibrated site dimensions, and car placements are preserved. Roof and ceiling details remain in their existing visibility groups for cutaway views.
+The open garage bays, stored garage belongings, front entrance, interior room connections, calibrated site dimensions, and car placements are preserved. The later rear-door correction is described below. Roof and ceiling details remain in their existing visibility groups for cutaway views.
 
 These exterior finishes and details use original procedural textures and geometry. The complete reference photographs are also available as compact full-frame images in the television slideshow.
 
@@ -56,9 +57,34 @@ Gutters now have an **open folded channel and rolled cream front lip** instead o
 
 That same north eave carries a **two-head directional fitting**. A round aged-cream wall plate supports short articulated arms, dark sockets, flared pale reflector bulbs and white circular faces. One head aims northwest/down and the other northeast/down. The mount is at approximately **(X 2.415, Y 2.660, Z −16.109) m**. This placement and the precise aim angles are inferred from the photograph. The distinct single bare-globe courtyard light visible in the other historical image remains in place.
 
-These architectural details appear in **both 1982 and 1986**. No photo establishes a change between the two years. The new fittings add no collision boxes, and all **74 existing house/garage colliders** are byte-for-byte equivalent as structured records before and after this visual refinement. The house still batches details by material and visibility category. Roof gutter sections follow roof visibility; wall-mounted pipes and fittings remain with the shell.
+These architectural details appear in **both 1982 and 1986**. No photo establishes a change between the two years. The gutter and lamp refinement added no collision boxes and retained all **74 house/garage collider records** then present. The house still batches details by material and visibility category. Roof gutter sections follow roof visibility; wall-mounted pipes and fittings remain with the shell.
 
 `house.group.userData.windowDetails` records each unit's frame layout and world position. `house.group.userData.roofPhotoDetails` records the downspout paths and paired-light mount/directions for review and reproducible camera placement.
+
+## Rear roof, service assembly and confirmed exits
+
+`IMG_0032.jpeg` clearly shows three different roof fittings. Their shapes and relative scale guide the models; exact positions and dimensions are estimates. Every flashing plate and collar follows the actual existing roof plane. Roof surfaces, valleys and ridges are unchanged.
+
+| Detail | Model X, Z | Roof-contact Y | Estimated size above the roof |
+| --- | --- | --- | --- |
+| Silver turbine with curved ribs | +0.30, −8.40 | 4.291 m | 0.576 m head diameter, 0.646 m overall height |
+| Small weathered capped vent | −2.55, −7.95 | 4.462 m | 0.210 m cap diameter, 0.383 m height |
+| Short dark pipe on the west wing | −4.25, −12.60 | 3.472 m | 0.088 m pipe diameter, 0.324 m height |
+
+The turbine has a rounded silver head, curved folded seams and a short throat. The small capped vent has a weathered hood and stem; the short pipe has an open rim and recessed dark bore. The photo does not establish the precise functions of the two smaller fittings. Their geometry is merged with the existing roof visibility category, so all three disappear in roof-off views. Existing cream gutters, eaves, downspouts and lights already represent the photographed construction and are retained without duplicate channels.
+
+The round meter and tall gray service cabinet are placed on the **west wing's north wall**, at **X −6.45 m, Z −14.458 m**, between the utility door and the existing rear window. The cabinet is modeled **0.30 m wide, 0.62 m high and 0.14 m deep**, centered at **Y 1.22 m**; its top lip is 0.318 m wide. The meter is **0.218 m in diameter**, centered at **Y 1.93 m**, with a pale face, metal housing and rounded glass cover. Small seams, vertical weathering, conduit saddles, an offset conduit and a short dark drip loop capture the visible character. The narrow cabinet aspect ratio and exact placement are interpretations constrained by the existing wall openings. No brand, meter reading, wiring arrangement or concealed equipment is claimed. This wall-mounted assembly remains visible with the shell and adds no independent collision box.
+
+Jared confirmed that the **narrow white glazed door belongs to the kitchen** and the **far-right screen door belongs to the utility room**. The model now follows those room assignments:
+
+| Exit | Model center X, Z | Clear opening | Outward direction |
+| --- | --- | --- | --- |
+| Kitchen multi-light door | −3.300, −12.000 m | 0.82 × 2.04 m | East, into the courtyard |
+| Utility screen door | −7.170, −14.458 m | 0.90 × 2.04 m | North, behind the utility wing |
+
+The exact dimensions, pane count and positions within the confirmed rooms remain estimates. The kitchen door has a white lower panel and upper divided glazing; the utility door has a white frame, two dark screen panels and a low kick rail. Both have a 0.50 m landing and a further 0.32 m lower step. Their finished threshold is at **Y 0.465 m** and the lower step top at **Y 0.3165 m**. The former provisional utility opening on the west driveway-facing wall is filled with continuous exterior brick and interior finish. The family room retains its broad window and has no exterior door. Existing interior partitions and all eight window units remain fixed.
+
+The original door-opening control now operates all three exterior leaves and their matching closed-door colliders. The house/garage collider count changes from **74 to 78** only through the deliberate rear-door and wall replacements; all **59 collider records outside the three affected wall runs and rear-door records** are unchanged. A focused geometry check confirms unchanged front-entry, porch, gable and roof-surface vertex data, unchanged window metadata, finite geometry, and actual roof-ray contact at each vent base. All additions apply in both eras. `house.group.userData.rearPhotoDetails`, `kitchenDoor`, `utilityDoor` and `rearDoorCorrection` record the references, placements, opening states and uncertainty.
 
 ## Yard and boundary details
 
