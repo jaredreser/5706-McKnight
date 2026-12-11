@@ -1,4 +1,6 @@
-/* Original photographic toy references. Source files are unchanged; UV windows select the photographed figures. See assets/closet-toys/sources.json. */
+/* Original photographic toy references and their legacy source windows. Source
+ * files are unchanged. The runtime loads only the unified scene at the end of
+ * this catalog; manual cutout/composition provenance is in unified-scene.json. */
 export const toyPhotoCatalog=[
   {
     "id": "rancor",
@@ -558,3 +560,10 @@ export const toyFigureCatalog=[
     "releaseYear": 1989
   }
 ];
+
+/** One continuous white field for the full collection. */
+export const toySceneArtwork={
+  id:'unified-toy-scene',filename:'toy-collection-white.png',
+  width:3640,height:870,canvasWidth:2184,canvasHeight:522,
+  background:'#ffffff',uniqueToyCount:17,eras:[1986],
+};

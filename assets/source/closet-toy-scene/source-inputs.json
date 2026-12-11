@@ -1,0 +1,411 @@
+{
+  "photos": [
+    {
+      "id": "rancor",
+      "filename": "rancor.jpeg",
+      "width": 1600,
+      "height": 1600,
+      "maxTextureEdge": 512,
+      "sha256": "b66e726a7e120803c242d720e22bcc83109508dd876ec0e1ea92d761b72dbc2c",
+      "bytes": 266178,
+      "sourceFilename": "IMG_0038.jpeg",
+      "source": {
+        "kind": "user-supplied original photograph",
+        "uploadedName": "IMG_0038.jpeg"
+      },
+      "originalBytesPreserved": true,
+      "backgroundRetained": true
+    },
+    {
+      "id": "wicket",
+      "filename": "wicket.jpeg",
+      "width": 793,
+      "height": 1120,
+      "maxTextureEdge": 512,
+      "sha256": "10e8de39532b019170ad296fb8ebaf1e073170fd702813fdbbc94808b7173572",
+      "bytes": 158331,
+      "sourceFilename": "IMG_0037.jpeg",
+      "source": {
+        "kind": "user-supplied original photograph",
+        "uploadedName": "IMG_0037.jpeg"
+      },
+      "originalBytesPreserved": true,
+      "backgroundRetained": true
+    },
+    {
+      "id": "tie-pilot",
+      "filename": "tie-pilot.png",
+      "width": 500,
+      "height": 500,
+      "maxTextureEdge": 512,
+      "sha256": "4cf4e453ea5a6b553f21e206b3b94df015a1c72b86d0876eafcaa18a7dd06bf2",
+      "bytes": 160777,
+      "sourceFilename": "IMG_0039.png",
+      "source": {
+        "kind": "user-supplied original photograph",
+        "uploadedName": "IMG_0039.png"
+      },
+      "originalBytesPreserved": true,
+      "backgroundRetained": true
+    },
+    {
+      "id": "granite",
+      "filename": "granite.jpg",
+      "width": 2048,
+      "height": 2048,
+      "maxTextureEdge": 512,
+      "sha256": "4cd3717758d3cd5ba7441db33478cbcaaf62ca474ae50b68da4b3eeea1e8cedb",
+      "bytes": 250354,
+      "sourceFilename": "granite-rock-lords-1986-front.jpg",
+      "source": {
+        "page": "https://twistedtoys.co.uk/products/vintage-1986-80s-rock-lords-granite-good-rock-warrior-transforming-action-figure",
+        "image": "https://twistedtoys.co.uk/cdn/shop/products/rocklords_granite_loose_1024x1024%402x.jpg?v=1624454254",
+        "pageRef": "turn889018963image0",
+        "imageRef": "turn889018963image0",
+        "kind": "downloaded original photograph"
+      },
+      "originalBytesPreserved": true,
+      "backgroundRetained": true
+    },
+    {
+      "id": "batman",
+      "filename": "batman.jpg",
+      "width": 1108,
+      "height": 1733,
+      "maxTextureEdge": 512,
+      "sha256": "c68a1e30734547834b7e288319bb0318ff66310688b6466443911d7a7f2e507b",
+      "bytes": 255276,
+      "sourceFilename": "batman-super-powers-1984-front.jpg",
+      "source": {
+        "page": "https://thetoycollectorsguide.com/super-powers-collection-1984/",
+        "image": "https://i0.wp.com/thetoycollectorsguide.com/wp-content/uploads/2025/02/img_4827-1.jpg?resize=1108%2C1733&ssl=1",
+        "pageRef": "turn620701098view0",
+        "imageRef": "turn816074706view0",
+        "kind": "downloaded original photograph"
+      },
+      "originalBytesPreserved": true,
+      "backgroundRetained": true
+    },
+    {
+      "id": "superman",
+      "filename": "superman.jpg",
+      "width": 758,
+      "height": 1570,
+      "maxTextureEdge": 512,
+      "sha256": "284f8bd84878d89a3453fc205bd625a335170a12d55830e35549db9aa5c7b8c3",
+      "bytes": 161252,
+      "sourceFilename": "superman-super-powers-1984-front.jpg",
+      "source": {
+        "page": "https://thetoycollectorsguide.com/super-powers-collection-1984/",
+        "image": "https://i0.wp.com/thetoycollectorsguide.com/wp-content/uploads/2025/02/img_4740-1.jpg?resize=758%2C1570&ssl=1",
+        "pageRef": "turn620701098view0",
+        "imageRef": "turn816074706view3",
+        "kind": "downloaded original photograph"
+      },
+      "originalBytesPreserved": true,
+      "backgroundRetained": true
+    },
+    {
+      "id": "cy-kill",
+      "filename": "cy-kill.jpg",
+      "width": 499,
+      "height": 640,
+      "maxTextureEdge": 512,
+      "sha256": "c04ffc3a5fa1b36b1b750e4f266f68bb69f93dadebcf70918f7a0d81e119d188",
+      "bytes": 62915,
+      "sourceFilename": "cy-kill-original-front.jpg",
+      "source": {
+        "page": "https://www.tfu.info/Gobots/Renegades/Cy-Kill/cy-kill.htm",
+        "image": "https://www.tfu.info/Gobots/Renegades/Cy-Kill/robotmode.jpg",
+        "pageRef": "turn255550444view2",
+        "imageRef": "turn245318781view5",
+        "kind": "downloaded original photograph"
+      },
+      "originalBytesPreserved": true,
+      "backgroundRetained": true
+    },
+    {
+      "id": "twin-twist",
+      "filename": "twin-twist.jpg",
+      "width": 735,
+      "height": 919,
+      "maxTextureEdge": 512,
+      "sha256": "084fcd154a18a43c63de395737d28cf64f5b2c902f2083fd9246574d666a326c",
+      "bytes": 48812,
+      "sourceFilename": "twin-twist-vanda-museum-front.jpg",
+      "source": {
+        "page": "https://collections.vam.ac.uk/item/O36382/twin-twist-transformer-takara/",
+        "image": "https://framemark.vam.ac.uk/collections/2025PF7530/full/735%2C/0/default.jpg",
+        "pageRef": "turn813171428image2",
+        "imageRef": "turn813171428image2",
+        "kind": "downloaded original photograph"
+      },
+      "originalBytesPreserved": true,
+      "backgroundRetained": true
+    },
+    {
+      "id": "pretender-bumblebee",
+      "filename": "pretender-bumblebee.jpg",
+      "width": 420,
+      "height": 640,
+      "maxTextureEdge": 512,
+      "sha256": "8f2a1417548a7280f22c49259b71149ba1ce13691feb76fad61e2266653c5b40",
+      "bytes": 50171,
+      "sourceFilename": "bumblebee-pretender-1989-bareheaded-shell.jpg",
+      "source": {
+        "page": "https://www.tfu.info/1989/Autobot/Bumblebee/bumblebee.htm",
+        "image": "https://www.tfu.info/1989/Autobot/Bumblebee/shell.jpg",
+        "pageRef": "turn422649833view0",
+        "imageRef": "turn813171428view1",
+        "kind": "downloaded original photograph"
+      },
+      "originalBytesPreserved": true,
+      "backgroundRetained": true
+    }
+  ],
+  "figures": [
+    {
+      "id": "rancor",
+      "label": "Rancor",
+      "width": 1600,
+      "height": 1600,
+      "bounds": [
+        196,
+        44,
+        1352,
+        1458
+      ],
+      "sha256": "b66e726a7e120803c242d720e22bcc83109508dd876ec0e1ea92d761b72dbc2c",
+      "bytes": 266178,
+      "releaseYear": null,
+      "source": {
+        "kind": "user-supplied original photograph",
+        "uploadedName": "IMG_0038.jpeg"
+      },
+      "notes": [
+        "Complete raised hand, lowered hand, feet and tail; white source backdrop remains."
+      ],
+      "photoId": "rancor",
+      "filename": "rancor.jpeg",
+      "originalBytesPreserved": true
+    },
+    {
+      "id": "wicket",
+      "label": "Wicket the Ewok",
+      "width": 793,
+      "height": 1120,
+      "bounds": [
+        61,
+        0,
+        661,
+        1084
+      ],
+      "sha256": "10e8de39532b019170ad296fb8ebaf1e073170fd702813fdbbc94808b7173572",
+      "bytes": 158331,
+      "releaseYear": null,
+      "source": {
+        "kind": "user-supplied original photograph",
+        "uploadedName": "IMG_0037.jpeg"
+      },
+      "notes": [
+        "Full visible toy and staff. Staff tip meets original top edge, so keep top at0. Body is much shorter than the overall staff-bearing rectangle."
+      ],
+      "photoId": "wicket",
+      "filename": "wicket.jpeg",
+      "originalBytesPreserved": true
+    },
+    {
+      "id": "tie-pilot",
+      "label": "Imperial TIE Fighter Pilot",
+      "width": 500,
+      "height": 500,
+      "bounds": [
+        143,
+        22,
+        343,
+        481
+      ],
+      "sha256": "4cf4e453ea5a6b553f21e206b3b94df015a1c72b86d0876eafcaa18a7dd06bf2",
+      "bytes": 160777,
+      "releaseYear": null,
+      "source": {
+        "kind": "user-supplied original photograph",
+        "uploadedName": "IMG_0039.png"
+      },
+      "notes": [
+        "Complete helmet, lowered blaster, hands and feet. Preserve exact supplied dark suit and teal glove/boot colors; original white backdrop remains. No independent vintage-year assertion."
+      ],
+      "photoId": "tie-pilot",
+      "filename": "tie-pilot.png",
+      "originalBytesPreserved": true
+    },
+    {
+      "id": "granite",
+      "label": "Rock Lords Granite",
+      "width": 2048,
+      "height": 2048,
+      "bounds": [
+        240,
+        110,
+        1765,
+        1896
+      ],
+      "sha256": "4cd3717758d3cd5ba7441db33478cbcaaf62ca474ae50b68da4b3eeea1e8cedb",
+      "bytes": 250354,
+      "releaseYear": 1986,
+      "source": {
+        "page": "https://twistedtoys.co.uk/products/vintage-1986-80s-rock-lords-granite-good-rock-warrior-transforming-action-figure",
+        "image": "https://twistedtoys.co.uk/cdn/shop/products/rocklords_granite_loose_1024x1024%402x.jpg?v=1624454254",
+        "pageRef": "turn889018963image0",
+        "imageRef": "turn889018963image0",
+        "kind": "downloaded original photograph"
+      },
+      "notes": [
+        "Complete gray/blue figure with full feet, clean pale background. This separate photo has no red accessory; user IMG_0034 shows the red accessory for optional geometry/reference."
+      ],
+      "photoId": "granite",
+      "filename": "granite.jpg",
+      "originalBytesPreserved": true
+    },
+    {
+      "id": "batman",
+      "label": "Super Powers Batman",
+      "width": 1108,
+      "height": 1733,
+      "bounds": [
+        22,
+        12,
+        1090,
+        1710
+      ],
+      "sha256": "c68a1e30734547834b7e288319bb0318ff66310688b6466443911d7a7f2e507b",
+      "bytes": 255276,
+      "releaseYear": 1984,
+      "source": {
+        "page": "https://thetoycollectorsguide.com/super-powers-collection-1984/",
+        "image": "https://i0.wp.com/thetoycollectorsguide.com/wp-content/uploads/2025/02/img_4827-1.jpg?resize=1108%2C1733&ssl=1",
+        "pageRef": "turn620701098view0",
+        "imageRef": "turn816074706view0",
+        "kind": "downloaded original photograph"
+      },
+      "notes": [
+        "Full body, cape tips and feet; white source backdrop remains."
+      ],
+      "photoId": "batman",
+      "filename": "batman.jpg",
+      "originalBytesPreserved": true
+    },
+    {
+      "id": "superman",
+      "label": "Super Powers Superman",
+      "width": 758,
+      "height": 1570,
+      "bounds": [
+        24,
+        15,
+        741,
+        1554
+      ],
+      "sha256": "284f8bd84878d89a3453fc205bd625a335170a12d55830e35549db9aa5c7b8c3",
+      "bytes": 161252,
+      "releaseYear": 1984,
+      "source": {
+        "page": "https://thetoycollectorsguide.com/super-powers-collection-1984/",
+        "image": "https://i0.wp.com/thetoycollectorsguide.com/wp-content/uploads/2025/02/img_4740-1.jpg?resize=758%2C1570&ssl=1",
+        "pageRef": "turn620701098view0",
+        "imageRef": "turn816074706view3",
+        "kind": "downloaded original photograph"
+      },
+      "notes": [
+        "Full cloth cape, body and feet; white source backdrop remains."
+      ],
+      "photoId": "superman",
+      "filename": "superman.jpg",
+      "originalBytesPreserved": true
+    },
+    {
+      "id": "cy-kill",
+      "label": "GoBots Cy-Kill",
+      "width": 499,
+      "height": 640,
+      "bounds": [
+        0,
+        0,
+        499,
+        640
+      ],
+      "sha256": "c04ffc3a5fa1b36b1b750e4f266f68bb69f93dadebcf70918f7a0d81e119d188",
+      "bytes": 62915,
+      "releaseYear": 1983,
+      "source": {
+        "page": "https://www.tfu.info/Gobots/Renegades/Cy-Kill/cy-kill.htm",
+        "image": "https://www.tfu.info/Gobots/Renegades/Cy-Kill/robotmode.jpg",
+        "pageRef": "turn255550444view2",
+        "imageRef": "turn245318781view5",
+        "kind": "downloaded original photograph"
+      },
+      "notes": [
+        "Original small red/white/blue figure. Source is already tightly framed; retain all pixels to avoid clipping wheels or head."
+      ],
+      "photoId": "cy-kill",
+      "filename": "cy-kill.jpg",
+      "originalBytesPreserved": true
+    },
+    {
+      "id": "twin-twist",
+      "label": "Transformers Twin Twist",
+      "width": 735,
+      "height": 919,
+      "bounds": [
+        66,
+        150,
+        579,
+        726
+      ],
+      "sha256": "084fcd154a18a43c63de395737d28cf64f5b2c902f2083fd9246574d666a326c",
+      "bytes": 48812,
+      "releaseYear": 1985,
+      "source": {
+        "page": "https://collections.vam.ac.uk/item/O36382/twin-twist-transformer-takara/",
+        "image": "https://framemark.vam.ac.uk/collections/2025PF7530/full/735%2C/0/default.jpg",
+        "pageRef": "turn813171428image2",
+        "imageRef": "turn813171428image2",
+        "kind": "downloaded original photograph"
+      },
+      "notes": [
+        "Museum photo with full figure and silver blaster. Pale gray source backdrop remains. Release year 1985 from TFU; museum search result dates object to 1985\u20131987."
+      ],
+      "photoId": "twin-twist",
+      "filename": "twin-twist.jpg",
+      "originalBytesPreserved": true
+    },
+    {
+      "id": "pretender-bumblebee",
+      "label": "Pretender Bumblebee",
+      "width": 420,
+      "height": 640,
+      "bounds": [
+        2,
+        0,
+        418,
+        640
+      ],
+      "sha256": "8f2a1417548a7280f22c49259b71149ba1ce13691feb76fad61e2266653c5b40",
+      "bytes": 50171,
+      "releaseYear": 1989,
+      "source": {
+        "page": "https://www.tfu.info/1989/Autobot/Bumblebee/bumblebee.htm",
+        "image": "https://www.tfu.info/1989/Autobot/Bumblebee/shell.jpg",
+        "pageRef": "turn422649833view0",
+        "imageRef": "turn813171428view1",
+        "kind": "downloaded original photograph"
+      },
+      "notes": [
+        "Complete bare-headed human shell, matching the display form in user IMG_0034. Released in 1989, after both scene years; retain by request."
+      ],
+      "photoId": "pretender-bumblebee",
+      "filename": "pretender-bumblebee.jpg",
+      "originalBytesPreserved": true
+    }
+  ]
+}

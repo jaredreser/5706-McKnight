@@ -1,0 +1,1598 @@
+{
+  "schemaVersion": 1,
+  "authorizedManualComposition": true,
+  "generatedPixels": false,
+  "sourceRgbPixelsUnmodified": true,
+  "alphaMethod": "Neutral background keys plus hand-defined 4x antialiased polygons; original RGB pixels preserved.",
+  "coordinateConvention": "Crop and source boxes are left, top, right, bottom with exclusive right/bottom. Polygon coordinates are local to the stated source crop.",
+  "script": "prepare_cutouts_b.py",
+  "items": [
+    {
+      "id": "he-man",
+      "file": "he-man.png",
+      "sourceFile": "he-man.jpg",
+      "sourceSha256": "a01f9c3f03c7de31c3b76ca91d625560fc91a68a1209904a8fef7f6a7790dc10",
+      "sourceDimensions": [
+        1800,
+        1800
+      ],
+      "source": {
+        "kind": "collector photograph",
+        "page": "https://motuvintagevariants.com/products/taiwan-he-man",
+        "image": "https://motuvintagevariants.com/cdn/shop/products/Taiwan-He-Man-Front-1.jpg?v=1631950866&width=1800"
+      },
+      "sourceCrop": [
+        360,
+        84,
+        1532,
+        1645
+      ],
+      "mask": {
+        "sat": 15,
+        "dark": 196
+      },
+      "alphaTrimWithinCrop": [
+        11,
+        17,
+        1153,
+        1541
+      ],
+      "sourceVisibleBox": [
+        371,
+        101,
+        1513,
+        1625
+      ],
+      "outputDimensions": [
+        1148,
+        1530
+      ],
+      "padding": 3,
+      "visiblePixels": 679500,
+      "sha256": "067f62735de6feecf6b5dc1a723a058ccbc600d6dae63727339cc59108c0e255",
+      "notes": "Full original He-Man, axe, sword handle and shield; gray plastic accessories retained.",
+      "qc": {
+        "transparentOutside": true,
+        "sourceRgbPreserved": true,
+        "fullFigureOrPair": true,
+        "visuallyReviewed": true,
+        "review": "White and checkerboard contact sheets; both vehicle pairs also examined at 2x. Original Serpentor right-fin clipping retained."
+      }
+    },
+    {
+      "id": "battle-armor-skeletor",
+      "file": "battle-armor-skeletor.png",
+      "sourceFile": "battle-armor-skeletor.jpg",
+      "sourceSha256": "c7ad214d2e2a2d0df0781d4cbc4f2e92d9f250daec99700b69b5ccb1d0858cf9",
+      "sourceDimensions": [
+        1800,
+        1800
+      ],
+      "source": {
+        "kind": "collector photograph",
+        "page": "https://motuvintagevariants.com/products/usa-battle-armor-skeletor",
+        "image": "https://motuvintagevariants.com/cdn/shop/files/USA-Battle-Armor-Skeletor-1.jpg?v=1691374470&width=1800"
+      },
+      "sourceCrop": [
+        130,
+        215,
+        1436,
+        1650
+      ],
+      "mask": {
+        "sat": 17,
+        "dark": 190,
+        "shadowStart": 1500
+      },
+      "alphaTrimWithinCrop": [
+        14,
+        17,
+        1288,
+        1417
+      ],
+      "sourceVisibleBox": [
+        144,
+        232,
+        1418,
+        1632
+      ],
+      "outputDimensions": [
+        1280,
+        1406
+      ],
+      "padding": 3,
+      "visiblePixels": 657947,
+      "sha256": "a3cf9ddd912c5d946b0e6d272f249594bc1e0ff232037d73652901f4c54ce68e",
+      "notes": "Original Battle Armor Skeletor with the photographed silver battle-damage slashes; staff and sword retained.",
+      "qc": {
+        "transparentOutside": true,
+        "sourceRgbPreserved": true,
+        "fullFigureOrPair": true,
+        "visuallyReviewed": true,
+        "review": "White and checkerboard contact sheets; both vehicle pairs also examined at 2x. Original Serpentor right-fin clipping retained."
+      }
+    },
+    {
+      "id": "buzz-off",
+      "file": "buzz-off.png",
+      "sourceFile": "buzz-off.jpg",
+      "sourceSha256": "265d45b69dde7ab7624a6a2d706448d9d233d551c56138150c6f0faf8651beae",
+      "sourceDimensions": [
+        1512,
+        1683
+      ],
+      "source": {
+        "kind": "collector photograph",
+        "page": "https://battleramblog.com/buzz-off-heroic-spy-in-the-sky-1984/",
+        "image": "https://battleramblog.com/wp-content/uploads/2017/01/Buzz-Off-13.jpg"
+      },
+      "sourceCrop": [
+        38,
+        95,
+        1388,
+        1633
+      ],
+      "mask": {
+        "sat": 20,
+        "dark": 178
+      },
+      "alphaTrimWithinCrop": [
+        13,
+        12,
+        1333,
+        1521
+      ],
+      "sourceVisibleBox": [
+        51,
+        107,
+        1371,
+        1616
+      ],
+      "outputDimensions": [
+        1326,
+        1515
+      ],
+      "padding": 3,
+      "visiblePixels": 1012482,
+      "sha256": "d2dba6c016554df369b6e73a0f7a849e058501fabda6b5450e92a2bcf6595b4a",
+      "notes": "Original Buzz-Off with yellow helmet, translucent yellow wings and brown axe. The removable helmet is present in this selected original source.",
+      "qc": {
+        "transparentOutside": true,
+        "sourceRgbPreserved": true,
+        "fullFigureOrPair": true,
+        "visuallyReviewed": true,
+        "review": "White and checkerboard contact sheets; both vehicle pairs also examined at 2x. Original Serpentor right-fin clipping retained."
+      }
+    },
+    {
+      "id": "hordak",
+      "file": "hordak.png",
+      "sourceFile": "hordak.jpg",
+      "sourceSha256": "50a8bdbbebbb22aeb932cb5a3964b3e7abcad29e461921d56843a9033b863fd3",
+      "sourceDimensions": [
+        1182,
+        1491
+      ],
+      "source": {
+        "kind": "collector photograph",
+        "page": "https://battleramblog.com/hordak-ruthless-leader-of-the-evil-horde-1985/",
+        "image": "https://battleramblog.com/wp-content/uploads/2017/07/Hordak-13.jpg"
+      },
+      "sourceCrop": [
+        20,
+        166,
+        1100,
+        1456
+      ],
+      "mask": {
+        "sat": 12,
+        "dark": 193
+      },
+      "alphaTrimWithinCrop": [
+        12,
+        15,
+        1060,
+        1273
+      ],
+      "sourceVisibleBox": [
+        32,
+        181,
+        1080,
+        1439
+      ],
+      "outputDimensions": [
+        1054,
+        1264
+      ],
+      "padding": 3,
+      "visiblePixels": 543064,
+      "sha256": "d98d0246a9264e76ac3cf19d8dce07114d63062ea190a75d858e8fc28b778f40",
+      "notes": "Original Hordak, including pale ivory crossbow, white face paint and red cape.",
+      "qc": {
+        "transparentOutside": true,
+        "sourceRgbPreserved": true,
+        "fullFigureOrPair": true,
+        "visuallyReviewed": true,
+        "review": "White and checkerboard contact sheets; both vehicle pairs also examined at 2x. Original Serpentor right-fin clipping retained."
+      }
+    },
+    {
+      "id": "recondo",
+      "file": "recondo.png",
+      "sourceFile": "recondo.jpg",
+      "sourceSha256": "0d59f7764af8ceea398646623cbf5975e096f456c3d8e883557854465c03d274",
+      "sourceDimensions": [
+        904,
+        2243
+      ],
+      "source": {
+        "kind": "collector photograph",
+        "page": "https://www.3djoes.com/recondo.html",
+        "image": "https://www.3djoes.com/uploads/1/3/3/9/13396852/1984-recondo-v1-a-by-phillip-donnelly_orig.jpg"
+      },
+      "sourceCrop": [
+        28,
+        20,
+        875,
+        2198
+      ],
+      "mask": {
+        "white": true,
+        "shadowStart": 2030
+      },
+      "alphaTrimWithinCrop": [
+        14,
+        12,
+        832,
+        2159
+      ],
+      "sourceVisibleBox": [
+        42,
+        32,
+        860,
+        2179
+      ],
+      "outputDimensions": [
+        824,
+        2153
+      ],
+      "padding": 3,
+      "visiblePixels": 1011673,
+      "sha256": "9970a6c0c73db77f6b80d04a083260ac1ee6df274f588443218b8d4703cc6082",
+      "notes": "Original Recondo, hat and complete boots; no accessories invented.",
+      "qc": {
+        "transparentOutside": true,
+        "sourceRgbPreserved": true,
+        "fullFigureOrPair": true,
+        "visuallyReviewed": true,
+        "review": "White and checkerboard contact sheets; both vehicle pairs also examined at 2x. Original Serpentor right-fin clipping retained."
+      }
+    },
+    {
+      "id": "copperhead",
+      "file": "copperhead.png",
+      "sourceFile": "copperhead.jpg",
+      "sourceSha256": "696c53d70daa48740337740f75c6f47fb5c09c031d2fb5d849388f45a84a76a1",
+      "sourceDimensions": [
+        746,
+        1958
+      ],
+      "source": {
+        "kind": "collector photograph",
+        "page": "https://www.3djoes.com/copperhead.html",
+        "image": "https://www.3djoes.com/uploads/1/3/3/9/13396852/1984-copperhead-v1-a-by-phillip-donnelly_orig.jpg"
+      },
+      "sourceCrop": [
+        20,
+        18,
+        730,
+        1900
+      ],
+      "mask": {
+        "white": true,
+        "shadowStart": 1700
+      },
+      "alphaTrimWithinCrop": [
+        12,
+        12,
+        695,
+        1860
+      ],
+      "sourceVisibleBox": [
+        32,
+        30,
+        715,
+        1878
+      ],
+      "outputDimensions": [
+        689,
+        1854
+      ],
+      "padding": 3,
+      "visiblePixels": 742482,
+      "sha256": "d28012bb52e19a1902dcfc18988e510c6aea97c470f83743212deb832175020c",
+      "notes": "Original Copperhead; pale chest emblem, hands and complete boots retained.",
+      "qc": {
+        "transparentOutside": true,
+        "sourceRgbPreserved": true,
+        "fullFigureOrPair": true,
+        "visuallyReviewed": true,
+        "review": "White and checkerboard contact sheets; both vehicle pairs also examined at 2x. Original Serpentor right-fin clipping retained."
+      }
+    },
+    {
+      "id": "condor",
+      "file": "condor.png",
+      "sourceFile": "collection-shelf.jpeg",
+      "sourceSha256": "bd5554d0598667cacc6dd29d743ee5c989a71d3faa4c23ab02bcd64b519ebe64",
+      "sourceDimensions": [
+        1536,
+        1152
+      ],
+      "source": {
+        "kind": "user-supplied photograph",
+        "page": null,
+        "image": null
+      },
+      "sourceCrop": [
+        10,
+        615,
+        460,
+        910
+      ],
+      "mask": {
+        "id": "condor",
+        "filename": "collection-shelf.jpeg",
+        "box": [
+          10,
+          615,
+          460,
+          910
+        ],
+        "polygons": [
+          [
+            [
+              201,
+              14
+            ],
+            [
+              205,
+              16
+            ],
+            [
+              210,
+              23
+            ],
+            [
+              212,
+              26
+            ],
+            [
+              219,
+              26
+            ],
+            [
+              219,
+              31
+            ],
+            [
+              224,
+              30
+            ],
+            [
+              227,
+              33
+            ],
+            [
+              238,
+              31
+            ],
+            [
+              243,
+              32
+            ],
+            [
+              248,
+              33
+            ],
+            [
+              258,
+              35
+            ],
+            [
+              263,
+              39
+            ],
+            [
+              266,
+              48
+            ],
+            [
+              273,
+              49
+            ],
+            [
+              289,
+              52
+            ],
+            [
+              301,
+              60
+            ],
+            [
+              328,
+              68
+            ],
+            [
+              365,
+              84
+            ],
+            [
+              368,
+              88
+            ],
+            [
+              380,
+              88
+            ],
+            [
+              388,
+              93
+            ],
+            [
+              394,
+              102
+            ],
+            [
+              403,
+              109
+            ],
+            [
+              406,
+              116
+            ],
+            [
+              401,
+              121
+            ],
+            [
+              391,
+              126
+            ],
+            [
+              401,
+              128
+            ],
+            [
+              411,
+              132
+            ],
+            [
+              420,
+              142
+            ],
+            [
+              428,
+              155
+            ],
+            [
+              433,
+              170
+            ],
+            [
+              433,
+              185
+            ],
+            [
+              429,
+              198
+            ],
+            [
+              420,
+              210
+            ],
+            [
+              408,
+              217
+            ],
+            [
+              395,
+              222
+            ],
+            [
+              382,
+              222
+            ],
+            [
+              367,
+              218
+            ],
+            [
+              356,
+              213
+            ],
+            [
+              351,
+              220
+            ],
+            [
+              327,
+              229
+            ],
+            [
+              307,
+              231
+            ],
+            [
+              307,
+              234
+            ],
+            [
+              327,
+              231
+            ],
+            [
+              331,
+              232
+            ],
+            [
+              332,
+              235
+            ],
+            [
+              330,
+              237
+            ],
+            [
+              310,
+              239
+            ],
+            [
+              310,
+              244
+            ],
+            [
+              335,
+              247
+            ],
+            [
+              343,
+              246
+            ],
+            [
+              357,
+              237
+            ],
+            [
+              362,
+              236
+            ],
+            [
+              365,
+              238
+            ],
+            [
+              364,
+              242
+            ],
+            [
+              354,
+              250
+            ],
+            [
+              347,
+              255
+            ],
+            [
+              332,
+              258
+            ],
+            [
+              325,
+              258
+            ],
+            [
+              320,
+              265
+            ],
+            [
+              313,
+              270
+            ],
+            [
+              305,
+              273
+            ],
+            [
+              232,
+              274
+            ],
+            [
+              227,
+              272
+            ],
+            [
+              225,
+              269
+            ],
+            [
+              213,
+              273
+            ],
+            [
+              209,
+              272
+            ],
+            [
+              207,
+              269
+            ],
+            [
+              209,
+              266
+            ],
+            [
+              224,
+              259
+            ],
+            [
+              220,
+              256
+            ],
+            [
+              219,
+              252
+            ],
+            [
+              222,
+              249
+            ],
+            [
+              228,
+              246
+            ],
+            [
+              224,
+              242
+            ],
+            [
+              217,
+              242
+            ],
+            [
+              209,
+              243
+            ],
+            [
+              199,
+              241
+            ],
+            [
+              193,
+              237
+            ],
+            [
+              188,
+              229
+            ],
+            [
+              186,
+              220
+            ],
+            [
+              157,
+              209
+            ],
+            [
+              123,
+              200
+            ],
+            [
+              97,
+              192
+            ],
+            [
+              90,
+              204
+            ],
+            [
+              79,
+              212
+            ],
+            [
+              66,
+              215
+            ],
+            [
+              51,
+              215
+            ],
+            [
+              38,
+              211
+            ],
+            [
+              28,
+              202
+            ],
+            [
+              21,
+              192
+            ],
+            [
+              18,
+              181
+            ],
+            [
+              18,
+              176
+            ],
+            [
+              16,
+              172
+            ],
+            [
+              20,
+              168
+            ],
+            [
+              20,
+              161
+            ],
+            [
+              23,
+              150
+            ],
+            [
+              30,
+              141
+            ],
+            [
+              40,
+              134
+            ],
+            [
+              51,
+              128
+            ],
+            [
+              65,
+              127
+            ],
+            [
+              78,
+              129
+            ],
+            [
+              89,
+              136
+            ],
+            [
+              97,
+              145
+            ],
+            [
+              99,
+              155
+            ],
+            [
+              108,
+              150
+            ],
+            [
+              122,
+              147
+            ],
+            [
+              142,
+              145
+            ],
+            [
+              157,
+              143
+            ],
+            [
+              177,
+              142
+            ],
+            [
+              172,
+              116
+            ],
+            [
+              170,
+              90
+            ],
+            [
+              171,
+              58
+            ],
+            [
+              174,
+              49
+            ],
+            [
+              178,
+              46
+            ],
+            [
+              178,
+              33
+            ],
+            [
+              183,
+              30
+            ],
+            [
+              193,
+              30
+            ],
+            [
+              195,
+              21
+            ],
+            [
+              195,
+              16
+            ]
+          ]
+        ],
+        "holes": [
+          [
+            [
+              198,
+              53
+            ],
+            [
+              210,
+              52
+            ],
+            [
+              211,
+              63
+            ],
+            [
+              209,
+              72
+            ],
+            [
+              212,
+              78
+            ],
+            [
+              208,
+              83
+            ],
+            [
+              206,
+              91
+            ],
+            [
+              208,
+              102
+            ],
+            [
+              212,
+              112
+            ],
+            [
+              215,
+              122
+            ],
+            [
+              216,
+              135
+            ],
+            [
+              211,
+              139
+            ],
+            [
+              205,
+              141
+            ],
+            [
+              202,
+              120
+            ],
+            [
+              200,
+              99
+            ]
+          ],
+          [
+            [
+              282,
+              258
+            ],
+            [
+              315,
+              258
+            ],
+            [
+              309,
+              263
+            ],
+            [
+              302,
+              265
+            ],
+            [
+              287,
+              265
+            ]
+          ]
+        ],
+        "note": "Brad Turner and green Condor retained together from the original collection photograph. Neighboring Buzz-Off and gray figure fragments removed. Existing occlusion by the motorcycle and low original resolution remain; no hidden parts reconstructed."
+      },
+      "alphaTrimWithinCrop": [
+        14,
+        12,
+        436,
+        277
+      ],
+      "sourceVisibleBox": [
+        24,
+        627,
+        446,
+        892
+      ],
+      "outputDimensions": [
+        428,
+        271
+      ],
+      "padding": 3,
+      "visiblePixels": 55536,
+      "sha256": "c1e4362c3967ccc87ef96c8505cf1659736fafea15a5eb890af0bf5c9d5cbd8a",
+      "notes": "Brad Turner and green Condor retained together from the original collection photograph. Neighboring Buzz-Off and gray figure fragments removed. Existing occlusion by the motorcycle and low original resolution remain; no hidden parts reconstructed.",
+      "qc": {
+        "transparentOutside": true,
+        "sourceRgbPreserved": true,
+        "fullFigureOrPair": true,
+        "visuallyReviewed": true,
+        "review": "White and checkerboard contact sheets; both vehicle pairs also examined at 2x. Original Serpentor right-fin clipping retained."
+      }
+    },
+    {
+      "id": "serpentor",
+      "file": "serpentor.png",
+      "sourceFile": "collection-shelf.jpeg",
+      "sourceSha256": "bd5554d0598667cacc6dd29d743ee5c989a71d3faa4c23ab02bcd64b519ebe64",
+      "sourceDimensions": [
+        1536,
+        1152
+      ],
+      "source": {
+        "kind": "user-supplied photograph",
+        "page": null,
+        "image": null
+      },
+      "sourceCrop": [
+        1158,
+        465,
+        1536,
+        885
+      ],
+      "mask": {
+        "id": "serpentor",
+        "filename": "collection-shelf.jpeg",
+        "box": [
+          1158,
+          465,
+          1536,
+          885
+        ],
+        "polygons": [
+          [
+            [
+              216,
+              17
+            ],
+            [
+              228,
+              14
+            ],
+            [
+              237,
+              15
+            ],
+            [
+              244,
+              17
+            ],
+            [
+              246,
+              22
+            ],
+            [
+              251,
+              23
+            ],
+            [
+              253,
+              27
+            ],
+            [
+              257,
+              28
+            ],
+            [
+              259,
+              34
+            ],
+            [
+              257,
+              40
+            ],
+            [
+              252,
+              44
+            ],
+            [
+              251,
+              46
+            ],
+            [
+              258,
+              42
+            ],
+            [
+              267,
+              41
+            ],
+            [
+              276,
+              42
+            ],
+            [
+              279,
+              47
+            ],
+            [
+              281,
+              54
+            ],
+            [
+              283,
+              63
+            ],
+            [
+              284,
+              72
+            ],
+            [
+              287,
+              77
+            ],
+            [
+              289,
+              87
+            ],
+            [
+              295,
+              93
+            ],
+            [
+              300,
+              105
+            ],
+            [
+              302,
+              116
+            ],
+            [
+              306,
+              125
+            ],
+            [
+              307,
+              130
+            ],
+            [
+              305,
+              134
+            ],
+            [
+              304,
+              146
+            ],
+            [
+              301,
+              159
+            ],
+            [
+              301,
+              173
+            ],
+            [
+              300,
+              180
+            ],
+            [
+              309,
+              193
+            ],
+            [
+              318,
+              212
+            ],
+            [
+              324,
+              229
+            ],
+            [
+              325,
+              242
+            ],
+            [
+              322,
+              251
+            ],
+            [
+              317,
+              258
+            ],
+            [
+              320,
+              264
+            ],
+            [
+              323,
+              276
+            ],
+            [
+              324,
+              290
+            ],
+            [
+              323,
+              295
+            ],
+            [
+              334,
+              301
+            ],
+            [
+              345,
+              310
+            ],
+            [
+              351,
+              322
+            ],
+            [
+              354,
+              337
+            ],
+            [
+              365,
+              337
+            ],
+            [
+              378,
+              333
+            ],
+            [
+              378,
+              376
+            ],
+            [
+              344,
+              373
+            ],
+            [
+              333,
+              375
+            ],
+            [
+              318,
+              380
+            ],
+            [
+              300,
+              389
+            ],
+            [
+              277,
+              397
+            ],
+            [
+              241,
+              400
+            ],
+            [
+              213,
+              398
+            ],
+            [
+              181,
+              395
+            ],
+            [
+              156,
+              392
+            ],
+            [
+              143,
+              385
+            ],
+            [
+              136,
+              381
+            ],
+            [
+              131,
+              374
+            ],
+            [
+              127,
+              370
+            ],
+            [
+              124,
+              364
+            ],
+            [
+              123,
+              358
+            ],
+            [
+              117,
+              356
+            ],
+            [
+              88,
+              352
+            ],
+            [
+              70,
+              350
+            ],
+            [
+              54,
+              348
+            ],
+            [
+              49,
+              344
+            ],
+            [
+              53,
+              340
+            ],
+            [
+              40,
+              336
+            ],
+            [
+              30,
+              341
+            ],
+            [
+              20,
+              348
+            ],
+            [
+              12,
+              354
+            ],
+            [
+              8,
+              351
+            ],
+            [
+              13,
+              344
+            ],
+            [
+              21,
+              335
+            ],
+            [
+              31,
+              328
+            ],
+            [
+              44,
+              323
+            ],
+            [
+              59,
+              317
+            ],
+            [
+              62,
+              313
+            ],
+            [
+              69,
+              313
+            ],
+            [
+              76,
+              315
+            ],
+            [
+              88,
+              316
+            ],
+            [
+              101,
+              321
+            ],
+            [
+              109,
+              324
+            ],
+            [
+              117,
+              325
+            ],
+            [
+              131,
+              326
+            ],
+            [
+              134,
+              314
+            ],
+            [
+              141,
+              305
+            ],
+            [
+              149,
+              302
+            ],
+            [
+              151,
+              286
+            ],
+            [
+              155,
+              283
+            ],
+            [
+              156,
+              278
+            ],
+            [
+              161,
+              275
+            ],
+            [
+              165,
+              274
+            ],
+            [
+              170,
+              277
+            ],
+            [
+              169,
+              274
+            ],
+            [
+              159,
+              265
+            ],
+            [
+              152,
+              256
+            ],
+            [
+              145,
+              243
+            ],
+            [
+              140,
+              229
+            ],
+            [
+              139,
+              218
+            ],
+            [
+              140,
+              207
+            ],
+            [
+              144,
+              195
+            ],
+            [
+              150,
+              183
+            ],
+            [
+              158,
+              171
+            ],
+            [
+              164,
+              162
+            ],
+            [
+              169,
+              155
+            ],
+            [
+              170,
+              151
+            ],
+            [
+              166,
+              150
+            ],
+            [
+              164,
+              145
+            ],
+            [
+              163,
+              137
+            ],
+            [
+              161,
+              132
+            ],
+            [
+              162,
+              127
+            ],
+            [
+              166,
+              119
+            ],
+            [
+              169,
+              112
+            ],
+            [
+              171,
+              104
+            ],
+            [
+              174,
+              100
+            ],
+            [
+              174,
+              92
+            ],
+            [
+              176,
+              83
+            ],
+            [
+              180,
+              75
+            ],
+            [
+              186,
+              67
+            ],
+            [
+              193,
+              61
+            ],
+            [
+              200,
+              56
+            ],
+            [
+              194,
+              52
+            ],
+            [
+              192,
+              48
+            ],
+            [
+              193,
+              42
+            ],
+            [
+              196,
+              36
+            ],
+            [
+              197,
+              30
+            ],
+            [
+              202,
+              25
+            ],
+            [
+              208,
+              21
+            ]
+          ]
+        ],
+        "holes": [
+          [
+            [
+              112,
+              326
+            ],
+            [
+              130,
+              327
+            ],
+            [
+              130,
+              341
+            ],
+            [
+              126,
+              347
+            ],
+            [
+              117,
+              345
+            ]
+          ],
+          [
+            [
+              294,
+              279
+            ],
+            [
+              305,
+              274
+            ],
+            [
+              314,
+              272
+            ],
+            [
+              317,
+              283
+            ],
+            [
+              318,
+              290
+            ],
+            [
+              308,
+              285
+            ],
+            [
+              298,
+              284
+            ]
+          ]
+        ],
+        "note": "Serpentor and golden Cobra Air Chariot retained together from the user photograph. Neighboring blue toy and shelf removed. The right fin is clipped by the original photo edge and remains clipped; no invented extension. Figure legs naturally hidden by cobra hood."
+      },
+      "alphaTrimWithinCrop": [
+        6,
+        12,
+        378,
+        403
+      ],
+      "sourceVisibleBox": [
+        1164,
+        477,
+        1536,
+        868
+      ],
+      "outputDimensions": [
+        378,
+        397
+      ],
+      "padding": 3,
+      "visiblePixels": 62469,
+      "sha256": "33ab571127b37fc9c0208206cd4ad0a3e52b4945a40a4feb2a80fccea8c94479",
+      "notes": "Serpentor and golden Cobra Air Chariot retained together from the user photograph. Neighboring blue toy and shelf removed. The right fin is clipped by the original photo edge and remains clipped; no invented extension. Figure legs naturally hidden by cobra hood.",
+      "qc": {
+        "transparentOutside": true,
+        "sourceRgbPreserved": true,
+        "fullFigureOrPair": true,
+        "visuallyReviewed": true,
+        "review": "White and checkerboard contact sheets; both vehicle pairs also examined at 2x. Original Serpentor right-fin clipping retained."
+      }
+    }
+  ]
+}

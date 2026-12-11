@@ -129,6 +129,14 @@ node scripts/export_preview_scene.mjs --wardrobe-only --output /tmp/mcknight-war
 blender -b --python scripts/render_previews.py -- --scene /tmp/mcknight-wardrobe/scene.json --output dist/previews --views child-wardrobe
 ```
 
-## Closet toy display
+## Single photographic closet toy scene
 
-The v22 addition puts all 17 unique requested franchise toys on two shallow shelves above the closet clothes. They use fixed original-photo views with preserved proportions, with the large Rancor beside the smaller Wicket and TIE pilot. The full collection belongs to the 1986 memory view; the shelves remain empty in 1982. [Display arrangement, sources and validation](CLOSET_TOYS.md).
+The v23 refinement combines all 17 unique requested toys into one continuous photographic scene on white above the closet clothes. The toys are manually isolated from the supplied and documented vintage reference pictures, then arranged on a common white ground with preserved proportions and relative sizes. Rancor remains substantially larger than Wicket and the TIE pilot. The original reference files remain unchanged.
+
+One **1.82 × 0.435 m** image face sits in front of a white backing above a **1.88 × 0.30 m** wooden tray. The tray top remains **1.90 m above the floor**. The former individual cards and intermediate shelf are removed. The resulting two physical item records preserve the 17 collection-member IDs as metadata and retain one overhead collider. The clothes, comic shelf and closet access keep their existing positions.
+
+The complete scene belongs to the **1986** memory view, including the requested **1989 Pretender Bumblebee** as an intentional memory exception. **1982** retains only the blank white backing and tray. A **3640 × 870 PNG** supplies one stable **2184 × 522 runtime texture**, shared across year changes. No image processing occurs in the animation loop.
+
+`dist/assets/closet-toys/unified-scene.json` records the combined image's provenance, while `dist/assets/closet-toys/sources.json` remains the unchanged original-reference record. Source cutouts and composition scripts are retained in `assets/source/closet-toy-scene`. The combined image and downloaded toy references stay out of the television's unchanged 43-photo, five-second slideshow.
+
+[Combined closet scene](../dist/previews/closet-toy-scene.webp) · [Walking-height doorway view](../dist/previews/closet-toy-scene-walking.webp) · [Display arrangement, sources and validation](CLOSET_TOYS.md).

@@ -22,7 +22,7 @@ import {tvRoomArtwork} from '../dist/js/tv-room-photo-assets.js';
 import {createTVPhotoSlideshow} from '../dist/js/tv-photo-slideshow.js';
 import {tvPhotoSlides} from '../dist/js/tv-photo-catalog.js';
 import {buildChildhoodWardrobe} from '../dist/js/childhood-wardrobe.js';
-import {createClosetToyAssets,toyPhotoCatalog} from '../dist/js/closet-toy-assets.js';
+import {createClosetToyAssets,toyPhotoCatalog,toySceneArtwork} from '../dist/js/closet-toy-assets.js';
 import {buildClosetToyShelf} from '../dist/js/closet-toy-shelf.js';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -75,7 +75,7 @@ for(const art of Object.values(tvRoomArtwork)){
 const tvSlideshow=createTVPhotoSlideshow(THREE,{slides:tvPhotoSlides,initialIndex:tvPhotoIndex,now:()=>0,createCanvas:(w,h)=>canvas.createCanvas(w,h),loadImage:url=>canvas.loadImage(fileURLToPath(url))});
 if(!await tvSlideshow.ready)throw new Error('Could not load the television photograph for preview.');
 const closetToyAssets=createClosetToyAssets(THREE,{createCanvas:(w,h)=>canvas.createCanvas(w,h),loadImage:url=>canvas.loadImage(fileURLToPath(url))});
-if(!await closetToyAssets.ready)throw new Error('Could not load the childhood toy photographs for preview.');
+if(!await closetToyAssets.ready)throw new Error('Could not load the unified childhood toy scene for preview.');
 const furnishings=buildFurnishings(THREE,site,floorPlan,{...photoAssets,...closetToyAssets,tvSlideshow});
 tvSlideshow.setPlaying(false,0);
 const backyard=buildBackyardMemories(THREE,site);
@@ -140,6 +140,7 @@ for(const [id,art] of Object.entries(comicArtwork))payload.assetHashes[`assets/c
 for(const art of Object.values(tvRoomArtwork))payload.assetHashes[`assets/tv-room/${art.filename}`]=createHash('sha256').update(await fs.readFile(fileURLToPath(art.url))).digest('hex');
 for(const slide of tvPhotoSlides)payload.assetHashes[`assets/tv-slideshow/${slide.filename}`]=createHash('sha256').update(await fs.readFile(fileURLToPath(slide.url))).digest('hex');
 for(const atlas of toyPhotoCatalog)payload.assetHashes[`assets/closet-toys/${atlas.filename}`]=createHash('sha256').update(await fs.readFile(path.join(root,'dist/assets/closet-toys',atlas.filename))).digest('hex');
+payload.assetHashes[`assets/closet-toys/${toySceneArtwork.filename}`]=createHash('sha256').update(await fs.readFile(path.join(root,'dist/assets/closet-toys',toySceneArtwork.filename))).digest('hex');
 const materialIds=new Map(),textureIds=new Map();
 async function textureInfo(texture) {
   if(!texture)return null;

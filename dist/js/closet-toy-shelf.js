@@ -1,63 +1,63 @@
-/* Jared's requested toy collection, displayed as photographs on two
- * shallow wooden shelves. Shelf placement and toy sizes are working estimates.
- * The requested later Bumblebee remains with the collection in the 1986 view.
+/* One continuous, white-background scene for Jared's complete toy collection.
+ * A single image face replaces the individual cards and intermediate shelf.
+ * The 17 original member IDs remain metadata, not overlapping scene objects.
  */
 import {createFurnishingKit} from './furnishing-kit.js';
-import {closetToyArtwork} from './closet-toy-assets.js';
+import {toyFigureCatalog,toySceneArtwork} from './closet-toy-assets.js';
 
 export const closetToyShelfLayout=Object.freeze({
   x:4.60,z:-5.325,width:1.88,depth:.33,bottom:1.88,height:.455,cleatHeight:.30,
-  boardDepth:.30,boardThickness:.020,lowerTop:1.90,upperTop:2.18,
-  photoZ:-5.168,backFaceZ:-5.49,frontEdgeZ:-5.16,
+  boardDepth:.30,boardThickness:.020,lowerTop:1.90,
+  sceneWidth:1.82,sceneHeight:.435,photoZ:-5.168,
+  backingFaceZ:-5.170,backingThickness:.008,backFaceZ:-5.49,frontEdgeZ:-5.16,
   viewPoint:Object.freeze({x:4.60,z:-4.70}),
 });
 
-// Target heights convey the relative toy scales. Width-limited fitting can
-// reduce a broad photographed object, but never stretches its source pixels.
-// Repeated Granite and Serpentor requests are deliberately one entry each.
-export const closetToyEntries=Object.freeze([
-  {id:'rancor',label:'Rancor',row:'lower',height:.240,slot:.300,aspect:1.04},
-  {id:'wicket',label:'Wicket',row:'lower',height:.065,slot:.120,aspect:.60},
-  {id:'tie-pilot',label:'TIE pilot',row:'lower',height:.095,slot:.130,aspect:.55},
-  {id:'condor',label:'Condor',row:'lower',height:.105,slot:.280,aspect:2.05},
-  {id:'buzz-off',label:'Buzz-Off',row:'lower',height:.140,slot:.220,aspect:.92},
-  {id:'hordak',label:'Hordak',row:'lower',height:.140,slot:.200,aspect:.78},
-  {id:'he-man',label:'He-Man',row:'lower',height:.140,slot:.200,aspect:.76},
-  {id:'battle-armor-skeletor',label:'Battle Armor Skeletor',row:'lower',height:.140,slot:.220,aspect:.82},
-  {id:'granite',label:'Granite',row:'upper',height:.120,slot:.180,aspect:.74},
-  {id:'batman',label:'Batman',row:'upper',height:.125,slot:.180,aspect:.72},
-  {id:'superman',label:'Superman',row:'upper',height:.125,slot:.180,aspect:.65},
-  {id:'cy-kill',label:'Cy-Kill',row:'upper',height:.130,slot:.190,aspect:.86},
-  {id:'serpentor',label:'Serpentor',row:'upper',height:.130,slot:.260,aspect:1.75},
-  {id:'recondo',label:'Recondo',row:'upper',height:.095,slot:.140,aspect:.60},
-  {id:'copperhead',label:'Copperhead',row:'upper',height:.095,slot:.140,aspect:.56},
-  {id:'twin-twist',label:'Twin Twist',row:'upper',height:.100,slot:.200,aspect:.91},
-  {id:'pretender-bumblebee',label:'Pretender Bumblebee',row:'upper',height:.140,slot:.200,aspect:.77},
-].map(entry=>Object.freeze(entry)));
+export const closetToyEntries=Object.freeze(toyFigureCatalog.map(figure=>Object.freeze({id:figure.id,label:figure.label})));
+
+// The live loader places one contained image on a stable white canvas. These
+// fractions use the physical panel aspect, avoiding canvas-rounding distortion.
+// Unknown source dimensions leave the geometry usable during image preparation.
+export function toySceneContain(art=toySceneArtwork){
+  const width=art.width,height=art.height,layout=closetToyShelfLayout;
+  if(!(Number.isFinite(width)&&width>0&&Number.isFinite(height)&&height>0))return null;
+  const sourceAspect=width/height,displayAspect=layout.sceneWidth/layout.sceneHeight;
+  const w=sourceAspect>displayAspect?1:sourceAspect/displayAspect;
+  const h=sourceAspect>displayAspect?displayAspect/sourceAspect:1;
+  const x=(1-w)/2,y=(1-h)/2;
+  return {sourceAspect,displayAspect,uvRect:[x,y,x+w,y+h],
+    width:layout.sceneWidth*w,height:layout.sceneHeight*h,
+    canvasRect:{x:x*art.canvasWidth,y:y*art.canvasHeight,width:w*art.canvasWidth,height:h*art.canvasHeight}};
+}
 
 export function buildClosetToyShelf(THREE,site,plan,options={}){
-  const kit=createFurnishingKit(THREE,plan,'Child closet photographic toy collection');
-  const layout=closetToyShelfLayout;
+  const kit=createFurnishingKit(THREE,plan,'Child closet unified toy scene'),layout=closetToyShelfLayout;
+  const art={...toySceneArtwork,...options.toySceneArtwork};
+  const contain=toySceneContain(art),sceneId='child-closet-toy-scene';
+  const collectionMembers=[...new Map(toyFigureCatalog.map(figure=>[figure.id,figure])).values()].map(figure=>({
+    id:'child-closet-toy-'+figure.id,toyId:figure.id,name:figure.label,sceneId,
+    collectionId:'child-closet-toy-collection',eras:[1986],active:true,individualGeometry:false,
+    source:figure.source||null,releaseYear:figure.releaseYear??null,
+    intentionalMemoryException:figure.id==='pretender-bumblebee',
+    eraBasis:figure.id==='pretender-bumblebee'?
+      'The requested 1989 Pretender Bumblebee remains with the collection in the 1986 view as an intentional memory exception.':
+      'The requested collection is displayed together in 1986; individual acquisition dates are not established.',
+  }));
   const wood=kit.material('child closet toy shelf warm oak',0x96734f,{wood:true,roughness:.75});
   const edge=kit.material('child closet toy shelf end grain',0x7b5c3e,{wood:true,roughness:.82});
-  const backing=kit.material('child closet photo display warm off-white backing',0xe7e4de,{wood:false,roughness:1});
+  const backing=kit.material('child closet continuous white scene backing',0xffffff,{wood:false,roughness:1});
   const screws=kit.material('child closet toy shelf small steel fixings',0x787b75,{roughness:.50,metalness:.55});
-  const shelf=kit.item({id:'child-closet-toy-shelf',name:'Two-tier closet toy display shelf',roomId:'child-closet',
+  const shelf=kit.item({id:'child-closet-toy-shelf',name:'Closet toy scene shelf and white backing',roomId:'child-closet',
     x:layout.x,z:layout.z,width:layout.width,depth:layout.depth,height:layout.height,bottom:layout.bottom,symbol:'shelf',
     eras:[1982,1986],spatialScope:'overhead-closet-display',supportWall:'office-south',
-    supportSurfacesAboveFloor:{lower:layout.lowerTop,upper:layout.upperTop},
-    notes:'Two shallow wooden shelves are mounted above the existing clothes and rail. The lower board underside is 1.88 m above the floor, leaving the normal 1.85 m walking body clear. The empty shelf is shared by both years; all 17 requested photographic toys appear together in 1986. The shelf and positions are practical estimates, not details recovered from a family photograph.'});
-  for(const [row,top]of [['lower',layout.lowerTop],['upper',layout.upperTop]]){
-    kit.box(shelf,`${row} shallow wooden toy shelf`,layout.width,layout.boardThickness,layout.boardDepth,
-      0,top-layout.bottom-layout.boardThickness/2,.015,wood);
-    kit.box(shelf,`${row} wooden shelf front edge`,layout.width,.014,.004,
-      0,top-layout.bottom-.009,.163,edge);
-    const backHeight=row==='lower'?.258:.155;
-    kit.box(shelf,`${row} warm off-white photographic backboard`,layout.width-.06,backHeight,.008,
-      0,top-layout.bottom+backHeight/2,-.131,backing);
-  }
-  // The rear faces touch the room's actual inside wall at Z -5.49. Cleats
-  // connect the two boards without introducing supports at floor level.
+    supportSurfacesAboveFloor:{lower:layout.lowerTop},
+    notes:'One lower wooden tray supports a continuous white board above the unchanged clothes and rail. The former intermediate shelf and individual photo cards are removed. The underside stays 1.88 m above the floor, clear of the normal walking body. The shelf and empty white backing appear in both years.'});
+  kit.box(shelf,'single lower wooden toy tray',layout.width,layout.boardThickness,layout.boardDepth,
+    0,layout.lowerTop-layout.bottom-layout.boardThickness/2,.015,wood);
+  kit.box(shelf,'lower wooden tray front edge',layout.width,.014,.004,
+    0,layout.lowerTop-layout.bottom-.009,.163,edge);
+  kit.box(shelf,'one continuous white toy scene backing',layout.sceneWidth,layout.sceneHeight,layout.backingThickness,
+    0,layout.lowerTop-layout.bottom+layout.sceneHeight/2,layout.backingFaceZ-layout.backingThickness/2-layout.z,backing);
   for(const x of [-.86,0,.86]){
     kit.box(shelf,'rear wall-mounted shelf cleat',.045,layout.cleatHeight,.030,x,layout.cleatHeight/2,-.150,wood);
     for(const y of [.038,.252]){
@@ -65,68 +65,35 @@ export function buildClosetToyShelf(THREE,site,plan,options={}){
       screw.rotation.x=Math.PI/2;
     }
   }
+  // Short, hidden arms tie the upright board to the wall cleats. They are not
+  // display tiers and remain behind the single continuous white face.
+  for(const x of [-.84,.84])kit.box(shelf,'rear support arm for continuous backing',.025,.018,.282,x,.25,.006,wood);
 
-  const photoMaterials=new Map(),placement=[];
-  function photographMaterial(art,id){
-    const texture=art.texture||null,atlas=art.atlas||id,alpha=(art.transparent??art.transparency??false)!==false;
-    const key=`${atlas}:${texture?.uuid||'headless'}:${Number(alpha)}`;
-    if(photoMaterials.has(key))return photoMaterials.get(key);
-    // Clone the kit's cached material so a later headless build cannot clear
-    // textures from an existing live scene. Shared source images reuse a batch.
-    const mat=kit.material(`closet toy photographs ${atlas}`,0xffffff,{wood:false,roughness:1,
-      metalness:0,side:THREE.DoubleSide,transparent:alpha,alphaTest:alpha?.15:0,depthWrite:true}).clone();
-    mat.name=`closet toy photographs ${atlas}`;
-    mat.map=texture;mat.color.setHex(texture?0xffffff:0xe7e0d3);
-    mat.userData={...mat.userData,role:'closet-toy-photograph',atlas,alphaCutout:alpha};
-    mat.needsUpdate=true;photoMaterials.set(key,mat);return mat;
-  }
-  function sourceAspect(art,fallback){
-    if(Number.isFinite(art.aspect)&&art.aspect>0)return art.aspect;
-    if(Number.isFinite(art.width)&&Number.isFinite(art.height)&&art.width>0&&art.height>0)return art.width/art.height;
-    return fallback;
-  }
-  function uvRectangle(art){
-    const r=art.uvRect??[0,0,1,1];
-    if(!Array.isArray(r)||r.length!==4||!r.every(Number.isFinite)||r[0]<0||r[1]<0||r[2]>1||r[3]>1||r[2]<=r[0]||r[3]<=r[1])
-      throw new Error(`Invalid toy artwork UV rectangle for ${art.id||art.label||'unnamed entry'}`);
-    return [...r];
-  }
-  for(const row of ['lower','upper']){
-    const entries=closetToyEntries.filter(entry=>entry.row===row);
-    let cursor=layout.x-entries.reduce((sum,entry)=>sum+entry.slot,0)/2;
-    for(const entry of entries){
-      const art={...(closetToyArtwork[entry.id]||{}),...(options.toyArtwork?.[entry.id]||{})};
-      const aspect=sourceAspect(art,entry.aspect),uvRect=uvRectangle(art);
-      const maxWidth=entry.slot-.024,height=Math.min(entry.height,maxWidth/aspect),width=height*aspect;
-      const x=cursor+entry.slot/2;cursor+=entry.slot;
-      const bottom=row==='lower'?layout.lowerTop:layout.upperTop,id=`child-closet-toy-${entry.id}`;
-      const intentionalMemoryException=entry.id==='pretender-bumblebee';
-      const item=kit.item({id,name:art.label||entry.label,roomId:'child-closet',x,z:layout.photoZ,width,depth:.002,height,bottom,
-        category:'detail',symbol:'toy',collide:false,eras:[1986],toyId:entry.id,collectionId:'child-closet-toy-collection',displayRow:row,
-        support:'wooden closet display shelf',supportId:'child-closet-toy-shelf',supportSurfaceY:plan.floorY+bottom,
-        photographicRepresentation:true,artworkAspect:aspect,artworkUVRect:uvRect,artworkAtlas:art.atlas||null,
-        artworkSource:art.source||null,artworkSourceId:art.atlas||entry.id,requestedHeight:entry.height,widthFitScale:height/entry.height,
-        facingDirection:'south',intentionalMemoryException,
-        eraBasis:intentionalMemoryException?
-          'The requested 1989 Pretender Bumblebee is intentionally kept with the remembered collection in the 1986 view. This is a memory-display exception, not a historical availability claim.':
-          'The requested toy collection is shown together in the later childhood view; individual acquisition dates are not established.',
-        notes:'Fixed photographic display panel, bottom-aligned to its physical shelf. The original source-photo crop aspect is preserved; broad images are uniformly reduced to fit their cell. Original photographic backgrounds remain visible. Display size and shelf position are estimates. No additional walking collider is created.'});
-      const geometry=new THREE.PlaneGeometry(width,height),uv=geometry.attributes.uv;
-      for(let i=0;i<uv.count;i++)uv.setXY(i,uvRect[0]+uv.getX(i)*(uvRect[2]-uvRect[0]),uvRect[1]+uv.getY(i)*(uvRect[3]-uvRect[1]));
-      const photo=kit.mesh(item,`${entry.label} photographic display`,geometry,photographMaterial(art,entry.id),0,height/2,0);
-      photo.castShadow=Boolean(art.texture);photo.receiveShadow=true;
-      placement.push({id,toyId:entry.id,row,x,z:layout.photoZ,width,height,bottomAboveFloor:bottom,
-        topAboveFloor:bottom+height,aspect,uvRect,supportId:'child-closet-toy-shelf'});
-    }
-  }
+  const display=kit.item({id:sceneId,name:'Complete childhood toy collection on white',roomId:'child-closet',
+    x:layout.x,z:layout.photoZ,width:layout.sceneWidth,depth:.002,height:layout.sceneHeight,bottom:layout.lowerTop,
+    category:'detail',symbol:'photo',collide:false,eras:[1986],collectionId:'child-closet-toy-collection',
+    collectionMembers,representation:'one-continuous-image',imageSurfaceCount:1,
+    supportId:'child-closet-toy-shelf',supportSurfaceY:plan.floorY+layout.lowerTop,facingDirection:'south',
+    artworkFilename:art.filename,sourceImageDimensions:{width:art.width??null,height:art.height??null},
+    canvasDimensions:{width:art.canvasWidth,height:art.canvasHeight},containedScene:contain,
+    notes:'All 17 catalog members share one uninterrupted image on white. The complete source scene is contained without cropping or stretching on the stable canvas texture. Catalog member IDs are metadata only; there are no individual toy card meshes. The single image is hidden in 1982.'});
+  const picture=new THREE.MeshBasicMaterial({color:0xffffff,map:options.toySceneTexture||null,
+    side:THREE.DoubleSide,transparent:false,depthWrite:true,toneMapped:false});
+  picture.name='one continuous white-background childhood toy scene';
+  picture.userData={role:'closet-toy-scene',sourceScene:'unified-toy-scene',imageSurfaceCount:1};
+  const face=kit.mesh(display,'single complete toy collection image',new THREE.PlaneGeometry(layout.sceneWidth,layout.sceneHeight),picture,0,layout.sceneHeight/2,0);
+  face.castShadow=false;face.receiveShadow=false;
   const result=kit.finish();
-  result.group.userData={...result.group.userData,collectionId:'child-closet-toy-collection',uniqueToyCount:17,
-    shelfLayout:{...layout},photographicDisplays:true,placement,
-    historicalStatus:'Shelf dimensions and positions are inferred. The user-requested collection is shown together in 1986, including the intentional later Pretender Bumblebee memory exception.'};
-  return {...result,placements:placement,notes:[
-    'All 17 distinct requested toys are represented by fixed original-photo display panels on two physical closet shelves, with thin warm off-white backboards. Repeated Granite and Serpentor mentions are deduplicated.',
-    'The lower shelf top is 1.90 m above the floor and the upper shelf top is 2.18 m. Their rear cleats meet the closet wall, above the existing garments and comics.',
-    'The shelf remains empty in 1982. All toy photographs appear in 1986, including the intentionally grouped 1989 Pretender Bumblebee.',
-    'Rancor is much larger than Wicket and the TIE pilot; the MOTU figures use a larger target height than the smaller G.I. Joe figures. These are display estimates, with each image fitted uniformly to preserve its aspect ratio.',
+  const placements=[{id:sceneId,x:layout.x,z:layout.photoZ,width:layout.sceneWidth,height:layout.sceneHeight,
+    bottomAboveFloor:layout.lowerTop,topAboveFloor:layout.lowerTop+layout.sceneHeight,supportId:'child-closet-toy-shelf'}];
+  result.group.userData={...result.group.userData,collectionId:'child-closet-toy-collection',uniqueToyCount:collectionMembers.length,
+    collectionMembers,shelfLayout:{...layout},imageSurfaceCount:1,sceneArtwork:art,containedScene:contain,placements,
+    historicalStatus:'Display geometry is inferred. The 1986 collection intentionally includes the requested later Pretender Bumblebee.'};
+  function setEra(year){const current=result.setEra(year);for(const member of collectionMembers)member.active=member.eras.includes(current);return current;}
+  return {...result,setEra,collectionMembers,placements,notes:[
+    'The complete requested collection uses one image scene on a continuous white background, one white backing and one lower wooden tray.',
+    'Seventeen unique catalog members retain their original IDs in metadata. There are exactly two physical furnishing records and one overhead collider.',
+    'The existing closet footprint, clothes, comics, lower shelf height and clear walking approach are preserved. The intermediate shelf and separate image cards are removed.',
+    'The shelf and blank white backing remain in 1982; the single collection scene appears in 1986, including the intentional later Bumblebee memory exception.',
   ]};
 }

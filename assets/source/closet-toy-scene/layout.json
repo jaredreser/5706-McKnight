@@ -1,0 +1,80 @@
+{
+  "width": 3640,
+  "height": 870,
+  "sideMargin": 60,
+  "topMargin": 40,
+  "gap": 20,
+  "baseline": 842,
+  "toys": [
+    {
+      "id": "rancor",
+      "fullSilhouetteHeightUnits": 0.365,
+      "scaleBasis": "Large Rancor body, with the additional raised-arm height included. Source head-to-foot body height is approximately 935 of 1406 pixels."
+    },
+    {
+      "id": "wicket",
+      "fullSilhouetteHeightUnits": 0.092,
+      "scaleBasis": "Small Wicket body, with the full taller spear retained."
+    },
+    {
+      "id": "tie-pilot",
+      "fullSilhouetteHeightUnits": 0.095
+    },
+    {
+      "id": "he-man",
+      "fullSilhouetteHeightUnits": 0.15
+    },
+    {
+      "id": "battle-armor-skeletor",
+      "fullSilhouetteHeightUnits": 0.14
+    },
+    {
+      "id": "buzz-off",
+      "fullSilhouetteHeightUnits": 0.14
+    },
+    {
+      "id": "hordak",
+      "fullSilhouetteHeightUnits": 0.145
+    },
+    {
+      "id": "batman",
+      "fullSilhouetteHeightUnits": 0.125
+    },
+    {
+      "id": "superman",
+      "fullSilhouetteHeightUnits": 0.125
+    },
+    {
+      "id": "granite",
+      "fullSilhouetteHeightUnits": 0.12
+    },
+    {
+      "id": "cy-kill",
+      "fullSilhouetteHeightUnits": 0.13
+    },
+    {
+      "id": "twin-twist",
+      "fullSilhouetteHeightUnits": 0.1
+    },
+    {
+      "id": "pretender-bumblebee",
+      "fullSilhouetteHeightUnits": 0.14
+    },
+    {
+      "id": "condor",
+      "fullSilhouetteHeightUnits": 0.108
+    },
+    {
+      "id": "recondo",
+      "fullSilhouetteHeightUnits": 0.095
+    },
+    {
+      "id": "copperhead",
+      "fullSilhouetteHeightUnits": 0.095
+    },
+    {
+      "id": "serpentor",
+      "fullSilhouetteHeightUnits": 0.13
+    }
+  ]
+}

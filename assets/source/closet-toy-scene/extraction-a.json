@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 1,
+  "count": 9,
+  "authorization": "User explicitly approved manual original-photo composition.",
+  "sourceImagesUnchanged": true,
+  "manualAlphaEditing": true,
+  "generativeImagesUsed": false,
+  "cutouts": [
+    {
+      "id": "rancor",
+      "sourcePath": "dist/assets/closet-toys/rancor.jpeg",
+      "sourceSha256": "b66e726a7e120803c242d720e22bcc83109508dd876ec0e1ea92d761b72dbc2c",
+      "sourceBytes": 266178,
+      "sourceDimensions": [
+        1600,
+        1600
+      ],
+      "outputPath": "assets/source/closet-toy-scene/cutouts/rancor.png",
+      "outputSha256": "e503aa6425c1506d6e0e2d31cd0c9def485557eaaca6872529d2ab30026f710b",
+      "outputBytes": 1168420,
+      "outputDimensions": [
+        1142,
+        1406
+      ],
+      "trimBoundsSourcePixels": [
+        204,
+        47,
+        1346,
+        1453
+      ],
+      "alphaNonzeroPixels": 587447,
+      "originalSourceUnchanged": true,
+      "rgbPixelsPreserved": true,
+      "processing": "Manual-authorized segmentation, original RGB pixels retained, alpha-only boundary smoothing, trim to silhouette.",
+      "qcNotes": "Reviewed complete raised claw, lower claw, teeth, torso, tail and both feet; floor residue removed.",
+      "bodyBoundsSourcePixels": [
+        505,
+        463,
+        1138,
+        1398
+      ],
+      "bodyHeightSourcePixels": 935,
+      "bodyHeightExcludesRaisedHand": true,
+      "bodyHeightExcludesLoweredClawTips": true,
+      "qcStatus": "Visually reviewed on contrasting checkerboard; original RGB and source-file hashes verified.",
+      "bodyBoundsCutoutPixels": [
+        301,
+        416,
+        934,
+        1351
+      ],
+      "bodyHeightRelativeToFullCutout": 0.6650071123755334
+    },
+    {
+      "id": "wicket",
+      "sourcePath": "dist/assets/closet-toys/wicket.jpeg",
+      "sourceSha256": "10e8de39532b019170ad296fb8ebaf1e073170fd702813fdbbc94808b7173572",
+      "sourceBytes": 158331,
+      "sourceDimensions": [
+        793,
+        1120
+      ],
+      "outputPath": "assets/source/closet-toy-scene/cutouts/wicket.png",
+      "outputSha256": "9d60671544440c9ac869d80241ba831ae4db81d5d38dd5bfdfca379b8f5a6b5f",
+      "outputBytes": 703875,
+      "outputDimensions": [
+        585,
+        1076
+      ],
+      "trimBoundsSourcePixels": [
+        68,
+        0,
+        653,
+        1076
+      ],
+      "alphaNonzeroPixels": 284961,
+      "originalSourceUnchanged": true,
+      "rgbPixelsPreserved": true,
+      "processing": "Manual-authorized segmentation, original RGB pixels retained, alpha-only boundary smoothing, trim to silhouette.",
+      "qcNotes": "Reviewed full hood/body, both legs and feet, full spear and highlights; source spear touches original top edge.",
+      "bodyBoundsSourcePixels": [
+        70,
+        338,
+        656,
+        1078
+      ],
+      "bodyHeightSourcePixels": 740,
+      "bodyHeightExcludesSpear": true,
+      "spearTouchesOriginalTopEdge": true,
+      "qcStatus": "Visually reviewed on contrasting checkerboard; original RGB and source-file hashes verified.",
+      "bodyBoundsCutoutPixels": [
+        2,
+        338,
+        588,
+        1078
+      ],
+      "bodyHeightRelativeToFullCutout": 0.6877323420074349
+    },
+    {
+      "id": "tie-pilot",
+      "sourcePath": "dist/assets/closet-toys/tie-pilot.png",
+      "sourceSha256": "4cf4e453ea5a6b553f21e206b3b94df015a1c72b86d0876eafcaa18a7dd06bf2",
+      "sourceBytes": 160777,
+      "sourceDimensions": [
+        500,
+        500
+      ],
+      "outputPath": "assets/source/closet-toy-scene/cutouts/tie-pilot.png",
+      "outputSha256": "ff1800e9d694b2112f2a029a774cf5b20215df9ee7159f336e3f28f296d7f391",
+      "outputBytes": 115126,
+      "outputDimensions": [
+        192,
+        457
+      ],
+      "trimBoundsSourcePixels": [
+        148,
+        22,
+        340,
+        479
+      ],
+      "alphaNonzeroPixels": 52206,
+      "originalSourceUnchanged": true,
+      "rgbPixelsPreserved": true,
+      "processing": "Manual-authorized segmentation, original RGB pixels retained, alpha-only boundary smoothing, trim to silhouette.",
+      "qcNotes": "Reviewed complete helmet, hands, lowered accessory and both feet.",
+      "qcStatus": "Visually reviewed on contrasting checkerboard; original RGB and source-file hashes verified."
+    },
+    {
+      "id": "batman",
+      "sourcePath": "dist/assets/closet-toys/batman.jpg",
+      "sourceSha256": "c68a1e30734547834b7e288319bb0318ff66310688b6466443911d7a7f2e507b",
+      "sourceBytes": 255276,
+      "sourceDimensions": [
+        1108,
+        1733
+      ],
+      "outputPath": "assets/source/closet-toy-scene/cutouts/batman.png",
+      "outputSha256": "3ec55d46824e2f207d436a75e2bde36f18e7b62ad9e2fd4fa201d02adac7f361",
+      "outputBytes": 1818209,
+      "outputDimensions": [
+        1053,
+        1695
+      ],
+      "trimBoundsSourcePixels": [
+        29,
+        17,
+        1082,
+        1712
+      ],
+      "alphaNonzeroPixels": 1041790,
+      "originalSourceUnchanged": true,
+      "rgbPixelsPreserved": true,
+      "processing": "Manual-authorized segmentation, original RGB pixels retained, alpha-only boundary smoothing, trim to silhouette.",
+      "qcNotes": "Reviewed complete blue fabric cape tips, hands, gray costume, face and both feet.",
+      "qcStatus": "Visually reviewed on contrasting checkerboard; original RGB and source-file hashes verified."
+    },
+    {
+      "id": "superman",
+      "sourcePath": "dist/assets/closet-toys/superman.jpg",
+      "sourceSha256": "284f8bd84878d89a3453fc205bd625a335170a12d55830e35549db9aa5c7b8c3",
+      "sourceBytes": 161252,
+      "sourceDimensions": [
+        758,
+        1570
+      ],
+      "outputPath": "assets/source/closet-toy-scene/cutouts/superman.png",
+      "outputSha256": "5d99ddc64241445d03d10e3d546ac4bc2b8d15c41593076beeabaea6ac9a98a8",
+      "outputBytes": 1019283,
+      "outputDimensions": [
+        700,
+        1527
+      ],
+      "trimBoundsSourcePixels": [
+        36,
+        19,
+        736,
+        1546
+      ],
+      "alphaNonzeroPixels": 590563,
+      "originalSourceUnchanged": true,
+      "rgbPixelsPreserved": true,
+      "processing": "Manual-authorized segmentation, original RGB pixels retained, alpha-only boundary smoothing, trim to silhouette.",
+      "qcNotes": "Reviewed complete red fabric cape, hands, facial details, costume and both feet.",
+      "qcStatus": "Visually reviewed on contrasting checkerboard; original RGB and source-file hashes verified."
+    },
+    {
+      "id": "granite",
+      "sourcePath": "dist/assets/closet-toys/granite.jpg",
+      "sourceSha256": "4cd3717758d3cd5ba7441db33478cbcaaf62ca474ae50b68da4b3eeea1e8cedb",
+      "sourceBytes": 250354,
+      "sourceDimensions": [
+        2048,
+        2048
+      ],
+      "outputPath": "assets/source/closet-toy-scene/cutouts/granite.png",
+      "outputSha256": "071dab5bc5086de638fadca252b23c0a47288e031025e8f59b7be254436a719f",
+      "outputBytes": 2245648,
+      "outputDimensions": [
+        1476,
+        1746
+      ],
+      "trimBoundsSourcePixels": [
+        265,
+        127,
+        1741,
+        1873
+      ],
+      "alphaNonzeroPixels": 1546437,
+      "originalSourceUnchanged": true,
+      "rgbPixelsPreserved": true,
+      "processing": "Manual-authorized segmentation, original RGB pixels retained, alpha-only boundary smoothing, trim to silhouette.",
+      "qcNotes": "Reviewed complete rock silhouette, blue face/thighs, hands and both feet; inter-leg background removed.",
+      "qcStatus": "Visually reviewed on contrasting checkerboard; original RGB and source-file hashes verified."
+    },
+    {
+      "id": "cy-kill",
+      "sourcePath": "dist/assets/closet-toys/cy-kill.jpg",
+      "sourceSha256": "c04ffc3a5fa1b36b1b750e4f266f68bb69f93dadebcf70918f7a0d81e119d188",
+      "sourceBytes": 62915,
+      "sourceDimensions": [
+        499,
+        640
+      ],
+      "outputPath": "assets/source/closet-toy-scene/cutouts/cy-kill.png",
+      "outputSha256": "c0be9f160148d217cb45ff2ef1368eddc0bca8694eabb1fe75d58fc8976c8d25",
+      "outputBytes": 414704,
+      "outputDimensions": [
+        497,
+        639
+      ],
+      "trimBoundsSourcePixels": [
+        2,
+        0,
+        499,
+        639
+      ],
+      "alphaNonzeroPixels": 131106,
+      "originalSourceUnchanged": true,
+      "rgbPixelsPreserved": true,
+      "processing": "Manual-authorized segmentation, original RGB pixels retained, alpha-only boundary smoothing, trim to silhouette.",
+      "qcNotes": "Reviewed complete shoulder wheels, chrome arms/thighs, white head, blue shins and feet.",
+      "qcStatus": "Visually reviewed on contrasting checkerboard; original RGB and source-file hashes verified."
+    },
+    {
+      "id": "twin-twist",
+      "sourcePath": "dist/assets/closet-toys/twin-twist.jpg",
+      "sourceSha256": "084fcd154a18a43c63de395737d28cf64f5b2c902f2083fd9246574d666a326c",
+      "sourceBytes": 48812,
+      "sourceDimensions": [
+        735,
+        919
+      ],
+      "outputPath": "assets/source/closet-toy-scene/cutouts/twin-twist.png",
+      "outputSha256": "5b1cdb0cf15081c4d94244fda496f7cbc6a691d3efecf568cdc6d6adf1104924",
+      "outputBytes": 265780,
+      "outputDimensions": [
+        493,
+        564
+      ],
+      "trimBoundsSourcePixels": [
+        74,
+        156,
+        567,
+        720
+      ],
+      "alphaNonzeroPixels": 136236,
+      "originalSourceUnchanged": true,
+      "rgbPixelsPreserved": true,
+      "processing": "Manual-authorized segmentation, original RGB pixels retained, alpha-only boundary smoothing, trim to silhouette.",
+      "qcNotes": "Reviewed complete white plastic body, head, hands, silver accessory and both feet; white plastic protected.",
+      "qcStatus": "Visually reviewed on contrasting checkerboard; original RGB and source-file hashes verified."
+    },
+    {
+      "id": "pretender-bumblebee",
+      "sourcePath": "dist/assets/closet-toys/pretender-bumblebee.jpg",
+      "sourceSha256": "8f2a1417548a7280f22c49259b71149ba1ce13691feb76fad61e2266653c5b40",
+      "sourceBytes": 50171,
+      "sourceDimensions": [
+        420,
+        640
+      ],
+      "outputPath": "assets/source/closet-toy-scene/cutouts/pretender-bumblebee.png",
+      "outputSha256": "9dbbdc4ddeff237987f91c04e82535e85f0ce7b2b75bf29fade43f33d30e692d",
+      "outputBytes": 337335,
+      "outputDimensions": [
+        412,
+        640
+      ],
+      "trimBoundsSourcePixels": [
+        3,
+        0,
+        415,
+        640
+      ],
+      "alphaNonzeroPixels": 152292,
+      "originalSourceUnchanged": true,
+      "rgbPixelsPreserved": true,
+      "processing": "Manual-authorized segmentation, original RGB pixels retained, alpha-only boundary smoothing, trim to silhouette.",
+      "qcNotes": "Reviewed complete bare-headed shell, white arms, yellow armor, hands and both feet; white plastic protected.",
+      "qcStatus": "Visually reviewed on contrasting checkerboard; original RGB and source-file hashes verified."
+    }
+  ],
+  "reproduction": {
+    "script": "prepare_cutouts_a.py",
+    "polygons": "manual-polygons.json",
+    "sourceMetadata": "source-inputs.json",
+    "command": "python3 assets/source/closet-toy-scene/prepare_cutouts_a.py --sources dist/assets/closet-toys --out /tmp/mcknight-cutouts-a",
+    "artifactSha256": {
+      "prepare_cutouts.py": "ed1f56f33b9cbf124b245d28f6e4fcfbdcf8651ee115f801d96b31be924a4d0a",
+      "manual-polygons.json": "286e704d9a59c978d9a7e8004cc61d282c8d72ddd2bf62b1b462e7af8d5651db",
+      "source-inputs.json": "90642970ca153a4c3a611fcef4a3282b5595f6c90a77fe86045a9a177fad548c"
+    }
+  },
+  "reviewContactSheet": "contact-final-draft.png"
+}

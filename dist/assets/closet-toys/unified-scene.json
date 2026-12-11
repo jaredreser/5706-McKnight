@@ -1,0 +1,607 @@
+{
+  "schemaVersion": 1,
+  "representation": "one continuous photographic group scene",
+  "manualImageEditingAuthorized": true,
+  "generatedImagesUsed": false,
+  "originalSourceFilesPreserved": true,
+  "preparation": "Manually reviewed alpha masks isolate original photographic subjects. Cutouts retain their proportions and share one global size scale, white ground and soft contact shadows. No individual card edges, labels or borders are present.",
+  "reproduction": "python3 scripts/compose_closet_toy_scene.py",
+  "extractionRecords": "assets/source/closet-toy-scene",
+  "originalSourceManifest": "dist/assets/closet-toys/sources.json",
+  "scene": {
+    "filename": "toy-collection-white.png",
+    "width": 3640,
+    "height": 870,
+    "sha256": "523e9cab699c72e145e7232ae76a4bfa78e99e64bea46d69a003620511dca45a",
+    "bytes": 989066,
+    "background": "#ffffff"
+  },
+  "runtimeCanvas": {
+    "width": 2184,
+    "height": 522,
+    "textures": 1
+  },
+  "layout": {
+    "pixelsPerRelativeUnit": 1827.6305588492703,
+    "commonBaseline": 842,
+    "gapPixels": 20,
+    "sizeStatus": "Visual estimates of remembered toy proportions, not exact measurements."
+  },
+  "eras": [
+    1986
+  ],
+  "eraException": "The requested 1989 Pretender Bumblebee remains in the remembered 1986 collection.",
+  "televisionSlideshowChanged": false,
+  "toys": [
+    {
+      "id": "rancor",
+      "source": {
+        "path": "dist/assets/closet-toys/rancor.jpeg",
+        "sha256": "b66e726a7e120803c242d720e22bcc83109508dd876ec0e1ea92d761b72dbc2c",
+        "dimensions": [
+          1600,
+          1600
+        ],
+        "reference": {
+          "kind": "user-supplied original photograph",
+          "uploadedName": "IMG_0038.jpeg"
+        }
+      },
+      "cutout": {
+        "path": "assets/source/closet-toy-scene/cutouts/rancor.png",
+        "sha256": "e503aa6425c1506d6e0e2d31cd0c9def485557eaaca6872529d2ab30026f710b",
+        "bytes": 1168420,
+        "width": 1142,
+        "height": 1406
+      },
+      "placement": {
+        "x": 59,
+        "y": 175,
+        "width": 542,
+        "height": 667,
+        "baseline": 842
+      },
+      "fullSilhouetteHeightUnits": 0.365,
+      "scaleBasis": "Large Rancor body, with the additional raised-arm height included. Source head-to-foot body height is approximately 935 of 1406 pixels.",
+      "sourceLimitations": "Reviewed complete raised claw, lower claw, teeth, torso, tail and both feet; floor residue removed."
+    },
+    {
+      "id": "wicket",
+      "source": {
+        "path": "dist/assets/closet-toys/wicket.jpeg",
+        "sha256": "10e8de39532b019170ad296fb8ebaf1e073170fd702813fdbbc94808b7173572",
+        "dimensions": [
+          793,
+          1120
+        ],
+        "reference": {
+          "kind": "user-supplied original photograph",
+          "uploadedName": "IMG_0037.jpeg"
+        }
+      },
+      "cutout": {
+        "path": "assets/source/closet-toy-scene/cutouts/wicket.png",
+        "sha256": "9d60671544440c9ac869d80241ba831ae4db81d5d38dd5bfdfca379b8f5a6b5f",
+        "bytes": 703875,
+        "width": 585,
+        "height": 1076
+      },
+      "placement": {
+        "x": 621,
+        "y": 674,
+        "width": 91,
+        "height": 168,
+        "baseline": 842
+      },
+      "fullSilhouetteHeightUnits": 0.092,
+      "scaleBasis": "Small Wicket body, with the full taller spear retained.",
+      "sourceLimitations": "Reviewed full hood/body, both legs and feet, full spear and highlights; source spear touches original top edge."
+    },
+    {
+      "id": "tie-pilot",
+      "source": {
+        "path": "dist/assets/closet-toys/tie-pilot.png",
+        "sha256": "4cf4e453ea5a6b553f21e206b3b94df015a1c72b86d0876eafcaa18a7dd06bf2",
+        "dimensions": [
+          500,
+          500
+        ],
+        "reference": {
+          "kind": "user-supplied original photograph",
+          "uploadedName": "IMG_0039.png"
+        }
+      },
+      "cutout": {
+        "path": "assets/source/closet-toy-scene/cutouts/tie-pilot.png",
+        "sha256": "ff1800e9d694b2112f2a029a774cf5b20215df9ee7159f336e3f28f296d7f391",
+        "bytes": 115126,
+        "width": 192,
+        "height": 457
+      },
+      "placement": {
+        "x": 732,
+        "y": 668,
+        "width": 73,
+        "height": 174,
+        "baseline": 842
+      },
+      "fullSilhouetteHeightUnits": 0.095,
+      "scaleBasis": "Approximate relative toy size, including visible accessories.",
+      "sourceLimitations": "Reviewed complete helmet, hands, lowered accessory and both feet."
+    },
+    {
+      "id": "he-man",
+      "source": {
+        "path": "dist/assets/closet-toys/he-man.jpg",
+        "sha256": "a01f9c3f03c7de31c3b76ca91d625560fc91a68a1209904a8fef7f6a7790dc10",
+        "dimensions": [
+          1800,
+          1800
+        ],
+        "reference": {
+          "kind": "collector photograph",
+          "page": "https://motuvintagevariants.com/products/taiwan-he-man",
+          "image": "https://motuvintagevariants.com/cdn/shop/products/Taiwan-He-Man-Front-1.jpg?v=1631950866&width=1800"
+        }
+      },
+      "cutout": {
+        "path": "assets/source/closet-toy-scene/cutouts/he-man.png",
+        "sha256": "067f62735de6feecf6b5dc1a723a058ccbc600d6dae63727339cc59108c0e255",
+        "bytes": 1290224,
+        "width": 1148,
+        "height": 1530
+      },
+      "placement": {
+        "x": 825,
+        "y": 568,
+        "width": 206,
+        "height": 274,
+        "baseline": 842
+      },
+      "fullSilhouetteHeightUnits": 0.15,
+      "scaleBasis": "Approximate relative toy size, including visible accessories.",
+      "sourceLimitations": "Full original He-Man, axe, sword handle and shield; gray plastic accessories retained."
+    },
+    {
+      "id": "battle-armor-skeletor",
+      "source": {
+        "path": "dist/assets/closet-toys/battle-armor-skeletor.jpg",
+        "sha256": "c7ad214d2e2a2d0df0781d4cbc4f2e92d9f250daec99700b69b5ccb1d0858cf9",
+        "dimensions": [
+          1800,
+          1800
+        ],
+        "reference": {
+          "kind": "collector photograph",
+          "page": "https://motuvintagevariants.com/products/usa-battle-armor-skeletor",
+          "image": "https://motuvintagevariants.com/cdn/shop/files/USA-Battle-Armor-Skeletor-1.jpg?v=1691374470&width=1800"
+        }
+      },
+      "cutout": {
+        "path": "assets/source/closet-toy-scene/cutouts/battle-armor-skeletor.png",
+        "sha256": "a3cf9ddd912c5d946b0e6d272f249594bc1e0ff232037d73652901f4c54ce68e",
+        "bytes": 1338361,
+        "width": 1280,
+        "height": 1406
+      },
+      "placement": {
+        "x": 1051,
+        "y": 586,
+        "width": 233,
+        "height": 256,
+        "baseline": 842
+      },
+      "fullSilhouetteHeightUnits": 0.14,
+      "scaleBasis": "Approximate relative toy size, including visible accessories.",
+      "sourceLimitations": "Original Battle Armor Skeletor with the photographed silver battle-damage slashes; staff and sword retained."
+    },
+    {
+      "id": "buzz-off",
+      "source": {
+        "path": "dist/assets/closet-toys/buzz-off.jpg",
+        "sha256": "265d45b69dde7ab7624a6a2d706448d9d233d551c56138150c6f0faf8651beae",
+        "dimensions": [
+          1512,
+          1683
+        ],
+        "reference": {
+          "kind": "collector photograph",
+          "page": "https://battleramblog.com/buzz-off-heroic-spy-in-the-sky-1984/",
+          "image": "https://battleramblog.com/wp-content/uploads/2017/01/Buzz-Off-13.jpg"
+        }
+      },
+      "cutout": {
+        "path": "assets/source/closet-toy-scene/cutouts/buzz-off.png",
+        "sha256": "d2dba6c016554df369b6e73a0f7a849e058501fabda6b5450e92a2bcf6595b4a",
+        "bytes": 1397053,
+        "width": 1326,
+        "height": 1515
+      },
+      "placement": {
+        "x": 1304,
+        "y": 586,
+        "width": 224,
+        "height": 256,
+        "baseline": 842
+      },
+      "fullSilhouetteHeightUnits": 0.14,
+      "scaleBasis": "Approximate relative toy size, including visible accessories.",
+      "sourceLimitations": "Original Buzz-Off with yellow helmet, translucent yellow wings and brown axe. The removable helmet is present in this selected original source."
+    },
+    {
+      "id": "hordak",
+      "source": {
+        "path": "dist/assets/closet-toys/hordak.jpg",
+        "sha256": "50a8bdbbebbb22aeb932cb5a3964b3e7abcad29e461921d56843a9033b863fd3",
+        "dimensions": [
+          1182,
+          1491
+        ],
+        "reference": {
+          "kind": "collector photograph",
+          "page": "https://battleramblog.com/hordak-ruthless-leader-of-the-evil-horde-1985/",
+          "image": "https://battleramblog.com/wp-content/uploads/2017/07/Hordak-13.jpg"
+        }
+      },
+      "cutout": {
+        "path": "assets/source/closet-toy-scene/cutouts/hordak.png",
+        "sha256": "d98d0246a9264e76ac3cf19d8dce07114d63062ea190a75d858e8fc28b778f40",
+        "bytes": 716245,
+        "width": 1054,
+        "height": 1264
+      },
+      "placement": {
+        "x": 1548,
+        "y": 577,
+        "width": 221,
+        "height": 265,
+        "baseline": 842
+      },
+      "fullSilhouetteHeightUnits": 0.145,
+      "scaleBasis": "Approximate relative toy size, including visible accessories.",
+      "sourceLimitations": "Original Hordak, including pale ivory crossbow, white face paint and red cape."
+    },
+    {
+      "id": "batman",
+      "source": {
+        "path": "dist/assets/closet-toys/batman.jpg",
+        "sha256": "c68a1e30734547834b7e288319bb0318ff66310688b6466443911d7a7f2e507b",
+        "dimensions": [
+          1108,
+          1733
+        ],
+        "reference": {
+          "page": "https://thetoycollectorsguide.com/super-powers-collection-1984/",
+          "image": "https://i0.wp.com/thetoycollectorsguide.com/wp-content/uploads/2025/02/img_4827-1.jpg?resize=1108%2C1733&ssl=1",
+          "pageRef": "turn620701098view0",
+          "imageRef": "turn816074706view0",
+          "kind": "downloaded original photograph"
+        }
+      },
+      "cutout": {
+        "path": "assets/source/closet-toy-scene/cutouts/batman.png",
+        "sha256": "3ec55d46824e2f207d436a75e2bde36f18e7b62ad9e2fd4fa201d02adac7f361",
+        "bytes": 1818209,
+        "width": 1053,
+        "height": 1695
+      },
+      "placement": {
+        "x": 1789,
+        "y": 614,
+        "width": 142,
+        "height": 228,
+        "baseline": 842
+      },
+      "fullSilhouetteHeightUnits": 0.125,
+      "scaleBasis": "Approximate relative toy size, including visible accessories.",
+      "sourceLimitations": "Reviewed complete blue fabric cape tips, hands, gray costume, face and both feet."
+    },
+    {
+      "id": "superman",
+      "source": {
+        "path": "dist/assets/closet-toys/superman.jpg",
+        "sha256": "284f8bd84878d89a3453fc205bd625a335170a12d55830e35549db9aa5c7b8c3",
+        "dimensions": [
+          758,
+          1570
+        ],
+        "reference": {
+          "page": "https://thetoycollectorsguide.com/super-powers-collection-1984/",
+          "image": "https://i0.wp.com/thetoycollectorsguide.com/wp-content/uploads/2025/02/img_4740-1.jpg?resize=758%2C1570&ssl=1",
+          "pageRef": "turn620701098view0",
+          "imageRef": "turn816074706view3",
+          "kind": "downloaded original photograph"
+        }
+      },
+      "cutout": {
+        "path": "assets/source/closet-toy-scene/cutouts/superman.png",
+        "sha256": "5d99ddc64241445d03d10e3d546ac4bc2b8d15c41593076beeabaea6ac9a98a8",
+        "bytes": 1019283,
+        "width": 700,
+        "height": 1527
+      },
+      "placement": {
+        "x": 1951,
+        "y": 614,
+        "width": 105,
+        "height": 228,
+        "baseline": 842
+      },
+      "fullSilhouetteHeightUnits": 0.125,
+      "scaleBasis": "Approximate relative toy size, including visible accessories.",
+      "sourceLimitations": "Reviewed complete red fabric cape, hands, facial details, costume and both feet."
+    },
+    {
+      "id": "granite",
+      "source": {
+        "path": "dist/assets/closet-toys/granite.jpg",
+        "sha256": "4cd3717758d3cd5ba7441db33478cbcaaf62ca474ae50b68da4b3eeea1e8cedb",
+        "dimensions": [
+          2048,
+          2048
+        ],
+        "reference": {
+          "page": "https://twistedtoys.co.uk/products/vintage-1986-80s-rock-lords-granite-good-rock-warrior-transforming-action-figure",
+          "image": "https://twistedtoys.co.uk/cdn/shop/products/rocklords_granite_loose_1024x1024%402x.jpg?v=1624454254",
+          "pageRef": "turn889018963image0",
+          "imageRef": "turn889018963image0",
+          "kind": "downloaded original photograph"
+        }
+      },
+      "cutout": {
+        "path": "assets/source/closet-toy-scene/cutouts/granite.png",
+        "sha256": "071dab5bc5086de638fadca252b23c0a47288e031025e8f59b7be254436a719f",
+        "bytes": 2245648,
+        "width": 1476,
+        "height": 1746
+      },
+      "placement": {
+        "x": 2076,
+        "y": 623,
+        "width": 185,
+        "height": 219,
+        "baseline": 842
+      },
+      "fullSilhouetteHeightUnits": 0.12,
+      "scaleBasis": "Approximate relative toy size, including visible accessories.",
+      "sourceLimitations": "Reviewed complete rock silhouette, blue face/thighs, hands and both feet; inter-leg background removed."
+    },
+    {
+      "id": "cy-kill",
+      "source": {
+        "path": "dist/assets/closet-toys/cy-kill.jpg",
+        "sha256": "c04ffc3a5fa1b36b1b750e4f266f68bb69f93dadebcf70918f7a0d81e119d188",
+        "dimensions": [
+          499,
+          640
+        ],
+        "reference": {
+          "page": "https://www.tfu.info/Gobots/Renegades/Cy-Kill/cy-kill.htm",
+          "image": "https://www.tfu.info/Gobots/Renegades/Cy-Kill/robotmode.jpg",
+          "pageRef": "turn255550444view2",
+          "imageRef": "turn245318781view5",
+          "kind": "downloaded original photograph"
+        }
+      },
+      "cutout": {
+        "path": "assets/source/closet-toy-scene/cutouts/cy-kill.png",
+        "sha256": "c0be9f160148d217cb45ff2ef1368eddc0bca8694eabb1fe75d58fc8976c8d25",
+        "bytes": 414704,
+        "width": 497,
+        "height": 639
+      },
+      "placement": {
+        "x": 2281,
+        "y": 604,
+        "width": 185,
+        "height": 238,
+        "baseline": 842
+      },
+      "fullSilhouetteHeightUnits": 0.13,
+      "scaleBasis": "Approximate relative toy size, including visible accessories.",
+      "sourceLimitations": "Reviewed complete shoulder wheels, chrome arms/thighs, white head, blue shins and feet."
+    },
+    {
+      "id": "twin-twist",
+      "source": {
+        "path": "dist/assets/closet-toys/twin-twist.jpg",
+        "sha256": "084fcd154a18a43c63de395737d28cf64f5b2c902f2083fd9246574d666a326c",
+        "dimensions": [
+          735,
+          919
+        ],
+        "reference": {
+          "page": "https://collections.vam.ac.uk/item/O36382/twin-twist-transformer-takara/",
+          "image": "https://framemark.vam.ac.uk/collections/2025PF7530/full/735%2C/0/default.jpg",
+          "pageRef": "turn813171428image2",
+          "imageRef": "turn813171428image2",
+          "kind": "downloaded original photograph"
+        }
+      },
+      "cutout": {
+        "path": "assets/source/closet-toy-scene/cutouts/twin-twist.png",
+        "sha256": "5b1cdb0cf15081c4d94244fda496f7cbc6a691d3efecf568cdc6d6adf1104924",
+        "bytes": 265780,
+        "width": 493,
+        "height": 564
+      },
+      "placement": {
+        "x": 2486,
+        "y": 659,
+        "width": 160,
+        "height": 183,
+        "baseline": 842
+      },
+      "fullSilhouetteHeightUnits": 0.1,
+      "scaleBasis": "Approximate relative toy size, including visible accessories.",
+      "sourceLimitations": "Reviewed complete white plastic body, head, hands, silver accessory and both feet; white plastic protected."
+    },
+    {
+      "id": "pretender-bumblebee",
+      "source": {
+        "path": "dist/assets/closet-toys/pretender-bumblebee.jpg",
+        "sha256": "8f2a1417548a7280f22c49259b71149ba1ce13691feb76fad61e2266653c5b40",
+        "dimensions": [
+          420,
+          640
+        ],
+        "reference": {
+          "page": "https://www.tfu.info/1989/Autobot/Bumblebee/bumblebee.htm",
+          "image": "https://www.tfu.info/1989/Autobot/Bumblebee/shell.jpg",
+          "pageRef": "turn422649833view0",
+          "imageRef": "turn813171428view1",
+          "kind": "downloaded original photograph"
+        }
+      },
+      "cutout": {
+        "path": "assets/source/closet-toy-scene/cutouts/pretender-bumblebee.png",
+        "sha256": "9dbbdc4ddeff237987f91c04e82535e85f0ce7b2b75bf29fade43f33d30e692d",
+        "bytes": 337335,
+        "width": 412,
+        "height": 640
+      },
+      "placement": {
+        "x": 2666,
+        "y": 586,
+        "width": 165,
+        "height": 256,
+        "baseline": 842
+      },
+      "fullSilhouetteHeightUnits": 0.14,
+      "scaleBasis": "Approximate relative toy size, including visible accessories.",
+      "sourceLimitations": "Reviewed complete bare-headed shell, white arms, yellow armor, hands and both feet; white plastic protected."
+    },
+    {
+      "id": "condor",
+      "source": {
+        "path": "dist/assets/closet-toys/collection-shelf.jpeg",
+        "sha256": "bd5554d0598667cacc6dd29d743ee5c989a71d3faa4c23ab02bcd64b519ebe64",
+        "dimensions": [
+          1536,
+          1152
+        ],
+        "reference": {
+          "kind": "user-supplied photograph",
+          "page": null,
+          "image": null
+        }
+      },
+      "cutout": {
+        "path": "assets/source/closet-toy-scene/cutouts/condor.png",
+        "sha256": "c1e4362c3967ccc87ef96c8505cf1659736fafea15a5eb890af0bf5c9d5cbd8a",
+        "bytes": 187485,
+        "width": 428,
+        "height": 271
+      },
+      "placement": {
+        "x": 2851,
+        "y": 645,
+        "width": 311,
+        "height": 197,
+        "baseline": 842
+      },
+      "fullSilhouetteHeightUnits": 0.108,
+      "scaleBasis": "Approximate relative toy size, including visible accessories.",
+      "sourceLimitations": "Brad Turner and green Condor retained together from the original collection photograph. Neighboring Buzz-Off and gray figure fragments removed. Existing occlusion by the motorcycle and low original resolution remain; no hidden parts reconstructed."
+    },
+    {
+      "id": "recondo",
+      "source": {
+        "path": "dist/assets/closet-toys/recondo.jpg",
+        "sha256": "0d59f7764af8ceea398646623cbf5975e096f456c3d8e883557854465c03d274",
+        "dimensions": [
+          904,
+          2243
+        ],
+        "reference": {
+          "kind": "collector photograph",
+          "page": "https://www.3djoes.com/recondo.html",
+          "image": "https://www.3djoes.com/uploads/1/3/3/9/13396852/1984-recondo-v1-a-by-phillip-donnelly_orig.jpg"
+        }
+      },
+      "cutout": {
+        "path": "assets/source/closet-toy-scene/cutouts/recondo.png",
+        "sha256": "9970a6c0c73db77f6b80d04a083260ac1ee6df274f588443218b8d4703cc6082",
+        "bytes": 1842213,
+        "width": 824,
+        "height": 2153
+      },
+      "placement": {
+        "x": 3182,
+        "y": 668,
+        "width": 67,
+        "height": 174,
+        "baseline": 842
+      },
+      "fullSilhouetteHeightUnits": 0.095,
+      "scaleBasis": "Approximate relative toy size, including visible accessories.",
+      "sourceLimitations": "Original Recondo, hat and complete boots; no accessories invented."
+    },
+    {
+      "id": "copperhead",
+      "source": {
+        "path": "dist/assets/closet-toys/copperhead.jpg",
+        "sha256": "696c53d70daa48740337740f75c6f47fb5c09c031d2fb5d849388f45a84a76a1",
+        "dimensions": [
+          746,
+          1958
+        ],
+        "reference": {
+          "kind": "collector photograph",
+          "page": "https://www.3djoes.com/copperhead.html",
+          "image": "https://www.3djoes.com/uploads/1/3/3/9/13396852/1984-copperhead-v1-a-by-phillip-donnelly_orig.jpg"
+        }
+      },
+      "cutout": {
+        "path": "assets/source/closet-toy-scene/cutouts/copperhead.png",
+        "sha256": "d28012bb52e19a1902dcfc18988e510c6aea97c470f83743212deb832175020c",
+        "bytes": 1234944,
+        "width": 689,
+        "height": 1854
+      },
+      "placement": {
+        "x": 3269,
+        "y": 668,
+        "width": 65,
+        "height": 174,
+        "baseline": 842
+      },
+      "fullSilhouetteHeightUnits": 0.095,
+      "scaleBasis": "Approximate relative toy size, including visible accessories.",
+      "sourceLimitations": "Original Copperhead; pale chest emblem, hands and complete boots retained."
+    },
+    {
+      "id": "serpentor",
+      "source": {
+        "path": "dist/assets/closet-toys/collection-shelf.jpeg",
+        "sha256": "bd5554d0598667cacc6dd29d743ee5c989a71d3faa4c23ab02bcd64b519ebe64",
+        "dimensions": [
+          1536,
+          1152
+        ],
+        "reference": {
+          "kind": "user-supplied photograph",
+          "page": null,
+          "image": null
+        }
+      },
+      "cutout": {
+        "path": "assets/source/closet-toy-scene/cutouts/serpentor.png",
+        "sha256": "33ab571127b37fc9c0208206cd4ad0a3e52b4945a40a4feb2a80fccea8c94479",
+        "bytes": 200820,
+        "width": 378,
+        "height": 397
+      },
+      "placement": {
+        "x": 3354,
+        "y": 604,
+        "width": 227,
+        "height": 238,
+        "baseline": 842
+      },
+      "fullSilhouetteHeightUnits": 0.13,
+      "scaleBasis": "Approximate relative toy size, including visible accessories.",
+      "sourceLimitations": "Serpentor and golden Cobra Air Chariot retained together from the user photograph. Neighboring blue toy and shelf removed. The right fin is clipped by the original photo edge and remains clipped; no invented extension. Figure legs naturally hidden by cobra hood."
+    }
+  ]
+}

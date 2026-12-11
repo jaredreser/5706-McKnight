@@ -261,6 +261,8 @@ views={
     'child-wardrobe':{'position':(4.60,1.55,-2.95),'target':(4.60,1.52,-5.30),'lens':36},
     'closet-toy-display':{'position':(4.60,2.64,-2.80),'target':(4.60,2.57,-5.18),'lens':38},
     'closet-toys-walking':{'position':(4.60,1.965,-4.55),'target':(4.60,2.57,-5.168),'lens':16},
+    'closet-toy-scene':{'position':(4.60,2.64,-2.80),'target':(4.60,2.57,-5.18),'lens':38},
+    'closet-toy-scene-walking':{'position':(4.60,1.965,-4.55),'target':(4.60,2.57,-5.168),'lens':14},
     'child-table-comic':{'position':(5.85,1.65,-2.58),'target':(5.19,.83,-2.975),'lens':44},
     'child-racing-set':{'position':(5.70,1.85,-2.10),'target':(5.05,.88,-3.27),'lens':42},
     'child-table-colored-bins':{'position':(4.10,.98,-2.00),'target':(5.05,.68,-3.22),'lens':36},

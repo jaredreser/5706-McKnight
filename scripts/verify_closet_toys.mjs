@@ -1,5 +1,5 @@
-// Actual shelf geometry, source-photo windows, era visibility and walking views.
-// The separate asset check decodes originals and exercises their runtime loader.
+// Headless geometry and viewing checks for the single closet toy scene.
+// This does not validate or claim completion of the final image pixels.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,110 +9,127 @@ import {floorPlan} from '../dist/js/floorplan.js';
 import {walkView} from '../dist/js/walk-view.js';
 import {buildInterior} from '../dist/js/interior.js';
 import {buildFurnishings} from '../dist/js/furnishings.js';
-import {buildClosetToyShelf,closetToyShelfLayout} from '../dist/js/closet-toy-shelf.js';
-import {closetToyArtwork,toyPhotoCatalog} from '../dist/js/closet-toy-assets.js';
+import {buildClosetToyShelf,closetToyShelfLayout,toySceneContain} from '../dist/js/closet-toy-shelf.js';
+import {toyFigureCatalog,toySceneArtwork} from '../dist/js/closet-toy-assets.js';
 
 const args=process.argv.slice(2);
 assert(args.length===0||(args.length===2&&args[0]==='--output'&&args[1]),
   'Usage: node scripts/verify_closet_toys.mjs [--output report.json]');
-const close=(a,b,tolerance=1e-6)=>assert(Math.abs(a-b)<tolerance,`${a} differs from ${b}`);
+const close=(a,b,tolerance=1e-6)=>assert(Math.abs(a-b)<tolerance,a+' differs from '+b);
 const expectedIds=['rancor','wicket','tie-pilot','buzz-off','hordak','he-man','battle-armor-skeletor',
   'condor','granite','batman','superman','cy-kill','serpentor','recondo','copperhead','twin-twist','pretender-bumblebee'];
 const model=buildClosetToyShelf(THREE,site,floorPlan);
 const furnishings=buildFurnishings(THREE,site,floorPlan),interior=buildInterior(THREE,site,floorPlan);
 const shelf=model.items.find(item=>item.id==='child-closet-toy-shelf');
-const toys=model.items.filter(item=>item.toyId),scene=new THREE.Group();
-scene.add(furnishings.group,interior.group);scene.updateMatrixWorld(true);model.group.updateMatrixWorld(true);
-const results=[];
-const check=(name,fn)=>{fn();results.push(name);console.log(`PASS ${name}`);};
-const photoBatches=model.group.children.filter(object=>object.material?.userData?.role==='closet-toy-photograph');
-const usedSources=new Set(Object.values(closetToyArtwork).map(art=>art.atlas||art.id));
-let supportRays=0,uvChecks=0,triangles=0,garmentClearance=0;
-const viewChecks=[];
+const display=model.items.find(item=>item.id==='child-closet-toy-scene');
+const imageMeshes=model.group.children.filter(object=>object.material?.userData?.role==='closet-toy-scene');
+const scene=new THREE.Group();scene.add(furnishings.group,interior.group);
+scene.updateMatrixWorld(true);model.group.updateMatrixWorld(true);
+const results=[],viewChecks=[];
+const check=(name,fn)=>{fn();results.push(name);console.log('PASS '+name);};
+let garmentClearance=0,triangles=0,supportRays=0;
 
-check('17 unique requested toys and the intentional later Bumblebee are present',()=>{
-  assert.equal(model.items.length,18);assert.equal(toys.length,17);
-  assert.deepEqual(new Set(toys.map(item=>item.toyId)),new Set(expectedIds));
-  assert.deepEqual(new Set(Object.keys(closetToyArtwork)),new Set(expectedIds));
-  assert.equal(toys.filter(item=>item.displayRow==='lower').length,8);
-  assert.equal(toys.filter(item=>item.displayRow==='upper').length,9);
-  assert.equal(toys.find(item=>item.toyId==='pretender-bumblebee').intentionalMemoryException,true);
-  assert.equal(closetToyArtwork['pretender-bumblebee'].releaseYear,1989);
+check('one image surface replaces all individual cards and the intermediate shelf',()=>{
+  assert.equal(model.items.length,2);assert(shelf&&display);assert.equal(imageMeshes.length,1);
+  const image=imageMeshes[0];
+  assert.equal(image.geometry.attributes.position.count,6);
+  assert.deepEqual(image.userData.parts,['single complete toy collection image']);
+  const parts=model.group.children.flatMap(mesh=>mesh.userData.parts||[]);
+  assert.equal(parts.filter(name=>name==='single lower wooden toy tray').length,1);
+  assert.equal(parts.filter(name=>name==='one continuous white toy scene backing').length,1);
+  assert(!parts.some(name=>/upper.*shelf|individual.*card|photographic display/.test(name)));
+  assert(!model.group.children.some(mesh=>mesh.material?.userData?.role==='closet-toy-photograph'));
+  const uv=image.geometry.attributes.uv;
+  close(Math.min(...Array.from({length:uv.count},(_,i)=>uv.getX(i))),0);
+  close(Math.max(...Array.from({length:uv.count},(_,i)=>uv.getX(i))),1);
+  close(Math.min(...Array.from({length:uv.count},(_,i)=>uv.getY(i))),0);
+  close(Math.max(...Array.from({length:uv.count},(_,i)=>uv.getY(i))),1);
 });
 
-check('shelves meet their back wall and clear the clothes, walking body and ceiling',()=>{
-  const bounds=shelf.geometryBounds;
+check('all 17 original catalog IDs remain metadata for the one scene',()=>{
+  assert.equal(toyFigureCatalog.length,17);assert.equal(model.collectionMembers.length,17);
+  assert.deepEqual(new Set(model.collectionMembers.map(member=>member.toyId)),new Set(expectedIds));
+  assert.deepEqual(new Set(model.collectionMembers.map(member=>member.id)),new Set(expectedIds.map(id=>'child-closet-toy-'+id)));
+  assert.equal(display.collectionMembers,model.collectionMembers);
+  assert.equal(model.group.userData.collectionMembers,model.collectionMembers);
+  for(const member of model.collectionMembers){
+    assert.equal(member.sceneId,display.id);assert.equal(member.individualGeometry,false);
+    assert.deepEqual(member.eras,[1986]);
+    assert(!model.items.some(item=>item.id===member.id));
+  }
+  const bumblebee=model.collectionMembers.find(member=>member.toyId==='pretender-bumblebee');
+  assert.equal(bumblebee.intentionalMemoryException,true);assert.equal(bumblebee.releaseYear,1989);
+});
+
+check('the continuous backing and lower tray fit without changing clothes or walking clearance',()=>{
+  const bounds=shelf.geometryBounds,picture=display.geometryBounds;
   close(bounds.min[0],3.66);close(bounds.max[0],5.54);
   close(bounds.min[2],-5.49);close(bounds.max[2],-5.16);
-  close(bounds.min[1],floorPlan.floorY+closetToyShelfLayout.bottom);
-  close(bounds.max[1],floorPlan.floorY+closetToyShelfLayout.bottom+closetToyShelfLayout.height);
-  close(bounds.max[1],floorPlan.floorY+2.335);
+  close(bounds.min[1],floorPlan.floorY+1.88);close(bounds.max[1],floorPlan.floorY+2.335);
+  close(picture.min[0],3.69);close(picture.max[0],5.51);
+  close(picture.min[1],floorPlan.floorY+1.90);close(picture.max[1],floorPlan.floorY+2.335);
+  close(picture.min[2],-5.168);close(picture.max[2],-5.168);
   assert(floorPlan.wallTop-bounds.max[1]>.019);
+  const white=model.group.children.find(mesh=>mesh.material?.name==='child closet continuous white scene backing');
+  const whiteBounds=new THREE.Box3().setFromObject(white);
+  close(whiteBounds.max.z,-5.170);close(picture.min[2]-whiteBounds.max.z,.002);
   const garments=furnishings.items.filter(item=>item.roomId==='child-closet'&&/shirt|polo|tracksuit|uniform|clothes-rail/.test(item.id));
   assert(garments.length>=6);
   garmentClearance=bounds.min[1]-Math.max(...garments.map(item=>item.geometryBounds.max[1]));
   assert(garmentClearance>.08);
-  assert.equal(model.colliders.length,1);
-  assert(model.colliders[0].minY>floorPlan.floorY+1.85);
-});
-
-check('every photo keeps its source aspect and rests on a real board',()=>{
-  for(const toy of toys){
-    const bounds=toy.geometryBounds,art=closetToyArtwork[toy.toyId];
-    const source=toyPhotoCatalog.find(photo=>photo.id===art.atlas);assert(source);
-    assert.equal(art.transparent,false);assert.deepEqual(toy.eras,[1986]);assert.equal(toy.collide,false);
-    close(bounds.max[0]-bounds.min[0],toy.width);close(bounds.max[1]-bounds.min[1],toy.height);
-    close(toy.width/toy.height,toy.artworkAspect);close(toy.artworkAspect,art.width/art.height);
-    const [u0,v0,u1,v1]=toy.artworkUVRect;
-    close((u1-u0)*source.width,art.width);close((v1-v0)*source.height,art.height);
-    close(bounds.min[1],toy.supportSurfaceY);
-    assert(bounds.max[1]<floorPlan.wallTop-.02);
-    assert(bounds.min[0]>3.66&&bounds.max[0]<5.54&&bounds.min[2]>-5.49&&bounds.max[2]<-5.16);
-    if(toy.displayRow==='lower')assert(bounds.max[1]<floorPlan.floorY+2.16-.01);
-    const ray=new THREE.Raycaster(new THREE.Vector3(toy.x,toy.supportSurfaceY+.008,toy.z),new THREE.Vector3(0,-1,0),0,.020);
-    const hit=ray.intersectObject(model.group,true).find(result=>result.object.userData.furnishingIds.includes('child-closet-toy-shelf'));
-    assert(hit,`${toy.toyId} has no board underneath`);close(hit.point.y,toy.supportSurfaceY);supportRays++;
+  assert.equal(model.colliders.length,1);assert(model.colliders[0].minY>floorPlan.floorY+1.85);
+  for(const x of [display.x-display.width*.45,display.x,display.x+display.width*.45]){
+    const ray=new THREE.Raycaster(new THREE.Vector3(x,display.supportSurfaceY+.008,display.z),new THREE.Vector3(0,-1,0),0,.020);
+    const hit=ray.intersectObject(model.group,true).find(result=>result.object.userData.furnishingIds.includes(shelf.id));
+    assert(hit,'The image has no lower tray below it');close(hit.point.y,display.supportSurfaceY);supportRays++;
   }
-  const toy=id=>toys.find(item=>item.toyId===id);
-  assert(toy('rancor').height>toy('tie-pilot').height*2);
-  assert(toy('rancor').height>toy('wicket').height*3);
-  for(const id of ['buzz-off','hordak','he-man','battle-armor-skeletor'])assert(toy(id).height>toy('recondo').height*1.3);
-  close(toy('twin-twist').requestedHeight,.10);
-});
-
-check('source photographs share materials and their actual mesh UVs stay inside the declared crops',()=>{
-  assert.equal(photoBatches.length,usedSources.size);
-  for(const source of usedSources)assert(toyPhotoCatalog.some(photo=>photo.id===source));
   for(const mesh of model.group.children){
     if(!mesh.isMesh)continue;
     triangles+=(mesh.geometry.index?.count||mesh.geometry.attributes.position.count)/3;
-    for(const [name,attribute]of Object.entries(mesh.geometry.attributes))assert([...attribute.array].every(Number.isFinite),`Nonfinite ${name}`);
-    if(!photoBatches.includes(mesh))continue;
-    assert.equal(mesh.material.transparent,false);assert.equal(mesh.material.depthWrite,true);
-    assert.equal(mesh.material.alphaTest,0);assert.equal(mesh.material.roughness,1);assert.equal(mesh.material.side,THREE.DoubleSide);
-    assert.equal(mesh.geometry.attributes.position.count,mesh.userData.furnishingIds.length*6);
-    for(let i=0;i<mesh.userData.furnishingIds.length;i++){
-      const toy=toys.find(item=>item.id===mesh.userData.furnishingIds[i]);assert(toy);
-      const uv=mesh.geometry.attributes.uv,us=[],vs=[];
-      for(let vertex=0;vertex<6;vertex++){us.push(uv.getX(i*6+vertex));vs.push(uv.getY(i*6+vertex));}
-      close(Math.min(...us),toy.artworkUVRect[0]);close(Math.min(...vs),toy.artworkUVRect[1]);
-      close(Math.max(...us),toy.artworkUVRect[2]);close(Math.max(...vs),toy.artworkUVRect[3]);uvChecks++;
-    }
+    for(const attribute of Object.values(mesh.geometry.attributes))assert([...attribute.array].every(Number.isFinite));
   }
-  assert.equal(uvChecks,17);
 });
 
-check('1982 has an empty shelf and 1986 restores all photographs without changing collisions',()=>{
-  for(const era of [1982,1986]){
-    model.setEra(era);assert.equal(model.items.filter(item=>item.active).length,era===1982?1:18);
-    assert.equal(model.colliders[0].enabled,true);assert(photoBatches.every(mesh=>mesh.visible===(era===1986)));
+check('the full-white canvas contains wide and tall source scenes without changing their proportions',()=>{
+  close(toySceneArtwork.canvasWidth/toySceneArtwork.canvasHeight,display.width/display.height,1e-12);
+  for(const [width,height]of [[3000,1000],[6000,1000],[1000,1600]]){
+    const content=toySceneContain({...toySceneArtwork,width,height});
+    assert(content);close(content.width/content.height,width/height);
+    close(content.canvasRect.width/content.canvasRect.height,width/height);
+    assert(content.width<=display.width+1e-10&&content.height<=display.height+1e-10);
+    const [u0,v0,u1,v1]=content.uvRect;
+    assert(u0>=0&&v0>=0&&u1<=1&&v1<=1);close(u0,1-u1);close(v0,1-v1);
+    assert(Math.abs(content.width-display.width)<1e-8||Math.abs(content.height-display.height)<1e-8);
   }
-  model.setVisible(false);assert(model.group.children.every(mesh=>!mesh.visible));assert.equal(model.colliders[0].enabled,false);
-  model.setEra(1982);model.setVisible(true);assert(photoBatches.every(mesh=>!mesh.visible));assert.equal(model.colliders[0].enabled,true);
-  model.setEra(1986);assert(photoBatches.every(mesh=>mesh.visible));
+  const threeToOne=toySceneContain({...toySceneArtwork,width:3000,height:1000});
+  close(threeToOne.width,1.305);close(threeToOne.height,.435);
+  close((display.width-threeToOne.width)/2,.2575);
+  assert.equal(toySceneContain({...toySceneArtwork,width:0,height:0}),null);
 });
 
-check('a walking visitor can see every photo through the real doorway within the real pitch limit',()=>{
+check('1982 shows the empty white backing and 1986 shows one stable unlit scene texture',()=>{
+  const texture=new THREE.Texture();
+  const textured=buildClosetToyShelf(THREE,site,floorPlan,{toySceneTexture:texture});
+  const image=textured.group.children.find(mesh=>mesh.material?.userData?.role==='closet-toy-scene');
+  assert(image.material.isMeshBasicMaterial);assert.equal(image.material.toneMapped,false);
+  assert.equal(image.material.transparent,false);assert.equal(image.material.depthWrite,true);
+  assert.equal(image.material.color.getHex(),0xffffff);
+  assert.equal(image.castShadow,false);assert.equal(image.receiveShadow,false);
+  for(const year of [1982,1986,1982,1986]){
+    textured.setEra(year);
+    assert.equal(textured.items.filter(item=>item.active).length,year===1982?1:2);
+    assert.equal(image.visible,year===1986);
+    assert(textured.collectionMembers.every(member=>member.active===(year===1986)));
+    assert.equal(image.material.map,texture);assert.equal(textured.colliders[0].enabled,true);
+  }
+  textured.setVisible(false);assert(textured.group.children.every(mesh=>!mesh.visible));
+  textured.setEra(1982);textured.setVisible(true);assert.equal(image.visible,false);
+  assert(textured.group.children.filter(mesh=>mesh!==image).every(mesh=>mesh.visible));
+  textured.setEra(1986);assert.equal(image.visible,true);
+  texture.dispose();
+});
+
+check('the continuous scene remains visible through the actual doorway at walking height',()=>{
   const app=fs.readFileSync(new URL('../dist/js/app.js',import.meta.url),'utf8');
   const clamp=app.match(/walkPitch\s*=\s*THREE\.MathUtils\.clamp\([^,]+,\s*(-?[\d.]+),\s*([\d.]+)\)/);
   assert(clamp,'Could not read the current walking pitch limit');const maximumPitch=Number(clamp[2]);
@@ -123,23 +140,25 @@ check('a walking visitor can see every photo through the real doorway within the
     const blockers=colliders.filter(collider=>collider.enabled!==false&&(collider.maxY??Infinity)>floorPlan.floorY+.06&&
       (collider.minY??-Infinity)<floorPlan.floorY+1.85&&x>collider.minX-.22&&x<collider.maxX+.22&&z>collider.minZ-.22&&z<collider.maxZ+.22);
     assert.equal(blockers.length,0);let maxPitch=0,rays=0;
-    for(const toy of toys)for(const [sx,sy]of [[0,.5],[0,.95],[-.45,.5],[.45,.5]]){
-      const target=new THREE.Vector3(toy.x+sx*toy.width,floorPlan.floorY+toy.bottom+sy*toy.height,toy.z);
+    for(const u of [.04,.50,.96])for(const v of [.04,.50,.96]){
+      const target=new THREE.Vector3(display.x+(u-.5)*display.width,floorPlan.floorY+display.bottom+v*display.height,display.z);
       const direction=target.clone().sub(eye),length=direction.length(),pitch=Math.atan2(direction.y,Math.hypot(direction.x,direction.z));
-      assert(pitch<=maximumPitch,`${toy.toyId} exceeds the live walking pitch limit`);maxPitch=Math.max(maxPitch,pitch);
+      assert(pitch<=maximumPitch,'The scene exceeds the current walking pitch limit');maxPitch=Math.max(maxPitch,pitch);
       const ray=new THREE.Raycaster(eye,direction.normalize(),.001,length+.0001);
       const hit=ray.intersectObject(scene,true).find(result=>visible(result.object));
-      assert(hit&&hit.distance>=length-.0001,`${toy.toyId} obscured from ${z}: ${hit?.object.name}`);rays++;
+      assert(hit&&hit.distance>=length-.0001,'The continuous scene is obscured from Z '+z+': '+hit?.object.name);rays++;
     }
     viewChecks.push({eye:eye.toArray(),rays,maxPitchDegrees:maxPitch*180/Math.PI,allowedPitchDegrees:maximumPitch*180/Math.PI,avatarBlocked:false});
   }
 });
 
-const report={checks:results,uniqueToys:17,lowerTier:8,upperTier:9,shelfBounds:shelf.geometryBounds,
-  garmentClearance,walkingBodyClearance:model.colliders[0].minY-(floorPlan.floorY+1.85),supportRays,uvChecks,
-  materialBatches:model.group.children.length,photoSourceBatches:photoBatches.length,triangles,
-  items:model.items.length,colliders:model.colliders.length,viewChecks,placements:model.placements,
-  eraChecksPassed:true,finiteGeometry:true};
+const report={checks:results,physicalItems:model.items.length,collectionMembers:model.collectionMembers.length,
+  imageSurfaces:imageMeshes.length,imageTriangles:imageMeshes[0].geometry.attributes.position.count/3,
+  shelfBounds:shelf.geometryBounds,displayBounds:display.geometryBounds,garmentClearance,
+  walkingBodyClearance:model.colliders[0].minY-(floorPlan.floorY+1.85),supportRays,
+  materialBatches:model.group.children.length,triangles,colliders:model.colliders.length,
+  canvasDimensions:display.canvasDimensions,configuredContain:display.containedScene,viewChecks,
+  eraChecksPassed:true,finiteGeometry:true,imageContentValidated:false};
 if(args.length){const filename=path.resolve(args[1]);fs.mkdirSync(path.dirname(filename),{recursive:true});fs.writeFileSync(filename,JSON.stringify(report,null,2)+'\n');}
-console.log(`\n${results.length} closet-toy geometry and walking-view checks passed.`);
-console.log(JSON.stringify({...report,checks:undefined,placements:undefined},null,2));
+console.log('\n'+results.length+' single-scene closet geometry and walking-view checks passed.');
+console.log(JSON.stringify({...report,checks:undefined},null,2));

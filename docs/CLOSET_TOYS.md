@@ -1,116 +1,75 @@
-# Closet toy collection
+# Closet toy scene
 
-The requested collection contains **17 unique entries**. Repeated mentions of Granite and Serpentor are represented once each. Two compact, physical wooden shelves hold fixed photographic display panels above the existing child-closet garments. The original toy photographs face south toward the bedroom. Tight rectangular image windows retain the original photographic backgrounds, with warm off-white backboards bringing the display together.
+## Completed photographic scene
 
-The complete collection appears together in **1986**. The plain shelf remains in **1982**, with the toy images hidden. Jared's requested **1989 Pretender Bumblebee** is intentionally included with the later-childhood collection. This is a memory-display exception, not a claim that the figure was available in 1986. Individual acquisition dates for the other toys are not established.
+The v23 display replaces the separate toy cards with **one continuous photographic scene on white**. Following Jared's approval of manual composition, all 17 toys were isolated from the original reference photographs and combined into the completed [collection image](../dist/assets/closet-toys/toy-collection-white.png). The final image and its source records pass all four asset verification groups. The [combined-scene manifest](../dist/assets/closet-toys/unified-scene.json) records the source files, cutouts, placements, dimensions and hashes. No image-generation output was used.
 
-## Shelf placement and support
+## Physical display
 
-The closet occupies X **3.55–5.65 m**, Z **−5.55–−4.85 m**. The shelf assembly occupies X **3.66–5.54 m**, Z **−5.49–−5.16 m**. Its two boards are **1.88 m wide**, **0.30 m deep** and **20 mm thick**. Three narrow rear cleats connect them to the inside face of the back wall at Z **−5.49 m**, with small visible steel fixings. Each tier has a thin **8 mm** warm off-white backboard, **1.82 m** wide. The total depth including the cleats is **0.33 m**.
+The intermediate shelf and all 17 individual photo planes are removed. A single lower wooden tray supports one continuous white backing, with short hidden support arms connecting it to the existing wall cleats. The wardrobe, comic shelf, closet footprint and walking approach remain unchanged.
 
-| Surface or clearance | Height above floor | World Y |
-| --- | ---: | ---: |
-| Lower shelf underside | 1.880 m | 2.345 m |
-| Lower shelf top | 1.900 m | 2.365 m |
-| Upper shelf underside | 2.160 m | 2.625 m |
-| Upper shelf top | 2.180 m | 2.645 m |
-| Upper backboard top | 2.335 m | 2.800 m |
-| Closet ceiling underside | 2.355 m | 2.820 m |
+| Element | Dimensions and placement |
+| --- | --- |
+| Lower tray | 1.88 × 0.30 m, 20 mm thick; top 1.90 m above the floor |
+| White backing | 1.82 × 0.435 m, 8 mm thick; front at Z −5.170 m |
+| Single image face | 1.82 × 0.435 m; Z −5.168 m, 2 mm in front of the backing |
+| Full assembly | X 3.66–5.54, Y 2.345–2.800, Z −5.49–−5.16 m |
 
-The hangers peak at approximately **1.797 m above the floor**, giving the lower shelf approximately **83 mm** of clearance. The lower row allows the larger Rancor to stand below the upper board. The upper row has at least **35 mm** of ceiling clearance at the configured maximum toy height of **0.14 m**. The upper backboard has **20 mm** of ceiling clearance. The clothes, rail, low comic shelf and comic stack remain in their existing positions.
+The assembly has **two physical item records**, **one overhead collider**, **five material batches** and **338 triangles**. The image face is exactly **two triangles**. The collider underside remains 1.88 m above the floor, preserving 30 mm of clearance above the walking body and approximately 83.2 mm above the hangers. The backing ends 20 mm below the ceiling.
 
-Only the shelf assembly has a conservative collision box. Its underside is **30 mm above the game's 1.85 m walking-body height**, so it adds no floor-level obstruction. Toy images have no individual collision boxes. All figures are bottom-aligned to a real board top at Z **−5.168 m**, just behind the shelf's front edge.
+## Collection and eras
 
-This overhead arrangement is an inferred display solution for the shallow existing closet. The family photographs do not establish these shelf dimensions, shelf locations or exact toy positions.
+The 17 unique catalog members retain their original `child-closet-toy-<id>` identifiers in `collectionMembers` metadata linked to `child-closet-toy-scene`. They no longer have independent geometry or overlapping physical item records. Granite and Serpentor appear once each.
 
-## Collection and relative scale
+The members are Rancor, Wicket, TIE pilot, Buzz-Off, Hordak, He-Man, Battle Armor Skeletor, Condor, Granite, Batman, Superman, Cy-Kill, Serpentor, Recondo, Copperhead, Twin Twist and Pretender Bumblebee.
 
-The lower tier contains eight entries; the upper contains nine. Rancor is substantially larger than the small Star Wars figures. The approximately 5.5-inch MOTU figures use a **0.14 m** target height, while Recondo and Copperhead use approximately **0.095 m**. Condor and Serpentor have wider cells for their vehicles. These are approximate display sizes, not measurements of the particular objects Jared owned.
+The lower tray and blank white backing appear in **1982**. The single collection image appears in **1986**. The requested 1989 Pretender Bumblebee remains an intentional memory exception within that 1986 collection.
 
-| Entry | Tier | Target height | Maximum cell width |
-| --- | --- | ---: | ---: |
-| Rancor | Lower | 0.240 m | 0.276 m |
-| Wicket | Lower | 0.065 m | 0.096 m |
-| TIE pilot | Lower | 0.095 m | 0.106 m |
-| Condor with Brad Turner | Lower | 0.105 m | 0.256 m |
-| Buzz-Off | Lower | 0.140 m | 0.196 m |
-| Hordak | Lower | 0.140 m | 0.176 m |
-| He-Man | Lower | 0.140 m | 0.176 m |
-| Battle Armor Skeletor | Lower | 0.140 m | 0.196 m |
-| Granite | Upper | 0.120 m | 0.156 m |
-| Batman | Upper | 0.125 m | 0.156 m |
-| Superman | Upper | 0.125 m | 0.156 m |
-| Cy-Kill | Upper | 0.130 m | 0.166 m |
-| Serpentor with Air Chariot | Upper | 0.130 m | 0.236 m |
-| Recondo | Upper | 0.095 m | 0.116 m |
-| Copperhead | Upper | 0.095 m | 0.116 m |
-| Twin Twist | Upper | 0.100 m | 0.176 m |
-| Pretender Bumblebee | Upper | 0.140 m | 0.176 m |
+## Single-image contract
 
-Each image fits within its cell using one uniform scale. Width is always height multiplied by the supplied crop aspect. A broad object can become shorter to fit its cell; no image is stretched or further cropped by the shelf geometry. The rectangular subject windows, aspect ratios and UVs come from the asset catalog.
+`buildClosetToyShelf` imports `toySceneArtwork` and `toyFigureCatalog` from `closet-toy-assets.js`. Runtime options supply one stable `toySceneTexture`. The image uses an opaque white `MeshBasicMaterial` with `toneMapped:false` and shadows disabled, preserving a continuous white background.
 
-## Photographic artwork and runtime contract
+The final PNG is **3640 × 870 pixels** and **989,066 bytes**. The loader creates one stable **2184 × 522 pixel** canvas texture. Both images exactly match the physical panel's aspect ratio, so the scene fills the panel without cropping or stretching. Year changes retain the same texture, and image processing does not run in the animation loop.
 
-The asset inventory and image descriptors are maintained in [closet-toy-catalog.js](../dist/js/closet-toy-catalog.js). [closet-toy-assets.js](../dist/js/closet-toy-assets.js) supplies the same metadata to headless builds and creates the live image textures. The [source manifest](../dist/assets/closet-toys/sources.json) records the original hashes, source URLs or uploaded filenames, rectangular image windows and retained backgrounds. The **17 figures use 16 original photographs**; Condor and Serpentor share different windows in the supplied collection photograph. The original source files total **2,805,168 bytes** and remain byte-for-byte copies. Runtime textures are proportionally reduced once to a maximum edge of **512 pixels**, or **1024 pixels** for the shared collection photograph.
+The RGBA base texture requires **4,560,192 bytes**. A complete mipmap chain is estimated at approximately **6,080,256 bytes**, or **6.08 MB**. These are storage calculations for the image texture, not measured GPU memory usage.
 
-`buildClosetToyShelf(THREE, site, plan, options)` merges each catalog descriptor with `options.toyArtwork[id]`. A descriptor supplies `id`, `label`, `atlas`, `width`, `height`, `aspect`, `uvRect`, transparency and source information. Runtime entries additionally supply `texture`. The retained internal field name `atlas` identifies the shared source photograph; no generated image atlas is required. `uvRect` is **[u0, v0, u1, v1]**, using Three.js bottom-left texture coordinates; `aspect` describes the selected subject window rather than the full source image.
+## Manual masks and provenance
 
-Figures using the same original source photograph share a photographic material. The source descriptors set `transparent:false`, retaining their white, gray or other original backgrounds. Materials use white color, roughness **1**, depth writing and double-sided faces. Each photo is a fixed, two-triangle plane with its lower edge at the supporting board. The module also accepts explicitly transparent assets with an alpha threshold of **0.15**, but that option is not used for the original opaque photographs. No required image or browser dependency is introduced into a headless geometry build.
+The **17 derived cutout files** are retained in [the source cutout directory](../assets/source/closet-toy-scene/cutouts). Their cropped original RGB pixels are preserved; masking changes alpha to remove the surrounding backgrounds, with antialiasing at the silhouette boundaries. Neutral-background selection and manually defined masks protect pale plastic, fine accessories and compound subjects. Condor with Brad Turner and Serpentor with the Cobra Air Chariot are each retained as one photographed group. The [first extraction record](../assets/source/closet-toy-scene/extraction-a.json), [second extraction record](../assets/source/closet-toy-scene/extraction-b.json) and [cutout inventory](../assets/source/closet-toy-scene/cutouts.json) document those operations and their checks.
 
-The shelf ID is `child-closet-toy-shelf`. Figure IDs use `child-closet-toy-` followed by the unique catalog ID, for example `child-closet-toy-rancor`. Each figure records its source, aspect, photograph crop, requested height, fitted scale, era assignment and physical support. The returned `placements` array and group metadata make the final positions available to verification and preview tools.
+All **16 original reference photographs** remain byte-for-byte intact. Their original [source manifest](../dist/assets/closet-toys/sources.json) is unchanged. The separate [combined-scene manifest](../dist/assets/closet-toys/unified-scene.json) records the derived image and each of its 17 source-to-cutout-to-placement relationships. Masks, preparation scripts and layout records are stored in [the scene source directory](../assets/source/closet-toy-scene).
 
-## Walking view and verification
+The composition resizes the cutouts proportionally onto one shared white ground with soft contact shadows, a common baseline and no separate frames or tiers. One common scale preserves the large Rancor, smaller Wicket and TIE pilot, and the difference between the MOTU and smaller G.I. Joe figures. Relative sizes remain visual estimates rather than measured toy dimensions. [The saved layout](../assets/source/closet-toy-scene/layout.json) and combined-scene manifest specify the final image positions.
 
-The live walking camera is **1.50 m above the floor**, with pitch limited to **±1.15 radians**, approximately **±65.9 degrees**. The shelves can be viewed from the child-side doorway approach at X **4.60 m**, Z approximately **−4.55 to −4.70 m**. Looking up is necessary.
+**Source limitation:** the original collection photograph clips the right fin of Serpentor's Cobra Air Chariot. That edge remains clipped in the combined image; no missing fin or other hidden part was synthesized.
 
-Tests using the final original-photo windows, actual room shell, normal doorway headers, existing garments, furnishings and backboard-equipped shelf found clear rays to all 17 centers, upper points and left/right midpoints from three positions in that approach. All **204 view rays** passed, and the largest required pitch was **59.75 degrees**, below the live **65.89 degree** limit read from the application. The standing positions were clear for the existing 22 cm avatar radius. From farther back in the bedroom, the doorway header can hide the upper tips; the near-doorway view is the intended approach.
+The final composition is reproducible with the stored cutouts and [composition script](../scripts/compose_closet_toy_scene.py):
 
-The boards, backboards and cleats are shared by both years. The 17 photographic planes follow the 1986 visibility mask. The module has **18 item records**, **one overhead collider**, **20 material batches** and **382 triangles**. Its four physical-shelf materials are accompanied by **16 shared-source photographic materials**. All **six verification groups** pass, covering the unique inventory, 17 downward support rays, 17 actual UV crops, source-pixel aspect ratios, finite attributes, closet containment, row separation, **83.2 mm** garment clearance, **30 mm** walking-body clearance, visibility switching and the walking view rays. Live browser graphics and the final photographic appearance are separate from these model-level checks.
+```sh
+python3 scripts/compose_closet_toy_scene.py
+```
 
-Run the portable geometry and viewing checks from the repository root:
+The television remains unchanged at **43 supplied photographs**, five seconds each. Downloaded web references, isolated cutouts and the combined scene do not enter its slideshow.
+
+## Headless verification
+
+All **six geometry and behavior groups** pass without loading an image file. They verify one image face, absence of individual cards and the intermediate shelf, all 17 metadata IDs, actual bounds and support, proportion-preserving containment, stable material behavior and era switching.
+
+The view check casts a nine-point grid across the continuous image from three reachable doorway positions at X 4.60 m and Z −4.70, −4.65 and −4.55 m. All **27 rays** pass through the actual room shell and furnishings. The largest required pitch is **60.21°**, below the app's **65.89°** limit at the real 1.50 m walking eye height.
 
 ```sh
 node scripts/verify_closet_toys.mjs
-node scripts/verify_closet_toys.mjs --output /tmp/closet-toy-verification.json
+node scripts/verify_closet_toys.mjs --output /tmp/closet-toy-scene-geometry.json
 ```
 
-The optional report includes the final positions, dimensions, UV windows, source-material count and each tested walking view. The separate asset verification checks the original image files, decoding and runtime texture loader.
+The optional geometry report explicitly records `imageContentValidated:false` because this checker deliberately does not load or judge the image pixels. That field describes the scope of the geometry checker, not the completion state of the final image.
 
-## Original photograph sources
+## Completed asset verification
 
-The display uses **16 original files for 17 panels**, totaling **2,805,168 bytes**. The Condor and Serpentor views share the supplied shelf photograph. Every source file is copied byte for byte; source hashes and the chosen geometry UV rectangles are recorded in [sources.json](../dist/assets/closet-toys/sources.json). No generated images are included.
+All **four asset test groups** pass against the actual final files. They verify preserved original sources and all 17 derived cutouts; decode the real combined scene into one stable opaque texture with a pure white background; connect that texture to the actual unlit closet mesh across year changes; and confirm that missing or malformed artwork settles on white without repeated requests. The unsupported headless mode makes no image requests.
 
-| Display item | Photograph source |
-| --- | --- |
-| Rancor | `IMG_0038.jpeg`, supplied by Jared |
-| Wicket the Ewok | `IMG_0037.jpeg`, supplied by Jared |
-| Imperial TIE Fighter Pilot | `IMG_0039.png`, supplied by Jared |
-| M.A.S.K. Condor with Brad Turner | `IMG_0034.jpeg`, supplied by Jared |
-| Buzz-Off | [Collector or museum reference](https://battleramblog.com/buzz-off-heroic-spy-in-the-sky-1984/) |
-| Hordak | [Collector or museum reference](https://battleramblog.com/hordak-ruthless-leader-of-the-evil-horde-1985/) |
-| He-Man | [Collector or museum reference](https://motuvintagevariants.com/products/taiwan-he-man) |
-| Battle Armor Skeletor | [Collector or museum reference](https://motuvintagevariants.com/products/usa-battle-armor-skeletor) |
-| Rock Lords Granite | [Collector or museum reference](https://twistedtoys.co.uk/products/vintage-1986-80s-rock-lords-granite-good-rock-warrior-transforming-action-figure) |
-| Super Powers Batman | [Collector or museum reference](https://thetoycollectorsguide.com/super-powers-collection-1984/) |
-| Super Powers Superman | [Collector or museum reference](https://thetoycollectorsguide.com/super-powers-collection-1984/) |
-| GoBots Cy-Kill | [Collector or museum reference](https://www.tfu.info/Gobots/Renegades/Cy-Kill/cy-kill.htm) |
-| G.I. Joe Serpentor and Air Chariot | `IMG_0034.jpeg`, supplied by Jared |
-| G.I. Joe Recondo | [Collector or museum reference](https://www.3djoes.com/recondo.html) |
-| G.I. Joe Copperhead | [Collector or museum reference](https://www.3djoes.com/copperhead.html) |
-| Transformers Twin Twist | [Collector or museum reference](https://collections.vam.ac.uk/item/O36382/twin-twist-transformer-takara/) |
-| Pretender Bumblebee | [Collector or museum reference](https://www.tfu.info/1989/Autobot/Bumblebee/bumblebee.htm) |
+```sh
+node scripts/verify_closet_toy_assets.mjs
+```
 
-### Limits of the photographs
-
-These are flat photographic displays with retained white, gray or shelf backgrounds. They are not transparent cutouts or fully volumetric figures. The Condor window contains small parts of adjacent toys behind the motorcycle. Serpentor's rightmost chariot fin is already outside the source image. Those areas have not been invented or repainted. Buzz-Off's separate whole-figure reference includes the removable helmet, unlike the helmet-free figure in Jared's shelf photograph. Exact production variants and personal acquisition dates are unverified.
-
-Each source becomes one stable canvas texture: individual views have a maximum edge of 512 pixels, and the shared shelf photo uses 1024 pixels. The total base texture data is 15,196,736 bytes before mipmaps. Loading happens once, and changing years reuses the same textures. The four real-image asset checks verify source integrity, decoded pixels, bounded dimensions, shared texture identity, era reuse and graceful failure without a retry loop.
-
-The four newly supplied toy photos also appear, full-frame, in the 43-picture television slideshow. Each lasts five seconds, giving a nominal 215-second loop. The downloaded web references are not added to the TV.
-
-## Review images
-
-- [Complete shelf display](../dist/previews/closet-toy-display.webp): actual shelf and photograph geometry, isolated at the real coordinates for a clear review.
-- [Walking-height doorway view](../dist/previews/closet-toys-walking.webp): actual room, wardrobe and header geometry. A wider review lens shows both ends of the shelf; the interactive view can pan between them.
-
-The photographs' colors and texture selection are preserved, while the offline renderer's lighting and tone mapping approximate the interactive game. These renders do not test native WebGL or mobile GPU performance.
+Visual review also checked the isolated silhouettes and the complete composition. Asset decoding and headless geometry checks do not establish native WebGL rendering or mobile GPU performance.
