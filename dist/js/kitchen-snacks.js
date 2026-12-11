@@ -1,7 +1,8 @@
-/* Small kitchen snacks, with original authored package artwork.
- * IMG_9955.jpeg establishes the cream/red/black Goldfish paper-bag treatment.
- * Animal-cracker and Nilla cartons are recognizable period-inspired designs,
- * not claims to reproduce an exact archival package or package size.
+/* Small kitchen snacks, with authored reconstructions of period package art.
+ * Goldfish: family photograph IMG_9955.jpeg, before the 1997 smiling cracker.
+ * Nilla: peach-torte advertisement attributed to 1983, not a modern carton.
+ * Barnum's: an inferred household brand, using an original 1970s carton scan.
+ * The same treatments serve both years; exact 1982/1986 editions are unverified.
  */
 const textureCaches=new WeakMap();
 const fishPath=[
@@ -74,49 +75,142 @@ function drawWafer(ctx,x,y,r,angle=0){
   }
   ctx.restore();
 }
+// Preserve the tall, narrow letterforms of the old package signs rather than
+// shrinking their height whenever the available printed panel is narrow.
+function condensedPrint(ctx,text,x,y,width,size,font,color){
+  ctx.save();ctx.font=`${size}px ${font}`;ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.translate(x,y);ctx.scale(Math.min(1,width/ctx.measureText(text).width),1);
+  ctx.fillStyle=color;ctx.fillText(text,0,0);ctx.restore();
+}
+function nabiscoOval(ctx,x,y,size){
+  ctx.save();ctx.translate(x,y);ctx.rotate(-Math.PI/4);ctx.scale(size,size);
+  ctx.strokeStyle='#fff5db';ctx.lineWidth=.027;
+  ctx.beginPath();ctx.ellipse(0,.02,.46,.215,0,0,Math.PI*2);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(0,-.20);ctx.lineTo(0,-.46);
+  ctx.moveTo(-.14,-.29);ctx.lineTo(.14,-.29);ctx.moveTo(-.11,-.39);ctx.lineTo(.11,-.39);ctx.stroke();
+  condensedPrint(ctx,'NABISCO',0,.023,.76,.19,'bold Arial, sans-serif','#fff5db');ctx.restore();
+}
+function farmVignette(ctx,x,y,width,height,ink){
+  ctx.save();ctx.translate(x,y);ctx.scale(width,height);ctx.strokeStyle=ink;ctx.fillStyle=ink;ctx.lineWidth=.021;
+  ctx.beginPath();ctx.moveTo(.025,.88);ctx.lineTo(.975,.88);ctx.moveTo(.12,.84);ctx.lineTo(.12,.27);
+  ctx.lineTo(.49,.11);ctx.lineTo(.69,.30);ctx.lineTo(.69,.83);ctx.moveTo(.49,.12);ctx.lineTo(.49,.83);
+  ctx.moveTo(.12,.28);ctx.lineTo(.49,.31);ctx.lineTo(.69,.30);ctx.moveTo(.10,.29);ctx.lineTo(.49,.07);ctx.lineTo(.73,.29);
+  ctx.moveTo(.53,.15);ctx.lineTo(.53,.02);ctx.lineTo(.59,.02);ctx.lineTo(.59,.19);ctx.stroke();
+  for(const xx of [.20,.34,.55])for(const yy of [.39,.61])ctx.strokeRect(xx,yy,.075,.13);
+  ctx.strokeRect(.37,.64,.095,.20);ctx.beginPath();ctx.arc(.76,.69,.18,0,Math.PI*2);ctx.stroke();
+  for(let i=0;i<10;i++){const a=i*Math.PI/5;ctx.beginPath();ctx.moveTo(.76,.69);ctx.lineTo(.76+Math.cos(a)*.18,.69+Math.sin(a)*.18);ctx.stroke();}
+  ctx.beginPath();ctx.moveTo(.03,.95);ctx.quadraticCurveTo(.32,.87,.50,.94);ctx.quadraticCurveTo(.74,1.02,.98,.92);ctx.stroke();ctx.restore();
+}
+function wagonAnimal(ctx,kind,x,y,w,h){
+  // Ink-like animal drawings for the printed wagon, separate from the actual
+  // biscuit meshes. They are original outlines, not reused scan pixels.
+  ctx.save();ctx.translate(x,y);ctx.scale(w,h);ctx.lineWidth=.014;ctx.strokeStyle='#3c3220';
+  const fill=kind==='elephant'?'#a5c6a3':kind==='rhino'?'#9c9562':kind==='hippo'?'#a2ab79':'#86492f';
+  ctx.fillStyle=fill;ctx.beginPath();
+  ctx.moveTo(.10,.64);ctx.bezierCurveTo(.03,.36,.15,.19,.43,.20);ctx.bezierCurveTo(.61,.17,.67,.24,.73,.36);
+  if(kind==='elephant'){
+    ctx.quadraticCurveTo(.91,.20,.96,.41);ctx.lineTo(.98,.83);ctx.quadraticCurveTo(.91,.98,.84,.82);ctx.lineTo(.88,.75);ctx.lineTo(.91,.79);ctx.lineTo(.89,.52);ctx.lineTo(.80,.58);
+  }else if(kind==='rhino'){
+    ctx.lineTo(.84,.33);ctx.lineTo(.91,.18);ctx.lineTo(.93,.40);ctx.lineTo(1,.46);ctx.quadraticCurveTo(.98,.62,.82,.61);
+  }else if(kind==='hippo'){
+    ctx.lineTo(.79,.37);ctx.lineTo(.87,.18);ctx.quadraticCurveTo(1,.14,.98,.28);ctx.lineTo(.90,.42);ctx.lineTo(1,.50);ctx.quadraticCurveTo(1,.64,.83,.61);
+  }else{
+    ctx.quadraticCurveTo(.75,.18,.84,.27);ctx.quadraticCurveTo(.96,.28,.96,.40);ctx.lineTo(1,.44);ctx.lineTo(.96,.53);ctx.lineTo(.82,.55);
+  }
+  ctx.lineTo(.78,.89);ctx.lineTo(.67,.89);ctx.lineTo(.64,.61);ctx.lineTo(.36,.64);ctx.lineTo(.30,.91);ctx.lineTo(.18,.91);ctx.lineTo(.19,.66);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.beginPath();ctx.moveTo(.11,.42);ctx.quadraticCurveTo(.015,.46,.02,.72);ctx.stroke();
+  ctx.fillStyle='#302a1b';ctx.beginPath();ctx.arc(kind==='elephant'?.88:.86,kind==='hippo'?.38:.39,.017,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='#4f4930';ctx.beginPath();ctx.moveTo(.31,.31);ctx.quadraticCurveTo(.26,.52,.31,.66);ctx.moveTo(.57,.30);ctx.quadraticCurveTo(.54,.49,.58,.63);ctx.stroke();
+  if(kind==='elephant'){
+    ctx.fillStyle='#b9d1af';ctx.beginPath();ctx.ellipse(.71,.42,.105,.18,-.35,0,Math.PI*2);ctx.fill();ctx.stroke();
+    ctx.fillStyle='#f4e9b8';ctx.beginPath();ctx.moveTo(.83,.55);ctx.quadraticCurveTo(.92,.64,.97,.52);ctx.lineTo(.89,.54);ctx.closePath();ctx.fill();
+  }else if(kind==='rhino'){
+    ctx.beginPath();ctx.moveTo(.72,.31);ctx.lineTo(.72,.19);ctx.lineTo(.78,.31);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(.54,.22);ctx.quadraticCurveTo(.43,.45,.52,.61);ctx.stroke();
+  }else if(kind==='bear'){
+    ctx.beginPath();ctx.arc(.79,.25,.045,Math.PI,0);ctx.stroke();
+  }else{
+    ctx.fillStyle='#7e4d35';ctx.beginPath();ctx.moveTo(.86,.29);ctx.lineTo(.95,.22);ctx.lineTo(.88,.42);ctx.closePath();ctx.fill();
+    ctx.fillStyle='#f2e4b2';ctx.fillRect(.90,.29,.022,.08);
+  }
+  ctx.restore();
+}
+function wagonWheel(ctx,x,y,r){
+  ctx.save();ctx.translate(x,y);ctx.fillStyle='#ece29a';ctx.strokeStyle='#323829';ctx.lineWidth=r*.10;
+  ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#28705a';ctx.beginPath();ctx.arc(0,0,r*.77,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='#f4dd70';ctx.lineWidth=r*.13;
+  for(let i=0;i<8;i++){const a=i*Math.PI/4;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(a)*r*.70,Math.sin(a)*r*.70);ctx.stroke();}
+  ctx.strokeStyle='#ba2828';ctx.lineWidth=r*.075;ctx.beginPath();ctx.arc(0,0,r*.88,0,Math.PI*2);ctx.stroke();
+  ctx.fillStyle='#b42325';ctx.beginPath();ctx.arc(0,0,r*.19,0,Math.PI*2);ctx.fill();ctx.restore();
+}
 function artwork(THREE){
-  const goldfish=canvasTexture(THREE,'Authored cream Pepperidge Farm Goldfish Cheddar bag',384,640,(ctx,w,h)=>{
-    paperGrain(ctx,w,h,'#f2e9ce',9955);
-    const red='#963e2c',ink='#30251f';
-    // A restrained farm vignette and serif type recall the photographed bag.
-    ctx.strokeStyle=red;ctx.lineWidth=2;ctx.beginPath();ctx.rect(w*.40,h*.16,w*.20,h*.073);
-    ctx.moveTo(w*.405,h*.187);ctx.lineTo(w*.455,h*.163);ctx.lineTo(w*.505,h*.187);ctx.lineTo(w*.505,h*.227);
-    ctx.moveTo(w*.418,h*.18);ctx.lineTo(w*.418,h*.227);ctx.moveTo(w*.43,h*.227);ctx.lineTo(w*.43,h*.20);ctx.lineTo(w*.474,h*.20);ctx.lineTo(w*.474,h*.227);
-    ctx.moveTo(w*.53,h*.225);ctx.lineTo(w*.53,h*.174);ctx.quadraticCurveTo(w*.55,h*.151,w*.57,h*.174);ctx.lineTo(w*.57,h*.225);ctx.stroke();
-    print(ctx,'PEPPERIDGE',w*.5,h*.288,w*.79,31,'Georgia, "Times New Roman", serif',red);
-    print(ctx,'FARM',w*.5,h*.336,w*.56,30,'Georgia, "Times New Roman", serif',red);
-    print(ctx,'CHEDDAR',w*.5,h*.413,w*.75,26,'Georgia, "Times New Roman", serif',red);
-    print(ctx,'Goldfish',w*.5,h*.505,w*.88,69,'Georgia, "Times New Roman", serif',ink);
-    print(ctx,'CRACKERS',w*.5,h*.577,w*.7,18,'Georgia, "Times New Roman", serif',ink);
-    animalDrawing(ctx,fishPath,w*.32,h*.70,w*.17,'#c77f25','#9a581f');
-    animalDrawing(ctx,fishPath,w*.66,h*.735,w*.16,'#df9c32','#a86b26');
-    animalDrawing(ctx,fishPath,w*.47,h*.824,w*.17,'#d28a2c','#a96826');
-    ctx.strokeStyle=red;ctx.lineWidth=h*.018;
-    for(const y of [.922,.968]){ctx.beginPath();ctx.moveTo(-w*.05,h*y);ctx.bezierCurveTo(w*.2,h*(y-.055),w*.65,h*(y+.055),w*1.05,h*(y-.01));ctx.stroke();}
-  });
-  const animal=canvasTexture(THREE,'Authored red cream circus animal cracker carton',512,384,(ctx,w,h)=>{
-    paperGrain(ctx,w,h,'#b74732',1982);
-    ctx.fillStyle='#f0dfb9';ctx.fillRect(w*.035,h*.045,w*.93,h*.91);
-    ctx.fillStyle='#bb4934';ctx.fillRect(w*.055,h*.49,w*.89,h*.42);
-    for(let i=0;i<10;i++){
-      const x=w*(.055+i*.089);ctx.fillStyle=i%2?'#f3dfb3':'#b74732';ctx.beginPath();ctx.moveTo(x,h*.065);ctx.lineTo(x+w*.089,h*.065);ctx.lineTo(x+w*.0445,h*.19);ctx.closePath();ctx.fill();
+  const goldfish=canvasTexture(THREE,'Period Goldfish cream paper bag from IMG_9955',384,640,(ctx,w,h)=>{
+    paperGrain(ctx,w,h,'#f4edd9',9955);
+    const red='#9e402d',ink='#33261f';
+    farmVignette(ctx,w*.35,h*.137,w*.30,h*.10,red);
+    condensedPrint(ctx,'PEPPERIDGE',w*.5,h*.29,w*.72,39,'"Times New Roman", Georgia, serif',ink);
+    condensedPrint(ctx,'FARM',w*.5,h*.347,w*.40,37,'"Times New Roman", Georgia, serif',ink);
+    condensedPrint(ctx,'CHEDDAR',w*.5,h*.421,w*.69,28,'"Times New Roman", Georgia, serif',red);
+    condensedPrint(ctx,'Goldfish',w*.5,h*.522,w*.86,85,'"Times New Roman", Georgia, serif',ink);
+    print(ctx,'CRACKERS',w*.5,h*.618,w*.52,16,'"Times New Roman", Georgia, serif',ink);
+    for(const [px,py,sz,ang] of [[.30,.689,.19,-.2],[.69,.708,.18,.17],[.47,.779,.17,-.13],[.73,.838,.15,.2],[.27,.851,.15,-.15]]){
+      ctx.save();ctx.translate(w*px,h*py);ctx.rotate(ang);animalDrawing(ctx,fishPath,0,0,w*sz,'#ca8c39','#a6662c');
+      ctx.fillStyle='#a2692c';ctx.beginPath();ctx.arc(w*sz*.31,-w*sz*.055,1.2,0,Math.PI*2);ctx.fill();ctx.restore();
     }
-    print(ctx,'ANIMAL',w*.5,h*.285,w*.84,70,'Georgia, "Times New Roman", serif','#a72f27');
-    print(ctx,'CRACKERS',w*.5,h*.42,w*.84,42,'Georgia, "Times New Roman", serif','#563528');
-    animalDrawing(ctx,elephantPath,w*.23,h*.705,w*.19,'#ecd6a5','#6b402b');
-    animalDrawing(ctx,lionPath,w*.5,h*.71,w*.18,'#f3ddb2','#6b402b');
-    animalDrawing(ctx,camelPath,w*.78,h*.70,w*.19,'#efd8a7','#6b402b');
-    ctx.fillStyle='#ecd8ae';for(const x of [.12,.37,.64,.90]){ctx.beginPath();ctx.arc(w*x,h*.55,2.4,0,Math.PI*2);ctx.fill();}
-    ctx.strokeStyle='#e9d1a4';ctx.lineWidth=3;ctx.strokeRect(w*.063,h*.50,w*.874,h*.40);
+    ctx.strokeStyle=red;ctx.lineWidth=h*.018;
+    for(const y of [.928,.970]){ctx.beginPath();ctx.moveTo(-w*.05,h*y);ctx.bezierCurveTo(w*.2,h*(y+.045),w*.65,h*(y+.012),w*1.05,h*(y-.065));ctx.stroke();}
   });
-  const nilla=canvasTexture(THREE,'Authored yellow red Nilla Wafers carton',384,640,(ctx,w,h)=>{
-    paperGrain(ctx,w,h,'#edc341',1967);
-    ctx.fillStyle='#b82723';ctx.fillRect(0,0,w,h*.085);ctx.fillRect(0,h*.92,w,h*.08);
-    print(ctx,'NILLA',w*.5,h*.265,w*.87,92,'Georgia, "Times New Roman", serif','#b52624');
-    print(ctx,'WAFERS',w*.5,h*.415,w*.88,61,'Georgia, "Times New Roman", serif','#b52624');
-    print(ctx,'VANILLA',w*.5,h*.515,w*.66,23,'Georgia, "Times New Roman", serif','#6c3e25');
-    drawWafer(ctx,w*.36,h*.72,w*.235,-.16);drawWafer(ctx,w*.66,h*.69,w*.235,.16);drawWafer(ctx,w*.51,h*.80,w*.235,-.02);
-    print(ctx,'NILLA WAFERS',w*.5,h*.959,w*.84,21,'Georgia, "Times New Roman", serif','#f6e7b9');
+  const animal=canvasTexture(THREE,'Period Barnums Animals red yellow circus wagon reconstruction',512,384,(ctx,w,h)=>{
+    paperGrain(ctx,w,h,'#b82428',1973);
+    ctx.fillStyle='#f0df80';ctx.fillRect(w*.033,h*.205,w*.934,h*.59);
+    ctx.fillStyle='#43836b';for(const y of [.445,.765])ctx.fillRect(w*.036,h*y,w*.928,h*.038);
+    wagonAnimal(ctx,'bear',w*.07,h*.257,w*.34,h*.22);
+    wagonAnimal(ctx,'hippo',w*.56,h*.255,w*.34,h*.22);
+    wagonAnimal(ctx,'elephant',w*.07,h*.563,w*.34,h*.22);
+    wagonAnimal(ctx,'rhino',w*.56,h*.563,w*.34,h*.22);
+    ctx.strokeStyle='#463f28';ctx.lineWidth=1.1;
+    for(let i=0;i<=22;i++){
+      const xx=w*(.035+i*.04225);ctx.beginPath();ctx.moveTo(xx,h*.225);ctx.lineTo(xx,h*.795);ctx.stroke();
+    }
+    ctx.fillStyle='#b82428';ctx.fillRect(w*.02,h*.485,w*.96,h*.083);ctx.fillRect(w*.02,h*.795,w*.96,h*.028);
+    ctx.strokeStyle='#edc775';ctx.lineWidth=1.4;ctx.strokeRect(w*.024,h*.201,w*.952,h*.615);
+    // The original sign is a shallow arch, with narrow white capitals.
+    ctx.fillStyle='#b82428';ctx.beginPath();ctx.moveTo(w*.157,h*.132);ctx.quadraticCurveTo(w*.56,h*.037,w*.96,h*.153);ctx.lineTo(w*.96,h*.270);ctx.quadraticCurveTo(w*.56,h*.175,w*.157,h*.26);ctx.closePath();ctx.fill();
+    ctx.strokeStyle='#f3e4a6';ctx.lineWidth=2.2;ctx.stroke();
+    const words="BARNUM'S ANIMALS",size=44;
+    ctx.font=`bold ${size}px Arial, sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+    const glyphWidths=[...words].map(ch=>ctx.measureText(ch).width),total=glyphWidths.reduce((a,b)=>a+b,0),scale=w*.77/total;
+    let cursor=-total/2;
+    for(let i=0;i<words.length;i++){
+      const center=(cursor+glyphWidths[i]/2)*scale,normalized=center/(w*.385),yy=h*(.174+.040*normalized*normalized);
+      ctx.save();ctx.translate(w*.558+center,yy);ctx.rotate(normalized*.075);ctx.scale(scale,1);ctx.fillStyle='#fff2d0';ctx.fillText(words[i],0,0);ctx.restore();cursor+=glyphWidths[i];
+    }
+    nabiscoOval(ctx,w*.078,h*.112,w*.115);
+    condensedPrint(ctx,'CRACKERS',w*.5,h*.526,w*.64,31,'bold Arial, sans-serif','#fff2d0');
+    for(const [label,xx,yy] of [['BROWN BEAR',.41,.318],['HIPPOPOTAMUS',.79,.442],['ELEPHANT',.40,.640],['RHINOCEROS',.78,.603]]){
+      condensedPrint(ctx,label,w*xx,h*yy,w*.15,10,'bold Arial, sans-serif','#342d22');
+    }
+    wagonWheel(ctx,w*.19,h*.829,h*.117);wagonWheel(ctx,w*.81,h*.829,h*.117);
+    condensedPrint(ctx,'BARNUM’S ANIMALS',w*.5,h*.945,w*.44,13,'Arial, sans-serif','#f7e7b8');
+  });
+  const nilla=canvasTexture(THREE,'Period Nilla Wafers yellow diagonal title carton from attributed 1983 ad',384,640,(ctx,w,h)=>{
+    paperGrain(ctx,w,h,'#e9c63d',1983);
+    const scene=ctx.createLinearGradient(0,h*.32,0,h);scene.addColorStop(0,'#b99c45');scene.addColorStop(1,'#d0a64b');ctx.fillStyle=scene;ctx.fillRect(w*.035,h*.25,w*.93,h*.72);
+    // A milk glass above a loose pile of wafers is visible in the period ad.
+    ctx.fillStyle='rgba(104,84,44,.24)';ctx.beginPath();ctx.ellipse(w*.69,h*.565,w*.23,h*.035,0,0,Math.PI*2);ctx.fill();
+    const milk=ctx.createLinearGradient(w*.5,0,w*.88,0);milk.addColorStop(0,'#dfdfc4');milk.addColorStop(.3,'#fffbe4');milk.addColorStop(1,'#e4e5ce');
+    ctx.fillStyle=milk;ctx.beginPath();ctx.moveTo(w*.50,h*.343);ctx.lineTo(w*.55,h*.542);ctx.quadraticCurveTo(w*.70,h*.577,w*.83,h*.54);ctx.lineTo(w*.88,h*.343);ctx.closePath();ctx.fill();
+    ctx.strokeStyle='#eee8bc';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#f7f5dc';ctx.beginPath();ctx.ellipse(w*.69,h*.344,w*.19,h*.026,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+    for(const [xx,yy,rr,aa] of [[.22,.567,.155,.17],[.52,.594,.16,-.08],[.81,.602,.16,.20],[.30,.662,.17,-.20],[.68,.689,.18,.12],[.10,.765,.17,-.17],[.46,.76,.18,.12],[.84,.798,.18,-.10],[.23,.873,.18,-.13],[.60,.90,.18,.19],[.90,.949,.17,.05]])drawWafer(ctx,w*xx,h*yy,w*rr,aa);
+    ctx.save();ctx.beginPath();ctx.rect(0,0,w,h);ctx.clip();ctx.translate(w*.46,h*.219);ctx.rotate(-.56);
+    ctx.fillStyle='#f7edb6';ctx.fillRect(-w*.79,-h*.12,w*1.58,h*.25);
+    ctx.fillStyle='#bc3928';ctx.fillRect(-w*.79,-h*.12,w*1.58,h*.009);ctx.fillRect(-w*.79,h*.121,w*1.58,h*.007);
+    condensedPrint(ctx,'NILLA',0,-h*.033,w*.86,83,'bold "Times New Roman", Georgia, serif','#b53223');
+    condensedPrint(ctx,'Wafers',0,h*.067,w*.70,50,'bold "Times New Roman", Georgia, serif','#3a3a20');ctx.restore();
+    ctx.fillStyle='#bd3827';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(w*.31,0);ctx.lineTo(0,h*.187);ctx.closePath();ctx.fill();
+    nabiscoOval(ctx,w*.072,h*.048,w*.105);
+    ctx.strokeStyle='#f6df73';ctx.lineWidth=3;ctx.strokeRect(w*.012,h*.008,w*.976,h*.984);
   });
   const crumb=canvasTexture(THREE,'Authored fine baked cracker grain',128,128,(ctx,w,h)=>{
     ctx.fillStyle='#f2e5c4';ctx.fillRect(0,0,w,h);let seed=5706;
@@ -131,15 +225,15 @@ export function addKitchenSnacks(THREE,kit,{x=-6.55,z=-12.175,top=.900,rimMateri
   const material=(name,color,options={})=>kit.material(name,color,{roughness:.76,wood:false,...options});
   const paper=material('Snack package warm cream paper',0xeee4c9,{roughness:.92});
   const paperFold=material('Snack package folded paper edges',0xd4c5a4,{roughness:.92});
-  const cartonRed=material('Animal cracker carton red paperboard',0xb74732);
-  const cartonYellow=material('Nilla carton yellow paperboard',0xedc341);
+  const cartonRed=material('Animal cracker carton red paperboard',0xb82428);
+  const cartonYellow=material('Nilla carton yellow paperboard',0xe9c63d);
   const printMat=(name,map,fallback)=>{
     const mat=material(name,map?0xffffff:fallback,{roughness:.81});
     if(map){mat.map=map;mat.color.setHex(0xffffff);mat.needsUpdate=true;}return mat;
   };
   const goldfishPrint=printMat('Goldfish cream bag authored printing',maps.goldfish,0xeee4c9);
-  const animalPrint=printMat('Animal crackers authored circus printing',maps.animal,0xb74732);
-  const nillaPrint=printMat('Nilla Wafers authored yellow red printing',maps.nilla,0xedc341);
+  const animalPrint=printMat('Animal crackers authored circus printing',maps.animal,0xb82428);
+  const nillaPrint=printMat('Nilla Wafers authored yellow red printing',maps.nilla,0xe9c63d);
   const biscuit=(name,color)=>{const mat=material(name,color,{roughness:.94});if(maps.crumb){mat.map=maps.crumb;mat.needsUpdate=true;}return mat;};
   const gold=biscuit('Cheddar goldfish baked cracker surface',0xd89832),tan=biscuit('Animal cracker baked biscuit surface',0xd6ae70),wafer=biscuit('Nilla wafer golden baked surface',0xe2ba74);
   const bakedMark=material('Small baked biscuit dimples',0xa77a42,{roughness:1});
@@ -165,7 +259,7 @@ export function addKitchenSnacks(THREE,kit,{x=-6.55,z=-12.175,top=.900,rimMateri
   }
 
   const bag=item({id:'kitchen-goldfish-bag',name:'Cream Pepperidge Farm Goldfish Cheddar bag',x:x-.47,z:z-.065,width:.174,depth:.104,height:.272,yaw:.055,
-    notes:'Original cream/red/black paper-bag artwork follows the bag visible in IMG_9955.jpeg. Dimensions and buffet placement are estimates; no modern mascot is used.'});
+    notes:'Cream/red/black paper-bag artwork, condensed serif branding and red base waves follow IMG_9955.jpeg. No smiling cracker or modern mascot. Shared period reconstruction, not a verified exact-year edition; dimensions and placement are estimates.'});
   // The printed front follows a gently full paper bag, with pinched upper
   // gussets, a flat bottom, and a folded paper seam rather than a rigid box.
   const rows=14,columns=16,bagHeight=.254;
@@ -201,15 +295,15 @@ export function addKitchenSnacks(THREE,kit,{x=-6.55,z=-12.175,top=.900,rimMateri
   B(bag,'Goldfish top fold crease',.122,.0015,.0015,0,.258,.009,paperFold);
   for(const side of [-1,1])for(const y of [.015,.026])B(bag,'Goldfish side red printed base band',.001,.004,.063,side*.073,y,0,cartonRed);
 
-  const animal=item({id:'kitchen-animal-cracker-carton',name:'Red and cream animal-cracker carton',x:x-.02,z:z-.075,width:.173,depth:.067,height:.154,yaw:-.04,
-    notes:'Generic authored circus-themed animal-cracker carton with elephant, lion and camel illustrations. Brand, exact package art, dimensions and placement are inferred.'});
+  const animal=item({id:'kitchen-animal-cracker-carton',name:'Red and yellow Barnums Animals wagon carton',x:x-.02,z:z-.075,width:.173,depth:.067,height:.154,yaw:-.04,
+    notes:'Barnum’s Animals is an inferred household brand. Red/yellow cage wagon, arched white title, small oval Nabisco mark, animals and spoked wheels follow a surviving 1970s carton scan. Exact 1982/1986 editions are unverified; the existing carry cord, size and placement are retained.'});
   carton(animal,.165,.108,.060,cartonRed,animalPrint,'Animal cracker');
   const handle=new THREE.CatmullRomCurve3([new THREE.Vector3(-.047,.109,0),new THREE.Vector3(-.043,.139,0),new THREE.Vector3(0,.150,0),new THREE.Vector3(.043,.139,0),new THREE.Vector3(.047,.109,0)]);
   M(animal,'Animal cracker carton pale carry cord',new THREE.TubeGeometry(handle,24,.0017,5,false),paper);
   for(const side of [-1,1])B(animal,'Animal carton handle attachment tab',.012,.008,.005,side*.047,.108,0,paper);
 
   const nilla=item({id:'kitchen-nilla-wafers-box',name:'Yellow and red Nilla Wafers box',x:x+.42,z:z-.065,width:.158,depth:.080,height:.239,yaw:-.065,
-    notes:'Original yellow/red NILLA WAFERS artwork with round wafer illustrations. Recognizable period-inspired treatment, not an exact archival carton; size and buffet placement are estimates.'});
+    notes:'Yellow carton with a diagonal cream title band, red NILLA lettering, dark Wafers, small Nabisco corner seal, milk glass and wafer pile follows the peach-torte advertisement attributed to 1983. Authored reconstruction shared across both years, not a verified 1982/1986 edition; size and placement are estimates.'});
   carton(nilla,.152,.235,.074,cartonYellow,nillaPrint,'Nilla Wafer');
 
   const plate=item({id:'kitchen-snack-plate',name:'Small plate of Goldfish, animal crackers and Nilla wafers',x:x-.02,z:z+.140,width:.226,depth:.226,height:.054,
@@ -241,7 +335,13 @@ export function addKitchenSnacks(THREE,kit,{x=-6.55,z=-12.175,top=.900,rimMateri
     }
   }
   return {
-    sourcePhoto:'IMG_9955.jpeg',artwork:'Original procedural cream/red/black Goldfish bag artwork guided by the family photograph; other package designs are period-inspired interpretations, not archival reproductions.',
+    sourcePhoto:'IMG_9955.jpeg',artwork:'Authored period package reconstructions: the family photograph for Goldfish, a Nilla advertisement attributed to 1983, and a surviving 1970s Barnum’s Animals carton. Same artwork in both years; exact 1982/1986 editions are unverified.',
+    packageReferences:{
+      sharedAcrossYears:true,exactYearEditionsVerified:false,animalCrackerBrandInferred:true,
+      goldfish:{source:'IMG_9955.jpeg',history:'https://www.pepperidgefarm.com/our-story/',smilingCrackerIntroduced:1997},
+      nilla:{source:'https://www.ebay.com/itm/224103291031',attributedYear:1983,dateBasis:'Seller attribution; coupon fine print is too soft to independently verify the ad date.'},
+      animalCrackers:{source:'https://www.flickr.com/photos/jasonliebigstuff/3867905996',attributedPeriod:'1970s',dateBasis:'Collector provenance for an original carton; use in 1982 and 1986 is an approximation.'},
+    },
     supportId:'kitchen-buffet',supportTopAboveFloor:top,eras:[1982,1986],items:definitions,
     crackerCounts:{goldfish:7,animalCrackers:3,nillaWafers:4},
     camera:{position:[x+.08,2.03,z+1.25],target:[x,1.47,z+.015]},

@@ -4,6 +4,8 @@ The v9 interior photo pass adds the bedroom furniture and keepsakes, remembered 
 
 The v10 refinement makes both lamps 18% smaller, places the toys along the east wall side facing west into the room, and improves the two photographed shirts. The Time Machine is on the low wooden table; Off on a Comet tops a closet comic stack on a small low shelf. See [keepsake placement](CHILD_KEEPSAKES.md), [shirt details](CHILD_CLOTHES_AND_BATH.md), and [comic sources](COMIC_COVERS.md) for the current dimensions and treatment.
 
+The v21 table correction replaces its wooden legs and aprons with **four stacks of three open-front plastic bins**. Jared confirms that all four stacks supported the wooden slab; `IMG_0036.jpeg` supplies two sample stacks and their shape and colors. The table remains in its approved position and at its existing low height in both years.
+
 The bedroom pass uses Jared's explicit orientation: he is **facing north while sitting on the bed in `IMG_9956.jpeg`**. The shelves and objects behind him are therefore at the south end of the room. For the camera looking south at him, photograph-left corresponds to east, or increasing model X.
 
 The room remains inside its existing calibrated polygon, X **2.35 to 7.755964 m** and Z **−4.85 to −1.80 m**. The floor is Y **0.465 m**. Furniture sizes and precise resting positions are estimates from the photographs rather than recovered measurements.
@@ -19,6 +21,7 @@ The room remains inside its existing calibrated polygon, X **2.35 to 7.755964 m*
 | `IMG_9963(1).jpeg` | Tall red frame around the airplane needlepoint beside a red curtain; the upper four unobstructed airplanes supply the only source-photo texture |
 | `IMG_9964(1).jpeg` | Red, cream and dark horizontal stripes and small collar of the bicycle polo, reproduced as a closet shirt |
 | `IMG_9954.jpeg` | White square bath tiles and the central ceramic soap holder with rounded upper lip and lower tray |
+| `IMG_0036.jpeg` | Two example stacks of molded open-front storage bins, red below yellow below blue, with low sloping front lips and raised side ribs; Jared specifies four such stacks beneath the play table |
 
 The prints have aged and their color casts vary. The model uses the relative colors of the surfaces without treating any sampled pixel as a definitive paint measurement.
 
@@ -32,10 +35,27 @@ All heights below are relative to the room floor.
 | Dark bolster | Across the south end behind the ivory pillow | Cylindrical body, two yellow bindings, modeled bow loops and ribbon tails. |
 | Folded geometric quilt | Center Z **−3.94** on the bed; **0.99 × 0.34 m** | Top approximately **0.66 m**. This resting position is inferred so the yellow cover remains visible. The geometric texture is original procedural artwork based on the photograph. |
 | Headboard shelves | Center X **7.10**, Z **−1.995**; **1.27 × 0.27 m** footprint | Two open support surfaces at **0.73 m** and **1.13 m**. Existing wall color remains visible through the shelves. |
-| Low play table | Center X **5.05**, Z **−3.22**; **1.08 × 0.80 m** | Top **0.36 m**, replacing the earlier 0.59 m table interpretation. Rounded wooden top, low legs and aprons. |
+| Low play table | Center X **5.05**, Z **−3.22**; **1.08 × 0.80 m** | Top **0.36 m**, replacing the earlier 0.59 m table interpretation. The existing rounded wooden slab is supported by four corner stacks of open-front red, yellow and blue plastic bins. |
 | Rocking chair | Center X **3.65**, Z **−2.47**; **0.74 × 0.94 m** footprint | Approximately **1.12 m** tall, with curved runners and arms, wood spindles, red seat and back cushions. Its exact position is inferred. |
 
 The existing northern drawer chest and western low shelf remain in their approved positions. Separate keepsake geometry uses the returned `anchors` object to place the lamps, boats, handled case, radio, globe toy, cat, owl and stuffed toys on actual supports. The yellow drummer lamp occupies the eastern end of the headboard's upper shelf, matching photograph-left. The blue soldier lamp uses the western low shelf's **1.08 m** top surface. Both lamps have modeled figures and pleated yellow shades. No extra standing furniture was introduced solely to support that lamp.
+
+### Four stacks beneath the play table
+
+Each support column contains exactly three bins: **red on the bottom, yellow in the middle and blue on top**. Their fronts have an actual open mouth above a low trapezoid lip, tall side and rear walls, molded stacking ribs, narrow ledges and empty recessed interiors. The front shoulders slope toward the lip; darker interior plastic adds depth without closing the opening with a flat dark panel. The wooden slab remains the original **35 mm** thick. The previous legs and aprons are removed so they cannot hide the blue bins.
+
+The bins are estimated at **0.24 m wide × 0.22 m deep × 0.10833 m high**. Three bins reach the slab underside at **0.325 m above the floor**, or world Y **0.790 m**. The bottom bins start at the floor, world Y **0.465 m**, and the top stays at world Y **0.825 m**. These compact dimensions fit the already approved low table. They are not measurements of the sample bins or recovered historical dimensions.
+
+| Support column | Center X | Center Z | Opening direction |
+| --- | --- | --- | --- |
+| Northwest | 4.65 m | −3.49 m | North, away from the table center |
+| Northeast | 5.45 m | −3.49 m | North, away from the table center |
+| Southwest | 4.65 m | −2.95 m | South, away from the table center |
+| Southeast | 5.45 m | −2.95 m | South, away from the table center |
+
+All twelve bins are empty. The contemporary surroundings and objects in the example photograph are not added to the bedroom. The bin supports are visible in **1982 and 1986**, following the table's existing shared-era assignment. The race set, controller, cord and Time Machine comic retain their original positions, heights and 1986 visibility. The original conservative tabletop collider remains unchanged; individual bins do not add navigation obstacles.
+
+The assembly remains `child-table`. Its `tableBinSupports` metadata records the source, dimensions, four columns and each bin's actual bounds. Bin geometry uses IDs of the form `child-table-bin-north-west-red`; the four corner names combine with the three colors to identify all twelve. The six plastic materials, one exterior and one recessed interior per color, are batched across the columns.
 
 ## Walls and window
 
@@ -81,7 +101,9 @@ The crop preserves the original visible artwork instead of fabricating the panel
 
 `dist/js/childhood-bedroom.js` exports `buildChildhoodBedroom(THREE, site, plan, assets)`. It returns the normal furnishing kit result, `anchors`, notes, and a `setCutaway` method. The solid items are the bed, headboard shelves, low table and rocking chair. Wall liners, carpet, quilt, curtains and framed pictures are decorative.
 
-The bedroom furniture module contains **10 items**, **4 colliders**, **20 material batches**, and **15,278 triangles**. All position, normal and UV attributes are finite, and all geometry stays within the room polygon. Its four solid footprints are the bed, headboard shelves, low table and rocker. Separate modules supply the shelf keepsakes, stuffed toys and garments.
+The current bedroom furniture module contains **11 items**, **4 colliders**, **31 material batches**, and **22,762 triangles**. Its four solid footprints are the bed, headboard shelves, low table and rocker. Separate modules supply the shelf keepsakes, stuffed toys and garments.
+
+The v21 checks build the actual scene and confirm four columns, twelve bins, the red/yellow/blue order, floor contact, contact between adjacent bins and contact with the slab underside. Twelve rays pass through the front openings and hit the recessed rear interiors. All position, normal and UV attributes are finite. The table footprint, top surface, all bedroom anchors, all other bedroom item metadata and the four bedroom colliders match the pre-edit baseline. The racing set and comic geometry hash is identical to that baseline. All **four racing-set regression groups** pass, including support heights, moving cars, controller start/stop and era switching. These are geometry and behavior checks, not live browser graphics tests.
 
 The integrated v10 scene passes **27 geometry check groups** and contains **86 interior assemblies**. Its 5 cm navigation grid, using actual collision boxes and a 22 cm avatar radius, reaches all **17 rooms, closets and halls** and walking approaches to all **54 solid furnishings**. All **15 app DOM integration groups** pass, including the regression that hides the bedroom's inside wall finish in cutaway and restores it for walking views. These deterministic checks use renderer mocks and do not establish live WebGL rendering or mobile performance.
 

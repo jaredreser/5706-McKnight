@@ -16,12 +16,12 @@ import {pointInPolygon} from './floorplan.js';
 export const furnishingRoomSummaries={
   'hall-bath':'White tiled tub and shower with the photographed ceramic soap holder, orange bath cup and turquoise pouring cup, toilet, and sink vanity.',
   ensuite:'Shower, toilet, and sink vanity.',
-  kitchen:'Navy tiled counters, appliances, two wooden counter stools, brown pottery, breakfast and children’s tables, and Goldfish crackers, animal crackers and Nilla Wafers.',
+  kitchen:'Navy tiled counters, appliances, the rounded ceramic cookie jar, two wooden counter stools, brown pottery, breakfast and children’s tables, and Goldfish crackers, animal crackers and Nilla Wafers in period packaging.',
   utility:'Washer, dryer, water heater, and sewing table.',
   dining:'Oval dining table and chairs, with the photographed taupe patterned curtains and cream sheers at the street-facing window.',
   living:'Coffee table, front-wall buffet, corner armchair, and the photographed taupe patterned curtains and cream sheers at the street-facing window.',
   family:'Blue ribbed sofa with the fish pillow and panda, striped wooden armchairs, a cream and brown angular-patterned rug, oak book cabinet, small table with popcorn and toy figures, childhood drawings, and the TV’s five-second family-photo slideshow.',
-  child:'Yellow bed, ribboned bolster, headboard keepsakes and textile, soldier lamps, stuffed animals, playable racing set and The Time Machine on the low table, curled rocking chair, red curtains, fan-shaped hanging, and airplane needlepoint.',
+  child:'Yellow bed, ribboned bolster, headboard keepsakes and textile, soldier lamps, stuffed animals, playable racing set and The Time Machine on a low wooden table supported by four red/yellow/blue bin stacks, curled rocking chair, red curtains, fan-shaped hanging, and airplane needlepoint.',
   'child-closet':'Mirrored RESER shirt, striped bicycle polo, light-blue shirt with suspenders, navy tracksuit, taekwondo uniform with yin-yang patches, and comics topped by Off on a Comet.',
   master:'Bed with pillows, cover, and wooden headboard.',
   office:'L-shaped desk with CRT computer, keyboard, printer, answering machine, chair, and shelves.',
@@ -29,7 +29,7 @@ export const furnishingRoomSummaries={
 
 export const furnishingEraRoomSummaries={
   1982:{
-    child:'Cream and wood baby crib with a flat yellow mattress, soldier lamps on the west shelf, curled rocking chair, low wooden table, red curtains, fan-shaped hanging, and airplane needlepoint.',
+    child:'Cream and wood baby crib with a flat yellow mattress, soldier lamps on the west shelf, curled rocking chair, low wooden table supported by four red/yellow/blue bin stacks, red curtains, fan-shaped hanging, and airplane needlepoint.',
     'child-closet':'Closet rail, drawer storage, and a low wooden shelf.',
   },
   1986:{child:furnishingRoomSummaries.child,'child-closet':furnishingRoomSummaries['child-closet']},

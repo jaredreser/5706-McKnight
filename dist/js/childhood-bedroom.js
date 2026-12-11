@@ -171,12 +171,63 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
   for(const y of [.30,.89])kit.box(headboard,'headboard narrow rear brace',shelf.width-.05,.055,.021,0,y,.121,woodEdge);
   kit.box(headboard,'headboard lower center divider',.028,.54,.23,0,.43,.005,oak);
 
-  const table=anchors.table,t=kit.item({id:'child-table',name:'Low wooden play table',roomId:'child',x:table.x,z:table.z,width:table.width,depth:table.depth,height:table.topY,symbol:'table',
-    notes:'A low .36 m wooden table replaces the earlier .59 m interpretation. Width and length preserve the established placement.'});
-  horizontalBoard(t,'low wood play table top',table.width,table.depth,.035,table.topY,oak,.035);
-  for(const x of [-.45,.45])for(const z of [-.31,.31])kit.box(t,'low table square wood leg',.045,.325,.045,x,.1625,z,woodEdge);
-  for(const x of [-.45,.45])kit.box(t,'low play table side apron',.032,.065,.66,x,.283,0,oak);
-  for(const z of [-.31,.31])kit.box(t,'low play table end apron',.94,.065,.032,0,.283,z,oak);
+  const table=anchors.table,tableThickness=.035,binBaseY=0,stackTopY=table.topY-tableThickness;
+  const binWidth=.24,binDepth=.22,binHeight=(stackTopY-binBaseY)/3;
+  const binColors=[
+    {name:'red',color:0xc73832,interior:0x6e2420},
+    {name:'yellow',color:0xe4b91e,interior:0x806815},
+    {name:'blue',color:0x2858b1,interior:0x192f59},
+  ].map(({name,color,interior})=>({name,color,
+    outer:kit.material(`child table ${name} molded plastic bin`,color,{roughness:.49}),
+    inner:kit.material(`child table ${name} recessed plastic bin interior`,interior,{roughness:.77}),
+  }));
+  const tableBinSupports={sourcePhoto:'IMG_0036.jpeg',columnCount:4,binCount:12,orderBottomToTop:binColors.map(c=>c.name),
+    binDimensions:{width:binWidth,depth:binDepth,height:binHeight},baseAboveFloor:binBaseY,topAboveFloor:stackTopY,
+    sizingStatus:'Bin dimensions are inferred to preserve the existing low tabletop height and footprint; the user confirms four stacks, and the photo supplies the open-bin shape and red/yellow/blue order.',columns:[]};
+  const t=kit.item({id:'child-table',name:'Low wooden play table',roomId:'child',x:table.x,z:table.z,width:table.width,depth:table.depth,height:table.topY,symbol:'table',
+    photoReference:'IMG_0036.jpeg',tableBinSupports,
+    notes:'The .36 m wooden tabletop rests on four stacks of open-front plastic bins, as Jared clarified. Each stack has red on the bottom, yellow in the middle and blue on top, following IMG_0036. Bin sizes are inferred to fit below the unchanged slab; all twelve bins are empty. Table position, footprint, top surface, racing set, comic support and the existing conservative table collider are preserved in both eras.'});
+  horizontalBoard(t,'low wood play table top',table.width,table.depth,tableThickness,table.topY,oak,.035);
+  function storageBin(parent,id,mat){
+    const w=binWidth,d=binDepth,h=binHeight,wall=.004,lipTop=h*.36;
+    const B=(name,bw,bh,bd,x,y,z,m=mat.outer)=>kit.box(parent,id+' '+name,bw,bh,bd,x,y,z,m);
+    B('open bin floor',w-.008,.0045,d-.017,0,.00225,-.004);
+    B('tall rear wall',w-.008,h-.005,wall,0,(h+.005)/2,-d/2+wall/2);
+    for(const side of [-1,1]){
+      B('tall side wall',wall,h-.005,d-.004,side*(w/2-wall/2),(h+.005)/2,-.002);
+      // The photographed front pillars have raised molded channels, not legs.
+      for(const [x,z,r]of [[side*(w/2-.006),d/2-.005,.003],[side*(w/2-.002),d/2-.027,.002]])
+        kit.cylinder(parent,id+' molded vertical stacking rib',r,r,h,x,h/2,z,mat.outer,8);
+      B('upper side stacking ledge',.016,.006,d-.026,side*(w/2-.008),h-.003,-.007);
+      B('lower side stacking foot',.020,.004,d-.022,side*(w/2-.011),.002,-.004);
+      B('recessed side interior',.0008,h-.014,d-.034,side*(w/2-wall-.0006),(h-.002)/2,-.009,mat.inner);
+    }
+    B('upper back stacking ledge',w-.016,.006,.014,0,h-.003,-d/2+.007);
+    B('recessed empty interior floor',w-.021,.001,d-.029,0,.005,-.005,mat.inner);
+    B('recessed rear interior',w-.021,h-.014,.0008,0,(h-.002)/2,-d/2+wall+.0006,mat.inner);
+    // An actual U-shaped front leaves the upper opening empty. Its shoulders
+    // slope toward the low lip, and the lower face slopes back toward the floor.
+    const opening=new THREE.Shape();
+    [[-w/2+.004,0],[w/2-.004,0],[w/2-.004,h],[w/2-.015,h],[w/2-.032,lipTop],
+      [-w/2+.032,lipTop],[-w/2+.015,h],[-w/2+.004,h]].forEach(([x,y],i)=>i?opening.lineTo(x,y):opening.moveTo(x,y));opening.closePath();
+    const front=new THREE.ExtrudeGeometry(opening,{depth:.006,bevelEnabled:false,curveSegments:1}),positions=front.attributes.position;
+    for(let i=0;i<positions.count;i++)positions.setZ(i,positions.getZ(i)+d/2-.006-.012*(1-Math.min(positions.getY(i)/lipTop,1)));
+    front.computeVertexNormals();kit.mesh(parent,id+' sloped open front and trapezoid lip',front,mat.outer);
+  }
+  for(const sx of [-1,1])for(const sz of [-1,1]){
+    const localX=sx*(table.width/2-binWidth/2-.020),localZ=sz*(table.depth/2-binDepth/2-.020);
+    const id=`${sz<0?'north':'south'}-${sx<0?'west':'east'}`,yaw=sz<0?Math.PI:0;
+    const column=new THREE.Group();column.name=`Child table ${id} three-bin support`;column.position.set(localX,0,localZ);column.rotation.y=yaw;t.add(column);
+    const record={id,x:table.x+localX,z:table.z+localZ,localX,localZ,yaw,openingDirection:sz<0?'north':'south',bins:[]};
+    tableBinSupports.columns.push(record);
+    binColors.forEach((mat,level)=>{
+      const binId=`child-table-bin-${id}-${mat.name}`,bottom=binBaseY+level*binHeight;
+      const bin=new THREE.Group();bin.name=binId;bin.position.y=bottom;column.add(bin);storageBin(bin,binId,mat);
+      bin.updateWorldMatrix(true,true);const bounds=new THREE.Box3().setFromObject(bin);
+      record.bins.push({id:binId,color:mat.name,hex:'#'+mat.color.toString(16).padStart(6,'0'),level,bottomAboveFloor:bottom,topAboveFloor:bottom+binHeight,
+        geometryBounds:{min:bounds.min.toArray(),max:bounds.max.toArray()}});
+    });
+  }
 
   const rocker=kit.item({id:'child-rocking-chair',name:'Dark wooden rocking chair',roomId:'child',x:3.65,z:-2.47,width:.74,depth:.94,height:1.12,bottom:.002,symbol:'chair',
     photoReference:'IMG_9962.jpeg',armDetail:'rolled wooden scroll ends',
@@ -311,14 +362,14 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
   const wallBatches=result.group.children.filter(mesh=>mesh.material===wallPaint);
   let cutaway=false;
   const applyCutaway=()=>{for(const mesh of wallBatches)mesh.visible=result.group.visible&&!cutaway&&mesh.userData.eras.includes(result.getEra());};
-  result.group.userData={...result.group.userData,referencePhotos:['IMG_9962.jpeg','IMG_9956.jpeg','IMG_9955.jpeg','IMG_9948.jpeg','IMG_9963(1).jpeg'],bedHeadDirection:'south',southWindowPreserved:true,folkTextileEvidence:bedroomFolkTextileEvidence};
+  result.group.userData={...result.group.userData,referencePhotos:['IMG_9962.jpeg','IMG_9956.jpeg','IMG_9955.jpeg','IMG_9948.jpeg','IMG_9963(1).jpeg','IMG_0036.jpeg'],bedHeadDirection:'south',southWindowPreserved:true,folkTextileEvidence:bedroomFolkTextileEvidence,tableBinSupports};
   return {...result,anchors,
     setEra(year){result.setEra(year);applyCutaway();return result.getEra();},
     setVisible(on){result.setVisible(on);applyCutaway();},
     setCutaway(on){cutaway=Boolean(on);applyCutaway();},notes:[
     'North-facing seated portrait establishes the headboard and keepsakes to the south. Photo-left corresponds to east.',
     'Yellow mattress cover, dark bolster tied yellow, red gathered curtains and white louvers follow the family photographs.',
-    'The low table is .36 m high; rocking chair placement and exact furniture dimensions are inferred within the existing room.',
+    'The low wooden table remains .36 m high at its established footprint and location. Four corner stacks replace its former wooden supports: each contains a red bottom, yellow middle and blue top open-front bin, with empty recessed interiors and molded stacking ribs, following IMG_0036 and Jared’s correction. Bin dimensions are scaled to the existing low table; its racing set, comic surface and conservative collider are unchanged.',
     'The rocker has open rolled scroll ends. A cream pleated fan with dark V backing follows the photographed window hanging; its identity is unknown and it has no lamp behavior.',
     'The folk textile retains its wall position but has more specific stitched figures, roof shapes and olive/gold motifs, with obscured portions explicitly interpreted.',
     'Pale blue inner finish panels preserve every existing entry, closet and window opening. They hide in cutaway views.',

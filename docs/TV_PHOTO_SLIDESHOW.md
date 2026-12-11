@@ -1,8 +1,8 @@
 # Family photographs on the television
 
-The existing in-room television shows **37 unique supplied photographs**, including the new historical rear-courtyard view with the large window and green chair. Each displayed image receives **five seconds**. A complete uninterrupted cycle with images ready on time takes **185 seconds**, or 3 minutes 5 seconds; pauses and loading waits extend the elapsed time. The photos remain exclusive to the television slideshow.
+The existing in-room television shows **39 unique supplied photographs**, including the cookie-jar and colored-bin object references after the historical rear-courtyard view. Each displayed image receives **five seconds**. A complete uninterrupted cycle with images ready on time takes **195 seconds**, or 3 minutes 15 seconds; pauses and loading waits extend the elapsed time. The photos remain exclusive to the television slideshow.
 
-The full-frame WebP catalog totals **3,091,504 bytes**. Its groups contain 12 exterior/aerial images, 2 layout images, 10 outdoor family images, 6 bedroom/bath images, 6 TV-room images and 1 front living/dining room image. The outdoor family group includes Mom's front-yard bicycle photograph. See [the ordered asset inventory and reproduction instructions](TV_PHOTO_SLIDESHOW_ASSETS.md) for source names, hashes, dimensions and the `--append` workflow that preserves earlier assets when their originals are unavailable.
+The full-frame WebP catalog totals **3,227,924 bytes**. Its groups contain 12 exterior/aerial images, 2 layout images, 10 outdoor family images, 6 bedroom/bath images, 6 TV-room images, 1 front living/dining room image and 2 object-reference photographs. The outdoor family group includes Mom's front-yard bicycle photograph. The current object photographs document the remembered jar and bins; their modern surrounding objects are not added to the period scenes. See [the ordered asset inventory and reproduction instructions](TV_PHOTO_SLIDESHOW_ASSETS.md) for source names, hashes, dimensions and the `--append` workflow that preserves earlier assets when their originals are unavailable.
 
 ## Runtime controller
 

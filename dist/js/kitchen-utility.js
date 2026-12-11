@@ -21,7 +21,6 @@ export function buildKitchenUtility(THREE,site,plan){
   const steel=kit.material('stainless steel sink bowls',0xa9b4b1,{roughness:.35,metalness:.70});
   const black=kit.material('black appliance glass',0x1f2b2b,{roughness:.25,metalness:.16});
   const glass=kit.material('clear blender pitcher',0xaac2bd,{roughness:.16,transparent:true,opacity:.29,depthWrite:false});
-  const ceramic=kit.material('glazed ochre cookie jar',0xb8833d,{roughness:.32});
   const copper=kit.material('utility pipe fittings',0x9e7c51,{roughness:.44,metalness:.55});
   const red=kit.material('small red indicator lamp',0xb8523c,{roughness:.32});
   const green=kit.material('small green clock display',0x94b08a,{roughness:.52});
@@ -228,14 +227,77 @@ export function buildKitchenUtility(THREE,site,plan){
   B(fridge,'freezer dark gasket',.721,.016,.012,0,1.194,.335,dark);
   for(const [y,h] of [[.938,.37],[1.443,.30]]){B(fridge,'refrigerator vertical handle',.023,h,.042,-.275,y,.365,chrome);for(const side of [-1,1])B(fridge,'fridge handle bracket',.026,.025,.030,-.275,y+side*(h/2-.015),.343,chrome);}
   B(fridge,'small fridge badge',.10,.025,.005,.21,1.70,.336,chrome);
-  const cookie=kit.item({id:'kitchen-cookie-counter',name:'Counter with cookie jar',roomId:'kitchen',x:-3.84,z:-9.09,width:.43,depth:.72,height:1.24,yaw:eastYaw,category:'kitchen',symbol:'counter'});
+  const cookie=kit.item({id:'kitchen-cookie-counter',name:'Counter with cookie jar',roomId:'kitchen',x:-3.84,z:-9.09,width:.43,depth:.72,height:1.24,yaw:eastYaw,category:'kitchen',symbol:'counter',sourcePhoto:'IMG_0035.jpeg',
+    notes:'The photographed rounded tan glazed cookie crock replaces the earlier labeled cylinder on the unchanged counter. Dark reddish-brown rim, stepped lid, disk-topped knob and small ceramic side lugs follow the photograph. Dimensions, hidden reverse and glaze colors are estimates; no maker or date is asserted.'});
   cabinet(cookie,.405,.865,.58,1,true);
-  const jar=group(cookie,'remembered cookie jar',0,.902,.012);
-  C(jar,'cookie jar body',.095,.080,.21,0,.105,0,ceramic,28);
-  C(jar,'cookie jar shoulder',.072,.095,.045,0,.233,0,ceramic,28);
-  C(jar,'cookie jar lid',.084,.084,.020,0,.267,0,ceramic,28);
-  M(jar,'cookie jar lid knob',new THREE.SphereGeometry(.025,14,9),ceramic,0,.295,0);
-  B(jar,'cookie jar cream label',.103,.046,.006,0,.125,.094,ivory);
+  // IMG_0035 shows a squat glazed pottery crock, not the earlier ochre
+  // cylinder with a label. Keep its remembered counter and horizontal center.
+  const jar=group(cookie,'Photographed rounded ceramic cookie jar',0,.900,.012);
+  const jarBody=kit.material('Photographed cookie jar warm tan ceramic glaze',0xc2a17b,{roughness:.27,wood:false});
+  const jarLid=kit.material('Photographed cookie jar pale tan stepped lid',0xc4ae8b,{roughness:.30,wood:false});
+  const jarRim=kit.material('Photographed cookie jar reddish brown glazed rim',0x694438,{roughness:.24,wood:false});
+  const jarKnob=kit.material('Photographed cookie jar gray brown pedestal knob',0x8b8272,{roughness:.28,wood:false});
+  function cookieGlaze(kind){
+    if(typeof document==='undefined')return null;
+    const canvas=document.createElement('canvas');canvas.width=256;canvas.height=512;
+    const context=canvas.getContext('2d');if(!context)return null;
+    const pixels=context.createImageData(canvas.width,canvas.height);
+    let seed=kind==='body'?3501:kind==='lid'?3517:3533;
+    const random=()=>{seed=(Math.imul(1664525,seed)+1013904223)|0;return(seed>>>0)/4294967296;};
+    for(let y=0;y<canvas.height;y++)for(let x=0;x<canvas.width;x++){
+      const u=x/canvas.width,v=1-y/(canvas.height-1),angle=u*Math.PI*2;
+      const cloud=Math.sin(angle*3+v*5)*Math.sin(angle*7-v*8)*2.6;
+      const grain=(random()-.5)*5.0,throwing=Math.sin(v*Math.PI*26+Math.sin(angle*3)*.10)*1.8;
+      const streak=Math.sin(angle*19+Math.sin(v*4)*.26)*Math.sin(angle*31)*1.5;
+      let color;
+      if(kind==='body'){
+        const shoulder=Math.max(0,Math.min(1,(v-.66)/.28)),foot=Math.max(0,1-v/.08);
+        color=[190+shoulder*10-foot*27,154+shoulder*22-foot*14,113+shoulder*31+foot*4];
+      }else if(kind==='lid')color=[197-v*4,174-v*3,136-v*2];
+      else{
+        const stem=Math.max(0,1-Math.abs(v-.33)/.40);
+        color=[143-stem*25,131-stem*11,110+stem*4];
+      }
+      const value=cloud+grain+throwing+streak,offset=(y*canvas.width+x)*4;
+      for(let channel=0;channel<3;channel++)pixels.data[offset+channel]=Math.max(0,Math.min(255,color[channel]+value));
+      pixels.data[offset+3]=255;
+    }
+    context.putImageData(pixels,0,0);
+    const texture=new THREE.CanvasTexture(canvas);texture.name='Original procedural cookie jar '+kind+' glaze';
+    texture.colorSpace=THREE.SRGBColorSpace;texture.wrapS=THREE.RepeatWrapping;texture.wrapT=THREE.ClampToEdgeWrapping;texture.anisotropy=4;
+    return texture;
+  }
+  for(const [material,kind]of [[jarBody,'body'],[jarLid,'lid'],[jarKnob,'knob']]){
+    if(!material.map){const texture=cookieGlaze(kind);if(texture){material.map=texture;material.bumpMap=texture;material.bumpScale=.00020;material.color.setHex(0xffffff);material.needsUpdate=true;}}
+  }
+  function cookieShell(name,profile,material,low,high){
+    const geometry=new THREE.LatheGeometry(profile.map(([r,y])=>new THREE.Vector2(r,y)),48),position=geometry.attributes.position,uv=geometry.attributes.uv;
+    // Height-based UVs keep the cream shoulder and fine concentric glaze
+    // bands at the same physical level despite unequal profile segments.
+    for(let i=0;i<uv.count;i++)uv.setY(i,(position.getY(i)-low)/(high-low));
+    return M(jar,name,geometry,material);
+  }
+  const bodyOutline=[[.091,0],[.100,.0015],[.106,.006],[.110,.015],[.119,.034],[.129,.060],[.139,.088],[.146,.112],[.148,.135],[.147,.152],[.143,.172],[.138,.188],[.131,.203],[.126,.213],[.125,.221],[.123,.224]];
+  const curvedBody=new THREE.SplineCurve(bodyOutline.map(([r,y])=>new THREE.Vector2(r,y))).getPoints(64).map(p=>{
+    const y=Math.max(0,Math.min(.224,p.y)),weight=Math.min(1,y/.024)*Math.min(1,(.224-y)/.024);
+    return [p.x+Math.sin(y*Math.PI*2/.018)*.00022*weight,y];
+  });
+  cookieShell('Cookie jar rounded wheel-thrown body',[[0,0],...curvedBody,[0,.224]],jarBody,0,.224);
+  cookieShell('Cookie jar dark reddish brown neck and rim',[[0,.208],[.126,.208],[.129,.214],[.130,.222],[.127,.226],[0,.226]],jarRim,.208,.226);
+  cookieShell('Cookie jar gently conical stepped lid',[[0,.221],[.128,.221],[.137,.224],[.139,.228],[.137,.231],[.130,.235],[.125,.240],[.113,.246],[.109,.250],[.090,.255],[.065,.261],[.035,.265],[.018,.267],[0,.267]],jarLid,.221,.267);
+  const lidEdge=M(jar,'Cookie jar thin brown rolled lid edge',new THREE.TorusGeometry(.1378,.0011,6,48),jarRim,0,.2268,0);lidEdge.rotation.x=Math.PI/2;
+  for(const [radius,y]of [[.129,.236],[.113,.246]]){
+    const ring=M(jar,'Cookie jar subtle concentric lid ridge',new THREE.TorusGeometry(radius,.00065,5,48),jarLid,0,y,0);ring.rotation.x=Math.PI/2;
+  }
+  cookieShell('Cookie jar broad disk and short pedestal knob',[[0,.266],[.024,.266],[.020,.271],[.017,.283],[.019,.291],[.033,.294],[.037,.297],[.038,.301],[.037,.306],[.032,.309],[.025,.309],[.024,.306],[0,.306]],jarKnob,.266,.309);
+  const knobRing=M(jar,'Cookie jar inset ring on knob top',new THREE.TorusGeometry(.025,.00055,5,36),jarRim,0,.3075,0);knobRing.rotation.x=Math.PI/2;
+  C(jar,'Cookie jar shallow tan knob center',.0235,.0235,.0008,0,.3065,0,jarLid,36);
+  for(const side of [-1,1]){
+    const geometry=new THREE.SphereGeometry(1,24,12);geometry.scale(.030,.015,.027);geometry.rotateZ(-side*.18);
+    const position=geometry.attributes.position,uv=geometry.attributes.uv;
+    for(let i=0;i<uv.count;i++)uv.setY(i,(position.getY(i)+.131)/.224);
+    M(jar,'Cookie jar small molded ceramic lug handle',geometry,jarBody,side*.145,.131,0);
+  }
 
   const buffet=kit.item({id:'kitchen-buffet',name:'Kitchen buffet',roomId:'kitchen',x:-6.55,z:-12.175,width:1.50,depth:.62,height:.96,category:'cabinet',symbol:'buffet'});
   cabinet(buffet,1.47,.865,.49,3,true);
@@ -390,7 +452,17 @@ export function buildKitchenUtility(THREE,site,plan){
   pipe(heater,'water heater vent elbow',[[0,2.09,0],[0,2.14,-.08],[0,2.14,-.20]],.067,chrome);
   for(const x of [-.16,.16])pipe(heater,'short utility service pipe',[[x,1.59,0],[x,1.77,0],[x,1.81,-.22]],.012,copper);
   C(heater,'water heater drain cock',.015,.015,.065,0,.17,.293,copper,12).rotation.x=Math.PI/2;
+  kit.group.updateMatrixWorld(true);
+  const jarBounds=new THREE.Box3().setFromObject(jar),jarCenter=jar.getWorldPosition(new THREE.Vector3());
+  const jarDimensions=new THREE.Vector3();jarBounds.getSize(jarDimensions);
   const result=kit.finish();
+  result.group.userData.cookieJar={sourcePhoto:'IMG_0035.jpeg',supportId:'kitchen-cookie-counter',eras:[1982,1986],
+    worldCenter:[jarCenter.x,jarCenter.y,jarCenter.z],supportTopAboveFloor:.900,supportTopWorld:plan.floorY+.900,
+    geometryBounds:{min:jarBounds.min.toArray(),max:jarBounds.max.toArray()},worldDimensions:jarDimensions.toArray(),
+    estimatedBodyDiameter:.296,lidDiameter:.278,knobDiameter:.076,height:.309,
+    details:['Rounded tan glazed ceramic body','Dark reddish-brown neck and fine lid edge','Gently conical stepped lid','Short gray-brown pedestal with broad disk knob','Two small side lug handles','Restrained throwing rings and irregular glaze'],
+    counterGeometryChanged:false,counterColliderChanged:false,separateCollider:false,labelRemoved:true,
+    uncertainty:'Visible shape and finish follow the photograph. Absolute size, concealed reverse handle and glaze variation are estimates. No manufacturer or historical production date is inferred.'};
   result.group.userData.counterFinish={sourcePhoto:'IMG_9960.jpeg',type:'Deep navy glazed square ceramic with warm ivory grout',tilePitchMetres:.10,groutWidthMetres:.0024,appliedTo:'Existing kitchen countertop tops and exposed edges, including the strips around the unchanged sink aperture',extent:'Photo confirms the pass-through/counter edge; extension to unseen existing counters is inferred',floorChanged:false,layoutChanged:false};
   result.group.userData.snacks=snackDetails;
   result.group.userData.photoCounterDetails={sourcePhoto:'IMG_9960.jpeg',eras:[1982,1986],stoolIds:counterStoolIds,stoolSeatAboveFloor:.665,counterTopAboveFloor:.900,supportId:'kitchen-buffet',
@@ -404,7 +476,8 @@ export function buildKitchenUtility(THREE,site,plan){
     'IMG_9960 shows dark navy glazed square tiles with pale joints along the kitchen counter/pass-through edge. The modeled 100 mm tile pitch and 2.4 mm ivory joints are estimates.',
     'The tile finish replaces existing kitchen countertop tops and cut-tile fascias. The metal sink rim, two recessed basins, appliances, cabinet footprints and all circulation openings remain unchanged.',
     'Applying the same tile to the preparation counter, dishwasher top, cookie-jar counter and buffet is an inferred continuation of the photographed finish. No floor retiling or new bar across the kitchen-family passage is added.',
-    'Goldfish Cheddar, a generic circus-style animal-cracker carton, and Nilla Wafers sit on the buffet with a small plate of individually modeled crackers in both years. Package sizes and placement are inferred. The original Goldfish artwork follows the cream/red/black bag in IMG_9955.jpeg; other package graphics are authored period-inspired interpretations.',
+    'IMG_0035 resolves the cookie jar as rounded tan glazed pottery with a dark reddish-brown rim, stepped lid, broad disk-topped knob and small side lugs. It replaces the ochre cylinder and cream label on the same counter. Its approximately 0.296 m body diameter and 0.309 m height are estimates; the foot rests directly on the unchanged counter top in both eras.',
+    'Cream/red/black Goldfish packaging follows the family photograph; yellow Nilla packaging follows a print ad attributed to 1983; the red/yellow Barnum’s Animals wagon is an inferred household brand based on older carton artwork. Shared period reconstructions serve both years; exact 1982/1986 editions are unverified.',
     'IMG_9960 supplies two tall dark wooden stools and partially visible brown pottery/dark lidded counter objects. The stools use a 0.665 m seat height for the existing 0.900 m buffet; this counter placement is inferred to preserve the approved kitchen-family passage. All remain in both eras, and the snack packages are unchanged.',
     'IMG_0024 supplies a pale yellow loop-handled water cup and a rounded red-orange food dish with a light base. Both sit on the existing 0.520 m-high kitchen kids table in both eras, with a small pale spoon. Their colors and broad silhouettes follow the photo; size, hidden surfaces, water level and the lid interpretation are estimates.'
   ]};

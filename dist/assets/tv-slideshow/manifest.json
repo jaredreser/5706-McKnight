@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "slideCount": 37,
+  "slideCount": 39,
   "secondsPerSlide": 5,
-  "loopDurationSeconds": 185,
+  "loopDurationSeconds": 195,
   "settings": {
     "format": "image/webp",
     "maxEdge": 960,
@@ -29,9 +29,9 @@
       "reason": "Byte-identical reupload; the original already appears once in the slideshow."
     }
   ],
-  "uniqueSourceHashes": 37,
-  "sourceTotalBytes": 14378025,
-  "outputTotalBytes": 3091504,
+  "uniqueSourceHashes": 39,
+  "sourceTotalBytes": 15208197,
+  "outputTotalBytes": 3227924,
   "slides": [
     {
       "id": "aerial-block",
@@ -661,6 +661,40 @@
       "height": 960,
       "bytes": 111302,
       "outputSha256": "3b78cab23b8f0b78b36e1cbc5958bdf7b761a1fb1818cc87da2f4cc8d055b4d9"
+    },
+    {
+      "id": "ceramic-cookie-jar",
+      "index": 37,
+      "section": "object-reference",
+      "title": "Reference photograph of the kitchen ceramic cookie jar",
+      "sourceFilename": "IMG_0035.jpeg",
+      "sourceSha256": "543493be00649f1e7d707ca463dde0153ad4fa5f9fcb4b4038aa011cb1751bbc",
+      "sourceBytes": 375752,
+      "sourceWidth": 1536,
+      "sourceHeight": 1152,
+      "filename": "38-ceramic-cookie-jar.webp",
+      "url": "assets/tv-slideshow/38-ceramic-cookie-jar.webp",
+      "width": 960,
+      "height": 720,
+      "bytes": 59202,
+      "outputSha256": "4427b76da92927c1b178b9748455e4d1bafdd947c4ec797fb85b7b9c5e5ca4c8"
+    },
+    {
+      "id": "colored-table-bins",
+      "index": 38,
+      "section": "object-reference",
+      "title": "Reference photograph of the red, yellow and blue table-support bins",
+      "sourceFilename": "IMG_0036.jpeg",
+      "sourceSha256": "5bf503951454a91bec64ec1b57f55971486a693ffb44dd902d0d881d128291f2",
+      "sourceBytes": 454420,
+      "sourceWidth": 1152,
+      "sourceHeight": 1536,
+      "filename": "39-colored-table-bins.webp",
+      "url": "assets/tv-slideshow/39-colored-table-bins.webp",
+      "width": 720,
+      "height": 960,
+      "bytes": 77218,
+      "outputSha256": "bd1e55884d22d549f2b086a42c10cd4d23ae21c4726faef0561ab033425356dd"
     }
   ]
 }
