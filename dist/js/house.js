@@ -16,7 +16,7 @@ export function buildHouse(THREE, site, mats) {
   let garageInfo=null;
   const fallback = (color, roughness = 0.85) => new THREE.MeshStandardMaterial({color, roughness});
   const m = {
-    roof: mats.roof || fallback(0x987356),
+    roof: mats.roof || fallback(0x70523b),
     brick: mats.brick || fallback(0xb38162),
     trim: mats.trim || fallback(0xe9e1cd),
     siding: mats.siding || mats.trim || fallback(0xe2dac4),
@@ -35,6 +35,7 @@ export function buildHouse(THREE, site, mats) {
   const recess = new THREE.MeshStandardMaterial({color:0x26302e, roughness:0.9});
   const shutter = new THREE.MeshStandardMaterial({color:0x4e5750, roughness:0.87});
   const insideWall = new THREE.MeshStandardMaterial({color:0xe9e3d7, roughness:0.94});
+  insideWall.name='Warm white interior exterior-wall finish';
   const windowGlass = m.glass.clone();
   windowGlass.transparent = true;
   windowGlass.opacity = 0.42;
@@ -308,14 +309,35 @@ export function buildHouse(THREE, site, mats) {
   const east=h.eastWing?{x0:h.eastWing.x0+inset,x1:h.eastWing.x1-inset,z0:h.eastWing.z0+inset,z1:rear}:null;
   const courtX=h.westWing&&h.eastWing?(h.westWing.x1+h.eastWing.x0)/2:(left+right)/2;
   const familyWindow=h.exteriorOpenings.familyWindow,utilityDoor=h.exteriorOpenings.utilityDoor;
+  const masterRearWindows=h.exteriorOpenings.masterRearWindows;
   const windowOpening=(center,width,bottom,height)=>({kind:'window',center,width,bottom,top:bottom+height});
   const doorOpening=(center,width,height)=>({kind:'door',center,width,bottom:porchY,top:porchY+height});
   const wallPerimeter=[[left,front],[right,front],[right,east?east.z0:rear],
     ...(east?[[east.x0,east.z0],[east.x0,rear]]:[]),
     [west?west.x1:left,rear],...(west?[[west.x1,west.z0],[left,west.z0]]:[])];
+  const interiorCornerJoints=[];
   for(let i=0;i<wallPerimeter.length;i++){
     const a=wallPerimeter[(i+wallPerimeter.length-1)%wallPerimeter.length],b=wallPerimeter[i],c=wallPerimeter[(i+1)%wallPerimeter.length];
-    if((b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0])<-.0001)convexWallCorners.add(cornerKey(...b));
+    const turn=(b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]);
+    if(turn<-.0001)convexWallCorners.add(cornerKey(...b));
+    else if(turn>.0001){
+      // Inward wall strips leave a square recess at a concave exterior corner.
+      // Close that interior joint to the finished wall planes. Without it the
+      // front hall sees the brick end of the courtyard return straight ahead.
+      // Both outside brick faces and the measured exterior outline stay fixed.
+      const incomingLength=Math.hypot(b[0]-a[0],b[1]-a[1]);
+      const outgoingLength=Math.hypot(c[0]-b[0],c[1]-b[1]);
+      const sx=Math.sign((b[1]-a[1])/incomingLength+(c[1]-b[1])/outgoingLength);
+      const sz=Math.sign(-(b[0]-a[0])/incomingLength-(c[0]-b[0])/outgoingLength);
+      const thickness=.20,finished=thickness+.009;
+      const cx=b[0]+sx*finished/2,cz=b[1]+sz*finished/2;
+      omitBoxFaces(box('courtyard interior corner joint',cx,(base+wallTop)/2,cz,
+        finished,wallTop-base,finished,insideWall),[sx>0?'-x':'+x',sz>0?'-z':'+z']);
+      const bounds={name:'courtyard interior corner joint',
+        minX:Math.min(b[0],b[0]+sx*thickness),maxX:Math.max(b[0],b[0]+sx*thickness),
+        minZ:Math.min(b[1],b[1]+sz*thickness),maxZ:Math.max(b[1],b[1]+sz*thickness),minY:base,maxY:wallTop};
+      colliders.push(bounds);interiorCornerJoints.push(bounds);
+    }
   }
   exteriorWall('front exterior wall',[left,front],[right,front],[
     windowOpening(left+w*.135,w*.155,windowBottom,windowH),
@@ -323,13 +345,11 @@ export function buildHouse(THREE, site, mats) {
     windowOpening(left+w*.80,w*.225,windowBottom,windowH),
     doorOpening(doorX,dw,dh)
   ],base,wallTop);
-  exteriorWall('east exterior wall',[right,front],[right,east?east.z0:rear],east?[
-    windowOpening((h.eastWing.z0+main.z0)/2,1.18,base+.92,1.12)
-  ]:[],base,wallTop);
+  exteriorWall('east exterior wall',[right,front],[right,east?east.z0:rear],[],base,wallTop);
   if(east){
-    exteriorWall('east wing rear wall',[right,east.z0],[east.x0,east.z0],[
-      windowOpening(h.eastRearWindowX??(h.eastWing.x0+h.eastWing.x1)/2,1.95,base+.76,1.26)
-    ],base,wallTop);
+    exteriorWall('east wing rear wall',[right,east.z0],[east.x0,east.z0],
+      masterRearWindows.centers.map(x=>windowOpening(x,masterRearWindows.width,
+        porchY+masterRearWindows.sillAboveFloor,masterRearWindows.height)),base,wallTop);
     exteriorWall('east courtyard return',[east.x0,east.z0],[east.x0,rear],[],base,wallTop);
   }
   exteriorWall('courtyard exterior wall',[east?east.x0:right,rear],[west?west.x1:left,rear],[
@@ -438,16 +458,18 @@ export function buildHouse(THREE, site, mats) {
   }
 
   // The family photographs now resolve rear frame color and construction.
-  // Opening positions/sizes retain the approved layout; narrow metal frames,
-  // horizontal bars and shallow concrete sills follow the historical views.
+  // Narrow metal frames, horizontal bars and shallow concrete sills follow
+  // the historical views. Jared confirmed two master windows facing north;
+  // their exact dimensions remain estimates within the unchanged room shell.
   if(h.westWing){
     const b=h.westWing, xx=(b.x0+b.x1)/2;
     windowUnit('estimated west rear window',xx,base+0.92,b.z0+inset-0.016,1.20,1.12,Math.PI,2,3,rearWindowStyle);
   }
   if(h.eastWing){
     const b=h.eastWing;
-    windowUnit('estimated east rear window',h.eastRearWindowX??(b.x0+b.x1)/2,base+0.76,b.z0+inset-0.016,1.95,1.26,Math.PI,2,3,rearWindowStyle);
-    windowUnit('estimated east side window',b.x1-inset+0.016,base+0.92,(b.z0+main.z0)/2,1.18,1.12,Math.PI/2,2,3,rearWindowStyle);
+    for(const [i,x]of masterRearWindows.centers.entries())windowUnit('master north window '+(i+1),
+      x,porchY+masterRearWindows.sillAboveFloor,b.z0+inset-.016,
+      masterRearWindows.width,masterRearWindows.height,Math.PI,2,3,rearWindowStyle);
   }
   // Jared's correction: the family room looks into the courtyard through a
   // broad window. The outside doorway belongs to the utility room instead.
@@ -625,9 +647,13 @@ export function buildHouse(THREE, site, mats) {
   work.traverse(o=>{if(o.isMesh)o.geometry.dispose();});
   group.userData.frontDoor={x:doorX,z:front,y:porchY};
   group.userData.porch={x0:left,x1:right,z0:front,z1:main.z1-0.20,y:porchY};
-  group.userData.referenceNote='Approved footprint and openings retained. Family photographs guide warm brick and brown roof, cream garage lap siding, rear metal window frames, gutters and eave light. Opening sizes, some fixture locations and exact colors remain estimates.';
-  group.userData.photoExterior={references:['IMG_9958.jpeg','IMG_9959.jpeg','IMG_9949.jpeg','IMG_9952.jpeg','IMG_9951.jpeg','IMG_9964(1).jpeg'],brickModule:[.23,.075],garageLapExposure:.25,colors:'photo-informed interpretation, allowing for aged print color',footprintChanged:false,openingsChanged:false};
+  group.userData.referenceNote='Approved footprint and rooms retained. Jared confirmed two north-facing master windows and a white wall at the front-hall sightline. Family photographs guide warm brick, darker brown roof, cream garage lap siding, rear metal window frames, gutters and eave light. Window dimensions, some fixture locations and exact colors remain estimates.';
+  group.userData.photoExterior={references:['IMG_9958.jpeg','IMG_9959.jpeg','IMG_9949.jpeg','IMG_9952.jpeg','IMG_9951.jpeg','IMG_9964(1).jpeg'],brickModule:[.23,.075],garageLapExposure:.25,colors:'photo-informed interpretation, darker brown roof per Jared; aged print color remains uncertain',footprintChanged:false,openingsChanged:true,openingCorrection:'Two master windows face north; the inferred east-facing opening is closed.'};
   group.userData.outerWallThickness=.20;
+  group.userData.interiorCornerJoints=interiorCornerJoints;
+  group.userData.masterRearWindows=east?masterRearWindows.centers.map(x=>({x,z:east.z0,
+    bottom:porchY+masterRearWindows.sillAboveFloor,width:masterRearWindows.width,
+    height:masterRearWindows.height,normal:[0,0,-1],axis:'x'})):[];
   group.userData.utilityDoor={x:left,z:utilityDoor.z,y:porchY,width:uw,height:uh,normal:[-1,0,0],axis:'z'};
   group.userData.familyWindow={x:courtX,z:rear,bottom:porchY+familyWindow.sillAboveFloor,width:familyWindow.width,height:familyWindow.height};
   let garage=null;

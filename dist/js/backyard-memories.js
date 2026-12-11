@@ -1,7 +1,7 @@
 /* Backyard objects remembered in Jared's layout drawing.
  * All dimensions are metres. Existing aerial-calibrated buildings, paths and
  * parcel edges remain authoritative. Object sizes and finishes are provisional.
- * Nothing here changes the 0.762 m front-yard oak or introduces a palm.
+ * Front planting is configured separately in site.js; no palm is introduced.
  */
 import {createFurnishingKit} from './furnishing-kit.js';
 
@@ -35,6 +35,9 @@ export function buildBackyardMemories(THREE,site){
     leaves:[0x496e3e,0x5a7d44,0x63864b,0x42633b].map((color,i)=>kit.material(`Backyard leaf ${i}`,color,{roughness:1})),
     soil:kit.material('Backyard garden soil',0x584538,{roughness:1}),
     orange:kit.material('Backyard orange basketball',0xb36e37,{roughness:1}),
+    ballSeam:kit.material('Basketball black recessed channels',0x171a16,{roughness:.97}),
+    horseBrown:kit.material('Remembered brown horse swing body',0x815034,{roughness:.65}),
+    horseDark:kit.material('Horse swing dark mane saddle and hooves',0x382b21,{roughness:.81}),
     backboard:kit.material('Backyard pale backboard',0xe2e0cd,{roughness:.85}),
     rim:kit.material('Backyard red basketball rim',0x9f4834,{roughness:.6,metalness:.4}),
     yellow:kit.material('Cable car yellow molded body',0xf4c526,{roughness:.43}),
@@ -235,9 +238,8 @@ export function buildBackyardMemories(THREE,site){
     }
     for(let j=0;j<3;j++)torus(p,'Hammock rope binding around tree',.137,.009,halfSpan+.14,1.80+j*.018,0,materials.hammockRope,true,30);
     const treeLoop=torus(p,'Tree-side hammock loop',.026,.007,halfSpan,1.82,0,materials.hammockRope,false,14);treeLoop.rotation.y=Math.PI/2;
-    // Only the occupied net bed blocks a walking body. Suspension cords, wall
-    // hardware and the already-colliding tree add no large invisible volume.
-    for(let j=0;j<4;j++)localCollision('backyard-hammock','Rope hammock bed section '+j,p,-.855+j*.57,0,.57,1.04,.55,1.33);
+    // Jared requested a walk-through hammock. Its visible rope bed and anchors
+    // stay intact, while the separate garage-wall and tree-trunk colliders stay solid.
   }
 
   // The March 1982 photo also shows a little slatted child swing beside the
@@ -314,14 +316,17 @@ export function buildBackyardMemories(THREE,site){
     localCollision('backyard-fort','Fort slide runout',p,0,-3.12,.73,1.32,0,.62);
   }
   {
-    const p=makeItem('backyard-fort-swings','Two swings beside the fort',6.0,-20.7,4.70,1.82,2.47,{yaw:.55,symbol:'swing',notes:'Two simple rope swings hang on a beam attached to the wooden fort; positions inferred from the drawing.'});
+    const p=makeItem('backyard-fort-swings','Wooden swing and brown horse glider',6.0,-20.7,4.70,1.82,2.47,{
+      yaw:.55,symbol:'swing',confirmedPlacement:true,
+      notes:'Jared remembers one brown horse among the two playset swings. IMG_9959 shows a separate white spring horse and informs the horse anatomy only. Brown color and the horse-swing identity are confirmed; tandem saddles, suspended glider frame, exact size and mounting are interpreted pending the friend photograph.'
+    });
     box(p,'Swing beam',3.56,.14,.14,-2.65,2.36,.1,materials.timber);
     for(const z of [-.70,.90]){
       rod(p,'Swing end A-frame',[-4.34,.03,z],[-4.34,2.38,.1],.065,materials.timber,.065,8);
       localCollision('backyard-fort-swings','Swing A-frame foot',p,-4.34,z,.18,.18,0,.55);
     }
     rod(p,'Swing A-frame brace',[-4.34,.85,-.42],[-4.34,.85,.62],.035,materials.endgrain,.035,6);
-    for(const x of [-2.02,-3.32]){
+    for(const x of [-2.02]){
       box(p,'Wooden swing seat',.48,.045,.23,x,.53,.1,materials.darkwood);
       for(const dx of [-.20,.20]){
         rod(p,'Swing hanging rope',[x+dx,.55,.10],[x+dx,2.31,.10],.009,materials.rope,.009,6);
@@ -329,6 +334,43 @@ export function buildBackyardMemories(THREE,site){
       }
       localCollision('backyard-fort-swings','Suspended swing seat',p,x,.1,.5,.27,.49,.59);
     }
+    // One swing is a brown horse, with a long tandem saddle and front/rear
+    // handholds. The photographed white spring horse is a shape reference,
+    // not evidence that this suspended glider had the same frame or finish.
+    const horse=new THREE.Group();horse.name='Brown tandem horse swing';horse.position.set(-3.32,0,.1);p.add(horse);
+    const horseEllipsoid=(name,x,y,z,sx,sy,sz,mat)=>{
+      const mesh=kit.mesh(horse,name,new THREE.SphereGeometry(1,20,14),mat,x,y,z);mesh.scale.set(sx,sy,sz);return mesh;
+    };
+    horseEllipsoid('Horse rounded barrel',0,.72,-.04,.17,.205,.47,materials.horseBrown);
+    horseEllipsoid('Horse chest',0,.77,.30,.15,.20,.20,materials.horseBrown);
+    horseEllipsoid('Horse hindquarters',0,.71,-.40,.165,.19,.17,materials.horseBrown);
+    const neck=horseEllipsoid('Horse upright curved neck',0,.95,.35,.105,.27,.135,materials.horseBrown);neck.rotation.x=.27;
+    const head=horseEllipsoid('Horse sculpted head',0,1.175,.46,.107,.125,.18,materials.horseBrown);head.rotation.x=.25;
+    horseEllipsoid('Horse rounded muzzle',0,1.115,.60,.093,.076,.117,materials.horseBrown);
+    for(const side of [-1,1]){
+      const ear=horseEllipsoid('Horse pointed ear',side*.060,1.302,.397,.025,.083,.036,materials.horseBrown);ear.rotation.z=-side*.18;
+      horseEllipsoid('Horse painted eye',side*.102,1.205,.505,.007,.020,.021,materials.cream);
+      horseEllipsoid('Horse dark eye pupil',side*.108,1.205,.510,.004,.012,.012,materials.horseDark);
+      horseEllipsoid('Horse nostril',side*.075,1.123,.678,.006,.010,.014,materials.horseDark);
+      curveRod(horse,'Horse raised foreleg',[[side*.12,.70,.28],[side*.14,.53,.47],[side*.15,.64,.61]],.041,materials.horseBrown,14);
+      horseEllipsoid('Horse raised front hoof',side*.15,.65,.62,.048,.053,.065,materials.horseDark);
+      curveRod(horse,'Horse bent hindleg',[[side*.13,.64,-.40],[side*.15,.48,-.53],[side*.15,.405,-.38]],.042,materials.horseBrown,14);
+      horseEllipsoid('Horse hind hoof',side*.15,.405,-.37,.050,.038,.068,materials.horseDark);
+      // Broad side hangers meet the existing beam directly. Narrow pegs and
+      // handholds are visible; the suspension adds no invisible wall.
+      for(const z of [-.41,.40])rod(horse,'Horse glider suspension hanger',[side*.20,2.30,0],[side*.23,.49,z],.013,materials.metal,.013,10);
+      torus(horse,'Horse suspension upper eye',.026,.007,side*.20,2.30,0,materials.darkmetal,false,16);
+    }
+    for(let k=0;k<8;k++)horseEllipsoid('Horse dark sculpted mane',0,.86+k*.05,.22+k*.017,.085,.048,.045,materials.horseDark);
+    curveRod(horse,'Horse flowing tail',[[0,.79,-.49],[0,.76,-.63],[.016,.57,-.68],[.025,.44,-.64]],.047,materials.horseDark,20);
+    for(const z of [-.29,.055]){
+      horseEllipsoid('Horse tandem saddle',0,.904,z,.164,.028,.155,materials.horseDark);
+      rod(horse,'Horse saddle handhold stem',[0,.91,z+.145],[0,1.035,z+.145],.014,materials.metal,.014,10);
+      rod(horse,'Horse saddle hand grip',[-.115,1.035,z+.145],[.115,1.035,z+.145],.019,materials.horseDark,.019,10);
+      rod(horse,'Horse horizontal footrest',[-.29,.39,z+.02],[.29,.39,z+.02],.017,materials.metal,.017,10);
+      for(const side of [-1,1])rod(horse,'Horse rubber footrest end',[side*.20,.39,z+.02],[side*.29,.39,z+.02],.024,materials.horseDark,.024,10);
+    }
+    localCollision('backyard-fort-swings','Brown horse swing body',p,-3.32,.08,.61,1.42,.35,1.39);
   }
 
   // Jared's cable car was a yellow triangle with two hand grips. The trolley
@@ -523,9 +565,21 @@ export function buildBackyardMemories(THREE,site){
   hoop('backyard-small-hoop','Little toy basketball hoop',-11.80,-17.75,.92,.40,{toy:true});
   {
     const p=makeItem('backyard-basketball','Basketball beside the drive',-11.52,-18.65,.24,.24,.24,{symbol:'ball',notes:'A small loose basketball makes the two remembered hoops readable.'});
-    sphere(p,'Orange basketball',.12,0,.12,0,materials.orange);
-    for(const angle of [0,Math.PI/2]){const seam=torus(p,'Basketball dark seam',.1205,.0025,0,.12,0,materials.rubber,false,24);seam.rotation.y=angle;}
-    torus(p,'Basketball equator seam',.1205,.0025,0,.12,0,materials.rubber,true,24);
+    kit.mesh(p,'Smooth orange basketball',new THREE.SphereGeometry(.12,40,28),materials.orange,0,.12,0);
+    // Channels follow the actual sphere surface, so their edges cannot detach
+    // from the formerly coarse ball facets. Two great circles plus the curved
+    // paired panel seam make the familiar eight-panel basketball pattern.
+    const seamRadius=.1196,seamWidth=.0021;
+    for(const angle of [0,Math.PI/2]){
+      const seam=torus(p,'Basketball black great-circle channel',seamRadius,seamWidth,0,.12,0,materials.ballSeam,false,80);seam.rotation.y=angle;
+    }
+    const panels=[];
+    for(let i=0;i<=160;i++){
+      const a=i*Math.PI*2/160,lat=.48*Math.cos(a*2),r=Math.cos(lat)*seamRadius;
+      panels.push([Math.cos(a)*r,.12+Math.sin(lat)*seamRadius,Math.sin(a)*r]);
+    }
+    const channelCurve=new THREE.CatmullRomCurve3(panels.slice(0,-1).map(v),true,'centripetal');
+    kit.mesh(p,'Basketball curved black panel channel',new THREE.TubeGeometry(channelCurve,160,seamWidth,6,true),materials.ballSeam);
   }
 
   // Small angular pieces of remembered red glass lie in the narrow strip north
@@ -574,13 +628,13 @@ export function buildBackyardMemories(THREE,site){
   return {...result,colliders,notes:[
     'Outdoor objects follow the hand-drawn layout, later recollections and family photographs. Dimensions and concealed placement details remain provisional.',
     'The white inflatable pool follows IMG_9949, with an estimated 1.80 m outside diameter, 0.20 m rim height and about 0.10 m of shallow water. Original little blue fish and boat marks evoke its printed vinyl.',
-    'The photographed hammock is an open cotton rope net with wooden spreaders, anchored directly to the garage east wall and nearby tree. There is no standalone post. A small slatted child swing hangs nearby as in the March 1982 image.',
+    'The photographed hammock is an open cotton rope net with wooden spreaders, anchored directly to the garage east wall and nearby tree. Jared requested that its bed allow walking through; the garage wall and tree trunk remain solid. A small slatted child swing hangs nearby as in the March 1982 image.',
     'Pale turquoise and cream web chairs, a sage-green planter on thin folding legs, and a terracotta pot with red flowers follow visible backyard photo details. Their exact positions and arrangement are inferred within the established courtyard.',
-    'The fort is a 2.0 m timber platform with a 1.30 m deck, metal slide and two rope swings. It is a static object; elevated climbing is not enabled.',
+    'The fort is a 2.0 m timber platform with a 1.30 m deck, metal slide, one wooden rope swing and a brown tandem horse glider. Jared confirmed the brown horse swing; its long saddle, two handholds, footrests and suspended frame are interpreted. Elevated climbing is not enabled.',
     'Both basketball hoops face the street. The large hoop is mounted at the center of the garage; the other is a low plastic toy.',
     'The yellow cable car is a triangular hanging handhold with two handles, without a seat. Its east support tree stands beyond the fence in the neighboring yard.',
     'Red glass fragments lie behind the garage. Their scatter is decorative and does not block movement.',
-    'Only solid trunks, pool water/sidewalls, play-structure parts and furniture block movement. Tree crowns, suspension ropes and the cable are visual.',
-    'The aerial-calibrated house, garage, paving and lot remain unchanged. The front oak remains a 0.762 m sapling and there is no palm.'
+    'Only solid trunks, pool water/sidewalls, play-structure parts and furniture block movement. The hammock, tree crowns, suspension ropes and cable allow walking through.',
+    'The aerial-calibrated house, garage, paving and lot remain unchanged. Grounds separately applies Jared’s taller 1.3716 m front oak and fuller historical bushes; no palm is included.'
   ]};
 }

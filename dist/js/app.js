@@ -95,7 +95,7 @@ dim([site.lot.x0,-31.3],[site.lot.x1,-31.3],'Site width · 21.6 m / 71 ft',[0,-.
 dim([10.5,site.lot.z0],[10.5,site.lot.z1],'Rear fence to walk · 39 m',[4.1,0],7.6);
 dim([site.garage.x0,-20],[site.garage.x1,-20],'Garage · 7.5 × 7.1 m',[0,1],6);
 dim([13.5,site.street.z0],[13.5,site.street.z1],'Street · 7.6 m',[3.9,0],5.6);
-const values=[['Roof span','16.5 m · 54.3 ft'],['Garage roof','7.5 × 7.1 m'],['Sidewalk','1.1 m · 3.5 ft'],['Grass berm','2.3 m · 7.7 ft'],['Street width','7.6 m · 24.9 ft'],['Oak sapling','0.76 m · 2.5 ft']];
+const values=[['Roof span','16.5 m · 54.3 ft'],['Garage roof','7.5 × 7.1 m'],['Sidewalk','1.1 m · 3.5 ft'],['Grass berm','2.3 m · 7.7 ft'],['Street width','7.6 m · 24.9 ft'],['Young oak',`${site.sapling.height.toFixed(2)} m · ${(site.sapling.height/0.3048).toFixed(1)} ft`]];
 $('#measure-values').innerHTML=values.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
 
 let view='aerial',yaw=.40,pitch=.63,distance=55,target=new THREE.Vector3(-1,0,-8),panTarget=target.clone();
@@ -117,7 +117,8 @@ function chooseView(next,spawn=null){
   selectedOutline.visible=cutaway;
   $('#room-panel').hidden=!cutaway;$('#walk-location').hidden=next!=='walk';
   if(!selectedRoom)$('#room-description').textContent=next==='cutaway'?'Orbit to see the furnishings. Choose Rooms to enter a particular room.':'Tap a room to inspect its furnishings or walk inside.';
-  $('#joystick').hidden=next!=='walk';$('#walk-reticle').hidden=next!=='walk';$('#play-controls').hidden=next!=='walk';$('#scale-bar').style.display=isPlan()?'block':'none';
+  $('#joystick').hidden=next!=='walk'||finePointer;$('#walk-reticle').hidden=next!=='walk';$('#play-controls').hidden=next!=='walk';$('#scale-bar').style.display=isPlan()?'block':'none';
+  $('#hint').hidden=next==='walk';
   $('#hint-text').innerHTML=next==='walk'?'':next==='rooms'?'Tap a room <b>·</b> Drag to pan <b>·</b> Zoom to inspect':next==='plan'?'Drag to pan <b>·</b> Scroll to zoom':finePointer?'Drag to orbit <b>·</b> Scroll to zoom':'Drag to orbit <b>·</b> Pinch to zoom';
   if(isPlan()){
     camera=ortho;resizePlan();ortho.zoom=1;const cx=next==='rooms'?0:-1.5,cz=next==='rooms'?-8.65:-8;
@@ -197,8 +198,7 @@ canvas.addEventListener('wheel',e=>{e.preventDefault();const f=Math.exp(e.deltaY
 const gameKeys=new Set(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD','Space','ShiftLeft','ShiftRight']);
 window.addEventListener('keydown',e=>{
   const focusedUI=e.target instanceof Element?e.target.closest('button,input,select,textarea,a,[contenteditable="true"]'):null;
-  const boostMovement=focusedUI?.id==='boost'&&gameKeys.has(e.code)&&e.code!=='Space';
-  if(focusedUI&&!boostMovement)return;
+  if(focusedUI)return;
   if(view==='walk'&&gameKeys.has(e.code))e.preventDefault();
   const fresh=input.setKey(e.code,true,performance.now());
   if(fresh&&!e.repeat&&e.code==='Space'&&view==='walk')interact();
@@ -208,21 +208,16 @@ window.addEventListener('keydown',e=>{
 window.addEventListener('keyup',e=>input.setKey(e.code,false,performance.now()));
 window.addEventListener('blur',()=>{resetControls();driving.pause();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){resetControls();driving.pause();}});
-let joyId=null,boostId=null,boostKeyboardHeld=false;
+let joyId=null;
 function resetControls(){
-  input.clear();joyId=boostId=null;boostKeyboardHeld=false;touches.clear();drag=null;pinchDistance=0;
-  $('#joystick-knob').style.transform='';$('#boost').setAttribute('aria-pressed','false');
+  input.clear();joyId=null;touches.clear();drag=null;pinchDistance=0;
+  $('#joystick-knob').style.transform='';
   $('#interaction-message').hidden=true;
 }
 function setJoy(e){const r=$('#joystick').getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/36,y=(e.clientY-r.top-r.height/2)/36;const d=Math.hypot(x,y);if(d>1){x/=d;y/=d;}input.setJoystick(x,y,performance.now());$('#joystick-knob').style.transform=`translate(${x*32}px,${y*32}px)`;}
 $('#joystick').addEventListener('pointerdown',e=>{if(joyId!==null)return;joyId=e.pointerId;e.currentTarget.setPointerCapture(joyId);setJoy(e);e.preventDefault();});
 $('#joystick').addEventListener('pointermove',e=>{if(e.pointerId===joyId)setJoy(e);});
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])$('#joystick').addEventListener(ev,e=>{if(e.pointerId!==joyId)return;joyId=null;input.setJoystick(0,0,performance.now());$('#joystick-knob').style.transform='';});
-$('#boost').addEventListener('pointerdown',e=>{if(boostId!==null)return;boostId=e.pointerId;e.currentTarget.setPointerCapture(boostId);input.setBoost(true);e.currentTarget.setAttribute('aria-pressed','true');e.preventDefault();});
-for(const ev of ['pointerup','pointercancel','lostpointercapture'])$('#boost').addEventListener(ev,e=>{if(e.pointerId!==boostId)return;boostId=null;input.setBoost(false);e.currentTarget.setAttribute('aria-pressed','false');canvas.focus({preventScroll:true});});
-$('#boost').addEventListener('keydown',e=>{if(['Space','Enter'].includes(e.code)){e.preventDefault();boostKeyboardHeld=true;input.setBoost(true);}});
-$('#boost').addEventListener('keyup',e=>{if(['Space','Enter'].includes(e.code)){e.preventDefault();boostKeyboardHeld=false;input.setBoost(false);canvas.focus({preventScroll:true});}});
-$('#boost').addEventListener('blur',()=>{boostKeyboardHeld=false;if(boostId===null)input.setBoost(false);});
 $('#interact').addEventListener('click',()=>{interact();canvas.focus({preventScroll:true});});
 
 let messageUntil=0;
@@ -272,10 +267,11 @@ function updatePlayHUD(){
   const active=driving.active,command=input.sample(),choice=interactionTarget();
   document.body.dataset.mode=active?'drive':'walk';
   $('#interact').disabled=!choice;$('#interact-label').textContent=choice?.label||'Interact';
-  $('#walk-location').textContent=active?`${active.vehicle.name} · ${Math.round(Math.abs(active.speed)*2.23694)} mph${command.boost?' · 2×':''}`:`${roomAt(walkPos.x,walkPos.z)?.name||'House and yard'}${command.boost?' · 2×':''}`;
+  $('#location-name').textContent=active?active.vehicle.name:roomAt(walkPos.x,walkPos.z)?.name||'House and yard';
+  $('#location-eyebrow').textContent=active?'Out for a drive':'Coming home';
+  $('#location-detail').hidden=!active;
+  if(active)$('#location-detail').textContent=`${Math.round(Math.abs(active.speed)*2.23694)} mph`;
   $('#walk-location').classList.toggle('boosting',command.boost);
-  $('#boost').setAttribute('aria-pressed',String(command.boost||boostId!==null||boostKeyboardHeld));
-  $('#hint-text').innerHTML=finePointer?(active?'↑ Drive <b>·</b> ↓ Brake / reverse <b>·</b> ← → Steer <b>·</b> ↑ ↑ hold = 2×':'↑ ↓ Move <b>·</b> ← → Turn <b>·</b> ↑ ↑ hold = 2× <b>·</b> Space: interact'):(active?'Pad: drive and steer <b>·</b> Pull back to brake <b>·</b> Hold 2× to speed up':'Pad: move and turn <b>·</b> Drag to look <b>·</b> Hold 2× to speed up');
 }
 function blocked(x,z){
   const r=.22,floor=surfaceHeight(x,z);

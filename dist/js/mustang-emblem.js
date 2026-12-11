@@ -1,125 +1,209 @@
-/* An authored Mustang running-pony relief, shared by the six small car badges.
- * The drawing is in the XY plane, looks left when viewed from +Z, and has real
- * thickness toward +Z. Curves are original geometry, not a downloaded logo.
- * Ford's historical photographs guide the swept mane, lowered muzzle, narrow
- * waist and folded gallop; the 1977 brochure guides its unframed grille use.
+/* Mustang running-pony trademark artwork: Ford Motor Company.
+ * Contours are extracted directly from Ford Performance's 2025 Mustang Cup
+ * Brand Guidelines, Issue 1.0 (3 December 2024), p.6, Fig.2, Pony / Flat POS.
+ * This replaces the earlier approximate drawing. The 124 original segments
+ * and both enclosed leg cutouts are retained, uniformly scaled, then extruded.
+ * It is the canonical Ford mark, not a scan of a specific 1977 die-cast badge.
  */
-export const MUSTANG_PONY_REFERENCE='https://www.fromtheroad.ford.com/eur/en/articles/2025/american-icon-mustang-freedom-for-generation';
+export const MUSTANG_PONY_REFERENCE='https://icclienthub.com/wp-content/uploads/2024/12/2025-Mustang-Cup-Brand-Guidelines-Issue-1.0.pdf';
+export const MUSTANG_PONY_PROVENANCE=Object.freeze({
+  rightsHolder:'Ford Motor Company',
+  document:'Ford Performance, 2025 Mustang Cup Brand Guidelines',
+  edition:'Issue 1.0, December 3, 2024',page:6,figure:'Fig. 2. Pony, Flat POS',
+  sourceUrl:MUSTANG_PONY_REFERENCE,
+  sourceSha256:'c2339dad6c9b58f2527ba6e96473557f3a86b384273167a53f9f1dde8f86a461',
+  originalSegments:124,subpaths:3,legCutouts:2,
+  method:'Direct PDF vector extraction; uniform scaling; adaptive curve tessellation; shallow chrome extrusion.',
+  periodNote:'Canonical Ford pony artwork used on the historical car. The exact 1977 casting is not asserted.',
+});
 
-// Drawing coordinates are deliberately kept readable. Positive drawing Y goes
-// down; the converter below supplies Three's positive-up convention.
-const outline=[
-  ['M',60,184],['C',72,164,96,139,108,111],
-  ['C',116,95,131,88,143,77],
-  ['Q',145,48,154,20],['Q',164,23,164,57],
-  ['L',178,61],['L',189,48],['L',191,66],
-  // Small swept tufts keep the mane distinct from the long neck and back.
-  ['Q',207,56,223,45],['Q',220,62,208,72],
-  ['Q',242,59,264,58],['Q',257,73,242,81],
-  ['Q',284,68,306,72],['Q',290,90,273,98],
-  ['Q',316,86,334,93],['Q',316,108,300,113],
-  ['C',345,130,385,131,426,127],
-  ['C',490,121,529,108,570,113],
-  ['C',622,117,652,143,686,157],
-  // The Mustang II tail trails mostly horizontally, ending in a fine upsweep.
-  ['C',727,167,765,146,803,150],
-  ['C',861,156,912,160,966,138],['Q',975,134,980,127],
-  ['C',975,150,963,162,945,167],
-  ['C',911,187,869,177,834,181],
-  ['C',785,189,748,179,713,184],
-  ['Q',698,186,686,197],
-  // Near hind leg: strong haunch, long diagonal cannon and a separate hoof.
-  ['C',670,231,634,262,603,283],
-  ['C',571,307,540,333,508,356],
-  ['L',483,377],['Q',467,388,447,384],['L',436,379],
-  ['Q',441,368,455,364],['L',479,351],
-  ['C',505,326,532,303,551,277],['Q',571,250,578,228],
-  ['C',535,247,496,260,447,260],['Q',410,262,383,254],
-  // Near foreleg folds back under the chest, with a small squared hoof.
-  ['Q',380,280,395,299],['L',413,321],['L',430,335],
-  ['Q',438,342,435,350],['L',429,359],['L',411,356],
-  ['Q',400,350,393,343],['L',365,321],
-  ['Q',344,301,331,273],
-  // Far foreleg is separated by the open notch ahead of the near foreleg.
-  ['L',311,298],['Q',298,312,279,316],['L',250,318],
-  ['L',239,310],['Q',239,302,247,291],['L',267,263],
-  ['Q',279,246,281,228],
-  ['C',271,197,252,176,230,158],['Q',216,146,199,140],
-  // Cheek, jaw and long tapered muzzle make this a horse, rather than a deer.
-  ['Q',184,159,161,168],['L',133,178],
-  ['Q',117,187,104,200],['Q',94,208,82,205],
-  ['L',67,200],['Q',62,194,60,184],['Z'],
+// Original PDF coordinates, normalized uniformly by their 114.550964 pt width.
+// Drawing Y is downward. No anatomy, curves or cutouts are hand-redrawn.
+const fordPonyPaths=[
+  [
+    ["M",0.993287,0.0731726],
+    ["C",0.9923093,0.0737139,0.9913054,0.0742289,0.9903453,0.0748137],
+    ["C",0.9703016,0.0871839,0.9488614,0.0956169,0.9249943,0.0923256],
+    ["C",0.9079712,0.0899687,0.8911489,0.0856387,0.8744839,0.0812563],
+    ["C",0.8514724,0.0752066,0.8286704,0.0683713,0.8045586,0.0685631],
+    ["C",0.7809621,0.0687552,0.7659296,0.0811953,0.7612419,0.104329],
+    ["C",0.7598539,0.1112168,0.758841,0.1182181,0.7568509,0.1249311],
+    ["C",0.7534637,0.136306,0.7458252,0.1396233,0.7347996,0.1350315],
+    ["C",0.7325383,0.1340887,0.7303473,0.1328666,0.7283045,0.1315047],
+    ["C",0.7114998,0.1203043,0.6947996,0.1089646,0.6779603,0.0978254],
+    ["C",0.6500075,0.0793269,0.6190607,0.068537,0.5860535,0.0642595],
+    ["C",0.5563024,0.0604009,0.5268219,0.0649927,0.4972983,0.0689212],
+    ["C",0.475823,0.071767,0.4539464,0.0744559,0.4324364,0.0734345],
+    ["C",0.4055135,0.0721512,0.3787744,0.0669918,0.3519655,0.0635],
+    ["C",0.351957,0.0629238,0.351948,0.062339,0.3519394,0.061754],
+    ["C",0.3651038,0.0593096,0.3787132,0.0578518,0.3879059,0.0458223],
+    ["C",0.3802583,0.0437358,0.3731873,0.0418067,0.3646845,0.0394932],
+    ["C",0.3775085,0.0322301,0.3884467,0.0260494,0.3993765,0.0198601],
+    ["C",0.3979976,0.01828,0.3971243,0.0179395,0.3962515,0.0179569],
+    ["C",0.3836716,0.0182014,0.3711013,0.0184108,0.3585304,0.0188211],
+    ["C",0.3451913,0.0192577,0.3318697,0.0202877,0.3185481,0.0201918],
+    ["C",0.3149164,0.0201657,0.3113023,0.0170316,0.3076796,0.0153205],
+    ["C",0.3093383,0.0121691,0.3110055,0.0090089,0.3126641,0.0058576],
+    ["C",0.3128996,0.0054124,0.3131442,0.0049672,0.3136856,0.0039631],
+    ["C",0.3095301,0.0039631,0.305698,0.0033871,0.30211,0.0040593],
+    ["C",0.2875661,0.0067916,0.273075,0.0097773,0.2586095,0.0129111],
+    ["C",0.2478806,0.0152421,0.2373265,0.0185331,0.2265192,0.0202616],
+    ["C",0.2201115,0.021283,0.2175274,0.0166911,0.2203646,0.0107201],
+    ["C",0.2220145,0.0072544,0.2243629,0.0041203,0.2269207,0.0],
+    ["C",0.2243541,0.0007856,0.2227042,0.0011261,0.221194,0.0017983],
+    ["C",0.2062486,0.0083717,0.1912859,0.0149366,0.176393,0.0216584],
+    ["C",0.1662489,0.0262326,0.1562274,0.031104,0.1444422,0.0320556],
+    ["C",0.1484317,0.0221997,0.1512599,0.0126843,0.1484666,0.0021387],
+    ["C",0.1367163,0.0092972,0.1257516,0.0165952,0.1176245,0.0276209],
+    ["C",0.1148482,0.0313834,0.1105795,0.0341682,0.1066772,0.036953],
+    ["C",0.101902,0.0403487,0.0961142,0.042566,0.0919764,0.046547],
+    ["C",0.0815706,0.0565685,0.0718195,0.0672801,0.0618762,0.0777732],
+    ["C",0.0608548,0.0788556,0.0602962,0.0803483,0.0594756,0.0816228],
+    ["C",0.0477514,0.0996325,0.0371275,0.1184275,0.0204974,0.1327705],
+    ["C",0.0150413,0.137467,0.0103183,0.143063,0.005613,0.148554],
+    ["C",0.0008205,0.1541321,0.0,0.1603565,0.0036314,0.1670871],
+    ["C",0.0054297,0.1704132,0.0065209,0.1741059,0.0081098,0.1775541],
+    ["C",0.0107025,0.1831934,0.0138278,0.1885536,0.0204625,0.1900202],
+    ["C",0.0252813,0.1910851,0.030257,0.1921414,0.0351369,0.1920367],
+    ["C",0.0415097,0.1918971,0.0475508,0.1901598,0.0507808,0.1835339],
+    ["C",0.0516711,0.181692,0.0532163,0.1801207,0.0546656,0.1786192],
+    ["C",0.0738186,0.1588113,0.0968301,0.1460223,0.1236217,0.1393439],
+    ["C",0.1345602,0.1366116,0.1451929,0.1321508,0.1554415,0.1273493],
+    ["C",0.1594922,0.1254551,0.1630715,0.123997,0.1672006,0.1250011],
+    ["C",0.1719845,0.1261621,0.1768206,0.1274977,0.1812556,0.1295666],
+    ["C",0.2021107,0.1392829,0.2191599,0.1541933,0.23572,0.1697933],
+    ["C",0.2394476,0.1733115,0.2407397,0.1773881,0.241735,0.182172],
+    ["C",0.2432717,0.1895836,0.2450348,0.1970737,0.2479504,0.2040052],
+    ["C",0.2497838,0.2083612,0.2502815,0.2123683,0.2493826,0.2166109],
+    ["C",0.2475316,0.2253406,0.2461175,0.2342798,0.2430617,0.2425992],
+    ["C",0.2382168,0.2557463,0.2322545,0.2684829,0.2265803,0.2813156],
+    ["C",0.2246336,0.2857069,0.2228177,0.2903773,0.2264319,0.2941571],
+    ["C",0.233634,0.3016822,0.2408447,0.308762,0.253075,0.3081424],
+    ["C",0.2757375,0.3069899,0.2984607,0.3070336,0.3211584,0.3068327],
+    ["C",0.3230526,0.3068154,0.3262649,0.3084477,0.3266054,0.309862],
+    ["C",0.3277057,0.3144275,0.3306911,0.3164442,0.3345759,0.3178847],
+    ["C",0.3402589,0.3199971,0.34582,0.3225898,0.3516597,0.3241265],
+    ["C",0.3641608,0.3274262,0.3727509,0.3363392,0.3830173,0.3442309],
+    ["C",0.3794554,0.3456452,0.3764961,0.3464746,0.3738943,0.3479324],
+    ["C",0.3701582,0.3500274,0.3659942,0.3519917,0.3632704,0.3551081],
+    ["C",0.3603372,0.3584604,0.3575612,0.3603372,0.3531612,0.3597088],
+    ["C",0.3412106,0.3580152,0.331948,0.3616818,0.3252089,0.3722796],
+    ["C",0.321647,0.3778841,0.3165052,0.3824847,0.3114946,0.38822],
+    ["L",0.3625111,0.38822],
+    ["C",0.3630349,0.3864218,0.363515,0.3850076,0.363864,0.3835672],
+    ["C",0.366771,0.3715811,0.370586,0.3695473,0.3815158,0.3748811],
+    ["C",0.3873731,0.3777357,0.3917907,0.375789,0.395902,0.3718169],
+    ["C",0.3987131,0.3691107,0.4013058,0.3661863,0.4042566,0.3630783],
+    ["C",0.4066399,0.366003,0.4080977,0.3686567,0.4103148,0.3703066],
+    ["C",0.4135538,0.3727075,0.4171679,0.3756231,0.4209131,0.3761295],
+    ["C",0.4310655,0.3774911,0.4399002,0.3813322,0.4480188,0.387286],
+    ["C",0.4493807,0.3882898,0.4508646,0.3898787,0.4523139,0.3899051],
+    ["C",0.4634178,0.3901318,0.4745224,0.3900271,0.4866217,0.3900271],
+    ["C",0.4775951,0.3794381,0.4690663,0.3699576,0.4612008,0.3599445],
+    ["C",0.4578397,0.3556583,0.4546796,0.3548899,0.4497211,0.356304],
+    ["C",0.4462818,0.3572818,0.4418471,0.3581287,0.4389134,0.3567668],
+    ["C",0.4345139,0.3547154,0.4310394,0.3506735,0.4266484,0.347042],
+    ["C",0.4453909,0.3358765,0.4643258,0.3276356,0.4842037,0.3215948],
+    ["C",0.4871454,0.3207044,0.4906285,0.3205994,0.4936576,0.3211845],
+    ["C",0.5074598,0.3238382,0.5212177,0.326728,0.5349144,0.3298444],
+    ["C",0.5392356,0.3308221,0.5417415,0.3294952,0.5438013,0.3258373],
+    ["C",0.5464202,0.3212018,0.5487864,0.3162173,0.5523132,0.3123413],
+    ["C",0.5598206,0.3041092,0.5672497,0.295458,0.5761537,0.2889541],
+    ["C",0.5836787,0.2834632,0.5931683,0.2806086,0.6019065,0.2768548],
+    ["C",0.6262538,0.2664054,0.6489424,0.2534067,0.6678948,0.234568],
+    ["C",0.6833115,0.2192473,0.6955679,0.2016306,0.7050399,0.1821283],
+    ["C",0.7104523,0.1709807,0.7194351,0.167122,0.7311678,0.1678727],
+    ["C",0.7418179,0.1685624,0.752477,0.1696012,0.763136,0.1696886],
+    ["C",0.7710889,0.1697496,0.7791116,0.1689727,0.7869947,0.1677941],
+    ["C",0.8019222,0.1655768,0.809046,0.1541672,0.8157676,0.1423644],
+    ["C",0.8236858,0.1284581,0.8302241,0.1262844,0.8449512,0.1317229],
+    ["C",0.87451,0.1426351,0.904689,0.1476721,0.9362032,0.1419105],
+    ["C",0.9567877,0.138148,0.9746841,0.1299684,0.9877872,0.1131285],
+    ["C",0.9979311,0.1000952,1.0,0.0844689,0.993287,0.0731726],
+    ["Z"],
+  ],
+  [
+    ["M",0.273756,0.2794127],
+    ["C",0.2687448,0.2765232,0.2671037,0.269321,0.2696005,0.264057],
+    ["C",0.2735636,0.2556939,0.2774921,0.2473134,0.2809576,0.2399543],
+    ["C",0.2867541,0.2465802,0.2926993,0.2529091,0.2980942,0.259666],
+    ["C",0.3039435,0.266999,0.3092946,0.2747334,0.3154838,0.2831315],
+    ["C",0.2998578,0.2872084,0.2864137,0.2867019,0.273756,0.2794127],
+    ["Z"],
+  ],
+  [
+    ["M",0.4920165,0.266065],
+    ["C",0.4875818,0.2743407,0.480677,0.2813332,0.474557,0.2886225],
+    ["C",0.4730294,0.2904295,0.4702886,0.2918876,0.4679314,0.2922105],
+    ["C",0.4592538,0.2933976,0.4504895,0.2938779,0.4418034,0.2950041],
+    ["C",0.4393503,0.2953269,0.4367139,0.2965141,0.4347585,0.2980593],
+    ["C",0.4248938,0.3058637,0.415099,0.3137729,0.4055487,0.3219613],
+    ["C",0.4023534,0.3247024,0.3999706,0.3247637,0.3966879,0.3223716],
+    ["C",0.3893547,0.317029,0.3833839,0.3105691,0.3788794,0.3026162],
+    ["C",0.3845886,0.2972475,0.3897127,0.2914685,0.3958322,0.2870773],
+    ["C",0.3990973,0.2847377,0.4041607,0.2850259,0.4082725,0.2837077],
+    ["C",0.411057,0.2828174,0.414069,0.2816998,0.4161641,0.279788],
+    ["C",0.4228862,0.2736337,0.4292326,0.2670688,0.4370016,0.2594127],
+    ["C",0.4196732,0.2582866,0.4039161,0.2572654,0.3884382,0.2562613],
+    ["C",0.3860549,0.2610714,0.3840994,0.2657333,0.3815419,0.2700369],
+    ["C",0.3781111,0.2758334,0.3720524,0.2710058,0.3673907,0.2734677],
+    ["C",0.3636631,0.2624159,0.3631308,0.2516258,0.3653218,0.2405916],
+    ["C",0.3660464,0.2369162,0.3684649,0.2370124,0.3712494,0.2370473],
+    ["C",0.3937899,0.2373352,0.4163474,0.2365496,0.4382239,0.2309363],
+    ["C",0.4571242,0.2260826,0.4755699,0.2194567,0.4942165,0.2135991],
+    ["C",0.5026846,0.2109366,0.5111437,0.2082216,0.5196113,0.2055328],
+    ["C",0.5201175,0.2059782,0.5206327,0.2064322,0.5211479,0.2068773],
+    ["C",0.5115188,0.2266501,0.5023964,0.2466937,0.4920165,0.266065],
+    ["Z"],
+  ],
 ];
 
-// The fourth leg sits just behind the relief of the nearer hind leg. Its hoof
-// remains separately visible in the negative space below the belly.
-const farHind=[
-  ['M',574,212],['C',559,242,533,267,508,283],
-  ['L',467,309],['L',449,315],['Q',437,320,435,330],
-  ['L',450,337],['L',471,334],['Q',483,329,489,320],
-  ['L',536,297],['C',569,278,596,256,612,232],['Z'],
-];
-
-function makeShape(THREE,commands,point){
-  const shape=new THREE.Shape();
-  for(const [command,...a] of commands){
-    if(command==='Z'){shape.closePath();continue;}
-    const p=[];for(let i=0;i<a.length;i+=2)p.push(...point(a[i],a[i+1]));
-    if(command==='M')shape.moveTo(...p);
-    else if(command==='L')shape.lineTo(...p);
-    else if(command==='Q')shape.quadraticCurveTo(...p);
-    else shape.bezierCurveTo(...p);
+const pointDistance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const midpoint=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+function flattenCurve(a,b,c,d,tolerance,points,depth=0){
+  const chord=pointDistance(a,d),polygon=pointDistance(a,b)+pointDistance(b,c)+pointDistance(c,d);
+  const distance=p=>chord<1e-12?pointDistance(a,p):Math.abs((d[0]-a[0])*(a[1]-p[1])-(a[0]-p[0])*(d[1]-a[1]))/chord;
+  if(depth>=12||(Math.max(distance(b),distance(c))<=tolerance&&polygon-chord<=tolerance*3)){
+    points.push(d);return;
   }
-  return shape;
+  const ab=midpoint(a,b),bc=midpoint(b,c),cd=midpoint(c,d),abc=midpoint(ab,bc),bcd=midpoint(bc,cd),center=midpoint(abc,bcd);
+  flattenCurve(a,ab,abc,center,tolerance,points,depth+1);
+  flattenCurve(center,bcd,cd,d,tolerance,points,depth+1);
+}
+const contourCache=new Map();
+function contours(detail){
+  if(contourCache.has(detail))return contourCache.get(detail);
+  const paths=fordPonyPaths.map(commands=>{
+    const points=[];let current;
+    for(const [command,...a] of commands){
+      if(command==='M'||command==='L'){current=[a[0],a[1]];points.push(current);}
+      else if(command==='C'){
+        const end=[a[4],a[5]];flattenCurve(current,[a[0],a[1]],[a[2],a[3]],end,detail?.00035:.0010,points);current=end;
+      }
+    }
+    if(pointDistance(points[0],points.at(-1))<1e-8)points.pop();
+    return points;
+  });
+  contourCache.set(detail,paths);return paths;
 }
 
-/** Local geometry parts for a left-facing, shallow chromed metal emblem.
- * Returned geometry is independent of DOM/canvas and uses no external asset.
- * The caller supplies existing chrome/etched materials and the mounting pose.
+/** One canonical silhouette, two real cutouts and a polished die-cast edge.
+ * Local XY plane, facing +Z and running left; front relief extends toward +Z.
+ * Width includes the bevel. All six mounts reuse these source contours.
  */
 export function makeMustangPonyParts(THREE,{width=.214,detail=true}={}){
-  const scale=width/920,point=(x,y)=>[(x-520)*scale,(205-y)*scale];
-  const depth=width*.012,bevel=width*.0018,front=depth+bevel;
-  const parts=[];
-  function relief(name,commands,offset=0){
-    const g=new THREE.ExtrudeGeometry(makeShape(THREE,commands,point),{
-      depth,steps:1,curveSegments:detail?5:2,
-      bevelEnabled:true,bevelSegments:1,bevelSize:bevel,bevelThickness:bevel,
-    });
-    g.translate(0,0,offset);g.computeBoundingBox();
-    parts.push({name,geometry:g,tone:'chrome'});
-  }
-  relief('far hind leg and hoof',farHind,-width*.0015);
-  relief('sculpted running pony silhouette',outline);
-
-  if(detail){
-    // Recess-like satin markings suggest the original die-cast facial detail.
-    // They are tiny solid surfaces, not alpha decals or oversized black lines.
-    for(const [name,x,y,rx,ry] of [['eye',137,120,4.2,3.0],['nostril',79,184,3.1,2.2]]){
-      const p=point(x,y),g=new THREE.CircleGeometry(1,12);
-      g.scale(rx*scale,ry*scale,1);g.translate(p[0],p[1],front+width*.00025);
-      parts.push({name:name+' engraved impression',geometry:g,tone:'etched'});
-    }
-    // Three subtle sculpting lines separate the cheek, shoulder and haunch.
-    // The body remains bright chrome; grooves occupy only a fraction of it.
-    const grooves=[
-      [[172,98],[187,116],[182,139],[165,153]],
-      [[216,115],[266,140],[319,176],[340,239]],
-      [[586,143],[602,172],[592,202],[579,218]],
-    ];
-    for(const [i,control] of grooves.entries()){
-      const vectors=control.map(([x,y])=>new THREE.Vector3(...point(x,y),front+width*.00015));
-      const curve=new THREE.CubicBezierCurve3(...vectors);
-      const positions=[],uvs=[],indices=[],steps=10,halfWidth=width*.00105;
-      for(let k=0;k<=steps;k++){
-        const t=k/steps,p=curve.getPoint(t),v=curve.getTangent(t),w=halfWidth*Math.sin(Math.PI*t);
-        const n=new THREE.Vector3(-v.y,v.x,0).normalize().multiplyScalar(w);
-        positions.push(p.x+n.x,p.y+n.y,p.z,p.x-n.x,p.y-n.y,p.z);uvs.push(0,t,1,t);
-        if(k<steps){const a=k*2;indices.push(a,a+1,a+2,a+1,a+3,a+2);}
-      }
-      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));g.setIndex(indices);g.computeVertexNormals();
-      parts.push({name:['cheek','shoulder','haunch'][i]+' fine engraved contour',geometry:g,tone:'etched'});
-    }
-  }
-  return parts;
+  const paths=contours(detail).map(points=>{
+    const shape=new THREE.Shape();points.forEach(([x,y],i)=>shape[i?'lineTo':'moveTo'](x,-y));shape.closePath();return shape;
+  });
+  const areas=paths.map(path=>Math.abs(THREE.ShapeUtils.area(path.getPoints())));
+  const outerIndex=areas.indexOf(Math.max(...areas)),shape=paths[outerIndex];
+  shape.holes=paths.filter((_,i)=>i!==outerIndex);
+  const g=new THREE.ExtrudeGeometry(shape,{
+    depth:.018,steps:1,curveSegments:1,
+    bevelEnabled:true,bevelSegments:detail?2:1,bevelSize:.0014,bevelThickness:.0024,
+  });
+  g.computeBoundingBox();const box=g.boundingBox,scale=width/(box.max.x-box.min.x);
+  g.translate(-(box.max.x+box.min.x)/2,-(box.max.y+box.min.y)/2,0);g.scale(scale,scale,scale);
+  g.computeBoundingBox();g.computeBoundingSphere();g.userData={provenance:MUSTANG_PONY_PROVENANCE};
+  return [{name:'Ford source-vector running pony relief',geometry:g,tone:'chrome'}];
 }

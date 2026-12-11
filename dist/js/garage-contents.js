@@ -13,7 +13,8 @@ export function buildGarageContents(THREE,site){
     steel:kit.material('Garage satin tool steel',0x858b88,{roughness:.42,metalness:.70,wood:false}),
     dark:kit.material('Garage dark metal frames',0x3b4744,{roughness:.64,metalness:.28}),
     black:kit.material('Garage black tires and grips',0x202825,{roughness:.91}),
-    red:kit.material('Garage red tricycle and toolbox enamel',0x9e3c2e,{roughness:.48,metalness:.16}),
+    red:kit.material('Garage red toolbox and saw enamel',0x9e3c2e,{roughness:.48,metalness:.16}),
+    trikeBlue:kit.material('Remembered blue tricycle enamel',0x326fa2,{roughness:.48,metalness:.16}),
     blue:kit.material('Garage blue bicycle enamel',0x3d687c,{roughness:.46,metalness:.16}),
     green:kit.material('Garage green child bicycle enamel',0x66704a,{roughness:.48,metalness:.16}),
     cream:kit.material('Garage toy cream fittings',0xded5bc,{roughness:.72}),
@@ -144,8 +145,8 @@ export function buildGarageContents(THREE,site){
   bicycle('garage-child-bicycle','Small green bicycle',right-.36,back+4.12,.82,mat.green);
 
   // A low three-wheeled toy stands at the opposite rear corner.
-  const trike=item('garage-tricycle','Red tricycle',left+.68,back+.68,.79,1.14,.82,Math.PI,
-    'Rear-west corner beside the tricycle label. Color and wheel proportions are interpreted.');
+  const trike=item('garage-tricycle','Blue tricycle',left+.68,back+.68,.79,1.14,.82,Math.PI,
+    'Rear-west corner beside the tricycle label. Jared confirmed the blue finish; wheel proportions and cream fittings remain interpreted.');
   function trikeWheel(x,y,z,r){
     torus(trike,'tricycle tire',x,y,z,r-.022,.022,mat.black);
     torus(trike,'tricycle bright rim',x,y,z,r-.046,.013,mat.steel);
@@ -156,8 +157,8 @@ export function buildGarageContents(THREE,site){
   }
   trikeWheel(0,.242,-.32,.242);for(const s of [-1,1])trikeWheel(s*.29,.146,.39,.146);
   rod(trike,'tricycle rear axle',[-.30,.146,.39],[.30,.146,.39],.026,mat.steel);
-  curve(trike,'tricycle curved red frame',[[0,.17,.39],[0,.33,.27],[0,.40,.04],[0,.46,-.18],[0,.58,-.24]],.036,mat.red);
-  for(const s of [-1,1])rod(trike,'tricycle front fork',[s*.052,.53,-.25],[s*.052,.242,-.32],.020,mat.red);
+  curve(trike,'tricycle curved blue frame',[[0,.17,.39],[0,.33,.27],[0,.40,.04],[0,.46,-.18],[0,.58,-.24]],.036,mat.trikeBlue);
+  for(const s of [-1,1])rod(trike,'tricycle blue front fork',[s*.052,.53,-.25],[s*.052,.242,-.32],.020,mat.trikeBlue);
   rod(trike,'tricycle seat pedestal',[0,.35,.18],[0,.49,.18],.025,mat.steel);
   sphere(trike,'tricycle cream saddle',0,.51,.17,.137,.036,.14,mat.cream);
   rod(trike,'tricycle handlebar stem',[0,.52,-.24],[0,.73,-.20],.021,mat.steel);
@@ -167,7 +168,7 @@ export function buildGarageContents(THREE,site){
     rod(trike,'tricycle front pedal crank',[s*.05,.242,-.32],[s*.09,.242+s*.065,-.32],.011,mat.steel);
     box(trike,'tricycle black pedal',s*.137,.242+s*.065,-.32,.10,.025,.057,mat.black);
   }
-  box(trike,'tricycle rear standing plate',0,.215,.34,.53,.025,.20,mat.red);
+  box(trike,'tricycle blue rear standing plate',0,.215,.34,.53,.025,.20,mat.trikeBlue);
   for(let k=-3;k<=3;k++)box(trike,'tricycle tread plate rib',k*.067,.231,.34,.012,.008,.17,mat.cream);
 
   // The east-wall row is near the front, clear of the raised right door.
@@ -190,7 +191,7 @@ export function buildGarageContents(THREE,site){
   }
 
   const result=kit.finish();
-  result.group.userData.note='Garage belongings from Jared’s drawing. Exact designs, tool type, colors and finishes are interpretations.';
+  result.group.userData.note='Garage belongings from Jared’s drawing, with the tricycle blue as he remembers. Other designs, tool type, colors and finishes are interpretations.';
   return {...result,notes:[
     'Workbench, saw, tricycle, bicycles, broom, rake and mop follow the garage labels; vehicles remain outside.',
     'The saw is represented as a compact static table saw. Bicycle sizes and colors, bench hardware and small tools are inferred.',

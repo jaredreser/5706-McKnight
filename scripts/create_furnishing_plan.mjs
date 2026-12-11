@@ -180,9 +180,8 @@ windowHorizontal(courtX,rear,doors.familyWindow.width,1,3);
 const span=right-left;
 for(const [center,fraction,sections] of [[.135,.155,2],[.355,.175,3],[.80,.225,3]])windowHorizontal(left+span*center,front,span*fraction,-1,sections);
 windowHorizontal((h.westWing.x0+h.westWing.x1)/2,wz,1.20,1,2);
-windowHorizontal(h.eastRearWindowX,ez,1.95,1,2);
+for(const x of doors.masterRearWindows.centers)windowHorizontal(x,ez,doors.masterRearWindows.width,1,2);
 windowVertical(left,rear+(front-rear)*.31,.83,1);
-windowVertical(right,(h.eastWing.z0+h.main.z0)/2,1.18,-1);
 for(const x of h.porchPostXs||[left+.08,left+span*.22,left+span*.43,h.frontDoorX-.88,h.frontDoorX+.88,right-.08])add(`<circle cx="${n(X(x))}" cy="${n(Y(-.28))}" r="4.4" fill="${palette.wall}"/>`);
 
 // Room labels sit in clear zones and have a light halo. Dimensions are kept in

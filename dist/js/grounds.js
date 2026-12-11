@@ -346,32 +346,63 @@ export function buildGrounds(THREE, site, mats = {}) {
     postTransforms.forEach((m,i)=>posts.setMatrixAt(i,m));posts.name='fence-posts';posts.castShadow=true;posts.receiveShadow=true;group.add(posts);
   }
 
-  // Low early-1980s foundation shrubs leave the porch and windows exposed.
+  // The historical planting has an irregular leafy outline rather than the
+  // modern clipped hedge. Taller crowns retain the open walk to the porch.
   const doorX=house.frontDoorX ?? (main.x0+(main.x1-main.x0)*0.59);
   const plantingZ=main.z1+0.23;
   const bedMin=main.x0+0.55,bedMax=main.x1-0.55;
   const bedGap=0.8;
   if(doorX-bedGap>bedMin)rect(bedMin,doorX-bedGap,main.z1-0.12,main.z1+0.78,Y+0.007,soil,'west-foundation-bed');
   if(doorX+bedGap<bedMax)rect(doorX+bedGap,bedMax,main.z1-0.12,main.z1+0.78,Y+0.007,soil,'east-foundation-bed');
-  const shrubMatrices=[];
-  const maxShrubHeight=site.shrubs?.height??site.shrubHeight??0.46;
-  for(let x=bedMin+0.3;x<bedMax-0.15;x+=0.68) {
-    if(Math.abs(x-doorX)<bedGap+0.24)continue;
-    for(let j=0;j<5;j++) {
-      const diameter=0.28+random()*0.14;
-      const shrubY=Y+0.13+random()*0.11;
-      dummy.position.set(x+(random()-0.5)*0.3,Math.min(shrubY,Y+maxShrubHeight-diameter*0.5),plantingZ+(random()-0.5)*0.27);
-      dummy.rotation.set(random()*1.5,random()*Math.PI*2,random());
-      dummy.scale.set(diameter*1.1,diameter,diameter);
-      dummy.updateMatrix();shrubMatrices.push(dummy.matrix.clone());
+  const shrubMatrices=[],shrubLeaves=[],shrubStems=[];
+  const maxShrubHeight=site.shrubs?.height??site.shrubHeight??0.98;
+  const shrubWidth=site.shrubs?.width??0.98,shrubDepth=site.shrubs?.depth??0.86;
+  const shrubTransform=(collection,x,y,z,sx,sy,sz,rx=0,ry=0,rz=0)=>{
+    dummy.position.set(x,y,z);dummy.rotation.set(rx,ry,rz);dummy.scale.set(sx,sy,sz);dummy.updateMatrix();collection.push(dummy.matrix.clone());
+  };
+  for(let x=bedMin+0.43;x<bedMax-0.25;x+=0.81) {
+    if(Math.abs(x-doorX)<bedGap+shrubWidth*.47)continue;
+    const nearDoor=Math.abs(x-doorX)<2.0;
+    const h=maxShrubHeight*(nearDoor?.72+random()*.12:.82+random()*.18);
+    const w=shrubWidth*(.85+random()*.20),d=shrubDepth*(.88+random()*.13);
+    const cx=x+(random()-.5)*.12,cz=plantingZ+(random()-.5)*.14;
+    shrubTransform(shrubMatrices,cx,Y+h*.50,cz,w*.76,h*.69,d*.76,0,random()*Math.PI,0);
+    for(let j=0;j<12;j++){
+      const a=j*2.39996,ny=-.32+j*.113,nr=Math.sqrt(1-ny*ny);
+      const xx=cx+Math.cos(a)*nr*w*.29,yy=Y+h*(.58+ny*.25),zz=cz+Math.sin(a)*nr*d*.29;
+      shrubTransform(shrubMatrices,xx,yy,zz,w*(.27+random()*.08),h*(.24+random()*.07),d*(.27+random()*.08),0,a,0);
+    }
+    // Small leaves break up the crown silhouette without hundreds of meshes.
+    for(let j=0;j<50;j++){
+      const a=j*2.39996,ny=-.75+random()*1.65,nr=Math.sqrt(1-ny*ny);
+      const xx=cx+Math.cos(a)*nr*w*.45,yy=Y+h*(.55+ny*.34),zz=cz+Math.sin(a)*nr*d*.45;
+      const leafSize=.80+random()*.5;
+      shrubTransform(shrubLeaves,xx,Math.min(Y+h-.034,yy),zz,leafSize,leafSize,leafSize,(random()-.5)*1.8,a,(random()-.5)*1.2);
+    }
+    for(let j=0;j<4;j++){
+      const a=j*2.4,from=new THREE.Vector3(cx,Y+.01,cz),to=new THREE.Vector3(cx+Math.cos(a)*w*.19,Y+h*(.47+random()*.18),cz+Math.sin(a)*d*.19);
+      const direction=to.clone().sub(from);dummy.position.copy(from).add(to).multiplyScalar(.5);dummy.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),direction.clone().normalize());dummy.scale.set(.013,direction.length(),.013);dummy.updateMatrix();shrubStems.push(dummy.matrix.clone());
     }
   }
   if(shrubMatrices.length) {
-    const shrubGeometry=new THREE.IcosahedronGeometry(0.5,1);
+    const shrubGeometry=new THREE.IcosahedronGeometry(0.5,2);
+    const vertices=shrubGeometry.attributes.position;
+    for(let i=0;i<vertices.count;i++){
+      const x=vertices.getX(i),y=vertices.getY(i),z=vertices.getZ(i);
+      const roughness=.91+.09*Math.sin(x*23+y*19+z*31)*Math.cos(x*37-z*17);
+      vertices.setXYZ(i,x*roughness,y*roughness,z*roughness);
+    }
+    shrubGeometry.computeVertexNormals();
     const shrubs=new THREE.InstancedMesh(shrubGeometry,leafMat,shrubMatrices.length);
     const tint=new THREE.Color();
-    shrubMatrices.forEach((m,i)=>{shrubs.setMatrixAt(i,m);tint.setRGB(0.75+random()*0.25,0.82+random()*0.18,0.68+random()*0.25);shrubs.setColorAt(i,tint);});
+    shrubMatrices.forEach((m,i)=>{shrubs.setMatrixAt(i,m);tint.setRGB(.72+random()*.24,.80+random()*.18,.65+random()*.20);shrubs.setColorAt(i,tint);});
     shrubs.name='low-period-shrubs';shrubs.castShadow=true;shrubs.receiveShadow=true;group.add(shrubs);
+    const smallLeaf=new THREE.Shape();smallLeaf.moveTo(0,-.024);smallLeaf.bezierCurveTo(-.018,-.01,-.016,.014,0,.03);smallLeaf.bezierCurveTo(.016,.014,.018,-.01,0,-.024);
+    const foliageDetail=new THREE.InstancedMesh(new THREE.ShapeGeometry(smallLeaf,3),leafMat,shrubLeaves.length);
+    shrubLeaves.forEach((m,i)=>{foliageDetail.setMatrixAt(i,m);tint.setRGB(.78+random()*.25,.84+random()*.22,.68+random()*.19);foliageDetail.setColorAt(i,tint);});
+    foliageDetail.name='natural-period-shrub-leaves';foliageDetail.castShadow=true;foliageDetail.receiveShadow=true;group.add(foliageDetail);
+    const stems=new THREE.InstancedMesh(new THREE.CylinderGeometry(.50,1,1,6),bark,shrubStems.length);
+    shrubStems.forEach((m,i)=>stems.setMatrixAt(i,m));stems.name='foundation-shrub-woody-stems';stems.castShadow=true;group.add(stems);
   }
 
   // A small oak sapling replaces the modern mature tree. Its total height is
@@ -399,14 +430,14 @@ export function buildGrounds(THREE, site, mats = {}) {
     leafShape.bezierCurveTo(0.025,-0.022,0.009,-0.027,0,-0.037);
     const leafGeometry=new THREE.ShapeGeometry(leafShape,3);
     const leafTransforms=[];
-    for(let i=0;i<9;i++) {
+    for(let i=0;i<12;i++) {
       const angle=i*2.39996;
-      const h=0.31+i*0.038;
-      const reach=0.13+(i<5?0.045:0.005);
+      const h=0.27+i*0.035;
+      const reach=0.13+(i<7?0.045:0.005);
       const tip=[Math.cos(angle)*reach,h+0.08,Math.sin(angle)*reach];
       branch([0.01,h,0],tip,0.0054);
-      for(let j=0;j<5;j++) {
-        const t=0.42+j*0.12;
+      for(let j=0;j<6;j++) {
+        const t=0.35+j*0.12;
         dummy.position.set(tip[0]*t+(random()-0.5)*0.035,h+(tip[1]-h)*t+(random()-0.5)*0.04,tip[2]*t+(random()-0.5)*0.035);
         dummy.rotation.set((random()-0.5)*1.6,angle+(random()-0.5),Math.sin(j*2)*0.6);
         dummy.scale.setScalar(0.75+random()*0.4);dummy.updateMatrix();leafTransforms.push(dummy.matrix.clone());
@@ -416,14 +447,27 @@ export function buildGrounds(THREE, site, mats = {}) {
     stems.forEach((m,i)=>stemMesh.setMatrixAt(i,m));stemMesh.castShadow=true;saplingGroup.add(stemMesh);
     const leaves=new THREE.InstancedMesh(leafGeometry,leafMat,leafTransforms.length);
     const tint=new THREE.Color();leafTransforms.forEach((m,i)=>{leaves.setMatrixAt(i,m);tint.setRGB(0.82+random()*0.18,0.9+random()*0.1,0.75+random()*0.25);leaves.setColorAt(i,tint);});leaves.castShadow=true;saplingGroup.add(leaves);
-    // Instanced bounding boxes are needed before the size normalization.
+    // Keep instance bounds for rendering, but normalize using the actual
+    // transformed vertices. Rotated leaf bounding boxes overestimate the
+    // visible crown and would otherwise make the requested tree too small.
     stemMesh.computeBoundingBox();leaves.computeBoundingBox();
-    const bounds=new THREE.Box3().setFromObject(saplingGroup);
+    saplingGroup.updateMatrixWorld(true);
+    const bounds=new THREE.Box3(),instanceMatrix=new THREE.Matrix4(),vertexMatrix=new THREE.Matrix4(),vertex=new THREE.Vector3();
+    for(const mesh of [stemMesh,leaves]){
+      const position=mesh.geometry.attributes.position;
+      for(let i=0;i<mesh.count;i++){
+        mesh.getMatrixAt(i,instanceMatrix);vertexMatrix.multiplyMatrices(mesh.matrixWorld,instanceMatrix);
+        for(let j=0;j<position.count;j++)bounds.expandByPoint(vertex.fromBufferAttribute(position,j).applyMatrix4(vertexMatrix));
+      }
+    }
     const targetHeight=sapling.height??0.76;
     const factor=targetHeight/(bounds.max.y-bounds.min.y);
-    saplingGroup.scale.setScalar(factor);
+    const crownWidth=sapling.crownWidth??Math.max(bounds.max.x-bounds.min.x,bounds.max.z-bounds.min.z)*factor;
+    const crownScale=crownWidth/Math.max(bounds.max.x-bounds.min.x,bounds.max.z-bounds.min.z);
+    saplingGroup.scale.set(crownScale,factor,crownScale);
     saplingGroup.position.set(sapling.x,Y-bounds.min.y*factor,sapling.z);
     saplingGroup.userData.heightMetres=targetHeight;
+    saplingGroup.userData.crownWidthMetres=crownWidth;
     group.add(saplingGroup);
   }
 
@@ -454,7 +498,7 @@ export function buildGrounds(THREE, site, mats = {}) {
     const mesh=new THREE.Mesh(geometry,material);mesh.name='pavement-joints';mesh.receiveShadow=true;group.add(mesh);
   }
   group.userData.units='metres';
-  group.userData.periodPlanting={saplingHeight:site.sapling?.height??0.76,shrubHeight:maxShrubHeight,palm:false};
+  group.userData.periodPlanting={saplingHeight:site.sapling?.height??1.3716,saplingCrownWidth:site.sapling?.crownWidth??0.90,shrubHeight:maxShrubHeight,palm:false};
   group.userData.periodFence={rear:'Red-brown horizontal woven boards from IMG_9952.jpeg',sides:'Weathered vertical boards; full historical treatment not resolved',boundaryChanged:false};
   return {group,colliders};
 }

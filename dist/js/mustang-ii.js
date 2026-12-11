@@ -1,5 +1,5 @@
 import {carTools} from './vehicle-kit.js';
-import {makeMustangPonyParts,MUSTANG_PONY_REFERENCE} from './mustang-emblem.js';
+import {makeMustangPonyParts,MUSTANG_PONY_REFERENCE,MUSTANG_PONY_PROVENANCE} from './mustang-emblem.js';
 const FORD_BROCHURE='https://ponynsnake.com/wp-content/uploads/2023/07/access-1977_Ford_Mustang_II_brochure_AR_96_212010_5031.pdf';
 
 /* The family car remains the existing plain tan two-door hardtop. The sculpted
@@ -231,13 +231,12 @@ export function buildMustang(THREE,options={}){
   lettering('Mustang Ford nose letters','F O R D',0,.835,-2.108,.195,.035,Math.PI);
   c.cylinder('Mustang central rear fuel filler bezel',0,.711,2.137,.066,.024,m.chrome,'z',28);
   c.cylinder('Mustang rear fuel-cap inset',0,.711,2.152,.050,.009,m.black,'z',24);
-  // One authored, left-facing die-cast silhouette is reused at each mount.
+  // Ford's original vector silhouette is uniformly scaled for each mount.
   // Rotating the front badge outward preserves its leftward direction when
   // viewed from in front of the car; the rear impression stays unmirrored.
-  const ponyEtching=c.material('Mustang fine engraved chrome',0x58625e,.40,.72);
   function addPony(label,width,x,y,z,rotation=0,detail=true){
     for(const part of makeMustangPonyParts(THREE,{width,detail})){
-      const mesh=c.add(label+' '+part.name,part.geometry,part.tone==='etched'?ponyEtching:m.chrome);
+      const mesh=c.add(label+' '+part.name,part.geometry,m.chrome);
       mesh.position.set(x,y,z);mesh.rotation.y=rotation;
     }
   }
@@ -260,9 +259,10 @@ export function buildMustang(THREE,options={}){
   const model=c.finish(dimensions,[
     {url:FORD_BROCHURE,source:'Original Ford 1977 Mustang II brochure, exterior photographs and rear-cover dimensions',basis:'175.0 in length, 70.2 in body width, 96.2 in wheelbase and 50.3 in hardtop height. Nose, compact quarter glass, sculpted panels, lamps and mouldings interpreted from the original brochure.'},
     {note:`Tan ${hatch?'hatchback':'two-door hardtop coupe'} remains the family-car interpretation. Exact trim, body style and tan shade await family photographs. No Ghia vinyl roof, Cobra graphics or performance-package badges are inferred.`},
-    {url:MUSTANG_PONY_REFERENCE,source:'Ford Motor Company, American Icon: How Mustang Defines Freedom for an Entire Generation',basis:'Left-facing running-pony identity and original die-cast production-emblem photographs. The authored relief uses a long horse profile, swept mane, trailing tail, four separated hooves, shallow bevels and engraved facial/haunch detail. Existing badge positions are retained; exact family-car trim remains unconfirmed.'},
+    {url:MUSTANG_PONY_REFERENCE,source:'Ford Performance, 2025 Mustang Cup Brand Guidelines, Issue 1.0, December 3, 2024, page 6, Fig. 2 Pony / Flat POS',basis:'Original Ford vector curves and two enclosed leg cutouts extracted directly from the PDF, uniformly scaled to the existing badge sizes, and extruded with a chrome bevel. This is Ford\'s canonical pony mark, not an asserted exact 1977 casting.'},
     {note:'Recognition pass: filled hardtop sail panels, softly crowned roof and hood, tapered recessed grille, recessed round sealed-beam lamps, running-pony emblems, Mustang II lettering, separate rear lenses, wrapped bumper ends, side markers, mirrors and cabin trim. License plate is illustrative.'},
   ]);
+  model.group.userData.emblemProvenance=MUSTANG_PONY_PROVENANCE;
   model.group.userData.recognitionFeatures=['Mustang II recessed trapezoidal grille','running pony grille emblem','round sealed-beam headlights','compact coupe quarter windows and broad sail panels','short separate trunk','three-section tail lamps','Mustang II script badges','wrapped body-color front bumper'];
   return model;
 }

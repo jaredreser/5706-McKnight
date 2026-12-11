@@ -129,9 +129,9 @@ The road is pale concrete with joints, a rounded curb and gutter, and no invente
 
 Jared's recollections override the modern planting visible in the screenshots:
 
-- The mature front oak becomes a **0.762 m / 2.5 ft sapling**, located approximately x−5.65 m, z+4.75 m. Its actual modeled bounding box is normalized to that total height.
+- The modern mature front oak is reconstructed as a **1.3716 m / 4.5 ft young oak**, located approximately x−5.65 m, z+4.75 m. This incorporates Jared’s later request for two extra feet of height. Actual transformed stem and leaf vertices set the visible height and 0.90 m maximum crown width.
 - The palm/cycad is omitted.
-- Foundation shrubs are kept low, using a provisional height target of approximately 0.46 m.
+- Foundation shrubs now have irregular crowns, smaller leaves and visible stems, reaching approximately 0.92 m above the lawn, under a 0.98 m cap. This follows Jared’s later request for taller, more naturally shaped bushes; exact dimensions remain inferred.
 - Neighboring houses and full-block reconstruction are deferred. Interior rooms are now modeled in a separate sketch-based pass.
 
 ## Interior integration

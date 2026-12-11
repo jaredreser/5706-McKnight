@@ -48,8 +48,8 @@ for(const x of [h.main.x0+.42,-4.5,-1.1,h.frontDoorX-.88,h.frontDoorX+.88,h.main
 line(g.x0+.5,g.z1-.25,g.x1-.5,g.z1-.25,'#e9e6d5',4);
 for(let x=h.main.x0+.9;x<h.main.x1-.7;x+=.75){if(Math.abs(x-h.frontDoorX)<1)continue;add(`<ellipse cx="${X(x)}" cy="${Y(.29)}" rx="4.8" ry="3.3" fill="#688955"/>`);}
 add(`<circle cx="${X(site.sapling.x)}" cy="${Y(site.sapling.z)}" r="4" fill="#5a7e45"/><path d="M${X(site.sapling.x)+8} ${Y(site.sapling.z)}h33" stroke="#6d805d"/>`);
-text('Oak sapling',site.sapling.x+2.35,site.sapling.z-.18,12,'#34513a','start');
-text('2.5 ft high',site.sapling.x+2.35,site.sapling.z+.65,11,'#586c4d','start');
+text('Young oak',site.sapling.x+2.35,site.sapling.z-.18,12,'#34513a','start');
+text(`${(site.sapling.height/.3048).toFixed(1)} ft high`,site.sapling.x+2.35,site.sapling.z+.65,11,'#586c4d','start');
 text('BACKYARD',3.25,-23.4,13,'#5f7653');
 text('DETACHED',gx,gz-.8,11,'#f6f3e8');text('GARAGE',gx,gz+.15,13,'#f6f3e8');
 text('HOUSE',0,-4.3,15,'#f4f2e4');text('Covered porch',-.4,-.62,11,'#556b59');

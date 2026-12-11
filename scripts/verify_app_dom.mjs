@@ -92,7 +92,8 @@ globalThis.document={
 };
 globalThis.window=globalThis;window.events={};
 window.addEventListener=(type,fn)=>(window.events[type]??=[]).push(fn);
-globalThis.matchMedia=()=>({matches:true});
+const touchMode=process.argv.includes('--touch');
+globalThis.matchMedia=()=>({matches:!touchMode});
 globalThis.innerWidth=1280;globalThis.innerHeight=800;globalThis.devicePixelRatio=1;
 globalThis.location={href:'http://localhost/?view=walk'};
 globalThis.requestAnimationFrame=fn=>frameQueue.push(fn);
@@ -123,6 +124,10 @@ try{
   const spawn=()=>model.chooseView('walk',[1.35,8.8]);
 
   tick(2);const start=player();
+  assert.equal(document.querySelector('#boost'),undefined,'Removed speed button has no remaining DOM or event dependency');
+  assert.equal(document.querySelector('#hint').hidden,true,'Walking does not show the arrow-key tutorial');
+  assert.equal(document.querySelector('#joystick').hidden,!touchMode,'The plain movement pad remains available on touch screens only');
+  assert.equal(document.querySelector('#location-name').textContent,'House and yard','The larger location plaque updates from actual player position');
   const compassDirection=document.querySelector('#compass-direction'),compassBearing=document.querySelector('#compass-bearing');
   assert.equal(compassDirection.textContent,'N');assert.equal(compassBearing.textContent,'000°');
   key('ArrowRight');tick(10);key('ArrowRight',false);
@@ -155,17 +160,26 @@ try{
   model.chooseView('walk');tick(2);assert.equal(model.driving.active.vehicle.id,'mustang');assert.equal(document.body.dataset.mode,'drive');
   key('Space');key('Space',false);tick(2);assert.equal(model.driving.active,null,'Space exits the car');
 
-  // This reproduces the focus trap found during review, including its ARIA state.
-  spawn();const boost=document.querySelector('#boost');boost.focus();
-  key('Space');key('ArrowUp');tick(20);
-  near(8.8-model.player.z,normalDistance*2);assert.equal(boost.getAttribute('aria-pressed'),'true');
-  key('ArrowUp',false);key('Space',false);assert.equal(document.activeElement,model.renderer.domElement,'Boost release restores game focus');
+  // Removing the speed button must leave the keyboard boost shortcuts usable.
+  spawn();key('ShiftLeft');key('ArrowUp');tick(20);
+  near(8.8-model.player.z,normalDistance*2);
+  key('ArrowUp',false);key('ShiftLeft',false);
   const afterBoost=player();key('ArrowUp');tick(20);key('ArrowUp',false);near(afterBoost.z-model.player.z,normalDistance);
 
   spawn();const joystick=document.querySelector('#joystick'),rect=joystick.getBoundingClientRect();
   joystick.fire('pointerdown',{pointerId:7,clientX:rect.left+rect.width/2,clientY:rect.top+10});tick(20);
   near(8.8-model.player.z,normalDistance);joystick.fire('pointercancel',{pointerId:7});
   const cancelled=player();tick(20);near(cancelled.z,model.player.z);
+
+  // The same quick forward tap, release, then hold gesture supplies touch boost
+  // now that the separate 2x button and arrow overlay have been removed.
+  spawn();
+  const touchForward={clientX:rect.left+rect.width/2,clientY:rect.top+10};
+  joystick.fire('pointerdown',{pointerId:8,...touchForward});tick(3);
+  joystick.fire('pointerup',{pointerId:8});tick(4);const beforeTouchBoost=player();
+  joystick.fire('pointerdown',{pointerId:9,...touchForward});tick(20);
+  near(beforeTouchBoost.z-model.player.z,normalDistance*2);
+  joystick.fire('pointerup',{pointerId:9});const stoppedTouchBoost=player();tick(8);near(model.player.z,stoppedTouchBoost.z);
 
   // Explicit room navigation must leave the paused car parked, then move the
   // visitor on foot. It is different from returning to Walk to resume driving.
@@ -220,12 +234,16 @@ try{
   }
   assert(reachablePrompts.includes('family-tv-power')&&reachablePrompts.includes('office-computer-power'));
   model.chooseView('walk',[-1.58,-12.15]);assert.equal(document.querySelector('#interact').disabled,true,'Cannot operate the TV through the rear window');
+  const hammock=model.backyard.items.find(item=>item.id==='backyard-hammock');
+  model.chooseView('walk',[hammock.x,hammock.z+1.10]);key('ArrowUp');tick(80);key('ArrowUp',false);
+  assert(model.player.z<hammock.z-1.05,'The real walking controller can cross the visible hammock without stopping');
   model.chooseView('front');tick(2);assert.equal(compassBearing.textContent,'000°','Front viewpoint looks north toward the house');
+  assert.equal(document.querySelector('#hint').hidden,false,'Orbit controls still have their useful drag and zoom hint');
   model.chooseView('yard');tick(2);assert.equal(compassDirection.textContent,'S');
   assert(parseInt(compassBearing.textContent)>135&&parseInt(compassBearing.textContent)<225,'Backyard viewpoint looks south toward the house');
   assert(document.querySelector('#compass').getAttribute('aria-label').includes('south'),'Compass direction is accessible');
 
-  console.log(JSON.stringify({passed:true,scope:'Actual app event/state integration with mocked DOM and renderer, not a WebGL or browser-layout test',checks:['startup','turn rather than strafe','forward heading','tap then hold 2x','Space enter and safe exit','no repeated Space activation','car acceleration and right steering','pause/resume across views','keyboard boost focus and ARIA','touch cancellation','room navigation releases paused car','bedroom wall cutaway visibility and walking restoration','reachable TV and computer Space prompts','window blocks interaction','Galleria compass across walking, driving, plans and orbit views'],reachablePrompts},null,2));
+  console.log(JSON.stringify({passed:true,pointer:touchMode?'coarse':'fine',scope:'Actual app event/state integration with mocked DOM and renderer, not a WebGL or browser-layout test',checks:['startup with simplified HUD and live location title','turn rather than strafe','forward heading','tap then hold 2x','Space enter and safe exit','no repeated Space activation','car acceleration and right steering','pause/resume across views','Shift speed shortcut without a speed button','touch cancellation','touch tap then hold speed and release','room navigation releases paused car','bedroom wall cutaway visibility and walking restoration','reachable TV and computer Space prompts','window blocks interaction','walk through the hammock','Galleria compass across walking, driving, plans and orbit views'],reachablePrompts},null,2));
 }finally{
   await fs.rm(temp,{recursive:true,force:true});
 }

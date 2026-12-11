@@ -14,7 +14,7 @@ Ordinary house Cutaway mode continues to leave the garage roof visible. `house.g
 
 | Label in the drawing | Modeled object and position |
 | --- | --- |
-| Tricycle | Small red-and-cream tricycle in the rear-west corner, facing the open doors |
+| Tricycle | Small blue-and-cream tricycle in the rear-west corner, facing the open doors. Blue follows Jared's specific correction. |
 | Saw | Compact table saw at the rear, beside the workbench |
 | Workbench | Wooden bench with a lower shelf and pegboard along the rear/east area |
 | Bikes | Blue adult-sized bicycle and smaller green bicycle stored lengthwise against the east wall |
@@ -22,11 +22,11 @@ Ordinary house Cutaway mode continues to leave the garage roof visible. `house.g
 | Rake | Long-handled garden rake with metal teeth on the same rack |
 | Mop | Cotton-strand mop alongside the broom and rake |
 
-The bench also contains a closed toolbox, a vise, a hammer, hanging tools, and a small stack of wood. The exact furniture construction, bicycle designs and colors, saw type, and accessory assortment are authored interpretations. No extra vehicles have been placed in the garage.
+The bench also contains a closed toolbox, a vise, a hammer, hanging tools, and a small stack of wood. The tricycle's frame, forks and rear standing plate now use a separate blue enamel material; the toolbox and table saw retain their red paint. The tricycle's cream fittings and wheel proportions, furniture construction, bicycle designs and colors, saw type, and accessory assortment are authored interpretations. No extra vehicles have been placed in the garage.
 
 ![Garage contents with the roof and ceiling hidden for inspection](../dist/previews/garage-cutaway.webp)
 
-This inspection preview records the open-garage pass before the historical exterior-finish update. Its interior arrangement remains current; the later photo pass refines the cream siding, roof color and trim. The roof and ceiling are hidden only for this inspection view, and offline lighting approximates the interactive scene.
+This inspection preview records the open-garage pass before the historical exterior-finish update and the blue tricycle correction. Its interior arrangement remains current; later passes refine the cream siding, roof color, trim and tricycle paint. The roof and ceiling are hidden only for this inspection view, and offline lighting approximates the interactive scene.
 
 ## Access and implementation
 

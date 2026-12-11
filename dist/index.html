@@ -38,7 +38,11 @@
     <div class="room-actions"><button id="enter-room">Walk inside</button><a href="./previews/furnished-plan.svg" target="_blank" rel="noopener">Room drawing</a></div>
     <div class="room-display"><label><input id="show-furnishings" type="checkbox" checked> Furnishings</label><label><input id="show-room-names" type="checkbox"> Room names</label></div>
   </aside>
-  <div id="walk-location" class="walk-location" hidden>House and yard</div>
+  <aside id="walk-location" class="walk-location" hidden aria-label="Current location">
+    <span class="location-eyebrow" id="location-eyebrow">Coming home</span>
+    <strong id="location-name">House and yard</strong>
+    <span class="location-detail" id="location-detail" hidden></span>
+  </aside>
 
   <aside id="measure-panel" class="measure-panel" hidden>
     <div class="panel-head"><h2>The lay of the land</h2><button id="close-measures" aria-label="Close dimensions">×</button></div>
@@ -50,10 +54,9 @@
   <div class="compass" id="compass" role="img" aria-label="Facing north, 0 degrees clockwise from north"><span class="compass-caption" aria-hidden="true">Facing</span><b id="compass-direction" aria-hidden="true">N</b><span id="compass-bearing" aria-hidden="true">000°</span></div>
   <div class="hint" id="hint"><span class="hint-dot"></span><span id="hint-text">Drag to orbit <b>·</b> Scroll to zoom</span></div>
   <div class="scale-bar" id="scale-bar"><span>5 m</span><div></div></div>
-  <div id="joystick" aria-label="Move forward and back; turn left and right" hidden><span class="joystick-up" aria-hidden="true">↑</span><span class="joystick-turn" aria-hidden="true"><span>↶</span><span>↷</span></span><div id="joystick-knob"></div></div>
+  <div id="joystick" aria-label="Move forward and back; turn left and right. Tap forward, then hold forward for double speed." hidden><div id="joystick-knob"></div></div>
   <aside id="play-controls" class="play-controls" aria-label="Walk and drive actions" hidden>
     <button id="interact" class="interact-button" disabled><span class="control-key">SPACE</span><span id="interact-label">Interact</span></button>
-    <button id="boost" class="boost-button" aria-label="Hold for double speed" aria-pressed="false"><strong>2×</strong><span>Hold to speed up</span></button>
   </aside>
   <div id="interaction-message" class="interaction-message" role="status" hidden></div>
   <div id="walk-reticle" hidden aria-hidden="true"></div>

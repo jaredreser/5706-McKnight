@@ -30,12 +30,13 @@ export const site = {
     wallY: 0.43, wallHeight: 2.47, eaveY: 2.98, ridgeY: 4.86,
     ridgeZ: (810 - 964) / 22.3,
     porchDepth: 1.6, frontDoorX: 1.35, wallInset: 0.34,
-    // Concealed rear glazing is inferred; keep it wholly within the master.
-    eastRearWindowX: 5.83,
     exteriorOpenings: {
       frontDoor: {width:1.38,height:2.12},
       // Jared confirmed the family room had a large window here, not a door.
       familyWindow: {width:2.60,height:1.40,sillAboveFloor:.65},
+      // Jared confirmed two master windows on the north/backyard wall.
+      // Their exact spacing and dimensions are estimates within that room.
+      masterRearWindows: {centers:[4.85,6.85],width:1.12,height:1.26,sillAboveFloor:.725},
       // Outside access is confirmed; the driveway-facing wall is provisional.
       utilityDoor: {z:-13.35,width:.90,height:2.04,landingDepth:.50,stepDepth:.32},
     },
@@ -56,8 +57,8 @@ export const site = {
     width: 1.02,
     points: [[1.35, -0.75], [1.35, 0.55], [0.95, 2.2], [0.1, 4.2], [0.15, 6.4], [0.8, 8.2], [0.8, 10.31], [0.8, 12.65]],
   },
-  sapling: { x: -5.65, z: 4.75, height: 0.762 },
-  shrubs: { height: 0.46 },
+  sapling: { x: -5.65, z: 4.75, height: 1.3716, crownWidth: 0.90 },
+  shrubs: { height: 0.98, width: 0.98, depth: 0.86 },
   bounds: { x0: -49, x1: 49, z0: -34, z1: 29 },
 };
 

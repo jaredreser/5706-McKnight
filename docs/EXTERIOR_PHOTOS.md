@@ -18,10 +18,15 @@ The photographs are aged color prints, with differing light and noticeable warm 
 ## Modeled building changes
 
 - The house brick has a warmer red/orange palette, lightly varied faces, pale mortar and small surface marks. The procedural repeat covers 0.92 by 0.90 m, representing four 230 mm brick modules and twelve 75 mm courses. These are practical scale estimates. The courses now use a shared world origin across piers, window heads and lower wall sections.
-- House and garage roofs use warm brown shingles with staggered joints, subtle grain, and darker irregular lower edges. The estimated exposure is 130 mm. Roof surfaces, valleys, ridges and eave outlines have not moved.
+- House and garage roofs use dark brown shingles with staggered joints, subtle grain, and darker irregular lower edges. Jared's follow-up correction darkens the earlier tan-brown palette. The estimated exposure is 130 mm. Roof surfaces, valleys, ridges and eave outlines have not moved.
 - Garage siding uses broad 250 mm cream courses with fine vertical grain. Small modeled lower edges give the laps a shadow, and corner boards finish the wall ends.
-- Rear windows retain their existing aperture positions and sizes. Their frames are thinner, muted metal in color, with horizontal bars, small sash latches, a light lower insect-screen layer, and shallow concrete-colored sills. The approved front windows retain their existing frame geometry.
+- Rear windows use thin muted metal frames, horizontal bars, small sash latches, a light lower insect-screen layer, and shallow concrete-colored sills. Jared confirmed that the master bedroom has two separate windows on the north wall facing the backyard. Both now have real openings through that same wall, and the previously inferred east-facing opening is closed. The existing master room and closet boundaries remain fixed. The approved front windows and the family-room window retain their existing geometry.
 - Cream gutters and soffits follow the rear eaves and garage perimeter. Curved downspout offsets connect to the rear walls, and a small globe fitting sits beside the family-room window. The exact downspout and lamp positions are inferred from the photographed relationships.
+- The two concave courtyard wall joints are finished in warm-white plaster. Previously, the perpendicular wall strips stopped at the outer corner and exposed a 200 mm brick end inside the entrance-hall sightline. The corrected joints meet the existing finished interior wall planes while preserving the exterior brick faces and measured outline.
+
+## Master-window correction
+
+The two north-facing master windows are confirmed by Jared's recollection. Each modeled aperture is provisionally 1.12 m wide and 1.26 m high, with a sill 0.725 m above the interior floor. Their centers are at X = 4.85 m and 6.85 m on the existing north wall, Z = -16.073 m. Both openings lie within the master bedroom, to the east of the closet partition. Their size and spacing are estimates, while their count and shared north-facing orientation are confirmed. The thin metal construction follows the historical backyard photographs. The plan drawings import the same opening configuration as the interactive geometry.
 
 The open garage bays, stored garage belongings, house doors, room connections, calibrated site dimensions, and car placements are preserved. Roof and ceiling details remain in their existing visibility groups for cutaway views.
 

@@ -75,6 +75,18 @@
 <line x1="483.051" y1="493.083" x2="483.051" y2="504.683" stroke="#6b9287" stroke-width="1.2" />
 <line x1="533.317" y1="493.083" x2="533.317" y2="504.683" stroke="#6b9287" stroke-width="1.2" />
 <line x1="583.584" y1="493.083" x2="583.584" y2="504.683" stroke="#6b9287" stroke-width="1.2" />
+<rect x="803.82" y="227.502" width="64.96" height="12.18" fill="#e1eeea" stroke="none" stroke-width="0"/>
+<line x1="803.82" y1="231.272" x2="868.78" y2="231.272" stroke="#6b9287" stroke-width="1.4" />
+<line x1="803.82" y1="235.912" x2="868.78" y2="235.912" stroke="#6b9287" stroke-width="1.4" />
+<line x1="803.82" y1="227.792" x2="803.82" y2="239.392" stroke="#6b9287" stroke-width="1.2" />
+<line x1="836.3" y1="227.792" x2="836.3" y2="239.392" stroke="#6b9287" stroke-width="1.2" />
+<line x1="868.78" y1="227.792" x2="868.78" y2="239.392" stroke="#6b9287" stroke-width="1.2" />
+<rect x="919.82" y="227.502" width="64.96" height="12.18" fill="#e1eeea" stroke="none" stroke-width="0"/>
+<line x1="919.82" y1="231.272" x2="984.78" y2="231.272" stroke="#6b9287" stroke-width="1.4" />
+<line x1="919.82" y1="235.912" x2="984.78" y2="235.912" stroke="#6b9287" stroke-width="1.4" />
+<line x1="919.82" y1="227.792" x2="919.82" y2="239.392" stroke="#6b9287" stroke-width="1.2" />
+<line x1="952.3" y1="227.792" x2="952.3" y2="239.392" stroke="#6b9287" stroke-width="1.2" />
+<line x1="984.78" y1="227.792" x2="984.78" y2="239.392" stroke="#6b9287" stroke-width="1.2" />
 <circle cx="100.795" cy="1143.76" r="4.8" fill="#3f5d4b"/>
 <circle cx="294" cy="1143.76" r="4.8" fill="#3f5d4b"/>
 <circle cx="491.2" cy="1143.76" r="4.8" fill="#3f5d4b"/>
@@ -145,7 +157,7 @@
 <text x="555" y="1194" font-size="13" fill="#677765" text-anchor="middle" letter-spacing="1.4">FRONT YARD / McKNIGHT STREET</text>
 <path d="M64 1223H1086" stroke="#c7cebb"/>
 <text x="64" y="1258" font-size="22" fill="#264b3a" text-anchor="start" font-family="Georgia,serif">How to read this plan</text>
-<text x="64" y="1285" font-size="14" fill="#677765" text-anchor="start" >Wall gaps show clear doorways. Blue lines mark the family window. Door swings are not yet confirmed.</text>
+<text x="64" y="1285" font-size="14" fill="#677765" text-anchor="start" >Wall gaps show clear doorways. Blue lines mark the family and master windows. Door swings are not yet confirmed.</text>
 <text x="64" y="1307" font-size="14" fill="#677765" text-anchor="start" >Interior proportions are estimates fitted inside the fixed exterior. Dimensions describe room zones.</text>
 <text x="64" y="1329" font-size="14" fill="#677765" text-anchor="start" >Room geometry only. See the furnished plan for fixtures and furniture in the same coordinates.</text>
 <rect x="64" y="1363" width="17" height="17" fill="#e5ead9" stroke="#acb8a1"/>

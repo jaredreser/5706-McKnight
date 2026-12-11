@@ -139,25 +139,29 @@ check('garage is an independent northwest structure with an open approach',()=>{
   assert.ok(heightAt(gx,(g.z1+h.westWing.z0)/2)<1,'Garage and house were accidentally connected');
 });
 
-check('sapling actual total height is 0.762 m and period foliage remains low',()=>{
+check('young oak is two feet taller and fuller period shrubs preserve the porch view',()=>{
   const tree=grounds.group.getObjectByName('front-oak-sapling');assert.ok(tree,'Missing oak sapling');
-  const b=bounds(tree);close(b.max.y-b.min.y,0.762,0.00001,'actual oak bounding-box height');
-  close(b.min.y,site.yardHeight,0.00001,'sapling ground contact');
+  const expectedHeight=.762+2*.3048;
+  const b=bounds(tree);close(b.max.y-b.min.y,expectedHeight,0.04,'conservative oak bounding-box height');
+  close(b.min.y,site.yardHeight,0.001,'conservative sapling ground bound');
   const visibleTree=vertexBounds(tree);
-  close(visibleTree.max.y-visibleTree.min.y,0.762,0.005,'visible oak vertex height');
+  close(visibleTree.min.y,site.yardHeight,0.00001,'visible sapling ground contact');
+  close(visibleTree.max.y-visibleTree.min.y,expectedHeight,0.005,'visible oak vertex height');
   const names=[];let foliageCount=0;
   grounds.group.traverse(o=>{
     names.push(o.name);
     if(o.isMesh && o.material.userData.role==='leaf'){
       foliageCount++;
       const bb=vertexBounds(o);
-      assert.ok(bb.max.y<=site.yardHeight+0.78,'A mature canopy has been added to the period planting');
+      assert.ok(bb.max.y<=site.yardHeight+expectedHeight+.02,'A mature canopy has been added to the period planting');
     }
   });
   assert.ok(foliageCount>=2,'Expected oak leaves and foundation shrubs');
   assert.ok(!names.some(n=>/palm|cycad|mature.?tree/i.test(n)),'Unexpected modern planting');
   const shrubs=grounds.group.getObjectByName('low-period-shrubs');assert.ok(shrubs,'Missing low shrubs');
-  assert.ok(vertexBounds(shrubs).max.y<=site.yardHeight+0.51,'Shrubs block the period facade');
+  const shrubBounds=vertexBounds(shrubs);
+  assert.ok(shrubBounds.max.y>site.yardHeight+.72,'Front shrubs still have their old tiny dimensions');
+  assert.ok(shrubBounds.max.y<=site.yardHeight+1.02,'Shrubs should remain below the historical window view');
 });
 
 check('both raised garage doors admit a walking route to the remembered belongings',()=>{
@@ -314,6 +318,45 @@ check('family room has a window barrier and outside access is through utility',(
   close(surfaceHeight(door.x-.25,door.z),floorPlan.floorY,1e-6,'utility landing height');
 });
 
+check('two master-bedroom openings face north and the former east window is a solid wall',()=>{
+  const windows=house.group.userData.masterRearWindows;
+  const master=floorPlan.rooms.find(room=>room.id==='master');
+  assert.equal(windows.length,2);
+  const sample=(origin,direction)=>new THREE.Raycaster(new THREE.Vector3(...origin),new THREE.Vector3(...direction),0,1.2)
+    .intersectObject(house.group,true).filter(hit=>hit.object.isMesh)[0];
+  for(const aperture of windows){
+    assert.deepEqual(aperture.normal,[0,0,-1]);
+    assert(pointInPolygon(aperture.x,aperture.z+.40,master.polygon),'North aperture opens into the master bedroom');
+    for(const side of [-1,1]){
+      const hit=sample([aperture.x+.18,2.18,aperture.z+side*.8],[0,0,-side]);
+      assert(hit&&hit.object.material.userData.role==='glass','Both sides of the real north opening must reach glazing');
+    }
+  }
+  const right=site.house.main.x1-site.house.wallInset;
+  const oldEastZ=(site.house.eastWing.z0+site.house.main.z0)/2;
+  const oldEastHit=sample([right+.8,2.18,oldEastZ],[-1,0,0]);
+  assert.equal(oldEastHit?.object.material.userData.role,'brick','Old east-facing window is closed with exterior brick');
+  const pierHit=sample([(windows[0].x+windows[1].x)/2,2.18,windows[0].z-.8],[0,0,1]);
+  assert.equal(pierHit?.object.material.userData.role,'brick','The two north windows retain a solid pier between them');
+});
+
+check('front-door sightline reaches a white interior corner while courtyard faces remain brick',()=>{
+  const origin=new THREE.Vector3(1.35,1.90,-2.20);
+  const opaque=hit=>hit.object.isMesh&&!hit.object.material.transparent;
+  for(const x of [1.7053,1.7653,1.8253]){
+    const target=new THREE.Vector3(x,1.90,-11.4986);
+    const sightline=new THREE.Raycaster(origin,target.sub(origin).normalize());
+    const hits=[...sightline.intersectObject(house.group,true),...sightline.intersectObject(interior.group,true)]
+      .filter(opaque).sort((a,b)=>a.distance-b.distance);
+    assert.equal(hits[0]?.object.material.name,'Warm white interior exterior-wall finish','Exposed brick cap remains visible from entrance');
+  }
+  for(const [position,direction] of [[[1.30,1.9,-12.20],[0,0,1]],[[.9,1.9,-12.4],[1,0,0]]]){
+    const outer=new THREE.Raycaster(new THREE.Vector3(...position),new THREE.Vector3(...direction),0,1.2);
+    const outside=outer.intersectObject(house.group,true).filter(opaque)[0];
+    assert.equal(outside?.object.material.userData.role,'brick','Courtyard exterior must keep its brick finish');
+  }
+});
+
 check('parked vehicles fit their real-world scale and remain outside the house',()=>{
   assert.equal(vehicles.instances.length,3,'Expected Mustang, Volvo, and Jeep');
   for(const car of vehicles.instances){
@@ -437,6 +480,11 @@ check('photographed pool and hammock fit their real ground and wall attachments'
   assert.ok(a[2]>site.garage.z0+site.garage.wallInset&&a[2]<site.garage.z1-site.garage.wallInset,'Hammock anchor must lie along the garage wall');
   assert.ok(backyard.colliders.some(c=>/trunk/.test(c.name)&&b[0]>=c.minX&&b[0]<=c.maxX&&b[2]>=c.minZ&&b[2]<=c.maxZ),'Far hammock attachment must reach a real tree trunk');
   assert.ok(!backyard.colliders.some(c=>c.itemId===hammock.id&&/post/i.test(c.name)),'Obsolete hammock post collision remains');
+  assert.ok(!backyard.colliders.some(c=>c.itemId===hammock.id),'The hammock must be walk-through, including its bed');
+  for(let d=-.9;d<=.9;d+=.10){
+    const x=hammock.x+Math.sin(hammock.yaw)*d,z=hammock.z+Math.cos(hammock.yaw)*d;
+    assert.equal(blockers(x,z).length,0,'A solid collider still prevents walking across the middle of the hammock');
+  }
 });
 
 check('photo-based bicycle, horse and carriage stand on the ground clear of cars and building walls',()=>{

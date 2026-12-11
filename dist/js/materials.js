@@ -24,24 +24,24 @@ export function makeMaterials(THREE, renderer) {
         c.fillStyle='rgba(228,210,179,.20)';c.fillRect(xx+joint/2,yy+joint/2,w-joint,1.4);
       }
     } else if(kind==='roof') {
-      // Warm brown roof in the family photographs. Shade variation and small
-      // ragged lower edges reproduce the shingle texture without a yellow
-      // photographic cast or additional roof geometry.
-      c.fillStyle='#795b46';c.fillRect(0,0,size,size);
+      // Jared remembers a darker brown roof than the first photo-based pass.
+      // Preserve the shingle scale and irregular lower edges while reducing
+      // the light tan values introduced by sun and the aged prints' warm cast.
+      c.fillStyle='#4d382b';c.fillRect(0,0,size,size);
       const rows=8,cols=4,h=size/rows,w=size/cols;
-      const palette=['#987256','#a07a5b','#8f6a50','#aa825f','#967156','#a37d5c','#89664e'];
+      const palette=['#6d503c','#77583f','#654934','#7c5c42','#6c503b','#73563d','#604731'];
       for(let row=0;row<rows;row++)for(let col=-1;col<cols;col++) {
         const x=col*w+(row%2)*w/2,y=row*h;
         c.fillStyle=palette[(row*5+((col+cols)%cols)*3+Math.floor(row/2))%palette.length];c.fillRect(x,y,w,h-2);
         for(let k=0;k<85;k++){
-          c.fillStyle=r()>.45?'rgba(218,187,144,.13)':'rgba(63,39,28,.15)';
+          c.fillStyle=r()>.45?'rgba(177,145,111,.13)':'rgba(37,26,20,.20)';
           const sx=x+r()*w,sy=y+r()*h;
           c.fillRect(sx,sy,.6+r()*1.5,3+r()*20);
         }
-        c.fillStyle='rgba(58,40,29,.48)';c.fillRect(x,y+h-4,w,4);
+        c.fillStyle='rgba(31,23,18,.48)';c.fillRect(x,y+h-4,w,4);
         for(let k=0;k<12;k++)c.fillRect(x+r()*w,y+h-5-r()*4,5+r()*14,5);
-        c.fillStyle='rgba(65,43,30,.32)';c.fillRect(x,y+h*.48,2.1,h*.52);
-        c.fillStyle='rgba(226,202,165,.16)';c.fillRect(x,y,w,1.4);
+        c.fillStyle='rgba(40,28,20,.32)';c.fillRect(x,y+h*.48,2.1,h*.52);
+        c.fillStyle='rgba(184,156,119,.16)';c.fillRect(x,y,w,1.4);
       }
     } else if(kind==='siding') {
       // The garage close-up shows broad cream overlapping courses with a
