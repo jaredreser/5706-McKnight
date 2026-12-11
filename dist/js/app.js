@@ -19,6 +19,7 @@ import {tvPhotoSlides} from './tv-photo-catalog.js';
 import {createDrivingController} from './driving.js';
 import {createGameInput} from './game-input.js';
 import {createCompass} from './compass.js';
+import {walkView,walkingFov} from './walk-view.js';
 
 const $=s=>document.querySelector(s);
 const compass=createCompass({element:$('#compass'),direction:$('#compass-direction'),bearing:$('#compass-bearing')});
@@ -47,7 +48,7 @@ renderer.domElement.setAttribute('aria-label','3D view. In Walk, use Up or W to 
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0xc6c6c6);
 scene.fog=new THREE.Fog(0xc6c6c6,135,340);
-const perspective=new THREE.PerspectiveCamera(47,innerWidth/innerHeight,.08,500);
+const perspective=new THREE.PerspectiveCamera(walkView.orbitFov,innerWidth/innerHeight,.08,500);
 const ortho=new THREE.OrthographicCamera(-30,30,30,-30,.1,250);
 let camera=perspective;
 scene.add(new THREE.HemisphereLight(0xe3eff3,0x7a8055,1.8));
@@ -84,8 +85,8 @@ const backyard=buildBackyardMemories(THREE,site);
 const photoProps=buildPhotoProps(THREE,site);
 scene.add(grounds.group,neighborhood.group,house.group,interior.group,vehicles.group,furnishings.group,backyard.group,photoProps.group);
 // Preserve the original live screen materials and keep our house fully colored.
-// Grass and road surfaces carry explicit keepColor tags. Other meshes
-// use their actual world position, including cars driven across the boundary.
+// Grass, roads, the family vehicles and the yellow zip-wire grip carry explicit
+// keepColor tags. The surrounding neighborhood still uses grayscale treatment.
 const propertyColor=applyPropertyColor(THREE,scene,site.lot,{keepColorObjects:[house.group,interior.group,furnishings.group]});
 const colliders=[...house.colliders,...grounds.colliders,...neighborhood.colliders,...interior.colliders,...vehicles.colliders,...furnishings.colliders,...backyard.colliders,...photoProps.colliders];
 const driving=createDrivingController({THREE,site,vehicles,colliders,surfaceHeight});
@@ -118,15 +119,20 @@ function updateMeasures(year){
 }
 
 let view='aerial',yaw=.40,pitch=.63,distance=55,target=new THREE.Vector3(-1,0,-8),panTarget=target.clone();
-let walkYaw=0,walkPitch=0,walkPos=new THREE.Vector3(1.35,1.78,8.8);
+let walkYaw=0,walkPitch=0,walkPos=new THREE.Vector3(1.35,surfaceHeight(1.35,8.8)+walkView.eyeHeight,8.8);
 let selectedRoom=null,showRoomNames=false,hasWalked=false;
 const keys=input.keys;const touches=new Map();let drag=null,pinchDistance=0;
 function orbitCamera(){const horizontal=distance*Math.cos(pitch);perspective.position.set(target.x+Math.sin(yaw)*horizontal,target.y+distance*Math.sin(pitch),target.z+Math.cos(yaw)*horizontal);perspective.lookAt(target);}
 const isPlan=()=>view==='plan'||view==='rooms';
 function resizePlan(){const aspect=innerWidth/innerHeight;const halfHeight=view==='rooms'?Math.max(10.8,9.4/aspect):Math.max(27,15/aspect);ortho.left=-halfHeight*aspect;ortho.right=halfHeight*aspect;ortho.top=halfHeight;ortho.bottom=-halfHeight;ortho.updateProjectionMatrix();}
+function updatePerspectiveLens(force=false){
+  const fov=view==='walk'&&!driving.active?walkingFov(perspective.aspect):walkView.orbitFov;
+  if(force||Math.abs(perspective.fov-fov)>1e-8){perspective.fov=fov;perspective.updateProjectionMatrix();}
+}
 function chooseView(next,spawn=null){
   resetControls();driving.pause();view=next;
   if(spawn)driving.release();
+  updatePerspectiveLens();
   document.body.dataset.mode=next==='walk'?(driving.active?'drive':'walk'):next;
   for(const btn of document.querySelectorAll('[data-view]')){const active=btn.dataset.view===next;btn.classList.toggle('selected',active);btn.setAttribute('aria-pressed',active);}
   const cutaway=next==='rooms'||next==='cutaway';
@@ -145,7 +151,7 @@ function chooseView(next,spawn=null){
   } else {
     camera=perspective;perspective.up.set(0,1,0);
     if(next==='walk'){
-      if(spawn||!hasWalked){const [x,z]=spawn||[1.35,8.8];walkPos.set(x,surfaceHeight(x,z)+1.63,z);walkYaw=0;walkPitch=0;}
+      if(spawn||!hasWalked){const [x,z]=spawn||[1.35,8.8];walkPos.set(x,surfaceHeight(x,z)+walkView.eyeHeight,z);walkYaw=0;walkPitch=0;}
       hasWalked=true;updatePlayHUD();
     }
     else if(next==='front'){target.set(0,1.85,-1.3);yaw=0;pitch=.015;distance=25.5;orbitCamera();}
@@ -272,7 +278,7 @@ function interact(){
   if(choice.kind==='exit'){
     const point=driving.exit();
     if(!point){driving.stop();notifyPlayer('Move to a clear spot to get out.');return;}
-    walkPos.set(point.x,surfaceHeight(point.x,point.z)+1.63,point.z);walkYaw=point.yaw;walkPitch=0;
+    walkPos.set(point.x,surfaceHeight(point.x,point.z)+walkView.eyeHeight,point.z);walkYaw=point.yaw;walkPitch=0;
     resetControls();
   }else if(choice.kind==='car'){
     if(driving.enter(choice.car,walkPos)){resetControls();notifyPlayer('Up to drive · Left / right to steer · Down to brake');}
@@ -284,6 +290,7 @@ function interact(){
 }
 function updatePlayHUD(){
   if(view!=='walk')return;
+  updatePerspectiveLens();
   const active=driving.active,command=input.sample(),choice=interactionTarget();
   document.body.dataset.mode=active?'drive':'walk';
   $('#interact').disabled=!choice;$('#interact-label').textContent=choice?.label||'Interact';
@@ -308,7 +315,7 @@ function moveWalk(strafe,forward){
     if(!blocked(walkPos.x,walkPos.z+dz/steps))walkPos.z+=dz/steps;
   }
 }
-window.addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);perspective.aspect=innerWidth/innerHeight;perspective.updateProjectionMatrix();resizePlan();});
+window.addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);perspective.aspect=innerWidth/innerHeight;updatePerspectiveLens(true);resizePlan();});
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();$('#error').hidden=false;$('#error-message').textContent='The browser paused its graphics context. Reload the view to continue.';});
 let previous=performance.now(),frames=0;
 function animate(now){
@@ -322,7 +329,7 @@ function animate(now){
     }else{
       walkYaw-=command.steer*1.85*dt;const speed=1.75*(command.boost?2:1);
       moveWalk(0,command.forward*dt*speed);
-      walkPos.y=THREE.MathUtils.lerp(walkPos.y,surfaceHeight(walkPos.x,walkPos.z)+1.63,Math.min(1,dt*12));
+      walkPos.y=THREE.MathUtils.lerp(walkPos.y,surfaceHeight(walkPos.x,walkPos.z)+walkView.eyeHeight,Math.min(1,dt*12));
       perspective.position.copy(walkPos);perspective.rotation.order='YXZ';perspective.rotation.set(walkPitch,walkYaw,0);
     }
     if(frames%8===0)updatePlayHUD();
@@ -345,7 +352,7 @@ function clearWalkingPosition(){
       const angle=i/steps*Math.PI*2,x=walkPos.x+Math.cos(angle)*radius,z=walkPos.z+Math.sin(angle)*radius;
       if(currentRoom&&roomAt(x,z)?.id!==currentRoom.id)continue;
       if(Math.abs(surfaceHeight(x,z)-floor)>.36||blocked(x,z))continue;
-      walkPos.set(x,surfaceHeight(x,z)+1.63,z);return;
+      walkPos.set(x,surfaceHeight(x,z)+walkView.eyeHeight,z);return;
     }
   }
 }

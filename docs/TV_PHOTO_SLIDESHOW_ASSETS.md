@@ -1,8 +1,8 @@
 # Full-photo television slideshow assets
 
-The television slideshow includes **all 31 unique original photographs** supplied for the house reconstruction. Each appears once. The two differently framed photographs of the layout sketch remain separate. The reuploaded pool and spring-horse files are byte-identical to existing originals and are recorded as duplicate aliases instead of receiving extra slideshow slots.
+The television slideshow includes **all 34 unique original photographs** supplied for the house reconstruction. Each appears once. The two differently framed photographs of the layout sketch remain separate. The reuploaded pool and spring-horse files are byte-identical to existing originals and are recorded as duplicate aliases instead of receiving extra slideshow slots.
 
-The intended display is the **existing television screen**, with each image shown for **five seconds** before advancing and looping. With uninterrupted playback and prefetched images, one complete cycle is **155 seconds**, or 2 minutes 35 seconds. Pausing or waiting for an image to load extends that elapsed time. These assets and their catalog do not create a gallery, another television, or another display surface.
+The intended display is the **existing television screen**, with each image shown for **five seconds** before advancing and looping. With uninterrupted playback and prefetched images, one complete cycle is **170 seconds**, or 2 minutes 50 seconds. Pausing or waiting for an image to load extends that elapsed time. These assets and their catalog do not create a gallery, another television, or another display surface.
 
 ## Image preparation
 
@@ -10,11 +10,11 @@ The copies preserve each complete decoded source image: the photographed subject
 
 Each image is resized with its long edge limited to **960 pixels** and encoded as **WebP quality 86**. The original aspect ratio is retained apart from the unavoidable rounding of the shorter dimension to a whole pixel. The player should fit that complete image inside the TV screen, using blank margins where the source and screen ratios differ.
 
-The unique original photographs total **11,604,859 bytes**. The 31 optimized copies total **2,591,676 bytes**, approximately 78% smaller. No source is enlarged beyond its original dimensions. The two new backyard copies add **187,304 bytes**; all earlier 29 image files retain their existing bytes.
+The unique original photographs total **12,812,947 bytes**. The 34 optimized copies total **2,775,938 bytes**, approximately 78% smaller. No source is enlarged beyond its original dimensions. The three new copies add **184,262 bytes**; all earlier 31 image files retain their existing bytes.
 
 ## Ordered inventory
 
-The original order moves through the exterior and aerial references, both layout photographs, backyard memories, bedroom and bathroom photographs, then TV-room photographs. Mom's green bicycle and yellow child seat remains at position 29. The two new backyard photographs follow at positions 30 and 31: the wooden playset and swings, then the yellow child's table with the food dish and water cup. All previous positions are preserved. The sequence is not a claim that the images are in chronological order.
+The original order moves through the exterior and aerial references, both layout photographs, backyard memories, bedroom and bathroom photographs, then TV-room photographs. Mom's green bicycle and yellow child seat remains at position 29. The wooden playset and yellow child's table remain at positions 30 and 31. The three new photographs follow at positions 32–34: the front living/dining curtains, the TV-room cabinet and rug, and the tandem wooden swing. All previous positions are preserved. The sequence is not a claim that the images are in chronological order.
 
 All output filenames below are under `dist/assets/tv-slideshow/`.
 
@@ -51,12 +51,15 @@ All output filenames below are under `dist/assets/tv-slideshow/`.
 | 29 | `IMG_9950.jpeg` | `29-mothers-bicycle.webp` | 720 × 960 |
 | 30 | `IMG_0023.jpeg` | `30-backyard-playset.webp` | 960 × 720 |
 | 31 | `IMG_0024.jpeg` | `31-childs-outdoor-table.webp` | 960 × 720 |
+| 32 | `IMG_0026.jpeg` | `32-front-room-curtains.webp` | 960 × 720 |
+| 33 | `IMG_0027.jpeg` | `33-tv-room-cabinet-rug.webp` | 960 × 720 |
+| 34 | `IMG_9945.jpeg` | `34-tandem-wooden-swing.webp` | 720 × 960 |
 
-The catalog groups contain 10 exterior/aerial images, 2 layout images, 8 outdoor family images, 6 bedroom/bath images, and 5 TV-room images. The outdoor-memory group, internally named `backyard`, includes seven backyard photographs plus Mom’s front-yard bicycle photograph. `IMG_9949(1).jpeg` duplicates `IMG_9949.jpeg`; `IMG_9959(1).jpeg` duplicates `IMG_9959.jpeg`. Their exact source hashes are recorded in the manifest's `duplicates` array.
+The catalog groups contain 10 exterior/aerial images, 2 layout images, 9 outdoor family images, 6 bedroom/bath images, 6 TV-room images, and 1 front living/dining room image. The outdoor-memory group, internally named `backyard`, includes eight backyard photographs plus Mom’s front-yard bicycle photograph. The new `front-room` group records Jared's explicit identification of the curtain photograph as the large street-facing living/dining room. `IMG_9949(1).jpeg` duplicates `IMG_9949.jpeg`; `IMG_9959(1).jpeg` duplicates `IMG_9959.jpeg`. Their exact source hashes are recorded in the manifest's `duplicates` array.
 
 ## Catalog and manifest contract
 
-`dist/js/tv-photo-catalog.js` exports `tvPhotoSlides`, an ordered array of 31 objects with these fields:
+`dist/js/tv-photo-catalog.js` exports `tvPhotoSlides`, an ordered array of 34 objects with these fields:
 
 ```js
 {
@@ -72,17 +75,17 @@ The catalog groups contain 10 exterior/aerial images, 2 layout images, 8 outdoor
 
 `dist/assets/tv-slideshow/manifest.json` preserves the same order in its `slides` array. Each record contains the source filename, SHA-256, byte count and dimensions, plus the output filename, URL, SHA-256, byte count and dimensions. Source hashes use `sourceSha256`; optimized-image hashes use `outputSha256`.
 
-The manifest also records the encoding settings, group names, unique source count, verified duplicate aliases, five-second interval, and 155-second nominal loop duration. The television runtime owns playback state, texture loading, screen fitting and power behavior.
+The manifest also records the encoding settings, group names, unique source count, verified duplicate aliases, five-second interval, and 170-second nominal loop duration. The television runtime owns playback state, texture loading, screen fitting and power behavior.
 
 ## Reproduction and verification
 
-Generate the assets, manifest and catalog from the directory containing all 31 unique originals and, optionally, the two known duplicate reuploads:
+Generate the assets, manifest and catalog from the directory containing all 34 unique originals and, optionally, the two known duplicate reuploads:
 
 ```bash
 node scripts/prepare_tv_slideshow.mjs /path/to/original-uploads
 ```
 
-The script uses `@napi-rs/canvas`, following the existing photographic-asset scripts. In full preparation mode, it verifies that the unique input image filenames exactly match the 31-entry plan. Existing manifest source hashes protect against silently substituting a changed source file. Only the two explicitly listed aliases may be omitted from the sequence, and each must match its original byte for byte. Unexpected inputs and unreviewed duplicate sources produce an error.
+The script uses `@napi-rs/canvas`, following the existing photographic-asset scripts. In full preparation mode, it verifies that the unique input image filenames exactly match the 34-entry plan. Existing manifest source hashes protect against silently substituting a changed source file. Only the two explicitly listed aliases may be omitted from the sequence, and each must match its original byte for byte. Unexpected inputs and unreviewed duplicate sources produce an error.
 
 To verify the existing files without writing:
 
@@ -103,8 +106,8 @@ node scripts/prepare_tv_slideshow.mjs /path/to/new-uploads --append --verify
 
 Append mode requires an existing manifest. It checks the recorded metadata, encoded image hashes, byte counts and decoded dimensions of every retained slide without rewriting that image. New sources receive the same full-frame resize and encoding as full preparation. A supplied original that is already recorded must still match its recorded source hash. Known duplicate-alias records are retained even when those original reuploads are not present in the input directory.
 
-Append verification also recomputes the resize and exact encoded bytes for every original available in that directory. Missing earlier originals are verified through their existing asset hashes and recorded provenance; their original-to-output resize cannot be independently recomputed without those originals. The manifest and catalog must reproduce exactly, all 31 source hashes must remain unique, and unexpected or missing output images fail validation.
+Append verification also recomputes the resize and exact encoded bytes for every original available in that directory. Missing earlier originals are verified through their existing asset hashes and recorded provenance; their original-to-output resize cannot be independently recomputed without those originals. The manifest and catalog must reproduce exactly, all 34 source hashes must remain unique, and unexpected or missing output images fail validation.
 
-For the current extension, `IMG_0023.jpeg` and `IMG_0024.jpeg` were directly inspected. Append preparation retained 29 assets and resized the two new sources. Append verification confirmed all 31 existing asset hashes and reproduced the two available sources byte for byte. The initial 28 sources were previously reviewed in a labeled contact sheet; the bicycle photograph and duplicate reuploads were inspected and hash-checked in the preceding extension.
+For the current extension, `IMG_0026.jpeg`, `IMG_0027.jpeg` and `IMG_9945.jpeg` were directly inspected and compared with all earlier source hashes. All three are new unique source files. Append preparation retained 31 assets and resized the three new sources. The preceding extension added `IMG_0023.jpeg` and `IMG_0024.jpeg`; the initial 28 sources were reviewed in a labeled contact sheet, and the bicycle photograph and duplicate reuploads were inspected and hash-checked in their earlier extension.
 
 The preparation command writes only the slideshow images, manifest and generated catalog. It does not alter house models, navigation, the television mesh, or the original uploads.

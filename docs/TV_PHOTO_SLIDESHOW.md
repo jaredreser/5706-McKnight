@@ -1,8 +1,8 @@
 # Family photographs on the television
 
-The existing in-room television shows **31 unique supplied photographs**, including the two new backyard views of the playset, swings, east fence and yellow child's table. Each displayed image receives **five seconds**. A complete uninterrupted cycle with images ready on time takes **155 seconds**, or 2 minutes 35 seconds; pauses and loading waits extend the elapsed time. The photos remain exclusive to the television slideshow.
+The existing in-room television shows **34 unique supplied photographs**, including the new front living/dining curtain portrait, TV-room cabinet and rug view, and tandem wooden swing photograph. Each displayed image receives **five seconds**. A complete uninterrupted cycle with images ready on time takes **170 seconds**, or 2 minutes 50 seconds; pauses and loading waits extend the elapsed time. The photos remain exclusive to the television slideshow.
 
-The full-frame WebP catalog totals **2,591,676 bytes**. Its groups contain 10 exterior/aerial images, 2 layout images, 8 outdoor family images, 6 bedroom/bath images and 5 TV-room images. The outdoor family group includes Mom's front-yard bicycle photograph. See [the ordered asset inventory and reproduction instructions](TV_PHOTO_SLIDESHOW_ASSETS.md) for source names, hashes, dimensions and the `--append` workflow that preserves earlier assets when their originals are unavailable.
+The full-frame WebP catalog totals **2,775,938 bytes**. Its groups contain 10 exterior/aerial images, 2 layout images, 9 outdoor family images, 6 bedroom/bath images, 6 TV-room images and 1 front living/dining room image. The outdoor family group includes Mom's front-yard bicycle photograph. See [the ordered asset inventory and reproduction instructions](TV_PHOTO_SLIDESHOW_ASSETS.md) for source names, hashes, dimensions and the `--append` workflow that preserves earlier assets when their originals are unavailable.
 
 ## Runtime controller
 

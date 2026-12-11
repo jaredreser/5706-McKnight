@@ -2,7 +2,7 @@
 
 This pass fills the approved room layout using Jared’s drawing, `IMG_9940.jpeg`, and refines the child’s bedroom, closet clothes, hall bath, television room and kitchen counters using the supplied family photographs. The exterior footprint, partitions, door openings, family-room window and utility exterior entrance stay fixed. Family vehicles retain their approved starting locations and driving controls.
 
-The default 1986 view contains **120 active furnishing assemblies**, including **56 solid furniture or fixture obstacles** and 64 nonblocking floor finishes and tabletop details. Each major assembly can contain many small parts: for example, a vanity includes its basin, faucet and mirror, and the preparation counter includes a toaster and blender. The separate 1982 view substitutes an inferred crib and hides later bed-supported keepsakes, child-sized outfits and comics; see `docs/ERAS.md`.
+The default 1986 view contains **123 active furnishing assemblies**, including **56 solid furniture or fixture obstacles** and 67 nonblocking floor finishes and tabletop details. Each major assembly can contain many small parts: for example, a vanity includes its basin, faucet and mirror, and the preparation counter includes a toaster and blender. The separate 1982 view substitutes an inferred crib and hides later bed-supported keepsakes, child-sized outfits and comics; see `docs/ERAS.md`.
 
 ## What the drawing establishes
 
@@ -14,11 +14,11 @@ The drawing does not provide furniture measurements, reliable cabinet dimensions
 
 | Room | Included in this pass | Assemblies |
 |---|---|---:|
-| Dining | Oval dining table and chairs. | 7 |
-| Living | Coffee table, front-wall buffet, and corner armchair. | 3 |
+| Dining | Oval dining table and chairs, with the photographed taupe patterned curtains and cream sheers at the street-facing window. | 9 |
+| Living | Coffee table, front-wall buffet, corner armchair, and the photographed taupe patterned curtains and cream sheers at the street-facing window. | 4 |
 | Kitchen | Navy tiled counters, appliances, two wooden counter stools, brown pottery, breakfast and children’s tables, and Goldfish crackers, animal crackers and Nilla Wafers. | 27 |
 | Utility | Washer, dryer, water heater, and sewing table. | 4 |
-| Family room | Blue ribbed sofa with the fish pillow and panda, striped wooden armchairs, a small table with popcorn and toy figures, childhood drawings, and the TV’s five-second family-photo slideshow. | 20 |
+| Family room | Blue ribbed sofa with the fish pillow and panda, striped wooden armchairs, a cream and brown angular-patterned rug, oak book cabinet, small table with popcorn and toy figures, childhood drawings, and the TV’s five-second family-photo slideshow. | 20 |
 | Child’s room | Yellow bed, ribboned bolster, headboard keepsakes and textile, soldier lamps, stuffed animals, playable racing set and The Time Machine on the low table, curled rocking chair, red curtains, fan-shaped hanging, and airplane needlepoint. | 32 |
 | Child closet | Mirrored RESER shirt, striped bicycle polo, light-blue shirt with suspenders, navy tracksuit, taekwondo uniform with yin-yang patches, and comics topped by Off on a Comet. | 8 |
 | Office | L-shaped desk with CRT computer, keyboard, printer, answering machine, chair, and shelves. | 8 |
@@ -26,7 +26,7 @@ The drawing does not provide furniture measurements, reliable cabinet dimensions
 | Master bedroom | Bed with pillows, cover, and wooden headboard. | 1 |
 | Hall bath | White tiled tub and shower with the photographed ceramic soap holder, orange bath cup and turquoise pouring cup, toilet, and sink vanity. | 6 |
 
-The furnished model includes the master and child beds, family-room couch and two armchairs, console television, small rectangular table, living corner chair, office computer and printer, keyboard, answering machine and comics. The TV and computer can be switched on and off with Space or the touch Interact button. The TV starts on and loops through all 31 unique supplied pictures at five seconds each. Space pauses the sequence by switching the TV off and resumes it when switched back on. The computer starts off with its generic green text display. Both displays are silent. Backyard objects are documented separately in `docs/BACKYARD_MEMORIES.md`.
+The furnished model includes the master and child beds, family-room couch and two armchairs, console television, small rectangular table, living corner chair, office computer and printer, keyboard, answering machine and comics. The TV and computer can be switched on and off with Space or the touch Interact button. The TV starts on and loops through all 34 unique supplied pictures at five seconds each. Space pauses the sequence by switching the TV off and resumes it when switched back on. The computer starts off with its generic green text display. Both displays are silent. Backyard objects are documented separately in `docs/BACKYARD_MEMORIES.md`.
 
 ## Bedroom photographs
 
@@ -42,7 +42,7 @@ The child’s drawer chest remains in its approved position to preserve an appro
 
 ## Television-room photographs
 
-The family/television room now follows the five supplied room photographs. The south-wall sofa uses dusty blue upholstery with narrow vertical ribs, separate piped cushions and a long fabric skirt. The two high-backed armchairs have cream, blue-gray and muted red vertical stripes, exposed curved wooden arms and wood legs. One chair sits to the sofa's right, clear of the hall doorway; the other remains near the north wall. A small honey-colored wooden table stands in front of the sofa.
+The family/television room follows the supplied room photographs, including the clearer rug and cabinet in `IMG_0027.jpeg`. The south-wall sofa uses dusty blue upholstery with narrow vertical ribs, separate piped cushions and a long fabric skirt. The two high-backed armchairs have cream, blue-gray and muted red vertical stripes, exposed curved wooden arms and wood legs. One chair sits to the sofa's right, clear of the hall doorway; the other remains near the north wall. A small honey-colored wooden table stands in front of the sofa. The chairs now have a 0.696 × 0.744 m footprint and a 1.071 m height; the east chair and table leave a 0.738 m passage. A cream/tan rug with a brown angular border and elongated dark motifs replaces the former blue-gray interpretation. The existing east-wall bookcase is now an oak lower two-door cabinet with brass knobs and books above. Sofa, table and walls retain their scale. See `docs/ROOM_SCALE_REVIEW.md`.
 
 The fish pillow carries the actual visible cream-and-gold fish fabric cropped from `IMG_9946.jpeg`. The three childhood drawings use individual original-pixel crops from `IMG_9961.jpeg` and hang as unframed paper sheets on the warm, vertically grooved wood wall. Their image proportions and left-to-right order are preserved. Full-frame copies of the supplied photographs are included separately in the television-only slideshow.
 
@@ -68,7 +68,7 @@ The narrow utility room is arranged with washer, dryer and sewing table along th
 
 ## Tables and storage interpretation
 
-The oval dining table has six wooden chairs. The kitchen breakfast table has two chairs, and the smaller kids table has a stool. The living room has a low coffee table and front-wall buffet. The child’s room has the photographed low wooden table and rocking chair, drawer chest and shelf. The office has an L-shaped desk, swivel chair and north-wall shelf; the family room has the bookcase drawn along its east side.
+The oval dining table has six wooden chairs. The kitchen breakfast table has two chairs, and the smaller kids table has a stool. The living room has a low coffee table and front-wall buffet. The child’s room has the photographed low wooden table and rocking chair, drawer chest and shelf. The office has an L-shaped desk, swivel chair and north-wall shelf; the family room has the photographed oak book cabinet along its east side. The large front living/dining room has the patterned curtains, cream sheers and dark poles from `IMG_0026.jpeg`, around its existing street-facing windows.
 
 Chair counts, wood colors, cabinet fronts and furniture details not established by photographs remain assumptions. Book spines are plain and unmarked. The office desk is built from two touching rectangular segments so the empty working space inside the L remains open for walking.
 
@@ -87,6 +87,9 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 | Dining | Dining chair | 0.48 × 0.50 × 0.92 | -7.05, -4.77 | 90° | Floor |
 | Dining | Dining chair | 0.48 × 0.50 × 0.92 | -7.05, -3.73 | 90° | Floor |
 | Dining | Oval dining table | 1.05 × 2.15 × 0.76 | -6.25, -4.25 | 0° | Floor |
+| Dining | Front dining window patterned curtains and cream sheers | 3.08 × 0.12 × 2.27 | -5.77, -1.86 | 0° | Floor |
+| Dining | Front living window patterned curtains and cream sheers | 0.58 × 0.12 × 2.27 | -3.69, -1.86 | 0° | Floor |
+| Living | Front living window patterned curtains and cream sheers | 2.82 × 0.12 × 2.27 | -1.99, -1.86 | 0° | Floor |
 | Living | Living-room corner chair | 0.66 × 0.71 × 0.86 | -0.15, -2.46 | -135° | Floor |
 | Living | Front-wall buffet | 1.85 × 0.44 × 0.76 | -1.80, -2.14 | 180° | Floor |
 | Living | Living-room coffee table | 1.30 × 0.72 × 0.44 | -1.50, -4.30 | 0° | Floor |
@@ -121,15 +124,15 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 | Utility | Sewing table and sewing machine | 1.06 × 0.56 × 1.18 | -5.25, -13.94 | 0° | Floor |
 | Utility | Top loading washing machine | 0.70 × 0.66 × 1.10 | -7.18, -13.91 | 0° | Floor |
 | Utility | Cylindrical water heater | 0.64 × 0.68 × 2.22 | -3.94, -13.88 | 0° | Floor |
-| Family room | Striped wooden armchair beside the sofa | 0.74 × 0.80 × 1.19 | -0.46, -8.93 | -158° | Floor |
-| Family room | North-wall striped wooden armchair | 0.74 × 0.80 × 1.19 | -2.78, -10.87 | 0° | Floor |
-| Family room | Family-room bookcase | 1.02 × 0.30 × 1.57 | 0.25, -9.25 | -90° | Floor |
+| Family room | Striped wooden armchair beside the sofa | 0.70 × 0.74 × 1.07 | -0.09, -8.95 | -123° | Floor |
+| Family room | North-wall striped wooden armchair | 0.70 × 0.74 × 1.07 | -2.78, -10.87 | 0° | Floor |
+| Family room | Photographed oak book cabinet with two lower doors | 1.02 × 0.40 × 1.57 | 0.20, -10.05 | -90° | Floor |
 | Family room | Wood console television | 1.16 × 0.57 × 0.89 | -1.45, -10.92 | 0° | Floor |
 | Family room | Small colorful childhood painting | 0.45 × 0.00 × 0.35 | -2.14, -6.82 | 0° | 1.57 m |
 | Family room | Large childhood painting | 0.68 × 0.00 × 0.48 | -1.40, -6.82 | 0° | 1.51 m |
 | Family room | Smiling figure childhood drawing | 0.34 × 0.00 × 0.48 | -0.71, -6.82 | 0° | 1.51 m |
 | Family room | Photographed small rectangular TV-room table | 0.70 × 0.55 × 0.51 | -1.68, -8.64 | 0° | Floor |
-| Family room | Muted geometric TV-room rug | 3.02 × 3.14 × 0.01 | -1.46, -9.02 | 0° | 0.00 m |
+| Family room | Photographed cream and brown geometric TV-room rug | 3.12 × 3.50 × 0.01 | -1.46, -9.02 | 0° | 0.00 m |
 | Family room | Honey oak TV-room paneling | 3.88 × 4.54 × 2.35 | -1.46, -9.02 | 0° | Floor |
 | Family room | Photographed blue family-room sofa | 2.08 × 0.86 × 0.98 | -1.59, -7.32 | 180° | Floor |
 | Family room | Photographed black and white plush panda on the blue sofa | 0.34 × 0.29 × 0.42 | -1.04, -7.37 | 180° | 0.50 m |
@@ -241,13 +244,19 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - Five angled hangers fit inside the existing closet footprint. The original shirt sizes, RESER lettering and polo stripe artwork are preserved. Soft, thin cloth is non-blocking so the doorway and walk point stay accessible.
 - The five child-sized outfits and their hangers appear in 1986 only as a later-childhood inference. The shared closet rail remains in both years.
 - Blue sofa fabric, piped cushions and floor skirt follow IMG_9946.jpeg and IMG_9947.jpeg. The fish-pillow front is a cropped texture supplied by the asset loader.
-- The striped high-back wood-framed chairs and plain blue cushion follow IMG_9944.jpeg and IMG_9960.jpeg. The right chair is moved north of the hall doorway to preserve circulation.
-- The little honey-wood table is estimated at 0.70×0.55×0.51 m. The geometric rug and tiny table details are restrained interpretations of partially visible objects.
+- The striped wood-framed chairs and plain blue cushion follow IMG_9944.jpeg, IMG_9960.jpeg and IMG_0027.jpeg. Chair envelopes reduce from 0.74×0.80×1.19 m to 0.696×0.744×1.071 m, giving a roughly 0.440 m seat. The right chair moves toward the east wall with about 0.738 m of clear floor beside the unchanged table; hall and kitchen circulation remain open.
+- The little honey-wood table retains its estimated 0.70×0.55×0.51 m dimensions. IMG_0027 replaces the earlier rug interpretation with a 3.12×3.50 m cream/tan field, thin brown angular border, and dark elongated arrow/diamond motifs. Exact rug size and hidden design are estimates.
 - IMG_9947 supplies the sofa’s black-and-white plush panda. IMG_9960 supplies a fuller clear popcorn bowl, second decorated white bowl, and a cluster of small painted figures and horses; their exact identities and placements are inferred. Both eras retain these general household objects.
 - The TV room is the existing family room. Honey oak vertical paneling, fine grain and narrow dark grooves follow IMG_9946, IMG_9947, IMG_9960 and IMG_9961. Panel widths and unseen wall coverage are estimates.
 - Four-millimetre inside skins and wood trim preserve both existing doorways and the large north window. No curtain, new opening, room boundary or collision volume is added.
 - The three unframed childhood drawings use exact separate crop textures in the photographed left-to-right order. Their physical sizes and south-wall placement above the sofa are inferred.
+- IMG_0026 is the large front living/dining room, explicitly identified by Jared. Its brown/taupe looping patterned side panels, cream pleated sheers and dark curtain pole dress the existing street-facing west and middle windows only.
+- The curtains use an authored small repeating fabric motif, not a photograph of people. Colors, concealed hem details, physical scale and extension of the treatment to both windows remain estimates. The TV-room walls and curtains are unaffected.
+- Both 1982 and 1986 retain this shared room treatment. The thin dressing adds no walking collision and is hidden in room-plan/cutaway mode. Existing walls, window apertures, room boundaries and furniture positions are unchanged.
 - **Oval dining table:** Oval table along the west side follows the drawing; six chairs and wood finish are provisional.
+- **Front dining window patterned curtains and cream sheers:** The photo belongs to the large front living/dining room. Taupe looping drapes, pleated cream sheers, rings and a dark finial-ended pole fit the unchanged street-facing window. Hidden hems, scale and use on both front-room windows are inferred. This thin furnishing has no walking collider.
+- **Front living window patterned curtains and cream sheers:** The photo belongs to the large front living/dining room. Taupe looping drapes, pleated cream sheers, rings and a dark finial-ended pole fit the unchanged street-facing window. Hidden hems, scale and use on both front-room windows are inferred. This thin furnishing has no walking collider.
+- **Front living window patterned curtains and cream sheers:** The photo belongs to the large front living/dining room. Taupe looping drapes, pleated cream sheers, rings and a dark finial-ended pole fit the unchanged street-facing window. Hidden hems, scale and use on both front-room windows are inferred. This thin furnishing has no walking collider.
 - **Living-room corner chair:** Angled chair in the front-right corner follows the sketch and leaves the living-room entrance open.
 - **Front-wall buffet:** Buffet follows the front-wall position in the drawing.
 - **Red and cream animal-cracker carton:** Generic authored circus-themed animal-cracker carton with elephant, lion and camel illustrations. Brand, exact package art, dimensions and placement are inferred.
@@ -266,15 +275,15 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - **Clothes dryer:** Rear-wall alignment at the west end is inferred to keep the utility exterior door and through-route clear.
 - **Sewing table and sewing machine:** Sewing machine retained in the utility room; table position shifted along the rear wall for circulation.
 - **Top loading washing machine:** Rear-wall alignment at the west end is inferred to keep the utility exterior door and through-route clear.
-- **Striped wooden armchair beside the sofa:** Placed to the sofa’s right and forward, angled toward the TV. Its southern extent is north of z=-8.42, keeping the full hall opening clear.
-- **North-wall striped wooden armchair:** High striped back, exposed curved walnut arms/frame/legs and plain blue cushion follow IMG_9944 and IMG_9960. North-wall location preserves the kitchen route.
-- **Family-room bookcase:** Bookshelf follows the east-side book storage drawn beside the family room.
+- **Striped wooden armchair beside the sofa:** Photo-scaled chair tucked toward the east wall and turned toward the room/TV. Its collision box leaves approximately 0.738 m between the chair and the unchanged small table, compared with 0.375 m previously. The north-shifted book cabinet and hall doorway remain clear; exact placement is inferred.
+- **North-wall striped wooden armchair:** Striped back, exposed curved walnut arms/frame/legs and plain blue cushion follow IMG_9944, IMG_9960 and IMG_0027. Estimated chair envelope reduced from 0.74×0.80×1.19 m to 0.696×0.744×1.071 m; the seat is about 0.440 m high. North-wall location preserves the kitchen route.
+- **Photographed oak book cabinet with two lower doors:** Replaces the earlier generic open bookcase at the same east wall with the photographed warm oak two-door base and books above. Estimated 1.02×0.40×1.57 m envelope; lower top 0.93 m. Moved north from (0.25,-9.25) to (0.20,-10.05) to retain a clear central route around the right armchair. Exact upper extent, dimensions and hidden construction are inferred.
 - **Wood console television:** Wood console CRT below the family-room window. It starts with the family-photo slideshow, changes pictures every five seconds, and keeps Space as its power switch.
 - **Small colorful childhood painting:** Exact individually cropped childhood artwork supplied as a texture. Unframed sheets keep the photographed order and relative proportions. Physical size and this south-wall placement above the couch are inferred.
 - **Large childhood painting:** Exact individually cropped childhood artwork supplied as a texture. Unframed sheets keep the photographed order and relative proportions. Physical size and this south-wall placement above the couch are inferred.
 - **Smiling figure childhood drawing:** Exact individually cropped childhood artwork supplied as a texture. Unframed sheets keep the photographed order and relative proportions. Physical size and this south-wall placement above the couch are inferred.
 - **Photographed small rectangular TV-room table:** Honey-colored rectangular top, apron and four legs from IMG_9960. Estimated 0.70×0.55 m top, 0.51 m high. Approximately 0.615 m clear between the table and sofa.
-- **Muted geometric TV-room rug:** Low blue-gray, ivory and dark geometric rug interpreted from the visible borders and diamonds in IMG_9944/9946/9960; the full original motif is not visible.
+- **Photographed cream and brown geometric TV-room rug:** IMG_0027 resolves a cream/tan field, thin dark brown angular outline and elongated arrow/diamond motifs. Estimated 3.12×3.50 m rug gives the photographed broad floor coverage within the unchanged room. Hidden design is a restrained repeat of visible forms, not an exact photo crop.
 - **Honey oak TV-room paneling:** Four-millimetre oak skins cover only existing family-room interior wall faces. Doorways and the courtyard picture window retain their original clear apertures. Extent and panel widths are inferred from the supplied photographs.
 - **Photographed blue family-room sofa:** Dusty teal-blue narrow-channel woven upholstery, separate piped cushions and floor skirt from IMG_9946/9947. Existing south-wall position is retained; dimensions remain approximate.
 - **Photographed black and white plush panda on the blue sofa:** Black and white stuffed panda from IMG_9947, nestled on the opposite sofa cushion from the fish pillow. The reconstructed seated toy is approximately 42 cm tall; hidden shape and placement are inferred.

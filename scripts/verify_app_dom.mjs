@@ -146,7 +146,7 @@ try{
   assert(tvProbe.controller&&model.tvSlideshow,'The app creates and exposes its real slideshow controller');
   assert.equal(await tvProbe.controller.ready,true,'The actual app supplies a nonempty photo catalog');
   for(let i=0;i<16;i++)await Promise.resolve();
-  assert.equal(model.tvSlideshow.getState().total,31,'All 31 unique photos reach the actual app controller');
+  assert.equal(model.tvSlideshow.getState().total,34,'All 34 unique photos reach the actual app controller');
   assert.equal(model.furnishings.interactives.length,3,'TV, computer and toy racing set retain independent interactions');
   const television=model.furnishings.interactives.find(target=>target.id==='family-tv-power');
   const computer=model.furnishings.interactives.find(target=>target.id==='office-computer-power');
@@ -260,7 +260,7 @@ try{
   for(const object of neighborTree)assert.equal(object.userData.monochrome,true,'Neighbor-tree ownership survives geometry batching');
   for(const vehicle of model.vehicles.instances){
     const treated=[];vehicle.group.traverse(object=>{if(object.isMesh)treated.push(object);});
-    assert(treated.length&&treated.every(object=>object.material.userData.propertyColor?.mode==='outside-lot'),'Actual cars use a moving world-space boundary');
+    assert(treated.length&&treated.every(object=>object.material.userData.propertyColor===undefined),'Family cars retain their authored colors inside and outside the parcel');
     assert.equal(model.propertyColor.sampleMask(vehicle.group.position),vehicle.id==='volvo'?0:1);
   }
 
@@ -498,6 +498,39 @@ try{
   assert(parseInt(compassBearing.textContent)>135&&parseInt(compassBearing.textContent)<225,'Backyard viewpoint looks south toward the house');
   assert(document.querySelector('#compass').getAttribute('aria-label').includes('south'),'Compass direction is accessible');
 
+  // Exercise the previously blocked table/chair pinch point with the real
+  // walking controller, in both years, without weakening the avatar collider.
+  for(const year of [1982,1986]){
+    clickYear(year);model.chooseView('walk',[-.96,-8.15]);
+    assert.equal(blocked(model.player.x,model.player.z),false);
+    key('ArrowUp');tick(55);key('ArrowUp',false);
+    assert(model.player.z<-9.65,`The east table/chair passage is walkable in ${year}`);
+    near(model.player.x,-.96);
+  }
+
+  // The walking lens responds to actual view transitions and viewport changes.
+  // These are camera/projection checks, not a claim of live-browser rendering.
+  const resize=(width,height)=>{globalThis.innerWidth=width;globalThis.innerHeight=height;for(const fn of window.events.resize||[])fn({type:'resize'});};
+  const horizontalFov=()=>2*Math.atan(Math.tan(model.camera.fov*Math.PI/360)*model.camera.aspect)*180/Math.PI;
+  model.chooseView('walk',[1.35,-2.5]);tick(2);
+  near(model.camera.position.y-surfaceHeight(1.35,-2.5),1.50);
+  near(model.camera.fov,60);
+  const roomPose=model.camera.position.clone();
+  resize(390,844);
+  assert(model.camera.fov>=80&&model.camera.fov<=82,'Portrait walking view widens within the distortion cap');
+  assert(horizontalFov()>43,'Portrait walking view retains useful horizontal context');
+  assert(model.camera.position.equals(roomPose),'Changing the viewport does not resize or move the room/visitor');
+  resize(2560,720);
+  near(horizontalFov(),96);
+  model.chooseView('front');tick(2);near(model.camera.fov,47);
+  model.chooseView('cutaway');tick(2);near(model.camera.fov,47);
+  resize(1280,800);spawn();tick(2);near(model.camera.fov,60);
+  approachCar('mustang');key('Space');key('Space',false);tick(2);
+  assert(model.driving.active);near(model.camera.fov,47);
+  key('Space');key('Space',false);tick(2);
+  assert.equal(model.driving.active,null);near(model.camera.fov,60);
+  near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),1.50);
+
   assert.equal(tvProbe.updateTimes.at(-1),clock,'The slideshow stays wired to the app RAF through all view transitions');
   const checks=[
     'startup with simplified HUD and live location title',
@@ -507,10 +540,10 @@ try{
     'year switching pauses active driving and clears held keyboard/touch movement',
     'new bed and pram recover an overlapping visitor into clear space',
     'new bicycle recovers an overlapping parked Jeep without moving other cars',
-    'grass/road color exceptions, world-masked paving/cars, and grayscale neighboring trees',
+    'grass/road and family-car color exceptions, world-masked paving, and grayscale neighboring trees',
     'TV on and computer off at startup',
     'racing set reachable with Space and touch, real car movement, repeat protection, hidden-page pause and 1982 suppression',
-    '31-photo slideshow on the TV screen only',
+    '34-photo slideshow on the TV screen only',
     'slideshow updates from the actual app RAF',
     'hidden-page pause and visible-page resume respect TV power',
     'year switching preserves an off TV and its paused slideshow',
@@ -521,6 +554,8 @@ try{
     'bedroom wall cutaway visibility respects active-year props and restores walking walls',
     'reachable TV and computer Space prompts with independent power','window blocks interaction','walk through the hammock',
     'Galleria compass across walking, driving, plans and orbit views',
+    'lower walking eye, responsive portrait/landscape lens, and unchanged orbit/driving lens',
+    'both eras allow actual walking through the formerly blocked TV-room table/chair passage',
   ];
   console.log(JSON.stringify({passed:true,pointer:touchMode?'coarse':'fine',scope:'Actual app event/state integration with mocked DOM/renderer and fixture slideshow image I/O, not a WebGL or browser-layout test',checks,reachablePrompts,recoveredWalkers,recoveredCar:'jeep'},null,2));
 }finally{

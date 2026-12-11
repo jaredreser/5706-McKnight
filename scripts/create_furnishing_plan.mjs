@@ -7,6 +7,7 @@ import * as THREE from '../dist/vendor/three.module.min.js';
 import {site} from '../dist/js/site.js';
 import {floorPlan} from '../dist/js/floorplan.js';
 import {buildFurnishings} from '../dist/js/furnishings.js';
+import {tvPhotoSlides} from '../dist/js/tv-photo-catalog.js';
 
 // Generate the diagram from the actual room and furnishing metadata. Furniture
 // symbols are schematic, while their footprints, rotations and door gaps use
@@ -69,10 +70,10 @@ function itemSymbol(item){
   const label=(s,sz=.13)=>add(`<text x="0" y="${n(sz*.34)}" text-anchor="middle" font-size="${sz}" font-family="DejaVu Sans,Arial,sans-serif" fill="${stroke}" stroke="none">${esc(s)}</text>`);
   if(s==='floor'||s==='rug'){
     const carpet=item.id==='child-photo-carpet',rug=item.roomId==='family';
-    r(-w/2,-d/2,w,d,carpet?'#d5c1a1':rug?'#b4beb9':'#edf3f1',0,'stroke="#d5e1dc"');
+    r(-w/2,-d/2,w,d,carpet?'#d5c1a1':rug?'#ddc9a7':'#edf3f1',0,'stroke="#d5e1dc"');
     if(rug){
-      r(-w/2+.08,-d/2+.08,w-.16,d-.16,'none',0,'stroke="#e9e5d6" stroke-width=".065"');
-      r(-w/2+.18,-d/2+.18,w-.36,d-.36,'none',0,'stroke="#6e8389" stroke-width=".035"');
+      r(-w/2+.08,-d/2+.08,w-.16,d-.16,'none',0,'stroke="#bba486" stroke-width=".040"');
+      r(-w/2+.18,-d/2+.18,w-.36,d-.36,'none',0,'stroke="#72513b" stroke-width=".035"');
     }else if(!carpet){
       for(let x=-w/2+.15;x<w/2;x+=.15)l(x,-d/2,x,d/2,'stroke="#dce7e2" stroke-width=".005"');
       for(let z=-d/2+.15;z<d/2;z+=.15)l(-w/2,z,w/2,z,'stroke="#dce7e2" stroke-width=".005"');
@@ -250,7 +251,7 @@ text('2 m / 6.6 ft',71+scale,1576,12,palette.muted);
 text(`${activeItems.length} active ${year} assemblies · same coordinates as the 3D scene`,1380,1580,12,palette.muted,'end');
 text('Source: family layout and photographs + approved room geometry. Reconstruction study, not an architectural survey.',1380,1607,11,palette.muted,'end');
 
-const sourceFiles=['site.js','floorplan.js','furnishing-kit.js','furnishings.js','bathroom-fixtures.js','kitchen-utility.js','kitchen-snacks.js','tables-storage.js','remembered-interior.js','childhood-bedroom.js','bedroom-folk-textile.js','bedroom-racing-set.js','childhood-crib.js','childhood-keepsakes.js','childhood-wardrobe.js','bedroom-photo-assets.js','tv-room-furniture.js','tv-room-shell.js','tv-room-photo-assets.js'];
+const sourceFiles=['site.js','floorplan.js','furnishing-kit.js','furnishings.js','bathroom-fixtures.js','kitchen-utility.js','kitchen-snacks.js','tables-storage.js','remembered-interior.js','childhood-bedroom.js','bedroom-folk-textile.js','bedroom-racing-set.js','childhood-crib.js','childhood-keepsakes.js','childhood-wardrobe.js','bedroom-photo-assets.js','tv-room-furniture.js','tv-room-shell.js','tv-room-photo-assets.js','front-room-curtains.js'];
 const sourceHashes={};for(const file of sourceFiles)sourceHashes[file]=createHash('sha256').update(await fs.readFile(path.join(root,'dist/js',file))).digest('hex');
 const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title description"><title id="title">5706 McKnight furnished interior plan, ${year}</title><desc id="description">Scaled ${year} plan showing only this era's active furnishings: ${year===1982?'an inferred cream and wood crib with flat yellow mattress':'the photographed yellow child bed'}, seating, television, office equipment, bathroom fixtures, kitchen appliances, utility equipment, tables and storage. Furniture footprints and door gaps match the 3D model. Backyard is up and front porch down. Exact fixture choices and finishes are provisional.</desc><metadata>${esc(JSON.stringify({source:'IMG_9940.jpeg',year,floorPlanVersion:floorPlan.version,scalePixelsPerMeter:scale,assemblies:activeItems.length,activeItemIds:activeItems.map(item=>item.id),sourceHashes}))}</metadata><g font-family="DejaVu Sans,Arial,Helvetica,sans-serif">${out.join('\n')}</g></svg>`;
 await fs.mkdir(path.join(root,'dist/previews'),{recursive:true});
@@ -281,7 +282,7 @@ The drawing does not provide furniture measurements, reliable cabinet dimensions
 |---|---|---:|
 ${roomSummaryRows}
 
-The furnished model includes the master and child beds, family-room couch and two armchairs, console television, small rectangular table, living corner chair, office computer and printer, keyboard, answering machine and comics. The TV and computer can be switched on and off with Space or the touch Interact button. The TV starts on and loops through all 31 unique supplied pictures at five seconds each. Space pauses the sequence by switching the TV off and resumes it when switched back on. The computer starts off with its generic green text display. Both displays are silent. Backyard objects are documented separately in \`docs/BACKYARD_MEMORIES.md\`.
+The furnished model includes the master and child beds, family-room couch and two armchairs, console television, small rectangular table, living corner chair, office computer and printer, keyboard, answering machine and comics. The TV and computer can be switched on and off with Space or the touch Interact button. The TV starts on and loops through all ${tvPhotoSlides.length} unique supplied pictures at five seconds each. Space pauses the sequence by switching the TV off and resumes it when switched back on. The computer starts off with its generic green text display. Both displays are silent. Backyard objects are documented separately in \`docs/BACKYARD_MEMORIES.md\`.
 
 ## Bedroom photographs
 
@@ -297,7 +298,7 @@ The child’s drawer chest remains in its approved position to preserve an appro
 
 ## Television-room photographs
 
-The family/television room now follows the five supplied room photographs. The south-wall sofa uses dusty blue upholstery with narrow vertical ribs, separate piped cushions and a long fabric skirt. The two high-backed armchairs have cream, blue-gray and muted red vertical stripes, exposed curved wooden arms and wood legs. One chair sits to the sofa's right, clear of the hall doorway; the other remains near the north wall. A small honey-colored wooden table stands in front of the sofa.
+The family/television room follows the supplied room photographs, including the clearer rug and cabinet in \`IMG_0027.jpeg\`. The south-wall sofa uses dusty blue upholstery with narrow vertical ribs, separate piped cushions and a long fabric skirt. The two high-backed armchairs have cream, blue-gray and muted red vertical stripes, exposed curved wooden arms and wood legs. One chair sits to the sofa's right, clear of the hall doorway; the other remains near the north wall. A small honey-colored wooden table stands in front of the sofa. The chairs now have a 0.696 × 0.744 m footprint and a 1.071 m height; the east chair and table leave a 0.738 m passage. A cream/tan rug with a brown angular border and elongated dark motifs replaces the former blue-gray interpretation. The existing east-wall bookcase is now an oak lower two-door cabinet with brass knobs and books above. Sofa, table and walls retain their scale. See \`docs/ROOM_SCALE_REVIEW.md\`.
 
 The fish pillow carries the actual visible cream-and-gold fish fabric cropped from \`IMG_9946.jpeg\`. The three childhood drawings use individual original-pixel crops from \`IMG_9961.jpeg\` and hang as unframed paper sheets on the warm, vertically grooved wood wall. Their image proportions and left-to-right order are preserved. Full-frame copies of the supplied photographs are included separately in the television-only slideshow.
 
@@ -323,7 +324,7 @@ The narrow utility room is arranged with washer, dryer and sewing table along th
 
 ## Tables and storage interpretation
 
-The oval dining table has six wooden chairs. The kitchen breakfast table has two chairs, and the smaller kids table has a stool. The living room has a low coffee table and front-wall buffet. The child’s room has the photographed low wooden table and rocking chair, drawer chest and shelf. The office has an L-shaped desk, swivel chair and north-wall shelf; the family room has the bookcase drawn along its east side.
+The oval dining table has six wooden chairs. The kitchen breakfast table has two chairs, and the smaller kids table has a stool. The living room has a low coffee table and front-wall buffet. The child’s room has the photographed low wooden table and rocking chair, drawer chest and shelf. The office has an L-shaped desk, swivel chair and north-wall shelf; the family room has the photographed oak book cabinet along its east side. The large front living/dining room has the patterned curtains, cream sheers and dark poles from \`IMG_0026.jpeg\`, around its existing street-facing windows.
 
 Chair counts, wood colors, cabinet fronts and furniture details not established by photographs remain assumptions. Book spines are plain and unmarked. The office desk is built from two touching rectangular segments so the empty working space inside the L remains open for walking.
 

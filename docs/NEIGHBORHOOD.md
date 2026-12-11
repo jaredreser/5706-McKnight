@@ -32,7 +32,9 @@ The existing cable-support tree at approximately **(10.55, −25.35)** remains s
 
 All neighboring buildings, trees, hedges, porch slabs and street furniture use authored neutral materials. Their group and meshes carry `userData.monochrome = true`, including overhanging branches.
 
-Only **grass and street pavement**, including the junction and roadway slab joints, carry `userData.keepColor = true`. Sidewalks, neighboring driveways, front walks and curbs are not exempted; the parent application's world/parcel shader makes those off-property surfaces grayscale. The original property's own surfaces retain their color through that existing parcel boundary rule.
+Within the neighborhood builder, **grass and street pavement**, including the junction and roadway slab joints, carry `userData.keepColor = true`. Sidewalks, neighboring driveways, front walks and curbs are not exempted; the parent application's world/parcel shader makes those off-property surfaces grayscale. The original property's own surfaces retain their color through that existing parcel boundary rule.
+
+Two exceptions for family belongings are supplied by their own builders: the Mustang, Volvo and Jeep inherit a color exemption from their common vehicle group, and the cable car's dedicated yellow material preserves its triangle, two grips and yellow trolley parts. The cars retain their original paint and decals on the street and when driven beyond the lot. The yellow grip remains yellow even where the cable reaches across the fence. These exemptions do not affect neighboring houses or trees; the east cable-support tree, including its overhanging branches, remains forced monochrome.
 
 The neighborhood builder downloads no models or textures. Brick, shingle and bark detail are original procedural textures; simple neutral material fallbacks work without a canvas. No map or street-view screenshot pixels are redistributed in these geometry assets.
 

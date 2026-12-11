@@ -2,6 +2,7 @@
  * IMG_9947: dusty blue, fine vertical upholstery channels and a plush panda.
  * IMG_9946: sofa cushions, skirt and printed fish pillow.
  * IMG_9944 / IMG_9960: striped wooden armchairs, rug and little honey-wood table.
+ * IMG_0027: cream rug field, brown angular borders and elongated woven motifs.
  * Metre dimensions and incomplete views remain calibrated interpretations.
  */
 import {createFurnishingKit} from './furnishing-kit.js';
@@ -215,7 +216,12 @@ export function buildTVRoomFurniture(THREE,site,plan,assets={}){
   ellipsoid(panda,'Panda small white rear tail',0,.087,-.098,.028,.029,.027,plushWhite,12);
 
   function stripedChair(def,{bluePillow=false}={}){
-    const p=kit.item({roomId:'family',width:.74,depth:.80,height:1.19,symbol:'chair',...def});
+    // The earlier chair was taller than the photo-supported adult seat. A
+    // measured local reduction keeps the seat at about 440 mm while retaining
+    // the photographed narrow wood arms and striped high back. The sofa and
+    // table keep their established metre dimensions.
+    const p=kit.item({roomId:'family',width:.74*.94,depth:.80*.93,height:1.19*.90,symbol:'chair',...def});
+    p.scale.set(.94,.90,.93);
     // Cabriole-like front legs and gently swept rear supports are visible wood.
     for(const s of [-1,1]){
       rail(p,'Chair shaped front wooden leg',[[s*.289,.016,.302],[s*.299,.090,.285],[s*.280,.254,.256],[s*.301,.402,.247]],.022,chairWood,{segments:24});
@@ -251,9 +257,9 @@ export function buildTVRoomFurniture(THREE,site,plan,assets={}){
   }
   const family=plan.rooms.find(r=>r.id==='family'),familyNorth=Math.min(...family.polygon.map(p=>p[1]));
   stripedChair({id:'family-armchair-west',name:'North-wall striped wooden armchair',x:-2.78,z:familyNorth+.43,
-    notes:'High striped back, exposed curved walnut arms/frame/legs and plain blue cushion follow IMG_9944 and IMG_9960. North-wall location preserves the kitchen route.'},{bluePillow:true});
-  stripedChair({id:'family-armchair-east',name:'Striped wooden armchair beside the sofa',x:-.46,z:-8.93,yaw:-2.75,
-    notes:'Placed to the sofa’s right and forward, angled toward the TV. Its southern extent is north of z=-8.42, keeping the full hall opening clear.'});
+    notes:'Striped back, exposed curved walnut arms/frame/legs and plain blue cushion follow IMG_9944, IMG_9960 and IMG_0027. Estimated chair envelope reduced from 0.74×0.80×1.19 m to 0.696×0.744×1.071 m; the seat is about 0.440 m high. North-wall location preserves the kitchen route.'},{bluePillow:true});
+  stripedChair({id:'family-armchair-east',name:'Striped wooden armchair beside the sofa',x:-.09,z:-8.95,yaw:-2.15,
+    notes:'Photo-scaled chair tucked toward the east wall and turned toward the room/TV. Its collision box leaves approximately 0.738 m between the chair and the unchanged small table, compared with 0.375 m previously. The north-shifted book cabinet and hall doorway remain clear; exact placement is inferred.'});
 
   const tableX=-1.68,tableZ=-8.64,tableHeight=.51;
   const table=kit.item({id:'family-end-table',name:'Photographed small rectangular TV-room table',roomId:'family',x:tableX,z:tableZ,width:.70,depth:.55,height:tableHeight,symbol:'table',
@@ -339,31 +345,57 @@ export function buildTVRoomFurniture(THREE,site,plan,assets={}){
   tinyFigure('family-table-toy-figure-blue',tableX+.035,tableZ+.145,toyBlue,.40);
   tinyFigure('family-table-toy-figure-ivory',tableX+.025,tableZ-.215,toyIvory,.10);
 
-  const rugMap=canvasMap(THREE,'TV-room interpreted blue-gray ivory geometric rug',1024,1024,(ctx,w,h)=>{
-    ctx.fillStyle='#aaa99a';ctx.fillRect(0,0,w,h);
-    ctx.fillStyle='#6e7d7e';ctx.fillRect(24,24,w-48,h-48);ctx.fillStyle='#b9b7a5';ctx.fillRect(50,50,w-100,h-100);
-    ctx.strokeStyle='#5d6d70';ctx.lineWidth=7;ctx.strokeRect(68,68,w-136,h-136);
-    for(let row=0;row<4;row++)for(let col=0;col<3;col++){
-      const x=209+col*300,y=173+row*222;ctx.beginPath();
-      ctx.moveTo(x,y-78);ctx.lineTo(x+95,y);ctx.lineTo(x,y+78);ctx.lineTo(x-95,y);ctx.closePath();ctx.fillStyle=(row+col)%2?'#809093':'#ced0bd';ctx.fill();
-      ctx.beginPath();ctx.moveTo(x,y-40);ctx.lineTo(x+48,y);ctx.lineTo(x,y+40);ctx.lineTo(x-48,y);ctx.closePath();ctx.fillStyle='#a1aaa5';ctx.fill();
+  const rugMap=canvasMap(THREE,'TV-room IMG_0027 cream brown angular woven rug',1024,1152,(ctx,w,h)=>{
+    // The new photograph resolves the earlier blue-gray interpretation: a
+    // generous cream/tan field with thin brown angular outlines and sparse,
+    // elongated dark arrow/diamond clusters. Hidden parts repeat those forms.
+    ctx.fillStyle='#d7c7aa';ctx.fillRect(0,0,w,h);
+    function path(points){ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x*w,y*h):ctx.moveTo(x*w,y*h));ctx.closePath();}
+    ctx.strokeStyle='#80644b';ctx.lineWidth=4;
+    path([[.012,.012],[.988,.012],[.988,.988],[.012,.988]]);ctx.stroke();
+    ctx.strokeStyle='#694632';ctx.lineWidth=7;ctx.lineJoin='miter';
+    path([[.065,.205],[.205,.205],[.300,.115],[.700,.115],[.795,.205],[.935,.205],[.935,.385],[.865,.500],[.935,.615],[.935,.795],[.795,.795],[.700,.885],[.300,.885],[.205,.795],[.065,.795],[.065,.615],[.135,.500],[.065,.385]]);ctx.stroke();
+    function diamond(x,y,wide,high,fill){
+      path([[x-wide/2,y],[x,y-high/2],[x+wide/2,y],[x,y+high/2]]);ctx.fillStyle=fill;ctx.fill();
     }
-    ctx.fillStyle='#546468';for(let y=79;y<h-79;y+=27)for(const x of [81,w-81]){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+(x<w/2?18:-18),y+14);ctx.lineTo(x,y+27);ctx.closePath();ctx.fill();}
-    for(let y=0;y<h;y+=3){ctx.fillStyle=y%2?'rgba(38,43,37,.025)':'rgba(247,243,214,.055)';ctx.fillRect(0,y,w,1);}
+    function arrowCluster(x,y,scale=1){
+      const dx=.092*scale,dy=.021*scale;
+      // Long, pointed parallelograms flank a softer brown center diamond.
+      for(const side of [-1,1])for(let row=-1;row<=1;row++){
+        const yy=y+row*.026*scale;
+        path([[x+side*.028*scale,yy],[x+side*(.028*scale+dx),yy-dy],[x+side*(.083*scale+dx),yy-dy],[x+side*.083*scale,yy]]);
+        ctx.fillStyle=row===0?'#624332':'#71513b';ctx.fill();
+      }
+      diamond(x,y,.108*scale,.106*scale,'#a98d6e');
+      diamond(x,y,.048*scale,.044*scale,'#79583e');
+      diamond(x,y,.020*scale,.019*scale,'#d9c8a8');
+    }
+    arrowCluster(.50,.062,.84);arrowCluster(.50,.938,.84);
+    arrowCluster(.177,.340,.65);arrowCluster(.823,.340,.65);
+    arrowCluster(.177,.660,.65);arrowCluster(.823,.660,.65);
+    for(const [x,y]of [[.34,.28],[.66,.28],[.34,.72],[.66,.72],[.29,.50],[.71,.50]]){
+      diamond(x,y,.043,.028,'#a58b6c');diamond(x,y,.014,.012,'#cdb89a');
+    }
+    // Quiet warp/weft detail keeps the large pale field from looking flat.
+    for(let y=0;y<h;y+=3){ctx.fillStyle=y%2?'rgba(75,53,33,.028)':'rgba(255,247,222,.09)';ctx.fillRect(0,y,w,1);}
+    for(let x=0;x<w;x+=4){ctx.fillStyle=x%3?'rgba(255,244,216,.04)':'rgba(96,67,39,.025)';ctx.fillRect(x,0,1,h);}
   },{repeat:false});
-  const rugMat=fabric('TV-room muted geometric rug textile',0x9ca39b,rugMap),rugEdge=kit.material('TV-room rug bound edge',0x777e73,{roughness:1,wood:false});
-  const rug=kit.item({id:'family-geometric-rug',name:'Muted geometric TV-room rug',roomId:'family',x:-1.46,z:-9.02,width:3.02,depth:3.14,height:.009,bottom:.001,category:'detail',symbol:'rug',collide:false,
-    notes:'Low blue-gray, ivory and dark geometric rug interpreted from the visible borders and diamonds in IMG_9944/9946/9960; the full original motif is not visible.'});
-  roundedBox(rug,'Low rug bound backing',3.02,.006,3.14,0,.003,0,rugEdge,.008);
-  const top=kit.mesh(rug,'Woven geometric rug top',new THREE.PlaneGeometry(3.008,3.128),rugMat,0,.0068,0);top.rotation.x=-Math.PI/2;top.castShadow=false;
+  const rugMat=fabric('TV-room cream tan brown geometric rug textile',0xd7c7aa,rugMap),rugEdge=kit.material('TV-room warm tan rug bound edge',0xa48b6d,{roughness:1,wood:false});
+  const rug=kit.item({id:'family-geometric-rug',name:'Photographed cream and brown geometric TV-room rug',roomId:'family',x:-1.46,z:-9.02,width:3.12,depth:3.50,height:.009,bottom:.001,category:'detail',symbol:'rug',collide:false,
+    notes:'IMG_0027 resolves a cream/tan field, thin dark brown angular outline and elongated arrow/diamond motifs. Estimated 3.12×3.50 m rug gives the photographed broad floor coverage within the unchanged room. Hidden design is a restrained repeat of visible forms, not an exact photo crop.'});
+  roundedBox(rug,'Low rug bound backing',3.12,.006,3.50,0,.003,0,rugEdge,.008);
+  const top=kit.mesh(rug,'Woven geometric rug top',new THREE.PlaneGeometry(3.108,3.488),rugMat,0,.0068,0);top.rotation.x=-Math.PI/2;top.castShadow=false;
 
   const result=kit.finish();result.group.userData.note='TV-room seating and table from family photographs; estimated dimensions and documented source crops.';
   result.group.userData.photoDetails={sourcePhotos:['IMG_9947.jpeg','IMG_9960.jpeg'],eras:[1982,1986],pandaId:'family-sofa-panda',tableSupportId:'family-end-table',tableTopAboveFloor:tableHeight,
     tableDetailIds:['family-table-glass-bowl','family-table-white-bowl','family-table-toy-horse-brown','family-table-toy-horse-ivory','family-table-toy-horse-black','family-table-toy-figure-red','family-table-toy-figure-blue','family-table-toy-figure-ivory'],collisions:'All photographed tabletop and sofa details are nonblocking, supported by the existing table and sofa colliders.'};
+  result.group.userData.scaleRefinement={sourcePhoto:'IMG_0027.jpeg',globalScaleChanged:false,roomWallsChanged:false,sofaAndTableChanged:false,chairDimensionsBefore:[.74,.80,1.19],chairDimensionsAfter:[.74*.94,.80*.93,1.19*.90],
+    eastChairBefore:{x:-.46,z:-8.93,yaw:-2.75},eastChairAfter:{x:-.09,z:-8.95,yaw:-2.15},tableChairClearanceBefore:.37534,tableChairClearanceAfter:.73830,rugDimensions:[3.12,3.50],
+    notes:'Only the chair models are modestly rescaled. The east chair moves toward the wall, and the existing bookcase becomes the photographed oak door cabinet farther north along that wall. Photo-based dimensions remain estimates.'};
   return {...result,notes:[
     'Blue sofa fabric, piped cushions and floor skirt follow IMG_9946.jpeg and IMG_9947.jpeg. The fish-pillow front is a cropped texture supplied by the asset loader.',
-    'The striped high-back wood-framed chairs and plain blue cushion follow IMG_9944.jpeg and IMG_9960.jpeg. The right chair is moved north of the hall doorway to preserve circulation.',
-    'The little honey-wood table is estimated at 0.70×0.55×0.51 m. The geometric rug and tiny table details are restrained interpretations of partially visible objects.',
+    'The striped wood-framed chairs and plain blue cushion follow IMG_9944.jpeg, IMG_9960.jpeg and IMG_0027.jpeg. Chair envelopes reduce from 0.74×0.80×1.19 m to 0.696×0.744×1.071 m, giving a roughly 0.440 m seat. The right chair moves toward the east wall with about 0.738 m of clear floor beside the unchanged table; hall and kitchen circulation remain open.',
+    'The little honey-wood table retains its estimated 0.70×0.55×0.51 m dimensions. IMG_0027 replaces the earlier rug interpretation with a 3.12×3.50 m cream/tan field, thin brown angular border, and dark elongated arrow/diamond motifs. Exact rug size and hidden design are estimates.',
     'IMG_9947 supplies the sofa’s black-and-white plush panda. IMG_9960 supplies a fuller clear popcorn bowl, second decorated white bowl, and a cluster of small painted figures and horses; their exact identities and placements are inferred. Both eras retain these general household objects.',
   ]};
 }

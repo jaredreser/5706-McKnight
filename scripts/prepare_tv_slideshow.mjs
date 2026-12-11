@@ -61,10 +61,13 @@ const sourcePlan=[
   ['mothers-bicycle','IMG_9950.jpeg','backyard','Mom’s green bicycle with the yellow child seat'],
   ['backyard-playset','IMG_0023.jpeg','backyard','Wooden playset, swings and the east fence'],
   ['childs-outdoor-table','IMG_0024.jpeg','backyard','Yellow child’s table, food dish and water cup'],
+  ['front-room-curtains','IMG_0026.jpeg','front-room','Family in front of the living and dining room curtains'],
+  ['tv-room-cabinet-rug','IMG_0027.jpeg','tv-room','TV-room cabinet, striped chair and patterned rug'],
+  ['tandem-wooden-swing','IMG_9945.jpeg','backyard','Two children on the wooden tandem swing'],
 ];
 
 const duplicateAliases=new Map([['IMG_9949(1).jpeg','IMG_9949.jpeg'],['IMG_9959(1).jpeg','IMG_9959.jpeg']]);
-assert.equal(sourcePlan.length,31,'Expected all 31 unique supplied photographs.');
+assert.equal(sourcePlan.length,34,'Expected all 34 unique supplied photographs.');
 assert.equal(new Set(sourcePlan.map(item=>item[0])).size,sourcePlan.length,'Slide IDs must be unique.');
 assert.equal(new Set(sourcePlan.map(item=>item[1])).size,sourcePlan.length,'Source filenames must appear once.');
 const found=(await fs.readdir(sourceDirectory)).filter(name=>/\.(?:jpe?g|png|webp)$/i.test(name)).sort();

@@ -12,6 +12,9 @@ export const vehiclePlacements=[
 
 export function buildVehicles(THREE,site){
   const group=new THREE.Group();group.name='family vehicles';
+  // These are the family's own cars even when parked/driven beyond the lot.
+  // Inherited exemption preserves the authored paint, chrome and decals.
+  group.userData.keepColor=true;
   const builders={mustang:buildMustang,volvo:buildVolvo,jeep:buildJeep};
   const colliders=[],instances=[];
   for(const placement of vehiclePlacements){
@@ -48,6 +51,6 @@ export function buildVehicles(THREE,site){
     Object.assign(c,{minX:b.min.x,maxX:b.max.x,minZ:b.min.z,maxZ:b.max.z,minY:b.min.y,maxY:b.max.y});
     return true;
   }
-  group.userData.note='Drivable recollection-based vehicles. Mustang and Volvo body styles are first-pass interpretations pending confirmation.';
+  group.userData.note='Drivable recollection-based family vehicles retain their original colors on and off the property. Mustang and Volvo body styles are first-pass interpretations pending confirmation.';
   return {group,colliders,instances,updatePose};
 }

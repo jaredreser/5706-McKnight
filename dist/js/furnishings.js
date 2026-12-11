@@ -9,6 +9,7 @@ import {buildChildhoodKeepsakes} from './childhood-keepsakes.js';
 import {buildChildhoodWardrobe} from './childhood-wardrobe.js';
 import {buildTVRoomFurniture} from './tv-room-furniture.js';
 import {buildTVRoomShell} from './tv-room-shell.js';
+import {buildFrontRoomCurtains} from './front-room-curtains.js';
 import {airplaneArtwork} from './bedroom-photo-assets.js';
 import {pointInPolygon} from './floorplan.js';
 
@@ -17,9 +18,9 @@ export const furnishingRoomSummaries={
   ensuite:'Shower, toilet, and sink vanity.',
   kitchen:'Navy tiled counters, appliances, two wooden counter stools, brown pottery, breakfast and children’s tables, and Goldfish crackers, animal crackers and Nilla Wafers.',
   utility:'Washer, dryer, water heater, and sewing table.',
-  dining:'Oval dining table and chairs.',
-  living:'Coffee table, front-wall buffet, and corner armchair.',
-  family:'Blue ribbed sofa with the fish pillow and panda, striped wooden armchairs, a small table with popcorn and toy figures, childhood drawings, and the TV’s five-second family-photo slideshow.',
+  dining:'Oval dining table and chairs, with the photographed taupe patterned curtains and cream sheers at the street-facing window.',
+  living:'Coffee table, front-wall buffet, corner armchair, and the photographed taupe patterned curtains and cream sheers at the street-facing window.',
+  family:'Blue ribbed sofa with the fish pillow and panda, striped wooden armchairs, a cream and brown angular-patterned rug, oak book cabinet, small table with popcorn and toy figures, childhood drawings, and the TV’s five-second family-photo slideshow.',
   child:'Yellow bed, ribboned bolster, headboard keepsakes and textile, soldier lamps, stuffed animals, playable racing set and The Time Machine on the low table, curled rocking chair, red curtains, fan-shaped hanging, and airplane needlepoint.',
   'child-closet':'Mirrored RESER shirt, striped bicycle polo, light-blue shirt with suspenders, navy tracksuit, taekwondo uniform with yin-yang patches, and comics topped by Off on a Comet.',
   master:'Bed with pillows, cover, and wooden headboard.',
@@ -36,7 +37,7 @@ export const furnishingEraRoomSummaries={
 
 export function buildFurnishings(THREE,site,plan,assets={}){
   const bedroom=buildChildhoodBedroom(THREE,site,plan,{airplaneAspect:airplaneArtwork.width/airplaneArtwork.height,...assets});
-  const parts=[buildBathrooms(THREE,site,plan),buildKitchenUtility(THREE,site,plan),buildTablesStorage(THREE,site,plan),buildRememberedInterior(THREE,site,plan,{...assets,childTableHeight:bedroom.anchors.table.topY}),bedroom,buildBedroomRacingSet(THREE,site,plan,bedroom.anchors),buildChildhoodCrib(THREE,site,plan,bedroom.anchors),buildChildhoodKeepsakes(THREE,site,plan,bedroom.anchors),buildChildhoodWardrobe(THREE,site,plan),buildTVRoomFurniture(THREE,site,plan,assets),buildTVRoomShell(THREE,site,plan,assets)];
+  const parts=[buildBathrooms(THREE,site,plan),buildKitchenUtility(THREE,site,plan),buildTablesStorage(THREE,site,plan),buildRememberedInterior(THREE,site,plan,{...assets,childTableHeight:bedroom.anchors.table.topY}),bedroom,buildBedroomRacingSet(THREE,site,plan,bedroom.anchors),buildChildhoodCrib(THREE,site,plan,bedroom.anchors),buildChildhoodKeepsakes(THREE,site,plan,bedroom.anchors),buildChildhoodWardrobe(THREE,site,plan),buildTVRoomFurniture(THREE,site,plan,assets),buildTVRoomShell(THREE,site,plan,assets),buildFrontRoomCurtains(THREE,site,plan)];
   const group=new THREE.Group();group.name='Remembered interior furnishings';
   group.add(...parts.map(part=>part.group));
   const items=parts.flatMap(part=>part.items),colliders=parts.flatMap(part=>part.colliders);
@@ -55,7 +56,7 @@ export function buildFurnishings(THREE,site,plan,assets={}){
   }
   function setCutaway(on){cutaway=Boolean(on);applyCutaway();}
   const getRoomSummary=roomId=>furnishingEraRoomSummaries[currentYear]?.[roomId]??furnishingRoomSummaries[roomId]??'';
-  group.userData={itemCount:items.length,currentYear,source:'Jared’s layout and family photographs',note:'The sketch establishes room relationships; family photographs refine the child bedroom, closet clothes, hall bath, TV-room furniture and paneling, and kitchen counter finishes. Some dimensions, positions and era-specific appearances remain estimates.'};
+  group.userData={itemCount:items.length,currentYear,source:'Jared’s layout and family photographs',note:'The sketch establishes room relationships; family photographs refine the child bedroom, closet clothes, hall bath, TV-room furniture and paneling, kitchen counter finishes, and front living/dining curtains. Some dimensions, positions and era-specific appearances remain estimates.'};
   const animatedParts=parts.filter(part=>typeof part.update==='function');
   function update(dt){for(const part of animatedParts)part.update(dt);}
   return {group,items,colliders,bedroomAnchors:bedroom.anchors,interactives:parts.flatMap(part=>part.interactives||[]),notes:parts.flatMap(part=>part.notes||[]),setEra,getEra:()=>currentYear,getRoomSummary,setCutaway,setVisible,update};

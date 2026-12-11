@@ -1,6 +1,6 @@
-# Photographed TV-room seating and small table
+# Photographed TV-room furniture and rug
 
-`dist/js/tv-room-furniture.js` builds the family-room sofa, both armchairs, the small table and a few visible accessories. It exports `buildTVRoomFurniture(THREE, site, plan, assets = {})`, returning the furnishing kit's `group`, `items` and `colliders`, plus source notes. The four existing furniture IDs are retained. Only their previous creation calls were removed from `remembered-interior.js`; the television, other rooms, electronics and comics are unchanged.
+`dist/js/tv-room-furniture.js` builds the family-room sofa, both armchairs, small table, rug and photographed accessories. It exports `buildTVRoomFurniture(THREE, site, plan, assets = {})`, returning the furnishing kit's group, item records, colliders and notes. `dist/js/tables-storage.js` builds the photographed oak book cabinet using the existing `family-bookshelf` ID. No duplicate cabinet is added. The television remains in `remembered-interior.js`.
 
 ## Photographic references
 
@@ -10,8 +10,9 @@
 | `IMG_9946.jpeg` | Piped sofa seat cushions, low fabric skirt, blue upholstery and the dark fish-pattern throw pillow. |
 | `IMG_9944.jpeg` | Tall chair back with ivory, muted blue-gray and dusty rose stripes; exposed curved wood arms, frame and legs; visible geometric rug border. |
 | `IMG_9960.jpeg` | Curved crest of the striped wooden chair, plain blue throw cushion, small honey-colored rectangular table, glass snack bowl, tiny toy horses and a remote on the sofa arm. |
+| `IMG_0027.jpeg` | Large cream/tan rug with a thin brown angular outline and elongated dark arrow/diamond motifs; warm oak cabinet with two lower doors, small brass-colored knobs, shaped apron and books above; the striped chair beside it. |
 
-The photographs establish shape and material relationships, not measured dimensions. Furniture sizes, the unseen backs of pieces, and the rug's complete pattern are estimates fitted to the current room shell. Colors are interpreted across the different photographic lighting and print tones.
+The photographs establish visible forms and material relationships, not measured dimensions of the original house. Furniture sizes, hidden construction, rug portions obscured by people, and exact placements remain estimates fitted to the existing room shell. Colors are interpreted across photographic lighting and print tones. These room furnishings appear in both 1982 and 1986; the photographs do not establish each object's installation date.
 
 ## Dimensions and placement
 
@@ -20,23 +21,31 @@ Dimensions are metres. Position is the furniture footprint center in the applica
 | Existing ID | Width × depth × height | Center X, Z | Facing and placement |
 | --- | --- | --- | --- |
 | `family-sofa` | 2.08 × 0.86 × 0.98 | −1.59, −7.32 | Existing south-wall location, yaw π, facing north toward the television. |
-| `family-armchair-west` | 0.74 × 0.80 × 1.19 | −2.78, `familyNorth + 0.43` | North-wall chair, facing south, with the plain blue cushion. |
-| `family-armchair-east` | 0.74 × 0.80 × 1.19 | −0.46, −8.93 | To the sofa's right and farther north, yaw −2.75, angled toward the TV. |
+| `family-armchair-west` | 0.6956 × 0.744 × 1.071 | −2.78, −10.8686 | North-wall chair, facing south, with the plain blue cushion. |
+| `family-armchair-east` | 0.6956 × 0.744 × 1.071 | −0.09, −8.95 | Tucked toward the east wall, yaw −2.15, angled toward the room and TV. |
 | `family-end-table` | 0.70 × 0.55 × 0.51 | −1.68, −8.64 | Photographed small rectangular table in front of the sofa. |
+| `family-bookshelf` | 1.02 × 0.40 × 1.57 | +0.20, −10.05 | Oak two-door base with books above, facing west; existing bookcase ID and east wall retained. |
+| `family-geometric-rug` | 3.12 × 3.50 × 0.009 | −1.46, −9.02 | Large cream-and-brown rug beneath the seating area; nonblocking. |
 
-The sofa retains its previous footprint. The table leaves approximately **0.615 m** between its southern edge and the sofa's front footprint. The west side of the table remains open for circulation. The right chair's rotated footprint has its southernmost point at approximately **Z = −8.419**, north of the hall doorway's **−8.11 to −7.09** opening. Its easternmost footprint point is approximately **X = +0.035**, west of the bookcase's **X = +0.10** edge. The room walls and openings have not moved.
+The sofa and table retain their previous sizes and positions. Their front-to-front footprint gap remains approximately **0.615 m**. Only the chairs receive a modest size correction, from the former **0.74 × 0.80 × 1.19 m** envelopes to the dimensions above. Their modeled seat tops are about **0.440 m above the floor**.
 
-The builder records actual world-space geometry bounds separately from each stated footprint. The four furniture pieces have colliders. The low rug, bowl and toys are nonblocking detail items.
+Moving and rotating the east chair widens the clear gap beside the table from **0.375 m to 0.738 m**. The former gap was narrower than the avatar's **0.44 m diameter**. The chair's new collision envelope spans x **−0.5917 to +0.4117** and z **−9.4447 to −8.4553**. Its southern edge stays **0.345 m north** of the hall opening at z **−8.11 to −7.09**. The existing bookcase shifts north from **(+0.25, −9.25)** to **(+0.20, −10.05)** to accommodate the chair without overlapping it.
+
+The model's room polygon is approximately **3.89 × 4.55 m**, with about **3.77 × 4.48 m** between finished wall faces. These are measurements of the current reconstruction, whose interior partitions remain provisional. No room wall, door, sofa, table, or global world scale changes for this furniture adjustment. Camera changes and the broader diagnosis are documented in `ROOM_SCALE_REVIEW.md`.
+
+Actual world-space mesh bounds are recorded separately from declared furniture envelopes. The sofa, chairs, table and cabinet have colliders; the rug, bowls, panda and tiny toys are nonblocking details.
 
 ## Materials and modeled detail
 
 The sofa uses three separate soft seat cushions and three separate back cushions, continuous sewn piping, rounded arms and a fabric skirt reaching close to the floor. Its procedural upholstery uses a 0.216 m texture tile with twelve subtle channels, corresponding to an estimated 18 mm spacing. Finer crossing threads and a restrained bump map provide weave without turning the upholstery into broad decorative stripes. Physical UV coordinates preserve the fabric scale across the backs, seats, arms and skirt. The skirt has small modeled folds and outward-facing surfaces.
 
-The chairs use a high contoured upholstered back within a curved wooden frame, an arched wooden crest, exposed sweeping arms, shaped front legs, rear supports and piped seat cushions. The striped fabric repeats every approximately 0.128 m, with broad muted blue-gray bands, warm ivory spaces and narrow dusty rose and pale accent lines. The plain blue cushion belongs to the north-wall chair. The material and wood-frame design are based on the photographs; an exact furniture maker or model is not assigned.
+The chairs use a contoured striped back within a curved wooden frame, arched wooden crest, exposed sweeping arms, shaped front legs, rear supports and piped seat cushions. Their approximately 12 cm stripe repeat combines broad muted blue-gray bands, warm ivory spaces and narrow dusty rose accents. The plain blue cushion belongs to the north-wall chair. The material and frame design follow the photographs; no exact furniture maker or model is assigned.
 
-The table has a softly rounded honey-wood top, an apron on all four sides and four rounded square wooden legs. Its grain follows the tabletop and structural parts. The glass bowl has a thin modeled shell and lip, with a few small pale snack pieces. Two tiny original toy-horse forms recall the miniatures visible in the photograph. A small remote with a warm surround and dark keys rests on the sofa arm. These accessories remain modest in size and do not create extra walking obstacles.
+The table has a softly rounded honey-wood top, aprons and four rounded square legs. Its glass bowl contains modeled popcorn; a second decorated white bowl, three tiny horses and three painted figures follow the visible table details. A small remote rests on the sofa arm, and the plush panda sits opposite the fish pillow. The accessories retain their established support positions and create no extra walking obstacles. See `TV_KITCHEN_PHOTO_DETAILS.md` for these details.
 
-The geometric rug uses muted blue-gray, ivory and dark accents. Its diamonds and triangular border interpret the partially visible motif; they are not presented as an exact recovery of the entire rug.
+`IMG_0027` corrects the earlier blue-gray rug interpretation. The updated rug has a generous **cream/tan field**, **thin dark brown angular border**, sparse small diamonds and **elongated dark arrow/diamond clusters**. Subtle procedural warp and weft suggest woven fabric. Its hidden portions repeat the visible forms conservatively; this is not an exact recovery or a crop of the full photograph.
+
+The same image resolves the bookcase's lower section into **two plain oak doors** with small brass-colored knobs and a shaped foot-level apron. A lower ledge stands approximately **0.93 m above the floor**, with an open bay of varied dark cloth-bound books above it. Its full upper extent and concealed construction are inferred. Reusing the existing bookcase ID avoids adding another large object to the room.
 
 ## Original fish-pillow texture
 
@@ -48,4 +57,4 @@ The front texture is mapped onto a soft, slightly bowed cushion face with dark f
 
 Canvas texture creation is optional and guarded, so the module constructs in headless Node without a DOM. A headless build uses solid fallback fabric colors while retaining the same geometry and dimensions. All geometry is batched by material using the existing furnishing kit. The photographed pillow texture is supplied by the existing asset loader; the furniture module makes no network requests.
 
-Local checks cover JavaScript syntax, complete model construction, finite vertex attributes, actual geometry bounds and the proposed furniture footprints. The current module creates **8 items**, **4 solid furniture colliders**, **20 material batches** and **48,766 triangles** in the DOM-free check. Integrated room-entry, furnishing-approach and whole-house navigation checks are performed by the parent build workflow before publication.
+JavaScript syntax and all **32 geometry verification groups** pass. All **17 rooms** and active furnishings remain reachable in both years. The application regression also walks the actual controller through the formerly blocked table/chair gap in **1982 and 1986**, retaining the 0.22 m avatar radius. The fine-pointer and touch integration checks each pass **32 groups**. These checks establish geometry, clearance and application behavior, not historical measurement accuracy or live GPU performance.

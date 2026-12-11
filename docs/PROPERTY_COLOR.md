@@ -15,11 +15,13 @@ const propertyColor=applyPropertyColor(THREE,scene,site.lot,{
 });
 ```
 
-`userData.keepColor=true` on an object, an ancestor within the supplied root, or a material exempts that surface. The option lists provide the same exemptions without editing model builders. In this scene, all grass and road surfaces, including the junction and road slab joints, receive explicit exemptions. Sidewalks, curbs and private driveways use the property boundary and become grayscale off the lot. Owned boundary fences may also be kept in color.
+`userData.keepColor=true` on an object, an ancestor within the supplied root, or a material exempts that surface. The option lists provide the same exemptions without editing model builders. In this scene, all grass and road surfaces, including the junction and road slab joints, receive explicit exemptions. The family vehicle group's inherited exemption preserves the Mustang, Volvo and Jeep's original colors wherever they are parked or driven. The cable car's dedicated yellow material is also exempt, keeping its triangle, two grips and yellow trolley parts yellow across the property line. Sidewalks, curbs and private driveways still use the property boundary and become grayscale off the lot. Owned boundary fences may also be kept in color.
 
 `userData.monochrome=true` on an object, ancestor, or material forces the whole affected surface to grayscale. This is used for neighboring trees, so their overhanging branches remain part of the grayscale surroundings. An explicit keep-color exemption has priority over this tag.
 
-Untagged, nonexempt objects use their world position. Cars and the street bicycle therefore use the same rule as their surroundings, and a car regains color as it crosses into the lot. A car straddling the boundary is treated per visible fragment. There is no frame-by-frame material swapping, texture rewrite, or additional update hook.
+Untagged, nonexempt objects use their world position. The street bicycle still follows this rule, and an unexempt moving object straddling the boundary is treated per visible fragment. The family's three cars are explicit exceptions, so crossing the parcel boundary never changes their colors. There is no frame-by-frame material swapping, texture rewrite, or additional update hook.
+
+The cable assembly's `cable-to-east-neighbor` scope carries a forced-monochrome batch tag because it reaches beyond the fence. Its dedicated yellow material's higher-priority `keepColor` tag survives geometry batching and exempts only the yellow pieces. The supporting neighbor tree remains in separate `always-gray` batches, including branches that overhang the property. Neither exemption changes the authored paint or texture colors.
 
 The returned controller provides:
 
@@ -65,6 +67,6 @@ An offline renderer can produce a mask from these modes and world positions, the
 
 ## Validation
 
-Run `node scripts/verify_property_color.mjs`. The 11 deterministic checks use the actual bundled Three.js material classes, shader sources, and transforms. They cover the real lot and parked vehicle positions, boundary crossings, forced neighbor ownership, grass/paving exemptions, source/texture isolation, supported shader construction, hook chaining, instanced transforms, metadata/CPU parity, and cleanup.
+Run `node scripts/verify_property_color.mjs`. The 12 deterministic checks use the actual bundled Three.js material classes, shader sources, and transforms. They cover the real lot and parked vehicle positions, unexempt boundary crossings, forced neighbor ownership, grass/paving exemptions, source/texture isolation, supported shader construction, hook chaining, instanced transforms, metadata/CPU parity, and cleanup. A real-model regression additionally builds all three family cars and the backyard, verifies that vehicle materials and colors stay unchanged while driving outside the lot, checks the yellow handhold exemption after batching, and confirms that the east-neighbor tree remains forced gray.
 
 These checks do not claim a browser or WebGL render. Their scope is shader construction, material state, transforms, and the exact CPU reference rule. Three.js upgrades require reviewing the injection points; the test deliberately checks revision 160.

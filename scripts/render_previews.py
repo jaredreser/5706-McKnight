@@ -209,6 +209,12 @@ if source.get('sceneMode') in ('room-photo-review','wardrobe-details','tv-room-p
     detail_data=bpy.data.lights.new('Interior review soft fill','AREA');detail_data.energy=125;detail_data.shape='DISK';detail_data.size=2.4;detail_data.color=(1.0,.97,.91)
     detail_fill=bpy.data.objects.new('Interior review soft fill',detail_data);bpy.context.collection.objects.link(detail_fill)
 views={
+    'tv-room-walking':{'position':(-.12,1.965,-7.75),'target':(-1.45,1.30,-10.55),'vfov':60},
+    'tv-room-rug-cabinet':{'position':(-2.9,2.10,-7.98),'target':(-.34,1.00,-9.85),'lens':25},
+    'front-room-curtains':{'position':(-3.9,1.965,-6.05),'target':(-3.95,1.58,-1.85),'vfov':60},
+    'wooden-tandem-swing':{'position':(5.9,1.65,-16.5),'target':(3.16,1.15,-18.91),'lens':45},
+    'colored-family-cars':{'position':(-7.5,3.5,20.0),'target':(-.2,.95,12.75),'lens':32},
+    'yellow-cable-handhold':{'position':(4.3,2.55,-22.1),'target':(6.6913,2.5673,-23.4122),'lens':45},
     'neighborhood-front':{'position':(-2.5,3.4,21.7),'target':(-2,1.7,-3),'lens':24},
     'street-west':{'position':(6,1.85,11.25),'target':(-52,2.9,7.4),'lens':31},
     'street-east':{'position':(-11,1.85,11.35),'target':(38,2.6,7.8),'lens':31},
@@ -307,13 +313,15 @@ for name in args.views.split(','):
         camera.rotation_euler=(0,0,0);camera_data.type='ORTHO';camera_data.ortho_scale=v['ortho']
         scene.render.resolution_x=1100;scene.render.resolution_y=1100 if name=='rooms' else 1400
     else:
-        camera_data.type='PERSP';camera_data.lens=v['lens'];aim(camera,xyz(v['target']))
+        camera_data.type='PERSP';camera_data.sensor_fit='HORIZONTAL'
+        camera_data.lens=36/(2*math.tan(math.radians(v['vfov'])/2)*(args.width/args.height)) if 'vfov' in v else v['lens']
+        aim(camera,xyz(v['target']))
         scene.render.resolution_x=args.width;scene.render.resolution_y=args.height
     png=temporary/(name+'.png');scene.render.filepath=str(png)
     start=time.time();bpy.ops.render.render(write_still=True)
     webp=out/(name+'.webp')
     subprocess.run([python,'-c','from PIL import Image;import sys;Image.open(sys.argv[1]).save(sys.argv[2],"WEBP",quality=94,method=6)',str(png),str(webp)],check=True)
-    item={'view':name,'path':str(webp),'seconds':round(time.time()-start,2),'bytes':webp.stat().st_size,
+    item={'view':name,'path':str(webp),'seconds':round(time.time()-start,2),'bytes':webp.stat().st_size,'camera':v,
           'sceneMode':source.get('sceneMode','exterior'),'year':source.get('year',1986),'propertyColor':source.get('propertyColor'),'neighborhood':source.get('neighborhood'),'includeLabels':source.get('includeLabels',False),'televisionSlideshow':source.get('televisionSlideshow'),'sourceHashes':source['sourceHashes'],'assetHashes':source.get('assetHashes',{})}
     prior[name]=item;save_provenance()
     results.append(item);print('PREVIEW_READY '+json.dumps(item),flush=True)

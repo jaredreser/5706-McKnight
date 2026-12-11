@@ -1,4 +1,4 @@
-# Backyard photograph details
+# Backyard photograph details (v17, with v18 correction)
 
 This pass uses Jared's `IMG_0023.jpeg` and `IMG_0024.jpeg`. Coordinates below are world metres: positive x is east, positive z is south toward the street. The photographs establish colors and visible forms; exact measurements, concealed construction, and some placements remain estimates. No product brand is assigned.
 
@@ -15,7 +15,7 @@ The fort keeps its existing position, approximately 2 m-square platform, 1.30 m 
 | `backyard-fort` | 6.000, -20.700 | 1982 and 1986 | Natural vertical board enclosure; yaw 0.55 radians |
 | `backyard-fort-swings` | 6.000, -20.700 | 1982 and 1986 | Existing frame and regular seat, now a black flexible U-shaped belt on silver chain links |
 | `backyard-toddler-swing` | 3.221887, -18.879426 | 1982 | Wooden slatted seat, arms, back, pale ropes, and front strap; yaw 0.55 radians |
-| `backyard-horse-swing` | 3.221887, -18.879426 | 1986 | Previously remembered brown tandem horse, in the same swing bay |
+| `backyard-horse-swing` | 3.221887, -18.879426 | 1986 | Flat wooden tandem swing from IMG_9945, in the same swing bay |
 | `backyard-child-swing` | 0.000, -20.900 | 1982 and 1986 | Separate existing tree-hung child swing, with refined slats, arms, and ropes |
 
 The regular belt seat spans approximately 0.57 m, with a 0.205 m depth. Its center hangs 0.52 m above ground and its ends rise to 0.76 m. These dimensions interpret the visible sag rather than claim a measured original.
@@ -43,11 +43,13 @@ At Jared's request, the feeding pieces from `IMG_0024` sit indoors on the existi
 
 Both use `kitchen-kids-table` as their support, at 0.520 m above the interior floor, or world y = 0.985 m. They appear in both years, add no independent colliders, and fit inside the existing tabletop. Their dimensions, water level, lid profile, and indoor placement are estimated. No existing table, buffet object, or appliance moves for these additions.
 
-## Television photographs
+## Television photographs in the original v17 pass
 
 Both supplied photographs join the television slideshow, bringing it to **31 unique photos**. The existing **five-second interval** is unchanged. Full reference photographs appear on the TV; the new fence, playset, furniture, and cups are modeled scene objects.
 
-## Verification and review
+The later v18 pass adds IMG_0026, IMG_0027 and IMG_9945, for 34 photographs in total, and replaces the rounded horse interpretation with the photographed flat timber tandem swing. See `ROOM_SCALE_REVIEW.md` for the current corrections.
+
+## Verification and review of the original v17 pass
 
 The geometry/navigation suite passes 32 check groups with all 17 rooms reachable in both years and paths around the new outdoor table and swing seats. The nine era checks cover the mutually exclusive swing models and colliders. The app integration suite passes 30 groups with fine-pointer input and 30 with touch-style input; it uses a mocked DOM/renderer, so this does not claim a live WebGL browser test. The property-color suite passes 11 groups and the slideshow suite passes 12.
 

@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "slideCount": 31,
+  "slideCount": 34,
   "secondsPerSlide": 5,
-  "loopDurationSeconds": 155,
+  "loopDurationSeconds": 170,
   "settings": {
     "format": "image/webp",
     "maxEdge": 960,
@@ -29,9 +29,9 @@
       "reason": "Byte-identical reupload; the original already appears once in the slideshow."
     }
   ],
-  "uniqueSourceHashes": 31,
-  "sourceTotalBytes": 11604859,
-  "outputTotalBytes": 2591676,
+  "uniqueSourceHashes": 34,
+  "sourceTotalBytes": 12812947,
+  "outputTotalBytes": 2775938,
   "slides": [
     {
       "id": "aerial-block",
@@ -559,6 +559,57 @@
       "height": 720,
       "bytes": 81982,
       "outputSha256": "ffc8ce0754ead8b0497c84611031388502ba2422d0e121fc2525b88d947438fc"
+    },
+    {
+      "id": "front-room-curtains",
+      "index": 31,
+      "section": "front-room",
+      "title": "Family in front of the living and dining room curtains",
+      "sourceFilename": "IMG_0026.jpeg",
+      "sourceSha256": "04198451e02422bf0c1ab5cf38417f62547373f2b0b9363246cc8f9512f19b56",
+      "sourceBytes": 446384,
+      "sourceWidth": 1536,
+      "sourceHeight": 1152,
+      "filename": "32-front-room-curtains.webp",
+      "url": "assets/tv-slideshow/32-front-room-curtains.webp",
+      "width": 960,
+      "height": 720,
+      "bytes": 75708,
+      "outputSha256": "d7240e62bf821c0137294dbb9e39d1ea1f1c8c3bc7f9c16a8d63e14f61cc8748"
+    },
+    {
+      "id": "tv-room-cabinet-rug",
+      "index": 32,
+      "section": "tv-room",
+      "title": "TV-room cabinet, striped chair and patterned rug",
+      "sourceFilename": "IMG_0027.jpeg",
+      "sourceSha256": "5020e3ffc08073b27496247b57fc568bc65c7ad5aa46d0ae5c2fb63f68778330",
+      "sourceBytes": 360323,
+      "sourceWidth": 1536,
+      "sourceHeight": 1152,
+      "filename": "33-tv-room-cabinet-rug.webp",
+      "url": "assets/tv-slideshow/33-tv-room-cabinet-rug.webp",
+      "width": 960,
+      "height": 720,
+      "bytes": 60056,
+      "outputSha256": "f2563a92a501c15ad2c4937b904e79152a31d478815528eaeec59b850a0a64a7"
+    },
+    {
+      "id": "tandem-wooden-swing",
+      "index": 33,
+      "section": "backyard",
+      "title": "Two children on the wooden tandem swing",
+      "sourceFilename": "IMG_9945.jpeg",
+      "sourceSha256": "3a861b2b984af4e6689f43f720eb8e18b463cd92625b1933ae4b2a456e1d5ae3",
+      "sourceBytes": 401381,
+      "sourceWidth": 1152,
+      "sourceHeight": 1536,
+      "filename": "34-tandem-wooden-swing.webp",
+      "url": "assets/tv-slideshow/34-tandem-wooden-swing.webp",
+      "width": 720,
+      "height": 960,
+      "bytes": 48498,
+      "outputSha256": "b05ea92b22b83b15bb6be9234eee2459e49438b3f9a2a0979e5117c9a53be62b"
     }
   ]
 }

@@ -6,7 +6,8 @@
 import assert from 'node:assert/strict';
 import * as THREE from '../dist/vendor/three.module.min.js';
 import {site} from '../dist/js/site.js';
-import {vehiclePlacements} from '../dist/js/vehicles.js';
+import {vehiclePlacements,buildVehicles} from '../dist/js/vehicles.js';
+import {buildBackyardMemories} from '../dist/js/backyard-memories.js';
 import {applyPropertyColor,samplePropertyColor,samplePropertyMask,PROPERTY_COLOR_SCHEMA,PROPERTY_GRAY_WEIGHTS} from '../dist/js/property-color.js';
 
 const results=[];
@@ -43,7 +44,7 @@ check('final-output grayscale removes warm lighting/fog tints while preserving i
   assert.deepEqual(samplePropertyColor(new THREE.Color().setRGB(.1,.5,.8),[0,2,-5],site.lot),[.1,.5,.8]);
 });
 
-check('world masks follow a movable car without replacing its material or texture',()=>{
+check('world masks follow an unexempt movable object without replacing its material or texture',()=>{
   const group=new THREE.Group(),car=mesh();group.add(car);
   car.position.set(-4.5,.5,13.77);
   const effect=applyPropertyColor(THREE,group,site.lot),material=car.material,point=new THREE.Vector3(0,0,0);
@@ -55,6 +56,38 @@ check('world masks follow a movable car without replacing its material or textur
   assert.equal(effect.sampleMask(car.localToWorld(new THREE.Vector3(-.4,0,0))),0);
   assert.equal(effect.sampleMask(car.localToWorld(new THREE.Vector3(.4,0,0))),1,'A straddling car uses each visible fragment’s world location');
   effect.dispose();
+});
+
+check('real family cars and yellow cable grips retain source colors while the neighbor tree stays gray',()=>{
+  const root=new THREE.Group(),vehicles=buildVehicles(THREE,site),backyard=buildBackyardMemories(THREE,site);
+  root.add(vehicles.group,backyard.group);
+  assert.equal(vehicles.group.userData.keepColor,true,'A family-vehicle ancestor supplies the exemption while driving');
+  const authored=[];
+  vehicles.group.traverse(object=>{if(object.isMesh)for(const material of Array.isArray(object.material)?object.material:[object.material])authored.push({object,material,color:material.color?.clone(),map:material.map});});
+  const yellow=[];backyard.group.traverse(object=>{if(object.isMesh&&object.material.name==='Cable car yellow molded body')yellow.push({object,material:object.material,color:object.material.color.clone()});});
+  assert(yellow.length>0,'The real cable handhold geometry must be included');
+  for(const entry of yellow)assert.equal(entry.material.userData.keepColor,true,'Yellow is exempt even when its batch inherits cross-property gray scope');
+  const neighbors=[];backyard.group.traverse(object=>{if(object.isMesh&&object.userData.furnishingIds?.includes('backyard-cable-tree'))neighbors.push(object);});
+  assert(neighbors.length>0,'Verify the real east neighbor tree rather than a placeholder');
+  const effect=applyPropertyColor(THREE,root,site.lot);
+  function authoredVehiclesUnchanged(){
+    for(const {object,material,color,map} of authored){
+      assert((Array.isArray(object.material)?object.material:[object.material]).includes(material),'Family-car meshes retain authored materials');
+      assert.equal(material.userData.propertyColor,undefined,'No location mask is applied to the family cars');
+      if(color)assert(material.color.equals(color),'The color exemption never repaints a car');assert.equal(material.map,map);
+    }
+  }
+  authoredVehiclesUnchanged();
+  for(const entry of yellow){assert.equal(entry.object.material,entry.material);assert(entry.material.color.equals(entry.color));assert.equal(entry.material.userData.propertyColor,undefined);}
+  for(const object of neighbors)assert.equal(object.material.userData.propertyColor?.mode,'always-gray','Neighbor trunk and branches stay gray even where a branch crosses the property line');
+  // Driving remains exempt on the road, far beyond the lot, and back home.
+  for(const pose of [{x:60,z:15,yaw:.2},{x:-10.065,z:-6.25,yaw:Math.PI}]){
+    vehicles.updatePose('volvo',pose);authoredVehiclesUnchanged();
+  }
+  const retained=[.94,.48,.17];
+  assert.deepEqual(effect.sampleColor(retained,[site.lot.x1+2,2,-25],{keepColor:true}),retained,'Boundary-exempt yellow keeps its full final color');
+  const gray=effect.sampleColor(retained,[site.lot.x1-1,3,-25],{mode:'always-gray'});assert.equal(gray[0],gray[1]);assert.equal(gray[1],gray[2]);
+  effect.dispose();authoredVehiclesUnchanged();
 });
 
 check('cloned materials preserve shared sources and texture pixels, with separate ownership modes',()=>{
