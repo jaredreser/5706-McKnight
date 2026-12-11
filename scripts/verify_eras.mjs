@@ -107,13 +107,14 @@ check('comparison and cutaway remain independent of era without re-enabling hidd
   furnishings.setCutaway(false);visible(furnishings,'child-photo-wall-finish',true);visible(furnishings,'family-drawing-portrait',true);
 });
 
-check('carriage and spring horse appear only in 1982 while the red bicycle appears only in 1986',()=>{
+check('carriage, spring horse and Mom’s child-seat bicycle appear only in 1982 while the red bicycle appears only in 1986',()=>{
   const colliders=props.colliders,saved=[...colliders];
   for(const year of [1986,1982,1986]){
     props.setEra(year);eraState(props,year);
     visible(props,'photo-red-bicycle',year===1986);
     visible(props,'photo-baby-carriage',year===1982);
     visible(props,'photo-spring-horse',year===1982);
+    visible(props,'photo-mothers-bicycle',year===1982);
     props.setVisible(false);props.setEra(year===1982?1986:1982);eraState(props,props.getEra(),false);
     props.setEra(year);props.setVisible(true);eraState(props,year);
   }

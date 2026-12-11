@@ -146,7 +146,7 @@ try{
   assert(tvProbe.controller&&model.tvSlideshow,'The app creates and exposes its real slideshow controller');
   assert.equal(await tvProbe.controller.ready,true,'The actual app supplies a nonempty photo catalog');
   for(let i=0;i<16;i++)await Promise.resolve();
-  assert.equal(model.tvSlideshow.getState().total,28,'All 28 photos reach the actual app controller');
+  assert.equal(model.tvSlideshow.getState().total,29,'All 29 unique photos reach the actual app controller');
   assert.equal(model.furnishings.interactives.length,2,'TV and computer retain their independent power interactions');
   const television=model.furnishings.interactives.find(target=>target.id==='family-tv-power');
   const computer=model.furnishings.interactives.find(target=>target.id==='office-computer-power');
@@ -206,7 +206,7 @@ try{
     for(const id of ['child-crib-1982','child-yellow-drummer-lamp-1982'])assertItemEra(model.furnishings,id,year===1982);
     for(const id of ['child-bed','child-patchwork-quilt','child-headboard-shelves','child-yellow-drummer-lamp','child-reser-shirt','child-red-striped-polo','child-taekwondo-uniform','child-comic-stack','child-table-comic'])assertItemEra(model.furnishings,id,year===1986);
     for(const id of ['child-blue-soldier-lamp','child-small-brown-plush'])assertItemEra(model.furnishings,id,true);
-    for(const id of ['photo-baby-carriage','photo-spring-horse'])assertItemEra(model.photoProps,id,year===1982);
+    for(const id of ['photo-baby-carriage','photo-spring-horse','photo-mothers-bicycle'])assertItemEra(model.photoProps,id,year===1982);
     assertItemEra(model.photoProps,'photo-red-bicycle',year===1986);
     assert(model.furnishings.getRoomSummary('child').includes(year===1982?'crib':'bed'),'Room description follows the visible bed/crib era');
   }
@@ -421,7 +421,7 @@ try{
     {view:'walk',walls:Array(wallFinish.length).fill(true),propsVisible:true},
   ],'Bedroom walls hide in Rooms and Cutaway, restore in Walk, and leave every bedroom prop visible');
 
-  assert.equal(model.photoProps.items.length,3,'Photo-based bike, horse and pram are integrated into the actual app');
+  assert.equal(model.photoProps.items.length,4,'Both photo-based bicycles, horse and pram are integrated into the actual app');
   const reachablePrompts=[];
   for(const target of model.furnishings.interactives||[]){
     let point=null;
@@ -484,7 +484,7 @@ try{
     'new bicycle recovers an overlapping parked Jeep without moving other cars',
     'grass/road color exceptions, world-masked paving/cars, and grayscale neighboring trees',
     'TV on and computer off at startup',
-    '28-photo slideshow on the TV screen only',
+    '29-photo slideshow on the TV screen only',
     'slideshow updates from the actual app RAF',
     'hidden-page pause and visible-page resume respect TV power',
     'year switching preserves an off TV and its paused slideshow',

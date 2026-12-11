@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "slideCount": 28,
+  "slideCount": 29,
   "secondsPerSlide": 5,
-  "loopDurationSeconds": 140,
+  "loopDurationSeconds": 145,
   "settings": {
     "format": "image/webp",
     "maxEdge": 960,
@@ -15,10 +15,23 @@
     "sourceOriginalsModified": false
   },
   "display": "Existing in-scene television only; slideshow timing and framing are handled by the television runtime.",
-  "duplicates": [],
-  "uniqueSourceHashes": 28,
-  "sourceTotalBytes": 10118968,
-  "outputTotalBytes": 2329022,
+  "duplicates": [
+    {
+      "sourceFilename": "IMG_9949(1).jpeg",
+      "duplicateOf": "IMG_9949.jpeg",
+      "sourceSha256": "437579b76a5795b4909d7ed5f8c00deca062ca172ace302eaccf8f4935c33194",
+      "reason": "Byte-identical reupload; the original already appears once in the slideshow."
+    },
+    {
+      "sourceFilename": "IMG_9959(1).jpeg",
+      "duplicateOf": "IMG_9959.jpeg",
+      "sourceSha256": "8cfcef56c780d23d0db1707b5b50a709d418d9442cd7ff062ed57c1ece2c3baf",
+      "reason": "Byte-identical reupload; the original already appears once in the slideshow."
+    }
+  ],
+  "uniqueSourceHashes": 29,
+  "sourceTotalBytes": 10608555,
+  "outputTotalBytes": 2404372,
   "slides": [
     {
       "id": "aerial-block",
@@ -495,6 +508,23 @@
       "height": 720,
       "bytes": 55908,
       "outputSha256": "fb9b277f614ac2506bfa5cd32ea7def4c869f776c1cb9cc6cb57232802e73e62"
+    },
+    {
+      "id": "mothers-bicycle",
+      "index": 28,
+      "section": "backyard",
+      "title": "Mom’s green bicycle with the yellow child seat",
+      "sourceFilename": "IMG_9950.jpeg",
+      "sourceSha256": "21af22d89c4257d0bec0d9f3089f2909e7f88655f12a207867c9dce7e300432d",
+      "sourceBytes": 489587,
+      "sourceWidth": 1152,
+      "sourceHeight": 1536,
+      "filename": "29-mothers-bicycle.webp",
+      "url": "assets/tv-slideshow/29-mothers-bicycle.webp",
+      "width": 720,
+      "height": 960,
+      "bytes": 75350,
+      "outputSha256": "78fbe9df3e7a2770585f34c3aa04765a0625596a43d81439cd1950cbbddd9276"
     }
   ]
 }

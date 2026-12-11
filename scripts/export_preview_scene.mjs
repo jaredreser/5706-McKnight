@@ -33,6 +33,7 @@ const vehiclesOnly=process.argv.includes('--vehicles-only');
 const garageView=process.argv.includes('--garage');
 const roomPhotoView=process.argv.includes('--room-photos');
 const tvRoomView=process.argv.includes('--tv-room');
+const propertyDetails=process.argv.includes('--property-details');
 const tvPhotoIndex=Number(arg('--tv-photo-index','0'));
 const wardrobeOnly=process.argv.includes('--wardrobe-only');
 const includeLabels=process.argv.includes('--labels');
@@ -104,17 +105,21 @@ if(wardrobeOnly){
   // Actual house, room shell and furnishings; unrelated street and garden
   // objects are omitted from the interior review export to reduce render work.
   group.add(house.group,interior.group,furnishings.group);
+}else if(propertyDetails){
+  // Close property reviews retain the actual lot, exterior and photo props;
+  // distant generic neighbors are omitted to reduce offline render memory.
+  group.add(house.group,grounds.group,interior.group,vehicles.group,furnishings.group,backyard.group,photoProps.group);
 }else group.add(house.group,grounds.group,neighborhood.group,interior.group,vehicles.group,furnishings.group,backyard.group,photoProps.group);
 const propertyColor=vehiclesOnly||wardrobeOnly?null:applyPropertyColor(THREE,group,site.lot,{keepColorObjects:[house.group,interior.group,furnishings.group]});
 group.updateMatrixWorld(true);
 const payload={
   format:'three-mesh-preview-v1',
   description:'Actual scene geometry, transforms, UVs, instance colors and textures, including isolated original-pixel artwork and printed comic covers. Three Y-up converted to Blender Z-up at import.',
-  sceneMode:wardrobeOnly?'wardrobe-details':tvRoomView?'tv-room-photo-review':roomPhotoView?'room-photo-review':vehiclesOnly?'vehicle-details':garageView?'garage-cutaway':interiorView?'interior-cutaway':'exterior',includeLabels,
+  sceneMode:wardrobeOnly?'wardrobe-details':tvRoomView?'tv-room-photo-review':roomPhotoView?'room-photo-review':vehiclesOnly?'vehicle-details':garageView?'garage-cutaway':interiorView?'interior-cutaway':propertyDetails?'property-details':'exterior',includeLabels,
   year,propertyColor:propertyColor?.getState()||null,neighborhood:neighborhood.metadata,
   calibration,site,floorPlan,furnishings:furnishings.items,backyard:backyard.items,photoProps:photoProps.items,televisionSlideshow:tvSlideshow.getState(),garage:house.garage?.items||[],materials:[],meshes:[],lines:[],sourceHashes:{},
 };
-for(const name of ['site.js','house.js','garage-contents.js','grounds.js','neighborhood.js','property-color.js','era-controls.js','materials.js','floorplan.js','interior.js','vehicles.js','period-cars.js','vehicle-kit.js','mustang-ii.js','mustang-emblem.js','volvo-240.js','army-jeep.js','furnishings.js','furnishing-kit.js','bathroom-fixtures.js','kitchen-utility.js','tables-storage.js','remembered-interior.js','backyard-memories.js','photo-props.js','childhood-bedroom.js','childhood-crib.js','childhood-keepsakes.js','childhood-wardrobe.js','bedroom-photo-assets.js','tv-room-photo-assets.js','tv-room-furniture.js','tv-room-shell.js','tv-photo-slideshow.js','tv-photo-catalog.js']) {
+for(const name of ['site.js','house.js','garage-contents.js','grounds.js','neighborhood.js','property-color.js','era-controls.js','materials.js','floorplan.js','interior.js','vehicles.js','period-cars.js','vehicle-kit.js','mustang-ii.js','mustang-emblem.js','volvo-240.js','army-jeep.js','furnishings.js','furnishing-kit.js','bathroom-fixtures.js','kitchen-utility.js','kitchen-snacks.js','tables-storage.js','remembered-interior.js','backyard-memories.js','photo-props.js','mothers-bicycle.js','childhood-bedroom.js','childhood-crib.js','childhood-keepsakes.js','childhood-wardrobe.js','bedroom-photo-assets.js','tv-room-photo-assets.js','tv-room-furniture.js','tv-room-shell.js','tv-photo-slideshow.js','tv-photo-catalog.js']) {
   const data=await fs.readFile(path.join(root,'dist/js',name));payload.sourceHashes[name]=createHash('sha256').update(data).digest('hex');
 }
 payload.assetHashes={'assets/bedroom/airplane-needlepoint.webp':createHash('sha256').update(await fs.readFile(fileURLToPath(airplaneArtwork.url))).digest('hex')};

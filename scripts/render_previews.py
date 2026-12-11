@@ -203,7 +203,7 @@ fill=bpy.data.objects.new('Soft sky fill',fill_data);bpy.context.collection.obje
 camera_data=bpy.data.cameras.new('Preview camera');camera=bpy.data.objects.new('Preview camera',camera_data);bpy.context.collection.objects.link(camera);scene.camera=camera
 camera_data.clip_start=0.05;camera_data.clip_end=500;camera_data.lens=40;camera_data.sensor_width=36
 detail_fill=None
-if source.get('sceneMode') in ('room-photo-review','wardrobe-details','tv-room-photo-review'):
+if source.get('sceneMode') in ('room-photo-review','wardrobe-details','tv-room-photo-review','property-details'):
     # Soft photographic fill exposes the small interior details. This belongs
     # only to the offline review setup, not to the interactive scene geometry.
     detail_data=bpy.data.lights.new('Interior review soft fill','AREA');detail_data.energy=125;detail_data.shape='DISK';detail_data.size=2.4;detail_data.color=(1.0,.97,.91)
@@ -235,6 +235,9 @@ views={
     'entrance-hall':{'position':(1.35,2.095,-2.35),'target':(1.55,1.8,-11.55),'lens':30},
     'blue-tricycle':{'position':(-9.7,1.2,-25.9),'target':(-10.5,.62,-27.27),'lens':40},
     'red-bicycle':{'position':(-3.4,1.5,18.5),'target':(-.6,.60,15.4),'lens':48},
+    'mothers-bicycle':{'position':(-8.8,1.65,-18.5),'target':(-11.39,.90,-19.8),'lens':48},
+    'roof-corner-detail':{'position':(.55,2.2,-18.75),'target':(2.35,1.65,-16.02),'lens':30},
+    'roof-paired-light':{'position':(2.2,2.8,-17.9),'target':(2.415,2.55,-16.1),'lens':58},
     'childhood-room':{'position':(2.90,2.10,-4.52),'target':(5.65,1.31,-2.16),'lens':23},
     'child-headboard':{'position':(6.85,1.95,-4.60),'target':(7.05,1.48,-2.03),'lens':33},
     'child-window-details':{'position':(5.8,1.95,-4.45),'target':(3.45,1.55,-2.00),'lens':27},
@@ -247,6 +250,7 @@ views={
     'television-slideshow':{'position':(-1.59,1.38,-9.32),'target':(-1.58,.985,-10.65),'lens':46},
     'tv-room-drawings':{'position':(-1.48,2.10,-9.60),'target':(-1.48,2.10,-6.82),'lens':43},
     'kitchen-blue-tile':{'position':(-5.48,2.10,-8.36),'target':(-7.28,1.34,-8.60),'lens':33},
+    'kitchen-snacks':{'position':(-5.70,1.95,-10.65),'target':(-6.56,1.53,-12.25),'lens':45},
     'white-tile-bath':{'position':(3.30,1.95,-11.65),'target':(2.88,1.39,-13.72),'lens':30},
     'plan':{'position':(-1.5,80,-4.7),'target':(-1.5,0,-4.7),'ortho':56},
     'interior':{'position':(18,24,17),'target':(0,.4,-8.8),'lens':50},
@@ -263,7 +267,7 @@ views={
     'jeep-detail':{'position':(-.1,2.65,18.1),'target':(4.3,1.00,13.72),'lens':51},
     'jeep-rear':{'position':(8.8,2.65,17.8),'target':(4.3,1.00,13.72),'lens':51},
     'utility':{'position':(-14.9,3.1,-18),'target':(-7.1,1.45,-12.8),'lens':45},
-    'family-window':{'position':(-.8,2.5,-18.0),'target':(-.8,1.65,-11.4),'lens':35},
+    'family-window':{'position':(-.8,2.05,-15.3),'target':(-.8,1.82,-11.51),'lens':35},
     'kitchen-interior':{'position':(-.5,14.0,-2.6),'target':(-5.65,.75,-10.7),'lens':47},
     'bathrooms':{'position':(10.5,11.0,-7.3),'target':(4.7,.7,-12.4),'lens':48},
     'tables':{'position':(-10,10,6),'target':(-3.0,.65,-4.3),'lens':43},

@@ -1,8 +1,8 @@
-# 5706 McKnight: remembered interior furnishings
+# 5706 McKnight: remembered interior furnishings, 1986
 
 This pass fills the approved room layout using Jared’s drawing, `IMG_9940.jpeg`, and refines the child’s bedroom, closet clothes, hall bath, television room and kitchen counters using the supplied family photographs. The exterior footprint, partitions, door openings, family-room window and utility exterior entrance stay fixed. Family vehicles retain their approved starting locations and driving controls.
 
-The current model contains **94 furnishing assemblies**, including **54 solid furniture or fixture obstacles** and 40 nonblocking floor finishes and tabletop details. Each major assembly can contain many small parts: for example, a vanity includes its basin, faucet and mirror, and the preparation counter includes a toaster and blender.
+The default 1986 view contains **98 active furnishing assemblies**, including **54 solid furniture or fixture obstacles** and 44 nonblocking floor finishes and tabletop details. Each major assembly can contain many small parts: for example, a vanity includes its basin, faucet and mirror, and the preparation counter includes a toaster and blender. The separate 1982 view substitutes an inferred crib and hides later bed-supported keepsakes, child-sized outfits and comics; see `docs/ERAS.md`.
 
 ## What the drawing establishes
 
@@ -16,7 +16,7 @@ The drawing does not provide furniture measurements, reliable cabinet dimensions
 |---|---|---:|
 | Dining | Oval dining table and chairs. | 7 |
 | Living | Coffee table, front-wall buffet, and corner armchair. | 3 |
-| Kitchen | Navy tiled counters with light grout, sink, appliances, pantry, breakfast table, and children’s table. | 16 |
+| Kitchen | Navy tiled counters with light grout, sink, appliances, pantry, breakfast table, children’s table, and Goldfish crackers, animal crackers and Nilla Wafers. | 20 |
 | Utility | Washer, dryer, water heater, and sewing table. | 4 |
 | Family room | Blue ribbed sofa and fish pillow, striped wooden armchairs, small table, paneled walls with childhood drawings, and the console TV playing a five-second family-photo slideshow. | 14 |
 | Child’s room | Yellow bed and ribboned bolster, headboard shelves, soldier lamps, stuffed animals, The Time Machine on the low wooden table, rocking chair, red curtains, and airplane needlepoint. | 27 |
@@ -26,7 +26,7 @@ The drawing does not provide furniture measurements, reliable cabinet dimensions
 | Master bedroom | Bed with pillows, cover, and wooden headboard. | 1 |
 | Hall bath | White tiled tub and shower with the photographed ceramic soap holder, toilet, and sink vanity. | 4 |
 
-The furnished model includes the master and child beds, family-room couch and two armchairs, console television, small rectangular table, living corner chair, office computer and printer, keyboard, answering machine and comics. The TV and computer can be switched on and off with Space or the touch Interact button. The TV starts on and loops through all 28 supplied pictures at five seconds each. Space pauses the sequence by switching the TV off and resumes it when switched back on. The computer starts off with its generic green text display. Both displays are silent. Backyard objects are documented separately in `docs/BACKYARD_MEMORIES.md`.
+The furnished model includes the master and child beds, family-room couch and two armchairs, console television, small rectangular table, living corner chair, office computer and printer, keyboard, answering machine and comics. The TV and computer can be switched on and off with Space or the touch Interact button. The TV starts on and loops through all 29 unique supplied pictures at five seconds each. Space pauses the sequence by switching the TV off and resumes it when switched back on. The computer starts off with its generic green text display. Both displays are silent. Backyard objects are documented separately in `docs/BACKYARD_MEMORIES.md`.
 
 ## Bedroom photographs
 
@@ -60,6 +60,8 @@ The kitchen work area includes a double sink, electric stove, dishwasher with co
 
 The kitchen counter tops and visible edges now use deep navy square tile with light grout, following the counter edge visible behind the striped chair in `IMG_9960.jpeg`. Extending that finish to the other existing counter surfaces is an interpretation. The sink apertures and counter layout remain unchanged.
 
+The buffet holds a cream Pepperidge Farm Goldfish bag, a red-and-cream animal-cracker carton with a carry cord, and a yellow-and-red Nilla Wafers box. A 22 cm plate holds seven fish-shaped crackers, three animal crackers and four round wafers. The older Goldfish package in `IMG_9955.jpeg` guides its authored printing; the other cartons are period-inspired interpretations. These nonblocking tabletop details appear in both years and rest on the existing buffet tile surface.
+
 The narrow utility room is arranged with washer, dryer and sewing table along the back side and a cylindrical water heater toward the east. This arrangement preserves the exterior doorway on the west and the kitchen connection toward the east. The equipment grouping comes from the drawing; its exact arrangement is adjusted to fit the existing room and usable circulation. Laundry appliance controls, sewing machine and table, and the water heater’s exterior fittings are included as recognizable visual details.
 
 ## Tables and storage interpretation
@@ -88,17 +90,21 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 | Living | Living-room coffee table | 1.30 × 0.72 × 0.44 | -1.50, -4.30 | 0° | Floor |
 | Kitchen | Kitchen chair | 0.48 × 0.50 × 0.92 | -5.85, -11.32 | 0° | Floor |
 | Kitchen | Kitchen chair | 0.48 × 0.50 × 0.92 | -5.85, -9.88 | 180° | Floor |
+| Kitchen | Red and cream animal-cracker carton | 0.17 × 0.07 × 0.15 | -6.57, -12.25 | -2° | 0.90 m |
 | Kitchen | Kitchen breakfast table | 1.05 × 0.85 × 0.75 | -5.85, -10.60 | 0° | Floor |
 | Kitchen | Kitchen buffet | 1.50 × 0.62 × 0.96 | -6.55, -12.18 | 0° | Floor |
 | Kitchen | Small kitchen stool | 0.33 × 0.33 × 0.34 | -5.00, -11.48 | 0° | Floor |
 | Kitchen | Counter with cookie jar | 0.43 × 0.72 × 1.24 | -3.84, -9.09 | -90° | Floor |
 | Kitchen | Dishwasher and countertop microwave | 0.62 × 0.70 × 1.31 | -7.34, -9.20 | 90° | Floor |
 | Kitchen | Top freezer refrigerator | 0.78 × 0.76 × 1.82 | -3.85, -8.47 | -90° | Floor |
+| Kitchen | Cream Pepperidge Farm Goldfish Cheddar bag | 0.17 × 0.10 × 0.27 | -7.02, -12.24 | 3° | 0.90 m |
 | Kitchen | Stove hood and shallow upper cabinet | 0.83 × 0.48 × 0.70 | -7.45, -7.28 | 90° | 1.50 m |
 | Kitchen | Small kitchen kids table | 0.80 × 0.48 × 0.52 | -5.00, -12.05 | 0° | Floor |
+| Kitchen | Yellow and red Nilla Wafers box | 0.16 × 0.08 × 0.24 | -6.13, -12.24 | -4° | 0.90 m |
 | Kitchen | Tall kitchen pantry | 0.50 × 0.71 × 2.14 | -3.84, -7.12 | -90° | Floor |
 | Kitchen | Kitchen preparation counter with blender and toaster | 0.85 × 0.72 × 1.36 | -7.34, -9.96 | 90° | Floor |
 | Kitchen | Double kitchen sink and base cabinet | 1.19 × 0.72 × 1.23 | -7.34, -8.28 | 90° | Floor |
+| Kitchen | Small plate of Goldfish, animal crackers and Nilla wafers | 0.23 × 0.23 × 0.05 | -6.57, -12.04 | 0° | 0.90 m |
 | Kitchen | Electric stove and oven | 0.76 × 0.72 × 1.07 | -7.31, -7.28 | 90° | Floor |
 | Kitchen | Upper kitchen wall cabinets | 1.51 × 0.39 × 0.71 | -7.48, -9.86 | 90° | 1.48 m |
 | Kitchen | Wall oven in wood cabinet | 0.65 × 0.74 × 2.14 | -3.84, -7.72 | -90° | Floor |
@@ -147,7 +153,7 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 | Child’s room | White shutters and tied red curtains | 3.70 × 0.10 × 2.15 | 4.77, -1.86 | 0° | 0.03 m |
 | Child’s room | Yellow floppy cloth animal | 0.24 × 0.21 × 0.45 | 7.48, -3.98 | -90° | 0.66 m |
 | Child’s room | Yellow drummer soldier lamp | 0.25 × 0.25 × 0.58 | 7.51, -2.00 | 180° | 1.13 m |
-| Child closet | Closet rail and three hangers | 1.88 × 0.23 × 0.14 | 4.60, -5.41 | 0° | 1.70 m |
+| Child closet | Child closet clothes rail | 1.88 × 0.23 × 0.14 | 4.60, -5.41 | 0° | 1.70 m |
 | Child closet | Low closet comic shelf | 0.62 × 0.40 × 0.28 | 4.00, -5.17 | 0° | Floor |
 | Child closet | Comics topped by Off on a Comet | 0.23 × 0.33 × 0.04 | 4.14, -5.17 | 0° | 0.28 m |
 | Child closet | Red striped bicycle polo shirt | 0.58 × 0.16 × 0.78 | 4.58, -5.30 | 0° | 1.03 m |
@@ -180,6 +186,7 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - IMG_9960 shows dark navy glazed square tiles with pale joints along the kitchen counter/pass-through edge. The modeled 100 mm tile pitch and 2.4 mm ivory joints are estimates.
 - The tile finish replaces existing kitchen countertop tops and cut-tile fascias. The metal sink rim, two recessed basins, appliances, cabinet footprints and all circulation openings remain unchanged.
 - Applying the same tile to the preparation counter, dishwasher top, cookie-jar counter and buffet is an inferred continuation of the photographed finish. No floor retiling or new bar across the kitchen-family passage is added.
+- Goldfish Cheddar, a generic circus-style animal-cracker carton, and Nilla Wafers sit on the buffet with a small plate of individually modeled crackers in both years. Package sizes and placement are inferred. The original Goldfish artwork follows the cream/red/black bag in IMG_9955.jpeg; other package graphics are authored period-inspired interpretations.
 - The master bed, family couch and paired armchairs, console TV, office equipment and comics follow IMG_9940.jpeg. The photographed child bedroom and closet have dedicated builders.
 - Furniture models and textiles are authored interpretations. The television alone displays the full reference photographs; the office computer keeps its generic green text screen.
 - The child drawer chest moves 0.72 m west along the same wall to provide access beside the east-wall bed. No room geometry changes.
@@ -188,15 +195,20 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - Yellow mattress cover, dark bolster tied yellow, red gathered curtains and white louvers follow the family photographs.
 - The low table is .36 m high; rocking chair placement and exact furniture dimensions are inferred within the existing room.
 - Pale blue inner finish panels preserve every existing entry, closet and window opening. They hide in cutaway views.
+- The yellow bed, its pillow/bolster, folded quilt and headboard shelves belong to the 1986 view. Walls, curtains, rocking chair, table, wall art and carpet remain available in both eras.
+- The 1982 crib replaces the 1986 yellow bed in the same bedroom area. The original crib is not visible in the supplied photographs, so its restrained cream/wood appearance is inferred.
+- The crib has a low flat yellow mattress and no pillows, bolster, quilt or bulky plush toys. Its model and collision volume are built once and toggled by era.
 - Jared faces north while sitting on the bed, so the photographed headboard and its keepsakes stand on the south side. Photograph-left maps to world east.
 - Yellow drummer and blue soldier lamps, four plush toys, two boats, handled case, gray cat, pale owl, globe toy, books and radio follow the supplied photographs.
 - Both soldier lamps are 82% of their previous size, scaled about their supported shelf bases.
 - All four plush faces look west from the east side of the room. Tiger and rag doll sit on the mattress, yellow cloth animal on the quilt, and small brown companion on the carpet beyond the bed foot.
 - Visible transformed vertex bounds determine the resized lamps and relocated plush footprints and heights. They add no separate walking collision volumes.
+- In 1982 the later headboard keepsakes and mattress/quilt-supported toys are hidden. The yellow drummer lamp moves to a separate, supported west-shelf position; the blue lamp and floor-supported brown toy remain.
 - Toy identities, exact dimensions, reverse sides and the blue lamp’s resting location remain inferred.
 - The child closet contains the photographed mirrored RESER ringer shirt and red striped bicycle polo, plus a remembered white taekwondo uniform with basic yin-yang patches.
 - Shirts are original 3D geometry with simple procedural cloth and patch textures. Family photographs are references only and are not published.
 - The three outfits hang in the existing closet footprint. Their soft, thin cloth is non-blocking so the closet doorway and walk point stay accessible.
+- The three child-sized outfits and their hangers appear in 1986 only as a later-childhood inference. The shared closet rail remains in both years.
 - Blue sofa fabric, piped cushions and floor skirt follow IMG_9946.jpeg and IMG_9947.jpeg. The fish-pillow front is a cropped texture supplied by the asset loader.
 - The striped high-back wood-framed chairs and plain blue cushion follow IMG_9944.jpeg and IMG_9960.jpeg. The right chair is moved north of the hall doorway to preserve circulation.
 - The little honey-wood table is estimated at 0.70×0.55×0.51 m. The geometric rug and tiny table details are restrained interpretations of partially visible objects.
@@ -206,7 +218,11 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - **Oval dining table:** Oval table along the west side follows the drawing; six chairs and wood finish are provisional.
 - **Living-room corner chair:** Angled chair in the front-right corner follows the sketch and leaves the living-room entrance open.
 - **Front-wall buffet:** Buffet follows the front-wall position in the drawing.
+- **Red and cream animal-cracker carton:** Generic authored circus-themed animal-cracker carton with elephant, lion and camel illustrations. Brand, exact package art, dimensions and placement are inferred.
 - **Dishwasher and countertop microwave:** Microwave placed on the short counter above the dishwasher to preserve working space.
+- **Cream Pepperidge Farm Goldfish Cheddar bag:** Original cream/red/black paper-bag artwork follows the bag visible in IMG_9955.jpeg. Dimensions and buffet placement are estimates; no modern mascot is used.
+- **Yellow and red Nilla Wafers box:** Original yellow/red NILLA WAFERS artwork with round wafer illustrations. Recognizable period-inspired treatment, not an exact archival carton; size and buffet placement are estimates.
+- **Small plate of Goldfish, animal crackers and Nilla wafers:** A 22 cm ivory dessert plate holds individually modeled fish-shaped cheddar crackers, elephant/lion/camel animal crackers, and round domed vanilla wafers. Contents and arrangement are inferred.
 - **Electric stove and oven:** Stove on the southwest work run follows the sketch; coil model and almond finish are provisional.
 - **Clothes dryer:** Rear-wall alignment at the west end is inferred to keep the utility exterior door and through-route clear.
 - **Sewing table and sewing machine:** Sewing machine retained in the utility room; table position shifted along the rear wall for circulation.
@@ -250,7 +266,7 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - **White shutters and tied red curtains:** White horizontal louvers and red cloth with dark ties fit the existing south window without changing its aperture.
 - **Yellow floppy cloth animal:** Yellow printed-cloth animal with long drooping ears and a gathered dress. Its precise species is not established by the photograph.
 - **Yellow drummer soldier lamp:** Yellow drummer, green hat and base, front drum and pleated yellow shade follow the headboard photograph.
-- **Closet rail and three hangers:** Short shared rail holds the three child-sized outfits. Its height and spacing are practical estimates within the existing closet.
+- **Child closet clothes rail:** Short shared rail holds the three child-sized outfits. Its height and spacing are practical estimates within the existing closet.
 - **Low closet comic shelf:** A low inferred wooden shelf beneath the short shirts supports the requested comic stack and keeps the closet entry clear.
 - **Comics topped by Off on a Comet:** Six thin comics in the child closet, topped by the full-bleed Classics Illustrated Off on a Comet cover. The exact owned printing is not established.
 - **Red striped bicycle polo shirt:** Bicycle photograph: rust-red, cream, muted slate-blue, cream bands repeat in a 14:5:7:5 width ratio. A compact cream collar, short placket and bound cuffs finish the polo.
@@ -271,6 +287,6 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 
 `dist/previews/furnished-plan.svg` uses the actual room polygons, partition intervals, exterior opening configuration and furnishing metadata. It preserves true door gaps, the family window and the utility exterior door. Blue symbols identify plumbing fixtures, cream symbols appliances and counters, and wood-colored symbols tables and storage. Dashed outlines represent upper cabinets. Furniture symbols are schematic plan views placed on their exact modeled footprints; the diagram is not a separate manually redrawn layout.
 
-Run `node scripts/create_furnishing_plan.mjs` to regenerate the SVG, PNG when the raster dependency is available, and this document. The script imports `dist/js/furnishings.js`, which combines the bathroom, kitchen/utility, tables/storage, remembered-interior, childhood-bedroom, childhood-keepsakes and childhood-wardrobe modules. The SVG metadata records SHA-256 hashes of the source modules used for that generation.
+Run `node scripts/create_furnishing_plan.mjs` to regenerate the default 1986 SVG, PNG when the raster dependency is available, and this document. Add `--year 1982` to create the separate `furnished-plan-1982.svg` and PNG without replacing this 1986 inventory, or add `--diagrams-only` to avoid document changes. The script imports `dist/js/furnishings.js`, which combines the bathroom, kitchen/utility, tables/storage, remembered-interior, childhood-bedroom, childhood-crib, childhood-keepsakes and childhood-wardrobe modules. The SVG metadata records the year, active item IDs and SHA-256 hashes of the source modules used for that generation.
 
 The plan uses 73 drawing pixels per metre. Interior dimensions and finishes remain reconstruction estimates, not an architectural survey. Walking clearance and collision checks are performed by the project’s geometry validation script rather than inferred from the drawing alone.

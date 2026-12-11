@@ -4,6 +4,7 @@
  * remain practical estimates rather than surveyed historical measurements.
  */
 import {createFurnishingKit} from './furnishing-kit.js';
+import {addMothersBicycle} from './mothers-bicycle.js';
 
 export function buildPhotoProps(THREE,site){
   const kit=createFurnishingKit(THREE,{floorY:0},'Childhood photograph objects');
@@ -332,17 +333,20 @@ export function buildPhotoProps(THREE,site){
     localCollider(p,id,'Baby carriage push handle',0,.77,.65,.13,.43,1.14);
   }
 
+  const mothersBicycle=addMothersBicycle(THREE,kit,site,localCollider);
   const result=kit.finish();
+  Object.assign(result.items.find(item=>item.id===mothersBicycle.id),mothersBicycle.measurements);
   let visible=true;
   function applyColliderEra(){for(const collider of colliders)collider.enabled=visible&&collider.eras.includes(result.getEra());}
   function setEra(year){result.setEra(year);applyColliderEra();return result.getEra();}
   function setVisible(on){visible=Boolean(on);result.setVisible(visible);applyColliderEra();}
   applyColliderEra();
-  result.group.userData.note='Original 3D reconstructions of the photographed red bicycle, white spring horse and navy/cream baby carriage. Dimensions and exact placement are estimated; no people or uploaded photo pixels are included.';
+  result.group.userData.note='Original 3D reconstructions of the photographed red child bicycle, green adult bicycle with yellow child carrier, white spring horse and navy/cream baby carriage. Dimensions and exact placement are estimated; no people or uploaded photo pixels are included.';
   return {...result,colliders,setEra,setVisible,notes:[
     'The red bicycle stands on the street with a kickstand; it is a static photo-based prop, separate from the drivable family cars.',
     'The spring horse and baby carriage are separate backyard objects, matching their separate photographs.',
-    'The carriage and spring horse appear only in 1982. The red bicycle appears only in 1986 as a later-childhood inference. Their existing mesh and collision parts switch together without rebuilding.',
+    mothersBicycle.notes,
+    'The carriage, spring horse and Mom’s green bicycle appear only in 1982. The red bicycle appears only in 1986 as a later-childhood inference. Their existing mesh and collision parts switch together without rebuilding.',
     'Equipment dimensions, unphotographed surfaces and resting positions remain inferred. Photo references are documented by filename only.'
   ]};
 }

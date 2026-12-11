@@ -20,7 +20,7 @@ The photographs are aged color prints, with differing light and noticeable warm 
 - The house brick has a warmer red/orange palette, lightly varied faces, pale mortar and small surface marks. The procedural repeat covers 0.92 by 0.90 m, representing four 230 mm brick modules and twelve 75 mm courses. These are practical scale estimates. The courses now use a shared world origin across piers, window heads and lower wall sections.
 - House and garage roofs use dark brown shingles with staggered joints, subtle grain, and darker irregular lower edges. Jared's follow-up correction darkens the earlier tan-brown palette. The estimated exposure is 130 mm. Roof surfaces, valleys, ridges and eave outlines have not moved.
 - Garage siding uses broad 250 mm cream courses with fine vertical grain. Small modeled lower edges give the laps a shadow, and corner boards finish the wall ends.
-- Rear windows use thin muted metal frames, horizontal bars, small sash latches, a light lower insect-screen layer, and shallow concrete-colored sills. Jared confirmed that the master bedroom has two separate windows on the north wall facing the backyard. Both now have real openings through that same wall, and the previously inferred east-facing opening is closed. The existing master room and closet boundaries remain fixed. The approved front windows and the family-room window retain their existing geometry.
+- Rear windows use thin pale aged-metal frames, recessed sash tracks, overlapping meeting rails, small sash latches, a light lower insect-screen layer, and shallow concrete-colored sills. Jared confirmed that the master bedroom has two separate windows on the north wall facing the backyard. Both have real openings through that same wall, and the previously inferred east-facing opening is closed. The existing master room and closet boundaries remain fixed. Every approved front, side and rear window opening retains its position and dimensions.
 - Cream gutters and soffits follow the rear eaves and garage perimeter. Curved downspout offsets connect to the rear walls, and a small globe fitting sits beside the family-room window. The exact downspout and lamp positions are inferred from the photographed relationships.
 - The two concave courtyard wall joints are finished in warm-white plaster. Previously, the perpendicular wall strips stopped at the outer corner and exposed a 200 mm brick end inside the entrance-hall sightline. The corrected joints meet the existing finished interior wall planes while preserving the exterior brick faces and measured outline.
 
@@ -32,6 +32,22 @@ The open garage bays, stored garage belongings, house doors, room connections, c
 
 These exterior finishes and details use original procedural textures and geometry. The complete reference photographs are also available as compact full-frame images in the television slideshow.
 
+## Window and roof-corner refinement
+
+The follow-up attachments are `IMG_9949(1).jpeg` (the pool and broad backyard window), `IMG_9950.jpeg` (the adult bicycle with yellow child carrier and house behind it), and `IMG_9959(1).jpeg` (the spring horse and projecting roof corner). These file names describe the actual supplied copies, including their suffixes.
+
+The broad family-room opening is still **2.60 m wide by 1.40 m high**, at the same north-facing courtyard wall position. Its frame now has a **1.348 m fixed center** between two **0.626 m side units**. Pale metal perimeter rails sit in cream casing, with narrow dark tracks and glazing seals. The center is visibly wider than the side units, matching the relationship seen behind the pool. Thin upper divisions sit above broad lower lights; double-hung side units have separate offset upper/lower glazing, an overlapping meeting rail, a small latch and a light lower screen. The heavy uniform full-height grid and strongly green glass have been replaced.
+
+The same layered frame construction refines the front banks, west-side opening and rear windows, while preserving all aperture and collision bounds. The front middle and east banks have wider central lights. Each north master opening remains a separate window on the same wall. The photographs do not expose every sash corner or every pane clearly, so exact concealed pane counts, widths within each bank and hardware positions remain interpretations. Glazing uses a restrained neutral blue-gray tint rather than a green opaque panel.
+
+Gutters now have an **open folded channel and rolled cream front lip** instead of solid circular pipe geometry. Rear downspouts have a slightly flattened rectangular cross-section, smooth offset elbows, wall straps and open lower shoes. The newly emphasized downspout is on the **north face just east of the projecting east/master wing's northwest corner**. Its upper offset connects the roof-edge gutter to the brick wall, following the relationship in the horse photograph.
+
+That same north eave carries a **two-head directional fitting**. A round aged-cream wall plate supports short articulated arms, dark sockets, flared pale reflector bulbs and white circular faces. One head aims northwest/down and the other northeast/down. The mount is at approximately **(X 2.415, Y 2.660, Z −16.109) m**. This placement and the precise aim angles are inferred from the photograph. The distinct single bare-globe courtyard light visible in the other historical image remains in place.
+
+These architectural details appear in **both 1982 and 1986**. No photo establishes a change between the two years. The new fittings add no collision boxes, and all **74 existing house/garage colliders** are byte-for-byte equivalent as structured records before and after this visual refinement. The house still batches details by material and visibility category. Roof gutter sections follow roof visibility; wall-mounted pipes and fittings remain with the shell.
+
+`house.group.userData.windowDetails` records each unit's frame layout and world position. `house.group.userData.roofPhotoDetails` records the downspout paths and paired-light mount/directions for review and reproducible camera placement.
+
 ## Yard and boundary details
 
 The rear boundary now uses red-brown horizontal boards woven around upright supports, based on the fence behind the hammock in `IMG_9952.jpeg`. This changes its visible construction and stain, while preserving the existing fence line and collision boundary. The side boundaries retain their vertical-board treatment because these images do not establish that the woven pattern continued around the full lot.
@@ -41,6 +57,8 @@ The pool is approximately 1.80 m across and 0.20 m high, with a soft white infla
 The red street bicycle, white spring horse and navy/cream baby carriage are detailed in [photo-prop notes](PHOTO_PROPS.md). Their sizes are practical estimates from the photographed proportions: the horse and frame are approximately 1.08 m high, and the carriage approximately 1.20 m high and 1.29 m long. Their precise resting positions are inferred; the original building, street and yard calibration remains authoritative.
 
 ## Review views
+
+[Refined backyard window](../dist/previews/family-window.webp) · [Two north-facing master windows](../dist/previews/master-north-windows.webp) · [Roof-corner gutter and downspout](../dist/previews/roof-corner-detail.webp) · [Paired directional light](../dist/previews/roof-paired-light.webp) · [Updated front windows](../dist/previews/front.webp)
 
 [Backyard overview](../dist/previews/backyard-photo.webp) · [Garage-side hammock and carriage](../dist/previews/hammock-photo.webp) · [Inflatable pool](../dist/previews/pool-photo.webp) · [Spring horse](../dist/previews/spring-horse.webp) · [Red bicycle](../dist/previews/red-bicycle.webp)
 

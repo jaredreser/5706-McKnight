@@ -1,6 +1,6 @@
 # 1982 and 1986 furnishings
 
-The reconstruction has two mutually exclusive years. **1986 is the default.** It keeps the photographed yellow bed, childhood keepsakes, school-sized clothes and comics. **1982** substitutes a small crib and shows the baby carriage and spring horse in the backyard. The two years reuse the existing room, exterior and furniture geometry. Switching years does not reload textures, reset the television, or rebuild the house.
+The reconstruction has two mutually exclusive years. **1986 is the default.** It keeps the photographed yellow bed, childhood keepsakes, school-sized clothes and comics. **1982** substitutes a small crib, shows the baby carriage and spring horse in the backyard, and adds Mom's green bicycle with its yellow rear child carrier on the garage approach. The two years reuse the existing room, exterior and furniture geometry. Switching years does not reload textures, reset the television, or rebuild the house.
 
 The distinction comes from Jared's explicit baby-era and little-boy-era request. The supplied photographs do not establish a complete inventory for either year. Objects without a clear date remain available in both years unless their support is itself specific to one year.
 
@@ -20,10 +20,11 @@ The distinction comes from Jared's explicit baby-era and little-boy-era request.
 | `child-reser-shirt`, `child-red-striped-polo`, `child-taekwondo-uniform` | Hidden | Visible | Assigning these child-sized outfits to 1986 is an explicit later-childhood inference. Their individual hangers switch with the clothes. |
 | `child-comic-stack`, `child-table-comic` | Hidden | Visible | Later-childhood inference. Their closet shelf and low table remain present in both years. |
 | `photo-baby-carriage`, `photo-spring-horse` | Visible | Hidden | Jared explicitly requested both objects only in 1982. The carriage album photograph is labeled March 1982. |
+| `photo-mothers-bicycle` | Visible | Hidden | Mom's dark green adult bicycle with the yellow rear child carrier follows `IMG_9950.jpeg` and Jared's baby-era request. Its dimensions and west-apron resting location are inferred. |
 | `photo-red-bicycle` | Hidden | Visible | Later-childhood inference from the photograph of Jared riding the red bicycle. |
 | Other furnishings, walls, curtains, rocking chair, low table, closet rail, drawer storage and room artwork | Visible | Visible | No unsupported date assignment is made. |
 
-The television's complete 28-photo slideshow remains the same in both years. It presents the reference collection rather than claiming that each photograph was taken in the selected year.
+The television's complete 29-photo slideshow remains the same in both years. It presents the reference collection rather than claiming that each photograph was taken in the selected year.
 
 ## Crib and support geometry
 

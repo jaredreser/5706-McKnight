@@ -4,6 +4,7 @@
  * the dark navy ceramic counter finish; unseen counter coverage is inferred.
  */
 import {createFurnishingKit} from './furnishing-kit.js';
+import {addKitchenSnacks} from './kitchen-snacks.js';
 
 export function buildKitchenUtility(THREE,site,plan){
   const kit=createFurnishingKit(THREE,plan,'Kitchen and utility furnishings');
@@ -239,6 +240,7 @@ export function buildKitchenUtility(THREE,site,plan){
   const buffet=kit.item({id:'kitchen-buffet',name:'Kitchen buffet',roomId:'kitchen',x:-6.55,z:-12.175,width:1.50,depth:.62,height:.96,category:'cabinet',symbol:'buffet'});
   cabinet(buffet,1.47,.865,.49,3,true);
   B(buffet,'buffet back upstand',1.49,.055,.025,0,.920,-.255,edge);
+  const snackDetails=addKitchenSnacks(THREE,kit,{x:buffet.position.x,z:buffet.position.z,top:.900,rimMaterial:navyTiles[0]});
 
   // UTILITY: a clear strip is retained along the south side between both
   // doorways. The north-wall laundry arrangement adapts the sketch to the
@@ -301,9 +303,11 @@ export function buildKitchenUtility(THREE,site,plan){
   C(heater,'water heater drain cock',.015,.015,.065,0,.17,.293,copper,12).rotation.x=Math.PI/2;
   const result=kit.finish();
   result.group.userData.counterFinish={sourcePhoto:'IMG_9960.jpeg',type:'Deep navy glazed square ceramic with warm ivory grout',tilePitchMetres:.10,groutWidthMetres:.0024,appliedTo:'Existing kitchen countertop tops and exposed edges, including the strips around the unchanged sink aperture',extent:'Photo confirms the pass-through/counter edge; extension to unseen existing counters is inferred',floorChanged:false,layoutChanged:false};
+  result.group.userData.snacks=snackDetails;
   return {...result,notes:[
     'IMG_9960 shows dark navy glazed square tiles with pale joints along the kitchen counter/pass-through edge. The modeled 100 mm tile pitch and 2.4 mm ivory joints are estimates.',
     'The tile finish replaces existing kitchen countertop tops and cut-tile fascias. The metal sink rim, two recessed basins, appliances, cabinet footprints and all circulation openings remain unchanged.',
-    'Applying the same tile to the preparation counter, dishwasher top, cookie-jar counter and buffet is an inferred continuation of the photographed finish. No floor retiling or new bar across the kitchen-family passage is added.'
+    'Applying the same tile to the preparation counter, dishwasher top, cookie-jar counter and buffet is an inferred continuation of the photographed finish. No floor retiling or new bar across the kitchen-family passage is added.',
+    'Goldfish Cheddar, a generic circus-style animal-cracker carton, and Nilla Wafers sit on the buffet with a small plate of individually modeled crackers in both years. Package sizes and placement are inferred. The original Goldfish artwork follows the cream/red/black bag in IMG_9955.jpeg; other package graphics are authored period-inspired interpretations.'
   ]};
 }

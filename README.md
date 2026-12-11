@@ -2,6 +2,16 @@
 
 A browser walkthrough reconstructing Jared Reser's childhood home in **1982 and 1986**.
 
+## Latest photo details
+
+The kitchen buffet now holds a cream **Pepperidge Farm Goldfish** bag, a red-and-cream **animal-cracker carton** with a carry cord, and a yellow-and-red **Nilla Wafers** box. A small plate contains individual fish-shaped crackers, animal shapes and round wafers. The Goldfish bag follows the older package visible in the family photographs; the other carton artwork is authored in a period-inspired style. These tabletop details appear in both years. [Snack design and placement](docs/KITCHEN_SNACKS.md).
+
+In **1982**, Mom’s dark green bicycle is parked on the garage apron with its distinctive **yellow molded child carrier** over the rear wheel. The model follows `IMG_9950.jpeg`, including the drop handlebars, silver rack, high curved seat back, deep leg guards, foot wells and dark straps. Its dimensions and parked position are estimated. [Bicycle reconstruction notes](docs/PHOTO_PROPS.md).
+
+The house windows now have pale metal sash frames, recessed tracks, separate meeting rails and fine upper divisions above broad lower lights. The backyard family-room window has a wide central section flanked by narrower sash units. The roof has folded cream gutter channels, rectangular offset downspouts with open lower shoes, and the **two-headed light** at the projecting master-bedroom corner. One head aims to each side and downward. Hidden pane divisions and exact fitting positions remain photo-based interpretations. [Window and roof evidence](docs/EXTERIOR_PHOTOS.md).
+
+[Kitchen snacks](dist/previews/kitchen-snacks.webp) · [Mom’s 1982 bicycle](dist/previews/mothers-bicycle.webp) · [Backyard window](dist/previews/family-window.webp) · [Roof-corner details](dist/previews/roof-corner-detail.webp)
+
 ## A colorful home in a black-and-white neighborhood
 
 The year buttons beneath the address switch between **1982 · Baby** and **1986 · Little boy**. The walkthrough opens in 1986. The same calibrated house and property remain in place while era-specific furnishings, outdoor belongings and the young front oak change. The camera, parked vehicles and television slideshow are preserved when switching. The room drawing follows the selected year too.
@@ -10,6 +20,7 @@ The year buttons beneath the address switch between **1982 · Baby** and **1986 
 |---|---|---|
 | Childhood bedroom | Cream-and-wood crib with a flat yellow mattress | Yellow bed, quilt, bolster and headboard keepsakes |
 | Outdoor baby carriage and white spring horse | Present | Removed |
+| Mom’s green bicycle with yellow child carrier | On the garage apron | Removed |
 | Red child's bicycle | Removed | On the street |
 | Photographed childhood outfits and comics | Removed | In the closet and on the low table |
 | Front oak | 0.762 m / 2.5 ft high | 1.3716 m / 4.5 ft high |
@@ -50,7 +61,7 @@ The kitchen follows the drawing's west-side sink and stove, east-side refrigerat
 
 The dining table and chairs, living coffee table and front buffet, child's table and storage, office L-shaped desk and shelves, and family bookcase follow the indicated furniture relationships. Beds occupy the master and child's rooms. The blue family couch faces a wood console television, with one striped armchair near the north wall and the other to the couch's right, clear of the hall entrance. The office includes a beige CRT and desktop CPU, keyboard, dot-matrix printer, and answering machine. A corner chair and comics add smaller details from the drawing. The child's drawer chest retains its earlier 0.72 m shift along its original wall to keep the bed and drawers accessible.
 
-Space or the touch action button switches the TV and computer on and off when nearby. The TV starts on with all 28 supplied pictures in a silent, five-second looping slideshow. The computer starts off and retains its generic green text display. Finishes without photographic evidence remain provisional. The models are original Three.js geometry with common metric scale and walking collision bounds.
+Space or the touch action button switches the TV and computer on and off when nearby. The TV starts on with all 29 unique supplied pictures in a silent, five-second looping slideshow. The computer starts off and retains its generic green text display. Finishes without photographic evidence remain provisional. The models are original Three.js geometry with common metric scale and walking collision bounds.
 
 ### Childhood bedroom, closet and bath photographs
 
@@ -120,13 +131,13 @@ Warm oak paneling with vertical grooves and grain covers the television room's i
 
 ### Family-photo television slideshow
 
-The existing television starts on and displays all **28 pictures supplied for this house**, one at a time for **five seconds** before looping. The ordered sequence includes 10 exterior/aerial references (including the historical bicycle photograph), two layout-sketch photographs, five backyard photographs, six bedroom/bath photographs and five TV-room photographs. A complete normally loaded loop takes **2 minutes 20 seconds**.
+The existing television starts on and displays all **29 unique pictures supplied for this house**, one at a time for **five seconds** before looping. The newly supplied photograph of Mom’s bicycle joins the sequence; the two byte-identical reuploads do not repeat. The ordered sequence includes 10 exterior/aerial references (including the historical red-bicycle photograph), two layout-sketch photographs, five backyard photographs, six bedroom/bath photographs, five TV-room photographs and Mom’s front-yard bicycle photograph. A complete normally loaded loop takes **2 minutes 25 seconds**.
 
 Full-frame photos appear only on the existing curved TV screen. Portrait and landscape images retain their proportions, with black margins that keep their corners inside the rounded tube. The small picture crops already used on the walls, books and fish pillow remain separate materials. There is no separate gallery or slideshow overlay.
 
 Space or touch **Interact** still switches the TV off and on. Turning it off pauses the current photo and its remaining display time; turning it back on resumes that position. Hiding the browser tab also pauses the slideshow. The next photo loads ahead of time, and a slow load retains the current picture until the next is ready. Each displayed picture receives its full five seconds.
 
-The photo copies preserve the complete source framing at a maximum edge of 960 pixels. Together they use **2,329,022 bytes**, with one reusable GPU canvas texture and a two-image decoded cache. The display is silent. [Asset inventory](docs/TV_PHOTO_SLIDESHOW_ASSETS.md) and [runtime behavior](docs/TV_PHOTO_SLIDESHOW.md) document the source coverage and implementation.
+The photo copies preserve the complete source framing at a maximum edge of 960 pixels. Together they use **2,404,372 bytes**, with one reusable GPU canvas texture and a two-image decoded cache. The display is silent. [Asset inventory](docs/TV_PHOTO_SLIDESHOW_ASSETS.md) and [runtime behavior](docs/TV_PHOTO_SLIDESHOW.md) document the source coverage and implementation.
 
 The dedicated slideshow verification runs with `node scripts/verify_tv_slideshow.mjs` and covers ordered five-second playback, looping, pause/resume, slow and failed loads, full-image framing, texture reuse, cache limits and headless construction. The application checks exercise the existing power interaction and animation/visibility wiring.
 
@@ -206,6 +217,7 @@ node scripts/verify_neighborhood.mjs
 | `dist/js/furnishing-kit.js` | Shared placement metadata, original wood texture, collision bounds, and material batching |
 | `dist/js/bathroom-fixtures.js` | Tub/shower, shower enclosure, hollow sinks and toilets, vanities, and tile |
 | `dist/js/kitchen-utility.js` | Kitchen cabinets and appliances, laundry, water heater, and sewing machine |
+| `dist/js/kitchen-snacks.js` | Photo-informed Goldfish bag, animal-cracker carton, Nilla Wafers box and small snack plate |
 | `dist/js/tables-storage.js` | Tables, chairs, buffets, desk, drawers, and shelves |
 | `dist/js/remembered-interior.js` | Master bed, seating, TV, office equipment, comics, and power interactions |
 | `dist/js/childhood-bedroom.js` | Photo-based child's bed, bolster, quilt, headboard, low table, rocker, wall finishes, curtains and frame |
@@ -215,8 +227,9 @@ node scripts/verify_neighborhood.mjs
 | `dist/js/tv-room-furniture.js` | Photographed blue sofa, striped wooden chairs, small table, fish pillow and room details |
 | `dist/js/tv-room-shell.js` | Family-room oak paneling and original childhood drawings around the existing openings |
 | `dist/js/tv-room-photo-assets.js` | Local loading and dimensions of the four isolated TV-room photo textures |
-| `dist/js/tv-photo-catalog.js` | Ordered catalog of all 28 supplied reference photographs |
+| `dist/js/tv-photo-catalog.js` | Ordered catalog of all 29 unique supplied reference photographs |
 | `dist/js/tv-photo-slideshow.js` | Five-second TV playback, full-frame fitting, pause/resume, and bounded image loading |
+| `dist/js/mothers-bicycle.js` | Photo-based 1982 green bicycle and yellow molded child carrier |
 | `dist/assets/tv-slideshow/` | Compact full-frame photo copies and their source/output manifest |
 | `dist/assets/bedroom/airplane-needlepoint.webp` | Original-pixel crop containing the four unobstructed upper airplanes |
 | `dist/js/backyard-memories.js` | Pool, trees, fort, slide, swings, hammock, cable car, garden, patio furniture, and hoops |
@@ -239,11 +252,11 @@ node scripts/verify_neighborhood.mjs
 | `docs/CHILD_BEDROOM.md` | Bedroom, closet and bath photo evidence, dimensions, source handling and review views |
 | `scripts/` | Geometry checks and reproducible model preview rendering |
 
-The scene geometry and most textures are authored for this reconstruction. Original-pixel photo crops supply the airplane needlepoint, fish pillow and three childhood drawings. At Jared's request, compact full-frame copies of all 28 supplied photographs are also included for display on the television only. Their source/output hashes and complete inventory are recorded in `dist/assets/tv-slideshow/manifest.json`. The airplane crop contains no reconstructed portion of the obscured lower panel. Two small printed comic-cover scans are included separately; their image sources, crop rectangles and hashes are recorded in `dist/assets/comics/sources.json`.
+The scene geometry and most textures are authored for this reconstruction. Original-pixel photo crops supply the airplane needlepoint, fish pillow and three childhood drawings. At Jared's request, compact full-frame copies of all 29 unique supplied photographs are also included for display on the television only. Their source/output hashes and complete inventory are recorded in `dist/assets/tv-slideshow/manifest.json`. The airplane crop contains no reconstructed portion of the obscured lower panel. Two small printed comic-cover scans are included separately; their image sources, crop rectangles and hashes are recorded in `dist/assets/comics/sources.json`.
 
 ## Verification
 
-The **32 geometry check groups** cover the original property dimensions, room floors and doorways, corrected exterior openings, starting vehicles, furnishing bounds, power interaction, backyard placement, and visibility/collision agreement in both years. A 5 cm navigation grid using the actual collision boxes and a 22 cm avatar radius reaches clear entry positions in all **17 rooms, closets, and halls** in each year. It also reaches every solid interior furnishing: **54 in 1986 and 53 in 1982**. Of 96 built interior assemblies, 94 are active in 1986 and 76 in 1982. The garage and shared backyard retain their existing contents; the photo-based outdoor props follow the selected year. Passage widths include partition thickness.
+The **32 geometry check groups** cover the original property dimensions, room floors and doorways, corrected exterior openings, starting vehicles, furnishing bounds, power interaction, backyard placement, and visibility/collision agreement in both years. A 5 cm navigation grid using the actual collision boxes and a 22 cm avatar radius reaches clear entry positions in all **17 rooms, closets, and halls** in each year. It also reaches every solid interior furnishing: **54 in 1986 and 53 in 1982**. Of 100 built interior assemblies, 98 are active in 1986 and 80 in 1982. The garage and shared backyard retain their existing contents; the photo-based outdoor props follow the selected year. Passage widths include partition thickness.
 
 The 17 deterministic driving checks cover all three cars, steering and braking, collision, safe entry/exit, world bounds, and the actual driveway and garage approaches. Eight input checks cover turning, keyboard aliases, tap/hold boost, touch release and one Space action per press. The **29 application integration groups** run for both desktop and touch inputs using the actual application logic with minimal DOM and renderer mocks. They cover both year buttons, immediate keyboard focus after any year selection, era-specific objects and collisions, safe recovery when an appearing object overlaps the player or a car, view and position retention, active-year room drawings, color-boundary behavior, and preserved television power and slideshow timing. These checks do not establish browser layout or GPU rendering.
 
@@ -251,13 +264,15 @@ The separate era suite covers stable mesh/material resources, supported crib and
 
 Model renders provide visual checks of the same scene geometry, with exact source and image hashes recorded per view. The available cloud preview environment reports `GL_VENDOR = Disabled` and `GL_RENDERER = Disabled`, so live WebGL rendering and mobile GPU performance remain unverified there. The v14 controls were checked in a native browser at desktop size and in 390 px and 320 px portrait and 667 px landscape frames using the live HTML/CSS over a static scene background. Native year-button clicks updated the year label and selected state. Both furnished room drawings are also available without WebGL. Offline previews approximate interactive lighting and reproduce selective monochrome with a per-material property mask.
 
-The v13 photo player was additionally exercised in Chrome with native image loading and its real canvas texture: consecutive photos loaded in order, the five-second timer advanced, and pause/resume preserved the current photo and remaining time. The dedicated 12-check slideshow suite covers the complete 28-photo loop, slow and failed loads, real portrait/landscape canvas pixels, and the two-image cache limit. A temporary playback-check page was removed before publication.
+The v13 photo player was additionally exercised in Chrome with native image loading and its real canvas texture: consecutive photos loaded in order, the five-second timer advanced, and pause/resume preserved the current photo and remaining time. The dedicated 12-check slideshow suite covers the complete 29-photo loop, slow and failed loads, real portrait/landscape canvas pixels, and the two-image cache limit. A temporary playback-check page was removed before publication.
 
 Regenerate the room drawing with `node scripts/create_floorplan.mjs`. Generate the two furnished drawings with `node scripts/create_furnishing_plan.mjs --year 1986 --diagrams-only` and the same command with `--year 1982`. To render the actual interior offline, run `node scripts/export_preview_scene.mjs --interior --year 1986 --output /tmp/mcknight-interior-preview/scene.json`, then the Blender script with `--views interior,rooms`. Childhood bedroom review uses `--room-photos --year 1982` with the `childhood-1982` view, or the equivalent 1986 pair. Exterior exports use `--year 1986` and views `neighborhood-front,street-west,street-east`. Vehicle close-ups use `--vehicles-only` and views `mustang-detail,mustang-rear,volvo-detail,volvo-rear,jeep-detail,jeep-rear`. These previews use the project's authored mesh data.
 
 Garage review views are `garage-open` and `garage-interior` on the normal scene, or `garage-cutaway` with an export using `--garage` to remove only the garage roof and ceiling for inspection.
 
 Photo-review views on the normal exterior export are `backyard-photo`, `hammock-photo`, `pool-photo`, `spring-horse` and `red-bicycle`.
+
+For the latest close views, export with `--property-details --year 1982` and render `mothers-bicycle,family-window,roof-corner-detail,roof-paired-light,master-north-windows`. This export retains the property, its furnishings and outdoor belongings while omitting distant neighborhood geometry. Use `--room-photos --year 1982` with `kitchen-snacks` for the buffet close-up. Every finished view records the exact source and photo hashes used to render it.
 
 For the bedroom and bath photo views, export with `--room-photos`. This removes the roof and ceilings for offline lighting while retaining the room wall finishes. Use `--wardrobe-only` for an isolated garment review at the actual closet positions:
 
@@ -282,4 +297,4 @@ blender -b --python scripts/render_previews.py -- --scene /tmp/mcknight-tv-room/
 
 The TV-room export includes the actual house, partitions and interior furnishings, with roofs and ceilings hidden for inspection. Street, vehicle and garden geometry is omitted from this interior review export. The interactive scene retains those elements.
 
-To reproduce the slideshow review, use `--tv-photo-index 23` when exporting the TV room, then render `--views television-slideshow,family-seating`. The zero-based index selects the family-at-the-table photograph and freezes that exact image for the offline render. Each new view records the selected slide and the hashes of all 28 photo assets.
+To reproduce the slideshow review, use `--tv-photo-index 23` when exporting the TV room, then render `--views television-slideshow,family-seating`. The zero-based index selects the family-at-the-table photograph and freezes that exact image for the offline render. Each new view records the selected slide and the hashes of all 29 photo assets.

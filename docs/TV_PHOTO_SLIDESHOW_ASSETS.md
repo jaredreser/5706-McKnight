@@ -1,8 +1,8 @@
 # Full-photo television slideshow assets
 
-The television slideshow includes **all 28 original image attachments** supplied for the house reconstruction. Each appears once. Their SHA-256 values are distinct, including the two differently framed photographs of the layout sketch.
+The television slideshow includes **all 29 unique original photographs** supplied for the house reconstruction. Each appears once. The two differently framed photographs of the layout sketch remain separate. The reuploaded pool and spring-horse files are byte-identical to existing originals and are recorded as duplicate aliases instead of receiving extra slideshow slots.
 
-The intended display is the **existing television screen**, with each image shown for **five seconds** before advancing and looping. One complete cycle is **140 seconds**, or 2 minutes 20 seconds. These assets and their catalog do not create a gallery, another television, or another display surface.
+The intended display is the **existing television screen**, with each image shown for **five seconds** before advancing and looping. One complete cycle is **145 seconds**, or 2 minutes 25 seconds. These assets and their catalog do not create a gallery, another television, or another display surface.
 
 ## Image preparation
 
@@ -10,11 +10,11 @@ The copies preserve each complete decoded source image: the photographed subject
 
 Each image is resized with its long edge limited to **960 pixels** and encoded as **WebP quality 86**. The original aspect ratio is retained apart from the unavoidable rounding of the shorter dimension to a whole pixel. The player should fit that complete image inside the TV screen, using blank margins where the source and screen ratios differ.
 
-The original attachments total **10,118,968 bytes**. The 28 optimized copies total **2,329,022 bytes**, approximately 77% smaller. No source is enlarged beyond its original dimensions.
+The unique original photographs total **10,608,555 bytes**. The 29 optimized copies total **2,404,372 bytes**, approximately 77% smaller. No source is enlarged beyond its original dimensions.
 
 ## Ordered inventory
 
-The order moves through the exterior and aerial references, both layout photographs, backyard memories, bedroom and bathroom photographs, then TV-room photographs. This is a room-based sequence, not a claim that the images are in chronological order.
+The original order moves through the exterior and aerial references, both layout photographs, backyard memories, bedroom and bathroom photographs, then TV-room photographs. The newly supplied photograph of Mom's green bicycle and yellow child seat is appended at position 29, preserving all previous positions. The sequence is not a claim that the images are in chronological order.
 
 All output filenames below are under `dist/assets/tv-slideshow/`.
 
@@ -48,12 +48,13 @@ All output filenames below are under `dist/assets/tv-slideshow/`.
 | 26 | `IMG_9947.jpeg` | `26-tv-room-panda.webp` | 960 × 720 |
 | 27 | `IMG_9946.jpeg` | `27-tv-room-fish-pillow.webp` | 720 × 960 |
 | 28 | `IMG_9961.jpeg` | `28-tv-room-drawings.webp` | 960 × 720 |
+| 29 | `IMG_9950.jpeg` | `29-mothers-bicycle.webp` | 720 × 960 |
 
-The group counts are 10 exterior/aerial images, 2 layout images, 5 backyard images, 6 bedroom/bath images, and 5 TV-room images. The earlier source photographs remain included alongside the five most recently supplied TV-room photographs.
+The catalog groups contain 10 exterior/aerial images, 2 layout images, 6 outdoor family images, 6 bedroom/bath images, and 5 TV-room images. The outdoor-memory group, internally named `backyard`, includes five backyard photographs plus Mom’s front-yard bicycle photograph. `IMG_9949(1).jpeg` duplicates `IMG_9949.jpeg`; `IMG_9959(1).jpeg` duplicates `IMG_9959.jpeg`. Their exact source hashes are recorded in the manifest's `duplicates` array.
 
 ## Catalog and manifest contract
 
-`dist/js/tv-photo-catalog.js` exports `tvPhotoSlides`, an ordered array of 28 objects with these fields:
+`dist/js/tv-photo-catalog.js` exports `tvPhotoSlides`, an ordered array of 29 objects with these fields:
 
 ```js
 {
@@ -69,17 +70,17 @@ The group counts are 10 exterior/aerial images, 2 layout images, 5 backyard imag
 
 `dist/assets/tv-slideshow/manifest.json` preserves the same order in its `slides` array. Each record contains the source filename, SHA-256, byte count and dimensions, plus the output filename, URL, SHA-256, byte count and dimensions. Source hashes use `sourceSha256`; optimized-image hashes use `outputSha256`.
 
-The manifest also records the encoding settings, group names, unique source count, empty duplicate list, five-second interval, and 140-second loop duration. The television runtime owns playback state, texture loading, screen fitting and power behavior.
+The manifest also records the encoding settings, group names, unique source count, verified duplicate aliases, five-second interval, and 145-second loop duration. The television runtime owns playback state, texture loading, screen fitting and power behavior.
 
 ## Reproduction and verification
 
-Generate the assets, manifest and catalog from the directory containing all 28 originals:
+Generate the assets, manifest and catalog from the directory containing all 29 unique originals and, optionally, the two known duplicate reuploads:
 
 ```bash
 node scripts/prepare_tv_slideshow.mjs /path/to/original-uploads
 ```
 
-The script uses `@napi-rs/canvas`, following the existing photographic-asset scripts. It verifies that the input image filenames exactly match the 28-entry plan. Existing manifest source hashes protect against silently substituting a changed source file. Byte-identical duplicates cause an explicit error instead of being silently omitted or repeated.
+The script uses `@napi-rs/canvas`, following the existing photographic-asset scripts. It verifies that the unique input image filenames exactly match the 29-entry plan. Existing manifest source hashes protect against silently substituting a changed source file. Only the two explicitly listed aliases may be omitted from the sequence, and each must match its original byte for byte. Unexpected inputs and unreviewed duplicate sources produce an error.
 
 To verify the existing files without writing:
 
@@ -89,4 +90,4 @@ node scripts/prepare_tv_slideshow.mjs /path/to/original-uploads --verify
 
 Verification checks source hashes, unique source coverage, full-frame resize reproducibility, exact encoded output bytes, decoded output dimensions, maximum edge, aspect rounding, exact manifest/catalog text, and the absence of unexpected slideshow image files.
 
-All source images were reviewed in a labeled contact sheet to confirm their identities and placement in the sequence. The asset preparation step changes only the slideshow asset directory, its generated catalog, this script and this documentation. It does not alter house models, navigation or the television mesh.
+The initial 28 source images were reviewed in a labeled contact sheet. The newly supplied bicycle photograph and the two reuploads were directly inspected and hash-checked before this extension. The asset preparation step changes only the slideshow asset directory, its generated catalog, this script and this documentation. It does not alter house models, navigation or the television mesh.

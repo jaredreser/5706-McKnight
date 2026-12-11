@@ -535,10 +535,10 @@ check('photographed pool and hammock fit their real ground and wall attachments'
 });
 
 check('each era’s photo props stand on the ground clear of cars and building walls',()=>{
-  assert.equal(photoProps.items.length,3);
+  assert.equal(photoProps.items.length,4);
   for(const year of eraYears){
     setSceneEra(year);
-    assert.equal(activeItems(photoProps).length,year===1982?2:1);
+    assert.equal(activeItems(photoProps).length,year===1982?3:1);
     for(const item of activeItems(photoProps)){
       const {min,max}=item.geometryBounds,floor=item.spatialScope==='street'?site.roadY:site.yardHeight;
       close(min[1],floor,.035,`${item.name} ground contact`);

@@ -77,15 +77,21 @@ function harness(options={}){
 }
 async function ready(h){assert.equal(await settled(h.controller.ready,'First photo did not settle'),true);await flush();return h.state();}
 
-await check('28 full-frame photo entries match their on-disk hashes and provenance',async()=>{
+await check('29 unique full-frame photo entries and duplicate reuploads match their on-disk hashes and provenance',async()=>{
   const manifest=JSON.parse(await fs.readFile(path.join(root,'dist/assets/tv-slideshow/manifest.json'),'utf8'));
-  assert.equal(tvPhotoSlides.length,28);assert.equal(manifest.slides.length,28);
-  assert.equal(manifest.slideCount,28);assert.equal(manifest.secondsPerSlide,5);assert.equal(manifest.loopDurationSeconds,140);
-  assert.equal(new Set(tvPhotoSlides.map(slide=>slide.id)).size,28);
-  assert.equal(new Set(tvPhotoSlides.map(slide=>slide.url)).size,28);
-  assert.equal(new Set(manifest.slides.map(slide=>slide.sourceSha256)).size,28,'Each source photograph appears once');
+  assert.equal(tvPhotoSlides.length,29);assert.equal(manifest.slides.length,tvPhotoSlides.length);
+  assert.equal(manifest.slideCount,tvPhotoSlides.length);assert.equal(manifest.secondsPerSlide,5);assert.equal(manifest.loopDurationSeconds,tvPhotoSlides.length*5);
+  assert.equal(new Set(tvPhotoSlides.map(slide=>slide.id)).size,tvPhotoSlides.length);
+  assert.equal(new Set(tvPhotoSlides.map(slide=>slide.url)).size,tvPhotoSlides.length);
+  assert.equal(new Set(manifest.slides.map(slide=>slide.sourceSha256)).size,tvPhotoSlides.length,'Each source photograph appears once');
+  assert(tvPhotoSlides.some(slide=>slide.id==='mothers-bicycle'&&slide.sourceFilename==='IMG_9950.jpeg'));
+  for(const alias of manifest.duplicates){
+    const original=manifest.slides.find(slide=>slide.sourceFilename===alias.duplicateOf);
+    assert(original);assert.equal(alias.sourceSha256,original.sourceSha256,'An omitted reupload is an exact copy of a displayed photo');
+    assert(!manifest.slides.some(slide=>slide.sourceFilename===alias.sourceFilename),'Duplicate reuploads do not occupy a second TV slot');
+  }
   let totalBytes=0;
-  for(let i=0;i<28;i++){
+  for(let i=0;i<tvPhotoSlides.length;i++){
     const slide=tvPhotoSlides[i],record=manifest.slides[i];
     for(const key of ['id','filename','width','height','sourceFilename'])assert.equal(slide[key],record[key],`${key} agrees for slide ${i}`);
     assert.match(record.sourceSha256,/^[a-f0-9]{64}$/);assert.match(record.outputSha256,/^[a-f0-9]{64}$/);
@@ -102,17 +108,17 @@ await check('28 full-frame photo entries match their on-disk hashes and provenan
   assert.equal(totalBytes,manifest.outputTotalBytes);
 });
 
-await check('five-second boundaries, all 28 slides, wrap, and large time jumps',async()=>{
-  const h=harness({slides:slides(28)});await ready(h);
+await check('five-second boundaries, the complete photo count, wrap, and large time jumps',async()=>{
+  const total=tvPhotoSlides.length,h=harness({slides:slides(total)});await ready(h);
   assert.equal(h.state().index,0);assert.equal(h.state().playing,true);close(h.state().remainingMs,5000);
   h.at(4999);assert.equal(h.state().index,0);close(h.state().remainingMs,1);
-  for(let step=1;step<=28;step++){
-    h.at(step*5000);assert.equal(h.state().index,step%28,`Expected source-order slide at ${step*5000}ms`);
+  for(let step=1;step<=total;step++){
+    h.at(step*5000);assert.equal(h.state().index,step%total,`Expected source-order slide at ${step*5000}ms`);
     close(h.state().remainingMs,5000,1e-7,'New photo receives a full interval');
-    assert.equal(h.state().slideId,`fixture-${step%28}`);
+    assert.equal(h.state().slideId,`fixture-${step%total}`);
     assert(h.state().cacheSize<=2,'Only current and next decoded images are retained');
     await flush();
-    h.at(step*5000+4999);assert.equal(h.state().index,step%28);
+    h.at(step*5000+4999);assert.equal(h.state().index,step%total);
   }
   h.at(1_000_000);assert.equal(h.state().index,1,'A long frame advances once instead of flashing through missed images');
   close(h.state().remainingMs,5000);

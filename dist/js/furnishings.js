@@ -14,7 +14,7 @@ import {pointInPolygon} from './floorplan.js';
 export const furnishingRoomSummaries={
   'hall-bath':'White tiled tub and shower with the photographed ceramic soap holder, toilet, and sink vanity.',
   ensuite:'Shower, toilet, and sink vanity.',
-  kitchen:'Navy tiled counters with light grout, sink, appliances, pantry, breakfast table, and children’s table.',
+  kitchen:'Navy tiled counters with light grout, sink, appliances, pantry, breakfast table, children’s table, and Goldfish crackers, animal crackers and Nilla Wafers.',
   utility:'Washer, dryer, water heater, and sewing table.',
   dining:'Oval dining table and chairs.',
   living:'Coffee table, front-wall buffet, and corner armchair.',
