@@ -1,5 +1,5 @@
 /* Bedroom keepsakes reconstructed from Jared's early family photographs.
- * Positions are attached to the bedroom builder's real shelf/bed surfaces.
+ * Positions are attached to the bedroom builder's shelf, bed and carpet surfaces.
  * The south headboard faces north, so photograph-left is world east (+X).
  * All models are original geometry and optional procedural canvas textures.
  */
@@ -10,7 +10,11 @@ export function buildChildhoodKeepsakes(THREE,site,plan,anchors={}){
   const shelf={x:7.10,z:-1.995,width:1.27,depth:.27,upperY:1.13,lowerY:.73,...anchors.headboard};
   const bed={x:7.10,z:-3.18,width:1.02,depth:1.98,topY:.60,quilt:{z:-3.94,depth:.34,topY:.66},...anchors.bed};
   const west={x:2.65,z:-2.92,width:.30,depth:1.35,topY:1.08,...anchors.westShelf};
-  const sx=shelf.x-7.10,sz=shelf.z+1.995,bx=bed.x-7.10,bz=bed.z+3.18;
+  const sx=shelf.x-7.10,bx=bed.x-7.10,bz=bed.z+3.18;
+  const room=plan.rooms.find(r=>r.id==='child');
+  const eastWall=Math.max(...room.polygon.map(p=>p[0]));
+  const bedEastEdge=bed.x+bed.width/2-.02;
+  const fittedItems=[];
   const m={
     dark:kit.material('keepsake dark painted details',0x202421,{roughness:.64}),
     green:kit.material('soldier lamp deep green plinth and hat',0x354b3a,{roughness:.43}),
@@ -89,6 +93,27 @@ export function buildChildhoodKeepsakes(THREE,site,plan,anchors={}){
       category:'detail',symbol:'keepsake',collide:false,photoReference:reference,
       support:'bedroom furniture surface',notes});
   }
+  function fitSupportedItem(object,{scale=1,facing='north',surfaceY,support,supportId,eastEdge,northEdge,southEdge}){
+    // Scale about the supported base, then align the actual transformed vertices.
+    // In particular, rotated soft arms must not enlarge a toy's recorded footprint.
+    object.scale.setScalar(scale);object.rotation.y=facing==='west'?-Math.PI/2:Math.PI;
+    object.updateWorldMatrix(true,true);
+    const first=new THREE.Box3().setFromObject(object,true);
+    object.position.y+=plan.floorY+surfaceY-first.min.y;
+    if(Number.isFinite(eastEdge))object.position.x+=eastEdge-first.max.x;
+    if(Number.isFinite(northEdge))object.position.z+=northEdge-first.min.z;
+    if(Number.isFinite(southEdge))object.position.z+=southEdge-first.max.z;
+    object.updateWorldMatrix(true,true);
+    const bounds=new THREE.Box3().setFromObject(object,true);
+    const size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
+    const yaw=object.rotation.y,width=facing==='west'?size.z:size.x,depth=facing==='west'?size.x:size.z;
+    const co=Math.cos(yaw),si=Math.sin(yaw);
+    fittedItems.push({id:object.userData.furnishingId,x:center.x,z:center.z,width,depth,height:size.y,
+      bottom:bounds.min.y-plan.floorY,yaw,uniformScale:scale,facingDirection:facing,support,supportId,supportSurfaceY:surfaceY,
+      placementOrigin:{x:object.position.x,y:object.position.y,z:object.position.z},
+      footprint:[[-width/2,-depth/2],[width/2,-depth/2],[width/2,depth/2],[-width/2,depth/2]].map(([x,z])=>[center.x+x*co+z*si,center.z-x*si+z*co]),
+      geometryBounds:{min:bounds.min.toArray(),max:bounds.max.toArray()}});
+  }
   function pleatedShade(p,label,bottom=.49,top=.70){
     const positions=[],uvs=[],indices=[],n=80;
     for(let ring=0;ring<2;ring++)for(let i=0;i<=n;i++){
@@ -152,6 +177,8 @@ export function buildChildhoodKeepsakes(THREE,site,plan,anchors={}){
     rod(p,'lamp central stem',[0,.46,0],[0,.563,0],.005,m.brass);
     pleatedShade(p,blue?'blue soldier lamp':'yellow drummer lamp');
     tube(p,'short lamp cord resting on shelf',[[.024,.016,-.040],[.045,.004,-.083],[.067,.003,-.114]],.0025,m.dark,12);
+    fitSupportedItem(p,{scale:.82,surfaceY:bottom,
+      support:blue?'west shelf top':'south headboard upper shelf',supportId:blue?'child-shelf':'child-headboard-shelves'});
   }
   soldierLamp({id:'child-yellow-drummer-lamp',name:'Yellow drummer soldier lamp',x:7.51+sx,z:shelf.z,bottom:shelf.upperY});
   soldierLamp({id:'child-blue-soldier-lamp',name:'Blue soldier lamp',x:west.x,z:west.z,bottom:west.topY,blue:true});
@@ -264,9 +291,10 @@ export function buildChildhoodKeepsakes(THREE,site,plan,anchors={}){
     const q=points.map(([x,y])=>[c[0]+x,c[1]+y,c[2]+rz*Math.sqrt(Math.max(.01,1-x*x/(rx*rx)-y*y/(ry*ry)))+.002]);
     return tube(p,label,q,r,mat,16);
   }
-  // Stuffed animals are supported by the yellow mattress or folded quilt.
+  // The larger toys sit along the bed's east edge, with readable faces looking
+  // west into the room. The small brown companion rests beyond the bed foot.
   {
-    const p=item('child-stuffed-tiger','Large orange and black stuffed tiger',7.285+bx,-3.405+bz,.510,.365,.570,bed.topY,'IMG_9955.jpeg','Large orange tiger with dark stripes and broad white muzzle. Its seated resting pose on the bed is inferred.');
+    const p=item('child-stuffed-tiger','Large orange and black stuffed tiger',7.285+bx,-3.405+bz,.510,.365,.570,bed.topY,'IMG_9955.jpeg','Large orange tiger with dark stripes and broad white muzzle. Seated at the bed’s east edge, facing west into the room as requested.');
     blob(p,'stuffed tiger round orange torso',0,.202,0,.155,.188,.121,m.orange,20);
     for(const s of [-1,1]){
       blob(p,'tiger seated foot',s*.095,.044,.102,.069,.044,.081,m.orange);
@@ -294,6 +322,7 @@ export function buildChildhoodKeepsakes(THREE,site,plan,anchors={}){
     tube(p,'tiger curled plush tail',[[-.120,.046,-.059],[-.198,.040,-.085],[-.226,.027,-.018],[-.196,.023,.042]],.018,m.orange,24);
     for(const t of [0,1,2])blob(p,'dark tiger tail band',-.198-t*.008,.036-t*.004,-.067+t*.037,.020,.017,.011,m.furDark,12);
     blob(p,'small dark tiger belly spot',0,.225,.122,.021,.025,.004,m.furDark,12);
+    fitSupportedItem(p,{facing:'west',surfaceY:bed.topY,support:'yellow mattress',supportId:'child-bed',eastEdge:bedEastEdge,southEdge:bed.z+.28});
   }
   {
     const p=item('child-red-yarn-rag-doll','Red yarn-haired rag doll',6.820+bx,-3.490+bz,.310,.274,.490,bed.topY,'IMG_9955.jpeg','Cloth rag doll with orange-red yarn hair, rosy cheeks, stitched smile and a faded blue dress.');
@@ -323,6 +352,7 @@ export function buildChildhoodKeepsakes(THREE,site,plan,anchors={}){
     }
     kit.box(p,'rag doll pale apron',.116,.102,.006,0,.170,.056,m.plushCream);
     for(let i=0;i<5;i++)kit.box(p,'rag doll apron fine blue stripe',.003,.099,.002,-.046+i*.023,.170,.060,m.dollBlue);
+    fitSupportedItem(p,{facing:'west',surfaceY:bed.topY,support:'yellow mattress',supportId:'child-bed',eastEdge:bedEastEdge,southEdge:bed.z-.225});
   }
   {
     const p=item('child-yellow-cloth-animal','Yellow floppy cloth animal',7.180+bx,-3.910+bz,.328,.270,.460,bed.quilt?.topY??.66,'IMG_9955.jpeg','Yellow printed-cloth animal with long drooping ears and a gathered dress. Its precise species is not established by the photograph.');
@@ -346,9 +376,11 @@ export function buildChildhoodKeepsakes(THREE,site,plan,anchors={}){
     for(const s of [-1,1]){
       const bow=blob(p,'yellow cloth toy waist bow',s*.028,.213,.055,.033,.014,.008,m.clothYellowPlain);bow.rotation.z=s*.35;
     }
+    const quilt=bed.quilt??{z:-3.94+bz,depth:.34,topY:.66};
+    fitSupportedItem(p,{facing:'west',surfaceY:quilt.topY,support:'folded quilt',supportId:'child-patchwork-quilt',eastEdge:bedEastEdge,northEdge:quilt.z-quilt.depth/2+.014});
   }
   {
-    const p=item('child-small-brown-plush','Small brown plush toy',6.820+bx,-3.930+bz,.236,.184,.280,bed.quilt?.topY??.66,'IMG_9955.jpeg','Small brown plush companion based on the partially visible soft toy at the bottom of the animal photograph.');
+    const p=item('child-small-brown-plush','Small brown plush toy',6.820+bx,bed.z-bed.depth/2-.24,.236,.184,.280,.006,'IMG_9955.jpeg','Small brown plush companion based on the partially visible soft toy. It sits on the carpet against the east wall beyond the bed foot, facing west, so the quilt and pillow remain clear.');
     blob(p,'small brown plush rounded body',0,.105,0,.072,.087,.053,m.brown);
     blob(p,'small brown plush round head',0,.207,.010,.073,.064,.052,m.brown);
     for(const s of [-1,1]){
@@ -360,16 +392,22 @@ export function buildChildhoodKeepsakes(THREE,site,plan,anchors={}){
     }
     blob(p,'brown plush lighter muzzle',0,.190,.060,.036,.024,.018,m.plushCream,14);
     blob(p,'brown plush round nose',0,.200,.076,.011,.008,.004,m.dark,12);
+    fitSupportedItem(p,{facing:'west',surfaceY:.006,support:'bedroom carpet beyond bed foot',supportId:'child-photo-carpet',eastEdge:eastWall-.08});
   }
 
   const result=kit.finish();
+  // The shared kit records nominal dimensions before batching. Replace just the
+  // resized/reoriented records with the matching visible geometry measurements.
+  for(const fitted of fittedItems)Object.assign(result.items.find(item=>item.id===fitted.id),fitted);
   result.group.userData={...result.group.userData,photoReferences:['IMG_9956.jpeg','IMG_9955.jpeg','IMG_9948.jpeg','IMG_9962.jpeg'],
-    northFacing:true,headboardSide:'south',supportAnchors:{headboard:shelf,bed,westShelf:west},
+    northFacing:true,headboardSide:'south',lampScale:.82,plushFacing:'west',supportAnchors:{headboard:shelf,bed,westShelf:west,carpetTopY:.006,eastWall},
     note:'Photographed keepsakes and toys; dimensions and unobserved surfaces are modeled estimates. No family portraits are used as textures.'};
   return {...result,notes:[
     'Jared faces north while sitting on the bed, so the photographed headboard and its keepsakes stand on the south side. Photograph-left maps to world east.',
     'Yellow drummer and blue soldier lamps, four plush toys, two boats, handled case, gray cat, pale owl, globe toy, books and radio follow the supplied photographs.',
-    'All keepsakes are supported by shelf, mattress or quilt surfaces. They add no separate floor collision volumes.',
+    'Both soldier lamps are 82% of their previous size, scaled about their supported shelf bases.',
+    'All four plush faces look west from the east side of the room. Tiger and rag doll sit on the mattress, yellow cloth animal on the quilt, and small brown companion on the carpet beyond the bed foot.',
+    'Visible transformed vertex bounds determine the resized lamps and relocated plush footprints and heights. They add no separate walking collision volumes.',
     'Toy identities, exact dimensions, reverse sides and the blue lamp’s resting location remain inferred.',
   ]};
 }

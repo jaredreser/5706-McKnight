@@ -15,7 +15,7 @@ import {buildVehicles} from '../dist/js/vehicles.js';
 import {buildFurnishings} from '../dist/js/furnishings.js';
 import {buildBackyardMemories} from '../dist/js/backyard-memories.js';
 import {buildPhotoProps} from '../dist/js/photo-props.js';
-import {airplaneArtwork} from '../dist/js/bedroom-photo-assets.js';
+import {airplaneArtwork,comicArtwork} from '../dist/js/bedroom-photo-assets.js';
 import {buildChildhoodWardrobe} from '../dist/js/childhood-wardrobe.js';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -44,7 +44,14 @@ const artworkImage=await canvas.loadImage(fileURLToPath(airplaneArtwork.url));
 const artworkCanvas=canvas.createCanvas(artworkImage.width,artworkImage.height);
 artworkCanvas.getContext('2d').drawImage(artworkImage,0,0);
 const airplaneTexture=new THREE.CanvasTexture(artworkCanvas);airplaneTexture.colorSpace=THREE.SRGBColorSpace;airplaneTexture.name='Photographed airplane needlepoint';
-const furnishings=buildFurnishings(THREE,site,floorPlan,{airplaneTexture,airplaneAspect:airplaneArtwork.width/airplaneArtwork.height});
+const photoAssets={airplaneTexture,airplaneAspect:airplaneArtwork.width/airplaneArtwork.height};
+for(const art of Object.values(comicArtwork)){
+  const image=await canvas.loadImage(fileURLToPath(art.url));
+  const target=canvas.createCanvas(image.width,image.height);target.getContext('2d').drawImage(image,0,0);
+  const texture=new THREE.CanvasTexture(target);texture.colorSpace=THREE.SRGBColorSpace;texture.name=`Printed cover: ${art.title}`;
+  photoAssets[art.textureKey]=texture;
+}
+const furnishings=buildFurnishings(THREE,site,floorPlan,photoAssets);
 const backyard=buildBackyardMemories(THREE,site);
 const photoProps=buildPhotoProps(THREE,site);
 if(garageView&&house.garage?.roofGroup)house.garage.roofGroup.visible=false;
@@ -76,14 +83,15 @@ if(wardrobeOnly){
 group.updateMatrixWorld(true);
 const payload={
   format:'three-mesh-preview-v1',
-  description:'Exact current house, grounds, interior, and family-vehicle geometry, transforms, UVs, instance colors, authored textures, and cropped airplane artwork. Three Y-up converted to Blender Z-up at import.',
+  description:'Exact current house, grounds, interior, and family-vehicle geometry, transforms, UVs, instance colors, authored textures, cropped airplane artwork and printed comic covers. Three Y-up converted to Blender Z-up at import.',
   sceneMode:wardrobeOnly?'wardrobe-details':roomPhotoView?'room-photo-review':vehiclesOnly?'vehicle-details':garageView?'garage-cutaway':interiorView?'interior-cutaway':'exterior',includeLabels,
   calibration,site,floorPlan,furnishings:furnishings.items,backyard:backyard.items,photoProps:photoProps.items,garage:house.garage?.items||[],materials:[],meshes:[],lines:[],sourceHashes:{},
 };
-for(const name of ['site.js','house.js','garage-contents.js','grounds.js','materials.js','floorplan.js','interior.js','vehicles.js','period-cars.js','vehicle-kit.js','mustang-ii.js','volvo-240.js','army-jeep.js','furnishings.js','furnishing-kit.js','bathroom-fixtures.js','kitchen-utility.js','tables-storage.js','remembered-interior.js','backyard-memories.js','photo-props.js','childhood-bedroom.js','childhood-keepsakes.js','childhood-wardrobe.js','bedroom-photo-assets.js']) {
+for(const name of ['site.js','house.js','garage-contents.js','grounds.js','materials.js','floorplan.js','interior.js','vehicles.js','period-cars.js','vehicle-kit.js','mustang-ii.js','mustang-emblem.js','volvo-240.js','army-jeep.js','furnishings.js','furnishing-kit.js','bathroom-fixtures.js','kitchen-utility.js','tables-storage.js','remembered-interior.js','backyard-memories.js','photo-props.js','childhood-bedroom.js','childhood-keepsakes.js','childhood-wardrobe.js','bedroom-photo-assets.js']) {
   const data=await fs.readFile(path.join(root,'dist/js',name));payload.sourceHashes[name]=createHash('sha256').update(data).digest('hex');
 }
 payload.assetHashes={'assets/bedroom/airplane-needlepoint.webp':createHash('sha256').update(await fs.readFile(fileURLToPath(airplaneArtwork.url))).digest('hex')};
+for(const [id,art] of Object.entries(comicArtwork))payload.assetHashes[`assets/comics/${path.basename(fileURLToPath(art.url))}`]=createHash('sha256').update(await fs.readFile(fileURLToPath(art.url))).digest('hex');
 const materialIds=new Map(),textureIds=new Map();
 async function textureInfo(texture) {
   if(!texture)return null;

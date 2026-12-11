@@ -4,8 +4,9 @@
  * Measurements are metres; positive Z is the front/porch side of the house.
  */
 import {createFurnishingKit} from './furnishing-kit.js';
+import {comicArtwork} from './bedroom-photo-assets.js';
 
-export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36}={}){
+export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,timeMachineTexture=null,offOnACometTexture=null}={}){
   const kit=createFurnishingKit(THREE,plan,'Remembered furniture and electronics');
   const wood=kit.material('remembered walnut furniture',0x79563c,{roughness:.53});
   const trim=kit.material('remembered dark walnut edges',0x4c3829,{roughness:.57});
@@ -131,10 +132,12 @@ export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36}={
     notes:'Headboard against the north side as drawn. Queen-scale bed and subdued cover are provisional.'});
   upholsteredSeat({id:'family-sofa',name:'Family-room couch',roomId:'family',x:-1.59,z:-7.32,width:2.08,depth:.86,height:.91,yaw:Math.PI,
     notes:'Couch backs onto the living-room partition and faces the television across the family room.'},{sofa:true,mat:woven});
-  upholsteredSeat({id:'family-armchair-west',name:'Family-room west armchair',roomId:'family',x:-2.74,z:-10.38,width:.72,depth:.76,height:.86,
-    notes:'One of the two chairs beside the television. The south side preserves access from the kitchen.'});
-  upholsteredSeat({id:'family-armchair-east',name:'Family-room east armchair',roomId:'family',x:-.16,z:-10.50,width:.72,depth:.76,height:.86,
-    notes:'Second compact armchair beside the television, clear of the existing east bookcase.'});
+  const familyNorth=plan.rooms.find(room=>room.id==='family').polygon[0][1];
+  const armchairZ=familyNorth+.76/2+.025;
+  upholsteredSeat({id:'family-armchair-west',name:'Family-room west armchair',roomId:'family',x:-2.74,z:armchairZ,width:.72,depth:.76,height:.86,
+    notes:'Back moved to the north window wall, with 25 mm footprint clearance. The south side preserves access from the kitchen.'});
+  upholsteredSeat({id:'family-armchair-east',name:'Family-room east armchair',roomId:'family',x:-.16,z:armchairZ,width:.72,depth:.76,height:.86,
+    notes:'Back moved to the north window wall, aligned with the other green armchair and clear of the east bookcase.'});
   upholsteredSeat({id:'living-accent-chair',name:'Living-room corner chair',roomId:'living',x:-.15,z:-2.46,width:.66,depth:.71,height:.86,yaw:-Math.PI*.75,
     notes:'Angled chair in the front-right corner follows the sketch and leaves the living-room entrance open.'},{mat:woven});
   const endTable=kit.item({id:'family-end-table',name:'Family-room small end table',roomId:'family',x:-2.97,z:-7.32,width:.50,depth:.50,height:.52,symbol:'table'});
@@ -210,30 +213,46 @@ export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36}={
   for(let i=0;i<6;i++)kit.box(answer,'answering-machine speaker grille',.066,.004,.003,.103,.094,-.069+i*.016,dark);
   for(let i=0;i<4;i++)roundedBox(answer,'answering-machine transport key',.039,.014,.036,-.092+i*.057,.101,.083,i===3?keyDark:keycaps,.004);
 
-  // Plain original covers evoke the comic stack without copying a publication.
-  const comicCover=kit.material('remembered illustrated comic cover',0xb96c48,{roughness:.87});
-  if(!comicCover.map){
-    const texture=canvasTexture(192,256,(c,w,h)=>{
-      c.fillStyle='#e6d599';c.fillRect(0,0,w,h);c.fillStyle='#9a3f34';c.fillRect(7,7,w-14,51);
-      c.fillStyle='#f4ead3';c.font='bold 31px sans-serif';c.textAlign='center';c.fillText('COMICS',w/2,44);
-      c.fillStyle='#697e89';c.fillRect(12,68,w-24,h-82);c.fillStyle='#eadba2';c.beginPath();
-      for(let i=0;i<24;i++){const a=i*Math.PI/12,r=i%2?45:73;const x=w/2+Math.cos(a)*r,y=160+Math.sin(a)*r;i?c.lineTo(x,y):c.moveTo(x,y);}c.closePath();c.fill();
-      c.fillStyle='#aa5741';c.fillRect(64,125,59,71);c.fillStyle='#efe5c4';c.fillRect(71,134,44,53);
-    });if(texture){comicCover.map=texture;comicCover.color.setHex(0xffffff);comicCover.needsUpdate=true;}
+  // Small local textures preserve the printed artwork without scan margins.
+  // The artwork occupies only the top face, leaving visible paper and spines.
+  function printedComicMaterial(name,map,fallback){
+    const mat=kit.material(`printed comic cover ${name}`,0xffffff,{roughness:.80,wood:false});
+    if(map){mat.map=map;mat.color.setHex(0xffffff);mat.needsUpdate=true;}
+    else if(!mat.map)mat.color.setHex(fallback);
+    return mat;
   }
-  function comicStack(def,count){
+  const timeCover=printedComicMaterial('The Time Machine',timeMachineTexture,0xd8a159);
+  const cometCover=printedComicMaterial('Off on a Comet',offOnACometTexture,0x9e5a32);
+  const coverEdges=[
+    kit.material('comic faded red paper cover',0xa54f40,{roughness:.89}),
+    kit.material('comic muted blue paper cover',0x526d82,{roughness:.89}),
+    kit.material('comic golden paper cover',0xc49c43,{roughness:.89}),
+  ];
+  function comicStack(def,count,art,mat){
     const p=kit.item({category:'detail',symbol:'books',collide:false,...def});
+    const width=.218,depth=width*art.height/art.width;
     for(let i=0;i<count;i++){
-      const w=.218-i*.006,d=.286-i*.005,y=.006+i*.012;
-      kit.box(p,'comic book cream pages',w-.009,.009,d-.012,0,y,0,paper);
-      kit.box(p,'comic book cover',w,.0015,d,0,y+.0055,0,i===count-1?comicCover:childCover);
-      kit.box(p,'comic folded spine',.005,.011,d,-w/2+.0025,y,0,i===count-1?comicCover:masterCover);
+      const offset=i===count-1?0:(i%3-1)*.003,y=.003+i*.006;
+      const edge=coverEdges[i%coverEdges.length];
+      kit.box(p,'thin comic cream page block',width-.006,.0045,depth-.006,offset,y,0,paper);
+      kit.box(p,'thin colored comic back cover',width,.0007,depth,offset,y-.0025,0,edge);
+      kit.box(p,'thin colored comic front cover',width,.0007,depth,offset,y+.0025,0,edge);
+      kit.box(p,'folded comic spine',.003,.006,depth,offset-width/2+.0015,y,0,edge);
+      if(i===count-1){
+        const cover=kit.mesh(p,`${art.title} printed front cover`,new THREE.PlaneGeometry(width,depth),mat,0,y+.00295,0);
+        cover.rotation.x=-Math.PI/2;
+      }
     }
     return p;
   }
-  comicStack({id:'child-comic-stack',name:'Classic comic stack',roomId:'child',x:6.20,z:-4.43,width:.25,depth:.32,height:.041,bottom:.82,yaw:-.08,
-    notes:'A small stack on the drawer chest recalls the classic comics marked in the drawing. Covers are original, generic artwork.'},3);
-  comicStack({id:'child-table-comic',name:'Comic on child’s table',roomId:'child',x:5.18,z:-3.24,width:.25,depth:.32,height:.018,bottom:childTableHeight,yaw:.09},1);
+  const comicShelf=kit.item({id:'child-closet-comic-shelf',name:'Low closet comic shelf',roomId:'child-closet',x:4.00,z:-5.17,width:.62,depth:.40,height:.28,symbol:'shelf',
+    notes:'A low inferred wooden shelf beneath the short shirts supports the requested comic stack and keeps the closet entry clear.'});
+  kit.box(comicShelf,'low wooden comic shelf top',.62,.028,.40,0,.266,0,wood);
+  for(const x of [-.277,.277])kit.box(comicShelf,'low wooden comic shelf side',.036,.252,.38,x,.126,0,wood);
+  comicStack({id:'child-comic-stack',name:'Comics topped by Off on a Comet',roomId:'child-closet',x:4.14,z:-5.17,width:.23,depth:.325,height:.037,bottom:.28,yaw:0,
+    notes:'Six thin comics in the child closet, topped by the full-bleed Classics Illustrated Off on a Comet cover. The exact owned printing is not established.'},6,comicArtwork.offOnAComet,cometCover);
+  comicStack({id:'child-table-comic',name:'The Time Machine on child’s desk table',roomId:'child',x:5.18,z:-3.24,width:.23,depth:.325,height:.007,bottom:childTableHeight,yaw:.09,
+    notes:'The Time Machine painted Classics Illustrated cover on the existing low wooden table, with its original cover proportions and no white scan border.'},1,comicArtwork.timeMachine,timeCover);
 
   // The photographed wardrobe is built in childhood-wardrobe.js.
 

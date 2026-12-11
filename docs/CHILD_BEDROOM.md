@@ -2,6 +2,8 @@
 
 The v9 interior photo pass adds the bedroom furniture and keepsakes, remembered closet garments, and the hall bathtub's photographed white tile and ceramic soap holder. Existing room boundaries and exterior openings remain unchanged.
 
+The v10 refinement makes both lamps 18% smaller, places the toys along the east wall side facing west into the room, and improves the two photographed shirts. The Time Machine is on the low wooden table; Off on a Comet tops a closet comic stack on a small low shelf. See [keepsake placement](CHILD_KEEPSAKES.md), [shirt details](CHILD_CLOTHES_AND_BATH.md), and [comic sources](COMIC_COVERS.md) for the current dimensions and treatment.
+
 The bedroom pass uses Jared's explicit orientation: he is **facing north while sitting on the bed in `IMG_9956.jpeg`**. The shelves and objects behind him are therefore at the south end of the room. For the camera looking south at him, photograph-left corresponds to east, or increasing model X.
 
 The room remains inside its existing calibrated polygon, X **2.35 to 7.755964 m** and Z **−4.85 to −1.80 m**. The floor is Y **0.465 m**. Furniture sizes and precise resting positions are estimates from the photographs rather than recovered measurements.
@@ -58,7 +60,7 @@ Three hanging garments occupy the existing child closet. Their modeled sizes and
 | Garment | Photographed or remembered detail |
 | --- | --- |
 | RESER ringer shirt | White cotton, blue-gray collar and sleeve bands, and the navy surname **RESER** mirrored across the complete word and the glyphs themselves, as shown in the bed photograph. |
-| Bicycle polo | Red and cream horizontal stripes with narrow muted dark stripes, short sleeves and a small polo collar, from the red bicycle photograph. |
+| Bicycle polo | Rust-red and cream horizontal bands with the photograph's thicker muted dark stripes, short sleeves and a small polo collar, from the red bicycle photograph. |
 | Taekwondo uniform | White jacket and trousers, plain white belt, a basic black-and-white yin-yang chest patch and a red-and-blue taegeuk sleeve patch, following Jared's request. Exact patch placement is inferred; no school emblem or rank has been added. |
 
 The garments are original geometry with procedural cloth, lettering and patch textures. The uniform replaces the earlier generic hanging uniform. The wardrobe review view isolates the clothes at their actual closet coordinates against a neutral backing so the details can be seen without the doorway piers.
@@ -71,7 +73,7 @@ The model estimates a **108 mm** tile module and places the holder center **1.12
 
 ## Source photographs and privacy
 
-The full family photographs, portraits and bath photograph are private references and are not included in the public site or its source asset bundle. Only the isolated airplane-art crop ships as a photographic texture. The model includes no photographed people. Bedroom fabrics, garments, lamps, toys, bath surfaces and the small folk textile are authored geometry or procedural textures informed by the references.
+The full family photographs, portraits and bath photograph are private references and are not included in the public site or its source asset bundle. Only the isolated airplane-art crop is extracted from those photographs for use as a texture. The model includes no photographed people. Bedroom fabrics, garments, lamps, toys, bath surfaces and the small folk textile are authored geometry or procedural textures informed by the references. The two printed comic covers have separate sources documented in `COMIC_COVERS.md`.
 
 The crop preserves the original visible artwork instead of fabricating the panel's occluded area. Color choices for the remaining model still reflect interpretation of aged prints rather than exact original paint or fabric measurements.
 
@@ -81,7 +83,7 @@ The crop preserves the original visible artwork instead of fabricating the panel
 
 The bedroom furniture module contains **10 items**, **4 colliders**, **20 material batches**, and **15,278 triangles**. All position, normal and UV attributes are finite, and all geometry stays within the room polygon. Its four solid footprints are the bed, headboard shelves, low table and rocker. Separate modules supply the shelf keepsakes, stuffed toys and garments.
 
-The integrated v9 scene passes **27 geometry check groups** and contains **85 interior assemblies**. Its 5 cm navigation grid, using actual collision boxes and a 22 cm avatar radius, reaches all **17 rooms, closets and halls** and walking approaches to all **53 solid furnishings**. All **15 app DOM integration groups** pass, including the regression that hides the bedroom's inside wall finish in cutaway and restores it for walking views. These deterministic checks use renderer mocks and do not establish live WebGL rendering or mobile performance.
+The integrated v10 scene passes **27 geometry check groups** and contains **86 interior assemblies**. Its 5 cm navigation grid, using actual collision boxes and a 22 cm avatar radius, reaches all **17 rooms, closets and halls** and walking approaches to all **54 solid furnishings**. All **15 app DOM integration groups** pass, including the regression that hides the bedroom's inside wall finish in cutaway and restores it for walking views. These deterministic checks use renderer mocks and do not establish live WebGL rendering or mobile performance.
 
 Offline previews use the actual exported scene geometry, material assignments, procedural textures and airplane-art crop. Their lighting approximates the browser renderer. The available cloud preview environment reports disabled WebGL, so live browser graphics remain unverified.
 

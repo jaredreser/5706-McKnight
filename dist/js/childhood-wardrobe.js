@@ -10,8 +10,8 @@ export function buildChildhoodWardrobe(THREE,site,plan){
   const cloth=kit.material('child closet warm white cotton',0xe9e4d5,{roughness:1});
   const blue=kit.material('child RESER shirt blue gray binding',0x7f929a,{roughness:1});
   const seam=kit.material('child uniform subtle white seams',0xc6c1b2,{roughness:1});
-  const poloRed=kit.material('child bicycle polo muted red',0xb84a3f,{roughness:1});
-  const cream=kit.material('child bicycle polo cream collar',0xeee2c9,{roughness:1});
+  const poloRed=kit.material('child bicycle polo muted red',0xb24736,{roughness:1});
+  const cream=kit.material('child bicycle polo cream collar',0xece2cc,{roughness:1});
   const wood=kit.material('child closet wooden coat hangers',0x9a7350,{roughness:.66});
   const metal=kit.material('child closet rail and wire hooks',0x9da8a5,{roughness:.37,metalness:.68});
   const dark=kit.material('child closet small dark buttons',0x3b4748,{roughness:.55});
@@ -28,25 +28,65 @@ export function buildChildhoodWardrobe(THREE,site,plan){
       c.fillRect(i,0,1,h);c.fillRect(0,i,w,1);
     }
   }
+  // Rounded heavy ink outlines read from the three distinct photographed
+  // letters, normalized to a common 30-unit cap height. The source print rises
+  // across the worn shirt; leveling each glyph removes that fabric/perspective
+  // tilt. These small vector contours contain no portrait pixels or font file.
+  const reserGlyphs={
+    R:{width:32.07,paths:[[[20.69,0],[10.34,1.03],[5.17,4.14],[3.1,19.66],[0,26.9],[10.34,27.93],[12.41,24.83],[13.45,17.59],[15.52,17.59],[17.59,20.69],[18.62,30],[23.79,30],[27.93,27.93],[22.76,22.76],[21.72,18.62],[22.76,16.55],[25.86,16.55],[31.03,12.41],[32.07,5.17],[25.86,1.03]],[[14.48,7.24],[17.59,6.21],[18.62,10.34],[15.52,11.38]]]},
+    E:{width:32,paths:[[[16,0],[7,0],[4,2],[4,18],[3,22],[0,25],[2,29],[24,30],[27,29],[27,27],[29,26],[28,23],[20,25],[14,22],[15,17],[20,20],[22,20],[24,17],[24,13],[22,11],[20,11],[19,13],[16,12],[16,8],[22,7],[28,12],[32,11],[31,4]]]},
+    S:{width:28.97,paths:[[[15.52,0],[8.28,1.03],[2.07,6.21],[3.1,13.45],[9.31,17.59],[14.48,17.59],[15.52,22.76],[13.45,23.79],[11.38,19.66],[8.28,18.62],[2.07,21.72],[0,24.83],[5.17,27.93],[18.62,30],[22.76,28.97],[27.93,23.79],[26.9,19.66],[21.72,16.55],[21.72,13.45],[28.97,10.34],[28.97,8.28]],[[11.38,9.31],[12.41,6.21],[15.52,6.21],[17.59,8.28],[17.59,13.45],[14.48,13.45]]]},
+  };
+  const reserMark={width:.184,centerY:.425,spacing:3.2};
+  const wordWidth=[...'RESER'].reduce((sum,letter)=>sum+reserGlyphs[letter].width,0)+4*reserMark.spacing;
+  const stripeRepeat={height:.098,topRedY:.579,bands:[
+    {name:'rust red',units:14,color:'#b24736'},
+    {name:'cream',units:5,color:'#ece2cc'},
+    {name:'muted slate blue',units:7,color:'#48545b'},
+    {name:'cream',units:5,color:'#ece2cc'},
+  ]};
+  function drawRoundedGlyph(c,glyph){
+    c.beginPath();
+    for(const points of glyph.paths){
+      const first=points[0],last=points[points.length-1];
+      c.moveTo((last[0]+first[0])/2,(last[1]+first[1])/2);
+      for(let i=0;i<points.length;i++){
+        const a=points[i],b=points[(i+1)%points.length];
+        c.quadraticCurveTo(a[0],a[1],(a[0]+b[0])/2,(a[1]+b[1])/2);
+      }
+      c.closePath();
+    }
+    c.fill('evenodd');
+  }
   const reserFront=kit.material('mirrored RESER ringer shirt front',0xffffff,{roughness:1});
   if(!reserFront.map){
-    const map=texture(512,512,(c,w,h)=>{
+    const map=texture(1024,1024,(c,w,h)=>{
       c.fillStyle='#e9e4d5';c.fillRect(0,0,w,h);cottonGrain(c,w,h);
-      c.save();c.translate(w/2,h*(1-.425/.63));c.scale(-1,1);
-      c.fillStyle='#302a3b';c.font='900 65px Georgia, serif';c.textAlign='center';c.textBaseline='middle';
-      // This mirrors the glyphs themselves, not merely their string order.
-      c.fillText('RESER',0,0,292);c.restore();
+      c.save();c.translate(w/2,h*(1-reserMark.centerY/.63));c.scale(-1,1);
+      // Separate physical X/Y scales compensate for the shirt's .58 by .63 UV
+      // rectangle. The word is 54% of the .34 m torso, as in the photograph.
+      c.scale(reserMark.width*w/(.58*wordWidth),reserMark.width*h/(.63*wordWidth));
+      c.translate(-wordWidth/2,-15);c.fillStyle='#292535';
+      for(const letter of 'RESER'){
+        const glyph=reserGlyphs[letter];drawRoundedGlyph(c,glyph);c.translate(glyph.width+reserMark.spacing,0);
+      }
+      c.restore();
     });if(map)reserFront.map=map;
   }
   const stripedCotton=kit.material('red cream striped childhood bicycle polo',0xffffff,{roughness:1});
   if(!stripedCotton.map){
-    const map=texture(512,512,(c,w,h)=>{
-      c.fillStyle='#eee2c9';c.fillRect(0,0,w,h);
-      for(let y=-35;y<h;y+=87){
-        c.fillStyle='#b94c43';c.fillRect(0,y,w,37);
-        c.fillStyle='#f1e4cd';c.fillRect(0,y+37,w,25);
-        c.fillStyle='#66716f';c.fillRect(0,y+62,w,7);
-        c.fillStyle='#e9dfc7';c.fillRect(0,y+69,w,18);
+    const map=texture(1024,1024,(c,w,h)=>{
+      const repeatPx=stripeRepeat.height*h/.63,redStart=(.63-stripeRepeat.topRedY)*h/.63;
+      const total=stripeRepeat.bands.reduce((sum,band)=>sum+band.units,0);
+      c.fillStyle='#ece2cc';c.fillRect(0,0,w,h);
+      // Four repeated chest bands in the photograph give a 14:5:7:5 ratio.
+      // Dark blue is a substantial band, with equal cream separators.
+      for(let y=redStart-Math.ceil(redStart/repeatPx+1)*repeatPx;y<h;y+=repeatPx){
+        let cursor=y;
+        for(const band of stripeRepeat.bands){
+          const height=repeatPx*band.units/total;
+          c.fillStyle=band.color;c.fillRect(0,cursor,w,height+.2);cursor+=height;
+        }
       }
       cottonGrain(c,w,h);
     });if(map)stripedCotton.map=map;
@@ -119,7 +159,7 @@ export function buildChildhoodWardrobe(THREE,site,plan){
   }
 
   const research=garment({id:'child-reser-shirt',name:'Mirrored RESER ringer shirt',x:3.94,width:.59,height:.78,bottom:1.03,photoReference:'IMG_9956.jpeg',lettering:'RESER',letteringMirrored:true,
-    notes:'White cotton shirt with blue-gray collar and sleeve bands. The navy RESER lettering is mirrored as photographed.'});
+    notes:'White cotton shirt with blue-gray collar and sleeve bands. Small rounded heavy RESER glyphs follow the photographed ink shapes, mirrored and about 54% of the torso width.'});
   const ringerShape=shirtShape();
   kit.mesh(research,'soft white child ringer shirt body',shapeGeometry(ringerShape),cloth);
   kit.mesh(research,'photographed mirrored RESER chest lettering',shirtUV(new THREE.ShapeGeometry(ringerShape,10)),reserFront,0,0,.023);
@@ -129,13 +169,13 @@ export function buildChildhoodWardrobe(THREE,site,plan){
   hanger(research,1.03);
 
   const polo=garment({id:'child-red-striped-polo',name:'Red striped bicycle polo shirt',x:4.58,width:.58,height:.78,bottom:1.03,photoReference:'IMG_9964(1).jpeg',
-    notes:'The bicycle photograph supplies the red, cream and narrow muted dark horizontal stripes and small polo collar.'});
+    notes:'Bicycle photograph: rust-red, cream, muted slate-blue, cream bands repeat in a 14:5:7:5 width ratio. A compact cream collar, short placket and bound cuffs finish the polo.'});
   kit.mesh(polo,'red cream dark striped polo body',shirtUV(shapeGeometry(shirtShape())),stripedCotton);
   for(const s of [-1,1]){
-    const flap=new THREE.Shape();flap.moveTo(s*.008,.552);flap.lineTo(s*.066,.618);flap.lineTo(s*.117,.584);flap.lineTo(s*.080,.497);flap.closePath();
+    const flap=new THREE.Shape();flap.moveTo(s*.008,.560);flap.lineTo(s*.058,.618);flap.lineTo(s*.086,.591);flap.lineTo(s*.060,.529);flap.closePath();
     kit.mesh(polo,'folded pale polo collar',shapeGeometry(flap,.012),cream,0,0,.028);
-    rod(polo,'polo collar red edge',[s*.117,.584,.039],[s*.080,.497,.039],.0035,poloRed,8);
-    rod(polo,'polo sleeve red cuff',[s*.280,.425,.018],[s*.242,.322,.018],.010,poloRed);
+    rod(polo,'polo collar red edge',[s*.086,.591,.039],[s*.060,.529,.039],.0025,poloRed,8);
+    rod(polo,'polo sleeve cream cuff',[s*.280,.425,.018],[s*.242,.322,.018],.006,cream);
   }
   kit.box(polo,'polo short cream button placket',.031,.125,.007,0,.497,.031,cream);
   for(const y of [.474,.515]){
@@ -166,7 +206,8 @@ export function buildChildhoodWardrobe(THREE,site,plan){
   hanger(uniform,.41,.46);
   const result=kit.finish();
   result.group.userData.photoReferences=['IMG_9956.jpeg','IMG_9964(1).jpeg'];
-  result.group.userData.lettering={text:'RESER',transform:'mirror horizontal across the entire word and its glyphs'};
+  result.group.userData.lettering={text:'RESER',transform:'mirror horizontal across the entire word and its glyphs',style:'photo-traced rounded heavy vector glyphs',width:reserMark.width,height:30*reserMark.width/wordWidth,torsoWidth:.34};
+  result.group.userData.poloStripeRepeat=stripeRepeat;
   result.notes=[
     'The child closet contains the photographed mirrored RESER ringer shirt and red striped bicycle polo, plus a remembered white taekwondo uniform with basic yin-yang patches.',
     'Shirts are original 3D geometry with simple procedural cloth and patch textures. Family photographs are references only and are not published.',

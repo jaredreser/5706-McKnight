@@ -8,11 +8,28 @@ The three garments hang side by side facing south, toward the existing child's c
 
 | Item | Reference and modeled features | Placement |
 | --- | --- | --- |
-| Mirrored RESER shirt | `IMG_9956.jpeg`: warm white short-sleeve ringer shirt, blue-gray collar and cuffs, navy serif lettering | X 3.94, Z -5.30 m |
-| Red striped bicycle polo | `IMG_9964(1).jpeg`: red and cream horizontal bands, narrow muted dark stripes, pale folded collar, short placket | X 4.58, Z -5.30 m |
+| Mirrored RESER shirt | `IMG_9956.jpeg`: warm white short-sleeve ringer shirt, blue-gray collar and cuffs, small rounded heavy navy lettering | X 3.94, Z -5.30 m |
+| Red striped bicycle polo | `IMG_9964(1).jpeg`: rust-red, cream, muted slate-blue and cream bands, compact pale folded collar, short placket | X 4.58, Z -5.30 m |
 | Taekwondo uniform | Jared's instruction: white jacket, trousers and white belt, black/white yin-yang chest patch and red/blue Taegeuk-style sleeve patch | X 5.23, Z -5.30 m |
 
 The photograph's lettering is interpreted as **RESER**, Jared's surname. The canvas drawing applies a horizontal mirror transform to the entire word, including the individual glyphs. It does not simply reverse the string, and the letters appear only on the shirt front.
+
+### Shirt photograph refinement, v10
+
+The ringer shirt now uses custom rounded heavy **R, E and S vector outlines** derived from the visible printed letters. This replaces the earlier generic Georgia text. The individual outlines are leveled to a common cap height so that the slant caused by the worn fabric and photographed perspective does not become part of the hanging shirt. Rounded quadratic curves preserve the heavy lobes, softened serifs and small counters. The shapes are drawn directly into the canvas, so browser fonts cannot silently change the lettering.
+
+In the 1536 by 1152 source photograph, the whole word occupies approximately **165 pixels**, against roughly **305 pixels** of visible torso width at the lettering. The five ink silhouettes are about 28 to 32 pixels wide and 27 to 30 pixels high. The modeled word is consequently **0.184 m wide**, about **54% of the 0.34 m torso**, and approximately **0.0325 m high**. Its center remains 0.425 m above the garment's lower edge. The navy ink is `#292535`, with the existing warm-white cloth and blue-gray neckline and sleeve bands retained. The canvas still mirrors the complete word and its individual letter shapes.
+
+The bicycle polo's band widths were reread on the unobscured right side of the chest, around source X 1083 and Y 490 to 598. Several repeated bands support the following approximate sequence. Soft photographic edges and fabric folds limit the measurement to about a pixel, so these ratios describe the visible evidence rather than an exact manufacturing specification.
+
+| Repeating band, from top to bottom | Relative width | Modeled color |
+| --- | ---: | --- |
+| Rust red | 14 | `#b24736` |
+| Cream separator | 5 | `#ece2cc` |
+| Muted slate blue | 7 | `#48545b` |
+| Cream separator | 5 | `#ece2cc` |
+
+The repeat is **0.098 m** tall on the existing shirt, giving about **6.3 repeats** over its full height. Its dark stripe now occupies approximately 23% of each repeat, matching the substantial dark bands in the photograph. The earlier version gave that stripe only 8% of a repeat and left unequal, overly broad cream spaces. Colors are interpreted from the faded, warm-tinted print rather than sampled as calibrated fabric colors. The collar's outer width is reduced from 0.234 to **0.172 m**, with shorter folded tips and a fine rust edge. Thin cream sleeve bindings replace the heavy solid-red cuff rods. Placement, hanger, rail, shirt footprint, the blue-gray ringer trim, and the complete taekwondo outfit remain unchanged.
 
 Both shirts have three-dimensional neck binding or folded collar, separate hangers and wire hooks. The uniform has layered lapels, trousers, a tied white belt, stitched patch rims and sleeve seams. The patches are neutral designs, with no invented school name, rank, belt grade or organization mark. All cloth and markings are authored geometry and procedural canvas textures.
 

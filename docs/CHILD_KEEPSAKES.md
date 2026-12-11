@@ -1,6 +1,6 @@
 # Photographed childhood keepsakes
 
-This module recreates the small bedroom objects visible in Jared's family photographs as three-dimensional geometry. It uses the shelf and bed surfaces returned by `childhood-bedroom.js` and retains the existing room boundaries.
+This module recreates the small bedroom objects visible in Jared's family photographs as three-dimensional geometry. It uses the shelf and bed surfaces returned by `childhood-bedroom.js`, the bedroom carpet, and the existing room boundaries.
 
 ## Orientation and evidence
 
@@ -33,11 +33,29 @@ All heights below are relative to the child's room floor, which is at world Y = 
 | South headboard upper shelf | Y = 1.13 m. Yellow lamp at X = 7.51 m; boats, case and cat distributed toward smaller X |
 | South headboard lower shelf | Y = 0.73 m. Globe toy, books, owl and radio occupy the space below the upper shelf |
 | Existing west low shelf | Y = 1.08 m. Blue soldier lamp at X = 2.65 m, Z = -2.92 m. Its placement is inferred because the close photograph does not establish its room coordinate |
-| Yellow mattress | Y = 0.60 m. Tiger and rag doll sit in the footward portion of the bed |
-| Folded quilt | Y = 0.66 m. Yellow cloth animal and small brown plush toy sit at the foot of the bed |
+| Yellow mattress | Y = 0.60 m. Tiger and rag doll sit along the east bed edge, facing west into the room |
+| Folded quilt | Y = 0.66 m. Yellow cloth animal sits at the east side of the bed foot, facing west |
+| Bedroom carpet | Y = 0.006 m. Small brown plush sits beyond the bed foot against the east wall, facing west, with its back 0.08 m from the wall |
 
-The four plush toys stay within the bedroom builder's reserved bed area. Shelf objects are placed on their support surfaces and add no separate floor collision volumes. The larger furniture remains responsible for walking collision.
+The three larger plush toys remain fully supported by the mattress or quilt, with their easternmost visible points at X = 7.59 m. That leaves about 0.17 m to the east wall while keeping their entire geometry on the bed. Their fronts face west, into the room. The small brown toy uses the carpet beyond the bed foot, outside the entrance route. This avoids making a single row cross the quilt's 0.06 m height step or crowd the pillow.
+
+### Version 10 placement refinement
+
+Both soldier lamps are uniformly scaled to **82% of their previous dimensions**, an 18% reduction, about their supported bases. Their shelf coordinates and base support heights remain unchanged. Their measured height is now approximately 0.576 m, and the widest shade span is approximately 0.248 m. The shade pleats, soldier details, drumsticks, and cords scale together.
+
+The following bounds describe the visible transformed toy geometry, not the earlier nominal footprints. Heights are above each object's support surface. Coordinates are in metres; displayed bounds are rounded to three decimal places.
+
+| Toy | X bounds | Z bounds | Height | Support |
+| --- | --- | --- | --- | --- |
+| Tiger | 7.286 to 7.590 | -3.365 to -2.900 | 0.558 | Yellow mattress |
+| Rag doll | 7.368 to 7.590 | -3.678 to -3.405 | 0.480 | Yellow mattress |
+| Yellow cloth animal | 7.380 to 7.590 | -4.096 to -3.855 | 0.451 | Folded quilt |
+| Small brown plush | 7.534 to 7.676 | -4.518 to -4.302 | 0.275 | Bedroom carpet |
+
+The toy bounds are separated from one another. The tiger stops before the pillow; the quilt supports the yellow animal's complete footprint; and the brown toy clears the bed foot. Shelf objects and small toys add no separate walking collision volumes. The larger furniture remains responsible for walking collision.
 
 ## Integration
 
 `buildChildhoodKeepsakes(THREE, site, plan, anchors)` returns the standard furnishing group, item records, collider array, and notes. `anchors.headboard`, `anchors.bed`, and `anchors.westShelf` are accepted from the bedroom builder. Per-item geometry bounds and photographs are recorded before material batching.
+
+For the two resized lamps and four reoriented plush toys, `fitSupportedItem` measures transformed vertices after scaling and rotation, aligns the lowest vertex with the intended support surface, and records the matching center, oriented width/depth, footprint, height, and geometry bounds. `uniformScale`, `facingDirection`, `support`, `supportId`, `supportSurfaceY`, and `placementOrigin` preserve the placement rationale. Other keepsakes retain their previous positions and geometry. The module still contains 14 item records, 25 material batches, 61,200 triangles, and zero additional colliders.

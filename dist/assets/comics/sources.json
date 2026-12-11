@@ -1,0 +1,64 @@
+{
+  "purpose": "Low-resolution cover textures on two remembered childhood comic props.",
+  "rights": "Cover artwork and publication branding belong to their respective rights holders. No public-domain claim is made.",
+  "edition_note": "The user named the titles without a specific printing. These are the vintage Classics Illustrated painted covers, not a claim to the exact owned printing.",
+  "processing": "Original scan pixels, edge crop and downsampling only. No generative redraw or added white border.",
+  "covers": [
+    {
+      "id": "the-time-machine",
+      "title": "The Time Machine",
+      "series": "Classics Illustrated",
+      "issue": 133,
+      "source_file": "the-time-machine-original.jpg",
+      "source_url": "https://i.pinimg.com/736x/5d/dd/52/5ddd52c7f9b254052fcb190204541431--time-machine-movie-the-time-machine.jpg",
+      "reference_url": "https://www.comics.org/issue/515312/",
+      "crop": [
+        4,
+        5,
+        691,
+        1010
+      ],
+      "crop_note": "Remove the narrow pale scan edge and rounded outer paper corners; preserve the printed title banner and illustration.",
+      "source_size": [
+        694,
+        1016
+      ],
+      "source_sha256": "91836688b94142aa5d4580732555a57e0185e085fb4faf6e71db8dbafa1c6e4e",
+      "file": "the-time-machine.webp",
+      "size": [
+        384,
+        562
+      ],
+      "bytes": 68258,
+      "sha256": "f59ebfcfec886f30556386542e6390ae531cabde90e718306942d904d2d6d6bb"
+    },
+    {
+      "id": "off-on-a-comet",
+      "title": "Off on a Comet",
+      "series": "Classics Illustrated",
+      "issue": 149,
+      "source_file": "off-on-a-comet-original.jpg",
+      "source_url": "https://verniana.org/volumes/04/images/Jones/EnlargedImages/jv24.jpg",
+      "reference_url": "https://verniana.org/volumes/04/HTML/WilliamJones.html",
+      "crop": [
+        1,
+        1,
+        918,
+        1349
+      ],
+      "crop_note": "Source is already full bleed; trim only the one-pixel scan edge, retaining the printed cover and copyright line.",
+      "source_size": [
+        919,
+        1350
+      ],
+      "source_sha256": "74c3f5d92e0e5559927df723eab288af21bea4f679516e91c46c58cad16751da",
+      "file": "off-on-a-comet.webp",
+      "size": [
+        384,
+        564
+      ],
+      "bytes": 73110,
+      "sha256": "0ab8aff8bb81781ffb0b9208a4c8bf3c663c051dbb6aac3421ccc9600f265d7e"
+    }
+  ]
+}

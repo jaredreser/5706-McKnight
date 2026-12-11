@@ -1,4 +1,5 @@
 import {carTools} from './vehicle-kit.js';
+import {makeMustangPonyParts,MUSTANG_PONY_REFERENCE} from './mustang-emblem.js';
 const FORD_BROCHURE='https://ponynsnake.com/wp-content/uploads/2023/07/access-1977_Ford_Mustang_II_brochure_AR_96_212010_5031.pdf';
 
 /* The family car remains the existing plain tan two-door hardtop. The sculpted
@@ -230,20 +231,18 @@ export function buildMustang(THREE,options={}){
   lettering('Mustang Ford nose letters','F O R D',0,.835,-2.108,.195,.035,Math.PI);
   c.cylinder('Mustang central rear fuel filler bezel',0,.711,2.137,.066,.024,m.chrome,'z',28);
   c.cylinder('Mustang rear fuel-cap inset',0,.711,2.152,.050,.009,m.black,'z',24);
-  // Original silhouette of a running pony, using a concave outline so the legs
-  // and mane read clearly instead of the earlier spheres and short sticks.
-  const pony=new THREE.Shape();
-  pony.moveTo(-.092,.013);pony.lineTo(-.053,.015);pony.bezierCurveTo(-.032,.040,.020,.039,.042,.022);
-  pony.lineTo(.052,.057);pony.lineTo(.067,.070);pony.lineTo(.071,.058);pony.lineTo(.096,.048);pony.lineTo(.099,.036);
-  pony.lineTo(.077,.035);pony.lineTo(.062,.015);pony.lineTo(.049,.001);pony.lineTo(.078,-.014);pony.lineTo(.100,-.006);pony.lineTo(.105,-.014);
-  pony.lineTo(.078,-.026);pony.lineTo(.040,-.012);pony.lineTo(.025,-.013);pony.lineTo(.043,-.040);pony.lineTo(.032,-.045);pony.lineTo(.005,-.014);
-  pony.lineTo(-.017,-.012);pony.lineTo(-.048,-.039);pony.lineTo(-.060,-.038);pony.lineTo(-.043,-.010);pony.lineTo(-.055,-.003);
-  pony.lineTo(-.081,-.026);pony.lineTo(-.093,-.021);pony.lineTo(-.074,.007);pony.lineTo(-.107,.026);pony.lineTo(-.102,.033);pony.closePath();
-  const ponyGeometry=new THREE.ShapeGeometry(pony,10);ponyGeometry.scale(-1,1,1);
-  for(let i=0;i<ponyGeometry.index.count;i+=3){const b=ponyGeometry.index.getX(i+1);ponyGeometry.index.setX(i+1,ponyGeometry.index.getX(i+2));ponyGeometry.index.setX(i+2,b);}ponyGeometry.computeVertexNormals();
-  const ponyMesh=geometryMesh('Mustang II running pony grille emblem',ponyGeometry,m.chrome);ponyMesh.position.set(0,.664,-2.164);ponyMesh.rotation.y=Math.PI;
-  // The rear fuel-cap pony is a smaller second impression of the same emblem.
-  const capPony=geometryMesh('Mustang running pony fuel cap',ponyGeometry.clone(),m.chrome);capPony.scale.setScalar(.40);capPony.position.set(0,.708,2.159);
+  // One authored, left-facing die-cast silhouette is reused at each mount.
+  // Rotating the front badge outward preserves its leftward direction when
+  // viewed from in front of the car; the rear impression stays unmirrored.
+  const ponyEtching=c.material('Mustang fine engraved chrome',0x58625e,.40,.72);
+  function addPony(label,width,x,y,z,rotation=0,detail=true){
+    for(const part of makeMustangPonyParts(THREE,{width,detail})){
+      const mesh=c.add(label+' '+part.name,part.geometry,part.tone==='etched'?ponyEtching:m.chrome);
+      mesh.position.set(x,y,z);mesh.rotation.y=rotation;
+    }
+  }
+  addPony('Mustang II running pony grille emblem',.214,0,.664,-2.164,Math.PI);
+  addPony('Mustang running pony fuel cap',.0856,0,.708,2.159);
   c.textPlate('Mustang front plate','77-5706',0,.337,-2.161,.29,.108,Math.PI);
   c.textPlate('Mustang rear plate','77-5706',0,.552,2.158,.29,.108);
   c.cylinder('Mustang exhaust tip',-.58,.245,2.04,.026,.30,m.dullMetal,'z',12);
@@ -255,13 +254,13 @@ export function buildMustang(THREE,options={}){
   for(const z of zs)for(const s of [-1,1]){
     c.cylinder('Mustang wheel-center dark medallion',s*.854,r,z,.039,.006,m.black,'x',18);
     c.torus('Mustang wheel-center bright ring',s*.858,r,z,.040,.003,m.chrome,'x',24);
-    c.beam('Mustang center-cap pony body',[s*.863,r+.006,z-.023],[s*.863,r+.006,z+.019],.008,m.chrome,.006);
-    c.beam('Mustang center-cap pony neck',[s*.863,r+.007,z-.019],[s*.863,r+.022,z-.025],.005,m.chrome,.005);
+    addPony('Mustang wheel-center running pony',.060,s*.863,r,z,s*Math.PI/2,false);
   }
   const dimensions={length:4.445,width:1.78308,height:hatch?1.270:1.27762,wheelbase:wb,widthWithMirrors:1.99};
   const model=c.finish(dimensions,[
     {url:FORD_BROCHURE,source:'Original Ford 1977 Mustang II brochure, exterior photographs and rear-cover dimensions',basis:'175.0 in length, 70.2 in body width, 96.2 in wheelbase and 50.3 in hardtop height. Nose, compact quarter glass, sculpted panels, lamps and mouldings interpreted from the original brochure.'},
     {note:`Tan ${hatch?'hatchback':'two-door hardtop coupe'} remains the family-car interpretation. Exact trim, body style and tan shade await family photographs. No Ghia vinyl roof, Cobra graphics or performance-package badges are inferred.`},
+    {url:MUSTANG_PONY_REFERENCE,source:'Ford Motor Company, American Icon: How Mustang Defines Freedom for an Entire Generation',basis:'Left-facing running-pony identity and original die-cast production-emblem photographs. The authored relief uses a long horse profile, swept mane, trailing tail, four separated hooves, shallow bevels and engraved facial/haunch detail. Existing badge positions are retained; exact family-car trim remains unconfirmed.'},
     {note:'Recognition pass: filled hardtop sail panels, softly crowned roof and hood, tapered recessed grille, recessed round sealed-beam lamps, running-pony emblems, Mustang II lettering, separate rear lenses, wrapped bumper ends, side markers, mirrors and cabin trim. License plate is illustrative.'},
   ]);
   model.group.userData.recognitionFeatures=['Mustang II recessed trapezoidal grille','running pony grille emblem','round sealed-beam headlights','compact coupe quarter windows and broad sail panels','short separate trunk','three-section tail lamps','Mustang II script badges','wrapped body-color front bumper'];
