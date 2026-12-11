@@ -74,7 +74,7 @@ check('the continuous backing and lower tray fit without changing clothes or wal
   const whiteBounds=new THREE.Box3().setFromObject(white);
   close(whiteBounds.max.z,-5.170);close(picture.min[2]-whiteBounds.max.z,.002);
   const garments=furnishings.items.filter(item=>item.roomId==='child-closet'&&/shirt|polo|tracksuit|uniform|clothes-rail/.test(item.id));
-  assert(garments.length>=6);
+  assert.deepEqual(garments.map(item=>item.id).sort(),['child-closet-clothes-rail','child-red-striped-polo','child-reser-shirt','child-taekwondo-uniform'].sort());
   garmentClearance=bounds.min[1]-Math.max(...garments.map(item=>item.geometryBounds.max[1]));
   assert(garmentClearance>.08);
   assert.equal(model.colliders.length,1);assert(model.colliders[0].minY>floorPlan.floorY+1.85);

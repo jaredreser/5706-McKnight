@@ -2,7 +2,7 @@
 
 This pass fills the approved room layout using Jared’s drawing, `IMG_9940.jpeg`, and refines the child’s bedroom, closet clothes, hall bath, television room and kitchen counters using the supplied family photographs. The exterior footprint, room partitions and large family-room window are retained. IMG_0032 and Jared’s clarification establish separate kitchen and utility rear exits: the kitchen opens east into the courtyard and the utility opens north from the projecting west wing. The former inferred utility opening on the driveway side is closed; exact door coordinates and widths remain reconstruction estimates. Family vehicles retain their approved starting locations and driving controls.
 
-The default 1986 view contains **126 active furnishing assemblies**, including **57 solid furniture or fixture obstacles** and 69 nonblocking floor finishes and tabletop details. Each major assembly can contain many small parts: for example, a vanity includes its basin, faucet and mirror, and the preparation counter includes a toaster and blender. The separate 1982 view substitutes an inferred crib and hides later bed-supported keepsakes, child-sized outfits and comics; see `docs/ERAS.md`.
+The default 1986 view contains **123 active furnishing assemblies**, including **57 solid furniture or fixture obstacles** and 66 nonblocking floor finishes and tabletop details. Each major assembly can contain many small parts: for example, a vanity includes its basin, faucet and mirror, and the preparation counter includes a toaster and blender. The separate 1982 view substitutes an inferred crib and hides later bed-supported keepsakes, child-sized outfits and comics; see `docs/ERAS.md`.
 
 ## What the drawing establishes
 
@@ -19,8 +19,8 @@ The drawing does not provide furniture measurements, reliable cabinet dimensions
 | Kitchen | Navy tiled counters, appliances, the rounded ceramic cookie jar, two wooden counter stools, brown pottery, breakfast and children’s tables, and Goldfish crackers, animal crackers and Nilla Wafers in period packaging. | 27 |
 | Utility | Washer, dryer, water heater, and sewing table. | 4 |
 | Family room | Blue ribbed sofa with the fish pillow and panda, striped wooden armchairs, a cream and brown angular-patterned rug, oak book cabinet, small table with popcorn and toy figures, childhood drawings, and the TV’s five-second family-photo slideshow. | 21 |
-| Child’s room | Yellow bed, ribboned bolster, headboard keepsakes and textile, soldier lamps, stuffed animals, playable racing set and The Time Machine on a low wooden table supported by four red/yellow/blue bin stacks, curled rocking chair, red curtains, fan-shaped hanging, and airplane needlepoint. | 32 |
-| Child closet | Mirrored RESER shirt, striped bicycle polo, light-blue shirt with suspenders, navy tracksuit, taekwondo uniform with yin-yang patches, comics topped by Off on a Comet, and all 17 remembered toys together in one photographic scene on a white-backed shelf. | 10 |
+| Child’s room | Yellow bed, ribboned bolster, headboard keepsakes and textile, soldier lamps, stuffed animals, playable racing set and The Time Machine facing the room door on a low wooden table supported by four red/yellow/blue bin stacks, curled rocking chair, red curtains and airplane needlepoint. | 31 |
+| Child closet | Mirrored RESER shirt, striped bicycle polo and taekwondo uniform with yin-yang patches, comics topped by Off on a Comet, and all 17 remembered toys together in one photographic scene on a white-backed shelf. | 8 |
 | Office | L-shaped desk with CRT computer, keyboard, printer, answering machine, chair, and shelves. | 8 |
 | Master bath | Shower, toilet, and sink vanity. | 4 |
 | Master bedroom | Bed with pillows, cover, and wooden headboard. | 1 |
@@ -174,21 +174,18 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 | Child’s room | Small handled shelf case | 0.16 × 0.10 × 0.14 | 7.00, -2.00 | 180° | 1.13 m |
 | Child’s room | Large orange and black stuffed tiger | 0.46 × 0.30 × 0.56 | 7.44, -3.13 | -90° | 0.60 m |
 | Child’s room | Low wooden play table | 1.08 × 0.80 × 0.36 | 5.05, -3.22 | 0° | Floor |
-| Child’s room | The Time Machine on child’s desk table | 0.23 × 0.33 × 0.01 | 5.19, -2.98 | 90° | 0.36 m |
-| Child’s room | White shutters and tied red curtains | 3.70 × 0.10 × 2.15 | 4.77, -1.86 | 0° | 0.03 m |
-| Child’s room | Cream pleated fan-shaped window hanging | 0.27 × 0.10 × 0.32 | 5.78, -1.89 | 180° | 1.57 m |
+| Child’s room | The Time Machine on child’s desk table | 0.23 × 0.33 × 0.01 | 5.05, -3.02 | -131° | 0.36 m |
+| Child’s room | White shutters and tied red curtains | 2.33 × 0.10 × 2.15 | 4.77, -1.86 | 0° | 0.03 m |
 | Child’s room | Yellow floppy cloth animal | 0.24 × 0.21 × 0.45 | 7.48, -3.98 | -90° | 0.66 m |
 | Child’s room | Yellow drummer soldier lamp | 0.25 × 0.25 × 0.58 | 7.51, -2.00 | 180° | 1.13 m |
-| Child closet | Light-blue button-down shirt with dark suspenders | 0.62 × 0.13 × 0.78 | 4.60, -5.19 | 50° | 1.03 m |
 | Child closet | Child closet clothes rail | 1.88 × 0.31 × 0.14 | 4.60, -5.35 | 0° | 1.70 m |
 | Child closet | Low closet comic shelf | 0.62 × 0.40 × 0.28 | 4.00, -5.17 | 0° | Floor |
 | Child closet | Complete childhood toy collection on white | 1.82 × 0.00 × 0.43 | 4.60, -5.17 | 0° | 1.90 m |
 | Child closet | Closet toy scene shelf and white backing | 1.88 × 0.33 × 0.46 | 4.60, -5.33 | 0° | 1.88 m |
 | Child closet | Comics topped by Off on a Comet | 0.23 × 0.33 × 0.04 | 4.14, -5.17 | 0° | 0.28 m |
-| Child closet | Navy tracksuit with thin pale piping | 0.64 × 0.13 × 1.40 | 4.98, -5.19 | 50° | 0.41 m |
-| Child closet | Red striped bicycle polo shirt | 0.58 × 0.13 × 0.78 | 4.22, -5.19 | 50° | 1.03 m |
-| Child closet | Mirrored RESER ringer shirt | 0.59 × 0.13 × 0.78 | 3.84, -5.19 | 50° | 1.03 m |
-| Child closet | White taekwondo uniform with yin-yang patches | 0.64 × 0.13 × 1.40 | 5.36, -5.19 | 50° | 0.41 m |
+| Child closet | Red striped bicycle polo shirt | 0.58 × 0.13 × 0.78 | 4.60, -5.19 | 50° | 1.03 m |
+| Child closet | Mirrored RESER ringer shirt | 0.59 × 0.13 × 0.78 | 4.14, -5.19 | 50° | 1.03 m |
+| Child closet | White taekwondo uniform with yin-yang patches | 0.64 × 0.13 × 1.40 | 5.06, -5.19 | 50° | 0.41 m |
 | Office | Office answering machine | 0.34 × 0.25 × 0.12 | 4.16, -5.95 | 180° | 0.75 m |
 | Office | Office swivel chair | 0.59 × 0.59 × 0.98 | 5.15, -6.96 | 0° | Floor |
 | Office | Office CRT and desktop computer | 0.58 × 0.43 × 0.57 | 4.95, -5.86 | 180° | 0.75 m |
@@ -230,7 +227,7 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - North-facing seated portrait establishes the headboard and keepsakes to the south. Photo-left corresponds to east.
 - Yellow mattress cover, dark bolster tied yellow, red gathered curtains and white louvers follow the family photographs.
 - The low wooden table remains .36 m high at its established footprint and location. Four corner stacks replace its former wooden supports: each contains a red bottom, yellow middle and blue top open-front bin, with empty recessed interiors and molded stacking ribs, following IMG_0036 and Jared’s correction. Bin dimensions are scaled to the existing low table; its racing set, comic surface and conservative collider are unchanged.
-- The rocker has open rolled scroll ends. A cream pleated fan with dark V backing follows the photographed window hanging; its identity is unknown and it has no lamp behavior.
+- The rocker retains its open rolled scroll ends. The fan-shaped object near the white window louvers is omitted at Jared’s request.
 - The folk textile retains its wall position but has more specific stitched figures, roof shapes and olive/gold motifs, with obscured portions explicitly interpreted.
 - Pale blue inner finish panels preserve every existing entry, closet and window opening. They hide in cutaway views.
 - The yellow bed, its pillow/bolster, folded quilt and headboard shelves belong to the 1986 view. Walls, curtains, rocking chair, table, wall art and carpet remain available in both eras.
@@ -245,10 +242,10 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - Visible transformed vertex bounds determine the resized lamps and relocated plush footprints and heights. They add no separate walking collision volumes.
 - In 1982 the later headboard keepsakes and mattress/quilt-supported toys are hidden. The yellow drummer lamp moves to a separate, supported west-shelf position; the blue lamp and floor-supported brown toy remain.
 - Toy identities, exact dimensions, reverse sides and the blue lamp’s resting location remain inferred.
-- The child closet contains the photographed mirrored RESER ringer shirt, red striped bicycle polo, blue button-down shirt with dark suspenders, navy tracksuit with pale piping, and a remembered white taekwondo uniform with basic yin-yang patches.
+- The child closet contains only the photographed mirrored RESER ringer shirt, red striped bicycle polo and remembered white taekwondo uniform with basic yin-yang patches, following Jared’s simplified selection.
 - The clothes are original 3D geometry with procedural cloth and patch textures; the reference portraits are not used as garment artwork.
-- Five angled hangers fit inside the existing closet footprint. The original shirt sizes, RESER lettering and polo stripe artwork are preserved. Soft, thin cloth is non-blocking so the doorway and walk point stay accessible.
-- The five child-sized outfits and their hangers appear in 1986 only as a later-childhood inference. The shared closet rail remains in both years.
+- Three angled hangers sit .46 m apart inside the existing closet footprint. The original shirt sizes, RESER lettering, polo stripe artwork and uniform patches are preserved. Soft, thin cloth is non-blocking so the doorway and walk point stay accessible.
+- The three child-sized outfits and their hangers appear in 1986 only as a later-childhood inference. The shared closet rail and the separate unified toy display remain unchanged.
 - The complete requested collection uses one image scene on a continuous white background, one white backing and one lower wooden tray.
 - Seventeen unique catalog members retain their original IDs in metadata. There are exactly two physical furnishing records and one overhead collider.
 - The existing closet footprint, clothes, comics, lower shelf height and clear walking approach are preserved. The intermediate shelf and separate image cards are removed.
@@ -331,18 +328,15 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - **Small handled shelf case:** Small brown case between the model boats; finish and latch details are inferred.
 - **Large orange and black stuffed tiger:** Large orange tiger with dark stripes and broad white muzzle. Seated at the bed’s east edge, facing west into the room as requested.
 - **Low wooden play table:** The .36 m wooden tabletop rests on four stacks of open-front plastic bins, as Jared clarified. Each stack has red on the bottom, yellow in the middle and blue on top, following IMG_0036. Bin sizes are inferred to fit below the unchanged slab; all twelve bins are empty. Table position, footprint, top surface, racing set, comic support and the existing conservative table collider are preserved in both eras.
-- **The Time Machine on child’s desk table:** The Time Machine Classics Illustrated cover rests at the front edge of the low wooden table, clear of the toy racetrack, with its original cover proportions and no white scan border.
+- **The Time Machine on child’s desk table:** The unchanged Classics Illustrated cover faces the actual bedroom doorway. The comic moves .14 m west and .04 m north into the clear front-center table area so the rotated corners remain supported and clear of the racing circuit. Original size, cover proportions, support height and 1986 visibility are retained.
 - **White shutters and tied red curtains:** White horizontal louvers and red cloth with dark ties fit the existing south window without changing its aperture.
-- **Cream pleated fan-shaped window hanging:** The wide bedroom photograph shows a cream fan of folds above a dark V-shaped backing near the photograph-left window edge. Dimensions and hidden attachment are estimated. The object remains in both years because its date is unknown.
 - **Yellow floppy cloth animal:** Yellow printed-cloth animal with long drooping ears and a gathered dress. Its precise species is not established by the photograph.
 - **Yellow drummer soldier lamp:** Yellow drummer, green hat and base, front drum and pleated yellow shade follow the headboard photograph.
-- **Light-blue button-down shirt with dark suspenders:** Pale blue long sleeves, pointed collar, small buttons, and dark navy suspenders with metal adjustment slides follow the bedroom photographs. Hanger arrangement is inferred.
-- **Child closet clothes rail:** Five angled hangers share a rail within the original closet. The rail sits slightly forward to keep the full-size sleeves off the rear wall; dimensions and spacing are practical estimates.
+- **Child closet clothes rail:** Three evenly spaced angled hangers share the existing rail. The rail position and hanging height are retained; exact spacing remains a practical estimate.
 - **Low closet comic shelf:** A low inferred wooden shelf beneath the short shirts supports the requested comic stack and keeps the closet entry clear.
 - **Complete childhood toy collection on white:** All 17 catalog members share one uninterrupted image on white. The complete source scene is contained without cropping or stretching on the stable canvas texture. Catalog member IDs are metadata only; there are no individual toy card meshes. The single image is hidden in 1982.
 - **Closet toy scene shelf and white backing:** One lower wooden tray supports a continuous white board above the unchanged clothes and rail. The former intermediate shelf and individual photo cards are removed. The underside stays 1.88 m above the floor, clear of the normal walking body. The shelf and empty white backing appear in both years.
 - **Comics topped by Off on a Comet:** Six thin comics in the child closet, topped by the full-bleed Classics Illustrated Off on a Comet cover. The exact owned printing is not established.
-- **Navy tracksuit with thin pale piping:** Dark navy jacket and trousers with fine pale lines along the high collar and outside sleeves and legs, as seen beside the TV-room snack table. Concealed seams and exact jacket closure are interpreted.
 - **Red striped bicycle polo shirt:** Bicycle photograph: rust-red, cream, muted slate-blue, cream bands repeat in a 14:5:7:5 width ratio. A compact cream collar, short placket and bound cuffs finish the polo.
 - **Mirrored RESER ringer shirt:** White cotton shirt with blue-gray collar and sleeve bands. Small rounded heavy RESER glyphs follow the photographed ink shapes, mirrored and about 54% of the torso width.
 - **White taekwondo uniform with yin-yang patches:** White jacket, trousers and unranked white belt. Neutral black/white yin-yang and red/blue Taegeuk circles recall the requested basic patches without adding a school or rank.

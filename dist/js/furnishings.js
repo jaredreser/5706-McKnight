@@ -22,15 +22,15 @@ export const furnishingRoomSummaries={
   dining:'Oval dining table and chairs, with the photographed taupe patterned curtains and cream sheers at the street-facing window.',
   living:'Coffee table, front-wall buffet, corner armchair, and the photographed taupe patterned curtains and cream sheers at the street-facing window.',
   family:'Blue ribbed sofa with the fish pillow and panda, striped wooden armchairs, a cream and brown angular-patterned rug, oak book cabinet, small table with popcorn and toy figures, childhood drawings, and the TV’s five-second family-photo slideshow.',
-  child:'Yellow bed, ribboned bolster, headboard keepsakes and textile, soldier lamps, stuffed animals, playable racing set and The Time Machine on a low wooden table supported by four red/yellow/blue bin stacks, curled rocking chair, red curtains, fan-shaped hanging, and airplane needlepoint.',
-  'child-closet':'Mirrored RESER shirt, striped bicycle polo, light-blue shirt with suspenders, navy tracksuit, taekwondo uniform with yin-yang patches, comics topped by Off on a Comet, and all 17 remembered toys together in one photographic scene on a white-backed shelf.',
+  child:'Yellow bed, ribboned bolster, headboard keepsakes and textile, soldier lamps, stuffed animals, playable racing set and The Time Machine facing the room door on a low wooden table supported by four red/yellow/blue bin stacks, curled rocking chair, red curtains and airplane needlepoint.',
+  'child-closet':'Mirrored RESER shirt, striped bicycle polo and taekwondo uniform with yin-yang patches, comics topped by Off on a Comet, and all 17 remembered toys together in one photographic scene on a white-backed shelf.',
   master:'Bed with pillows, cover, and wooden headboard.',
   office:'L-shaped desk with CRT computer, keyboard, printer, answering machine, chair, and shelves.',
 };
 
 export const furnishingEraRoomSummaries={
   1982:{
-    child:'Cream and wood baby crib with a flat yellow mattress, soldier lamps on the west shelf, curled rocking chair, low wooden table supported by four red/yellow/blue bin stacks, red curtains, fan-shaped hanging, and airplane needlepoint.',
+    child:'Cream and wood baby crib with a flat yellow mattress, soldier lamps on the west shelf, curled rocking chair, low wooden table supported by four red/yellow/blue bin stacks, red curtains and airplane needlepoint.',
     'child-closet':'Closet rail, drawer storage, low wooden shelf, and an empty upper display shelf with a white backing.',
   },
   1986:{child:furnishingRoomSummaries.child,'child-closet':furnishingRoomSummaries['child-closet']},

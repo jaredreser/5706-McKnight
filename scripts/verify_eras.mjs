@@ -73,9 +73,9 @@ check('playset alternates toddler and horse seats without hidden collision or ex
 const tvTexture=new THREE.Texture(),powerCalls=[];
 const furnishings=buildFurnishings(THREE,site,floorPlan,{tvSlideshow:{texture:tvTexture},onTVPowerChange:on=>powerCalls.push(on)});
 const props=buildPhotoProps(THREE,site);
-const laterIds=['child-bed','child-patchwork-quilt','child-headboard-shelves','child-yellow-drummer-lamp','child-stuffed-tiger','child-red-yarn-rag-doll','child-yellow-cloth-animal','child-reser-shirt','child-red-striped-polo','child-taekwondo-uniform','child-blue-shirt-suspenders','child-navy-tracksuit','child-comic-stack','child-table-comic','child-slot-car-racing-set','child-racing-controller','child-racing-controller-cord','child-cream-upright-toy'];
+const laterIds=['child-bed','child-patchwork-quilt','child-headboard-shelves','child-yellow-drummer-lamp','child-stuffed-tiger','child-red-yarn-rag-doll','child-yellow-cloth-animal','child-reser-shirt','child-red-striped-polo','child-taekwondo-uniform','child-comic-stack','child-table-comic','child-slot-car-racing-set','child-racing-controller','child-racing-controller-cord','child-cream-upright-toy'];
 const babyIds=['child-crib-1982','child-yellow-drummer-lamp-1982'];
-const sharedIds=['child-shelf','child-photo-carpet','child-blue-soldier-lamp','child-small-brown-plush','child-table','child-window-fan-hanging','hall-bath-orange-cup','hall-bath-turquoise-container','family-sofa-panda','family-table-white-bowl','kitchen-counter-stool-west','kitchen-counter-stool-east','kitchen-counter-brown-crock','kitchen-counter-small-lidded-jar','kitchen-counter-dark-lidded-dish'];
+const sharedIds=['child-shelf','child-photo-carpet','child-blue-soldier-lamp','child-small-brown-plush','child-table','hall-bath-orange-cup','hall-bath-turquoise-container','family-sofa-panda','family-table-white-bowl','kitchen-counter-stool-west','kitchen-counter-stool-east','kitchen-counter-brown-crock','kitchen-counter-small-lidded-jar','kitchen-counter-dark-lidded-dish'];
 
 check('1986 defaults and 1982 substitutions show exactly the intended sleeping furniture and outfits',()=>{
   assert.equal(furnishings.getEra(),1986);assert.equal(props.getEra(),1986);

@@ -29,8 +29,39 @@ check('racing set, controller, lead and comic remain supported by the original t
     assert.deepEqual(item.eras,[1986]);
     assert(!model.colliders.some(c=>c.furnishingId===id),`${id} must use the table's existing collision only`);
   }
-  const track=bounds(model.items.find(item=>item.id===raceIds[0])),comic=bounds(model.items.find(item=>item.id==='child-table-comic'));
-  assert(comic.z0>track.z1,'The comic is not covered by the racetrack');
+  // A door-facing diagonal comic can overlap the circuit's bounding box
+  // while remaining in its open center gap. Compare the printed rectangle
+  // with the actual projected track/controller triangles instead.
+  model.group.updateMatrixWorld(true);
+  let cover;model.group.traverse(mesh=>{if(mesh.isMesh&&mesh.material.name==='printed comic cover The Time Machine')cover=mesh;});
+  assert(cover,'The original Time Machine cover is still present');
+  const positions=cover.geometry.attributes.position,uv=cover.geometry.attributes.uv,corners=[],edges=[[],[]];
+  for(let i=0;i<positions.count;i++){
+    const p=new THREE.Vector3().fromBufferAttribute(positions,i).applyMatrix4(cover.matrixWorld);
+    if(!corners.some(q=>q.distanceToSquared(p)<1e-12)){corners.push(p);edges[uv.getY(i)<.5?0:1].push(p);}
+  }
+  const average=points=>points.reduce((sum,p)=>sum.add(p),new THREE.Vector3()).multiplyScalar(1/points.length);
+  const center=average(corners),bottomDirection=average(edges[0]).sub(average(edges[1])).normalize();
+  const doorway=floorPlan.walls.find(wall=>wall.openings?.some(opening=>opening.id==='child-entry'));
+  const opening=doorway.openings.find(opening=>opening.id==='child-entry'),wallDirection=new THREE.Vector2(doorway.b[0]-doorway.a[0],doorway.b[1]-doorway.a[1]).normalize();
+  const door=new THREE.Vector3(doorway.a[0]+wallDirection.x*opening.center,center.y,doorway.a[1]+wallDirection.y*opening.center);
+  assert(bottomDirection.dot(door.sub(center).normalize())>.9999,'The printed cover must read upright from the bedroom door');
+  const polygon=corners.sort((a,b)=>Math.atan2(a.z-center.z,a.x-center.x)-Math.atan2(b.z-center.z,b.x-center.x));
+  function separated(a,b){
+    for(const shape of [a,b])for(let i=0;i<shape.length;i++){
+      const p=shape[i],q=shape[(i+1)%shape.length],dx=q.x-p.x,dz=q.z-p.z,length=Math.hypot(dx,dz);if(length<1e-9)continue;
+      const project=points=>points.map(v=>(-dz*v.x+dx*v.z)/length),pa=project(a),pb=project(b);
+      if(Math.min(...pa)-Math.max(...pb)>.005||Math.min(...pb)-Math.max(...pa)>.005)return true;
+    }
+    return false;
+  }
+  for(const mesh of raceMeshes){
+    const geometry=mesh.geometry,p=geometry.attributes.position,index=geometry.index,count=index?index.count:p.count;
+    for(let i=0;i<count;i+=3){
+      const triangle=[0,1,2].map(j=>new THREE.Vector3().fromBufferAttribute(p,index?index.getX(i+j):i+j).applyMatrix4(mesh.matrixWorld));
+      assert(separated(polygon,triangle),`The comic intersects or touches ${mesh.material.name}`);
+    }
+  }
 });
 
 check('both lanes close continuously and the crossing clears the lower cars',()=>{

@@ -4,21 +4,17 @@ These details follow Jared's family photographs. Their appearance is based on wh
 
 ## Closet
 
-The 1986 closet now contains five outfits on the same rail:
+Jared's latest simplification keeps three outfits on the existing rail in the 1986 view:
 
 | Item ID | Photographic basis | World X |
 | --- | --- | ---: |
-| `child-reser-shirt` | Mirrored RESER ringer shirt, `IMG_9956.jpeg` | 3.84 |
-| `child-red-striped-polo` | Bicycle polo, `IMG_9964(1).jpeg` | 4.22 |
-| `child-blue-shirt-suspenders` | Blue button-down and dark suspenders, `IMG_9962.jpeg` and `IMG_9963(1).jpeg` | 4.60 |
-| `child-navy-tracksuit` | Navy outfit beside the television-room snack table, `IMG_9960.jpeg` | 4.98 |
-| `child-taekwondo-uniform` | Jared's remembered uniform and basic patch description | 5.36 |
+| `child-reser-shirt` | Mirrored RESER ringer shirt, `IMG_9956.jpeg` | 4.14 |
+| `child-red-striped-polo` | Bicycle polo, `IMG_9964(1).jpeg` | 4.60 |
+| `child-taekwondo-uniform` | Jared's remembered uniform and basic patch description | 5.06 |
 
-All garment centers are at Z = -5.19 m. The hangers turn 50 degrees, so full-sized sleeves fit within the existing 2.10 by 0.70 m closet. The rail remains at 1.755 m above the floor and moves forward slightly, without changing the closet walls or entry. The existing RESER contours, lettering scale, bicycle-polo stripe pattern, and uniform patches are preserved.
+All garment centers remain at Z = -5.19 m. The hangers retain their 50-degree angle and are now 0.46 m apart, giving each outfit a clear view inside the existing 2.10 by 0.70 m closet. The rail remains at 1.755 m above the floor. The existing garment sizes, RESER contours and lettering scale, bicycle-polo stripe pattern, and uniform patches are preserved.
 
-The pale-blue shirt has long sleeves, a pointed collar, small buttons, dark suspenders, adjustment slides, and lower clips. The navy outfit has separate jacket and trousers, narrow pale lines at the collar, outside sleeves and trouser legs, and dark cuffs. Concealed closures and seams are interpretations, without added brand markings.
-
-The five outfits and their hangers appear only in 1986. The rail remains in both years. All clothing is non-blocking. The comic shelf and comic stack remain clear underneath the short shirts.
+The blue shirt with suspenders (`child-blue-shirt-suspenders`) and navy tracksuit (`child-navy-tracksuit`) are removed at Jared's request. Their garment geometry, hangers and unused materials are no longer built. The three retained outfits appear only in 1986; the rail remains in both years. Clothing is non-blocking. The separate unified toy photograph, its tray and the low comic shelf retain their existing geometry and placement.
 
 ## Hall-bath toys
 
@@ -34,7 +30,7 @@ Both vessels have genuine hollow interiors, a solid bottom, tapered sides and ro
 ## Verification
 
 - Both edited JavaScript modules pass syntax and whitespace checks.
-- Actual-builder geometry checks confirm all five outfits remain inside the closet's inner wall faces.
+- Actual-builder geometry checks confirm all three outfits remain inside the closet's inner wall faces.
 - Repeated 1982/1986 switching preserves the intended clothing visibility.
 - Both bath vessels begin exactly at the tub-rim height and remain clear of the tile wall.
 - Neither module adds collision obstacles for these new objects.

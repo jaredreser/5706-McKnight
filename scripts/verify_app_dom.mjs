@@ -204,8 +204,8 @@ try{
   function assertEraItems(year){
     assertYearUI(year);assert.equal(model.furnishings.getEra(),year);assert.equal(model.photoProps.getEra(),year);assert.equal(Number(model.grounds.getEra()),year);
     for(const id of ['child-crib-1982','child-yellow-drummer-lamp-1982'])assertItemEra(model.furnishings,id,year===1982);
-    for(const id of ['child-bed','child-patchwork-quilt','child-headboard-shelves','child-yellow-drummer-lamp','child-reser-shirt','child-red-striped-polo','child-taekwondo-uniform','child-blue-shirt-suspenders','child-navy-tracksuit','child-comic-stack','child-table-comic','child-slot-car-racing-set','child-racing-controller','child-racing-controller-cord','child-cream-upright-toy'])assertItemEra(model.furnishings,id,year===1986);
-    for(const id of ['child-blue-soldier-lamp','child-small-brown-plush','child-window-fan-hanging','hall-bath-orange-cup','hall-bath-turquoise-container'])assertItemEra(model.furnishings,id,true);
+    for(const id of ['child-bed','child-patchwork-quilt','child-headboard-shelves','child-yellow-drummer-lamp','child-reser-shirt','child-red-striped-polo','child-taekwondo-uniform','child-comic-stack','child-table-comic','child-slot-car-racing-set','child-racing-controller','child-racing-controller-cord','child-cream-upright-toy'])assertItemEra(model.furnishings,id,year===1986);
+    for(const id of ['child-blue-soldier-lamp','child-small-brown-plush','hall-bath-orange-cup','hall-bath-turquoise-container'])assertItemEra(model.furnishings,id,true);
     for(const id of ['photo-baby-carriage','photo-spring-horse','photo-mothers-bicycle'])assertItemEra(model.photoProps,id,year===1982);
     assertItemEra(model.photoProps,'photo-red-bicycle',year===1986);
     assert(model.furnishings.getRoomSummary('child').includes(year===1982?'crib':'bed'),'Room description follows the visible bed/crib era');
@@ -263,6 +263,16 @@ try{
     assert(treated.length&&treated.every(object=>object.material.userData.propertyColor===undefined),'Family cars retain their authored colors inside and outside the parcel');
     assert.equal(model.propertyColor.sampleMask(vehicle.group.position),vehicle.id==='volvo'?0:1);
   }
+  const redBikeMeshes=[];model.photoProps.group.traverse(object=>{
+    if(object.isMesh&&object.userData.furnishingIds?.includes('photo-red-bicycle'))redBikeMeshes.push(object);
+  });
+  assert(redBikeMeshes.length&&redBikeMeshes.every(object=>object.userData.keepColor&&object.material.userData.propertyColor===undefined),'The child’s bicycle retains color on the street');
+  assert(redBikeMeshes.some(object=>object.material.color.getHex()===0xb82d26),'The original red enamel remains visible');
+  for(const removed of ['child-window-fan-hanging','child-blue-shirt-suspenders','child-navy-tracksuit']){
+    assert(!model.furnishings.items.some(item=>item.id===removed),`${removed} was removed from the bedroom`);
+  }
+  assert(!model.backyard.items.some(item=>item.id==='backyard-drooping-garden-plant'),'The patio plant was removed');
+  assert(!model.backyard.colliders.some(c=>c.furnishingId==='backyard-drooping-garden-plant'),'The removed plant leaves no stalk collider');
 
   const setHidden=hidden=>{document.hidden=hidden;for(const fn of document.events.visibilitychange||[])fn({type:'visibilitychange',target:document});};
   setHidden(true);

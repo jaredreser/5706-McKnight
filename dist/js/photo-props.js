@@ -75,7 +75,8 @@ export function buildPhotoProps(THREE,site){
     const p=item(id,'Jared’s red childhood bicycle',-.60,15.40,.61,1.37,.98,roadY,{
       yaw:Math.PI/2,roomId:'street',spatialScope:'street',symbol:'bicycle',photoReference:'IMG_9964(1).jpeg',eras:[1986],
       eraBasis:'The child-sized red bicycle is assigned to the later childhood era as an inference.',
-      notes:'Red frame, front shield, high silver bars and bright spoked wheels follow the photo. Approximate 0.51 m wheel diameter; resting street position is inferred. Static, supported by its kickstand.'
+      keepColor:true,
+      notes:'Red frame, front shield, high silver bars and bright spoked wheels follow the photo. Approximate 0.51 m wheel diameter; resting street position is inferred. Static, supported by its kickstand. Its original colors remain visible on the street outside the property boundary.'
     });
     const r=.255,rear=[0,r,.42],front=[0,r,-.42],bottom=[0,.285,.045],seat=[0,.615,.16],head=[0,.655,-.29];
     for(const [label,w] of [['Red bicycle rear wheel',rear],['Red bicycle front wheel',front]]){
@@ -335,6 +336,12 @@ export function buildPhotoProps(THREE,site){
 
   const mothersBicycle=addMothersBicycle(THREE,kit,site,localCollider);
   const result=kit.finish();
+  // The family's red bike keeps its authored paint even on the street. Tag the
+  // finished batches because the furnishing kit replaces the original groups.
+  // Its 1986-only batches are separate from the other 1982 photograph objects.
+  for(const batch of result.group.children){
+    if(batch.isMesh&&batch.userData.furnishingIds?.includes('photo-red-bicycle'))batch.userData.keepColor=true;
+  }
   Object.assign(result.items.find(item=>item.id===mothersBicycle.id),mothersBicycle.measurements);
   let visible=true;
   function applyColliderEra(){for(const collider of colliders)collider.enabled=visible&&collider.eras.includes(result.getEra());}
@@ -343,7 +350,7 @@ export function buildPhotoProps(THREE,site){
   applyColliderEra();
   result.group.userData.note='Original 3D reconstructions of the photographed red child bicycle, green adult bicycle with yellow child carrier, white spring horse and navy/cream baby carriage. Dimensions and exact placement are estimated; no people or uploaded photo pixels are included.';
   return {...result,colliders,setEra,setVisible,notes:[
-    'The red bicycle stands on the street with a kickstand; it is a static photo-based prop, separate from the drivable family cars.',
+    'The red bicycle stands on the street with a kickstand and retains its authored red enamel, chrome and tire colors outside the lot. It is a static photo-based prop, separate from the drivable family cars.',
     'The spring horse and baby carriage are separate backyard objects, matching their separate photographs.',
     mothersBicycle.notes,
     'The carriage, spring horse and Mom’s green bicycle appear only in 1982. The red bicycle appears only in 1986 as a later-childhood inference. Their existing mesh and collision parts switch together without rebuilding.',

@@ -29,8 +29,6 @@ export function buildBackyardMemories(THREE,site){
     chairBlue:kit.material('Photographed patio chair pale turquoise webbing',0x6fa9b3,{roughness:.84,side:THREE.DoubleSide}),
     chairGreen:kit.material('Photographed folding chair pale green woven straps',0x9ba875,{roughness:.83,side:THREE.DoubleSide}),
     chairArm:kit.material('Photographed folding chair pale molded armrests',0xe3ddc6,{roughness:.58}),
-    droopingLeaves:[0x687d4d,0x81925e,0x576f43].map((color,i)=>kit.material(`Photographed drooping garden leaf ${i}`,color,{roughness:.96,side:THREE.DoubleSide})),
-    plantTip:kit.material('Photographed garden plant pale irregular tip cluster',0xdbd4b0,{roughness:1}),
     planterGreen:kit.material('Photographed sage green metal planter',0x85976d,{roughness:.73,metalness:.08}),
     terracotta:kit.material('Photographed terracotta flower pot',0xad7052,{roughness:.97}),
     flowerRed:kit.material('Patio red flower petals',0xb64032,{roughness:.9}),
@@ -678,52 +676,6 @@ export function buildBackyardMemories(THREE,site){
     localCollision(id,'Folding lawn chair back frame',p,0,.263,.51,.105,.46,.90);
   }
 
-  // The slender drooping plant in IMG_0032 is not confidently a tree or a named
-  // species. Retain its mostly bare lower stalk, broad hanging leaves and pale
-  // irregular tip, instead of inventing a dense tree crown or a large trunk.
-  {
-    const id='backyard-drooping-garden-plant';
-    const p=makeItem(id,'Tall drooping broadleaf garden plant',-2.05,-15.55,.72,.72,1.84,{
-      symbol:'garden',sourcePhotos:['IMG_0032.jpeg'],
-      notes:'A single thin stalk, broad downward-tilted leaves and a small pale uneven tip cluster follow IMG_0032. The plant may be flowering or carrying seed heads; no species or tree identity is asserted. Height about 1.83 m, 0.44 m soil circle and this clear lawn position are inferred. Both eras retain it; only a 0.045 m wide lower stalk collision is used, with freely passable leaves.'
-    });
-    cylinder(p,'Small garden plant soil circle',.22,.22,.012,0,.009,0,materials.soil,30);
-    curveRod(p,'Single thin slightly bending garden stalk',[[0,.012,0],[.014,.45,.007],[-.011,.91,.012],[.027,1.35,-.004],[.020,1.77,.004]],.011,materials.bark,24);
-    function hangingLeaf(start,end,width,material){
-      const a=v(start),b=v(end),axis=b.clone().sub(a),out=new THREE.Vector3(axis.x,0,axis.z).normalize();
-      const across=new THREE.Vector3(-out.z,0,out.x),positions=[],indices=[],rows=8;
-      for(let row=0;row<=rows;row++){
-        const t=row/rows,center=a.clone().lerp(b,t);center.y+=Math.sin(Math.PI*t)*.052;
-        const halfWidth=width*.5*Math.pow(Math.sin(Math.PI*t),.78);
-        for(const side of [-1,0,1]){
-          const point=center.clone().addScaledVector(across,side*halfWidth);point.y-=Math.abs(side)*halfWidth*.30;
-          positions.push(...point.toArray());
-        }
-      }
-      for(let row=0;row<rows;row++)for(let side=0;side<2;side++){
-        const a=row*3+side,b=a+1,c=a+3,d=c+1;indices.push(a,c,b,b,c,d);
-      }
-      const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setIndex(indices);geometry.computeVertexNormals();
-      kit.mesh(p,'Large drooping broad garden leaf',geometry,material);
-    }
-    for(let i=0;i<7;i++){
-      const height=.64+i*.157,angle=i*2.39996;
-      for(const side of [-1,1]){
-        const a=angle+(side===1?0:2.42),reach=.145+(i%3)*.026,stem=[.012,height,.006];
-        const joint=[Math.cos(a)*.055,height+.015,Math.sin(a)*.055];
-        const tip=[Math.cos(a)*reach,height-(.24+(i%2)*.045),Math.sin(a)*reach];
-        rod(p,'Slender drooping leaf petiole',stem,joint,.0035,materials.leaves[1],.0025,5);
-        hangingLeaf(joint,tip,.12+(i%3)*.022,materials.droopingLeaves[(i+(side===1?0:1))%3]);
-      }
-    }
-    for(let i=0;i<7;i++){
-      const angle=i*2.39996,reach=.018+(i%3)*.010,x=.020+Math.cos(angle)*reach,z=.004+Math.sin(angle)*reach,y=1.748+(i%3)*.023;
-      rod(p,'Tiny garden tip fork',[.020,1.715,.004],[x,y,z],.003,materials.bark,.0015,5);
-      sphere(p,'Small pale uneven bloom or seed cluster',.019,x,y+.009,z,materials.plantTip,.75+(i%2)*.35,1.1+(i%3)*.18,.80);
-    }
-    collision(id,'Thin lower garden plant stalk',-2.05,-15.55,.045,.045,0,.92);
-  }
-
   function hoop(id,name,x,z,rimHeight,scale,{toy=false}={}){
     // Both boards lie in the X/Y plane; their target and rim project toward +Z,
     // which is the street in the aerial-calibrated property coordinate system.
@@ -847,7 +799,7 @@ export function buildBackyardMemories(THREE,site){
     'The white inflatable pool follows IMG_9949, with an estimated 1.80 m outside diameter, 0.20 m rim height and about 0.10 m of shallow water. Original little blue fish and boat marks evoke its printed vinyl.',
     'The photographed hammock is an open cotton rope net with wooden spreaders, anchored directly to the garage east wall and nearby tree. Jared requested that its bed allow walking through; the garage wall and tree trunk remain solid. A small slatted child swing hangs nearby as in the March 1982 image.',
     'Pale turquoise and cream web chairs, a sage-green planter on thin folding legs, and a terracotta pot with red flowers follow visible backyard photo details. Their exact positions and arrangement are inferred within the established courtyard.',
-    'IMG_0032 adds a distinct pale-green and cream woven folding lawn chair on an aluminum frame and a tall drooping broadleaf plant with a thin stalk and small pale tip cluster. Their lawn positions, dimensions and presence in both years are inferred; no plant species is asserted. They leave existing patio furniture, wall planting and the 1982 spring horse clear.',
+    'IMG_0032 adds a distinct pale-green and cream woven folding lawn chair on an aluminum frame. Its lawn position, dimensions and presence in both years are inferred. It leaves existing patio furniture, wall planting and the 1982 spring horse clear.',
     'The fort keeps its established 2.0 m footprint and 1.30 m deck, with light natural vertical-board sides and an open lower entrance from IMG_0023. Its regular swing is a black curved belt on silver chains. The other slot has a wooden toddler seat in 1982 and the flat wooden tandem horse swing from IMG_9945 in 1986; that age-based allocation is provisional. Elevated climbing is not enabled.',
     'The orange-and-yellow child table and low benches from IMG_0024 sit on the backyard lawn in both years. The tabletop color, thick rounded edge and orange ends are photo-supported; dimensions, hidden bench structure and placement are inferred. The matching food bowl and cup belong in the kitchen.',
     'Both basketball hoops face the street. The large hoop is mounted at the center of the garage; the other is a low plastic toy.',

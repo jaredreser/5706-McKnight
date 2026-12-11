@@ -167,10 +167,9 @@ check('young oak is two feet taller and fuller period shrubs preserve the porch 
   assert.ok(!names.some(n=>/palm|cycad|mature.?tree/i.test(n)),'Unexpected modern planting');
   const shrubs=grounds.group.getObjectByName('low-period-shrubs');assert.ok(shrubs,'Missing low shrubs');
   const shrubBounds=vertexBounds(shrubs);
-  // IMG_0031/0033 show taller spreading tips across the lower window area,
-  // while the upper glazing and porch posts remain visible.
-  assert.ok(shrubBounds.max.y>site.yardHeight+1.10,'Front hedge still sits wholly below the photographed lower-window height');
-  assert.ok(shrubBounds.max.y<=site.yardHeight+1.28,'Front hedge should leave the upper window view clear');
+  // Jared requested the fuller pre-v19 bushes, including their earlier scale.
+  assert.ok(shrubBounds.max.y>site.yardHeight+.72,'Restored bushes are too small');
+  assert.ok(shrubBounds.max.y<=site.yardHeight+1.02,'Restored bushes should retain the earlier low crown scale');
 });
 
 check('both raised garage doors admit a walking route to the remembered belongings',()=>{
@@ -384,6 +383,29 @@ check('two master-bedroom openings face north and the former east window is a so
   assert.equal(oldEastHit?.object.material.userData.role,'brick','Old east-facing window is closed with exterior brick');
   const pierHit=sample([(windows[0].x+windows[1].x)/2,2.18,windows[0].z-.8],[0,0,1]);
   assert.equal(pierHit?.object.material.userData.role,'brick','The two north windows retain a solid pier between them');
+});
+
+check('front windows have white shutters and the right opening has exactly six real glass panes',()=>{
+  const windows=house.group.userData.windowDetails.filter(window=>window.name.startsWith('front '));
+  assert.equal(windows.length,3);
+  const east=windows.find(window=>window.name==='front east windows');
+  assert.deepEqual([east.columns,east.rows,east.paneCount],[2,3,6]);
+  close(east.width,2.20,.0001,'right front opening width');
+  const parts=[];house.group.traverse(object=>{if(object.isMesh)parts.push(...(object.userData.parts||[]));});
+  assert.equal(parts.filter(name=>name==='front east windows rectangular glass pane').length,6);
+  assert.equal(parts.filter(name=>name==='front east windows fine upper vertical muntin').length,0);
+  const sample=(x,y)=>new THREE.Raycaster(new THREE.Vector3(x,y,east.z+.55),new THREE.Vector3(0,0,-1),0,.90)
+    .intersectObject(house.group,true).filter(hit=>hit.object.isMesh)[0];
+  for(const dx of [-east.width/4,east.width/4])for(const row of [0,1,2]){
+    const hit=sample(east.x+dx,east.bottom+east.height*(row+.5)/3);
+    assert.equal(hit?.object.material.userData.role,'glass','Each of the six pane centers must reach visible glazing');
+  }
+  for(const window of windows){
+    assert.equal(parts.filter(name=>name===window.name+' white shutter panel').length,2,'Each front window needs both side shutters');
+  }
+  const shutterMeshes=[];house.group.traverse(object=>{if(object.isMesh&&/Front window white shutter paint|White shutter shallow louver recess/.test(object.material.name))shutterMeshes.push(object);});
+  assert(shutterMeshes.length>=2);
+  assert(shutterMeshes.every(mesh=>Math.min(mesh.material.color.r,mesh.material.color.g,mesh.material.color.b)>.56),'Shutters must be painted white rather than dark');
 });
 
 check('front-door sightline reaches a white interior corner while courtyard faces remain brick',()=>{

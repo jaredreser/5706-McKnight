@@ -6,11 +6,13 @@ Jared requested **The Time Machine** on the desk and **Off on a Comet** on top o
 
 | Object | Position X, Z (m) | Support height above floor | Placement |
 |---|---|---|---|
-| The Time Machine | 5.18, -3.24 | 0.36 m | Existing low wooden table, slight rotation |
+| The Time Machine | 5.05, -3.015 | 0.36 m | Front-center of the low wooden table; cover faces the room doorway |
 | Off on a Comet stack | 4.14, -5.17 | 0.28 m | Six thin comics inside the child closet |
 | Low closet shelf | 4.00, -5.17 | Top at 0.28 m | Below the short shirts, west of the clear closet entry |
 
 Each visible top cover is 0.218 m wide. Its depth follows the image aspect ratio, approximately 0.32 m. Actual artwork occupies a single upward-facing plane above the paper pages; it is not repeated on the book edges or stretched around a box. The small supporting shelf is inferred for the requested placement, not established by the photograph.
+
+The Time Machine cover now faces the actual `child-entry` doorway at X 2.95, Z -4.85 m. Its yaw is derived from that opening's center, currently -131.1473 degrees. The printed bottom edge points northwest toward the approaching reader; the title edge points away from that reader. This uses the existing cover UVs and preserves the artwork, paper dimensions, support height and 1986 visibility. A 0.14 m westward and 0.04 m northward shift keeps the diagonal comic on the table. Its closest visible corner remains approximately 8 mm inside the table edge, and its projected outline clears the actual racing-surface triangles by approximately 62 mm. The track and controller do not move. These are model clearances, not measurements recovered from the photograph.
 
 ## Image sources
 

@@ -449,10 +449,9 @@ export function buildGrounds(THREE, site, mats = {}) {
     postTransforms.forEach((m,i)=>posts.setMatrixAt(i,m));posts.name='fence-posts';posts.castShadow=true;posts.receiveShadow=true;group.add(posts);
   }
 
-  // IMG_0031 and IMG_0033 show a continuous spreading evergreen hedge with
-  // layered, upswept pointed foliage. They do not establish a botanical species
-  // or measured height. Keep the established beds and door gap, and replace the
-  // isolated rounded crown interpretation with overlapping branching sprays.
+  // Jared preferred the fuller rounded leafy bushes used before the pointed
+  // spray interpretation. Restore that earlier silhouette, color and scale
+  // while retaining the existing bed footprint and open entrance.
   const doorX=house.frontDoorX ?? (main.x0+(main.x1-main.x0)*0.59);
   const plantingZ=main.z1+0.23;
   const bedMin=main.x0+0.55,bedMax=main.x1-0.55;
@@ -460,112 +459,54 @@ export function buildGrounds(THREE, site, mats = {}) {
   if(doorX-bedGap>bedMin)rect(bedMin,doorX-bedGap,main.z1-0.12,main.z1+0.78,Y+0.007,soil,'west-foundation-bed');
   if(doorX+bedGap<bedMax)rect(doorX+bedGap,bedMax,main.z1-0.12,main.z1+0.78,Y+0.007,soil,'east-foundation-bed');
   const shrubMatrices=[],shrubLeaves=[],shrubStems=[];
-  const maxShrubHeight=site.shrubs?.height??site.shrubHeight??1.25;
+  const maxShrubHeight=site.shrubs?.height??site.shrubHeight??0.98;
   const shrubWidth=site.shrubs?.width??0.98,shrubDepth=site.shrubs?.depth??0.86;
-  let shrubSeed=57060031;
-  const shrubRandom=()=>{shrubSeed=(Math.imul(shrubSeed,1664525)+1013904223)>>>0;return shrubSeed/4294967296;};
-  const shrubBaseMat=leafMat.clone();shrubBaseMat.name='Photographed layered evergreen hedge shaded foliage';shrubBaseMat.color.setHex(0x4b6048);
-  const shrubTipMat=leafMat.clone();shrubTipMat.name='Photographed pointed evergreen hedge sprays';shrubTipMat.color.setHex(0x60765b);
-  // Small, unevenly overlapping foliage tufts provide volume. A single broad
-  // smooth bough reads as a row of arrows; separate narrow tufts leave a soft,
-  // broken outline for the needle-like sprays instead.
-  const branchPositions=[],branchIndices=[];
-  function foliageTuft(from,to,radius){
-    const axis=to.clone().sub(from).normalize(),across=new THREE.Vector3(-axis.z,0,axis.x).normalize(),up=new THREE.Vector3().crossVectors(across,axis).normalize();
-    const offset=branchPositions.length/3,sides=5;
-    for(let ring=0;ring<3;ring++){
-      const t=[0,.40,1][ring],r=[radius*.38,radius,.0009][ring],center=from.clone().lerp(to,t);
-      for(let side=0;side<sides;side++){
-        const angle=side*Math.PI*2/sides,point=center.clone().addScaledVector(across,Math.cos(angle)*r).addScaledVector(up,Math.sin(angle)*r*.72);
-        branchPositions.push(...point.toArray());
-      }
+  const shrubTransform=(collection,x,y,z,sx,sy,sz,rx=0,ry=0,rz=0)=>{
+    dummy.position.set(x,y,z);dummy.rotation.set(rx,ry,rz);dummy.scale.set(sx,sy,sz);dummy.updateMatrix();collection.push(dummy.matrix.clone());
+  };
+  for(let x=bedMin+0.43;x<bedMax-0.25;x+=0.81) {
+    if(Math.abs(x-doorX)<bedGap+shrubWidth*.47)continue;
+    const nearDoor=Math.abs(x-doorX)<2.0;
+    const h=maxShrubHeight*(nearDoor?.72+random()*.12:.82+random()*.18);
+    const w=shrubWidth*(.85+random()*.20),d=shrubDepth*(.88+random()*.13);
+    const cx=x+(random()-.5)*.12,cz=plantingZ+(random()-.5)*.14;
+    shrubTransform(shrubMatrices,cx,Y+h*.50,cz,w*.76,h*.69,d*.76,0,random()*Math.PI,0);
+    for(let j=0;j<12;j++){
+      const a=j*2.39996,ny=-.32+j*.113,nr=Math.sqrt(1-ny*ny);
+      const xx=cx+Math.cos(a)*nr*w*.29,yy=Y+h*(.58+ny*.25),zz=cz+Math.sin(a)*nr*d*.29;
+      shrubTransform(shrubMatrices,xx,yy,zz,w*(.27+random()*.08),h*(.24+random()*.07),d*(.27+random()*.08),0,a,0);
     }
-    for(let ring=0;ring<2;ring++)for(let side=0;side<sides;side++){
-      const a=offset+ring*sides+side,b=offset+ring*sides+(side+1)%sides,c=a+sides,d=b+sides;
-      branchIndices.push(a,c,b,b,c,d);
+    // Small leaves break up the crown silhouette without hundreds of meshes.
+    for(let j=0;j<50;j++){
+      const a=j*2.39996,ny=-.75+random()*1.65,nr=Math.sqrt(1-ny*ny);
+      const xx=cx+Math.cos(a)*nr*w*.45,yy=Y+h*(.55+ny*.34),zz=cz+Math.sin(a)*nr*d*.45;
+      const leafSize=.80+random()*.5;
+      shrubTransform(shrubLeaves,xx,Math.min(Y+h-.034,yy),zz,leafSize,leafSize,leafSize,(random()-.5)*1.8,a,(random()-.5)*1.2);
     }
-  }
-  for(let i=0;i<5;i++)for(const side of [-1,0,1]){
-    const t=.035+i*.166+(shrubRandom()-.5)*.045,reach=.035+shrubRandom()*.055;
-    const from=new THREE.Vector3(t,.035*t*t+(shrubRandom()-.5)*.025,side*(.016+shrubRandom()*.032));
-    const to=from.clone().add(new THREE.Vector3(.15+shrubRandom()*.11,.008+shrubRandom()*.028,side*reach));
-    foliageTuft(from,to,.020+shrubRandom()*.014);
-  }
-  const shrubGeometry=new THREE.BufferGeometry();shrubGeometry.setAttribute('position',new THREE.Float32BufferAttribute(branchPositions,3));shrubGeometry.setIndex(branchIndices);shrubGeometry.computeVertexNormals();
-  const leafPositions=[];
-  function pointedLeaf(a,b,width){
-    const start=new THREE.Vector3(...a),end=new THREE.Vector3(...b),direction=end.clone().sub(start).normalize();
-    const side=new THREE.Vector3(-direction.z,0,direction.x).normalize().multiplyScalar(width);
-    const center=start.clone().lerp(end,.42);center.y+=width*.7;
-    const left=center.clone().add(side),right=center.clone().sub(side);
-    leafPositions.push(...start.toArray(),...left.toArray(),...end.toArray(),...start.toArray(),...end.toArray(),...right.toArray());
-  }
-  for(let i=0;i<10;i++){
-    const t=.025+i*.084+(shrubRandom()-.5)*.025,wing=(.045+.125*Math.sin(Math.PI*(i+1)/11))*(.70+shrubRandom()*.48);
-    for(const side of [-1,1]){
-      const start=new THREE.Vector3(t,.045*t*t,0),end=new THREE.Vector3(t+.10+shrubRandom()*.06,.045*(t+.135)**2+.008+shrubRandom()*.024,side*wing*(.80+shrubRandom()*.35));
-      for(let j=0;j<5;j++){
-        const at=start.clone().lerp(end,j/5),tip=at.clone().add(new THREE.Vector3(.065,.012+(j%2)*.004,side*(.040-j*.003)));
-        pointedLeaf(at.toArray(),tip.toArray(),.008-j*.0005);
-      }
-      pointedLeaf(start.toArray(),end.toArray(),.011);
-    }
-    pointedLeaf([t,.045*t*t,0],[t+.13,.045*(t+.13)**2+.020,0],.012);
-  }
-  pointedLeaf([.86,.040,0],[1.07,.068,0],.014);
-  const sprayGeometry=new THREE.BufferGeometry();sprayGeometry.setAttribute('position',new THREE.Float32BufferAttribute(leafPositions,3));sprayGeometry.computeVertexNormals();
-  const sprayBoundsPositions=[shrubGeometry.attributes.position,sprayGeometry.attributes.position];
-  const matrixPoint=new THREE.Vector3(),matrixBounds=new THREE.Box3();
-  function fitSpray(matrix,lo,hi,height){
-    matrixBounds.makeEmpty();
-    for(const points of sprayBoundsPositions)for(let i=0;i<points.count;i++){
-      matrixPoint.fromBufferAttribute(points,i).applyMatrix4(matrix);matrixBounds.expandByPoint(matrixPoint);
-    }
-    const limits=[[lo+.025,hi-.025],[Y+.025,Y+height],[main.z1-.10,main.z1+.765]];
-    for(let axis=0;axis<3;axis++){
-      const low=matrixBounds.min.getComponent(axis),high=matrixBounds.max.getComponent(axis),[lower,upper]=limits[axis];
-      // The retained bed is wider than an individual spray; translating each
-      // loose tip into it keeps the walkway and lawn edges exactly protected.
-      const shift=low<lower?lower-low:high>upper?upper-high:0;matrix.elements[12+axis]+=shift;
-    }
-    return matrix;
-  }
-  function shrubStem(from,to,radius=.008){
-    const direction=to.clone().sub(from);dummy.position.copy(from).add(to).multiplyScalar(.5);dummy.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),direction.clone().normalize());dummy.scale.set(radius,direction.length(),radius);dummy.updateMatrix();shrubStems.push(dummy.matrix.clone());
-  }
-  for(const [lo,hi] of [[bedMin,doorX-bedGap],[doorX+bedGap,bedMax]]){
-    if(hi-lo<.4)continue;
-    const count=Math.max(1,Math.ceil((hi-lo)/(.67*shrubWidth/.98))),spacing=(hi-lo)/count;
-    for(let plant=0;plant<count;plant++){
-      const cx=lo+spacing*(plant+.5)+(shrubRandom()-.5)*spacing*.30,cz=plantingZ+(shrubRandom()-.5)*.17;
-      const nearDoor=Math.abs(cx-doorX)<1.65,height=nearDoor?Math.min(maxShrubHeight,.95+shrubRandom()*.10):maxShrubHeight*(.89+shrubRandom()*.11);
-      // Stagger each shoot independently rather than stacking four aligned
-      // tiers. Irregular lengths, bearings and rolled sprays overlap into a
-      // continuous hedge, with shorter growth beside the open entrance.
-      for(let shoot=0;shoot<20;shoot++){
-        const rise=(shoot+shrubRandom())/20,angle=shoot*2.399963+(shrubRandom()-.5)*1.2;
-        const start=new THREE.Vector3(cx+(shrubRandom()-.5)*.12,Y+.035+rise*height*.73,cz+(shrubRandom()-.5)*.15);
-        const reach=(.27+shrubRandom()*.43)*shrubWidth/.98;
-        const end=start.clone().add(new THREE.Vector3(Math.cos(angle)*reach,height*(.07+shrubRandom()*.24),Math.sin(angle)*(.15+shrubRandom()*.20)*shrubDepth/.86));
-        const direction=end.clone().sub(start),length=direction.length();
-        dummy.position.copy(start);dummy.quaternion.setFromUnitVectors(new THREE.Vector3(1,0,0),direction.normalize());
-        dummy.quaternion.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),(shrubRandom()-.5)*1.15));
-        dummy.scale.set(length,.65+shrubRandom()*.45,.60+shrubRandom()*.65);dummy.updateMatrix();
-        const matrix=fitSpray(dummy.matrix.clone(),lo,hi,height);shrubMatrices.push(matrix);shrubLeaves.push(matrix.clone());
-        const a=new THREE.Vector3(.015,0,0).applyMatrix4(matrix),b=new THREE.Vector3(.82,.030,0).applyMatrix4(matrix);shrubStem(a,b,.0055);
-      }
-      for(const side of [-1,1])shrubStem(new THREE.Vector3(cx,Y+.015,cz),new THREE.Vector3(cx+side*.09,Y+height*.68,cz+.015),.010);
+    for(let j=0;j<4;j++){
+      const a=j*2.4,from=new THREE.Vector3(cx,Y+.01,cz),to=new THREE.Vector3(cx+Math.cos(a)*w*.19,Y+h*(.47+random()*.18),cz+Math.sin(a)*d*.19);
+      const direction=to.clone().sub(from);dummy.position.copy(from).add(to).multiplyScalar(.5);dummy.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),direction.clone().normalize());dummy.scale.set(.013,direction.length(),.013);dummy.updateMatrix();shrubStems.push(dummy.matrix.clone());
     }
   }
-  if(shrubMatrices.length){
-    const shrubs=new THREE.InstancedMesh(shrubGeometry,shrubBaseMat,shrubMatrices.length),tint=new THREE.Color();
-    shrubMatrices.forEach((matrix,i)=>{shrubs.setMatrixAt(i,matrix);const variation=.88+shrubRandom()*.19;tint.setRGB(variation*.96,variation,variation*.98);shrubs.setColorAt(i,tint);});
+  if(shrubMatrices.length) {
+    const shrubGeometry=new THREE.IcosahedronGeometry(0.5,2);
+    const vertices=shrubGeometry.attributes.position;
+    for(let i=0;i<vertices.count;i++){
+      const x=vertices.getX(i),y=vertices.getY(i),z=vertices.getZ(i);
+      const roughness=.91+.09*Math.sin(x*23+y*19+z*31)*Math.cos(x*37-z*17);
+      vertices.setXYZ(i,x*roughness,y*roughness,z*roughness);
+    }
+    shrubGeometry.computeVertexNormals();
+    const shrubs=new THREE.InstancedMesh(shrubGeometry,leafMat,shrubMatrices.length);
+    const tint=new THREE.Color();
+    shrubMatrices.forEach((m,i)=>{shrubs.setMatrixAt(i,m);tint.setRGB(.72+random()*.24,.80+random()*.18,.65+random()*.20);shrubs.setColorAt(i,tint);});
     shrubs.name='low-period-shrubs';shrubs.castShadow=true;shrubs.receiveShadow=true;group.add(shrubs);
-    const foliageDetail=new THREE.InstancedMesh(sprayGeometry,shrubTipMat,shrubLeaves.length);
-    shrubLeaves.forEach((matrix,i)=>{foliageDetail.setMatrixAt(i,matrix);const variation=.86+shrubRandom()*.23;tint.setRGB(variation*.98,variation,variation*.96);foliageDetail.setColorAt(i,tint);});
+    const smallLeaf=new THREE.Shape();smallLeaf.moveTo(0,-.024);smallLeaf.bezierCurveTo(-.018,-.01,-.016,.014,0,.03);smallLeaf.bezierCurveTo(.016,.014,.018,-.01,0,-.024);
+    const foliageDetail=new THREE.InstancedMesh(new THREE.ShapeGeometry(smallLeaf,3),leafMat,shrubLeaves.length);
+    shrubLeaves.forEach((m,i)=>{foliageDetail.setMatrixAt(i,m);tint.setRGB(.78+random()*.25,.84+random()*.22,.68+random()*.19);foliageDetail.setColorAt(i,tint);});
     foliageDetail.name='natural-period-shrub-leaves';foliageDetail.castShadow=true;foliageDetail.receiveShadow=true;group.add(foliageDetail);
     const stems=new THREE.InstancedMesh(new THREE.CylinderGeometry(.50,1,1,6),bark,shrubStems.length);
-    shrubStems.forEach((matrix,i)=>stems.setMatrixAt(i,matrix));stems.name='foundation-shrub-woody-stems';stems.castShadow=true;group.add(stems);
+    shrubStems.forEach((m,i)=>stems.setMatrixAt(i,m));stems.name='foundation-shrub-woody-stems';stems.castShadow=true;group.add(stems);
   }
 
   // Preserve the established oak's deterministic shape when hedge detail changes.
@@ -668,7 +609,7 @@ export function buildGrounds(THREE, site, mats = {}) {
   }
   group.userData.units='metres';
   group.userData.rearCourtyardPaving=rearCourtyardPaving;
-  group.userData.periodPlanting={saplingHeight:site.sapling?.height??1.3716,saplingCrownWidth:site.sapling?.crownWidth??0.90,shrubHeight:maxShrubHeight,shrubStyle:'Continuous layered evergreen hedge with pointed sweeping sprays',shrubSourcePhotos:['IMG_0031.jpeg','IMG_0033.jpeg'],shrubHeightBasis:'Photo-informed 1.25 m maximum estimate, tapering to approximately 0.95–1.05 m by the entrance; neither historical height nor species is measured.',palm:false};
+  group.userData.periodPlanting={saplingHeight:site.sapling?.height??1.3716,saplingCrownWidth:site.sapling?.crownWidth??0.90,shrubHeight:maxShrubHeight,shrubStyle:'Restored fuller rounded leafy bushes from the earlier approved front',shrubSourcePhotos:['IMG_0031.jpeg','IMG_0033.jpeg'],shrubHeightBasis:'Earlier 0.98 m nominal crown scale restored at Jared’s request; the smaller crowns beside the entrance preserve the walking route. The photographed species and exact height remain unmeasured.',palm:false};
   group.userData.periodFence={rear:'Red-brown horizontal woven boards from IMG_9952.jpeg',sides:'Weathered vertical boards; full historical treatment not resolved',boundaryChanged:false};
   let era='1986';
   function setEra(value){

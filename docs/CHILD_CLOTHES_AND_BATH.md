@@ -4,13 +4,13 @@ This pass uses Jared's family photographs and his accompanying corrections. The 
 
 ## Closet outfits
 
-The three garments hang side by side facing south, toward the existing child's closet doorway. All fit the existing closet polygon, X 3.55 to 5.65 m and Z -5.55 to -4.85 m. Their exact sizes, hanging height and spacing are practical estimates.
+The three retained garments hang at a 50-degree angle on the existing rail, with their fronts visible from the child's closet doorway. Jared's later simplification removes the extra blue shirt with suspenders and navy tracksuit and spaces the remaining hangers 0.46 m apart. All fit the existing closet polygon, X 3.55 to 5.65 m and Z -5.55 to -4.85 m. Their exact sizes, hanging height and spacing are practical estimates.
 
 | Item | Reference and modeled features | Placement |
 | --- | --- | --- |
-| Mirrored RESER shirt | `IMG_9956.jpeg`: warm white short-sleeve ringer shirt, blue-gray collar and cuffs, small rounded heavy navy lettering | X 3.94, Z -5.30 m |
-| Red striped bicycle polo | `IMG_9964(1).jpeg`: rust-red, cream, muted slate-blue and cream bands, compact pale folded collar, short placket | X 4.58, Z -5.30 m |
-| Taekwondo uniform | Jared's instruction: white jacket, trousers and white belt, black/white yin-yang chest patch and red/blue Taegeuk-style sleeve patch | X 5.23, Z -5.30 m |
+| Mirrored RESER shirt | `IMG_9956.jpeg`: warm white short-sleeve ringer shirt, blue-gray collar and cuffs, small rounded heavy navy lettering | X 4.14, Z -5.19 m |
+| Red striped bicycle polo | `IMG_9964(1).jpeg`: rust-red, cream, muted slate-blue and cream bands, compact pale folded collar, short placket | X 4.60, Z -5.19 m |
+| Taekwondo uniform | Jared's instruction: white jacket, trousers and white belt, black/white yin-yang chest patch and red/blue Taegeuk-style sleeve patch | X 5.06, Z -5.19 m |
 
 The photograph's lettering is interpreted as **RESER**, Jared's surname. The canvas drawing applies a horizontal mirror transform to the entire word, including the individual glyphs. It does not simply reverse the string, and the letters appear only on the shirt front.
 
@@ -29,7 +29,7 @@ The bicycle polo's band widths were reread on the unobscured right side of the c
 | Muted slate blue | 7 | `#48545b` |
 | Cream separator | 5 | `#ece2cc` |
 
-The repeat is **0.098 m** tall on the existing shirt, giving about **6.3 repeats** over its full height. Its dark stripe now occupies approximately 23% of each repeat, matching the substantial dark bands in the photograph. The earlier version gave that stripe only 8% of a repeat and left unequal, overly broad cream spaces. Colors are interpreted from the faded, warm-tinted print rather than sampled as calibrated fabric colors. The collar's outer width is reduced from 0.234 to **0.172 m**, with shorter folded tips and a fine rust edge. Thin cream sleeve bindings replace the heavy solid-red cuff rods. Placement, hanger, rail, shirt footprint, the blue-gray ringer trim, and the complete taekwondo outfit remain unchanged.
+The repeat is **0.098 m** tall on the existing shirt, giving about **6.3 repeats** over its full height. Its dark stripe now occupies approximately 23% of each repeat, matching the substantial dark bands in the photograph. The earlier version gave that stripe only 8% of a repeat and left unequal, overly broad cream spaces. Colors are interpreted from the faded, warm-tinted print rather than sampled as calibrated fabric colors. The collar's outer width is reduced from 0.234 to **0.172 m**, with shorter folded tips and a fine rust edge. Thin cream sleeve bindings replace the heavy solid-red cuff rods. That artwork refinement preserves the blue-gray ringer trim and complete taekwondo outfit. The latest simplification changes hanger centers only; garment dimensions, cloth patterns, lettering, patches, hanging height and rail geometry stay intact.
 
 Both shirts have three-dimensional neck binding or folded collar, separate hangers and wire hooks. The uniform has layered lapels, trousers, a tied white belt, stitched patch rims and sleeve seams. The patches are neutral designs, with no invented school name, rank, belt grade or organization mark. All cloth and markings are authored geometry and procedural canvas textures.
 

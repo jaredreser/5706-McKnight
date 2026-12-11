@@ -1,12 +1,12 @@
 # Further details from the bedroom photographs
 
-This pass follows Jared's authorization to add the remaining photo suggestions. It refines the bedroom's rocking-chair arms and wall textile, and adds the cream fan-shaped hanging and a small upright toy. The racing layout, closet outfit and bath toys are integrated separately.
+The photographed rocking-chair arms, wall textile and small upright toy remain part of the bedroom. Jared's latest simplification removes the cream fan-shaped hanging near the blinds. The racing layout, closet outfits and bath toys are integrated separately.
 
 ## Evidence and limits
 
 | Photograph | Visible evidence used here | Interpretation retained |
 | --- | --- | --- |
-| `IMG_9962.jpeg`, wide bedroom view | Strong curled ends on the dark rocking-chair arms; a cream pleated fan shape above a dark V backing near the upper photograph-left window; a small tan/cream upright beside the bed with a red rounded top and a yellow curved piece | The fan's identity, hidden attachment and date are unknown. The small toy's function and brand cannot be established. Dimensions and exact placements are estimates. |
+| `IMG_9962.jpeg`, wide bedroom view | Strong curled ends on the dark rocking-chair arms; a cream pleated fan shape above a dark V backing near the upper photograph-left window; a small tan/cream upright beside the bed with a red rounded top and a yellow curved piece | The fan's identity and date are unknown, and it is now omitted at Jared's request. The small toy's function and brand cannot be established. Dimensions and exact placements are estimates. |
 | `IMG_9956.jpeg`, south headboard view | Dark textile ground, red and ochre roofs over cream walls, a small blue roof, olive branching forms, flat gold motifs, pale-clothed stitched figures, a dotted dress and horizontal bar-like shapes | The full textile and its meaning are not established. The photographed family member obscures part of the design. |
 | `IMG_9955.jpeg`, stuffed-toy view | Additional portions of the textile's village, pale figures, red garments and olive/gold shapes | The toys and person hide other portions. These occluders are excluded from the authored textile. |
 
@@ -18,7 +18,6 @@ All coordinates use the existing metre-scale model. Heights identified as above 
 
 | Item ID | Placement and visible dimensions | Era and collision behavior |
 | --- | --- | --- |
-| `child-window-fan-hanging` | Measured center X 5.78217, Z −1.89033 m. Width 0.27254 m, depth 0.09666 m, height 0.32379 m. Bottom 1.56888 m above the floor. Twelve fold panels, a dark V backing, a short loop and a discreet interpreted rear attachment face north into the room. | Present in 1982 and 1986 because its date is not established. Decorative, no light, emissive material, switch, animation or walking collider. |
 | `child-cream-upright-toy` | Carpet beside the bed. Visible center X 6.28, Z −2.54063 m; footprint X 6.20750–6.35250, Z −2.65250–−2.42876 m. Height 0.323 m. Bottom 0.006 m above the floor exactly matches the carpet top. Faces west into the room. | 1986 only, inferred from the later-bedroom photograph. No added walking collider. Hidden in the 1982 crib view. |
 | `child-rocking-chair` | Existing center and furniture footprint retained. The two arms now end in actual inward spirals with open centers and rounded tips, inside the previous visible bounds. | Both years. The existing collision volume is unchanged. |
 | `child-headboard-wall-textile` | Existing 1.08 × 0.54 m hanging, wall location and frame retained. Its texture is authored at 768 × 384 pixels, with distinct roof shapes, cream buildings, olive branching patches, cream garments, a spotted dress, red trousers, gold motifs and fine warp/weft marks. | Both years. Decorative and non-blocking. |
@@ -27,23 +26,20 @@ The small upright toy uses a broad base, a tall cream post, a red top knob, a sh
 
 ## Implementation
 
-- `dist/js/childhood-bedroom.js` owns the chair refinement, fan geometry and existing textile surface.
+- `dist/js/childhood-bedroom.js` owns the chair refinement, window dressing and existing textile surface. The removed fan has no item record, geometry, material or mounting attachment.
 - `dist/js/bedroom-folk-textile.js` exports `paintBedroomFolkTextile(context, width, height)` and `bedroomFolkTextileEvidence`. Its deterministic authored drawing includes no source-photo pixels or external assets.
 - `dist/js/childhood-keepsakes.js` owns the upright toy and measures its transformed vertices through the existing `fitSupportedItem` helper.
 
-The fan's item dimensions and footprint are also reconciled to its actual geometry bounds after batching. The normal furnishing `setEra` and `setVisible` rules apply to both additions. No additional scene rebuild, photo load or material reload is needed when changing years. Existing collider arrays and objects keep their identities.
+The normal furnishing `setEra` and `setVisible` rules apply to the retained details. The fan is absent in both years. The child window's local aperture, blue wall finish, louvers and curtains read the east front-window configuration from `site.house.exteriorOpenings.frontWindows.east`, with the earlier dimensions as a fallback. The configured narrower window keeps three interior shutter leaves and symmetric curtain gathering; exterior pane divisions are a separate construction. Existing furniture and the unified toy display keep their placements.
 
 ## Focused verification
 
-Checks compared the new bedroom builder with the immutable v15 source:
+The latest source check confirms:
 
-- Original bed, quilt, headboard, table, curtain/window dressing and airplane-frame geometry bounds are identical.
-- All support anchors and all four bedroom colliders are identical. The keepsake module still adds zero colliders.
-- The chair's visible bounds have not grown beyond the original silhouette.
-- The fan and upright toy remain within the child-room polygon; metadata matches their measured visible dimensions.
-- The upright toy touches the carpet and has no horizontal overlap with the bedroom's solid furniture.
-- Era changes, comparison visibility and stable collider references pass; the fan has no light object or powered behavior.
-- Mesh positions, normals and UVs are finite. All three modules pass JavaScript syntax checks.
-- The textile painter executed with the real canvas renderer, and its resulting texture was visually inspected.
+- The removed hanging and two removed outfits have no item records in either era.
+- The three retained outfits fit the existing closet's inner faces, keep their original artwork and sizes, and retain 1986 visibility.
+- The unified toy scene and tray, play table, racing circuit, controller and cord match the previous item metadata exactly. Their collision data is unchanged.
+- The comic's actual UV bottom edge points toward the room doorway. Its rotated cover remains supported and clears the racing geometry; see [comic placement](COMIC_COVERS.md).
+- Mesh positions, normals and UVs are finite, and all three edited JavaScript modules pass syntax checks.
 
-Final combined scene rendering and navigation checks remain part of the parent integration pass.
+The earlier rocking-chair and upright-toy refinements preserve their established geometry and era behavior. Final combined rendering and navigation checks belong to the integration pass.

@@ -98,6 +98,14 @@ export const site = {
     porchDepth: 1.6, frontDoorX: 1.35, wallInset: 0.34,
     exteriorOpenings: {
       frontDoor: {width:1.38,height:2.12},
+      // Jared confirmed six panes in the right/front bedroom window. Its
+      // narrower opening and white side shutters follow IMG_0031/0033;
+      // dimensions are photo estimates within the existing room footprint.
+      frontWindows: {
+        west:{centerFraction:.135,widthFraction:.155,height:1.48,sillAboveBase:.53,columns:2,rows:3,shutterWidth:.38},
+        middle:{centerFraction:.355,widthFraction:.175,height:1.48,sillAboveBase:.53,columns:2,rows:3,shutterWidth:.38},
+        east:{centerFraction:.80,width:2.20,height:1.48,sillAboveBase:.53,columns:2,rows:3,shutterWidth:.42},
+      },
       // Jared confirmed the family room had a large window here, not a door.
       familyWindow: {width:2.60,height:1.40,sillAboveFloor:.65},
       // Jared confirmed two master windows on the north/backyard wall.
@@ -129,9 +137,8 @@ export const site = {
     points: [[1.35, -0.75], [1.35, 0.55], [0.95, 2.2], [0.1, 4.2], [0.15, 6.4], [0.8, 8.2], [0.8, 10.31], [0.8, 12.65]],
   },
   sapling: { x: -5.65, z: 4.75, height: 1.3716, crownWidth: 0.90 },
-  // The historical front photos show the hedge reaching into the lower window
-  // area. Height is a visual estimate; keep the established bed footprint.
-  shrubs: { height: 1.25, width: 0.98, depth: 0.86 },
+  // Restore the fuller leafy bushes Jared preferred before the pointed sprays.
+  shrubs: { height: 0.98, width: 0.98, depth: 0.86 },
   bounds: { x0: -180, x1: 78, z0: -49, z1: 72 },
 };
 

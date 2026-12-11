@@ -126,7 +126,9 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
   wallPlane('east blue inside finish','z',R-.003,N+.064,S-.004,.08,wallHeight,-1);
   wallPlane('west blue inside finish','z',L+plan.wallThickness/2+.003,N+.064,S-.004,.08,wallHeight,1);
   const h=site.house,left=h.main.x0+h.wallInset,right=h.main.x1-h.wallInset,w=right-left;
-  const window={x:left+w*.80,width:w*.225,bottom:(h.wallY+.53)-plan.floorY,height:1.48};
+  const eastWindow=h.exteriorOpenings.frontWindows?.east;
+  const window={x:left+w*(eastWindow?.centerFraction??.80),width:eastWindow?.width??w*(eastWindow?.widthFraction??.225),
+    bottom:(h.wallY+(eastWindow?.sillAboveBase??.53))-plan.floorY,height:eastWindow?.height??1.48};
   const wx0=window.x-window.width/2,wx1=window.x+window.width/2;
   wallPlane('south blue finish west pier','x',S-.003,L+.064,wx0,.08,wallHeight,-1);
   wallPlane('south blue finish east pier','x',S-.003,wx1,R-.004,.08,wallHeight,-1);
@@ -278,9 +280,11 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
   const curtains=new THREE.Group();curtains.name='Curtain assembly clear of shutter louvers';
   curtains.position.z=-.055;dressing.add(curtains);
   rod(curtains,'dark curtain pole',[-openingW/2-.045,2.075,-.012],[openingW/2+.045,2.075,-.012],.013,metal,12);
+  // Only a wide opening needs the east curtain gathered away from the shelf.
+  // The narrower configured opening can keep its two cloth panels symmetric.
+  const eastCurtainInset=window.x+openingW/2+.08>anchors.headboard.x-anchors.headboard.width/2-.02?.20:0;
   for(const side of [-1,1]){
-    // The eastern panel gathers west of the unchanged headboard shelf edge.
-    const positions=[],uvs=[],idx=[],rows=30,cols=18,center=side*(openingW/2-.11)-(side>0?.20:0),top=2.055,low=.055;
+    const positions=[],uvs=[],idx=[],rows=30,cols=18,center=side*(openingW/2-.11)-(side>0?eastCurtainInset:0),top=2.055,low=.055;
     for(let row=0;row<=rows;row++)for(let col=0;col<=cols;col++){
       const t=row/rows,y=low+(top-low)*t,dy=(y-.79)/.44;
       const width=.38-.235*Math.exp(-dy*dy),u=col/cols;
@@ -302,32 +306,6 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
     }
   }
   anchors.window={...window,z:S-.017,curtainBottom:.08,curtainTop:2.10};
-
-  const fanCream=kit.material('child photographed fan hanging cream folds',0xe8d0a7,{roughness:.92,side:THREE.DoubleSide});
-  const fanBacking=kit.material('child fan hanging dark V backing',0x3b302d,{roughness:.94});
-  const fan=kit.item({id:'child-window-fan-hanging',name:'Cream pleated fan-shaped window hanging',roomId:'child',x:window.x+window.width*.28,z:S-.104,width:.28,depth:.105,height:.334,bottom:1.56,yaw:Math.PI,
-    collide:false,category:'window-detail',symbol:'keepsake',photoReference:'IMG_9962.jpeg',support:'south window shutter, mounting interpreted',
-    identity:'Unidentified decorative object; no lamp or powered behavior is assigned.',
-    notes:'The wide bedroom photograph shows a cream fan of folds above a dark V-shaped backing near the photograph-left window edge. Dimensions and hidden attachment are estimated. The object remains in both years because its date is unknown.'});
-  const vBacking=new THREE.Shape();
-  [[-.119,.179],[-.083,.205],[0,.097],[.083,.205],[.119,.179],[0,.011]].forEach(([x,y],i)=>i?vBacking.lineTo(x,y):vBacking.moveTo(x,y));vBacking.closePath();
-  kit.mesh(fan,'dark pointed V behind cream fan',new THREE.ExtrudeGeometry(vBacking,{depth:.007,bevelEnabled:true,bevelThickness:.0015,bevelSize:.0015,bevelSegments:1}),fanBacking);
-  const fanPositions=[],fanUV=[],folds=12,rings=5;
-  function fanPoint(i,j){
-    const fraction=j/rings,angle=Math.PI/2-.64+i/folds*1.28,radius=.004+fraction*.222;
-    return [Math.cos(angle)*radius,.073+Math.sin(angle)*radius,.010+fraction*(i%2?.023:.002)];
-  }
-  for(let i=0;i<folds;i++)for(let j=0;j<rings;j++){
-    const a=fanPoint(i,j),b=fanPoint(i+1,j),d=fanPoint(i,j+1),e=fanPoint(i+1,j+1);
-    for(const [point,u,v]of [[a,i/folds,j/rings],[b,(i+1)/folds,j/rings],[d,i/folds,(j+1)/rings],[b,(i+1)/folds,j/rings],[e,(i+1)/folds,(j+1)/rings],[d,i/folds,(j+1)/rings]]){
-      fanPositions.push(...point);fanUV.push(u,v);
-    }
-  }
-  const fanGeometry=new THREE.BufferGeometry();fanGeometry.setAttribute('position',new THREE.Float32BufferAttribute(fanPositions,3));fanGeometry.setAttribute('uv',new THREE.Float32BufferAttribute(fanUV,2));fanGeometry.computeVertexNormals();
-  kit.mesh(fan,'twelve physical cream paper-like fan pleats',fanGeometry,fanCream);
-  tube(fan,'fine bound fan top edge',Array.from({length:folds+1},(_,i)=>fanPoint(i,rings)),.0018,fanCream,48);
-  tube(fan,'short cream hanging loop',[[0,.296,.010],[-.007,.317,.006],[0,.331,.004],[.007,.317,.006],[0,.296,.010]],.0017,fanCream,20);
-  rod(fan,'unobtrusive rear hanging attachment',[0,.255,-.062],[0,.255,.004],.004,fanBacking,8);
 
   // Supplied original-photo texture is framed, never redrawn in this module.
   const aspect=Number.isFinite(assets.airplaneAspect)&&assets.airplaneAspect>0?assets.airplaneAspect:.235;
@@ -355,10 +333,6 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
   const folkFace=kit.mesh(hanging,'village folk textile face',new THREE.PlaneGeometry(1.045,.505),folk,0,.27,-.010);folkFace.rotation.y=Math.PI;folkFace.castShadow=false;
 
   const result=kit.finish();
-  const fanRecord=result.items.find(record=>record.id==='child-window-fan-hanging');
-  const [fanMin,fanMax]=[fanRecord.geometryBounds.min,fanRecord.geometryBounds.max];
-  Object.assign(fanRecord,{x:(fanMin[0]+fanMax[0])/2,z:(fanMin[2]+fanMax[2])/2,width:fanMax[0]-fanMin[0],depth:fanMax[2]-fanMin[2],height:fanMax[1]-fanMin[1],bottom:fanMin[1]-plan.floorY,
-    footprint:[[fanMin[0],fanMin[2]],[fanMax[0],fanMin[2]],[fanMax[0],fanMax[2]],[fanMin[0],fanMax[2]]]});
   const wallBatches=result.group.children.filter(mesh=>mesh.material===wallPaint);
   let cutaway=false;
   const applyCutaway=()=>{for(const mesh of wallBatches)mesh.visible=result.group.visible&&!cutaway&&mesh.userData.eras.includes(result.getEra());};
@@ -370,7 +344,7 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
     'North-facing seated portrait establishes the headboard and keepsakes to the south. Photo-left corresponds to east.',
     'Yellow mattress cover, dark bolster tied yellow, red gathered curtains and white louvers follow the family photographs.',
     'The low wooden table remains .36 m high at its established footprint and location. Four corner stacks replace its former wooden supports: each contains a red bottom, yellow middle and blue top open-front bin, with empty recessed interiors and molded stacking ribs, following IMG_0036 and Jared’s correction. Bin dimensions are scaled to the existing low table; its racing set, comic surface and conservative collider are unchanged.',
-    'The rocker has open rolled scroll ends. A cream pleated fan with dark V backing follows the photographed window hanging; its identity is unknown and it has no lamp behavior.',
+    'The rocker retains its open rolled scroll ends. The fan-shaped object near the white window louvers is omitted at Jared’s request.',
     'The folk textile retains its wall position but has more specific stitched figures, roof shapes and olive/gold motifs, with obscured portions explicitly interpreted.',
     'Pale blue inner finish panels preserve every existing entry, closet and window opening. They hide in cutaway views.',
     'The yellow bed, its pillow/bolster, folded quilt and headboard shelves belong to the 1986 view. Walls, curtains, rocking chair, table, wall art and carpet remain available in both eras.',

@@ -1,8 +1,8 @@
 /* Childhood clothes interpreted from Jared's family photographs.
  * IMG_9956 shows the mirrored RESER ringer shirt; IMG_9964(1) shows the striped
- * bicycle polo. IMG_9962 and IMG_9963(1) show the blue shirt and suspenders;
- * IMG_9960 shows the navy tracksuit. The taekwondo patches follow Jared's
- * remembered description. Angled hangers keep all five outfits in the closet.
+ * bicycle polo. The taekwondo patches follow Jared's remembered description.
+ * Jared's later simplification retains these three outfits only, with wider
+ * spacing on the existing rail.
  */
 import {createFurnishingKit} from './furnishing-kit.js';
 
@@ -16,13 +16,7 @@ export function buildChildhoodWardrobe(THREE,site,plan){
   const wood=kit.material('child closet wooden coat hangers',0x9a7350,{roughness:.66});
   const metal=kit.material('child closet rail and wire hooks',0x9da8a5,{roughness:.37,metalness:.68});
   const dark=kit.material('child closet small dark buttons',0x3b4748,{roughness:.55});
-  const shirtBlue=kit.material('photographed pale blue button down cotton',0xa2b5be,{roughness:.96});
-  const blueSeam=kit.material('pale blue shirt stitched folds',0x899da8,{roughness:1});
-  const suspenderCloth=kit.material('dark navy woven suspenders',0x283b4b,{roughness:1});
-  const brass=kit.material('muted metal suspender adjustment slides',0xa79775,{roughness:.43,metalness:.62});
-  const tracksuitCloth=kit.material('photographed navy blue tracksuit fabric',0x243449,{roughness:.98});
-  const tracksuitSeam=kit.material('navy tracksuit ribbed cuffs',0x1d2b3e,{roughness:1});
-  const piping=kit.material('tracksuit thin warm pale piping',0xe2ddc5,{roughness:.92});
+
 
   function texture(width,height,draw){
     if(typeof document==='undefined')return null;
@@ -34,12 +28,6 @@ export function buildChildhoodWardrobe(THREE,site,plan){
     for(let i=0;i<Math.max(w,h);i+=4){
       c.fillStyle=i%8?'rgba(72,63,51,.025)':'rgba(255,255,255,.09)';
       c.fillRect(i,0,1,h);c.fillRect(0,i,w,1);
-    }
-  }
-  for(const mat of [shirtBlue,suspenderCloth,tracksuitCloth]){
-    if(!mat.map){
-      const map=texture(128,128,(c,w,h)=>{c.fillStyle='#f1f1ee';c.fillRect(0,0,w,h);cottonGrain(c,w,h);});
-      if(map){map.wrapS=map.wrapT=THREE.RepeatWrapping;map.repeat.set(3,4);mat.map=map;}
     }
   }
   // Rounded heavy ink outlines read from the three distinct photographed
@@ -150,12 +138,6 @@ export function buildChildhoodWardrobe(THREE,site,plan){
     s.quadraticCurveTo(.047,.555,0,.550);s.quadraticCurveTo(-.047,.555,-.066,.617);
     s.lineTo(-.180,.578);s.lineTo(-.280,.425);s.lineTo(-.242,.322);s.lineTo(-.180,.36);s.closePath();return s;
   }
-  function longSleeveShape(){
-    const s=new THREE.Shape();s.moveTo(-.165,0);s.quadraticCurveTo(0,-.009,.165,0);
-    s.lineTo(.172,.348);s.lineTo(.236,.105);s.lineTo(.299,.126);
-    s.lineTo(.194,.584);s.lineTo(.064,.620);s.lineTo(0,.558);s.lineTo(-.064,.620);
-    s.lineTo(-.194,.584);s.lineTo(-.299,.126);s.lineTo(-.236,.105);s.lineTo(-.172,.348);s.closePath();return s;
-  }
   function shirtUV(geometry){
     const p=geometry.attributes.position,uv=geometry.attributes.uv;
     for(let i=0;i<p.count;i++)uv.setXY(i,(p.getX(i)+.29)/.58,p.getY(i)/.63);
@@ -172,14 +154,14 @@ export function buildChildhoodWardrobe(THREE,site,plan){
   const hangerYaw=50*Math.PI/180;
   function garment(def){return kit.item({roomId:'child-closet',z:-5.19,yaw:hangerYaw,depth:.13,category:'detail',symbol:'clothes',collide:false,eras:[1986],eraBasis:'Child-sized photographed outfits assigned to the later childhood era as an inference.',...def});}
   const rail=kit.item({id:'child-closet-clothes-rail',name:'Child closet clothes rail',roomId:'child-closet',x:4.60,z:-5.35,width:1.88,depth:.31,height:.14,bottom:1.70,category:'detail',symbol:'clothes',collide:false,
-    notes:'Five angled hangers share a rail within the original closet. The rail sits slightly forward to keep the full-size sleeves off the rear wall; dimensions and spacing are practical estimates.'});
+    notes:'Three evenly spaced angled hangers share the existing rail. The rail position and hanging height are retained; exact spacing remains a practical estimate.'});
   rod(rail,'shared horizontal closet clothes rail',[-.93,.055,.150],[.93,.055,.150],.013,metal,16);
   for(const x of [-.90,.90]){
     kit.box(rail,'closet rail wall bracket',.045,.083,.017,x,.047,-.136,metal);
     rod(rail,'closet rail short support arm',[x,.055,-.132],[x,.055,.150],.008,metal);
   }
 
-  const research=garment({id:'child-reser-shirt',name:'Mirrored RESER ringer shirt',x:3.84,width:.59,height:.78,bottom:1.03,photoReference:'IMG_9956.jpeg',lettering:'RESER',letteringMirrored:true,
+  const research=garment({id:'child-reser-shirt',name:'Mirrored RESER ringer shirt',x:4.14,width:.59,height:.78,bottom:1.03,photoReference:'IMG_9956.jpeg',lettering:'RESER',letteringMirrored:true,
     notes:'White cotton shirt with blue-gray collar and sleeve bands. Small rounded heavy RESER glyphs follow the photographed ink shapes, mirrored and about 54% of the torso width.'});
   const ringerShape=shirtShape();
   kit.mesh(research,'soft white child ringer shirt body',shapeGeometry(ringerShape),cloth);
@@ -189,7 +171,7 @@ export function buildChildhoodWardrobe(THREE,site,plan){
   rod(research,'ringer shirt lower sewn hem',[-.167,.012,.020],[.167,.012,.020],.003,cloth,8);
   hanger(research,1.03);
 
-  const polo=garment({id:'child-red-striped-polo',name:'Red striped bicycle polo shirt',x:4.22,width:.58,height:.78,bottom:1.03,photoReference:'IMG_9964(1).jpeg',
+  const polo=garment({id:'child-red-striped-polo',name:'Red striped bicycle polo shirt',x:4.60,width:.58,height:.78,bottom:1.03,photoReference:'IMG_9964(1).jpeg',
     notes:'Bicycle photograph: rust-red, cream, muted slate-blue, cream bands repeat in a 14:5:7:5 width ratio. A compact cream collar, short placket and bound cuffs finish the polo.'});
   kit.mesh(polo,'red cream dark striped polo body',shirtUV(shapeGeometry(shirtShape())),stripedCotton);
   for(const s of [-1,1]){
@@ -204,50 +186,7 @@ export function buildChildhoodWardrobe(THREE,site,plan){
   }
   hanger(polo,1.03);
 
-  const buttonDown=garment({id:'child-blue-shirt-suspenders',name:'Light-blue button-down shirt with dark suspenders',x:4.60,width:.62,height:.78,bottom:1.03,photoReference:'IMG_9962.jpeg and IMG_9963(1).jpeg',
-    notes:'Pale blue long sleeves, pointed collar, small buttons, and dark navy suspenders with metal adjustment slides follow the bedroom photographs. Hanger arrangement is inferred.'});
-  kit.mesh(buttonDown,'pale blue long sleeved button down shirt',shapeGeometry(longSleeveShape(),.034),shirtBlue);
-  kit.box(buttonDown,'blue shirt narrow front button placket',.018,.551,.007,0,.279,.024,shirtBlue);
-  for(const y of [.065,.163,.262,.363,.464,.543]){
-    const button=kit.cylinder(buttonDown,'small pale shirt button',.0036,.0036,.0025,0,y,.030,cream,10);button.rotation.x=Math.PI/2;
-  }
-  for(const s of [-1,1]){
-    const collar=new THREE.Shape();collar.moveTo(s*.005,.555);collar.lineTo(s*.060,.620);collar.lineTo(s*.092,.596);collar.lineTo(s*.056,.509);collar.closePath();
-    kit.mesh(buttonDown,'pale blue folded pointed collar',shapeGeometry(collar,.010),shirtBlue,0,0,.029);
-    rod(buttonDown,'subtle collar edge stitch',[s*.092,.596,.038],[s*.056,.509,.038],.0015,blueSeam,6);
-    rod(buttonDown,'blue long sleeve cuff',[s*.236,.105,.006],[s*.299,.126,.006],.013,shirtBlue,10);
-    tube(buttonDown,'light sleeve fabric fold',[[s*.195,.47,.020],[s*.217,.29,.023],[s*.254,.148,.023]],.0018,blueSeam,14);
-    // Flat straps bend over the shoulder and lie above the shirt front.
-    const strap=kit.box(buttonDown,'dark woven suspender front strap',.029,.575,.007,s*.108,.304,.033,suspenderCloth);strap.rotation.z=s*.028;
-    tube(buttonDown,'suspender over shoulder fold',[[s*.117,.579,.030],[s*.118,.595,.012],[s*.115,.582,-.027]],.014,suspenderCloth,12);
-    kit.box(buttonDown,'suspender lower metal clip',.034,.034,.009,s*.100,.029,.042,brass);
-    const slideY=s<0?.463:.498;
-    for(const dx of [-.016,.016])kit.box(buttonDown,'suspender slide side',.003,.024,.004,s*.112+dx,slideY,.039,brass);
-    for(const dy of [-.012,.012])kit.box(buttonDown,'suspender slide crossbar',.035,.003,.004,s*.112,slideY+dy,.039,brass);
-  }
-  hanger(buttonDown,1.03,.46);
-
-  const tracksuit=garment({id:'child-navy-tracksuit',name:'Navy tracksuit with thin pale piping',x:4.98,width:.64,height:1.40,bottom:.41,photoReference:'IMG_9960.jpeg',
-    notes:'Dark navy jacket and trousers with fine pale lines along the high collar and outside sleeves and legs, as seen beside the TV-room snack table. Concealed seams and exact jacket closure are interpreted.'});
-  const jacket=longSleeveShape();
-  const jacketGeometry=shapeGeometry(jacket,.041);jacketGeometry.translate(0,.59,0);
-  kit.mesh(tracksuit,'navy long sleeved tracksuit jacket',jacketGeometry,tracksuitCloth);
-  kit.box(tracksuit,'navy jacket ribbed lower band',.339,.034,.052,0,.607,.002,tracksuitSeam);
-  kit.box(tracksuit,'tracksuit narrow dark center closure',.009,.544,.006,0,.888,.026,tracksuitSeam);
-  kit.box(tracksuit,'tracksuit small metal zip pull',.006,.018,.005,0,1.096,.033,metal);
-  for(const s of [-1,1]){
-    kit.box(tracksuit,'navy tracksuit trouser leg',.133,.615,.048,s*.074,.312,-.032,tracksuitCloth);
-    kit.box(tracksuit,'navy trouser ribbed ankle cuff',.137,.035,.052,s*.074,.026,-.032,tracksuitSeam);
-    rod(tracksuit,'tracksuit fine pale outer trouser piping',[s*.139,.05,-.002],[s*.139,.609,-.002],.0024,piping,6);
-    rod(tracksuit,'navy tracksuit sleeve cuff',[s*.236,.695,.006],[s*.299,.716,.006],.013,tracksuitSeam,10);
-    tube(tracksuit,'tracksuit fine pale sleeve piping',[[s*.077,1.202,.025],[s*.195,1.177,.025],[s*.239,1.001,.025],[s*.285,.727,.023]],.0026,piping,23);
-    const collar=kit.box(tracksuit,'navy tracksuit short raised collar',.065,.043,.031,s*.032,1.210,.007,tracksuitSeam);collar.rotation.z=-s*.32;
-    rod(tracksuit,'tracksuit pale collar edge',[s*.006,1.211,.025],[s*.065,1.229,.025],.0028,piping,8);
-    tube(tracksuit,'tracksuit subtle lower jacket fold',[[s*.075,.668,.025],[s*.137,.765,.029],[s*.159,.901,.024]],.002,tracksuitSeam,14);
-  }
-  hanger(tracksuit,.41,.46);
-
-  const uniform=garment({id:'child-taekwondo-uniform',name:'White taekwondo uniform with yin-yang patches',x:5.36,width:.64,height:1.40,bottom:.41,photoReference:'Jared’s remembered uniform and patch request',
+  const uniform=garment({id:'child-taekwondo-uniform',name:'White taekwondo uniform with yin-yang patches',x:5.06,width:.64,height:1.40,bottom:.41,photoReference:'Jared’s remembered uniform and patch request',
     notes:'White jacket, trousers and unranked white belt. Neutral black/white yin-yang and red/blue Taegeuk circles recall the requested basic patches without adding a school or rank.'});
   const uniformJacket=new THREE.Shape();uniformJacket.moveTo(-.145,.58);uniformJacket.lineTo(-.145,.98);uniformJacket.lineTo(-.258,.855);uniformJacket.lineTo(-.300,.922);uniformJacket.lineTo(-.195,1.197);uniformJacket.lineTo(-.070,1.235);uniformJacket.lineTo(0,1.150);uniformJacket.lineTo(.070,1.235);uniformJacket.lineTo(.195,1.197);uniformJacket.lineTo(.300,.922);uniformJacket.lineTo(.258,.855);uniformJacket.lineTo(.145,.98);uniformJacket.lineTo(.145,.58);uniformJacket.closePath();
   kit.mesh(uniform,'hanging white taekwondo jacket',shapeGeometry(uniformJacket,.042),cloth);
@@ -269,15 +208,15 @@ export function buildChildhoodWardrobe(THREE,site,plan){
   }
   hanger(uniform,.41,.46);
   const result=kit.finish();
-  result.group.userData.photoReferences=['IMG_9956.jpeg','IMG_9964(1).jpeg','IMG_9962.jpeg','IMG_9963(1).jpeg','IMG_9960.jpeg'];
+  result.group.userData.photoReferences=['IMG_9956.jpeg','IMG_9964(1).jpeg'];
   result.group.userData.lettering={text:'RESER',transform:'mirror horizontal across the entire word and its glyphs',style:'photo-traced rounded heavy vector glyphs',width:reserMark.width,height:30*reserMark.width/wordWidth,torsoWidth:.34};
   result.group.userData.poloStripeRepeat=stripeRepeat;
-  result.group.userData.hangerLayout={count:5,yawDegrees:50,spacing:.38,railY:1.755,garmentCenterZ:-5.19};
+  result.group.userData.hangerLayout={count:3,yawDegrees:50,spacing:.46,railY:1.755,garmentCenterZ:-5.19};
   result.notes=[
-    'The child closet contains the photographed mirrored RESER ringer shirt, red striped bicycle polo, blue button-down shirt with dark suspenders, navy tracksuit with pale piping, and a remembered white taekwondo uniform with basic yin-yang patches.',
+    'The child closet contains only the photographed mirrored RESER ringer shirt, red striped bicycle polo and remembered white taekwondo uniform with basic yin-yang patches, following Jared’s simplified selection.',
     'The clothes are original 3D geometry with procedural cloth and patch textures; the reference portraits are not used as garment artwork.',
-    'Five angled hangers fit inside the existing closet footprint. The original shirt sizes, RESER lettering and polo stripe artwork are preserved. Soft, thin cloth is non-blocking so the doorway and walk point stay accessible.',
-    'The five child-sized outfits and their hangers appear in 1986 only as a later-childhood inference. The shared closet rail remains in both years.'
+    'Three angled hangers sit .46 m apart inside the existing closet footprint. The original shirt sizes, RESER lettering, polo stripe artwork and uniform patches are preserved. Soft, thin cloth is non-blocking so the doorway and walk point stay accessible.',
+    'The three child-sized outfits and their hangers appear in 1986 only as a later-childhood inference. The shared closet rail and the separate unified toy display remain unchanged.'
   ];
   return result;
 }

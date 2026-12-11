@@ -209,6 +209,11 @@ if source.get('sceneMode') in ('room-photo-review','wardrobe-details','closet-to
     detail_data=bpy.data.lights.new('Interior review soft fill','AREA');detail_data.energy=125;detail_data.shape='DISK';detail_data.size=2.4;detail_data.color=(1.0,.97,.91)
     detail_fill=bpy.data.objects.new('Interior review soft fill',detail_data);bpy.context.collection.objects.link(detail_fill)
 views={
+    'front-restored-v24':{'position':(-3.2,2.10,13.6),'target':(0,1.92,-1.5),'lens':27},
+    'front-six-pane-v24':{'position':(5.10,1.90,3.7),'target':(4.78,1.70,-1.48),'lens':35},
+    'red-bicycle-restored-v24':{'position':(-3.4,1.5,18.5),'target':(-.6,.60,15.4),'lens':48},
+    'child-closet-simple-v24':{'position':(4.60,1.85,-2.95),'target':(4.60,1.78,-5.30),'lens':24},
+    'child-comic-door-v24':{'position':(4.25,1.70,-3.71),'target':(5.05,.83,-3.015),'lens':44},
     'tv-room-walking':{'position':(-.12,1.965,-7.75),'target':(-1.45,1.30,-10.55),'vfov':60},
     'tv-room-rug-cabinet':{'position':(-2.9,2.10,-7.98),'target':(-.34,1.00,-9.85),'lens':25},
     'front-room-curtains':{'position':(-3.9,1.965,-6.05),'target':(-3.95,1.58,-1.85),'vfov':60},

@@ -1,6 +1,6 @@
 # Rear courtyard photograph
 
-`IMG_0032.jpeg` shows the rear brick walls, large divided window, glazed kitchen door, screened utility door, low concrete margin, green woven lawn chair, tall leafy garden plant, electrical fittings and roof vents. Jared explicitly identified the left glazed door as the kitchen and the farther-right screen door as the utility entrance. The photo supplies appearance and these room assignments; precise sizes and coordinates remain inferred within the calibrated house.
+`IMG_0032.jpeg` shows the rear brick walls, large divided window, glazed kitchen door, screened utility door, low concrete margin, green woven lawn chair, electrical fittings and roof vents. Jared explicitly identified the left glazed door as the kitchen and the farther-right screen door as the utility entrance. The photo supplies appearance and these room assignments; precise sizes and coordinates remain inferred within the calibrated house.
 
 ## Confirmed entrances
 
@@ -15,11 +15,10 @@ The washer and dryer previously stood directly behind the corrected utility open
 | Detail | Modeled interpretation |
 | --- | --- |
 | Green folding chair | Pale aluminum tubing, crossed folding supports, hinge caps, pale armrests and interwoven narrow green/cream straps, with real gaps. Anchor X 0.70, Z −15.30. |
-| Tall garden plant | Single slender stem, downward-tilted broad leaves, small pale uneven tip cluster and modest bare-soil circle. Anchor X −2.05, Z −15.55. Species is not assigned. |
 | Window curtains | Two pale warm gathered side panels with narrow ties, small rings and a slim rod, placed inside the existing broad window. The middle glazing remains exposed. The fine pattern is not legible enough to claim an exact reproduction. |
 | Concrete margin | A nearly flush 0.86 m strip follows the courtyard wall and west-wing return, joining the two rear door landings. The extent, expansion joints and width are estimates. The strip adds no collision barrier. |
 
-The chair is positioned clear of the existing table, four patio chairs and the 1982 spring horse. Its frame/seat collision follows small solid parts. The plant's leaves are passable; only its slender lower stalk has a small collider. No extra planting strip crowds the wall.
+The chair is positioned clear of the existing table, four patio chairs and the 1982 spring horse. Its frame/seat collision follows small solid parts. No extra planting strip crowds the wall. At Jared's request, the tall plant previously modeled near the patio was removed in v24, including its soil circle, stalk collider and dedicated leaf and tip materials. The green folding chair and both rear planters remain in place.
 
 ## Roof and utility fittings
 
