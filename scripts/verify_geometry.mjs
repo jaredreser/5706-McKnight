@@ -167,8 +167,10 @@ check('young oak is two feet taller and fuller period shrubs preserve the porch 
   assert.ok(!names.some(n=>/palm|cycad|mature.?tree/i.test(n)),'Unexpected modern planting');
   const shrubs=grounds.group.getObjectByName('low-period-shrubs');assert.ok(shrubs,'Missing low shrubs');
   const shrubBounds=vertexBounds(shrubs);
-  assert.ok(shrubBounds.max.y>site.yardHeight+.72,'Front shrubs still have their old tiny dimensions');
-  assert.ok(shrubBounds.max.y<=site.yardHeight+1.02,'Shrubs should remain below the historical window view');
+  // IMG_0031/0033 show taller spreading tips across the lower window area,
+  // while the upper glazing and porch posts remain visible.
+  assert.ok(shrubBounds.max.y>site.yardHeight+1.10,'Front hedge still sits wholly below the photographed lower-window height');
+  assert.ok(shrubBounds.max.y<=site.yardHeight+1.28,'Front hedge should leave the upper window view clear');
 });
 
 check('both raised garage doors admit a walking route to the remembered belongings',()=>{

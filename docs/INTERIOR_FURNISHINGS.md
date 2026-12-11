@@ -26,7 +26,7 @@ The drawing does not provide furniture measurements, reliable cabinet dimensions
 | Master bedroom | Bed with pillows, cover, and wooden headboard. | 1 |
 | Hall bath | White tiled tub and shower with the photographed ceramic soap holder, orange bath cup and turquoise pouring cup, toilet, and sink vanity. | 6 |
 
-The furnished model includes the master and child beds, family-room couch and two armchairs, console television, small rectangular table, living corner chair, office computer and printer, keyboard, answering machine and comics. The TV and computer can be switched on and off with Space or the touch Interact button. The TV starts on and loops through all 34 unique supplied pictures at five seconds each. Space pauses the sequence by switching the TV off and resumes it when switched back on. The computer starts off with its generic green text display. Both displays are silent. Backyard objects are documented separately in `docs/BACKYARD_MEMORIES.md`.
+The furnished model includes the master and child beds, family-room couch and two armchairs, console television, small rectangular table, living corner chair, office computer and printer, keyboard, answering machine and comics. The TV and computer can be switched on and off with Space or the touch Interact button. The TV starts on and loops through all 36 unique supplied pictures at five seconds each. Space pauses the sequence by switching the TV off and resumes it when switched back on. The computer starts off with its generic green text display. Both displays are silent. Backyard objects are documented separately in `docs/BACKYARD_MEMORIES.md`.
 
 ## Bedroom photographs
 

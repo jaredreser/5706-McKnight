@@ -1,47 +1,51 @@
-// Original procedural surface textures. No reference photographs are redistributed.
+// Original procedural architectural textures interpreted from family photographs.
 export function makeMaterials(THREE, renderer) {
   const rand = seed => () => { seed = (Math.imul(1664525, seed) + 1013904223) | 0; return (seed >>> 0) / 4294967296; };
   function tex(kind, size=512) {
     const canvas=document.createElement('canvas'); canvas.width=canvas.height=size;
     const c=canvas.getContext('2d'), r=rand(kind.split('').reduce((a,s)=>a+s.charCodeAt(0),37));
     if(kind==='brick') {
-      // Backyard photographs show warm red/orange brick and pale recessed
-      // mortar. One repeat is 0.92 x 0.90 m: four 230 mm modules and twelve
+      // The backyard and new front photographs show muted reddish brick and
+      // pale recessed mortar. The older orange-tan interpretation was too
+      // saturated beside the off-white porch in IMG_0031 and IMG_0033.
+      // One repeat is 0.92 x 0.90 m: four 230 mm modules and twelve
       // 75 mm courses. Even row/column counts keep the running bond seamless.
-      c.fillStyle='#bbaa90';c.fillRect(0,0,size,size);
+      c.fillStyle='#b8aba0';c.fillRect(0,0,size,size);
       const rows=12,cols=4,h=size/rows,w=size/cols,joint=size*.0085;
-      const palette=['#b48263','#ad785b','#b98668','#a97458','#be8b6c','#b78160','#a97c61'];
+      const palette=['#a87365','#9c695e','#ac7769','#a16b5d','#b27d6d','#a97160','#a47568'];
       for(let row=0;row<rows;row++)for(let col=-1;col<cols;col++) {
         const xx=col*w+(row%2)*w/2,yy=row*h;
         c.fillStyle=palette[(row*11+((col+cols)%cols)*5+Math.floor(row/3))%palette.length];
         c.fillRect(xx+joint/2,yy+joint/2,w-joint,h-joint);
         for(let k=0;k<95;k++){
-          c.fillStyle=r()>.5?'rgba(239,206,165,.13)':'rgba(77,43,29,.10)';
+          c.fillStyle=r()>.5?'rgba(225,198,181,.13)':'rgba(78,46,38,.10)';
           c.fillRect(xx+joint/2+r()*(w-joint),yy+joint/2+r()*(h-joint),r()*8+1,r()*2.4+1);
         }
-        c.strokeStyle='rgba(76,48,35,.20)';c.lineWidth=1.5;
+        c.strokeStyle='rgba(77,48,41,.20)';c.lineWidth=1.5;
         c.strokeRect(xx+joint/2,yy+joint/2,w-joint,h-joint);
-        c.fillStyle='rgba(228,210,179,.20)';c.fillRect(xx+joint/2,yy+joint/2,w-joint,1.4);
+        c.fillStyle='rgba(222,206,191,.20)';c.fillRect(xx+joint/2,yy+joint/2,w-joint,1.4);
       }
     } else if(kind==='roof') {
       // Jared remembers a darker brown roof than the first photo-based pass.
       // Preserve the shingle scale and irregular lower edges while reducing
       // the light tan values introduced by sun and the aged prints' warm cast.
-      c.fillStyle='#4d382b';c.fillRect(0,0,size,size);
+      // IMG_0031/0033 also resolve a subdued reddish-brown cast. Preserve the
+      // remembered darker roof without reproducing the aged print's pink cast.
+      c.fillStyle='#4a3430';c.fillRect(0,0,size,size);
       const rows=8,cols=4,h=size/rows,w=size/cols;
-      const palette=['#6d503c','#77583f','#654934','#7c5c42','#6c503b','#73563d','#604731'];
+      const palette=['#6b4c43','#765348','#65473f','#79564a','#694b41','#715044','#60443c'];
       for(let row=0;row<rows;row++)for(let col=-1;col<cols;col++) {
         const x=col*w+(row%2)*w/2,y=row*h;
         c.fillStyle=palette[(row*5+((col+cols)%cols)*3+Math.floor(row/2))%palette.length];c.fillRect(x,y,w,h-2);
         for(let k=0;k<85;k++){
-          c.fillStyle=r()>.45?'rgba(177,145,111,.13)':'rgba(37,26,20,.20)';
+          c.fillStyle=r()>.45?'rgba(170,139,122,.13)':'rgba(37,26,23,.20)';
           const sx=x+r()*w,sy=y+r()*h;
           c.fillRect(sx,sy,.6+r()*1.5,3+r()*20);
         }
         c.fillStyle='rgba(31,23,18,.48)';c.fillRect(x,y+h-4,w,4);
         for(let k=0;k<12;k++)c.fillRect(x+r()*w,y+h-5-r()*4,5+r()*14,5);
         c.fillStyle='rgba(40,28,20,.32)';c.fillRect(x,y+h*.48,2.1,h*.52);
-        c.fillStyle='rgba(184,156,119,.16)';c.fillRect(x,y,w,1.4);
+        c.fillStyle='rgba(180,150,132,.16)';c.fillRect(x,y,w,1.4);
       }
     } else if(kind==='siding') {
       // The garage close-up shows broad cream overlapping courses with a
@@ -83,10 +87,10 @@ export function makeMaterials(THREE, renderer) {
   const maps={brick:tex('brick',1024),roof:tex('roof',1024),siding:tex('siding'),grass:tex('grass',1024),concrete:tex('concrete'),road:tex('road'),wood:tex('wood'),soil:tex('soil'),bark:tex('bark')};
   const mat=(map,roughness=1,bump=0)=>new THREE.MeshStandardMaterial({map,roughness,metalness:0,bumpMap:bump?map:null,bumpScale:bump});
   return {
-    brick:mat(maps.brick,.94,.014),roof:mat(maps.roof,.95,.012),siding:mat(maps.siding,.85,.008),
+    brick:mat(maps.brick,.94,.008),roof:mat(maps.roof,.95,.012),siding:mat(maps.siding,.85,.008),
     grass:mat(maps.grass,.99,.017),concrete:mat(maps.concrete,.96,.006),asphalt:mat(maps.road,.98,.008),
     wood:mat(maps.wood,.94,.012),soil:mat(maps.soil,1,.02),bark:mat(maps.bark,1,.014),
-    trim:new THREE.MeshStandardMaterial({color:0xe9e1cd,roughness:.66}),
+    trim:new THREE.MeshStandardMaterial({color:0xeee9db,roughness:.70}),
     glass:new THREE.MeshPhysicalMaterial({color:0x66828b,roughness:.19,metalness:.24,clearcoat:.8,clearcoatRoughness:.1}),
     dark:new THREE.MeshStandardMaterial({color:0x293a36,roughness:.83}),
     metal:new THREE.MeshStandardMaterial({color:0x6c6653,roughness:.46,metalness:.65}),

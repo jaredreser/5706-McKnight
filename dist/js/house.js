@@ -16,9 +16,9 @@ export function buildHouse(THREE, site, mats) {
   let garageInfo=null;
   const fallback = (color, roughness = 0.85) => new THREE.MeshStandardMaterial({color, roughness});
   const m = {
-    roof: mats.roof || fallback(0x70523b),
-    brick: mats.brick || fallback(0xb38162),
-    trim: mats.trim || fallback(0xe9e1cd),
+    roof: mats.roof || fallback(0x6e4e43),
+    brick: mats.brick || fallback(0xa87365),
+    trim: mats.trim || fallback(0xeee9db),
     siding: mats.siding || mats.trim || fallback(0xe2dac4),
     glass: mats.glass || new THREE.MeshStandardMaterial({color:0x637876, roughness:0.22, metalness:0.25}),
     dark: mats.dark || fallback(0x263232),
@@ -30,6 +30,14 @@ export function buildHouse(THREE, site, mats) {
   const warmMetal = new THREE.MeshStandardMaterial({color:0x776b4b, roughness:0.5, metalness:0.65});
   const doorPanel = m.trim.clone();
   doorPanel.color.multiplyScalar(0.94);
+  const porchPaint=new THREE.MeshStandardMaterial({color:0xeee9dc,roughness:.78});
+  porchPaint.name='Historical front porch plain cream-white paint';
+  const gablePaint=new THREE.MeshStandardMaterial({color:0xe9e5d9,roughness:.88});
+  gablePaint.name='Historical pale plain main-gable finish';
+  const entryPaint=new THREE.MeshStandardMaterial({color:0xf1eee5,roughness:.60});
+  entryPaint.name='Historical front entrance soft white paint';
+  const entryGlass=new THREE.MeshStandardMaterial({color:0x282b29,roughness:.34});
+  entryGlass.name='Historical front door four dark upper lights';
   const foundation = m.concrete.clone();
   foundation.color.multiplyScalar(0.84);
   const recess = new THREE.MeshStandardMaterial({color:0x26302e, roughness:0.9});
@@ -316,16 +324,13 @@ export function buildHouse(THREE, site, mats) {
       const x=side<0?x0+0.20:x1-0.20;
       const tri=side<0?[[x,eaveY-0.08,z0+0.20],[x,eaveY-0.08,z1-0.20],[x,ridgeY-0.08,ridgeZ]]:
         [[x,eaveY-0.08,z1-0.20],[x,eaveY-0.08,z0+0.20],[x,ridgeY-0.08,ridgeZ]];
-      face(name+' cream gable',tri,m.siding,work,tri.map(p=>[p[2],p[1]]));
+      // IMG_0033 shows the main west gable as a broad, quiet pale triangle.
+      // The coarse garage lap texture and added lap-edge strips were not
+      // resolved there, so keep its existing shape with a plain painted face.
+      face(name+' cream gable',tri,gablePaint,work,tri.map(p=>[p[2],p[1]]));
       beam(name+' gable rake north',[side<0?x0:x1,eaveY-0.045,z0],[side<0?x0:x1,ridgeY-0.045,ridgeZ],0.13,0.17,m.trim);
       beam(name+' gable rake south',[side<0?x0:x1,ridgeY-0.045,ridgeZ],[side<0?x0:x1,eaveY-0.045,z1],0.13,0.17,m.trim);
       box(name+' gable base',x,eaveY-0.13,(z0+z1)/2,0.10,0.14,z1-z0-0.4,m.trim);
-      // Thin horizontal edges emphasize the photographed clapboard gable.
-      for(let yy=eaveY+0.12;yy<ridgeY-0.10;yy+=0.19){
-        const t=(yy-eaveY)/(ridgeY-eaveY);
-        const a=z0+(ridgeZ-z0)*t+0.19, b=z1-(z1-ridgeZ)*t-0.19;
-        if(b>a) box(name+' gable clapboard edge',x+(side<0?-0.012:0.012),yy,(a+b)/2,0.014,0.012,b-a,m.trim);
-      }
     }
     box(name+' front fascia',(x0+x1)/2,eaveY-0.13,z1-0.01,x1-x0,0.21,0.11,m.trim);
     for (const [a,b] of rearSegments || [[x0,x1]]) {
@@ -469,13 +474,14 @@ export function buildHouse(THREE, site, mats) {
   // The front roof covers a continuous porch, with slim posts and a low slab.
   box('front porch slab',(left+right)/2,porchY-0.07,(front+main.z1-0.20)/2,right-left,0.14,main.z1-front-0.20,m.concrete);
   category='ceiling';
-  box('porch ceiling',(left+right)/2,eave-0.215,(front+main.z1-0.18)/2,right-left,0.065,main.z1-front-0.18,m.siding);
+  box('porch ceiling',(left+right)/2,eave-0.215,(front+main.z1-0.18)/2,right-left,0.065,main.z1-front-0.18,porchPaint);
   category='shell';
+  // The historical frontage has a continuous plain header and slim square
+  // posts, without the generic decorative capitals and plinths used before.
+  box('porch continuous plain head beam',(left+right)/2,eave-.275,main.z1-.24,right-left,.13,.13,porchPaint);
   const postPositions=h.porchPostXs??[left+0.08,left+w*.22,left+w*.43,doorX-0.88,doorX+0.88,right-0.08];
   for(const px of postPositions){
-    box('porch post',px,(porchY+eave-0.22)/2,main.z1-0.24,0.09,eave-0.22-porchY,0.09,m.trim);
-    box('porch post foot',px,porchY+0.055,main.z1-0.24,0.14,0.11,0.14,m.trim);
-    box('porch post capital',px,eave-0.27,main.z1-0.24,0.15,0.095,0.15,m.trim);
+    box('porch post',px,(porchY+eave-0.22)/2,main.z1-0.24,0.09,eave-0.22-porchY,0.09,porchPaint);
     colliders.push({name:'porch post',minX:px-0.08,maxX:px+0.08,minZ:main.z1-0.32,maxZ:main.z1-0.16});
   }
   // Photo-visible low side railing closes only the west edge of the porch.
@@ -492,29 +498,28 @@ export function buildHouse(THREE, site, mats) {
   windowUnit('front east windows',left+w*0.80,windowBottom,front+0.012,w*0.225,windowH,0,3,3,
     {...frontWindowStyle,sectionWeights:[.85,1.45,.85],pictureCenter:true});
 
-  // Off-white paired entrance doors, with four small upper lights and mail slot.
+  // IMG_0031 resolves plain white paired entrance leaves and four dark upper
+  // lights. Keep the existing opening, knobs and mail slot, but remove the
+  // earlier unconfirmed decorative lower-panel mouldings.
   const door=new THREE.Group(); door.name='front entrance'; door.position.set(doorX,porchY,front+0.027); work.add(door);
   const doorLeaves=new THREE.Group();doorLeaves.name='front door leaves';doorLeaves.userData.category='frontDoor';door.add(doorLeaves);
   box('entry shadow reveal',0,dh/2,0.006,dw,dh,0.04,recess,doorLeaves,false);
   for(const side of [-1,1]){
     const cx=side*dw/4;
-    box('cream entrance leaf',cx,dh/2,0.045,dw/2-0.018,dh,0.07,m.trim,doorLeaves);
-    for(const yy of [0.47,1.20]){
-      box('recessed entrance panel',cx,yy,0.085,dw/2-0.17,0.55,0.012,doorPanel,doorLeaves,false);
-      for(const sx of [-1,1]) box('entrance panel stile',cx+sx*(dw/4-0.092),yy,0.098,0.024,0.57,0.018,m.trim,doorLeaves,false);
-    }
+    box('white entrance leaf',cx,dh/2,0.045,dw/2-0.018,dh,0.07,entryPaint,doorLeaves);
     for(const sx of [-1,1]){
       const xx=cx+sx*0.145;
-      box('small upper door glass',xx,1.88,0.089,0.205,0.19,0.012,m.dark,doorLeaves,false);
-      for(const sy of [-1,1]) box('upper door glass rail',xx,1.88+sy*0.107,0.104,0.234,0.024,0.020,m.trim,doorLeaves,false);
+      box('small upper door glass',xx,1.88,0.089,0.205,0.19,0.012,entryGlass,doorLeaves,false);
+      for(const sy of [-1,1]) box('upper door glass rail',xx,1.88+sy*0.107,0.104,0.234,0.024,0.020,entryPaint,doorLeaves,false);
+      for(const edge of [-1,1])box('upper door glass slim side bead',xx+edge*.111,1.88,0.103,.017,.190,.018,entryPaint,doorLeaves,false);
     }
     const knob=addMesh('brass door knob',new THREE.SphereGeometry(0.032,10,7),warmMetal,doorLeaves);
     knob.position.set(side*0.08,1.01,0.145);
     box('brass door backplate',side*0.08,1.01,0.108,0.045,0.15,0.020,warmMetal,doorLeaves);
   }
-  for(const xx of [-dw/2-0.055,dw/2+0.055]) box('door jamb',xx,dh/2,0.10,0.085,dh+0.16,0.13,m.trim,door);
-  box('door head casing',0,dh+0.055,0.10,dw+0.19,0.10,0.13,m.trim,door);
-  box('door central astragal',0,dh/2,0.105,0.027,dh,0.035,m.trim,doorLeaves);
+  for(const xx of [-dw/2-0.055,dw/2+0.055]) box('door jamb',xx,dh/2,0.10,0.085,dh+0.16,0.13,entryPaint,door);
+  box('door head casing',0,dh+0.055,0.10,dw+0.19,0.10,0.13,entryPaint,door);
+  box('door central astragal',0,dh/2,0.105,0.027,dh,0.035,entryPaint,doorLeaves);
   box('door sill',0,0.012,0.12,dw+0.15,0.035,0.25,m.metal,door);
   box('dark letter slot',-dw/4,0.99,0.107,0.26,0.055,0.016,m.dark,doorLeaves,false);
   const frontDoorCollider={name:'closed front entrance',minX:doorX-dw/2,maxX:doorX+dw/2,minZ:front-.20,maxZ:front+.14,minY:porchY,maxY:porchY+dh,enabled:true};
@@ -779,8 +784,9 @@ export function buildHouse(THREE, site, mats) {
   work.traverse(o=>{if(o.isMesh)o.geometry.dispose();});
   group.userData.frontDoor={x:doorX,z:front,y:porchY};
   group.userData.porch={x0:left,x1:right,z0:front,z1:main.z1-0.20,y:porchY};
-  group.userData.referenceNote='Approved footprint and rooms retained. Jared confirmed two north-facing master windows and a white wall at the front-hall sightline. Family photographs guide warm brick, darker brown roof, cream garage lap siding, pale metal window frames, sash tracks, upper divisions above clear lower lights, folded gutters, offset downspouts and a paired eave light. Window dimensions, concealed divisions, some fixture locations and exact colors remain estimates.';
-  group.userData.photoExterior={references:['IMG_9958.jpeg','IMG_9959.jpeg','IMG_9949.jpeg','IMG_9952.jpeg','IMG_9951.jpeg','IMG_9964(1).jpeg','IMG_9949(1).jpeg','IMG_9950.jpeg','IMG_9959(1).jpeg'],brickModule:[.23,.075],garageLapExposure:.25,colors:'photo-informed interpretation, darker brown roof per Jared; aged print color remains uncertain',footprintChanged:false,openingsChanged:true,openingCorrection:'Two master windows face north; the inferred east-facing opening is closed.',latestRefinement:{openingBoundsChanged:false,windowConstruction:'Pale inset sash tracks, separate meeting rails, upper divisions and broad lower lights; courtyard center wider than side units.',roofFittings:'Open folded gutter channels, rectangular offset downspouts, and a separate two-direction lamp under the north eave.'}};
+  group.userData.referenceNote='Approved footprint and rooms retained. Jared confirmed two north-facing master windows and a white wall at the front-hall sightline. Family photographs guide muted reddish brick, dark reddish-brown roof, cream garage lap siding, pale metal window frames, sash tracks, upper divisions above clear lower lights, folded gutters, offset downspouts and a paired eave light. IMG_0031/0033 refine the front with plain slim cream-white posts, a pale gable, continuous plain porch header and white paired doors with four dark upper lights. Window dimensions, hidden details, fixture locations and exact colors remain estimates.';
+  group.userData.photoExterior={references:['IMG_9958.jpeg','IMG_9959.jpeg','IMG_9949.jpeg','IMG_9952.jpeg','IMG_9951.jpeg','IMG_9964(1).jpeg','IMG_9949(1).jpeg','IMG_9950.jpeg','IMG_9959(1).jpeg','IMG_0031.jpeg','IMG_0033.jpeg'],brickModule:[.23,.075],garageLapExposure:.25,colors:'Photo-informed muted reddish brick and darker reddish-brown roof; aged print color remains uncertain',footprintChanged:false,openingsChanged:true,openingCorrection:'Two master windows face north; the inferred east-facing opening is closed.',latestRefinement:{openingBoundsChanged:false,windowConstruction:'Pale inset sash tracks, separate meeting rails, upper divisions and broad lower lights; courtyard center wider than side units.',roofFittings:'Open folded gutter channels, rectangular offset downspouts, and a separate two-direction lamp under the north eave.',frontReferences:['IMG_0031.jpeg','IMG_0033.jpeg'],frontFinish:'Plain cream-white porch posts and header, pale main gable without unconfirmed coarse lap-edge strips, and soft white paired entry leaves with four dark upper lights.',preserved:'Calibrated roof and wall surfaces, porch-post positions, all window/door apertures and collision extents; front-room curtains remain untouched.'}};
+  group.userData.frontPhotoDetails={sourcePhotos:['IMG_0031.jpeg','IMG_0033.jpeg'],door:{x:doorX,z:front,width:dw,height:dh,leaves:2,upperLights:4,decorativeLowerPanels:false},porchPosts:{centers:postPositions,width:.09,decorativeCapitals:false},header:{height:.13,depth:.13},mainGable:'Plain pale painted interpretation; the photos do not resolve a board joint pattern',roofAndWallGeometryChanged:false,windowConstructionChanged:false,collidersChanged:false,eraAssignment:[1982,1986],uncertainty:'Photo colors are affected by age and exposure. Exact paint/roof product, porch connection details and hidden door construction remain estimates.'};
   group.userData.windowDetails=windowDetails;
   group.userData.roofPhotoDetails=roofPhotoDetails;
   group.userData.outerWallThickness=.20;

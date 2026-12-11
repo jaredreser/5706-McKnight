@@ -405,8 +405,8 @@ export function buildBackyardMemories(THREE,site){
     // IMG_9945 shows a board-built tandem swing. Its long shared seat and
     // simple flat upright replace the earlier, unsupported molded animal body.
     const horse=makeItem('backyard-horse-swing','Photographed wooden tandem horse swing',secondSwingX,secondSwingZ,.94,1.18,2.34,{
-      yaw:.55,symbol:'swing',eras:[1986],confirmedPlacement:true,sourcePhotos:['IMG_9945.jpeg'],
-      notes:'IMG_9945 shows two children sharing a brown timber swing: a flat front horse-head/upright board, long plank seat, transverse wooden handle with circular discs, and four silver chains. The earlier rounded body, face, mane, legs and tail are removed. Overall woodwork about 0.92 m wide by 1.15 m long, seat 0.61 m high and upright 1.17 m high are visual estimates. It keeps the existing second-slot position and provisional 1986 assignment; the 1982 toddler seat remains in that slot.'
+      yaw:.55+Math.PI,symbol:'swing',eras:[1986],confirmedPlacement:true,sourcePhotos:['IMG_9945.jpeg'],
+      notes:'IMG_9945 shows two children sharing a brown timber swing: a flat front horse-head/upright board, long plank seat, transverse wooden handle with circular discs, and four silver chains. The earlier rounded body, face, mane, legs and tail are removed. Overall woodwork about 0.92 m wide by 1.15 m long, seat 0.61 m high and upright 1.17 m high are visual estimates. It keeps the existing second-slot position and provisional 1986 assignment, rotated half a turn in place to face the direction Jared confirmed. The 1982 toddler seat keeps its original facing in that slot.'
     });
     // Two adjacent long planks make one simple shared straddle seat. End-grain
     // edges, a broad rear cross seat and low rails follow the visible timberwork.

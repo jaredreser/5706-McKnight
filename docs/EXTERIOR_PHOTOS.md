@@ -1,6 +1,6 @@
 # Exterior refinement from family photographs
 
-Jared supplied six historical photographs for this pass. Five show the backyard; the bicycle photograph shows the street-facing setting. They provide much stronger evidence for the original finishes and small details than the later street views, while the already calibrated aerial footprint remains the geometric reference.
+Jared's historical backyard and street-facing photographs provide evidence for the original finishes and small details. The later additions `IMG_0031.jpeg` and `IMG_0033.jpeg` show the front entrance, porch and west gable more clearly. The already calibrated aerial footprint remains the geometric reference.
 
 ## Building evidence
 
@@ -12,17 +12,29 @@ Jared supplied six historical photographs for this pass. Five show the backyard;
 | `IMG_9952.jpeg` | Broad overlapping cream garage siding, corner trim, and the garage wall beside the hammock and carriage |
 | `IMG_9951.jpeg` | Fine vertical grain in the cream siding and distinct lower lap shadows |
 | `IMG_9964(1).jpeg` | The warm reddish-brown appearance of period roofs in the front setting, together with cream trim; this view was not used to change the house footprint |
+| `IMG_0031.jpeg` | White paired front entrance leaves with four small dark upper lights, slim plain porch posts, cream fascia, muted reddish brick and divided front windows |
+| `IMG_0033.jpeg` | Long low reddish-brown shingle roof, pale west gable, cream rake and eaves, and the relationship between the side brick wall and front porch |
 
 The photographs are aged color prints, with differing light and noticeable warm color casts. The reconstruction follows the relationships between brick, roof, metal, and cream paint without applying the print's yellow cast to the entire scene. Exact paint colors and the original roofing material are not established by these images.
 
 ## Modeled building changes
 
-- The house brick has a warmer red/orange palette, lightly varied faces, pale mortar and small surface marks. The procedural repeat covers 0.92 by 0.90 m, representing four 230 mm brick modules and twelve 75 mm courses. These are practical scale estimates. The courses now use a shared world origin across piers, window heads and lower wall sections.
-- House and garage roofs use dark brown shingles with staggered joints, subtle grain, and darker irregular lower edges. Jared's follow-up correction darkens the earlier tan-brown palette. The estimated exposure is 130 mm. Roof surfaces, valleys, ridges and eave outlines have not moved.
+- The house brick has a muted reddish-brown palette, lightly varied faces, pale warm-gray mortar and small surface marks. The new front photographs refine the earlier orange-tan interpretation, and the surface relief is more restrained. The procedural repeat covers 0.92 by 0.90 m, representing four 230 mm brick modules and twelve 75 mm courses. These are practical scale estimates. The courses use a shared world origin across piers, window heads and lower wall sections.
+- House and garage roofs use dark reddish-brown shingles with staggered joints, subtle grain, and darker irregular lower edges. Jared's follow-up correction darkens the earlier tan-brown palette; `IMG_0031.jpeg` and `IMG_0033.jpeg` guide the subdued red-brown cast. The estimated exposure is 130 mm. Roof surfaces, valleys, ridges and eave outlines have not moved.
 - Garage siding uses broad 250 mm cream courses with fine vertical grain. Small modeled lower edges give the laps a shadow, and corner boards finish the wall ends.
 - Rear windows use thin pale aged-metal frames, recessed sash tracks, overlapping meeting rails, small sash latches, a light lower insect-screen layer, and shallow concrete-colored sills. Jared confirmed that the master bedroom has two separate windows on the north wall facing the backyard. Both have real openings through that same wall, and the previously inferred east-facing opening is closed. The existing master room and closet boundaries remain fixed. Every approved front, side and rear window opening retains its position and dimensions.
 - Cream gutters and soffits follow the rear eaves and garage perimeter. Curved downspout offsets connect to the rear walls, and a small globe fitting sits beside the family-room window. The exact downspout and lamp positions are inferred from the photographed relationships.
 - The two concave courtyard wall joints are finished in warm-white plaster. Previously, the perpendicular wall strips stopped at the outer corner and exposed a 200 mm brick end inside the entrance-hall sightline. The corrected joints meet the existing finished interior wall planes while preserving the exterior brick faces and measured outline.
+
+## Front porch and entrance refinement
+
+The two new front photographs support a simpler painted frontage. The porch ceiling and posts use cream-white paint; a continuous plain header meets the posts under the eave. The six existing post centers and their 90 mm square stems are retained, while the previously inferred decorative capitals and feet are removed. The header's 130 mm height and depth are modeling estimates, not measurements from the photograph.
+
+The main gable keeps its existing triangular surface and rake outlines. Its finish is now pale painted material without the strong garage-style lap strips. `IMG_0033.jpeg` does not resolve individual gable board joints, so a specific siding pattern is not claimed. The cream overlapping siding and its visible lap edges remain on the garage, where the close-up photographs support them.
+
+The front entrance retains its existing **1.38 m by 2.12 m** opening at **X 1.35 m, Z −1.60 m**. The paired leaves are soft white with four small dark upper lights and narrow white glazing beads. The generic raised lower-panel mouldings are removed because the photograph shows a much plainer face. Existing hardware, mail slot, casing, threshold, door operation and collision bounds remain in place. The new photos do not justify changing window openings or sash arrangements; the existing front-room curtains are preserved.
+
+These refinements apply to **both 1982 and 1986**. The exact paint and roofing products, door construction and porch connections are uncertain, and faded prints do not establish precise colors. No roof plane, wall boundary, window aperture or door position changes in this pass. A fresh geometry build matches all **74 house/garage collider records**, all **8 window-unit metadata records**, and the prior front-door, porch, family-window, master-window and utility-door data. Geometry and transforms contain no non-finite values. `house.group.userData.frontPhotoDetails` records the new references, modeled dimensions and uncertainties.
 
 ## Master-window correction
 

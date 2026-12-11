@@ -27,7 +27,7 @@ The distinction comes from Jared's explicit baby-era and little-boy-era request.
 | `backyard-child-picnic-table`, `kitchen-child-water-cup`, `kitchen-child-food-cup` | Visible | Visible | The new photo establishes their appearance but no exact dates. Cups are placed indoors as requested; the child table stays outdoors. |
 | Other furnishings, walls, curtains, rocking chair, low table, closet rail, drawer storage and room artwork | Visible | Visible | No unsupported date assignment is made. |
 
-The television's complete 34-photo slideshow remains the same in both years. It presents the reference collection rather than claiming that each photograph was taken in the selected year.
+The television's complete 36-photo slideshow remains the same in both years. It presents the reference collection rather than claiming that each photograph was taken in the selected year.
 
 ## Crib and support geometry
 

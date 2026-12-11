@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "slideCount": 34,
+  "slideCount": 36,
   "secondsPerSlide": 5,
-  "loopDurationSeconds": 170,
+  "loopDurationSeconds": 180,
   "settings": {
     "format": "image/webp",
     "maxEdge": 960,
@@ -29,9 +29,9 @@
       "reason": "Byte-identical reupload; the original already appears once in the slideshow."
     }
   ],
-  "uniqueSourceHashes": 34,
-  "sourceTotalBytes": 12812947,
-  "outputTotalBytes": 2775938,
+  "uniqueSourceHashes": 36,
+  "sourceTotalBytes": 13847421,
+  "outputTotalBytes": 2980202,
   "slides": [
     {
       "id": "aerial-block",
@@ -610,6 +610,40 @@
       "height": 960,
       "bytes": 48498,
       "outputSha256": "b05ea92b22b83b15bb6be9234eee2459e49438b3f9a2a0979e5117c9a53be62b"
+    },
+    {
+      "id": "historical-front-house",
+      "index": 34,
+      "section": "exterior-aerial",
+      "title": "Historical front porch, shrubs and tall pine trees",
+      "sourceFilename": "IMG_0031.jpeg",
+      "sourceSha256": "1bd1a868eef2efcc6c113e0a8d272d9b3ecacd47cb3d4cd3609f2173340a163f",
+      "sourceBytes": 571577,
+      "sourceWidth": 1536,
+      "sourceHeight": 1152,
+      "filename": "35-historical-front-house.webp",
+      "url": "assets/tv-slideshow/35-historical-front-house.webp",
+      "width": 960,
+      "height": 720,
+      "bytes": 121928,
+      "outputSha256": "8678445d7405d8ce666ffab182cfa1391ec6ccd2aa4c53d589542287472acf3d"
+    },
+    {
+      "id": "historical-front-street",
+      "index": 35,
+      "section": "exterior-aerial",
+      "title": "Historical street view of the house and front lawn",
+      "sourceFilename": "IMG_0033.jpeg",
+      "sourceSha256": "84c64540964993604d67a517c2e5648b1ecbc550937f5fd1fa712c5014d3c5b1",
+      "sourceBytes": 462897,
+      "sourceWidth": 1536,
+      "sourceHeight": 1152,
+      "filename": "36-historical-front-street.webp",
+      "url": "assets/tv-slideshow/36-historical-front-street.webp",
+      "width": 960,
+      "height": 720,
+      "bytes": 82336,
+      "outputSha256": "4d8b969718f0f7e037021c1bc8cbe41f391f2a602f29513d307fb27985e071a4"
     }
   ]
 }

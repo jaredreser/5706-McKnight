@@ -46,5 +46,14 @@ for(const [era,height,crown]of[['1982',.762,.52],['1986',1.3716,.90]]){
   const size=bounds.getSize(new THREE.Vector3());
   assert.ok(Math.abs(size.y-height)<1e-9);assert.ok(Math.abs(Math.max(size.x,size.z)-crown)<1e-9);assert.ok(Math.abs(bounds.min.y-site.yardHeight)<1e-9);assert.equal(grounds.getEra(),era);
 }
-for(const mesh of grounds.group.children.filter(m=>m.userData.keepColor))assert.ok(/lawn|grass|McKnight-Street|Landsdowne-junction|pavement-joints/.test(mesh.name),'Non-road paving was exempted from monochrome');
+for(const mesh of grounds.group.children.filter(m=>m.userData.keepColor)){
+  // The photographed family-owned boundary fence was deliberately exempted
+  // in the earlier backyard-photo update, even where its boards straddle X.
+  if(mesh.name==='photographed-east-fence'){
+    const b=new THREE.Box3().setFromObject(mesh);
+    assert.ok(Math.abs((b.min.x+b.max.x)/2-site.lot.x1)<.15,'Fence exemption moved away from the family boundary');
+    continue;
+  }
+  assert.ok(/lawn|grass|McKnight-Street|Landsdowne-junction|pavement-joints/.test(mesh.name),'Non-road paving was exempted from monochrome');
+}
 console.log(JSON.stringify({passed:true,houses:neighborhood.metadata.houseCount,buildings:neighborhood.metadata.buildings.length,trees:neighborhood.metadata.treeCount,drawMeshes:neighborhood.group.children.length,triangles,colliders:neighborhood.colliders.length,newDrivewayRamps:site.neighborhood.lots.length,eras:['1982','1986']}));

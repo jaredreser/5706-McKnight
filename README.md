@@ -2,7 +2,19 @@
 
 A browser walkthrough reconstructing Jared Reser's childhood home in **1982 and 1986**.
 
-## Latest corrections: room scale, curtains and wooden swing
+## Latest corrections: historical front facade and swing direction
+
+The two additional historical front photographs, `IMG_0031.jpeg` and `IMG_0033.jpeg`, refine the house's muted reddish brick, dark brown roof, pale porch trim and plain west gable. The foundation planting follows the photographs' continuous, layered evergreen hedge with pointed, outward-sweeping foliage. The front approach remains clear, and the calibrated footprint and interior layout are preserved.
+
+The wooden tandem swing is turned **180 degrees in its existing position**, correcting the backward-facing seat. Its modeled timber construction, chains and provisional 1986 assignment remain; the 1982 toddler seat is unchanged.
+
+Three tall, open-crowned pine-style trees replace the eastern neighbor's generic front oak. Their trunks and foliage remain grayscale, while the family's home, hedge, cars and yellow zip-wire handle keep their intended colors. Tree heights, locations and neighboring ownership are photo-based interpretations.
+
+The TV now holds **36 unique photographs**, including both new front views, still showing each for five seconds for a nominal **three-minute loop**.
+
+[Historical front view](dist/previews/front-historical-street.webp) · [Porch and planting](dist/previews/front-historical-porch.webp) · [West gable](dist/previews/front-historical-gable.webp) · [Corrected swing direction](dist/previews/wooden-swing-corrected-facing.webp) · [Exterior photograph notes](docs/EXTERIOR_PHOTOS.md)
+
+## Previous corrections: room scale, curtains and wooden swing
 
 The family vehicles retain their original tan Mustang/Volvo and olive Jeep colors on the street and while driving. The zip-wire triangle and its two handles remain yellow, including the parts over the neighbor boundary. Neighbor houses and the supporting tree stay monochrome.
 
@@ -14,7 +26,7 @@ The TV room's approximately 3.89 × 4.55 m polygon remains fixed. Its sofa and s
 
 [Room-scale diagnosis and measurements](docs/ROOM_SCALE_REVIEW.md) · [Front-room curtains](docs/FRONT_ROOM_CURTAINS.md) · [Updated TV room](dist/previews/tv-room-walking.webp) · [Curtain view](dist/previews/front-room-curtains.webp) · [Wooden swing](dist/previews/wooden-tandem-swing.webp)
 
-All three new photographs also appear on the TV, bringing the collection to **34 unique photos**, five seconds each, with a nominal **2 minute 50 second loop**.
+That update added the front-room, TV-room and tandem-swing photographs. The collection has since expanded with the two historical front-house views described above.
 
 ## Earlier backyard-photo details
 
@@ -73,7 +85,7 @@ The house, detached garage, driveway, yards, curved entrance path, sidewalk, gra
 
 The measured exterior stays fixed. The sketch supplies the room relationships; interior proportions and door widths are provisional. The front living/dining area is open, the family room is separate, and distinct entrance and private halls serve the right-hand bedroom/office/bathroom wing. Furnishings include bathroom fixtures, kitchen and utility equipment, tables, chairs, desks, storage, beds, family seating, a console television and office electronics. Exact fixture arrangements, furniture designs, and finishes remain working interpretations.
 
-The historical planting follows Jared's corrections: the young front oak is 1.3716 m (4.5 ft) tall with a 0.90 m crown in 1986, and 0.762 m (2.5 ft) tall with a 0.52 m crown in 1982. The palm is absent, and the front shrubs have taller, irregular crowns with small leaves and visible branches. Foliage peaks around 0.92 m above the lawn; doorway planting stays lower.
+The historical planting follows Jared's corrections: the young front oak is 1.3716 m (4.5 ft) tall with a 0.90 m crown in 1986, and 0.762 m (2.5 ft) tall with a 0.52 m crown in 1982. The palm is absent, and the front shrubs have taller, irregular crowns with small leaves and visible branches. The historical front-photo refinement brings the taller hedge tips to approximately 1.25 m above the lawn, with lower growth beside the entrance. This is a visual estimate from the window/post relationship.
 
 ### Family vehicles and corrected rear openings
 
@@ -95,7 +107,7 @@ The kitchen follows the drawing's west-side sink and stove, east-side refrigerat
 
 The dining table and chairs, living coffee table and front buffet, child's table and storage, office L-shaped desk and shelves, and family bookcase follow the indicated furniture relationships. Beds occupy the master and child's rooms. The blue family couch faces a wood console television, with one striped armchair near the north wall and the other to the couch's right, clear of the hall entrance. The office includes a beige CRT and desktop CPU, keyboard, dot-matrix printer, and answering machine. A corner chair and comics add smaller details from the drawing. The child's drawer chest retains its earlier 0.72 m shift along its original wall to keep the bed and drawers accessible.
 
-Space or the touch action button switches the TV and computer on and off when nearby. The TV starts on with all 34 unique supplied pictures in a silent, five-second looping slideshow. The computer starts off and retains its generic green text display. Finishes without photographic evidence remain provisional. The models are original Three.js geometry with common metric scale and walking collision bounds.
+Space or the touch action button switches the TV and computer on and off when nearby. The TV starts on with all 36 unique supplied pictures in a silent, five-second looping slideshow. The computer starts off and retains its generic green text display. Finishes without photographic evidence remain provisional. The models are original Three.js geometry with common metric scale and walking collision bounds.
 
 ### Childhood bedroom, closet and bath photographs
 
@@ -165,7 +177,7 @@ Warm oak paneling with vertical grooves and grain covers the television room's i
 
 ### Family-photo television slideshow
 
-The existing television starts on and displays all **34 unique pictures supplied for this house**, one at a time for **five seconds** before looping. The collection includes the new front-room curtains, TV-room rug/cabinet and wooden tandem-swing photographs, following the earlier backyard playset and child-table additions. The two earlier byte-identical reuploads do not repeat. The ordered sequence contains the supplied exterior/aerial views, layout sketches, backyard scenes, bedroom/bath scenes, TV-room photographs, front-room portrait and Mom’s bicycle photograph. A complete normally loaded loop takes **2 minutes 50 seconds**.
+The existing television starts on and displays all **36 unique pictures supplied for this house**, one at a time for **five seconds** before looping. The collection includes both historical front-house views, the front-room curtains, TV-room rug/cabinet and wooden tandem-swing photographs, following the earlier backyard playset and child-table additions. The two earlier byte-identical reuploads do not repeat. The ordered sequence contains the supplied exterior/aerial views, layout sketches, backyard scenes, bedroom/bath scenes, TV-room photographs, front-room portrait and Mom’s bicycle photograph. A complete normally loaded loop takes **three minutes**.
 
 Full-frame photos appear only on the existing curved TV screen. Portrait and landscape images retain their proportions, with black margins that keep their corners inside the rounded tube. The small picture crops already used on the walls, books and fish pillow remain separate materials. There is no separate gallery or slideshow overlay.
 
@@ -263,7 +275,7 @@ node scripts/verify_neighborhood.mjs
 | `dist/js/tv-room-furniture.js` | Photographed blue sofa, striped wooden chairs, small table, fish pillow and room details |
 | `dist/js/tv-room-shell.js` | Family-room oak paneling and original childhood drawings around the existing openings |
 | `dist/js/tv-room-photo-assets.js` | Local loading and dimensions of the four isolated TV-room photo textures |
-| `dist/js/tv-photo-catalog.js` | Ordered catalog of all 34 unique supplied reference photographs |
+| `dist/js/tv-photo-catalog.js` | Ordered catalog of all 36 unique supplied reference photographs |
 | `dist/js/tv-photo-slideshow.js` | Five-second TV playback, full-frame fitting, pause/resume, and bounded image loading |
 | `dist/js/mothers-bicycle.js` | Photo-based 1982 green bicycle and yellow molded child carrier |
 | `dist/assets/tv-slideshow/` | Compact full-frame photo copies and their source/output manifest |
@@ -288,7 +300,7 @@ node scripts/verify_neighborhood.mjs
 | `docs/CHILD_BEDROOM.md` | Bedroom, closet and bath photo evidence, dimensions, source handling and review views |
 | `scripts/` | Geometry checks and reproducible model preview rendering |
 
-The scene geometry and most textures are authored for this reconstruction. Original-pixel photo crops supply the airplane needlepoint, fish pillow and three childhood drawings. At Jared's request, compact full-frame copies of all 34 unique supplied photographs are also included for display on the television only. Their source/output hashes and complete inventory are recorded in `dist/assets/tv-slideshow/manifest.json`. The airplane crop contains no reconstructed portion of the obscured lower panel. Two small printed comic-cover scans are included separately; their image sources, crop rectangles and hashes are recorded in `dist/assets/comics/sources.json`.
+The scene geometry and most textures are authored for this reconstruction. Original-pixel photo crops supply the airplane needlepoint, fish pillow and three childhood drawings. At Jared's request, compact full-frame copies of all 36 unique supplied photographs are also included for display on the television only. Their source/output hashes and complete inventory are recorded in `dist/assets/tv-slideshow/manifest.json`. The airplane crop contains no reconstructed portion of the obscured lower panel. Two small printed comic-cover scans are included separately; their image sources, crop rectangles and hashes are recorded in `dist/assets/comics/sources.json`.
 
 ## Verification
 
@@ -300,7 +312,7 @@ The separate era suite covers stable mesh/material resources, supported crib and
 
 Model renders provide visual checks of the same scene geometry, with exact source and image hashes recorded per view. The available cloud preview environment reports `GL_VENDOR = Disabled` and `GL_RENDERER = Disabled`, so live WebGL rendering and mobile GPU performance remain unverified there. The v14 controls were checked in a native browser at desktop size and in 390 px and 320 px portrait and 667 px landscape frames using the live HTML/CSS over a static scene background. Native year-button clicks updated the year label and selected state. Both furnished room drawings are also available without WebGL. Offline previews approximate interactive lighting and reproduce selective monochrome with a per-material property mask.
 
-The v13 photo player was additionally exercised in Chrome with native image loading and its real canvas texture: consecutive photos loaded in order, the five-second timer advanced, and pause/resume preserved the current photo and remaining time. The dedicated 12-check slideshow suite covers the complete 34-photo loop, slow and failed loads, real portrait/landscape canvas pixels, and the two-image cache limit. A temporary playback-check page was removed before publication.
+The v13 photo player was additionally exercised in Chrome with native image loading and its real canvas texture: consecutive photos loaded in order, the five-second timer advanced, and pause/resume preserved the current photo and remaining time. The dedicated 12-check slideshow suite covers the complete 36-photo loop, slow and failed loads, real portrait/landscape canvas pixels, and the two-image cache limit. A temporary playback-check page was removed before publication.
 
 Regenerate the room drawing with `node scripts/create_floorplan.mjs`. Generate the two furnished drawings with `node scripts/create_furnishing_plan.mjs --year 1986 --diagrams-only` and the same command with `--year 1982`. To render the actual interior offline, run `node scripts/export_preview_scene.mjs --interior --year 1986 --output /tmp/mcknight-interior-preview/scene.json`, then the Blender script with `--views interior,rooms`. Childhood bedroom review uses `--room-photos --year 1982` with the `childhood-1982` view, or the equivalent 1986 pair. Exterior exports use `--year 1986` and views `neighborhood-front,street-west,street-east`. Vehicle close-ups use `--vehicles-only` and views `mustang-detail,mustang-rear,volvo-detail,volvo-rear,jeep-detail,jeep-rear`. These previews use the project's authored mesh data.
 
@@ -333,4 +345,4 @@ blender -b --python scripts/render_previews.py -- --scene /tmp/mcknight-tv-room/
 
 The TV-room export includes the actual house, partitions and interior furnishings, with roofs and ceilings hidden for inspection. Street, vehicle and garden geometry is omitted from this interior review export. The interactive scene retains those elements.
 
-To reproduce the slideshow review, use `--tv-photo-index 23` when exporting the TV room, then render `--views television-slideshow,family-seating`. The zero-based index selects the family-at-the-table photograph and freezes that exact image for the offline render. Each new view records the selected slide and the hashes of all 34 photo assets.
+To reproduce the slideshow review, use `--tv-photo-index 23` when exporting the TV room, then render `--views television-slideshow,family-seating`. The zero-based index selects the family-at-the-table photograph and freezes that exact image for the offline render. Each new view records the selected slide and the hashes of all 36 photo assets.

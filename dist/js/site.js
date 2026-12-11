@@ -124,7 +124,9 @@ export const site = {
     points: [[1.35, -0.75], [1.35, 0.55], [0.95, 2.2], [0.1, 4.2], [0.15, 6.4], [0.8, 8.2], [0.8, 10.31], [0.8, 12.65]],
   },
   sapling: { x: -5.65, z: 4.75, height: 1.3716, crownWidth: 0.90 },
-  shrubs: { height: 0.98, width: 0.98, depth: 0.86 },
+  // The historical front photos show the hedge reaching into the lower window
+  // area. Height is a visual estimate; keep the established bed footprint.
+  shrubs: { height: 1.25, width: 0.98, depth: 0.86 },
   bounds: { x0: -180, x1: 78, z0: -49, z1: 72 },
 };
 

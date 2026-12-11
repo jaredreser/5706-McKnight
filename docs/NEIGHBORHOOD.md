@@ -22,7 +22,9 @@ Every added driveway has a true curb interruption and a sloped apron between the
 
 ## Trees and street details
 
-There are **27 mature deciduous/oak-style trees** in the context. Curved tapered trunks divide into sweeping boughs and forked limbs. Irregular crown clusters and separate small leaf sprays create varied, partly open canopies. Front trees, a few rear trees and farther silhouettes establish the canopy rhythm in both directions.
+There are **29 context trees: 26 mature deciduous/oak-style trees and three tall pine-style evergreens**. Curved tapered oak trunks divide into sweeping boughs and forked limbs. Irregular crown clusters and separate small leaf sprays create varied, partly open canopies. Front trees, a few rear trees and farther silhouettes establish the canopy rhythm in both directions.
+
+The three pines replace the eastern neighbor's formerly generic front oak. `IMG_0031.jpeg` and `IMG_0033.jpeg` show long exposed trunks and sparse, layered needle crowns beside the childhood home's eastern porch end. The reconstruction uses tapered trunks, uneven horizontal boughs, small elongated foliage tufts and fine needle sprays. The approximate positions are **(12.20, 5.20), (14.80, 4.65) and (17.10, 5.75)**, with estimated heights of **12.80, 12.10 and 10.65 m**. The photographs establish the broad tree form and relationship to the house, not surveyed trunk positions or exact species. Placing these trees on the eastern neighboring lot is an interpretation of the visible porch and lot relationship. They remain wholly monochrome, including any overhang; the family's era-specific young oak is unchanged.
 
 Only the narrow trunks block movement. Crowns, roots, limbs, leaves and low foundation hedges do not create large collision volumes. Three slim curved street lamps follow the visible street-light character. A small neutral octagonal junction sign marks the approximate crossing without an invented street label or historical sign claim.
 
@@ -53,6 +55,6 @@ buildNeighborhood(THREE, site, mats = {})
 
 `metadata.buildings` records generic building bounds and types. `metadata.trees` records trunk positions and crown estimates. Metadata also exposes overall bounds, the protected original parcel, the approximate junction and suggested east/west/block-aerial camera positions. No adjoining house receives an invented historical address.
 
-The completed neighborhood uses **12 draw meshes and 174,126 triangles**. Building details, roof faces and curved tree limbs are batched by material. All tree crowns, leaf sprays and foundation hedges use three shared instanced meshes. The **60 collision boxes** cover building bodies, projecting bays, trunks and narrow lamp/sign posts, not grass, road surfaces or broad canopies.
+The completed neighborhood uses **14 draw meshes and 222,976 triangles**. Building details, roof faces and curved tree limbs are batched by material. Tree crowns, leaf sprays, foundation hedges, pine tufts and needle sprays use five shared instanced meshes. The **62 collision boxes** cover building bodies, projecting bays, trunks and narrow lamp/sign posts, not grass, road surfaces or broad canopies.
 
 `node scripts/verify_neighborhood.mjs` checks finite geometry, the original parcel and street width, performance bounds, all 19 driveway ramp heights, both original curb openings, open road samples, protected cable-tree clearance, selective-color tags and exact oak vertex dimensions in both years. The existing parent geometry/navigation suite remains responsible for the full home's room and furnishing routes.

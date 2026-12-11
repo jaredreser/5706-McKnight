@@ -31,6 +31,8 @@ export function buildNeighborhood(THREE,site,mats={}){
   const bark=material('Neighbor gray oak bark',0xffffff,{map:texture('bark'),roughness:1});if(!bark.map)bark.color.setHex(0x707070);
   const leaf=material('Neighbor gray oak leaf clusters',0x8c8c8c,{roughness:1});
   const leafDetail=material('Neighbor airy gray leaf silhouettes',0x969696,{roughness:1,side:THREE.DoubleSide});
+  const pineLeaf=material('Neighbor photographed gray pine foliage',0x858585,{roughness:1});
+  const pineNeedles=material('Neighbor fine gray pine needle sprays',0x999999,{roughness:1,side:THREE.DoubleSide});
   const metal=material('Neighbor gray street furniture',0x9a9a9a,{roughness:.52,metalness:.4});
   const batches=new Map(),matrix=new THREE.Matrix4(),dummy=new THREE.Object3D();
   function addGeometry(geometry,mat,label,transform=null){
@@ -90,6 +92,7 @@ export function buildNeighborhood(THREE,site,mats={}){
     collider(lot.id,'Neighbor projecting bay',x-w/2,x+w/2,Math.min(z,z-f*1.05),Math.max(z,z-f*1.05),Y,Y+2.58,'neighborhood-building');
   }
   const leafTransforms=[],leafColors=[],sprayTransforms=[],sprayColors=[],hedgeTransforms=[],hedgeColors=[];
+  const pineTransforms=[],pineColors=[],needleTransforms=[],needleColors=[];
   function instance(target,colors,x,y,z,sx,sy,sz,tone,rotation=0){dummy.position.set(x,y,z);dummy.rotation.set(random()*.5,rotation,random()*.3);dummy.scale.set(sx,sy,sz);dummy.updateMatrix();target.push(dummy.matrix.clone());colors.push(tone);}
   function hedge(x,z,width,facing){
     for(let i=0;i<Math.ceil(width/.6);i++){
@@ -165,9 +168,43 @@ export function buildNeighborhood(THREE,site,mats={}){
     collider(id,'Mature neighboring oak trunk',x-trunkR-.09,x+trunkR+.09,z-trunkR-.09,z+trunkR+.09,Y,Y+3.5*scale,'neighborhood-tree');
     trees.push({id,x,z,height,crownRadius:radius,trunkRadius:trunkR,estimated:true,kind:'spreading-deciduous-oak'});
   }
+  function historicalPine(id,x,z,height,radius,variation){
+    // IMG_0031/0033 show tall exposed trunks and open, uneven crowns beside
+    // the eastern neighboring house. Placement and height are estimates.
+    const trunkR=.19+variation*.022,leanX=(variation-1)*.17,leanZ=.12-variation*.07;
+    curvedLimb(id+' tall exposed pine trunk',[[x,Y,z],[x+.03,Y+height*.32,z],[x+leanX,Y+height*.72,z+leanZ],[x+leanX*.8,Y+height,z+leanZ*.6]],trunkR,.025,15,9);
+    for(let level=0;level<8;level++){
+      const t=level/7,yy=Y+height*(.38+t*.55),reach=radius*(.40+.60*Math.sin(Math.PI*(t*.86+.05)));
+      for(let side=0;side<3;side++){
+        const angle=level*1.08+side*Math.PI*2/3+variation*.47;
+        const length=reach*(.76+random()*.27),dx=Math.cos(angle),dz=Math.sin(angle),branchY=yy+(random()-.5)*.46;
+        const start=[x+leanX*t,branchY,z+leanZ*t],mid=[x+dx*length*.52,branchY-.18,z+dz*length*.52],end=[x+dx*length,branchY+.28+random()*.22,z+dz*length];
+        curvedLimb(id+' irregular horizontal pine bough',[start,mid,end],.052*(1-t*.65),.010,5,5);
+        for(let twig=0;twig<3;twig++){
+          const spread=(twig-1)*.38,a=angle+spread,cx=x+Math.cos(a)*length*(.64+twig*.13),cy=end[1]+(twig-1)*.17,cz=z+Math.sin(a)*length*(.64+twig*.13);
+          curvedLimb(id+' fine pine twig',[mid,[cx,cy-.12,cz],[cx+dx*.28,cy+.18,cz+dz*.28]],.017,.004,3,4);
+          instance(pineTransforms,pineColors,cx,cy,cz,.24+random()*.13,.12+random()*.10,.21+random()*.14,.78+random()*.20,a);
+          for(let tuft=0;tuft<9;tuft++){
+            const aa=a+tuft*2.39996,rr=.20+random()*.34;
+            instance(needleTransforms,needleColors,cx+Math.cos(aa)*rr,cy+(random()-.4)*.30,cz+Math.sin(aa)*rr,.32,.28,.32,.82+random()*.16,aa);
+          }
+        }
+      }
+    }
+    for(let tuft=0;tuft<6;tuft++){
+      const a=tuft*2.39996,rr=.14+tuft*.04;
+      instance(pineTransforms,pineColors,x+leanX*.8+Math.cos(a)*rr,Y+height-.40+Math.sin(a)*.10,z+leanZ*.6+Math.sin(a)*rr,.39,.36,.36,.84+random()*.12,a);
+    }
+    collider(id,'Tall neighboring pine trunk',x-trunkR-.08,x+trunkR+.08,z-trunkR-.08,z+trunkR+.08,Y,Y+4.0,'neighborhood-tree');
+    trees.push({id,x,z,height,crownRadius:radius,trunkRadius:trunkR,kind:'open-crown-pine',estimated:true,references:['IMG_0031.jpeg','IMG_0033.jpeg'],ownership:'Eastern neighbor, inferred from the visible front-porch boundary; all tree parts remain monochrome.'});
+  }
   for(const [i,lot]of config.lots.entries()){
     const treeX=lot.houseX+(lot.variant%2?-3.5:2.9),treeZ=lot.side==='north'?5.2+(i%3)*.45:27.6-(i%3)*.4;
-    oak(lot.id+'-front-oak',treeX,treeZ,i<8?1.02:.94,Math.abs(treeX)>100);
+    if(lot.id==='north-east-corner'){
+      historicalPine('east-neighbor-front-pine-1',12.20,5.20,12.80,2.60,0);
+      historicalPine('east-neighbor-front-pine-2',14.80,4.65,12.10,2.85,1);
+      historicalPine('east-neighbor-front-pine-3',17.10,5.75,10.65,2.65,2);
+    }else oak(lot.id+'-front-oak',treeX,treeZ,i<8?1.02:.94,Math.abs(treeX)>100);
     if(i%4===0&&lot.side==='north')oak(lot.id+'-back-oak',lot.houseX+3.8,-17.2,.90,true);
   }
   for(const [i,p]of [[-176,5],[-180,29],[30,-40],[49,-36],[29,68],[50,72]].entries())oak('distant-context-oak-'+i,p[0],p[1],.85,true);
@@ -203,9 +240,17 @@ export function buildNeighborhood(THREE,site,mats={}){
   instances('Batched mature gray oak crowns',clusterGeometry,leaf,leafTransforms,leafColors);
   instances('Batched airy gray leaf sprays',sprayGeometry,leafDetail,sprayTransforms,sprayColors);
   instances('Batched low gray foundation hedges',clusterGeometry,leaf,hedgeTransforms,hedgeColors);
+  instances('Batched photographed gray pine tufts',clusterGeometry,pineLeaf,pineTransforms,pineColors);
+  const needlePositions=[];
+  for(let needle=0;needle<14;needle++){
+      const a=needle*2.39996,r=.48+(needle%4)*.10,up=(needle%5-2)*.12,c=Math.cos(a),s=Math.sin(a),w=.025;
+    needlePositions.push(-s*w,0,c*w,c*r,up+.16,s*r,s*w,0,-c*w);
+  }
+  const needleGeometry=new THREE.BufferGeometry();needleGeometry.setAttribute('position',new THREE.Float32BufferAttribute(needlePositions,3));needleGeometry.computeVertexNormals();needleGeometry.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(needlePositions.length/3*2),2));
+  instances('Batched photographed gray pine needles',needleGeometry,pineNeedles,needleTransforms,needleColors);
   group.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(group);
   const metadata={status:config.status,buildings,trees,houseCount:config.lots.length,treeCount:trees.length,
-    references:['IMG_9923.webp','IMG_9924.webp','IMG_9925.webp','IMG_9926.webp','IMG_9927.webp','IMG_9928.webp','IMG_9929.webp'],
+    references:['IMG_9923.webp','IMG_9924.webp','IMG_9925.webp','IMG_9926.webp','IMG_9927.webp','IMG_9928.webp','IMG_9929.webp','IMG_0031.jpeg','IMG_0033.jpeg'],
     bounds:{min:bounds.min.toArray(),max:bounds.max.toArray()},junction:config.junction,
     protectedParcel:{...site.lot},protectedNeighborTree:{x:site.lot.x1+1.31,z:-25.35},
     streetViews:{west:{position:[0,1.95,9.0],target:[-80,2.8,15.5]},east:{position:[0,1.95,9.0],target:[39,2.5,16.5]},blockAerial:{position:[-48,100,115],target:[-48,0,14]}},
