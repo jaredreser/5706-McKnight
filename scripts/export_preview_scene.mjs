@@ -22,6 +22,8 @@ import {tvRoomArtwork} from '../dist/js/tv-room-photo-assets.js';
 import {createTVPhotoSlideshow} from '../dist/js/tv-photo-slideshow.js';
 import {tvPhotoSlides} from '../dist/js/tv-photo-catalog.js';
 import {buildChildhoodWardrobe} from '../dist/js/childhood-wardrobe.js';
+import {createClosetToyAssets,toyPhotoCatalog} from '../dist/js/closet-toy-assets.js';
+import {buildClosetToyShelf} from '../dist/js/closet-toy-shelf.js';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const arg=(flag,fallback)=>{const i=process.argv.indexOf(flag);return i<0?fallback:process.argv[i+1];};
@@ -36,6 +38,7 @@ const tvRoomView=process.argv.includes('--tv-room');
 const propertyDetails=process.argv.includes('--property-details');
 const tvPhotoIndex=Number(arg('--tv-photo-index','0'));
 const wardrobeOnly=process.argv.includes('--wardrobe-only');
+const closetToysOnly=process.argv.includes('--closet-toys-only');
 const includeLabels=process.argv.includes('--labels');
 const texturesDir=path.join(path.dirname(output),'textures');
 await fs.mkdir(texturesDir,{recursive:true});
@@ -71,7 +74,9 @@ for(const art of Object.values(tvRoomArtwork)){
 }
 const tvSlideshow=createTVPhotoSlideshow(THREE,{slides:tvPhotoSlides,initialIndex:tvPhotoIndex,now:()=>0,createCanvas:(w,h)=>canvas.createCanvas(w,h),loadImage:url=>canvas.loadImage(fileURLToPath(url))});
 if(!await tvSlideshow.ready)throw new Error('Could not load the television photograph for preview.');
-const furnishings=buildFurnishings(THREE,site,floorPlan,{...photoAssets,tvSlideshow});
+const closetToyAssets=createClosetToyAssets(THREE,{createCanvas:(w,h)=>canvas.createCanvas(w,h),loadImage:url=>canvas.loadImage(fileURLToPath(url))});
+if(!await closetToyAssets.ready)throw new Error('Could not load the childhood toy photographs for preview.');
+const furnishings=buildFurnishings(THREE,site,floorPlan,{...photoAssets,...closetToyAssets,tvSlideshow});
 tvSlideshow.setPlaying(false,0);
 const backyard=buildBackyardMemories(THREE,site);
 const photoProps=buildPhotoProps(THREE,site);
@@ -85,7 +90,15 @@ if(interiorView){
 // Floating labels help interactive review; clean model renders omit them unless
 // requested. The separate generated floor plan provides annotated dimensions.
 interior.labelsGroup.visible=interiorView&&includeLabels;
-if(wardrobeOnly){
+if(closetToysOnly){
+  // Product review at the real shelf coordinates, without doorway occlusion.
+  // The separate walking view keeps the complete room and real eye height.
+  const display=buildClosetToyShelf(THREE,site,floorPlan,closetToyAssets);
+  display.setEra(year);group.add(display.group);
+  const backing=new THREE.MeshStandardMaterial({color:0xe8e5dc,roughness:.95});
+  const wall=new THREE.Mesh(new THREE.BoxGeometry(3,1.20,.03),backing);
+  wall.position.set(4.6,floorPlan.floorY+2.04,-5.54);wall.receiveShadow=true;group.add(wall);
+}else if(wardrobeOnly){
   // Isolated review of the authored clothes at their actual closet positions.
   // A neutral floor/backing makes details visible without the doorway piers.
   const wardrobe=buildChildhoodWardrobe(THREE,site,floorPlan);wardrobe.setEra(year);group.add(wardrobe.group);
@@ -110,12 +123,12 @@ if(wardrobeOnly){
   // distant generic neighbors are omitted to reduce offline render memory.
   group.add(house.group,grounds.group,interior.group,vehicles.group,furnishings.group,backyard.group,photoProps.group);
 }else group.add(house.group,grounds.group,neighborhood.group,interior.group,vehicles.group,furnishings.group,backyard.group,photoProps.group);
-const propertyColor=vehiclesOnly||wardrobeOnly?null:applyPropertyColor(THREE,group,site.lot,{keepColorObjects:[house.group,interior.group,furnishings.group]});
+const propertyColor=vehiclesOnly||wardrobeOnly||closetToysOnly?null:applyPropertyColor(THREE,group,site.lot,{keepColorObjects:[house.group,interior.group,furnishings.group]});
 group.updateMatrixWorld(true);
 const payload={
   format:'three-mesh-preview-v1',
   description:'Actual scene geometry, transforms, UVs, instance colors and textures, including isolated original-pixel artwork and printed comic covers. Three Y-up converted to Blender Z-up at import.',
-  sceneMode:wardrobeOnly?'wardrobe-details':tvRoomView?'tv-room-photo-review':roomPhotoView?'room-photo-review':vehiclesOnly?'vehicle-details':garageView?'garage-cutaway':interiorView?'interior-cutaway':propertyDetails?'property-details':'exterior',includeLabels,
+  sceneMode:closetToysOnly?'closet-toy-display-details':wardrobeOnly?'wardrobe-details':tvRoomView?'tv-room-photo-review':roomPhotoView?'room-photo-review':vehiclesOnly?'vehicle-details':garageView?'garage-cutaway':interiorView?'interior-cutaway':propertyDetails?'property-details':'exterior',includeLabels,
   year,propertyColor:propertyColor?.getState()||null,neighborhood:neighborhood.metadata,
   calibration,site,floorPlan,furnishings:furnishings.items,backyard:backyard.items,photoProps:photoProps.items,televisionSlideshow:tvSlideshow.getState(),garage:house.garage?.items||[],materials:[],meshes:[],lines:[],sourceHashes:{},
 };
@@ -126,6 +139,7 @@ payload.assetHashes={'assets/bedroom/airplane-needlepoint.webp':createHash('sha2
 for(const [id,art] of Object.entries(comicArtwork))payload.assetHashes[`assets/comics/${path.basename(fileURLToPath(art.url))}`]=createHash('sha256').update(await fs.readFile(fileURLToPath(art.url))).digest('hex');
 for(const art of Object.values(tvRoomArtwork))payload.assetHashes[`assets/tv-room/${art.filename}`]=createHash('sha256').update(await fs.readFile(fileURLToPath(art.url))).digest('hex');
 for(const slide of tvPhotoSlides)payload.assetHashes[`assets/tv-slideshow/${slide.filename}`]=createHash('sha256').update(await fs.readFile(fileURLToPath(slide.url))).digest('hex');
+for(const atlas of toyPhotoCatalog)payload.assetHashes[`assets/closet-toys/${atlas.filename}`]=createHash('sha256').update(await fs.readFile(path.join(root,'dist/assets/closet-toys',atlas.filename))).digest('hex');
 const materialIds=new Map(),textureIds=new Map();
 async function textureInfo(texture) {
   if(!texture)return null;

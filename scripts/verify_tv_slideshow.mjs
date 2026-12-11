@@ -77,9 +77,9 @@ function harness(options={}){
 }
 async function ready(h){assert.equal(await settled(h.controller.ready,'First photo did not settle'),true);await flush();return h.state();}
 
-await check('39 unique full-frame photo entries and duplicate reuploads match their on-disk hashes and provenance',async()=>{
+await check('43 unique full-frame photo entries and duplicate reuploads match their on-disk hashes and provenance',async()=>{
   const manifest=JSON.parse(await fs.readFile(path.join(root,'dist/assets/tv-slideshow/manifest.json'),'utf8'));
-  assert.equal(tvPhotoSlides.length,39);assert.equal(manifest.slides.length,tvPhotoSlides.length);
+  assert.equal(tvPhotoSlides.length,43);assert.equal(manifest.slides.length,tvPhotoSlides.length);
   assert.equal(manifest.slideCount,tvPhotoSlides.length);assert.equal(manifest.secondsPerSlide,5);assert.equal(manifest.loopDurationSeconds,tvPhotoSlides.length*5);
   assert.equal(new Set(tvPhotoSlides.map(slide=>slide.id)).size,tvPhotoSlides.length);
   assert.equal(new Set(tvPhotoSlides.map(slide=>slide.url)).size,tvPhotoSlides.length);
@@ -95,6 +95,10 @@ await check('39 unique full-frame photo entries and duplicate reuploads match th
   assert(tvPhotoSlides.some(slide=>slide.id==='historical-rear-courtyard'&&slide.sourceFilename==='IMG_0032.jpeg'));
   assert(tvPhotoSlides.some(slide=>slide.id==='ceramic-cookie-jar'&&slide.sourceFilename==='IMG_0035.jpeg'));
   assert(tvPhotoSlides.some(slide=>slide.id==='colored-table-bins'&&slide.sourceFilename==='IMG_0036.jpeg'));
+  for(const [id,sourceFilename]of [
+    ['childhood-toy-collection','IMG_0034.jpeg'],['rancor-toy','IMG_0038.jpeg'],
+    ['wicket-toy','IMG_0037.jpeg'],['tie-pilot-toy','IMG_0039.png'],
+  ])assert(tvPhotoSlides.some(slide=>slide.id===id&&slide.sourceFilename===sourceFilename));
   for(const alias of manifest.duplicates){
     const original=manifest.slides.find(slide=>slide.sourceFilename===alias.duplicateOf);
     assert(original);assert.equal(alias.sourceSha256,original.sourceSha256,'An omitted reupload is an exact copy of a displayed photo');

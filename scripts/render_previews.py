@@ -203,7 +203,7 @@ fill=bpy.data.objects.new('Soft sky fill',fill_data);bpy.context.collection.obje
 camera_data=bpy.data.cameras.new('Preview camera');camera=bpy.data.objects.new('Preview camera',camera_data);bpy.context.collection.objects.link(camera);scene.camera=camera
 camera_data.clip_start=0.05;camera_data.clip_end=500;camera_data.lens=40;camera_data.sensor_width=36
 detail_fill=None
-if source.get('sceneMode') in ('room-photo-review','wardrobe-details','tv-room-photo-review','property-details'):
+if source.get('sceneMode') in ('room-photo-review','wardrobe-details','closet-toy-display-details','tv-room-photo-review','property-details'):
     # Soft photographic fill exposes the small interior details. This belongs
     # only to the offline review setup, not to the interactive scene geometry.
     detail_data=bpy.data.lights.new('Interior review soft fill','AREA');detail_data.energy=125;detail_data.shape='DISK';detail_data.size=2.4;detail_data.color=(1.0,.97,.91)
@@ -259,6 +259,8 @@ views={
     'child-headboard':{'position':(6.85,1.95,-4.60),'target':(7.05,1.48,-2.03),'lens':33},
     'child-window-details':{'position':(5.8,1.95,-4.45),'target':(3.45,1.55,-2.00),'lens':27},
     'child-wardrobe':{'position':(4.60,1.55,-2.95),'target':(4.60,1.52,-5.30),'lens':36},
+    'closet-toy-display':{'position':(4.60,2.64,-2.80),'target':(4.60,2.57,-5.18),'lens':38},
+    'closet-toys-walking':{'position':(4.60,1.965,-4.55),'target':(4.60,2.57,-5.168),'lens':16},
     'child-table-comic':{'position':(5.85,1.65,-2.58),'target':(5.19,.83,-2.975),'lens':44},
     'child-racing-set':{'position':(5.70,1.85,-2.10),'target':(5.05,.88,-3.27),'lens':42},
     'child-table-colored-bins':{'position':(4.10,.98,-2.00),'target':(5.05,.68,-3.22),'lens':36},

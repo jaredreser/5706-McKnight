@@ -69,10 +69,14 @@ const sourcePlan=[
   ['historical-rear-courtyard','IMG_0032.jpeg','backyard','Historical rear courtyard, window and green chair'],
   ['ceramic-cookie-jar','IMG_0035.jpeg','object-reference','Reference photograph of the kitchen ceramic cookie jar'],
   ['colored-table-bins','IMG_0036.jpeg','object-reference','Reference photograph of the red, yellow and blue table-support bins'],
+  ['childhood-toy-collection','IMG_0034.jpeg','object-reference','Reference photograph of the remembered franchise toy collection'],
+  ['rancor-toy','IMG_0038.jpeg','object-reference','Reference photograph of the large Star Wars Rancor toy'],
+  ['wicket-toy','IMG_0037.jpeg','object-reference','Reference photograph of Wicket the Ewok toy'],
+  ['tie-pilot-toy','IMG_0039.png','object-reference','Reference photograph of the Imperial TIE Fighter Pilot toy'],
 ];
 
 const duplicateAliases=new Map([['IMG_9949(1).jpeg','IMG_9949.jpeg'],['IMG_9959(1).jpeg','IMG_9959.jpeg']]);
-assert.equal(sourcePlan.length,39,'Expected all 39 unique supplied photographs.');
+assert.equal(sourcePlan.length,43,'Expected all 43 unique supplied photographs.');
 assert.equal(new Set(sourcePlan.map(item=>item[0])).size,sourcePlan.length,'Slide IDs must be unique.');
 assert.equal(new Set(sourcePlan.map(item=>item[1])).size,sourcePlan.length,'Source filenames must appear once.');
 const found=(await fs.readdir(sourceDirectory)).filter(name=>/\.(?:jpe?g|png|webp)$/i.test(name)).sort();

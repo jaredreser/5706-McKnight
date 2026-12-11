@@ -128,3 +128,7 @@ blender -b --python scripts/render_previews.py -- --scene /tmp/mcknight-room-pho
 node scripts/export_preview_scene.mjs --wardrobe-only --output /tmp/mcknight-wardrobe/scene.json
 blender -b --python scripts/render_previews.py -- --scene /tmp/mcknight-wardrobe/scene.json --output dist/previews --views child-wardrobe
 ```
+
+## Closet toy display
+
+The v22 addition puts all 17 unique requested franchise toys on two shallow shelves above the closet clothes. They use fixed original-photo views with preserved proportions, with the large Rancor beside the smaller Wicket and TIE pilot. The full collection belongs to the 1986 memory view; the shelves remain empty in 1982. [Display arrangement, sources and validation](CLOSET_TOYS.md).

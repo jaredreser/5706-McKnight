@@ -7,6 +7,7 @@ import {buildBedroomRacingSet} from './bedroom-racing-set.js';
 import {buildChildhoodCrib} from './childhood-crib.js';
 import {buildChildhoodKeepsakes} from './childhood-keepsakes.js';
 import {buildChildhoodWardrobe} from './childhood-wardrobe.js';
+import {buildClosetToyShelf} from './closet-toy-shelf.js';
 import {buildTVRoomFurniture} from './tv-room-furniture.js';
 import {buildTVRoomShell} from './tv-room-shell.js';
 import {buildFrontRoomCurtains} from './front-room-curtains.js';
@@ -22,7 +23,7 @@ export const furnishingRoomSummaries={
   living:'Coffee table, front-wall buffet, corner armchair, and the photographed taupe patterned curtains and cream sheers at the street-facing window.',
   family:'Blue ribbed sofa with the fish pillow and panda, striped wooden armchairs, a cream and brown angular-patterned rug, oak book cabinet, small table with popcorn and toy figures, childhood drawings, and the TV’s five-second family-photo slideshow.',
   child:'Yellow bed, ribboned bolster, headboard keepsakes and textile, soldier lamps, stuffed animals, playable racing set and The Time Machine on a low wooden table supported by four red/yellow/blue bin stacks, curled rocking chair, red curtains, fan-shaped hanging, and airplane needlepoint.',
-  'child-closet':'Mirrored RESER shirt, striped bicycle polo, light-blue shirt with suspenders, navy tracksuit, taekwondo uniform with yin-yang patches, and comics topped by Off on a Comet.',
+  'child-closet':'Mirrored RESER shirt, striped bicycle polo, light-blue shirt with suspenders, navy tracksuit, taekwondo uniform with yin-yang patches, comics topped by Off on a Comet, and a two-tier display of 17 remembered franchise toys.',
   master:'Bed with pillows, cover, and wooden headboard.',
   office:'L-shaped desk with CRT computer, keyboard, printer, answering machine, chair, and shelves.',
 };
@@ -30,14 +31,14 @@ export const furnishingRoomSummaries={
 export const furnishingEraRoomSummaries={
   1982:{
     child:'Cream and wood baby crib with a flat yellow mattress, soldier lamps on the west shelf, curled rocking chair, low wooden table supported by four red/yellow/blue bin stacks, red curtains, fan-shaped hanging, and airplane needlepoint.',
-    'child-closet':'Closet rail, drawer storage, and a low wooden shelf.',
+    'child-closet':'Closet rail, drawer storage, low wooden shelf, and empty upper display shelves.',
   },
   1986:{child:furnishingRoomSummaries.child,'child-closet':furnishingRoomSummaries['child-closet']},
 };
 
 export function buildFurnishings(THREE,site,plan,assets={}){
   const bedroom=buildChildhoodBedroom(THREE,site,plan,{airplaneAspect:airplaneArtwork.width/airplaneArtwork.height,...assets});
-  const parts=[buildBathrooms(THREE,site,plan),buildKitchenUtility(THREE,site,plan),buildTablesStorage(THREE,site,plan),buildRememberedInterior(THREE,site,plan,{...assets,childTableHeight:bedroom.anchors.table.topY}),bedroom,buildBedroomRacingSet(THREE,site,plan,bedroom.anchors),buildChildhoodCrib(THREE,site,plan,bedroom.anchors),buildChildhoodKeepsakes(THREE,site,plan,bedroom.anchors),buildChildhoodWardrobe(THREE,site,plan),buildTVRoomFurniture(THREE,site,plan,assets),buildTVRoomShell(THREE,site,plan,assets),buildFrontRoomCurtains(THREE,site,plan)];
+  const parts=[buildBathrooms(THREE,site,plan),buildKitchenUtility(THREE,site,plan),buildTablesStorage(THREE,site,plan),buildRememberedInterior(THREE,site,plan,{...assets,childTableHeight:bedroom.anchors.table.topY}),bedroom,buildBedroomRacingSet(THREE,site,plan,bedroom.anchors),buildChildhoodCrib(THREE,site,plan,bedroom.anchors),buildChildhoodKeepsakes(THREE,site,plan,bedroom.anchors),buildChildhoodWardrobe(THREE,site,plan),buildClosetToyShelf(THREE,site,plan,assets),buildTVRoomFurniture(THREE,site,plan,assets),buildTVRoomShell(THREE,site,plan,assets),buildFrontRoomCurtains(THREE,site,plan)];
   const group=new THREE.Group();group.name='Remembered interior furnishings';
   group.add(...parts.map(part=>part.group));
   const items=parts.flatMap(part=>part.items),colliders=parts.flatMap(part=>part.colliders);

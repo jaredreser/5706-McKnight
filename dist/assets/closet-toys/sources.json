@@ -1,0 +1,773 @@
+{
+  "schemaVersion": 1,
+  "uniqueToyCount": 17,
+  "uniquePhotoCount": 16,
+  "originalImageFiles": true,
+  "generatedImagesUsed": false,
+  "imagePixelEdits": false,
+  "preparation": "Original files copied byte for byte. Geometry UV rectangles select each photographed toy, with original backgrounds retained. Runtime canvas textures are proportionally downsampled once to the declared maximum edge.",
+  "rendering": "Fixed two-triangle photographic panels on modeled wooden shelves; not fully three-dimensional toy meshes.",
+  "yearMode": 1986,
+  "exception": "User-requested Pretender Bumblebee is a 1989 release, deliberately grouped with the remembered collection in the 1986 view.",
+  "totalPhotoBytes": 2805168,
+  "photos": [
+    {
+      "id": "rancor",
+      "filename": "rancor.jpeg",
+      "width": 1600,
+      "height": 1600,
+      "maxTextureEdge": 512,
+      "sha256": "b66e726a7e120803c242d720e22bcc83109508dd876ec0e1ea92d761b72dbc2c",
+      "bytes": 266178,
+      "sourceFilename": "IMG_0038.jpeg",
+      "source": {
+        "kind": "user-supplied original photograph",
+        "uploadedName": "IMG_0038.jpeg"
+      },
+      "originalBytesPreserved": true,
+      "backgroundRetained": true
+    },
+    {
+      "id": "wicket",
+      "filename": "wicket.jpeg",
+      "width": 793,
+      "height": 1120,
+      "maxTextureEdge": 512,
+      "sha256": "10e8de39532b019170ad296fb8ebaf1e073170fd702813fdbbc94808b7173572",
+      "bytes": 158331,
+      "sourceFilename": "IMG_0037.jpeg",
+      "source": {
+        "kind": "user-supplied original photograph",
+        "uploadedName": "IMG_0037.jpeg"
+      },
+      "originalBytesPreserved": true,
+      "backgroundRetained": true
+    },
+    {
+      "id": "tie-pilot",
+      "filename": "tie-pilot.png",
+      "width": 500,
+      "height": 500,
+      "maxTextureEdge": 512,
+      "sha256": "4cf4e453ea5a6b553f21e206b3b94df015a1c72b86d0876eafcaa18a7dd06bf2",
+      "bytes": 160777,
+      "sourceFilename": "IMG_0039.png",
+      "source": {
+        "kind": "user-supplied original photograph",
+        "uploadedName": "IMG_0039.png"
+      },
+      "originalBytesPreserved": true,
+      "backgroundRetained": true
+    },
+    {
+      "id": "collection-shelf",
+      "filename": "collection-shelf.jpeg",
+      "width": 1536,
+      "height": 1152,
+      "maxTextureEdge": 1024,
+      "sha256": "bd5554d0598667cacc6dd29d743ee5c989a71d3faa4c23ab02bcd64b519ebe64",
+      "bytes": 374204,
+      "sourceFilename": "IMG_0034.jpeg",
+      "source": {
+        "kind": "user-supplied photograph",
+        "page": null,
+        "image": null
+      },
+      "originalBytesPreserved": true,
+      "backgroundRetained": true
+    },
+    {
+      "id": "buzz-off",
+      "filename": "buzz-off.jpg",
+      "width": 1512,
+      "height": 1683,
+      "maxTextureEdge": 512,
+      "sha256": "265d45b69dde7ab7624a6a2d706448d9d233d551c56138150c6f0faf8651beae",
+      "bytes": 126339,
+      "sourceFilename": "buzzoff-view13.jpg",
+      "source": {
+        "kind": "collector photograph",
+        "page": "https://battleramblog.com/buzz-off-heroic-spy-in-the-sky-1984/",
+        "image": "https://battleramblog.com/wp-content/uploads/2017/01/Buzz-Off-13.jpg"
+      },
+      "originalBytesPreserved": true,
+      "backgroundRetained": true
+    },
+    {
+      "id": "hordak",
+      "filename": "hordak.jpg",
+      "width": 1182,
+      "height": 1491,
+      "maxTextureEdge": 512,
+      "sha256": "50a8bdbbebbb22aeb932cb5a3964b3e7abcad29e461921d56843a9033b863fd3",
+      "bytes": 76066,
+      "sourceFilename": "hordak-vintage-reference.jpg",
+      "source": {
+        "kind": "collector photograph",
+        "page": "https://battleramblog.com/hordak-ruthless-leader-of-the-evil-horde-1985/",
+        "image": "https://battleramblog.com/wp-content/uploads/2017/07/Hordak-13.jpg"
+      },
+      "originalBytesPreserved": true,
+      "backgroundRetained": true
+    },
+    {
+      "id": "he-man",
+      "filename": "he-man.jpg",
+      "width": 1800,
+      "height": 1800,
+      "maxTextureEdge": 512,
+      "sha256": "a01f9c3f03c7de31c3b76ca91d625560fc91a68a1209904a8fef7f6a7790dc10",
+      "bytes": 154380,
+      "sourceFilename": "heman-taiwan-front.jpg",
+      "source": {
+        "kind": "collector photograph",
+        "page": "https://motuvintagevariants.com/products/taiwan-he-man",
+        "image": "https://motuvintagevariants.com/cdn/shop/products/Taiwan-He-Man-Front-1.jpg?v=1631950866&width=1800"
+      },
+      "originalBytesPreserved": true,
+      "backgroundRetained": true
+    },
+    {
+      "id": "battle-armor-skeletor",
+      "filename": "battle-armor-skeletor.jpg",
+      "width": 1800,
+      "height": 1800,
+      "maxTextureEdge": 512,
+      "sha256": "c7ad214d2e2a2d0df0781d4cbc4f2e92d9f250daec99700b69b5ccb1d0858cf9",
+      "bytes": 171741,
+      "sourceFilename": "skeletor-usa-front.jpg",
+      "source": {
+        "kind": "collector photograph",
+        "page": "https://motuvintagevariants.com/products/usa-battle-armor-skeletor",
+        "image": "https://motuvintagevariants.com/cdn/shop/files/USA-Battle-Armor-Skeletor-1.jpg?v=1691374470&width=1800"
+      },
+      "originalBytesPreserved": true,
+      "backgroundRetained": true
+    },
+    {
+      "id": "granite",
+      "filename": "granite.jpg",
+      "width": 2048,
+      "height": 2048,
+      "maxTextureEdge": 512,
+      "sha256": "4cd3717758d3cd5ba7441db33478cbcaaf62ca474ae50b68da4b3eeea1e8cedb",
+      "bytes": 250354,
+      "sourceFilename": "granite-rock-lords-1986-front.jpg",
+      "source": {
+        "page": "https://twistedtoys.co.uk/products/vintage-1986-80s-rock-lords-granite-good-rock-warrior-transforming-action-figure",
+        "image": "https://twistedtoys.co.uk/cdn/shop/products/rocklords_granite_loose_1024x1024%402x.jpg?v=1624454254",
+        "pageRef": "turn889018963image0",
+        "imageRef": "turn889018963image0",
+        "kind": "downloaded original photograph"
+      },
+      "originalBytesPreserved": true,
+      "backgroundRetained": true
+    },
+    {
+      "id": "batman",
+      "filename": "batman.jpg",
+      "width": 1108,
+      "height": 1733,
+      "maxTextureEdge": 512,
+      "sha256": "c68a1e30734547834b7e288319bb0318ff66310688b6466443911d7a7f2e507b",
+      "bytes": 255276,
+      "sourceFilename": "batman-super-powers-1984-front.jpg",
+      "source": {
+        "page": "https://thetoycollectorsguide.com/super-powers-collection-1984/",
+        "image": "https://i0.wp.com/thetoycollectorsguide.com/wp-content/uploads/2025/02/img_4827-1.jpg?resize=1108%2C1733&ssl=1",
+        "pageRef": "turn620701098view0",
+        "imageRef": "turn816074706view0",
+        "kind": "downloaded original photograph"
+      },
+      "originalBytesPreserved": true,
+      "backgroundRetained": true
+    },
+    {
+      "id": "superman",
+      "filename": "superman.jpg",
+      "width": 758,
+      "height": 1570,
+      "maxTextureEdge": 512,
+      "sha256": "284f8bd84878d89a3453fc205bd625a335170a12d55830e35549db9aa5c7b8c3",
+      "bytes": 161252,
+      "sourceFilename": "superman-super-powers-1984-front.jpg",
+      "source": {
+        "page": "https://thetoycollectorsguide.com/super-powers-collection-1984/",
+        "image": "https://i0.wp.com/thetoycollectorsguide.com/wp-content/uploads/2025/02/img_4740-1.jpg?resize=758%2C1570&ssl=1",
+        "pageRef": "turn620701098view0",
+        "imageRef": "turn816074706view3",
+        "kind": "downloaded original photograph"
+      },
+      "originalBytesPreserved": true,
+      "backgroundRetained": true
+    },
+    {
+      "id": "cy-kill",
+      "filename": "cy-kill.jpg",
+      "width": 499,
+      "height": 640,
+      "maxTextureEdge": 512,
+      "sha256": "c04ffc3a5fa1b36b1b750e4f266f68bb69f93dadebcf70918f7a0d81e119d188",
+      "bytes": 62915,
+      "sourceFilename": "cy-kill-original-front.jpg",
+      "source": {
+        "page": "https://www.tfu.info/Gobots/Renegades/Cy-Kill/cy-kill.htm",
+        "image": "https://www.tfu.info/Gobots/Renegades/Cy-Kill/robotmode.jpg",
+        "pageRef": "turn255550444view2",
+        "imageRef": "turn245318781view5",
+        "kind": "downloaded original photograph"
+      },
+      "originalBytesPreserved": true,
+      "backgroundRetained": true
+    },
+    {
+      "id": "recondo",
+      "filename": "recondo.jpg",
+      "width": 904,
+      "height": 2243,
+      "maxTextureEdge": 512,
+      "sha256": "0d59f7764af8ceea398646623cbf5975e096f456c3d8e883557854465c03d274",
+      "bytes": 292436,
+      "sourceFilename": "recondo-vintage-front-reference.jpg",
+      "source": {
+        "kind": "collector photograph",
+        "page": "https://www.3djoes.com/recondo.html",
+        "image": "https://www.3djoes.com/uploads/1/3/3/9/13396852/1984-recondo-v1-a-by-phillip-donnelly_orig.jpg"
+      },
+      "originalBytesPreserved": true,
+      "backgroundRetained": true
+    },
+    {
+      "id": "copperhead",
+      "filename": "copperhead.jpg",
+      "width": 746,
+      "height": 1958,
+      "maxTextureEdge": 512,
+      "sha256": "696c53d70daa48740337740f75c6f47fb5c09c031d2fb5d849388f45a84a76a1",
+      "bytes": 195936,
+      "sourceFilename": "copperhead-vintage-front-reference.jpg",
+      "source": {
+        "kind": "collector photograph",
+        "page": "https://www.3djoes.com/copperhead.html",
+        "image": "https://www.3djoes.com/uploads/1/3/3/9/13396852/1984-copperhead-v1-a-by-phillip-donnelly_orig.jpg"
+      },
+      "originalBytesPreserved": true,
+      "backgroundRetained": true
+    },
+    {
+      "id": "twin-twist",
+      "filename": "twin-twist.jpg",
+      "width": 735,
+      "height": 919,
+      "maxTextureEdge": 512,
+      "sha256": "084fcd154a18a43c63de395737d28cf64f5b2c902f2083fd9246574d666a326c",
+      "bytes": 48812,
+      "sourceFilename": "twin-twist-vanda-museum-front.jpg",
+      "source": {
+        "page": "https://collections.vam.ac.uk/item/O36382/twin-twist-transformer-takara/",
+        "image": "https://framemark.vam.ac.uk/collections/2025PF7530/full/735%2C/0/default.jpg",
+        "pageRef": "turn813171428image2",
+        "imageRef": "turn813171428image2",
+        "kind": "downloaded original photograph"
+      },
+      "originalBytesPreserved": true,
+      "backgroundRetained": true
+    },
+    {
+      "id": "pretender-bumblebee",
+      "filename": "pretender-bumblebee.jpg",
+      "width": 420,
+      "height": 640,
+      "maxTextureEdge": 512,
+      "sha256": "8f2a1417548a7280f22c49259b71149ba1ce13691feb76fad61e2266653c5b40",
+      "bytes": 50171,
+      "sourceFilename": "bumblebee-pretender-1989-bareheaded-shell.jpg",
+      "source": {
+        "page": "https://www.tfu.info/1989/Autobot/Bumblebee/bumblebee.htm",
+        "image": "https://www.tfu.info/1989/Autobot/Bumblebee/shell.jpg",
+        "pageRef": "turn422649833view0",
+        "imageRef": "turn813171428view1",
+        "kind": "downloaded original photograph"
+      },
+      "originalBytesPreserved": true,
+      "backgroundRetained": true
+    }
+  ],
+  "figures": [
+    {
+      "id": "rancor",
+      "label": "Rancor",
+      "width": 1600,
+      "height": 1600,
+      "bounds": [
+        196,
+        44,
+        1352,
+        1458
+      ],
+      "sha256": "b66e726a7e120803c242d720e22bcc83109508dd876ec0e1ea92d761b72dbc2c",
+      "bytes": 266178,
+      "releaseYear": null,
+      "source": {
+        "kind": "user-supplied original photograph",
+        "uploadedName": "IMG_0038.jpeg"
+      },
+      "notes": [
+        "Complete raised hand, lowered hand, feet and tail; white source backdrop remains."
+      ],
+      "photoId": "rancor",
+      "filename": "rancor.jpeg",
+      "originalBytesPreserved": true
+    },
+    {
+      "id": "wicket",
+      "label": "Wicket the Ewok",
+      "width": 793,
+      "height": 1120,
+      "bounds": [
+        61,
+        0,
+        661,
+        1084
+      ],
+      "sha256": "10e8de39532b019170ad296fb8ebaf1e073170fd702813fdbbc94808b7173572",
+      "bytes": 158331,
+      "releaseYear": null,
+      "source": {
+        "kind": "user-supplied original photograph",
+        "uploadedName": "IMG_0037.jpeg"
+      },
+      "notes": [
+        "Full visible toy and staff. Staff tip meets original top edge, so keep top at0. Body is much shorter than the overall staff-bearing rectangle."
+      ],
+      "photoId": "wicket",
+      "filename": "wicket.jpeg",
+      "originalBytesPreserved": true
+    },
+    {
+      "id": "tie-pilot",
+      "label": "Imperial TIE Fighter Pilot",
+      "width": 500,
+      "height": 500,
+      "bounds": [
+        143,
+        22,
+        343,
+        481
+      ],
+      "sha256": "4cf4e453ea5a6b553f21e206b3b94df015a1c72b86d0876eafcaa18a7dd06bf2",
+      "bytes": 160777,
+      "releaseYear": null,
+      "source": {
+        "kind": "user-supplied original photograph",
+        "uploadedName": "IMG_0039.png"
+      },
+      "notes": [
+        "Complete helmet, lowered blaster, hands and feet. Preserve exact supplied dark suit and teal glove/boot colors; original white backdrop remains. No independent vintage-year assertion."
+      ],
+      "photoId": "tie-pilot",
+      "filename": "tie-pilot.png",
+      "originalBytesPreserved": true
+    },
+    {
+      "id": "condor",
+      "label": "M.A.S.K. Condor with Brad Turner",
+      "width": 1536,
+      "height": 1152,
+      "bounds": [
+        16,
+        624,
+        449,
+        899
+      ],
+      "sha256": "bd5554d0598667cacc6dd29d743ee5c989a71d3faa4c23ab02bcd64b519ebe64",
+      "bytes": 374204,
+      "releaseYear": 1985,
+      "source": {
+        "kind": "user-supplied photograph",
+        "page": null,
+        "image": null
+      },
+      "notes": [
+        "Uses Jared's original supplied photograph with the rider and motorcycle together.",
+        "The toy is displayed in its partly transformed/helicopter configuration, including the rear extension, rotor assembly and skids, rather than a closed road-bike-only silhouette.",
+        "This view preserves the yellow rider/mask and green vehicle without image compositing.",
+        "The original off-white shelf and warm gray wall; existing toy/shelf shadows remain.",
+        "Parts of Buzz-Off's brown legs/arm and yellow wing are visible behind the motorcycle within the rectangular window.",
+        "Very small neighboring-object fragments may remain near the right edge because the shelf toys overlap."
+      ],
+      "photoId": "collection-shelf",
+      "filename": "collection-shelf.jpeg",
+      "originalBytesPreserved": true
+    },
+    {
+      "id": "buzz-off",
+      "label": "Buzz-Off",
+      "width": 1512,
+      "height": 1683,
+      "bounds": [
+        38,
+        95,
+        1388,
+        1633
+      ],
+      "sha256": "265d45b69dde7ab7624a6a2d706448d9d233d551c56138150c6f0faf8651beae",
+      "bytes": 126339,
+      "releaseYear": 1984,
+      "source": {
+        "kind": "collector photograph",
+        "page": "https://battleramblog.com/buzz-off-heroic-spy-in-the-sky-1984/",
+        "image": "https://battleramblog.com/wp-content/uploads/2017/01/Buzz-Off-13.jpg"
+      },
+      "notes": [
+        "Full frontal original toy, including transparent yellow wings, both feet and held axe.",
+        "This standalone photo includes the removable helmet above the eyes. Jared's shelf photo shows the figure without that extra helmet.",
+        "The user shelf view was not selected because Granite and Condor obscure the lower/right body.",
+        "Pale gray-white studio background with an original contact shadow."
+      ],
+      "photoId": "buzz-off",
+      "filename": "buzz-off.jpg",
+      "originalBytesPreserved": true
+    },
+    {
+      "id": "hordak",
+      "label": "Hordak",
+      "width": 1182,
+      "height": 1491,
+      "bounds": [
+        20,
+        166,
+        1100,
+        1456
+      ],
+      "sha256": "50a8bdbbebbb22aeb932cb5a3964b3e7abcad29e461921d56843a9033b863fd3",
+      "bytes": 76066,
+      "releaseYear": 1985,
+      "source": {
+        "kind": "collector photograph",
+        "page": "https://battleramblog.com/hordak-ruthless-leader-of-the-evil-horde-1985/",
+        "image": "https://battleramblog.com/wp-content/uploads/2017/07/Hordak-13.jpg"
+      },
+      "notes": [
+        "Complete original gray/black/red toy with cape and crossbow.",
+        "The user shelf view was not selected because Granite and Twin Twist hide most of Hordak's lower body.",
+        "Pale gray-white studio background with an original contact shadow."
+      ],
+      "photoId": "hordak",
+      "filename": "hordak.jpg",
+      "originalBytesPreserved": true
+    },
+    {
+      "id": "he-man",
+      "label": "He-Man",
+      "width": 1800,
+      "height": 1800,
+      "bounds": [
+        360,
+        84,
+        1532,
+        1645
+      ],
+      "sha256": "a01f9c3f03c7de31c3b76ca91d625560fc91a68a1209904a8fef7f6a7790dc10",
+      "bytes": 154380,
+      "releaseYear": 1982,
+      "source": {
+        "kind": "collector photograph",
+        "page": "https://motuvintagevariants.com/products/taiwan-he-man",
+        "image": "https://motuvintagevariants.com/cdn/shop/products/Taiwan-He-Man-Front-1.jpg?v=1631950866&width=1800"
+      },
+      "notes": [
+        "Complete vintage figure and all accessories fit in the rectangle.",
+        "Source identifies an early Taiwan test-market 8-back variant. Exact country/production variant owned by Jared is not established.",
+        "Selected instead of the previously downloaded He-Man in a cluttered staged scene.",
+        "Pale neutral gray studio background and a light original contact shadow."
+      ],
+      "photoId": "he-man",
+      "filename": "he-man.jpg",
+      "originalBytesPreserved": true
+    },
+    {
+      "id": "battle-armor-skeletor",
+      "label": "Battle Armor Skeletor",
+      "width": 1800,
+      "height": 1800,
+      "bounds": [
+        130,
+        215,
+        1436,
+        1650
+      ],
+      "sha256": "c7ad214d2e2a2d0df0781d4cbc4f2e92d9f250daec99700b69b5ccb1d0858cf9",
+      "bytes": 171741,
+      "releaseYear": 1984,
+      "source": {
+        "kind": "collector photograph",
+        "page": "https://motuvintagevariants.com/products/usa-battle-armor-skeletor",
+        "image": "https://motuvintagevariants.com/cdn/shop/files/USA-Battle-Armor-Skeletor-1.jpg?v=1691374470&width=1800"
+      },
+      "notes": [
+        "One unmodified photograph shows the entire original toy and actual damaged chest together. No compositing or chest replacement is necessary.",
+        "Source identifies a USA/French-style-torso production variant. Exact owned production variant is unverified.",
+        "Pale neutral gray studio background and a light original contact shadow."
+      ],
+      "photoId": "battle-armor-skeletor",
+      "filename": "battle-armor-skeletor.jpg",
+      "originalBytesPreserved": true
+    },
+    {
+      "id": "granite",
+      "label": "Rock Lords Granite",
+      "width": 2048,
+      "height": 2048,
+      "bounds": [
+        240,
+        110,
+        1765,
+        1896
+      ],
+      "sha256": "4cd3717758d3cd5ba7441db33478cbcaaf62ca474ae50b68da4b3eeea1e8cedb",
+      "bytes": 250354,
+      "releaseYear": 1986,
+      "source": {
+        "page": "https://twistedtoys.co.uk/products/vintage-1986-80s-rock-lords-granite-good-rock-warrior-transforming-action-figure",
+        "image": "https://twistedtoys.co.uk/cdn/shop/products/rocklords_granite_loose_1024x1024%402x.jpg?v=1624454254",
+        "pageRef": "turn889018963image0",
+        "imageRef": "turn889018963image0",
+        "kind": "downloaded original photograph"
+      },
+      "notes": [
+        "Complete gray/blue figure with full feet, clean pale background. This separate photo has no red accessory; user IMG_0034 shows the red accessory for optional geometry/reference."
+      ],
+      "photoId": "granite",
+      "filename": "granite.jpg",
+      "originalBytesPreserved": true
+    },
+    {
+      "id": "batman",
+      "label": "Super Powers Batman",
+      "width": 1108,
+      "height": 1733,
+      "bounds": [
+        22,
+        12,
+        1090,
+        1710
+      ],
+      "sha256": "c68a1e30734547834b7e288319bb0318ff66310688b6466443911d7a7f2e507b",
+      "bytes": 255276,
+      "releaseYear": 1984,
+      "source": {
+        "page": "https://thetoycollectorsguide.com/super-powers-collection-1984/",
+        "image": "https://i0.wp.com/thetoycollectorsguide.com/wp-content/uploads/2025/02/img_4827-1.jpg?resize=1108%2C1733&ssl=1",
+        "pageRef": "turn620701098view0",
+        "imageRef": "turn816074706view0",
+        "kind": "downloaded original photograph"
+      },
+      "notes": [
+        "Full body, cape tips and feet; white source backdrop remains."
+      ],
+      "photoId": "batman",
+      "filename": "batman.jpg",
+      "originalBytesPreserved": true
+    },
+    {
+      "id": "superman",
+      "label": "Super Powers Superman",
+      "width": 758,
+      "height": 1570,
+      "bounds": [
+        24,
+        15,
+        741,
+        1554
+      ],
+      "sha256": "284f8bd84878d89a3453fc205bd625a335170a12d55830e35549db9aa5c7b8c3",
+      "bytes": 161252,
+      "releaseYear": 1984,
+      "source": {
+        "page": "https://thetoycollectorsguide.com/super-powers-collection-1984/",
+        "image": "https://i0.wp.com/thetoycollectorsguide.com/wp-content/uploads/2025/02/img_4740-1.jpg?resize=758%2C1570&ssl=1",
+        "pageRef": "turn620701098view0",
+        "imageRef": "turn816074706view3",
+        "kind": "downloaded original photograph"
+      },
+      "notes": [
+        "Full cloth cape, body and feet; white source backdrop remains."
+      ],
+      "photoId": "superman",
+      "filename": "superman.jpg",
+      "originalBytesPreserved": true
+    },
+    {
+      "id": "cy-kill",
+      "label": "GoBots Cy-Kill",
+      "width": 499,
+      "height": 640,
+      "bounds": [
+        0,
+        0,
+        499,
+        640
+      ],
+      "sha256": "c04ffc3a5fa1b36b1b750e4f266f68bb69f93dadebcf70918f7a0d81e119d188",
+      "bytes": 62915,
+      "releaseYear": 1983,
+      "source": {
+        "page": "https://www.tfu.info/Gobots/Renegades/Cy-Kill/cy-kill.htm",
+        "image": "https://www.tfu.info/Gobots/Renegades/Cy-Kill/robotmode.jpg",
+        "pageRef": "turn255550444view2",
+        "imageRef": "turn245318781view5",
+        "kind": "downloaded original photograph"
+      },
+      "notes": [
+        "Original small red/white/blue figure. Source is already tightly framed; retain all pixels to avoid clipping wheels or head."
+      ],
+      "photoId": "cy-kill",
+      "filename": "cy-kill.jpg",
+      "originalBytesPreserved": true
+    },
+    {
+      "id": "serpentor",
+      "label": "G.I. Joe Serpentor and Air Chariot",
+      "width": 1536,
+      "height": 1152,
+      "bounds": [
+        1164,
+        474,
+        1536,
+        877
+      ],
+      "sha256": "bd5554d0598667cacc6dd29d743ee5c989a71d3faa4c23ab02bcd64b519ebe64",
+      "bytes": 374204,
+      "releaseYear": 1986,
+      "source": {
+        "kind": "user-supplied photograph",
+        "page": null,
+        "image": null
+      },
+      "notes": [
+        "Uses Jared's original supplied photograph so Serpentor and his chariot are one genuine paired view.",
+        "The rectangle contains all of the paired item visible in the source. No other source is composited.",
+        "The original off-white shelf and warm gray wall; existing toy/shelf shadows remain.",
+        "Serpentor's lower body is naturally hidden behind the chariot hood, as photographed.",
+        "The far-right gold chariot fin extends beyond the original image edge and cannot be recovered by a UV rectangle.",
+        "A small piece of the neighboring blue vehicle may remain at the far-left edge of the rectangle."
+      ],
+      "photoId": "collection-shelf",
+      "filename": "collection-shelf.jpeg",
+      "originalBytesPreserved": true
+    },
+    {
+      "id": "recondo",
+      "label": "G.I. Joe Recondo",
+      "width": 904,
+      "height": 2243,
+      "bounds": [
+        28,
+        20,
+        875,
+        2198
+      ],
+      "sha256": "0d59f7764af8ceea398646623cbf5975e096f456c3d8e883557854465c03d274",
+      "bytes": 292436,
+      "releaseYear": 1984,
+      "source": {
+        "kind": "collector photograph",
+        "page": "https://www.3djoes.com/recondo.html",
+        "image": "https://www.3djoes.com/uploads/1/3/3/9/13396852/1984-recondo-v1-a-by-phillip-donnelly_orig.jpg"
+      },
+      "notes": [
+        "Original 1984 figure, not Tiger Force. No loose hand-held accessories are present.",
+        "Figure photograph credited to Phillip Donnelly by 3DJoes.",
+        "White studio background with faint original foot shadow."
+      ],
+      "photoId": "recondo",
+      "filename": "recondo.jpg",
+      "originalBytesPreserved": true
+    },
+    {
+      "id": "copperhead",
+      "label": "G.I. Joe Copperhead",
+      "width": 746,
+      "height": 1958,
+      "bounds": [
+        20,
+        18,
+        730,
+        1900
+      ],
+      "sha256": "696c53d70daa48740337740f75c6f47fb5c09c031d2fb5d849388f45a84a76a1",
+      "bytes": 195936,
+      "releaseYear": 1984,
+      "source": {
+        "kind": "collector photograph",
+        "page": "https://www.3djoes.com/copperhead.html",
+        "image": "https://www.3djoes.com/uploads/1/3/3/9/13396852/1984-copperhead-v1-a-by-phillip-donnelly_orig.jpg"
+      },
+      "notes": [
+        "Complete original teal/lime figure without the blue vehicle seen in the user shelf image.",
+        "Figure photograph credited to Phillip Donnelly by 3DJoes.",
+        "White studio background with faint original foot shadow."
+      ],
+      "photoId": "copperhead",
+      "filename": "copperhead.jpg",
+      "originalBytesPreserved": true
+    },
+    {
+      "id": "twin-twist",
+      "label": "Transformers Twin Twist",
+      "width": 735,
+      "height": 919,
+      "bounds": [
+        66,
+        150,
+        579,
+        726
+      ],
+      "sha256": "084fcd154a18a43c63de395737d28cf64f5b2c902f2083fd9246574d666a326c",
+      "bytes": 48812,
+      "releaseYear": 1985,
+      "source": {
+        "page": "https://collections.vam.ac.uk/item/O36382/twin-twist-transformer-takara/",
+        "image": "https://framemark.vam.ac.uk/collections/2025PF7530/full/735%2C/0/default.jpg",
+        "pageRef": "turn813171428image2",
+        "imageRef": "turn813171428image2",
+        "kind": "downloaded original photograph"
+      },
+      "notes": [
+        "Museum photo with full figure and silver blaster. Pale gray source backdrop remains. Release year 1985 from TFU; museum search result dates object to 1985–1987."
+      ],
+      "photoId": "twin-twist",
+      "filename": "twin-twist.jpg",
+      "originalBytesPreserved": true
+    },
+    {
+      "id": "pretender-bumblebee",
+      "label": "Pretender Bumblebee",
+      "width": 420,
+      "height": 640,
+      "bounds": [
+        2,
+        0,
+        418,
+        640
+      ],
+      "sha256": "8f2a1417548a7280f22c49259b71149ba1ce13691feb76fad61e2266653c5b40",
+      "bytes": 50171,
+      "releaseYear": 1989,
+      "source": {
+        "page": "https://www.tfu.info/1989/Autobot/Bumblebee/bumblebee.htm",
+        "image": "https://www.tfu.info/1989/Autobot/Bumblebee/shell.jpg",
+        "pageRef": "turn422649833view0",
+        "imageRef": "turn813171428view1",
+        "kind": "downloaded original photograph"
+      },
+      "notes": [
+        "Complete bare-headed human shell, matching the display form in user IMG_0034. Released in 1989, after both scene years; retain by request."
+      ],
+      "photoId": "pretender-bumblebee",
+      "filename": "pretender-bumblebee.jpg",
+      "originalBytesPreserved": true
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "slideCount": 39,
+  "slideCount": 43,
   "secondsPerSlide": 5,
-  "loopDurationSeconds": 195,
+  "loopDurationSeconds": 215,
   "settings": {
     "format": "image/webp",
     "maxEdge": 960,
@@ -29,9 +29,9 @@
       "reason": "Byte-identical reupload; the original already appears once in the slideshow."
     }
   ],
-  "uniqueSourceHashes": 39,
-  "sourceTotalBytes": 15208197,
-  "outputTotalBytes": 3227924,
+  "uniqueSourceHashes": 43,
+  "sourceTotalBytes": 16167687,
+  "outputTotalBytes": 3398398,
   "slides": [
     {
       "id": "aerial-block",
@@ -695,6 +695,74 @@
       "height": 960,
       "bytes": 77218,
       "outputSha256": "bd1e55884d22d549f2b086a42c10cd4d23ae21c4726faef0561ab033425356dd"
+    },
+    {
+      "id": "childhood-toy-collection",
+      "index": 39,
+      "section": "object-reference",
+      "title": "Reference photograph of the remembered franchise toy collection",
+      "sourceFilename": "IMG_0034.jpeg",
+      "sourceSha256": "bd5554d0598667cacc6dd29d743ee5c989a71d3faa4c23ab02bcd64b519ebe64",
+      "sourceBytes": 374204,
+      "sourceWidth": 1536,
+      "sourceHeight": 1152,
+      "filename": "40-childhood-toy-collection.webp",
+      "url": "assets/tv-slideshow/40-childhood-toy-collection.webp",
+      "width": 960,
+      "height": 720,
+      "bytes": 55212,
+      "outputSha256": "cf152892c0acc4c934a3b4ca4c95c339f310d5e71cbd7bae9e3437242977ce76"
+    },
+    {
+      "id": "rancor-toy",
+      "index": 40,
+      "section": "object-reference",
+      "title": "Reference photograph of the large Star Wars Rancor toy",
+      "sourceFilename": "IMG_0038.jpeg",
+      "sourceSha256": "b66e726a7e120803c242d720e22bcc83109508dd876ec0e1ea92d761b72dbc2c",
+      "sourceBytes": 266178,
+      "sourceWidth": 1600,
+      "sourceHeight": 1600,
+      "filename": "41-rancor-toy.webp",
+      "url": "assets/tv-slideshow/41-rancor-toy.webp",
+      "width": 960,
+      "height": 960,
+      "bytes": 53822,
+      "outputSha256": "ffa8260e766f35f1ba1d8a9054ed5e174221560eabfca0f5202ff4037bcf0f3a"
+    },
+    {
+      "id": "wicket-toy",
+      "index": 41,
+      "section": "object-reference",
+      "title": "Reference photograph of Wicket the Ewok toy",
+      "sourceFilename": "IMG_0037.jpeg",
+      "sourceSha256": "10e8de39532b019170ad296fb8ebaf1e073170fd702813fdbbc94808b7173572",
+      "sourceBytes": 158331,
+      "sourceWidth": 793,
+      "sourceHeight": 1120,
+      "filename": "42-wicket-toy.webp",
+      "url": "assets/tv-slideshow/42-wicket-toy.webp",
+      "width": 680,
+      "height": 960,
+      "bytes": 47878,
+      "outputSha256": "2bf344b10bf861468bf36478fb6a74d99d397c91be0a9859e323adb51c9b9215"
+    },
+    {
+      "id": "tie-pilot-toy",
+      "index": 42,
+      "section": "object-reference",
+      "title": "Reference photograph of the Imperial TIE Fighter Pilot toy",
+      "sourceFilename": "IMG_0039.png",
+      "sourceSha256": "4cf4e453ea5a6b553f21e206b3b94df015a1c72b86d0876eafcaa18a7dd06bf2",
+      "sourceBytes": 160777,
+      "sourceWidth": 500,
+      "sourceHeight": 500,
+      "filename": "43-tie-pilot-toy.webp",
+      "url": "assets/tv-slideshow/43-tie-pilot-toy.webp",
+      "width": 500,
+      "height": 500,
+      "bytes": 13562,
+      "outputSha256": "f5eb033305ddc589df0ec9023cd4e3df7dca2c9fffb75b2b6fce296086fa353a"
     }
   ]
 }
