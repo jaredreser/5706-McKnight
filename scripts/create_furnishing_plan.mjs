@@ -6,13 +6,25 @@ import {createHash} from 'node:crypto';
 import * as THREE from '../dist/vendor/three.module.min.js';
 import {site} from '../dist/js/site.js';
 import {floorPlan} from '../dist/js/floorplan.js';
-import {buildFurnishings,furnishingRoomSummaries} from '../dist/js/furnishings.js';
+import {buildFurnishings} from '../dist/js/furnishings.js';
 
 // Generate the diagram from the actual room and furnishing metadata. Furniture
 // symbols are schematic, while their footprints, rotations and door gaps use
 // the same coordinates as the browser model.
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+let year=1986,diagramsOnly=false;
+const args=process.argv.slice(2);
+for(let i=0;i<args.length;i++){
+  const arg=args[i];
+  if(arg==='--diagrams-only'){diagramsOnly=true;continue;}
+  const value=arg==='--year'?args[++i]:arg.match(/^--year(?:=)?(1982|1986)$/)?.[1];
+  if(!['1982','1986'].includes(value))throw new Error('Usage: node scripts/create_furnishing_plan.mjs [--year 1982|1986] [--diagrams-only]');
+  year=Number(value);
+}
 const furnishings=buildFurnishings(THREE,site,floorPlan);
+furnishings.setEra(year);
+const activeItems=furnishings.items.filter(item=>item.active),activeColliders=furnishings.colliders.filter(collider=>collider.enabled);
+const basename=year===1986?'furnished-plan':'furnished-plan-1982';
 const width=1450,height=1640,scale=73,ox=725,oy=1358;
 const X=x=>ox+x*scale,Y=z=>oy+z*scale;
 const n=x=>Number(x.toFixed(3));
@@ -33,7 +45,7 @@ add(`<rect width="${width}" height="${height}" fill="${palette.paper}"/>`);
 text('5706 McKnight',70,65,40,palette.ink,'start','font-family="Georgia,serif"');
 text('FURNISHED INTERIOR · A HOUSE REMEMBERED',72,96,13,palette.muted,'start','letter-spacing="2"');
 text('From Jared’s plan and family photographs',1380,63,16,palette.muted,'end');
-text('Early 1980s · room layout retained',1380,91,13,palette.muted,'end');
+text(`${year} · ${year===1982?'baby era':'little-boy era'} · room layout retained`,1380,91,13,palette.muted,'end');
 add(`<path d="M70 118H1380" stroke="#ccd1c5"/>`);
 text('BACKYARD',725,156,12,palette.muted,'middle','letter-spacing="2"');
 add(`<path d="M1378 196V154m-6 10 6-12 6 12" stroke="${palette.muted}" stroke-width="1.6" fill="none"/>`);
@@ -91,6 +103,17 @@ function itemSymbol(item){
     if(item.id==='utility-sewing-table'){
       r(-w*.30,-d*.24,w*.56,d*.48,'#f5f1e3',.025);l(-w*.14,-d*.18,w*.19,-d*.18);l(w*.19,-d*.18,w*.19,d*.15);e(-w*.17,0,.032,.032,stroke);
     }
+  }else if(s==='crib'){
+    r(-w/2,-d/2,w,d,'#eee7d5',.035);
+    r(-w/2+.065,-d/2+.075,w-.13,d-.15,'#dfc569',.035);
+    for(const x of [-w/2+.025,w/2-.025]){
+      l(x,-d/2+.04,x,d/2-.04,'stroke="#a7906d" stroke-width=".04"');
+      for(let z=-d/2+.10;z<d/2-.04;z+=.10)l(x-.025,z,x+.025,z,'stroke="#efe6ce" stroke-width=".025"');
+    }
+    for(const z of [-d/2+.025,d/2-.025])l(-w/2+.04,z,w/2-.04,z,'stroke="#a7906d" stroke-width=".04"');
+    for(const x of [-w/2+.025,w/2-.025])for(const z of [-d/2+.025,d/2-.025])e(x,z,.038,.038,'#eee7d5');
+    label('CRIB',.13);
+    add('<text x="0" y=".21" text-anchor="middle" font-size=".095" fill="#7b6b4d" stroke="none">inferred</text>');
   }else if(s==='bed'){
     r(-w/2,-d/2,w,d,palette.wood,.025);
     r(-w/2+.045,-d/2+.07,w-.09,d-.14,'#d5d6bd',.08);
@@ -148,7 +171,7 @@ function itemSymbol(item){
   }
   add('</g>');
 }
-for(const item of [...furnishings.items].sort((a,b)=>(['floor','rug'].includes(a.symbol)?-1:0)-(['floor','rug'].includes(b.symbol)?-1:0)||a.bottom-b.bottom))itemSymbol(item);
+for(const item of [...activeItems].sort((a,b)=>(['floor','rug'].includes(a.symbol)?-1:0)-(['floor','rug'].includes(b.symbol)?-1:0)||a.bottom-b.bottom))itemSymbol(item);
 
 // True partition intervals leave actual walkable gaps. Door swings are not
 // invented for this first-pass reconstruction.
@@ -220,31 +243,31 @@ const legend=[['Plumbing fixtures',palette.blue,palette.blueLine],['Appliances /
 legend.forEach(([s,c,stroke],i)=>{const x=70+i*325;add(`<rect x="${x}" y="1440" width="23" height="19" rx="3" fill="${c}" stroke="${stroke}"/>`);text(s,x+34,1455,15,palette.muted,'start');});
 text('Dashed footprints indicate upper cabinets.',1380,1455,12,palette.muted,'end');
 text('Wall gaps are the model’s actual openings. Symbols show the placed furniture footprints.',70,1496,14,palette.muted,'start');
-text('Family photos refine the bedrooms, TV-room furnishings and kitchen finishes; some dimensions remain estimates.',70,1520,14,palette.muted,'start');
+text(year===1982?'1982 crib appearance and west-shelf lamp placement are inferred; other uncertain furnishings remain shared.':'Family photos refine the bedrooms, TV-room furnishings and kitchen finishes; some dimensions remain estimates.',70,1520,14,palette.muted,'start');
 text('The family room has a window; the utility room has the exterior door. No door swing directions are assumed.',70,1544,14,palette.muted,'start');
 add(`<path d="M71 1583v10m0-5h${2*scale}m0-5v10" stroke="${palette.ink}" stroke-width="1.8" fill="none"/>`);
 text('2 m / 6.6 ft',71+scale,1576,12,palette.muted);
-text(`${furnishings.items.length} modeled assemblies · same coordinates as the 3D scene`,1380,1580,12,palette.muted,'end');
+text(`${activeItems.length} active ${year} assemblies · same coordinates as the 3D scene`,1380,1580,12,palette.muted,'end');
 text('Source: family layout and photographs + approved room geometry. Reconstruction study, not an architectural survey.',1380,1607,11,palette.muted,'end');
 
-const sourceFiles=['site.js','floorplan.js','furnishing-kit.js','furnishings.js','bathroom-fixtures.js','kitchen-utility.js','tables-storage.js','remembered-interior.js','childhood-bedroom.js','childhood-keepsakes.js','childhood-wardrobe.js','bedroom-photo-assets.js','tv-room-furniture.js','tv-room-shell.js','tv-room-photo-assets.js'];
+const sourceFiles=['site.js','floorplan.js','furnishing-kit.js','furnishings.js','bathroom-fixtures.js','kitchen-utility.js','tables-storage.js','remembered-interior.js','childhood-bedroom.js','childhood-crib.js','childhood-keepsakes.js','childhood-wardrobe.js','bedroom-photo-assets.js','tv-room-furniture.js','tv-room-shell.js','tv-room-photo-assets.js'];
 const sourceHashes={};for(const file of sourceFiles)sourceHashes[file]=createHash('sha256').update(await fs.readFile(path.join(root,'dist/js',file))).digest('hex');
-const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title description"><title id="title">5706 McKnight furnished interior plan</title><desc id="description">Scaled plan with beds, seating, television, office equipment, bathroom fixtures, kitchen appliances, utility equipment, tables and storage. Furniture footprints and door gaps match the 3D model. Backyard is up and front porch down. Exact fixture choices and finishes are provisional.</desc><metadata>${esc(JSON.stringify({source:'IMG_9940.jpeg',floorPlanVersion:floorPlan.version,scalePixelsPerMeter:scale,assemblies:furnishings.items.length,sourceHashes}))}</metadata><g font-family="DejaVu Sans,Arial,Helvetica,sans-serif">${out.join('\n')}</g></svg>`;
+const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title description"><title id="title">5706 McKnight furnished interior plan, ${year}</title><desc id="description">Scaled ${year} plan showing only this era's active furnishings: ${year===1982?'an inferred cream and wood crib with flat yellow mattress':'the photographed yellow child bed'}, seating, television, office equipment, bathroom fixtures, kitchen appliances, utility equipment, tables and storage. Furniture footprints and door gaps match the 3D model. Backyard is up and front porch down. Exact fixture choices and finishes are provisional.</desc><metadata>${esc(JSON.stringify({source:'IMG_9940.jpeg',year,floorPlanVersion:floorPlan.version,scalePixelsPerMeter:scale,assemblies:activeItems.length,activeItemIds:activeItems.map(item=>item.id),sourceHashes}))}</metadata><g font-family="DejaVu Sans,Arial,Helvetica,sans-serif">${out.join('\n')}</g></svg>`;
 await fs.mkdir(path.join(root,'dist/previews'),{recursive:true});
-await fs.writeFile(path.join(root,'dist/previews/furnished-plan.svg'),svg);
+await fs.writeFile(path.join(root,`dist/previews/${basename}.svg`),svg);
 
 const roomById=Object.fromEntries(floorPlan.rooms.map(r=>[r.id,r.name]));
 const order=new Map(floorPlan.rooms.map((r,i)=>[r.id,i]));
-const ordered=[...furnishings.items].sort((a,b)=>order.get(a.roomId)-order.get(b.roomId)||a.id.localeCompare(b.id));
+const ordered=[...activeItems].sort((a,b)=>order.get(a.roomId)-order.get(b.roomId)||a.id.localeCompare(b.id));
 const m=v=>v.toFixed(2),quote=s=>String(s).replaceAll('|','/');
-const roomSummaryRows=floorPlan.rooms.filter(r=>furnishings.items.some(i=>i.roomId===r.id)).map(r=>`| ${r.name} | ${furnishingRoomSummaries[r.id]||(r.id==='family'?'Bookcase at the east side of the family room.':'Furnishings from the drawing.')} | ${furnishings.items.filter(i=>i.roomId===r.id).length} |`).join('\n');
+const roomSummaryRows=floorPlan.rooms.filter(r=>activeItems.some(i=>i.roomId===r.id)).map(r=>`| ${r.name} | ${furnishings.getRoomSummary(r.id)||(r.id==='family'?'Bookcase at the east side of the family room.':'Furnishings from the drawing.')} | ${activeItems.filter(i=>i.roomId===r.id).length} |`).join('\n');
 const inventory=ordered.map(i=>`| ${quote(roomById[i.roomId])} | ${quote(i.name)} | ${m(i.width)} × ${m(i.depth)} × ${m(i.height)} | ${m(i.x)}, ${m(i.z)} | ${Math.round(i.yaw*180/Math.PI)}° | ${i.bottom>0?m(i.bottom)+' m': 'Floor'} |`).join('\n');
 const notes=[...(furnishings.notes||[]).map(note=>`- ${note}`),...ordered.filter(i=>i.notes).map(i=>`- **${i.name}:** ${i.notes}`)].join('\n');
-const doc=`# 5706 McKnight: remembered interior furnishings
+const doc=`# 5706 McKnight: remembered interior furnishings, 1986
 
 This pass fills the approved room layout using Jared’s drawing, \`IMG_9940.jpeg\`, and refines the child’s bedroom, closet clothes, hall bath, television room and kitchen counters using the supplied family photographs. The exterior footprint, partitions, door openings, family-room window and utility exterior entrance stay fixed. Family vehicles retain their approved starting locations and driving controls.
 
-The current model contains **${furnishings.items.length} furnishing assemblies**, including **${furnishings.colliders.length} solid furniture or fixture obstacles** and ${furnishings.items.length-furnishings.colliders.length} nonblocking floor finishes and tabletop details. Each major assembly can contain many small parts: for example, a vanity includes its basin, faucet and mirror, and the preparation counter includes a toaster and blender.
+The default 1986 view contains **${activeItems.length} active furnishing assemblies**, including **${activeColliders.length} solid furniture or fixture obstacles** and ${activeItems.length-activeColliders.length} nonblocking floor finishes and tabletop details. Each major assembly can contain many small parts: for example, a vanity includes its basin, faucet and mirror, and the preparation counter includes a toaster and blender. The separate 1982 view substitutes an inferred crib and hides later bed-supported keepsakes, child-sized outfits and comics; see \`docs/ERAS.md\`.
 
 ## What the drawing establishes
 
@@ -318,18 +341,18 @@ ${notes||'Item positions and finishes are provisional and use the shared room ge
 
 \`dist/previews/furnished-plan.svg\` uses the actual room polygons, partition intervals, exterior opening configuration and furnishing metadata. It preserves true door gaps, the family window and the utility exterior door. Blue symbols identify plumbing fixtures, cream symbols appliances and counters, and wood-colored symbols tables and storage. Dashed outlines represent upper cabinets. Furniture symbols are schematic plan views placed on their exact modeled footprints; the diagram is not a separate manually redrawn layout.
 
-Run \`node scripts/create_furnishing_plan.mjs\` to regenerate the SVG, PNG when the raster dependency is available, and this document. The script imports \`dist/js/furnishings.js\`, which combines the bathroom, kitchen/utility, tables/storage, remembered-interior, childhood-bedroom, childhood-keepsakes and childhood-wardrobe modules. The SVG metadata records SHA-256 hashes of the source modules used for that generation.
+Run \`node scripts/create_furnishing_plan.mjs\` to regenerate the default 1986 SVG, PNG when the raster dependency is available, and this document. Add \`--year 1982\` to create the separate \`furnished-plan-1982.svg\` and PNG without replacing this 1986 inventory, or add \`--diagrams-only\` to avoid document changes. The script imports \`dist/js/furnishings.js\`, which combines the bathroom, kitchen/utility, tables/storage, remembered-interior, childhood-bedroom, childhood-crib, childhood-keepsakes and childhood-wardrobe modules. The SVG metadata records the year, active item IDs and SHA-256 hashes of the source modules used for that generation.
 
 The plan uses ${scale} drawing pixels per metre. Interior dimensions and finishes remain reconstruction estimates, not an architectural survey. Walking clearance and collision checks are performed by the project’s geometry validation script rather than inferred from the drawing alone.
 `;
-await fs.mkdir(path.join(root,'docs'),{recursive:true});
-await fs.writeFile(path.join(root,'docs/INTERIOR_FURNISHINGS.md'),doc);
+const documentPath=year===1986&&!diagramsOnly?'docs/INTERIOR_FURNISHINGS.md':null;
+if(documentPath){await fs.mkdir(path.join(root,'docs'),{recursive:true});await fs.writeFile(path.join(root,documentPath),doc);}
 
 let raster=false;
 try{
   const require=createRequire(import.meta.url);
   let canvas;try{canvas=require('@napi-rs/canvas');}catch{canvas=require(path.join(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES||'/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules','@napi-rs/canvas'));}
   const image=await canvas.loadImage(Buffer.from(svg)),drawing=canvas.createCanvas(width,height);drawing.getContext('2d').drawImage(image,0,0,width,height);
-  await fs.writeFile(path.join(root,'dist/previews/furnished-plan.png'),drawing.toBuffer('image/png'));raster=true;
+  await fs.writeFile(path.join(root,`dist/previews/${basename}.png`),drawing.toBuffer('image/png'));raster=true;
 }catch(error){console.warn(`SVG saved; PNG rasterization unavailable: ${error.message}`);}
-console.log(JSON.stringify({svg:'dist/previews/furnished-plan.svg',png:raster?'dist/previews/furnished-plan.png':null,document:'docs/INTERIOR_FURNISHINGS.md',assemblies:furnishings.items.length,solidObstacles:furnishings.colliders.length,sourceHashes}));
+console.log(JSON.stringify({year,svg:`dist/previews/${basename}.svg`,png:raster?`dist/previews/${basename}.png`:null,document:documentPath,assemblies:activeItems.length,solidObstacles:activeColliders.length,sourceHashes}));

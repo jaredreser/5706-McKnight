@@ -88,10 +88,10 @@ export function buildChildhoodKeepsakes(THREE,site,plan,anchors={}){
     const mesh=kit.mesh(p,label,new THREE.TorusGeometry(r,t,6,segments),mat,x,y,z);
     if(axis==='y')mesh.rotation.x=Math.PI/2;if(axis==='x')mesh.rotation.y=Math.PI/2;return mesh;
   }
-  function item(id,name,x,z,width,depth,height,bottom,reference,notes){
+  function item(id,name,x,z,width,depth,height,bottom,reference,notes,extra={}){
     return kit.item({id,name,roomId:'child',x,z,width,depth,height,bottom,yaw:Math.PI,
-      category:'detail',symbol:'keepsake',collide:false,photoReference:reference,
-      support:'bedroom furniture surface',notes});
+      category:'detail',symbol:'keepsake',collide:false,photoReference:reference,eras:[1986],
+      support:'bedroom furniture surface',notes,...extra});
   }
   function fitSupportedItem(object,{scale=1,facing='north',surfaceY,support,supportId,eastEdge,northEdge,southEdge}){
     // Scale about the supported base, then align the actual transformed vertices.
@@ -129,9 +129,9 @@ export function buildChildhoodKeepsakes(THREE,site,plan,anchors={}){
       const a=i*Math.PI*2/3;rod(p,label+' fine shade support',[0,.493,0],[Math.sin(a)*.136,.493,Math.cos(a)*.136],.0018,m.steel,6);
     }
   }
-  function soldierLamp({id,name,x,z,bottom,blue=false}){
+  function soldierLamp({id,name,x,z,bottom,blue=false,eras=[1986],support,supportId,eraBasis}){
     const p=item(id,name,x,z,.312,.312,.706,bottom,blue?'IMG_9948.jpeg':'IMG_9956.jpeg',
-      blue?'Blue uniform, red cap, white band and yellow pleated shade follow the close photograph. Position on west shelf is inferred.':'Yellow drummer, green hat and base, front drum and pleated yellow shade follow the headboard photograph.');
+      blue?'Blue uniform, red cap, white band and yellow pleated shade follow the close photograph. Position on west shelf is inferred.':'Yellow drummer, green hat and base, front drum and pleated yellow shade follow the headboard photograph.',{eras,eraBasis});
     const base=kit.cylinder(p,'round dark soldier lamp base',.092,.103,.022,0,.011,0,m.dark,32);base.scale.z=.86;
     kit.box(p,'green rectangular soldier plinth',.132,.025,.086,0,.034,0,m.green);
     for(const side of [-1,1]){
@@ -178,10 +178,12 @@ export function buildChildhoodKeepsakes(THREE,site,plan,anchors={}){
     pleatedShade(p,blue?'blue soldier lamp':'yellow drummer lamp');
     tube(p,'short lamp cord resting on shelf',[[.024,.016,-.040],[.045,.004,-.083],[.067,.003,-.114]],.0025,m.dark,12);
     fitSupportedItem(p,{scale:.82,surfaceY:bottom,
-      support:blue?'west shelf top':'south headboard upper shelf',supportId:blue?'child-shelf':'child-headboard-shelves'});
+      support:support??(blue?'west shelf top':'south headboard upper shelf'),supportId:supportId??(blue?'child-shelf':'child-headboard-shelves')});
   }
   soldierLamp({id:'child-yellow-drummer-lamp',name:'Yellow drummer soldier lamp',x:7.51+sx,z:shelf.z,bottom:shelf.upperY});
-  soldierLamp({id:'child-blue-soldier-lamp',name:'Blue soldier lamp',x:west.x,z:west.z,bottom:west.topY,blue:true});
+  soldierLamp({id:'child-blue-soldier-lamp',name:'Blue soldier lamp',x:west.x,z:west.z,bottom:west.topY,blue:true,eras:[1982,1986]});
+  soldierLamp({id:'child-yellow-drummer-lamp-1982',name:'Yellow drummer lamp on west shelf in 1982',x:west.x,z:west.z+.40,bottom:west.topY,eras:[1982],
+    support:'west shelf top, inferred 1982 placement',supportId:'child-shelf',eraBasis:'The photographed lamp is retained, with an inferred supported location while the later headboard is absent.'});
 
   function boat(id,name,x,{sailing=false}={}){
     const p=item(id,name,x+sx,shelf.z,.244,.104,.280,shelf.upperY,'IMG_9956.jpeg','Small painted model boat on the upper headboard shelf. Fine rigging and hull proportions are inferred.');
@@ -380,7 +382,7 @@ export function buildChildhoodKeepsakes(THREE,site,plan,anchors={}){
     fitSupportedItem(p,{facing:'west',surfaceY:quilt.topY,support:'folded quilt',supportId:'child-patchwork-quilt',eastEdge:bedEastEdge,northEdge:quilt.z-quilt.depth/2+.014});
   }
   {
-    const p=item('child-small-brown-plush','Small brown plush toy',6.820+bx,bed.z-bed.depth/2-.24,.236,.184,.280,.006,'IMG_9955.jpeg','Small brown plush companion based on the partially visible soft toy. It sits on the carpet against the east wall beyond the bed foot, facing west, so the quilt and pillow remain clear.');
+    const p=item('child-small-brown-plush','Small brown plush toy',6.820+bx,bed.z-bed.depth/2-.24,.236,.184,.280,.006,'IMG_9955.jpeg','Small brown plush companion based on the partially visible soft toy. It sits on the carpet against the east wall beyond the bed foot, facing west, so the quilt and pillow remain clear.',{eras:[1982,1986],eraBasis:'Floor-supported toy outside either sleeping surface; exact ownership date is unknown.'});
     blob(p,'small brown plush rounded body',0,.105,0,.072,.087,.053,m.brown);
     blob(p,'small brown plush round head',0,.207,.010,.073,.064,.052,m.brown);
     for(const s of [-1,1]){
@@ -408,6 +410,7 @@ export function buildChildhoodKeepsakes(THREE,site,plan,anchors={}){
     'Both soldier lamps are 82% of their previous size, scaled about their supported shelf bases.',
     'All four plush faces look west from the east side of the room. Tiger and rag doll sit on the mattress, yellow cloth animal on the quilt, and small brown companion on the carpet beyond the bed foot.',
     'Visible transformed vertex bounds determine the resized lamps and relocated plush footprints and heights. They add no separate walking collision volumes.',
+    'In 1982 the later headboard keepsakes and mattress/quilt-supported toys are hidden. The yellow drummer lamp moves to a separate, supported west-shelf position; the blue lamp and floor-supported brown toy remain.',
     'Toy identities, exact dimensions, reverse sides and the blue lamp’s resting location remain inferred.',
   ]};
 }

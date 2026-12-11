@@ -9,6 +9,8 @@ import {site,calibration} from '../dist/js/site.js';
 import {makeMaterials} from '../dist/js/materials.js';
 import {buildHouse} from '../dist/js/house.js';
 import {buildGrounds} from '../dist/js/grounds.js';
+import {buildNeighborhood} from '../dist/js/neighborhood.js';
+import {applyPropertyColor} from '../dist/js/property-color.js';
 import {buildInterior} from '../dist/js/interior.js';
 import {floorPlan} from '../dist/js/floorplan.js';
 import {buildVehicles} from '../dist/js/vehicles.js';
@@ -24,6 +26,8 @@ import {buildChildhoodWardrobe} from '../dist/js/childhood-wardrobe.js';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const arg=(flag,fallback)=>{const i=process.argv.indexOf(flag);return i<0?fallback:process.argv[i+1];};
 const output=path.resolve(arg('--output','/tmp/mcknight-preview/scene.json'));
+const year=Number(arg('--year','1986'));
+if(![1982,1986].includes(year))throw new Error('Preview --year must be 1982 or 1986.');
 const interiorView=process.argv.includes('--interior');
 const vehiclesOnly=process.argv.includes('--vehicles-only');
 const garageView=process.argv.includes('--garage');
@@ -43,6 +47,7 @@ const mats=makeMaterials(THREE,{capabilities:{getMaxAnisotropy:()=>8}});
 for(const [name,mat] of Object.entries(mats)){mat.name=name;mat.userData.previewKind=name;}
 const group=new THREE.Group();
 const house=buildHouse(THREE,site,mats),grounds=buildGrounds(THREE,site,mats);
+const neighborhood=buildNeighborhood(THREE,site,mats);
 const interior=buildInterior(THREE,site,floorPlan);
 const vehicles=buildVehicles(THREE,site);
 const artworkImage=await canvas.loadImage(fileURLToPath(airplaneArtwork.url));
@@ -69,6 +74,7 @@ const furnishings=buildFurnishings(THREE,site,floorPlan,{...photoAssets,tvSlides
 tvSlideshow.setPlaying(false,0);
 const backyard=buildBackyardMemories(THREE,site);
 const photoProps=buildPhotoProps(THREE,site);
+furnishings.setEra(year);photoProps.setEra(year);grounds.setEra(year);
 if(garageView&&house.garage?.roofGroup)house.garage.roofGroup.visible=false;
 if(roomPhotoView||tvRoomView){house.roofGroup.visible=false;house.ceilingGroup.visible=false;interior.ceilingGroup.visible=false;house.setDoorsOpen(true);}
 if(interiorView){
@@ -81,7 +87,7 @@ interior.labelsGroup.visible=interiorView&&includeLabels;
 if(wardrobeOnly){
   // Isolated review of the authored clothes at their actual closet positions.
   // A neutral floor/backing makes details visible without the doorway piers.
-  group.add(buildChildhoodWardrobe(THREE,site,floorPlan).group);
+  const wardrobe=buildChildhoodWardrobe(THREE,site,floorPlan);wardrobe.setEra(year);group.add(wardrobe.group);
   const backing=new THREE.MeshStandardMaterial({color:0xc9cbc2,roughness:.95});
   const floor=new THREE.Mesh(new THREE.BoxGeometry(3,.03,2.8),backing);floor.position.set(4.6,floorPlan.floorY-.015,-4.5);floor.receiveShadow=true;group.add(floor);
   const wall=new THREE.Mesh(new THREE.BoxGeometry(3,2.5,.03),backing);wall.position.set(4.6,floorPlan.floorY+1.25,-5.54);wall.receiveShadow=true;group.add(wall);
@@ -94,19 +100,21 @@ if(wardrobeOnly){
   // The Volvo's driveway is 171 mm above the street in the real scene.
   const plinth=new THREE.Mesh(new THREE.BoxGeometry(6,.171,8),new THREE.MeshStandardMaterial({color:0xb9b7aa,roughness:.88}));
   plinth.name='Driveway-height vehicle review floor';plinth.position.set(-10.065,.171/2,-6.25);plinth.receiveShadow=true;group.add(plinth);
-}else if(tvRoomView){
+}else if(tvRoomView||roomPhotoView){
   // Actual house, room shell and furnishings; unrelated street and garden
   // objects are omitted from the interior review export to reduce render work.
   group.add(house.group,interior.group,furnishings.group);
-}else group.add(house.group,grounds.group,interior.group,vehicles.group,furnishings.group,backyard.group,photoProps.group);
+}else group.add(house.group,grounds.group,neighborhood.group,interior.group,vehicles.group,furnishings.group,backyard.group,photoProps.group);
+const propertyColor=vehiclesOnly||wardrobeOnly?null:applyPropertyColor(THREE,group,site.lot,{keepColorObjects:[house.group,interior.group,furnishings.group]});
 group.updateMatrixWorld(true);
 const payload={
   format:'three-mesh-preview-v1',
   description:'Actual scene geometry, transforms, UVs, instance colors and textures, including isolated original-pixel artwork and printed comic covers. Three Y-up converted to Blender Z-up at import.',
   sceneMode:wardrobeOnly?'wardrobe-details':tvRoomView?'tv-room-photo-review':roomPhotoView?'room-photo-review':vehiclesOnly?'vehicle-details':garageView?'garage-cutaway':interiorView?'interior-cutaway':'exterior',includeLabels,
+  year,propertyColor:propertyColor?.getState()||null,neighborhood:neighborhood.metadata,
   calibration,site,floorPlan,furnishings:furnishings.items,backyard:backyard.items,photoProps:photoProps.items,televisionSlideshow:tvSlideshow.getState(),garage:house.garage?.items||[],materials:[],meshes:[],lines:[],sourceHashes:{},
 };
-for(const name of ['site.js','house.js','garage-contents.js','grounds.js','materials.js','floorplan.js','interior.js','vehicles.js','period-cars.js','vehicle-kit.js','mustang-ii.js','mustang-emblem.js','volvo-240.js','army-jeep.js','furnishings.js','furnishing-kit.js','bathroom-fixtures.js','kitchen-utility.js','tables-storage.js','remembered-interior.js','backyard-memories.js','photo-props.js','childhood-bedroom.js','childhood-keepsakes.js','childhood-wardrobe.js','bedroom-photo-assets.js','tv-room-photo-assets.js','tv-room-furniture.js','tv-room-shell.js','tv-photo-slideshow.js','tv-photo-catalog.js']) {
+for(const name of ['site.js','house.js','garage-contents.js','grounds.js','neighborhood.js','property-color.js','era-controls.js','materials.js','floorplan.js','interior.js','vehicles.js','period-cars.js','vehicle-kit.js','mustang-ii.js','mustang-emblem.js','volvo-240.js','army-jeep.js','furnishings.js','furnishing-kit.js','bathroom-fixtures.js','kitchen-utility.js','tables-storage.js','remembered-interior.js','backyard-memories.js','photo-props.js','childhood-bedroom.js','childhood-crib.js','childhood-keepsakes.js','childhood-wardrobe.js','bedroom-photo-assets.js','tv-room-photo-assets.js','tv-room-furniture.js','tv-room-shell.js','tv-photo-slideshow.js','tv-photo-catalog.js']) {
   const data=await fs.readFile(path.join(root,'dist/js',name));payload.sourceHashes[name]=createHash('sha256').update(data).digest('hex');
 }
 payload.assetHashes={'assets/bedroom/airplane-needlepoint.webp':createHash('sha256').update(await fs.readFile(fileURLToPath(airplaneArtwork.url))).digest('hex')};
@@ -133,6 +141,7 @@ async function materialInfo(mat) {
     opacity:mat.opacity??1,transparent:mat.transparent??false,side:mat.side??0,
     clearcoat:mat.clearcoat??0,clearcoatRoughness:mat.clearcoatRoughness??0.1,bumpScale:mat.bumpScale??0,
     map:await textureInfo(mat.map),bumpMap:await textureInfo(mat.bumpMap),
+    propertyColor:mat.userData.propertyColor||null,
   };
   payload.materials.push(item);return id;
 }
@@ -171,4 +180,4 @@ for(const object of objects) {
   triangleCount+=mesh.triangles.length/3;payload.meshes.push(mesh);
 }
 await fs.writeFile(output,JSON.stringify(payload));
-console.log(JSON.stringify({output,sceneMode:payload.sceneMode,includeLabels,meshes:payload.meshes.length,materials:payload.materials.length,triangles:triangleCount,textures:textureIds.size,sourceHashes:payload.sourceHashes}));
+console.log(JSON.stringify({output,year,sceneMode:payload.sceneMode,includeLabels,meshes:payload.meshes.length,materials:payload.materials.length,triangles:triangleCount,textures:textureIds.size,sourceHashes:payload.sourceHashes}));

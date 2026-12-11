@@ -3,6 +3,9 @@ import {site, calibration, surfaceHeight} from './site.js';
 import {makeMaterials} from './materials.js';
 import {buildHouse} from './house.js';
 import {buildGrounds} from './grounds.js';
+import {buildNeighborhood} from './neighborhood.js';
+import {applyPropertyColor} from './property-color.js';
+import {createEraControls} from './era-controls.js';
 import {floorPlan,roomAt,roomArea} from './floorplan.js';
 import {buildInterior} from './interior.js';
 import {buildVehicles} from './vehicles.js';
@@ -42,8 +45,8 @@ renderer.domElement.tabIndex=0;
 renderer.domElement.setAttribute('aria-label','3D view. In Walk, use Up or W to move, Left and Right to turn, and Space to interact. Tap then hold forward for double speed.');
 
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0xbad1d9);
-scene.fog=new THREE.Fog(0xbad1cf,100,250);
+scene.background=new THREE.Color(0xc6c6c6);
+scene.fog=new THREE.Fog(0xc6c6c6,135,340);
 const perspective=new THREE.PerspectiveCamera(47,innerWidth/innerHeight,.08,500);
 const ortho=new THREE.OrthographicCamera(-30,30,30,-30,.1,250);
 let camera=perspective;
@@ -61,12 +64,14 @@ const skyCtx=skyCanvas.getContext('2d');const skyGrad=skyCtx.createLinearGradien
 skyGrad.addColorStop(0,'#6faccb');skyGrad.addColorStop(.43,'#c2d9dd');skyGrad.addColorStop(.51,'#e1e5d4');skyGrad.addColorStop(.53,'#a3ac7f');skyGrad.addColorStop(1,'#667c4f');skyCtx.fillStyle=skyGrad;skyCtx.fillRect(0,0,1024,512);
 const envTexture=new THREE.CanvasTexture(skyCanvas);envTexture.mapping=THREE.EquirectangularReflectionMapping;envTexture.colorSpace=THREE.SRGBColorSpace;
 const pmrem=new THREE.PMREMGenerator(renderer);const env=pmrem.fromEquirectangular(envTexture);scene.environment=env.texture;pmrem.dispose();envTexture.dispose();
-const skyMat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:{top:{value:new THREE.Color(0x72b0d2)},bottom:{value:new THREE.Color(0xdce5da)}},vertexShader:'varying vec3 vWorld; void main(){vec4 p=modelMatrix*vec4(position,1.0);vWorld=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',fragmentShader:'uniform vec3 top;uniform vec3 bottom;varying vec3 vWorld;void main(){float h=normalize(vWorld).y;gl_FragColor=vec4(mix(bottom,top,pow(max(h,0.0),0.55)),1.0);}' });
+const skyMat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:{top:{value:new THREE.Color(0x9f9f9f)},bottom:{value:new THREE.Color(0xe1e1e1)}},vertexShader:'varying vec3 vWorld; void main(){vec4 p=modelMatrix*vec4(position,1.0);vWorld=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',fragmentShader:'uniform vec3 top;uniform vec3 bottom;varying vec3 vWorld;void main(){float h=normalize(vWorld).y;gl_FragColor=vec4(mix(bottom,top,pow(max(h,0.0),0.55)),1.0);}' });
+skyMat.userData.keepColor=true; // Already neutral; no property shader is needed.
 scene.add(new THREE.Mesh(new THREE.SphereGeometry(350,24,16),skyMat));
 
 const mats=makeMaterials(THREE,renderer);
 const house=buildHouse(THREE,site,mats);
 const grounds=buildGrounds(THREE,site,mats);
+const neighborhood=buildNeighborhood(THREE,site,mats);
 const interior=buildInterior(THREE,site,floorPlan);
 const vehicles=buildVehicles(THREE,site);
 const bedroomPhotoAssets=createBedroomPhotoAssets(THREE);
@@ -77,8 +82,12 @@ const televisionPower=furnishings.interactives.find(target=>target.id==='family-
 document.addEventListener('visibilitychange',()=>tvSlideshow.setPlaying(televisionPower.getState().on&&!document.hidden));
 const backyard=buildBackyardMemories(THREE,site);
 const photoProps=buildPhotoProps(THREE,site);
-scene.add(grounds.group,house.group,interior.group,vehicles.group,furnishings.group,backyard.group,photoProps.group);
-const colliders=[...house.colliders,...grounds.colliders,...interior.colliders,...vehicles.colliders,...furnishings.colliders,...backyard.colliders,...photoProps.colliders];
+scene.add(grounds.group,neighborhood.group,house.group,interior.group,vehicles.group,furnishings.group,backyard.group,photoProps.group);
+// Preserve the original live screen materials and keep our house fully colored.
+// Grass and road surfaces carry explicit keepColor tags. Other meshes
+// use their actual world position, including cars driven across the boundary.
+const propertyColor=applyPropertyColor(THREE,scene,site.lot,{keepColorObjects:[house.group,interior.group,furnishings.group]});
+const colliders=[...house.colliders,...grounds.colliders,...neighborhood.colliders,...interior.colliders,...vehicles.colliders,...furnishings.colliders,...backyard.colliders,...photoProps.colliders];
 const driving=createDrivingController({THREE,site,vehicles,colliders,surfaceHeight});
 const input=createGameInput();
 scene.add(new THREE.AmbientLight(0xfff1de,.20));
@@ -102,8 +111,11 @@ dim([site.lot.x0,-31.3],[site.lot.x1,-31.3],'Site width · 21.6 m / 71 ft',[0,-.
 dim([10.5,site.lot.z0],[10.5,site.lot.z1],'Rear fence to walk · 39 m',[4.1,0],7.6);
 dim([site.garage.x0,-20],[site.garage.x1,-20],'Garage · 7.5 × 7.1 m',[0,1],6);
 dim([13.5,site.street.z0],[13.5,site.street.z1],'Street · 7.6 m',[3.9,0],5.6);
-const values=[['Roof span','16.5 m · 54.3 ft'],['Garage roof','7.5 × 7.1 m'],['Sidewalk','1.1 m · 3.5 ft'],['Grass berm','2.3 m · 7.7 ft'],['Street width','7.6 m · 24.9 ft'],['Young oak',`${site.sapling.height.toFixed(2)} m · ${(site.sapling.height/0.3048).toFixed(1)} ft`]];
-$('#measure-values').innerHTML=values.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+function updateMeasures(year){
+  const oakHeight=year===1982?.762:site.sapling.height;
+  const values=[['Roof span','16.5 m · 54.3 ft'],['Garage roof','7.5 × 7.1 m'],['Sidewalk','1.1 m · 3.5 ft'],['Grass berm','2.3 m · 7.7 ft'],['Street width','7.6 m · 24.9 ft'],['Young oak',`${oakHeight.toFixed(2)} m · ${(oakHeight/0.3048).toFixed(1)} ft`]];
+  $('#measure-values').innerHTML=values.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+}
 
 let view='aerial',yaw=.40,pitch=.63,distance=55,target=new THREE.Vector3(-1,0,-8),panTarget=target.clone();
 let walkYaw=0,walkPitch=0,walkPos=new THREE.Vector3(1.35,1.78,8.8);
@@ -151,7 +163,7 @@ function selectRoom(room){
     const points=room.polygon.map(([x,z])=>new THREE.Vector3(x,floorPlan.wallTop+.015,z));points.push(points[0].clone());
     const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineBasicMaterial({color:0xb27a38,depthTest:false}));line.renderOrder=21;selectedOutline.add(line);
     $('#room-title').textContent=room.name;
-    $('#room-description').textContent=`${furnishingRoomSummaries[room.id]||'Room layout from your drawing.'} About ${Math.round(roomArea(room)*10.7639)} sq ft.`;
+    $('#room-description').textContent=`${furnishings.getRoomSummary?.(room.id)||furnishingRoomSummaries[room.id]||'Room layout from your drawing.'} About ${Math.round(roomArea(room)*10.7639)} sq ft.`;
     $('#enter-room').textContent='Enter this room';
   }else{
     $('#room-title').textContent='Coming inside';
@@ -274,8 +286,10 @@ function updatePlayHUD(){
   const active=driving.active,command=input.sample(),choice=interactionTarget();
   document.body.dataset.mode=active?'drive':'walk';
   $('#interact').disabled=!choice;$('#interact-label').textContent=choice?.label||'Interact';
-  $('#location-name').textContent=active?active.vehicle.name:roomAt(walkPos.x,walkPos.z)?.name||'House and yard';
-  $('#location-eyebrow').textContent=active?'Out for a drive':'Coming home';
+  const onOurLot=walkPos.x>=site.lot.x0&&walkPos.x<=site.lot.x1&&walkPos.z>=site.lot.z0&&walkPos.z<=site.lot.z1;
+  const onStreet=walkPos.z>=site.street.z0&&walkPos.z<=site.street.z1;
+  $('#location-name').textContent=active?active.vehicle.name:roomAt(walkPos.x,walkPos.z)?.name||(onOurLot?'House and yard':onStreet?'McKnight Street':'The neighborhood');
+  $('#location-eyebrow').textContent=`${active?'Out for a drive':'Coming home'} · ${eraControls.getYear()}`;
   $('#location-detail').hidden=!active;
   if(active)$('#location-detail').textContent=`${Math.round(Math.abs(active.speed)*2.23694)} mph`;
   $('#walk-location').classList.toggle('boosting',command.boost);
@@ -320,8 +334,38 @@ function animate(now){
   renderer.render(scene,camera);frames++;
   if(frames===3){$('#loading').classList.add('done');setTimeout(()=>$('#loading').remove(),800);}
 }
+function clearWalkingPosition(){
+  if(driving.active||!blocked(walkPos.x,walkPos.z))return;
+  const currentRoom=roomAt(walkPos.x,walkPos.z),floor=surfaceHeight(walkPos.x,walkPos.z);
+  for(let radius=.08;radius<=6;radius+=.08){
+    const steps=Math.max(16,Math.ceil(radius*Math.PI*2/.12));
+    for(let i=0;i<steps;i++){
+      const angle=i/steps*Math.PI*2,x=walkPos.x+Math.cos(angle)*radius,z=walkPos.z+Math.sin(angle)*radius;
+      if(currentRoom&&roomAt(x,z)?.id!==currentRoom.id)continue;
+      if(Math.abs(surfaceHeight(x,z)-floor)>.36||blocked(x,z))continue;
+      walkPos.set(x,surfaceHeight(x,z)+1.63,z);return;
+    }
+  }
+}
+function applyYear(year,{announce=true}={}){
+  const disabled=new Set(colliders.filter(c=>c.enabled===false));
+  resetControls();driving.pause();
+  furnishings.setEra(year);photoProps.setEra(year);grounds.setEra(year);
+  $('#room-drawing').setAttribute('href',year===1982?'./previews/furnished-plan-1982.svg':'./previews/furnished-plan.svg');
+  // A newly visible crib or outdoor toy must not trap a visitor or parked car.
+  driving.clearNewObstacles(colliders.filter(c=>disabled.has(c)&&c.enabled!==false));
+  clearWalkingPosition();
+  updateMeasures(year);if(selectedRoom)selectRoom(selectedRoom);updatePlayHUD();
+  if(announce){
+    notifyPlayer(year===1982?'1982 · Baby years':'1986 · Little-boy years');
+    renderer.domElement.focus({preventScroll:true});
+  }
+}
+const requestedYear=Number(new URL(location.href).searchParams.get('year'));
+const eraControls=createEraControls({document,initialYear:requestedYear===1982?1982:1986,onChange:year=>applyYear(year),onActivate:()=>renderer.domElement.focus({preventScroll:true})});
+applyYear(eraControls.getYear(),{announce:false});
 const initialView=new URL(location.href).searchParams.get('view');
 chooseView(['rooms','cutaway','front','yard','walk','plan'].includes(initialView)?initialView:'aerial');requestAnimationFrame(animate);
 
 // Small read-only inspection surface for verifying the geometry and running view checks.
-window.mcknight={site,calibration,floorPlan,scene,renderer,house,interior,vehicles,furnishings,backyard,photoProps,driving,tvSlideshow,get camera(){return camera;},get view(){return view;},get player(){return {x:walkPos.x,z:walkPos.z,yaw:walkYaw};},chooseView,get statistics(){return{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries};}};
+window.mcknight={site,calibration,floorPlan,scene,renderer,house,grounds,neighborhood,propertyColor,interior,vehicles,furnishings,backyard,photoProps,driving,tvSlideshow,get year(){return eraControls.getYear();},setYear:eraControls.setYear,get camera(){return camera;},get view(){return view;},get player(){return {x:walkPos.x,z:walkPos.z,yaw:walkYaw};},chooseView,get statistics(){return{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries};}};

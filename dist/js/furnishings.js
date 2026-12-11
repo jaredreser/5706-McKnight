@@ -3,6 +3,7 @@ import {buildKitchenUtility} from './kitchen-utility.js';
 import {buildTablesStorage} from './tables-storage.js';
 import {buildRememberedInterior} from './remembered-interior.js';
 import {buildChildhoodBedroom} from './childhood-bedroom.js';
+import {buildChildhoodCrib} from './childhood-crib.js';
 import {buildChildhoodKeepsakes} from './childhood-keepsakes.js';
 import {buildChildhoodWardrobe} from './childhood-wardrobe.js';
 import {buildTVRoomFurniture} from './tv-room-furniture.js';
@@ -24,15 +25,37 @@ export const furnishingRoomSummaries={
   office:'L-shaped desk with CRT computer, keyboard, printer, answering machine, chair, and shelves.',
 };
 
+export const furnishingEraRoomSummaries={
+  1982:{
+    child:'Cream and wood baby crib with a flat yellow mattress, soldier lamps on the west shelf, rocking chair, low wooden table, red curtains, and airplane needlepoint.',
+    'child-closet':'Closet rail, drawer storage, and a low wooden shelf.',
+  },
+  1986:{child:furnishingRoomSummaries.child,'child-closet':furnishingRoomSummaries['child-closet']},
+};
+
 export function buildFurnishings(THREE,site,plan,assets={}){
   const bedroom=buildChildhoodBedroom(THREE,site,plan,{airplaneAspect:airplaneArtwork.width/airplaneArtwork.height,...assets});
-  const parts=[buildBathrooms(THREE,site,plan),buildKitchenUtility(THREE,site,plan),buildTablesStorage(THREE,site,plan),buildRememberedInterior(THREE,site,plan,{...assets,childTableHeight:bedroom.anchors.table.topY}),bedroom,buildChildhoodKeepsakes(THREE,site,plan,bedroom.anchors),buildChildhoodWardrobe(THREE,site,plan),buildTVRoomFurniture(THREE,site,plan,assets),buildTVRoomShell(THREE,site,plan,assets)];
+  const parts=[buildBathrooms(THREE,site,plan),buildKitchenUtility(THREE,site,plan),buildTablesStorage(THREE,site,plan),buildRememberedInterior(THREE,site,plan,{...assets,childTableHeight:bedroom.anchors.table.topY}),bedroom,buildChildhoodCrib(THREE,site,plan,bedroom.anchors),buildChildhoodKeepsakes(THREE,site,plan,bedroom.anchors),buildChildhoodWardrobe(THREE,site,plan),buildTVRoomFurniture(THREE,site,plan,assets),buildTVRoomShell(THREE,site,plan,assets)];
   const group=new THREE.Group();group.name='Remembered interior furnishings';
   group.add(...parts.map(part=>part.group));
   const items=parts.flatMap(part=>part.items),colliders=parts.flatMap(part=>part.colliders);
   const seen=new Set();for(const item of items){if(seen.has(item.id))throw new Error(`Duplicate furnishing ${item.id}`);seen.add(item.id);}
-  group.userData={itemCount:items.length,source:'Jared’s layout and family photographs',note:'The sketch establishes room relationships; family photographs refine the child bedroom, closet clothes, hall bath, TV-room furniture and paneling, and kitchen counter finishes. Some dimensions and positions remain estimates.'};
-  return {group,items,colliders,bedroomAnchors:bedroom.anchors,interactives:parts.flatMap(part=>part.interactives||[]),notes:parts.flatMap(part=>part.notes||[]),setCutaway(on){for(const part of parts)part.setCutaway?.(on);},setVisible(on){group.visible=Boolean(on);for(const c of colliders)c.enabled=Boolean(on);}};
+  let currentYear=1986,visible=true,cutaway=false;
+  function applyCutaway(){for(const part of parts)part.setCutaway?.(cutaway);}
+  function setEra(year){
+    if(![1982,1986].includes(year))throw new Error('Choose the 1982 or 1986 furnishing era.');
+    for(const part of parts)part.setEra?.(year);
+    currentYear=year;group.userData.currentYear=year;applyCutaway();return currentYear;
+  }
+  function setVisible(on){
+    visible=Boolean(on);group.visible=visible;
+    for(const part of parts)part.setVisible?.(visible);
+    applyCutaway();
+  }
+  function setCutaway(on){cutaway=Boolean(on);applyCutaway();}
+  const getRoomSummary=roomId=>furnishingEraRoomSummaries[currentYear]?.[roomId]??furnishingRoomSummaries[roomId]??'';
+  group.userData={itemCount:items.length,currentYear,source:'Jared’s layout and family photographs',note:'The sketch establishes room relationships; family photographs refine the child bedroom, closet clothes, hall bath, TV-room furniture and paneling, and kitchen counter finishes. Some dimensions, positions and era-specific appearances remain estimates.'};
+  return {group,items,colliders,bedroomAnchors:bedroom.anchors,interactives:parts.flatMap(part=>part.interactives||[]),notes:parts.flatMap(part=>part.notes||[]),setEra,getEra:()=>currentYear,getRoomSummary,setCutaway,setVisible};
 }
 
 // A table can occupy a room's old label center. Enter-room controls therefore

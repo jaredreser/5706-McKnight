@@ -1,0 +1,152 @@
+#!/usr/bin/env node
+// Focused checks for era batching, stable collision state, and real supports.
+// Uses the model builders without a DOM, WebGL context, source photos or network.
+import assert from 'node:assert/strict';
+import * as THREE from '../dist/vendor/three.module.min.js';
+import {site} from '../dist/js/site.js';
+import {floorPlan} from '../dist/js/floorplan.js';
+import {createFurnishingKit} from '../dist/js/furnishing-kit.js';
+import {buildFurnishings} from '../dist/js/furnishings.js';
+import {buildPhotoProps} from '../dist/js/photo-props.js';
+import {buildBackyardMemories} from '../dist/js/backyard-memories.js';
+
+const results=[];
+function check(name,fn){fn();results.push(name);console.log(`PASS ${name}`);}
+function close(actual,expected,tolerance=1e-6){assert(Math.abs(actual-expected)<=tolerance,`${actual} differs from ${expected}`);}
+function meshes(root){const found=[];root.traverse(object=>{if(object.isMesh)found.push(object);});return found;}
+function effectiveVisible(object){for(let node=object;node;node=node.parent)if(!node.visible)return false;return true;}
+function batchesFor(model,id){return meshes(model.group).filter(mesh=>mesh.userData.furnishingIds?.includes(id));}
+function item(model,id){const found=model.items.find(record=>record.id===id);assert(found,`Missing ${id}`);return found;}
+function visible(model,id,on){const batches=batchesFor(model,id);assert(batches.length,`Missing geometry for ${id}`);for(const mesh of batches)assert.equal(effectiveVisible(mesh),on,`${id}: batch visibility`);}
+function eraState(model,year,shown=true){
+  assert.equal(model.getEra(),year);
+  for(const record of model.items)assert.equal(record.active,record.eras.includes(year),`${record.id}: item era state`);
+  for(const collider of model.colliders)assert.equal(collider.enabled,shown&&collider.eras.includes(year),`${collider.furnishingId}: collision era state`);
+  for(const mesh of meshes(model.group))if(!shown)assert.equal(effectiveVisible(mesh),false,`${mesh.name}: comparison-hidden geometry`);
+}
+function footprintBounds(record){const x=record.footprint.map(point=>point[0]),z=record.footprint.map(point=>point[1]);return {minX:Math.min(...x),maxX:Math.max(...x),minZ:Math.min(...z),maxZ:Math.max(...z)};}
+function horizontalOverlap(a,b){return a.minX<b.maxX&&a.maxX>b.minX&&a.minZ<b.maxZ&&a.maxZ>b.minZ;}
+
+check('same-material meshes separate by era and neighbor ownership before batching',()=>{
+  const kit=createFurnishingKit(THREE,{floorY:0},'Era batching fixture');
+  const shared=kit.material('Era verification shared paint',0xaa7744);
+  for(const [id,eras,spatialScope,x] of [['both',undefined,'lot',0],['baby',[1982],'lot',2],['child',[1986],'lot',4],['neighbor',undefined,'east-neighbor',6]]){
+    const object=kit.item({id,roomId:'fixture',x,z:0,width:1,depth:1,height:1,eras,spatialScope});
+    kit.box(object,`${id} solid`,1,1,1,0,.5,0,shared);
+  }
+  const model=kit.finish();assert.equal(model.group.children.length,4);
+  for(const year of [1986,1982,1986]){
+    model.setEra(year);eraState(model,year);
+    for(const record of model.items)visible(model,record.id,record.eras.includes(year));
+  }
+  assert.equal(batchesFor(model,'neighbor')[0].userData.monochrome,true);
+  for(const id of ['both','baby','child'])assert.equal(batchesFor(model,id)[0].userData.monochrome,false);
+  model.setVisible(false);model.setEra(1982);eraState(model,1982,false);
+  model.setVisible(true);eraState(model,1982);
+  for(const bad of [1984,'1982',null])assert.throws(()=>model.setEra(bad),/1982 or 1986/);
+  assert.equal(model.getEra(),1982);
+});
+
+const tvTexture=new THREE.Texture(),powerCalls=[];
+const furnishings=buildFurnishings(THREE,site,floorPlan,{tvSlideshow:{texture:tvTexture},onTVPowerChange:on=>powerCalls.push(on)});
+const props=buildPhotoProps(THREE,site);
+const laterIds=['child-bed','child-patchwork-quilt','child-headboard-shelves','child-yellow-drummer-lamp','child-stuffed-tiger','child-red-yarn-rag-doll','child-yellow-cloth-animal','child-reser-shirt','child-red-striped-polo','child-taekwondo-uniform','child-comic-stack','child-table-comic'];
+const babyIds=['child-crib-1982','child-yellow-drummer-lamp-1982'];
+const sharedIds=['child-shelf','child-photo-carpet','child-blue-soldier-lamp','child-small-brown-plush','child-table'];
+
+check('1986 defaults and 1982 substitutions show exactly the intended sleeping furniture and outfits',()=>{
+  assert.equal(furnishings.getEra(),1986);assert.equal(props.getEra(),1986);
+  for(const year of [1986,1982,1986]){
+    furnishings.setEra(year);eraState(furnishings,year);
+    for(const id of laterIds)visible(furnishings,id,year===1986);
+    for(const id of babyIds)visible(furnishings,id,year===1982);
+    for(const id of sharedIds)visible(furnishings,id,true);
+    assert.match(furnishings.getRoomSummary('child'),year===1982?/crib/:/Yellow bed/);
+    if(year===1982)assert.doesNotMatch(furnishings.getRoomSummary('child-closet'),/shirt|uniform|comic/i);
+  }
+  for(const record of furnishings.items.filter(record=>record.supportId==='child-bed'||record.supportId==='child-patchwork-quilt'||record.supportId==='child-headboard-shelves'))assert.deepEqual(record.eras,[1986],`${record.id}: hidden support cannot leave floating details`);
+});
+
+check('crib remains inside the existing bed footprint with a flat low mattress and clear floor toy',()=>{
+  const crib=item(furnishings,'child-crib-1982'),bed=item(furnishings,'child-bed');
+  const a=footprintBounds(crib),b=footprintBounds(bed);
+  assert(a.minX>=b.minX&&a.maxX<=b.maxX&&a.minZ>=b.minZ&&a.maxZ<=b.maxZ);
+  assert(crib.geometryBounds.min[0]>=a.minX-1e-6&&crib.geometryBounds.max[0]<=a.maxX+1e-6);
+  assert(crib.geometryBounds.min[2]>=a.minZ-1e-6&&crib.geometryBounds.max[2]<=a.maxZ+1e-6);
+  close(crib.geometryBounds.min[1],floorPlan.floorY);
+  close(crib.geometryBounds.max[1],floorPlan.floorY+1.04);
+  const batch=batchesFor(furnishings,crib.id),parts=batch.flatMap(mesh=>mesh.userData.parts);
+  assert(parts.some(name=>name==='low flat yellow crib mattress'));
+  assert(!parts.some(name=>/pillow|bolster|quilt|bumper|plush/i.test(name)));
+  const mattress=batch.find(mesh=>mesh.material.name==='1982 crib flat yellow mattress cover');
+  const bounds=new THREE.Box3().setFromObject(mattress);close(bounds.max.y,floorPlan.floorY+.37);
+  assert(!horizontalOverlap(a,footprintBounds(item(furnishings,'child-small-brown-plush'))));
+});
+
+check('both 1982 lamps have non-overlapping footprints supported by the existing west shelf',()=>{
+  const shelf=item(furnishings,'child-shelf'),support=footprintBounds(shelf),lamps=['child-blue-soldier-lamp','child-yellow-drummer-lamp-1982'].map(id=>item(furnishings,id));
+  for(const lamp of lamps){
+    const bounds=footprintBounds(lamp);assert.equal(lamp.supportId,shelf.id);
+    assert(bounds.minX>=support.minX&&bounds.maxX<=support.maxX&&bounds.minZ>=support.minZ&&bounds.maxZ<=support.maxZ);
+    close(lamp.geometryBounds.min[1],floorPlan.floorY+shelf.height);
+    close(lamp.uniformScale,.82);
+    assert(lamp.eras.includes(1982));
+  }
+  assert(!horizontalOverlap(...lamps.map(footprintBounds)));
+});
+
+check('comparison and cutaway remain independent of era without re-enabling hidden collisions',()=>{
+  furnishings.setCutaway(true);
+  for(const year of [1982,1986]){
+    furnishings.setVisible(false);furnishings.setEra(year);eraState(furnishings,year,false);
+    furnishings.setVisible(true);eraState(furnishings,year);
+    visible(furnishings,'child-photo-wall-finish',false);
+    visible(furnishings,'family-drawing-portrait',false);
+    visible(furnishings,year===1982?'child-crib-1982':'child-bed',true);
+  }
+  furnishings.setCutaway(false);visible(furnishings,'child-photo-wall-finish',true);visible(furnishings,'family-drawing-portrait',true);
+});
+
+check('carriage and spring horse appear only in 1982 while the red bicycle appears only in 1986',()=>{
+  const colliders=props.colliders,saved=[...colliders];
+  for(const year of [1986,1982,1986]){
+    props.setEra(year);eraState(props,year);
+    visible(props,'photo-red-bicycle',year===1986);
+    visible(props,'photo-baby-carriage',year===1982);
+    visible(props,'photo-spring-horse',year===1982);
+    props.setVisible(false);props.setEra(year===1982?1986:1982);eraState(props,props.getEra(),false);
+    props.setEra(year);props.setVisible(true);eraState(props,year);
+  }
+  assert.equal(props.colliders,colliders);assert.deepEqual(props.colliders,saved);
+});
+
+check('era switching preserves renderer resources, stable collider objects and television power',()=>{
+  const array=furnishings.colliders,colliderRefs=[...array],records=furnishings.items,recordRefs=[...records];
+  const objects=meshes(furnishings.group),resources=objects.map(mesh=>({mesh,geometry:mesh.geometry,material:mesh.material,map:mesh.material.map}));
+  const tv=furnishings.interactives.find(interactive=>interactive.id==='family-tv-power');assert(tv);
+  assert.equal(tv.getState().on,true);assert(resources.some(resource=>resource.map===tvTexture));
+  const firstCalls=powerCalls.length;
+  for(const year of [1982,1986,1982,1986])furnishings.setEra(year);
+  assert.equal(tv.getState().on,true);assert.equal(powerCalls.length,firstCalls);
+  tv.activate();assert.equal(tv.getState().on,false);const offCalls=powerCalls.length;
+  furnishings.setEra(1982);furnishings.setEra(1986);
+  assert.equal(tv.getState().on,false);assert.equal(powerCalls.length,offCalls);
+  tv.activate();assert.equal(tv.getState().on,true);
+  assert.equal(furnishings.colliders,array);assert.equal(furnishings.items,records);
+  colliderRefs.forEach((collider,index)=>assert.equal(furnishings.colliders[index],collider));
+  recordRefs.forEach((record,index)=>assert.equal(furnishings.items[index],record));
+  assert.deepEqual(meshes(furnishings.group),objects);
+  for(const resource of resources){assert.equal(resource.mesh.geometry,resource.geometry);assert.equal(resource.mesh.material,resource.material);assert.equal(resource.mesh.material.map,resource.map);}
+  assert.throws(()=>furnishings.setEra(1983),/1982 or 1986/);assert.equal(furnishings.getEra(),1986);
+});
+
+check('the actual east-neighbor cable tree has separate forced-monochrome batches',()=>{
+  const backyard=buildBackyardMemories(THREE,site),tree=item(backyard,'backyard-cable-tree');
+  assert.match(tree.spatialScope,/neighbor/i);
+  for(const mesh of batchesFor(backyard,tree.id)){
+    assert.equal(mesh.userData.monochrome,true);
+    for(const id of mesh.userData.furnishingIds)assert.equal(item(backyard,id).monochrome,true);
+  }
+});
+
+console.log(`\n${results.length} era checks passed. Furnishings: ${furnishings.items.length} records and ${furnishings.colliders.length} stable colliders. Photo props: ${props.items.length} records and ${props.colliders.length} stable collision parts.`);

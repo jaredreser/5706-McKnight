@@ -211,6 +211,24 @@ export function createDrivingController({THREE,site,vehicles,colliders,surfaceHe
     return null;
   }
   function stop(){if(active){active.speed=0;active.steering=0;}return Boolean(active);}
+  function clearNewObstacles(obstacles=[]){
+    const moved=[];
+    for(const vehicle of instances){
+      const position=vehicle.group.position,yaw=vehicle.group.rotation.y;
+      const shape=shapeAt(vehicle,position.x,position.z,yaw);
+      if(!obstacles.some(box=>usable(box,vehicle)&&(box.maxY??Infinity)>position.y+.18&&(box.minY??-Infinity)<position.y+vehicle.localBounds.max.y&&overlaps(shape,box,tuning.collisionMargin)))continue;
+      let destination=null;
+      for(let radius=.25;radius<=8&&!destination;radius+=.25){
+        const steps=Math.max(24,Math.ceil(radius*Math.PI*2/.25));
+        for(let i=0;i<steps;i++){
+          const angle=i/steps*Math.PI*2,x=position.x+Math.cos(angle)*radius,z=position.z+Math.sin(angle)*radius,y=ground(x,z);
+          if(!obstacleAt(vehicle,x,z,yaw,y)){destination={x,y,z,yaw};break;}
+        }
+      }
+      if(destination){vehicles.updatePose(vehicle,destination);moved.push(vehicle.id);}
+    }
+    return moved;
+  }
   // Explicit navigation can move the visitor to another room. This is separate
   // from Space exit, whose safe-position check must never be bypassed.
   function release(){
@@ -235,5 +253,5 @@ export function createDrivingController({THREE,site,vehicles,colliders,surfaceHe
     cameraPosition.y=Math.max(cameraPosition.y,surfaceHeight(cameraPosition.x,cameraPosition.z)+.4);
     return {position:cameraPosition,target:cameraTarget};
   }
-  return {get active(){return active;},nearestVehicle,enter,update,exit,stop,pause:stop,release,cameraPose};
+  return {get active(){return active;},nearestVehicle,enter,update,exit,stop,pause:stop,release,cameraPose,clearNewObstacles};
 }

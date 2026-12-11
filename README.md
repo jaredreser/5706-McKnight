@@ -1,14 +1,34 @@
 # 5706 McKnight
 
-A browser walkthrough reconstructing Jared Reser's childhood home in the early 1980s.
+A browser walkthrough reconstructing Jared Reser's childhood home in **1982 and 1986**.
+
+## A colorful home in a black-and-white neighborhood
+
+The year buttons beneath the address switch between **1982 · Baby** and **1986 · Little boy**. The walkthrough opens in 1986. The same calibrated house and property remain in place while era-specific furnishings, outdoor belongings and the young front oak change. The camera, parked vehicles and television slideshow are preserved when switching. The room drawing follows the selected year too.
+
+| Detail | 1982 | 1986 |
+|---|---|---|
+| Childhood bedroom | Cream-and-wood crib with a flat yellow mattress | Yellow bed, quilt, bolster and headboard keepsakes |
+| Outdoor baby carriage and white spring horse | Present | Removed |
+| Red child's bicycle | Removed | On the street |
+| Photographed childhood outfits and comics | Removed | In the closet and on the low table |
+| Front oak | 0.762 m / 2.5 ft high | 1.3716 m / 4.5 ft high |
+
+The crib substitution and baby-only outdoor objects follow Jared's instructions. The crib's precise appearance, the bicycle/clothing/comic era split, and gradual tree growth are working interpretations. Undated household furnishings remain shared between both years. The two soldier lamps have supported positions in both arrangements; the 1982 room does not leave keepsakes floating where the later headboard stood. [Year-by-year details](docs/ERAS.md).
+
+The surrounding street now contains generic neighboring ranch houses, garages, narrow sidewalks, driveways, low hedges, curved street lamps and mature spreading oak trees, with an approximate eastern junction. House shapes and street character follow the supplied photographs; neighboring footprints, tree locations and historical appearances are approximate. They do not alter the measured home or its lot. [Neighborhood notes](docs/NEIGHBORHOOD.md).
+
+**Our home and property stay in full color. Off-property houses, trees and objects are grayscale, while all grass and street surfaces keep their color.** Neighbor-owned trees stay entirely gray even where branches extend over the property. Neighboring sidewalks and private driveways follow the grayscale treatment. A vehicle's visible surfaces change color at the lot boundary as it is driven. This treatment is applied after lighting and fog so warm light cannot tint the gray buildings. The interface and TV photographs retain their colors. [Color-rendering details](docs/PROPERTY_COLOR.md).
+
+Current model previews: [neighborhood and home](dist/previews/neighborhood-front.webp) · [looking west](dist/previews/street-west.webp) · [1982 bedroom](dist/previews/childhood-1982.webp) · [1986 bedroom](dist/previews/childhood-1986.webp).
 
 ## A house, yard, and family cars to explore
 
-The house, detached garage, driveway, yards, curved entrance path, sidewalk, grass berm, curbs, and concrete street are modeled from nine supplied aerial and ground-level reference images. The first interior pass adds rooms, closets, walls, and real door openings from Jared's hand-drawn plan. Neighboring houses remain outside the current scope.
+The house, detached garage, driveway, yards, curved entrance path, sidewalk, grass berm, curbs, and concrete street are modeled from nine supplied aerial and ground-level reference images. The first interior pass adds rooms, closets, walls, and real door openings from Jared's hand-drawn plan. The neighborhood pass adds deliberately generic surrounding houses based on the photographed street character.
 
 The measured exterior stays fixed. The sketch supplies the room relationships; interior proportions and door widths are provisional. The front living/dining area is open, the family room is separate, and distinct entrance and private halls serve the right-hand bedroom/office/bathroom wing. Furnishings include bathroom fixtures, kitchen and utility equipment, tables, chairs, desks, storage, beds, family seating, a console television and office electronics. Exact fixture arrangements, furniture designs, and finishes remain working interpretations.
 
-The historical planting follows Jared's corrections: the young front oak is now 1.3716 m (4.5 ft) tall with a 0.90 m crown, the palm is absent, and the front shrubs have taller, irregular crowns with small leaves and visible branches. Foliage peaks around 0.92 m above the lawn; doorway planting stays lower.
+The historical planting follows Jared's corrections: the young front oak is 1.3716 m (4.5 ft) tall with a 0.90 m crown in 1986, and 0.762 m (2.5 ft) tall with a 0.52 m crown in 1982. The palm is absent, and the front shrubs have taller, irregular crowns with small leaves and visible branches. Foliage peaks around 0.92 m above the lawn; doorway planting stays lower.
 
 ### Family vehicles and corrected rear openings
 
@@ -164,6 +184,9 @@ node scripts/verify_input.mjs
 node scripts/verify_app_dom.mjs
 node scripts/verify_app_dom.mjs --touch
 node scripts/verify_tv_slideshow.mjs
+node scripts/verify_eras.mjs
+node scripts/verify_property_color.mjs
+node scripts/verify_neighborhood.mjs
 ```
 
 ## Project organization
@@ -171,6 +194,10 @@ node scripts/verify_tv_slideshow.mjs
 | File | Purpose |
 | --- | --- |
 | `dist/js/site.js` | Uniform calibration, traced plan geometry, dimensions, and ground heights |
+| `dist/js/neighborhood.js` | Generic surrounding ranch houses, mature oaks and street furniture |
+| `dist/js/property-color.js` | Final-output grayscale outside the property, with grass and street exemptions |
+| `dist/js/era-controls.js` | Accessible 1982/1986 selector that retains the current view |
+| `dist/js/childhood-crib.js` | Inferred 1982 crib in the later bed's footprint |
 | `dist/js/house.js` | House, connected roofs, porch, windows, doors, and garage |
 | `dist/js/garage-contents.js` | Workbench, saw, bicycles, tricycle, broom, rake, mop, and garage object collisions |
 | `dist/js/floorplan.js` | Editable room polygons, shared partitions, openings, and interpretation notes |
@@ -216,15 +243,17 @@ The scene geometry and most textures are authored for this reconstruction. Origi
 
 ## Verification
 
-The 30 geometry check groups cover the original exterior invariants, room floors and doorways, the corrected family-window/utility-door arrangement, both north master windows and the white entrance sightline, starting vehicles, furnishing bounds, power-interaction state, backyard placement, and visibility/collision agreement. They also verify the closed family-room bypass, street-facing hoops, the neighbor-yard tree exception, walkable open garage bays, TV-on/computer-off startup, and upright unmirrored image mapping exclusively on the TV screen. Photo checks cover the reduced pool footprint, garage-to-tree hammock attachment, grounded photo props, bedroom orientation and furnishing bounds, and walking approaches. A 5 cm interior navigation grid using the actual collision boxes and a 22 cm avatar radius reaches clear entry positions in all **17 rooms, closets, and halls**, plus an approach to all **54 solid interior furnishings**. The current scene contains **94 interior assemblies**, six garage assemblies, 21 backyard objects and three photo-based outdoor props. Passage widths include the partition thickness.
+The **32 geometry check groups** cover the original property dimensions, room floors and doorways, corrected exterior openings, starting vehicles, furnishing bounds, power interaction, backyard placement, and visibility/collision agreement in both years. A 5 cm navigation grid using the actual collision boxes and a 22 cm avatar radius reaches clear entry positions in all **17 rooms, closets, and halls** in each year. It also reaches every solid interior furnishing: **54 in 1986 and 53 in 1982**. Of 96 built interior assemblies, 94 are active in 1986 and 76 in 1982. The garage and shared backyard retain their existing contents; the photo-based outdoor props follow the selected year. Passage widths include partition thickness.
 
-The 17 deterministic driving checks include all three cars, right/left and reverse steering, braking, boost limits, rotated collision, thin-wall tunneling, moving shared bounds, entry through walls, safe rotated exits, blocked exits, world bounds, pause/release, the Volvo driving out of the actual driveway and entering both open garage bays, and the Jeep stopping at the pool. Eight input checks cover turning intent, keyboard aliases and autorepeat, tap timing, touch boost, release and blur resets, and one Space action per press. The **21 app DOM integration groups** execute the actual app logic with minimal DOM and renderer mocks; they check initialization, keyboard/touch event wiring, interaction reachability, pause/room navigation, keyboard and touch boost after removal of the speed button, a walk-through hammock, compass direction across camera modes, and the bedroom wall finish's cutaway visibility. The real slideshow controller also receives all 28 catalog entries, actual animation-frame timestamps, and page-visibility and power-switch events. These checks do not establish browser layout or graphics rendering.
+The 17 deterministic driving checks cover all three cars, steering and braking, collision, safe entry/exit, world bounds, and the actual driveway and garage approaches. Eight input checks cover turning, keyboard aliases, tap/hold boost, touch release and one Space action per press. The **29 application integration groups** run for both desktop and touch inputs using the actual application logic with minimal DOM and renderer mocks. They cover both year buttons, immediate keyboard focus after any year selection, era-specific objects and collisions, safe recovery when an appearing object overlaps the player or a car, view and position retention, active-year room drawings, color-boundary behavior, and preserved television power and slideshow timing. These checks do not establish browser layout or GPU rendering.
 
-Model renders provide visual checks of the same scene geometry. The available cloud preview environment has reported `GL_VENDOR = Disabled` and `GL_RENDERER = Disabled`, so live WebGL rendering and mobile performance remain unverified there. Deterministic behavior checks, DOM event checks and offline model renders are used for this pass. The v11 HUD was also checked in the managed browser at desktop size and in 390 px and 320 px phone-width frames using the live HTML/CSS over a static scene background. The furnished room drawing can be viewed without WebGL.
+The separate era suite covers stable mesh/material resources, supported crib and lamp geometry, year-specific props and collider state. Property-color checks cover the inclusive lot boundary, fully gray neighbor trees, grass/road exemptions, texture retention, and the shader's final-output placement. Neighborhood checks cover all 19 driveway ramps, both original curb openings, clear roads and the cable-support tree, and exact front-oak dimensions in both years. The surrounding block contains 19 generic houses, 25 total house/garage assemblies and 27 mature trees in 12 draw meshes.
+
+Model renders provide visual checks of the same scene geometry, with exact source and image hashes recorded per view. The available cloud preview environment reports `GL_VENDOR = Disabled` and `GL_RENDERER = Disabled`, so live WebGL rendering and mobile GPU performance remain unverified there. The v14 controls were checked in a native browser at desktop size and in 390 px and 320 px portrait and 667 px landscape frames using the live HTML/CSS over a static scene background. Native year-button clicks updated the year label and selected state. Both furnished room drawings are also available without WebGL. Offline previews approximate interactive lighting and reproduce selective monochrome with a per-material property mask.
 
 The v13 photo player was additionally exercised in Chrome with native image loading and its real canvas texture: consecutive photos loaded in order, the five-second timer advanced, and pause/resume preserved the current photo and remaining time. The dedicated 12-check slideshow suite covers the complete 28-photo loop, slow and failed loads, real portrait/landscape canvas pixels, and the two-image cache limit. A temporary playback-check page was removed before publication.
 
-Regenerate the room drawing with `node scripts/create_floorplan.mjs` and the furnished drawing and inventory with `node scripts/create_furnishing_plan.mjs`. To render the actual interior offline, run `node scripts/export_preview_scene.mjs --interior --output /tmp/mcknight-interior-preview/scene.json`, then the Blender script with `--views interior,rooms`. For the backyard, export without `--interior` and render with `--views backyard`. For vehicle close-ups, export with `--vehicles-only` and render `--views mustang-detail,mustang-rear,volvo-detail,volvo-rear,jeep-detail,jeep-rear`. These previews use the project's authored mesh data.
+Regenerate the room drawing with `node scripts/create_floorplan.mjs`. Generate the two furnished drawings with `node scripts/create_furnishing_plan.mjs --year 1986 --diagrams-only` and the same command with `--year 1982`. To render the actual interior offline, run `node scripts/export_preview_scene.mjs --interior --year 1986 --output /tmp/mcknight-interior-preview/scene.json`, then the Blender script with `--views interior,rooms`. Childhood bedroom review uses `--room-photos --year 1982` with the `childhood-1982` view, or the equivalent 1986 pair. Exterior exports use `--year 1986` and views `neighborhood-front,street-west,street-east`. Vehicle close-ups use `--vehicles-only` and views `mustang-detail,mustang-rear,volvo-detail,volvo-rear,jeep-detail,jeep-rear`. These previews use the project's authored mesh data.
 
 Garage review views are `garage-open` and `garage-interior` on the normal scene, or `garage-cutaway` with an export using `--garage` to remove only the garage roof and ceiling for inspection.
 

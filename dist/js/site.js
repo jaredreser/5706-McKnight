@@ -15,13 +15,79 @@ const boxFromPixels = (u0, v0, u1, v1) => {
   return { x0, x1, z0, z1 };
 };
 
+// Generic block context follows the photographed lot rhythm. These neighbors
+// are not surveyed reconstructions and carry no invented address numbers.
+function contextLot(id,side,centerX,variant,overrides={}){
+  const facing=side==='north'?1:-1,driveSide=variant%3===1?1:-1;
+  const attached=variant%4===2;
+  const frontZ=side==='north'?[-.25,.15,-.55][variant%3]:[33.0,33.5,32.7][variant%3];
+  const houseX=centerX-driveSide*.75,width=15.4+(variant%3)*.35,depth=10.2+(variant%4)*.45;
+  const lot={id,side,centerX,lotWidth:21.6,houseX,frontZ,width,depth,facing,variant,
+    roof:variant%3===2?'hip':'gable',frontGable:variant%4===0,porch:variant%3!==2,
+    garageType:attached?'attached':variant%3===0||variant<2?'detached':'none',driveSide,...overrides};
+  lot.driveX=overrides.driveX??(lot.garageType==='attached'?lot.houseX+lot.driveSide*(lot.width/2-2.85):centerX+lot.driveSide*9.0);
+  lot.garageX=lot.driveX-lot.driveSide*1.35;
+  lot.garageFrontZ=side==='north'?-21.3:54.1;
+  lot.doorX=lot.houseX+(lot.garageType==='attached'?-lot.driveSide*2.1:.5);
+  const curb=side==='north'?12.65:20.25,walkRoadEdge=side==='north'?10.31:22.59;
+  const driveHalf=lot.garageType==='attached'?2.65:1.55;
+  const end=lot.garageType==='attached'?lot.frontZ:lot.garageType==='detached'?lot.garageFrontZ:lot.frontZ-facing*(lot.depth+1.3);
+  const apron=end+facing*3.5;
+  const laneLeft=lot.driveX-driveHalf,laneRight=lot.driveX+driveHalf;
+  lot.driveway={id:id+'-drive',type:'driveway',side,curbZ:curb,walkRoadEdge,
+    points:lot.garageType==='detached'?[
+      [lot.driveX-driveHalf-.16,curb],[lot.driveX+driveHalf+.16,curb],[laneRight,walkRoadEdge],[laneRight,apron],
+      [lot.garageX+3.12,apron],[lot.garageX+3.12,end],[lot.garageX-3.12,end],[lot.garageX-3.12,apron],[laneLeft,apron],[laneLeft,walkRoadEdge]
+    ]:[[lot.driveX-driveHalf-.16,curb],[lot.driveX+driveHalf+.16,curb],[laneRight,walkRoadEdge],[laneRight,end],[laneLeft,end],[laneLeft,walkRoadEdge]]};
+  const walkEnd=side==='north'?9.24:23.66,walkStart=lot.frontZ+facing*.12;
+  lot.walkway={id:id+'-walk',type:'walkway',side,points:[[lot.doorX-.46,walkStart],[lot.doorX+.46,walkStart],[lot.doorX+.58,walkEnd],[lot.doorX-.34,walkEnd]]};
+  return lot;
+}
+const contextLots=[
+  ...Array.from({length:7},(_,i)=>contextLot(`north-west-${i+1}`,'north',-23.19-i*21.6,i,{frontGable:i===0||i===4})),
+  contextLot('north-east-corner','north',20.0,1,{houseX:19.3,driveX:30.0,driveSide:1,garageType:'detached',width:16.1,roof:'gable',porch:true}),
+  ...Array.from({length:9},(_,i)=>contextLot(`south-${i+1}`,'south',21.0-i*21.6,i+2)),
+  contextLot('beyond-junction-north','north',64.0,5,{garageType:'none'}),
+  contextLot('beyond-junction-south','south',64.0,6,{garageType:'attached'})
+];
+const contextJunction={x:39.3,width:7.6,z0:-60,z1:85,cornerRadius:3.2,status:'Approximate Landsdowne junction from the supplied aerial; not a surveyed intersection.'};
+function cornerRoadCut(cx,cz,start,end){
+  const radius=contextJunction.cornerRadius,points=[];
+  for(let i=0;i<=16;i++){const a=start+(end-start)*i/16;points.push([cx+Math.cos(a)*radius,cz+Math.sin(a)*radius]);}
+  points.push([points[0][0]+points.at(-1)[0]-cx,points[0][1]+points.at(-1)[1]-cz]);
+  return points;
+}
+const crossX0=contextJunction.x-contextJunction.width/2,crossX1=contextJunction.x+contextJunction.width/2,corner=contextJunction.cornerRadius;
+const junctionPaving=[
+  [[crossX0,contextJunction.z0],[crossX1,contextJunction.z0],[crossX1,contextJunction.z1],[crossX0,contextJunction.z1]],
+  cornerRoadCut(crossX0-corner,12.65-corner,0,Math.PI/2),
+  cornerRoadCut(crossX1+corner,12.65-corner,Math.PI/2,Math.PI),
+  cornerRoadCut(crossX0-corner,20.25+corner,-Math.PI/2,0),
+  cornerRoadCut(crossX1+corner,20.25+corner,Math.PI,Math.PI*1.5)
+];
+// A single joined cutout avoids coincident edges between separate holes when
+// the broad lawn/verge polygons are triangulated around the intersection.
+const junctionLawnCut=[[crossX0,contextJunction.z0],[crossX1,contextJunction.z0]];
+const cutArc=(cx,cz,a,b)=>{for(let i=0;i<=16;i++){const angle=a+(b-a)*i/16;junctionLawnCut.push([cx+Math.cos(angle)*corner,cz+Math.sin(angle)*corner]);}};
+cutArc(crossX1+corner,12.65-corner,Math.PI,Math.PI/2);
+cutArc(crossX1+corner,20.25+corner,Math.PI*1.5,Math.PI);
+junctionLawnCut.push([crossX1,contextJunction.z1],[crossX0,contextJunction.z1]);
+cutArc(crossX0-corner,20.25+corner,0,-Math.PI/2);
+cutArc(crossX0-corner,12.65-corner,Math.PI/2,0);
+
 export const site = {
   yardHeight: 0.15,
   roadY: 0,
   lot: { x0: -12.38, x1: 9.24, z0: -29.78, z1: 9.24 },
-  street: { x0: -52, x1: 52, z0: 12.65, z1: 20.25 },
-  sidewalk: { x0: -52, x1: 52, z0: 9.24, z1: 10.31, width: 1.07 },
-  berm: { x0: -52, x1: 52, z0: 10.31, z1: 12.65 },
+  street: { x0: -186, x1: 86, z0: 12.65, z1: 20.25 },
+  sidewalk: { x0: -186, x1: 86, z0: 9.24, z1: 10.31, width: 1.07 },
+  berm: { x0: -186, x1: 86, z0: 10.31, z1: 12.65 },
+  neighborhood: {
+    lots:contextLots,paving:contextLots.flatMap(lot=>[lot.driveway,lot.walkway]),
+    oppositeSidewalk:{z0:22.59,z1:23.66,width:1.07},oppositeBerm:{z0:20.25,z1:22.59},
+    junction:contextJunction,junctionPaving,junctionLawnCut,
+    status:'Photographed street character with generic neighboring ranch houses; positions and trees are approximate.'
+  },
   house: {
     main: boxFromPixels(185, 700, 554, 964),
     westWing: boxFromPixels(185, 634, 303, 700),
@@ -59,7 +125,13 @@ export const site = {
   },
   sapling: { x: -5.65, z: 4.75, height: 1.3716, crownWidth: 0.90 },
   shrubs: { height: 0.98, width: 0.98, depth: 0.86 },
-  bounds: { x0: -49, x1: 49, z0: -34, z1: 29 },
+  bounds: { x0: -180, x1: 78, z0: -49, z1: 72 },
+};
+
+const insidePolygon=(x,z,points)=>{
+  let inside=false;
+  for(let i=0,j=points.length-1;i<points.length;j=i++)if((points[i][1]>z)!==(points[j][1]>z)&&x<(points[j][0]-points[i][0])*(z-points[i][1])/(points[j][1]-points[i][1])+points[i][0])inside=!inside;
+  return inside;
 };
 
 export function surfaceHeight(x, z) {
@@ -77,8 +149,21 @@ export function surfaceHeight(x, z) {
   if (x > h.main.x0 + .34 && x < h.main.x1 - .34 && z > h.main.z1 - h.porchDepth && z < h.main.z1 - .20) return h.wallY + .035;
   if (Math.abs(x - h.frontDoorX) < .84 && z >= -.27 && z <= .21) return h.wallY;
   if (Math.abs(x - h.frontDoorX) < .89 && z > .21 && z < .58) return h.wallY * .60;
+  const context=site.neighborhood,junction=context?.junction;
+  if(context?.junctionPaving.some(p=>insidePolygon(x,z,p)))return site.roadY;
   if (z >= site.street.z0 && z <= site.street.z1) return site.roadY;
-  if (z >= site.sidewalk.z0 && z <= site.sidewalk.z1) return site.yardHeight + .024;
+  const sidewalkRuns=!junction||Math.abs(x-junction.x)>=junction.width/2+2.34;
+  if (sidewalkRuns&&z >= site.sidewalk.z0 && z <= site.sidewalk.z1) return site.yardHeight + .024;
+  if(context&&sidewalkRuns&&z>=context.oppositeSidewalk.z0&&z<=context.oppositeSidewalk.z1)return site.yardHeight+.024;
+  if(junction){
+    const dx=Math.abs(x-junction.x),inner=junction.width/2+2.34;
+    if(dx>=inner&&dx<=inner+1.07&&z>=junction.z0&&z<=junction.z1)return site.yardHeight+.024;
+  }
+  for(const paving of context?.paving||[])if(insidePolygon(x,z,paving.points)){
+    if(paving.type==='walkway')return site.yardHeight+.018;
+    const t=Math.max(0,Math.min(1,(z-paving.curbZ)/(paving.walkRoadEdge-paving.curbZ)));
+    return .008+(site.yardHeight+.018-.008)*t;
+  }
   if (z > site.sidewalk.z1 && z < site.street.z0) {
     let inDrive = false;
     const p = site.driveway.points;

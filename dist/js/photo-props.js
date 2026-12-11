@@ -54,7 +54,7 @@ export function buildPhotoProps(THREE,site){
     const scale=p.scale.x;x*=scale;z*=scale;w*=scale;d*=scale;y0*=scale;y1*=scale;
     const a=p.rotation.y,c=Math.cos(a),s=Math.sin(a),wx=p.position.x+x*c+z*s,wz=p.position.z-x*s+z*c;
     const hx=(Math.abs(w*c)+Math.abs(d*s))/2,hz=(Math.abs(d*c)+Math.abs(w*s))/2;
-    colliders.push({name,type:'photo-prop',itemId:id,furnishingId:id,roomId:p.userData.roomId,enabled:true,
+    colliders.push({name,type:'photo-prop',itemId:id,furnishingId:id,roomId:p.userData.roomId,eras:p.userData.eras,enabled:true,
       minX:wx-hx,maxX:wx+hx,minZ:wz-hz,maxZ:wz+hz,minY:p.position.y+y0,maxY:p.position.y+y1});
   }
   function wheel(p,label,x,y,z,r,width,spokes,rimMat=m.silver){
@@ -72,7 +72,8 @@ export function buildPhotoProps(THREE,site){
   {
     const id='photo-red-bicycle';
     const p=item(id,'Jared’s red childhood bicycle',-.60,15.40,.61,1.37,.98,roadY,{
-      yaw:Math.PI/2,roomId:'street',spatialScope:'street',symbol:'bicycle',photoReference:'IMG_9964(1).jpeg',
+      yaw:Math.PI/2,roomId:'street',spatialScope:'street',symbol:'bicycle',photoReference:'IMG_9964(1).jpeg',eras:[1986],
+      eraBasis:'The child-sized red bicycle is assigned to the later childhood era as an inference.',
       notes:'Red frame, front shield, high silver bars and bright spoked wheels follow the photo. Approximate 0.51 m wheel diameter; resting street position is inferred. Static, supported by its kickstand.'
     });
     const r=.255,rear=[0,r,.42],front=[0,r,-.42],bottom=[0,.285,.045],seat=[0,.615,.16],head=[0,.655,-.29];
@@ -140,7 +141,7 @@ export function buildPhotoProps(THREE,site){
     const id='photo-spring-horse';
     const scale=.76;
     const p=item(id,'White spring rocking horse',-.45,-16.65,1.02*scale,1.56*scale,1.43*scale,yardY,{
-      yaw:-.35,symbol:'spring-horse',photoReference:'IMG_9959.jpeg',modelScale:scale,
+      yaw:-.35,symbol:'spring-horse',photoReference:'IMG_9959.jpeg',modelScale:scale,eras:[1982],eraBasis:'1982-only placement requested by Jared.',
       notes:'White molded horse, dark hooves, cream decorative saddle, red handgrips and silver spring frame follow the photograph. Approximately 1.08 m tall and 1.05 m long including frame; backyard resting position and dimensions are inferred.'
     });
     p.scale.setScalar(scale);
@@ -247,7 +248,7 @@ export function buildPhotoProps(THREE,site){
     const id='photo-baby-carriage';
     const scale=.87;
     const p=item(id,'Navy and cream baby carriage',-3.65,-24.0,.84*scale,1.68*scale,1.39*scale,yardY,{
-      symbol:'pram',photoReference:'IMG_9952.jpeg',modelScale:scale,
+      symbol:'pram',photoReference:'IMG_9952.jpeg',modelScale:scale,eras:[1982],eraBasis:'1982-only placement requested by Jared; the source album photograph is labeled March 1982.',
       notes:'Dark navy/cream body, curved side decoration, high hood, large pale spokes and thin tires follow the March 1982 photograph. Approximately 1.19 m tall, 1.29 m long including handle and 0.69 m wide. Position beside the garage and dimensions are inferred.'
     });
     p.scale.setScalar(scale);
@@ -332,10 +333,16 @@ export function buildPhotoProps(THREE,site){
   }
 
   const result=kit.finish();
+  let visible=true;
+  function applyColliderEra(){for(const collider of colliders)collider.enabled=visible&&collider.eras.includes(result.getEra());}
+  function setEra(year){result.setEra(year);applyColliderEra();return result.getEra();}
+  function setVisible(on){visible=Boolean(on);result.setVisible(visible);applyColliderEra();}
+  applyColliderEra();
   result.group.userData.note='Original 3D reconstructions of the photographed red bicycle, white spring horse and navy/cream baby carriage. Dimensions and exact placement are estimated; no people or uploaded photo pixels are included.';
-  return {...result,colliders,notes:[
+  return {...result,colliders,setEra,setVisible,notes:[
     'The red bicycle stands on the street with a kickstand; it is a static photo-based prop, separate from the drivable family cars.',
     'The spring horse and baby carriage are separate backyard objects, matching their separate photographs.',
+    'The carriage and spring horse appear only in 1982. The red bicycle appears only in 1986 as a later-childhood inference. Their existing mesh and collision parts switch together without rebuilding.',
     'Equipment dimensions, unphotographed surfaces and resting positions remain inferred. Photo references are documented by filename only.'
   ]};
 }

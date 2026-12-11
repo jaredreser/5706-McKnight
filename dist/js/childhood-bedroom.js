@@ -135,7 +135,7 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
   const floor=kit.item({id:'child-photo-carpet',name:'Warm brown bedroom carpet',roomId:'child',x:(L+R)/2,z:(N+S)/2,width:R-L-.13,depth:S-N-.07,height:.004,bottom:.002,collide:false,category:'floor',symbol:'floor'});
   kit.box(floor,'close pile carpet surface',R-L-.13,.004,S-N-.07,0,.002,0,carpet);
 
-  const a=anchors.bed,bedItem=kit.item({id:'child-bed',name:'Child’s yellow bed',roomId:'child',x:a.x,z:a.z,width:a.width,depth:a.depth,height:.86,yaw:Math.PI,headDirection:'south',symbol:'bed',
+  const a=anchors.bed,bedItem=kit.item({id:'child-bed',name:'Child’s yellow bed',roomId:'child',x:a.x,z:a.z,width:a.width,depth:a.depth,height:.86,yaw:Math.PI,headDirection:'south',symbol:'bed',eras:[1986],
     notes:'Head and pillow face south. Yellow cover, navy skirt, ivory pillow and dark yellow-tied bolster follow the photographs; size remains twin-scale.'});
   // Use the established bed-symbol convention (local head at -Z, yaw PI)
   // while the construction coordinates below remain in room-facing axes.
@@ -155,7 +155,7 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
     tube(bed,'bolster ribbon lower bow loop',[[sx*.405,.733,.862],[sx*.47,.705,.887],[sx*.465,.677,.872],[sx*.40,.725,.862]],.006,ribbon,20);
     const tail=kit.box(bed,'yellow bolster ribbon tail',.018,.11,.005,sx*.418,.665,.945,ribbon);tail.rotation.z=sx*.18;
   }
-  const folded=kit.item({id:'child-patchwork-quilt',name:'Folded rust and yellow patchwork quilt',roomId:'child',x:a.x,z:a.quilt.z,width:.99,depth:.34,height:.055,bottom:.605,collide:false,category:'detail',symbol:'textile',
+  const folded=kit.item({id:'child-patchwork-quilt',name:'Folded rust and yellow patchwork quilt',roomId:'child',x:a.x,z:a.quilt.z,width:.99,depth:.34,height:.055,bottom:.605,collide:false,category:'detail',symbol:'textile',eras:[1986],
     notes:'The dark, rust-red and yellow geometric patchwork is based on IMG_9948.jpeg. Its resting position at the foot is inferred.'});
   cushion(folded,'folded quilt soft body',.99,.045,.34,0,.023,0,quiltEdge,.02);
   const qg=new THREE.PlaneGeometry(.985,.335,20,10),qp=qg.attributes.position;
@@ -163,7 +163,7 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
   qg.computeVertexNormals();const qt=kit.mesh(folded,'visible stitched patchwork quilt face',qg,quilt,0,.048,0);qt.rotation.x=-Math.PI/2;
   for(const x of [-.484,.484])tube(folded,'folded quilt bound edge',[[x,.045,-.15],[x,.052,0],[x,.045,.15]],.005,quiltEdge,14);
 
-  const shelf=anchors.headboard,headboard=kit.item({id:'child-headboard-shelves',name:'South headboard bookshelf',roomId:'child',x:shelf.x,z:shelf.z,width:shelf.width,depth:shelf.depth,height:shelf.upperY,symbol:'shelf',
+  const shelf=anchors.headboard,headboard=kit.item({id:'child-headboard-shelves',name:'South headboard bookshelf',roomId:'child',x:shelf.x,z:shelf.z,width:shelf.width,depth:shelf.depth,height:shelf.upperY,symbol:'shelf',eras:[1986],
     notes:'Two open shelves behind the north-facing child, with original lamps and keepsakes on their separate support levels.'});
   for(const x of [-shelf.width/2+.018,shelf.width/2-.018])kit.box(headboard,'headboard shelf side',.036,shelf.upperY,shelf.depth,x,shelf.upperY/2,0,oak);
   for(const top of [.16,shelf.lowerY,shelf.upperY])kit.box(headboard,'headboard level board',shelf.width,.034,shelf.depth,0,top-.017,0,oak);
@@ -280,11 +280,17 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
 
   const result=kit.finish();
   const wallBatches=result.group.children.filter(mesh=>mesh.material===wallPaint);
+  let cutaway=false;
+  const applyCutaway=()=>{for(const mesh of wallBatches)mesh.visible=result.group.visible&&!cutaway&&mesh.userData.eras.includes(result.getEra());};
   result.group.userData={...result.group.userData,referencePhotos:['IMG_9962.jpeg','IMG_9956.jpeg','IMG_9948.jpeg','IMG_9963(1).jpeg'],bedHeadDirection:'south',southWindowPreserved:true};
-  return {...result,anchors,setCutaway(on){for(const mesh of wallBatches)mesh.visible=!on;},notes:[
+  return {...result,anchors,
+    setEra(year){result.setEra(year);applyCutaway();return result.getEra();},
+    setVisible(on){result.setVisible(on);applyCutaway();},
+    setCutaway(on){cutaway=Boolean(on);applyCutaway();},notes:[
     'North-facing seated portrait establishes the headboard and keepsakes to the south. Photo-left corresponds to east.',
     'Yellow mattress cover, dark bolster tied yellow, red gathered curtains and white louvers follow the family photographs.',
     'The low table is .36 m high; rocking chair placement and exact furniture dimensions are inferred within the existing room.',
     'Pale blue inner finish panels preserve every existing entry, closet and window opening. They hide in cutaway views.',
+    'The yellow bed, its pillow/bolster, folded quilt and headboard shelves belong to the 1986 view. Walls, curtains, rocking chair, table, wall art and carpet remain available in both eras.',
   ]};
 }

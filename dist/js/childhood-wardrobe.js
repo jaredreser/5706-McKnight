@@ -149,8 +149,8 @@ export function buildChildhoodWardrobe(THREE,site,plan){
       [.015,railY+.034,-.016],[.045,railY+.035,-.016],[.065,railY+.014,-.016],[.062,railY-.012,-.016]
     ],.0045,metal,26);
   }
-  function garment(def){return kit.item({roomId:'child-closet',z:-5.30,depth:.16,category:'detail',symbol:'clothes',collide:false,...def});}
-  const rail=kit.item({id:'child-closet-clothes-rail',name:'Closet rail and three hangers',roomId:'child-closet',x:4.60,z:-5.41,width:1.88,depth:.23,height:.14,bottom:1.70,category:'detail',symbol:'clothes',collide:false,
+  function garment(def){return kit.item({roomId:'child-closet',z:-5.30,depth:.16,category:'detail',symbol:'clothes',collide:false,eras:[1986],eraBasis:'Child-sized photographed outfits assigned to the later childhood era as an inference.',...def});}
+  const rail=kit.item({id:'child-closet-clothes-rail',name:'Child closet clothes rail',roomId:'child-closet',x:4.60,z:-5.41,width:1.88,depth:.23,height:.14,bottom:1.70,category:'detail',symbol:'clothes',collide:false,
     notes:'Short shared rail holds the three child-sized outfits. Its height and spacing are practical estimates within the existing closet.'});
   rod(rail,'shared horizontal closet clothes rail',[-.93,.055,.094],[.93,.055,.094],.013,metal,16);
   for(const x of [-.90,.90]){
@@ -211,7 +211,8 @@ export function buildChildhoodWardrobe(THREE,site,plan){
   result.notes=[
     'The child closet contains the photographed mirrored RESER ringer shirt and red striped bicycle polo, plus a remembered white taekwondo uniform with basic yin-yang patches.',
     'Shirts are original 3D geometry with simple procedural cloth and patch textures. Family photographs are references only and are not published.',
-    'The three outfits hang in the existing closet footprint. Their soft, thin cloth is non-blocking so the closet doorway and walk point stay accessible.'
+    'The three outfits hang in the existing closet footprint. Their soft, thin cloth is non-blocking so the closet doorway and walk point stay accessible.',
+    'The three child-sized outfits and their hangers appear in 1986 only as a later-childhood inference. The shared closet rail remains in both years.'
   ];
   return result;
 }

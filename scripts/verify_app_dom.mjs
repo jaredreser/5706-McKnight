@@ -37,7 +37,7 @@ class ElementMock{
     this.tagName=tag.toUpperCase();this.id=id;this.dataset={};this.hidden=false;
     this.style={};this.children=[];this.attributes={};this.events={};this.disabled=false;
     const values=new Set();
-    this.classList={add:s=>values.add(s),remove:s=>values.delete(s),toggle:(s,on)=>on?values.add(s):values.delete(s)};
+    this.classList={add:s=>values.add(s),remove:s=>values.delete(s),toggle:(s,on)=>on?values.add(s):values.delete(s),contains:s=>values.has(s)};
   }
   addEventListener(type,fn){(this.events[type]??=[]).push(fn);}
   setAttribute(key,value){this.attributes[key]=String(value);}
@@ -84,12 +84,21 @@ for(const match of html.matchAll(/<([a-z-]+)[^>]*?\bid="([^"]+)"[^>]*>/g)){
 const views=[...html.matchAll(/<button[^>]+data-view="([^"]+)"[^>]*>/g)].map(match=>{
   const element=new ElementMock('button');element.dataset.view=match[1];return element;
 });
+const years=[...html.matchAll(/<button[^>]+data-year="([^"]+)"[^>]*>/g)].map(match=>{
+  const element=new ElementMock('button');element.dataset.year=match[1];return element;
+});
 elements.set('#scale-bar div',new ElementMock('div'));
 globalThis.Element=ElementMock;
 globalThis.document={
   activeElement:null,body:new ElementMock('body'),documentElement:new ElementMock('html'),hidden:false,events:{},
   createElement:tag=>tag==='canvas'?new CanvasMock():new ElementMock(tag),
-  querySelector:selector=>elements.get(selector),querySelectorAll:selector=>selector==='[data-view]'?views:[],
+  querySelector:selector=>elements.get(selector),
+  querySelectorAll(selector){
+    if(selector==='[data-view]')return views;
+    if(selector==='button[data-year]')return years;
+    if(selector==='[data-year]')return this.body.dataset.year?[this.body,...years]:years;
+    return [];
+  },
   addEventListener(type,fn){(this.events[type]??=[]).push(fn);},
 };
 globalThis.window=globalThis;window.events={};
@@ -156,6 +165,66 @@ try{
   const player=()=>({...model.player});
   const near=(a,b,tolerance=1e-6)=>assert(Math.abs(a-b)<tolerance,`${a} approximately equals ${b}`);
   const spawn=()=>model.chooseView('walk',[1.35,8.8]);
+  const visibleInScene=mesh=>{for(let object=mesh;object;object=object.parent)if(!object.visible)return false;return true;};
+  const {surfaceHeight}=await import(pathToFileURL(path.join(dist,'js/site.js')).href);
+  const {pointInPolygon}=await import(pathToFileURL(path.join(dist,'js/floorplan.js')).href);
+  const solid=[...model.house.colliders,...model.grounds.colliders,...model.neighborhood.colliders,...model.interior.colliders,...model.vehicles.colliders,...model.furnishings.colliders,...model.backyard.colliders,...model.photoProps.colliders];
+  const occupiesAvatar=(c,x,z)=>{
+    const floor=surfaceHeight(x,z);
+    return(c.maxY??Infinity)>floor+.06&&(c.minY??-Infinity)<floor+1.85&&x>c.minX-.22&&x<c.maxX+.22&&z>c.minZ-.22&&z<c.maxZ+.22;
+  };
+  const blocked=(x,z)=>solid.some(c=>c.enabled!==false&&occupiesAvatar(c,x,z));
+  const clickYear=year=>{
+    const button=years.find(candidate=>Number(candidate.dataset.year)===year);
+    assert(button,`The actual HTML exposes the ${year} button`);button.focus();button.fire('click');
+    assert(document.activeElement===model.renderer.domElement,'A year-button click returns keyboard focus to the 3D canvas');
+  };
+  function assertYearUI(year){
+    assert.equal(model.year,year);assert.equal(document.body.dataset.year,String(year));
+    assert.equal(document.querySelector('#identity-era').textContent,String(year));
+    assert.equal(document.querySelector('#room-drawing').getAttribute('href'),year===1982?'./previews/furnished-plan-1982.svg':'./previews/furnished-plan.svg');
+    if(model.view==='walk')assert.equal(document.querySelector('#location-eyebrow').textContent.split(' · ').at(-1),String(year));
+    assert.equal(years.length,2);
+    assert.equal(years.filter(button=>button.getAttribute('aria-pressed')==='true').length,1,'Exactly one year is pressed');
+    assert.equal(years.filter(button=>button.classList.contains('selected')).length,1,'Exactly one year has the selected style');
+    for(const button of years){
+      const expected=Number(button.dataset.year)===year;
+      assert.equal(button.getAttribute('aria-pressed'),String(expected));assert.equal(button.classList.contains('selected'),expected);
+    }
+  }
+  function assertItemEra(collection,id,active){
+    const item=collection.items.find(candidate=>candidate.id===id);assert(item,`Era item ${id} exists`);
+    assert.equal(item.active,active,`${id} item activity matches the selected year`);
+    const meshes=[];collection.group.traverse(object=>{if(object.isMesh&&object.userData.furnishingIds?.includes(id))meshes.push(object);});
+    assert(meshes.length,`${id} has actual batched geometry`);
+    assert(meshes.every(object=>visibleInScene(object)===active),`${id} mesh visibility matches the selected year`);
+    const colliders=collection.colliders.filter(c=>(c.furnishingId||c.itemId)===id);
+    assert(colliders.every(c=>c.enabled===active),`${id} collision parts match its visible state`);
+  }
+  function assertEraItems(year){
+    assertYearUI(year);assert.equal(model.furnishings.getEra(),year);assert.equal(model.photoProps.getEra(),year);assert.equal(Number(model.grounds.getEra()),year);
+    for(const id of ['child-crib-1982','child-yellow-drummer-lamp-1982'])assertItemEra(model.furnishings,id,year===1982);
+    for(const id of ['child-bed','child-patchwork-quilt','child-headboard-shelves','child-yellow-drummer-lamp','child-reser-shirt','child-red-striped-polo','child-taekwondo-uniform','child-comic-stack','child-table-comic'])assertItemEra(model.furnishings,id,year===1986);
+    for(const id of ['child-blue-soldier-lamp','child-small-brown-plush'])assertItemEra(model.furnishings,id,true);
+    for(const id of ['photo-baby-carriage','photo-spring-horse'])assertItemEra(model.photoProps,id,year===1982);
+    assertItemEra(model.photoProps,'photo-red-bicycle',year===1986);
+    assert(model.furnishings.getRoomSummary('child').includes(year===1982?'crib':'bed'),'Room description follows the visible bed/crib era');
+  }
+  function switchPreservingState(year){
+    const before={view:model.view,camera:model.camera,position:model.camera.position.clone(),quaternion:model.camera.quaternion.clone(),zoom:model.camera.zoom,
+      player:player(),tv:model.tvSlideshow.getState(),tvPower:television.getState().on,computerPower:computer.getState().on,
+      furnishings:model.furnishings.group,interactives:model.furnishings.interactives,cars:model.vehicles.instances.map(vehicle=>({vehicle,position:vehicle.group.position.clone(),yaw:vehicle.group.rotation.y}))};
+    clickYear(year);assertYearUI(year);
+    assert.equal(model.view,before.view);assert.equal(model.camera,before.camera);
+    assert(model.camera.position.equals(before.position));assert(model.camera.quaternion.equals(before.quaternion));assert.equal(model.camera.zoom,before.zoom);
+    assert.deepEqual(player(),before.player,'A clear avatar position survives a year change');
+    assert.deepEqual(model.tvSlideshow.getState(),before.tv,'Year switching does not reset the current photo or its timer');
+    assert.equal(television.getState().on,before.tvPower);assert.equal(computer.getState().on,before.computerPower);
+    assert.equal(model.furnishings.group,before.furnishings);assert.equal(model.furnishings.interactives,before.interactives);
+    const liveScreens=[];model.furnishings.group.traverse(object=>{if(object.material?.name==='remembered television curved glass')liveScreens.push(object.material);});
+    assert.deepEqual(liveScreens,[tvMaterial],'Era/color handling retains the live television material reference');
+    for(const pose of before.cars){assert(pose.vehicle.group.position.equals(pose.position),'A clear parked/active car retains its pose');near(pose.vehicle.group.rotation.y,pose.yaw);}
+  }
 
   const firstUpdateCount=tvProbe.updateTimes.length;
   tick(2);const start=player();
@@ -166,6 +235,34 @@ try{
   assert.equal(document.querySelector('#hint').hidden,true,'Walking does not show the arrow-key tutorial');
   assert.equal(document.querySelector('#joystick').hidden,!touchMode,'The plain movement pad remains available on touch screens only');
   assert.equal(document.querySelector('#location-name').textContent,'House and yard','The larger location plaque updates from actual player position');
+  assertEraItems(1986);
+  assert.equal(tvMaterial.userData.propertyColor,undefined,'TV material stays exempt from the exterior color treatment');
+  const coloredGround=[],boundaryGround=[],roadJointBatches=[],neighborMeshes=[],neighborTree=[];
+  model.grounds.group.traverse(object=>{
+    if(!object.isMesh)return;
+    if(/lawn|berm|McKnight-Street|approximate-Landsdowne-junction/i.test(object.name))coloredGround.push(object);
+    else if(/sidewalk|curb|driveway|walk|neighborhood-paving/i.test(object.name))boundaryGround.push(object);
+    if(object.name==='pavement-joints')roadJointBatches.push(object);
+  });
+  model.neighborhood.group.traverse(object=>{if(object.isMesh)neighborMeshes.push(object);});
+  model.backyard.group.traverse(object=>{if(object.isMesh&&object.userData.furnishingIds?.includes('backyard-cable-tree'))neighborTree.push(object);});
+  assert(coloredGround.length&&neighborMeshes.length&&neighborTree.length,'Ground, neighborhood, and the east neighbor tree are integrated');
+  for(const object of coloredGround){assert.equal(object.userData.keepColor,true,`${object.name} retains ground color`);assert.equal(object.material.userData.propertyColor,undefined);}
+  assert(boundaryGround.length,'Sidewalks, curbs, and driveways are separate from the road-color exception');
+  for(const object of boundaryGround)assert.equal(object.material.userData.propertyColor?.mode,'outside-lot',`${object.name} uses the lot boundary`);
+  assert(roadJointBatches.some(object=>object.userData.keepColor&&object.material.userData.propertyColor===undefined),'Road-joint batches retain color');
+  assert(roadJointBatches.some(object=>object.material.userData.propertyColor?.mode==='outside-lot'),'Other pavement-joint batches use the property boundary');
+  const keepsColor=object=>{for(let node=object;node;node=node.parent)if(node.userData.keepColor===true)return true;return object.material?.userData.keepColor===true;};
+  for(const object of [...neighborMeshes,...neighborTree]){
+    if(keepsColor(object))assert.equal(object.material.userData.propertyColor,undefined);
+    else assert.equal(object.material.userData.propertyColor?.mode,'always-gray',`${object.name} is a complete grayscale neighbor object`);
+  }
+  for(const object of neighborTree)assert.equal(object.userData.monochrome,true,'Neighbor-tree ownership survives geometry batching');
+  for(const vehicle of model.vehicles.instances){
+    const treated=[];vehicle.group.traverse(object=>{if(object.isMesh)treated.push(object);});
+    assert(treated.length&&treated.every(object=>object.material.userData.propertyColor?.mode==='outside-lot'),'Actual cars use a moving world-space boundary');
+    assert.equal(model.propertyColor.sampleMask(vehicle.group.position),vehicle.id==='volvo'?0:1);
+  }
 
   const setHidden=hidden=>{document.hidden=hidden;for(const fn of document.events.visibilitychange||[])fn({type:'visibilitychange',target:document});};
   setHidden(true);
@@ -201,6 +298,12 @@ try{
   assert.equal(compassDirection.textContent,'W');assert.equal(compassBearing.textContent,'270°','The west-facing parked Mustang and chase camera agree');
   key('Space',true,true);tick(2);assert.equal(model.driving.active?.vehicle.id,'mustang','Held Space repeat must not exit');key('Space',false);
   const car=model.driving.active.vehicle,startYaw=car.group.rotation.y;
+  const activeDrive=model.driving.active;
+  key('ArrowUp');tick(4);assert(model.driving.active.speed>0);
+  switchPreservingState(1982);assert.equal(model.driving.active,activeDrive);assert.equal(model.driving.active.speed,0,'Changing years pauses active driving');
+  const pausedYearPose=car.group.position.clone();tick(8);
+  assert(car.group.position.equals(pausedYearPose),'A held throttle is cleared by year switching');assert.equal(model.driving.active.speed,0);
+  key('ArrowUp',false);switchPreservingState(1986);assert.equal(model.driving.active,activeDrive);
   key('ArrowUp');key('ArrowRight');tick(45);key('ArrowRight',false);key('ArrowUp',false);
   assert(model.driving.active.speed>0&&car.group.rotation.y<startYaw,'Car accelerates and steers right');
   model.chooseView('aerial');assert.equal(model.driving.active.speed,0,'Changing view parks motion');
@@ -237,15 +340,76 @@ try{
   assert.equal(model.driving.active,null);assert.equal(model.view,'walk');assert.equal(document.body.dataset.mode,'walk');
   assert.equal(parkedCar.group.userData.parked,true);assert(parkedCar.group.position.equals(parkedPosition));
 
+  // Use the HTML button handlers, with the same built scene and live TV. A
+  // year change preserves clear visitor/car poses and the selected camera view.
+  spawn();tick(2);switchPreservingState(1982);assertEraItems(1982);
+  switchPreservingState(1986);assertEraItems(1986);
+  for(const view of ['rooms','front','walk']){
+    model.chooseView(view);tick(2);switchPreservingState(1982);switchPreservingState(1986);
+  }
+  spawn();key('ArrowUp');tick(4);clickYear(1982);const stoppedByYear=player();tick(12);
+  assert.deepEqual(player(),stoppedByYear,'Changing years clears a held walking key');key('ArrowUp',false);clickYear(1986);
+  joystick.fire('pointerdown',{pointerId:20,...touchForward});tick(4);clickYear(1982);const stoppedTouchByYear=player();tick(12);
+  assert.deepEqual(player(),stoppedTouchByYear,'Changing years clears held touch movement');joystick.fire('pointerup',{pointerId:20});clickYear(1986);
+
+  // Stand in currently free space that will become occupied. These points are
+  // found from the actual colliders, rather than inventing a synthetic obstacle.
+  const recoveredWalkers=[];
+  for(const {from,to,id,collection} of [
+    {from:1982,to:1986,id:'child-bed',collection:model.furnishings},
+    {from:1986,to:1982,id:'photo-baby-carriage',collection:model.photoProps},
+  ]){
+    clickYear(from);
+    const future=collection.colliders.filter(c=>(c.furnishingId||c.itemId)===id);
+    assert(future.length&&future.every(c=>c.enabled===false),`${id} is absent before its year`);
+    const room=id==='child-bed'?model.floorPlan.rooms.find(room=>room.id==='child'):null;
+    let freePoint=null;
+    for(const obstacle of future){
+      for(let x=obstacle.minX-.20;!freePoint&&x<=obstacle.maxX+.20;x+=.06){
+        for(let z=obstacle.minZ-.20;z<=obstacle.maxZ+.20;z+=.06){
+          if(!occupiesAvatar(obstacle,x,z)||blocked(x,z)||(room&&!pointInPolygon(x,z,room.polygon)))continue;
+          freePoint=[x,z];break;
+        }
+      }
+      if(freePoint)break;
+    }
+    assert(freePoint,`${id} has a free prior-year point that becomes occupied`);
+    model.chooseView('walk',freePoint);tick(2);assert.equal(blocked(model.player.x,model.player.z),false);
+    const beforeRecovery=player();clickYear(to);
+    assert.equal(blocked(model.player.x,model.player.z),false,`${id} cannot trap the avatar when it appears`);
+    assert(Math.hypot(model.player.x-beforeRecovery.x,model.player.z-beforeRecovery.z)>.001,'The overlapping visitor is moved to clear space');
+    if(room)assert(pointInPolygon(model.player.x,model.player.z,room.polygon),'Bedroom recovery stays in the same room');
+    recoveredWalkers.push(id);
+  }
+
+  // Park the existing Jeep over the later bicycle's currently empty street
+  // position, then make the bicycle appear through the real year button.
+  spawn();clickYear(1982);
+  const jeep=model.vehicles.instances.find(vehicle=>vehicle.id==='jeep'),bike=model.photoProps.items.find(item=>item.id==='photo-red-bicycle');
+  const savedJeep={x:jeep.group.position.x,y:jeep.group.position.y,z:jeep.group.position.z,yaw:jeep.group.rotation.y};
+  const unchangedCars=model.vehicles.instances.filter(vehicle=>vehicle!==jeep).map(vehicle=>({vehicle,position:vehicle.group.position.clone(),yaw:vehicle.group.rotation.y}));
+  model.vehicles.updatePose(jeep,{x:bike.x,y:surfaceHeight(bike.x,bike.z),z:bike.z,yaw:0});
+  const overlappingCarPose=jeep.group.position.clone();
+  const bikeColliders=model.photoProps.colliders.filter(c=>(c.furnishingId||c.itemId)==='photo-red-bicycle');
+  const carOverlaps=box=>{
+    const c=jeep.collider,p=jeep.group.position;
+    return(box.maxY??Infinity)>p.y+.18&&(box.minY??-Infinity)<p.y+jeep.localBounds.max.y&&c.maxX>box.minX&&c.minX<box.maxX&&c.maxZ>box.minZ&&c.minZ<box.maxZ;
+  };
+  assert(bikeColliders.some(carOverlaps),'Recovery setup overlaps the actual future bicycle collision parts');
+  clickYear(1986);
+  assert(!jeep.group.position.equals(overlappingCarPose),'A newly appearing bicycle relocates an overlapping parked car');
+  assert(bikeColliders.every(box=>!carOverlaps(box)),'The recovered Jeep clears every active bicycle part');
+  for(const pose of unchangedCars){assert(pose.vehicle.group.position.equals(pose.position));near(pose.vehicle.group.rotation.y,pose.yaw);}
+  model.vehicles.updatePose(jeep,savedJeep);spawn();tick(2);assertEraItems(1986);
+
   // Exercise the app's view transition against the actual batched meshes. A
   // hidden ancestor also counts, so hiding the whole bedroom cannot pass.
   const bedroom=model.furnishings.group.children.find(group=>group.userData.bedHeadDirection==='south');
   assert(bedroom,'The photographed bedroom is present in the live scene');
   const bedroomMeshes=[];bedroom.traverse(object=>{if(object.isMesh)bedroomMeshes.push(object);});
   const wallFinish=bedroomMeshes.filter(mesh=>mesh.material.name==='child pale blue photo wall finish');
-  const bedroomProps=bedroomMeshes.filter(mesh=>!wallFinish.includes(mesh));
+  const bedroomProps=bedroomMeshes.filter(mesh=>!wallFinish.includes(mesh)&&(!mesh.userData.eras||mesh.userData.eras.includes(model.year)));
   assert(wallFinish.length&&bedroomProps.length,'The bedroom contains wall finishes and independent prop geometry');
-  const visibleInScene=mesh=>{for(let object=mesh;object;object=object.parent)if(!object.visible)return false;return true;};
   const bedroomViewStates=['walk','rooms','cutaway','walk'].map(view=>{
     model.chooseView(view);tick(1);
     return {view:model.view,walls:wallFinish.map(visibleInScene),propsVisible:bedroomProps.every(visibleInScene)};
@@ -257,13 +421,7 @@ try{
     {view:'walk',walls:Array(wallFinish.length).fill(true),propsVisible:true},
   ],'Bedroom walls hide in Rooms and Cutaway, restore in Walk, and leave every bedroom prop visible');
 
-  const {surfaceHeight}=await import(pathToFileURL(path.join(dist,'js/site.js')).href);
   assert.equal(model.photoProps.items.length,3,'Photo-based bike, horse and pram are integrated into the actual app');
-  const solid=[...model.house.colliders,...model.interior.colliders,...model.vehicles.colliders,...model.furnishings.colliders,...model.backyard.colliders,...model.photoProps.colliders];
-  const blocked=(x,z)=>{
-    const floor=surfaceHeight(x,z);
-    return solid.some(c=>c.enabled!==false&&(c.maxY??Infinity)>floor+.06&&(c.minY??-Infinity)<floor+1.85&&x>c.minX-.22&&x<c.maxX+.22&&z>c.minZ-.22&&z<c.maxZ+.22);
-  };
   const reachablePrompts=[];
   for(const target of model.furnishings.interactives||[]){
     let point=null;
@@ -286,6 +444,8 @@ try{
       assert.equal(model.tvSlideshow.getState().index,paused.index);
       setHidden(true);setHidden(false);
       assert.equal(model.tvSlideshow.getState().playing,false,'Visibility cannot restart a TV that is switched off');
+      switchPreservingState(1982);switchPreservingState(1986);
+      assert.equal(television.getState().on,false);assert.equal(tvMaterial.map,null,'Changing years keeps a switched-off TV off');
     }else{
       assert(computerMaterial.map,'Space retains the computer’s separate terminal texture');
       assert.notEqual(computerMaterial.map,tvProbe.controller.texture,'The computer never shows TV photos');
@@ -314,7 +474,29 @@ try{
   assert(document.querySelector('#compass').getAttribute('aria-label').includes('south'),'Compass direction is accessible');
 
   assert.equal(tvProbe.updateTimes.at(-1),clock,'The slideshow stays wired to the app RAF through all view transitions');
-  console.log(JSON.stringify({passed:true,pointer:touchMode?'coarse':'fine',scope:'Actual app event/state integration with mocked DOM/renderer and fixture slideshow image I/O, not a WebGL or browser-layout test',checks:['startup with simplified HUD and live location title','TV on and computer off at startup','28-photo slideshow on the TV screen only','slideshow updates from the actual app RAF','hidden-page pause and visible-page resume respect TV power','turn rather than strafe','forward heading','tap then hold 2x','Space enter and safe exit','no repeated Space activation','car acceleration and right steering','pause/resume across views','Shift speed shortcut without a speed button','touch cancellation','touch tap then hold speed and release','room navigation releases paused car','bedroom wall cutaway visibility and walking restoration','reachable TV and computer Space prompts with independent power','window blocks interaction','walk through the hammock','Galleria compass across walking, driving, plans and orbit views'],reachablePrompts},null,2));
+  const checks=[
+    'startup with simplified HUD and live location title',
+    '1986 default and real year-button handlers with exclusive aria/header/drawing states and canvas focus',
+    'crib, bed, lamps, wardrobe, comics, horse, pram, and bicycle era visibility/colliders',
+    'year switching preserves camera/view, TV timer/live material, and clear vehicle poses',
+    'year switching pauses active driving and clears held keyboard/touch movement',
+    'new bed and pram recover an overlapping visitor into clear space',
+    'new bicycle recovers an overlapping parked Jeep without moving other cars',
+    'grass/road color exceptions, world-masked paving/cars, and grayscale neighboring trees',
+    'TV on and computer off at startup',
+    '28-photo slideshow on the TV screen only',
+    'slideshow updates from the actual app RAF',
+    'hidden-page pause and visible-page resume respect TV power',
+    'year switching preserves an off TV and its paused slideshow',
+    'turn rather than strafe','forward heading','tap then hold 2x',
+    'Space enter and safe exit','no repeated Space activation','car acceleration and right steering',
+    'pause/resume across views','Shift speed shortcut without a speed button',
+    'touch cancellation','touch tap then hold speed and release','room navigation releases paused car',
+    'bedroom wall cutaway visibility respects active-year props and restores walking walls',
+    'reachable TV and computer Space prompts with independent power','window blocks interaction','walk through the hammock',
+    'Galleria compass across walking, driving, plans and orbit views',
+  ];
+  console.log(JSON.stringify({passed:true,pointer:touchMode?'coarse':'fine',scope:'Actual app event/state integration with mocked DOM/renderer and fixture slideshow image I/O, not a WebGL or browser-layout test',checks,reachablePrompts,recoveredWalkers,recoveredCar:'jeep'},null,2));
 }finally{
   tvProbe.controller?.dispose();delete globalThis.__tvAppProbe;
   await fs.rm(temp,{recursive:true,force:true});

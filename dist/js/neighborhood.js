@@ -1,0 +1,215 @@
+/* Generic, photo-informed McKnight Street context. Original procedural assets;
+ * no surveyed neighboring footprints or historical addresses are asserted.
+ * Buildings and trees are intentionally neutral gray. Colored paving and turf
+ * are supplied by grounds.js so every driveway has a real curb opening.
+ */
+export function buildNeighborhood(THREE,site,mats={}){
+  const group=new THREE.Group();group.name='McKnight neighborhood context';group.userData.monochrome=true;
+  const Y=site.yardHeight??.15,config=site.neighborhood,colliders=[],buildings=[],trees=[];
+  if(!config)return{group,colliders,metadata:{buildings,trees,status:'No neighborhood layout configured'}};
+  let seed=570614;const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+  function texture(kind){
+    if(typeof document==='undefined')return null;
+    const canvas=document.createElement('canvas');canvas.width=256;canvas.height=256;const c=canvas.getContext('2d');if(!c)return null;
+    c.fillStyle=kind==='brick'?'#b6b6b6':kind==='roof'?'#747474':'#939393';c.fillRect(0,0,256,256);
+    if(kind==='brick'){
+      for(let row=0;row<8;row++)for(let col=-1;col<4;col++){const value=145+Math.floor(random()*29);c.fillStyle=`rgb(${value},${value},${value})`;c.fillRect(col*86+(row%2)*43+1,row*32+2,83,28);}
+    }else if(kind==='roof'){
+      for(let row=0;row<16;row++)for(let col=-1;col<7;col++){const value=93+Math.floor(random()*34);c.fillStyle=`rgb(${value},${value},${value})`;c.fillRect(col*43+(row%2)*21,row*16+1,41,14);}
+    }else{
+      for(let i=0;i<120;i++){const value=70+Math.floor(random()*60);c.strokeStyle=`rgba(${value},${value},${value},.28)`;c.lineWidth=.5+random()*2;c.beginPath();const x=random()*256;c.moveTo(x,0);for(let y=0;y<=256;y+=16)c.lineTo(x+Math.sin(y*.04+i)*3,y);c.stroke();}
+    }
+    const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;map.wrapS=map.wrapT=THREE.RepeatWrapping;map.anisotropy=4;return map;
+  }
+  const material=(name,color,options={})=>{const m=new THREE.MeshStandardMaterial({color,roughness:.86,...options});m.name=name;m.userData={monochrome:true};return m;};
+  const brick=material('Neighbor grayscale brick',0xffffff,{map:texture('brick')});if(!brick.map)brick.color.setHex(0xa3a3a3);
+  const roof=material('Neighbor grayscale shingles',0xffffff,{map:texture('roof'),side:THREE.DoubleSide});if(!roof.map)roof.color.setHex(0x777777);
+  const trim=material('Neighbor pale gray trim',0xd4d4d4,{roughness:.72,side:THREE.DoubleSide});
+  const siding=material('Neighbor silver gray siding',0xbdbdbd,{side:THREE.DoubleSide});
+  const glass=material('Neighbor charcoal window glass',0x535353,{roughness:.34,metalness:.15});
+  const dark=material('Neighbor shutters and recesses',0x696969),concrete=material('Neighbor porch foundations',0xaaaaaa);
+  const bark=material('Neighbor gray oak bark',0xffffff,{map:texture('bark'),roughness:1});if(!bark.map)bark.color.setHex(0x707070);
+  const leaf=material('Neighbor gray oak leaf clusters',0x8c8c8c,{roughness:1});
+  const leafDetail=material('Neighbor airy gray leaf silhouettes',0x969696,{roughness:1,side:THREE.DoubleSide});
+  const metal=material('Neighbor gray street furniture',0x9a9a9a,{roughness:.52,metalness:.4});
+  const batches=new Map(),matrix=new THREE.Matrix4(),dummy=new THREE.Object3D();
+  function addGeometry(geometry,mat,label,transform=null){
+    let g=geometry.index?geometry.toNonIndexed():geometry.clone();if(transform)g.applyMatrix4(transform);
+    if(!g.attributes.normal)g.computeVertexNormals();
+    const p=g.attributes.position,n=g.attributes.normal,uv=[];
+    for(let i=0;i<p.count;i++){
+      const nx=Math.abs(n.getX(i)),ny=Math.abs(n.getY(i)),nz=Math.abs(n.getZ(i));
+      uv.push((nx>nz?p.getZ(i):p.getX(i))/(mat===brick?.92:1),ny>.8?p.getZ(i):(p.getY(i)/(mat===brick?.60:1)));
+    }
+    if(!batches.has(mat))batches.set(mat,{positions:[],normals:[],uvs:[],parts:[]});
+    const b=batches.get(mat);b.positions.push(...p.array);b.normals.push(...n.array);b.uvs.push(...uv);b.parts.push(label);g.dispose();geometry.dispose();
+  }
+  function box(name,w,h,d,x,y,z,mat=trim,yaw=0){
+    dummy.position.set(x,y,z);dummy.rotation.set(0,yaw,0);dummy.scale.set(1,1,1);dummy.updateMatrix();addGeometry(new THREE.BoxGeometry(w,h,d),mat,name,dummy.matrix);
+  }
+  function faces(name,vertices,indices,mat){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));g.setIndex(indices);g.computeVertexNormals();addGeometry(g,mat,name);}
+  function collider(id,name,x0,x1,z0,z1,y0,y1,type){colliders.push({name,itemId:id,type,enabled:true,minX:x0,maxX:x1,minZ:z0,maxZ:z1,minY:y0,maxY:y1});}
+  function curvedLimb(name,points,r0,r1,segments=8,radial=7,mat=bark){
+    const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p))),frames=curve.computeFrenetFrames(segments,false),positions=[],indices=[];
+    for(let i=0;i<=segments;i++){
+      const t=i/segments,p=curve.getPoint(t),r=r0+(r1-r0)*t;
+      for(let j=0;j<radial;j++){const a=j*Math.PI*2/radial,v=p.clone().addScaledVector(frames.normals[i],Math.cos(a)*r).addScaledVector(frames.binormals[i],Math.sin(a)*r);positions.push(v.x,v.y,v.z);}
+    }
+    for(let i=0;i<segments;i++)for(let j=0;j<radial;j++){const a=i*radial+j,b=i*radial+(j+1)%radial,c=a+radial,d=b+radial;indices.push(a,b,c,b,d,c);}
+    faces(name,positions,indices,mat);
+  }
+  function roofShape(name,x,z,w,d,eave,rise,type='gable'){
+    const x0=x-w/2,x1=x+w/2,z0=z-d/2,z1=z+d/2;
+    if(type==='hip'){
+      const inset=Math.min(w*.28,d*.48),v=[x0,eave,z0,x1,eave,z0,x1,eave,z1,x0,eave,z1,x0+inset,eave+rise,z,x1-inset,eave+rise,z];
+      faces(name,v,[0,4,5,0,5,1,3,2,5,3,5,4,0,3,4,1,5,2],roof);
+    }else{
+      faces(name,[x0,eave,z0,x1,eave,z0,x0,eave+rise,z,x1,eave+rise,z,x0,eave,z1,x1,eave,z1],[0,2,1,1,2,3,2,4,3,3,4,5],roof);
+      for(const side of [-1,1])faces(name+' siding gable',[x+side*(w/2-.24),eave-.01,z0+.32,x+side*(w/2-.24),eave+rise-.08,z,x+side*(w/2-.24),eave-.01,z1-.32],[0,1,2],siding);
+    }
+    for(const zz of [z0,z1])box(name+' long fascia',w,.13,.07,x,eave-.035,zz,trim);
+    for(const xx of [x0,x1])box(name+' end fascia',.07,.11,d,xx,eave-.045,z,trim);
+  }
+  function windowUnit(x,y,z,w,h,facing,shutters=false){
+    box('Neighbor dark window',w,h,.025,x,y,z,glass);
+    for(const s of [-1,1])box('Neighbor window vertical frame',.045,h+.08,.055,x+s*w/2,y,z+facing*.02,trim);
+    for(const s of [-1,1])box('Neighbor window horizontal frame',w+.08,.045,.055,x,y+s*h/2,z+facing*.02,trim);
+    box('Neighbor paired sash',.035,h,.055,x,y,z+facing*.025,trim);box('Neighbor sash rail',w,.028,.056,x,y+.03,z+facing*.025,trim);
+    if(shutters)for(const s of [-1,1]){
+      box('Neighbor shutter',.30,h+.07,.045,x+s*(w/2+.22),y,z,dark);
+      for(let k=0;k<8;k++)box('Neighbor shutter louvre',.25,.018,.020,x+s*(w/2+.22),y-h/2+.08+k*h/8,z+facing*.027,trim);
+    }
+  }
+  function frontGable(lot,eave){
+    const f=lot.facing,x=lot.houseX+2.9,z=lot.frontZ+f*.85,w=3.3,back=z-f*2.7,rise=1.04;
+    box('Neighbor projecting front bay',w,2.58,1.05,x,Y+1.29,z-f*.50,siding);
+    faces('Neighbor projecting front gable',[x-w/2-.18,eave,z+f*.18,x,eave+rise,z+f*.18,x+w/2+.18,eave,z+f*.18,x-w/2-.18,eave,back,x,eave+rise,back,x+w/2+.18,eave,back],[0,1,3,3,1,4,1,2,4,4,2,5],roof);
+    faces('Neighbor pale front gable face',[x-w/2,eave,z,x,eave+rise-.08,z,x+w/2,eave,z],[0,1,2],siding);
+    for(let k=0;k<7;k++){const yy=eave+.04+k*.13,ww=w*(1-(yy-eave)/rise);if(ww>0)box('Neighbor gable lap line',ww,.014,.014,x,yy,z+f*.012,trim);}
+    windowUnit(x,Y+1.37,z+f*.025,2.0,1.15,f);
+    collider(lot.id,'Neighbor projecting bay',x-w/2,x+w/2,Math.min(z,z-f*1.05),Math.max(z,z-f*1.05),Y,Y+2.58,'neighborhood-building');
+  }
+  const leafTransforms=[],leafColors=[],sprayTransforms=[],sprayColors=[],hedgeTransforms=[],hedgeColors=[];
+  function instance(target,colors,x,y,z,sx,sy,sz,tone,rotation=0){dummy.position.set(x,y,z);dummy.rotation.set(random()*.5,rotation,random()*.3);dummy.scale.set(sx,sy,sz);dummy.updateMatrix();target.push(dummy.matrix.clone());colors.push(tone);}
+  function hedge(x,z,width,facing){
+    for(let i=0;i<Math.ceil(width/.6);i++){
+      const xx=x-width/2+(i+.5)*width/Math.ceil(width/.6),h=.52+random()*.32;
+      instance(hedgeTransforms,hedgeColors,xx,Y+h*.54,z,.65,h,.67,.77+random()*.20,random()*6.28);
+    }
+  }
+  for(const lot of config.lots){
+    const f=lot.facing,back=lot.frontZ-f*lot.depth,z=(lot.frontZ+back)/2,eave=Y+2.70+(lot.variant%3)*.09,rise=1.48+(lot.variant%4)*.11;
+    box(lot.id+' brick ranch shell',lot.width,eave-Y,lot.depth,lot.houseX,(eave+Y)/2,z,brick);
+    box(lot.id+' foundation',lot.width+.05,.16,lot.depth+.05,lot.houseX,Y+.08,z,concrete);
+    roofShape(lot.id+' main roof',lot.houseX,z,lot.width+.75,lot.depth+.94,eave,rise,lot.roof);
+    const bounds={x0:lot.houseX-lot.width/2,x1:lot.houseX+lot.width/2,z0:Math.min(back,lot.frontZ),z1:Math.max(back,lot.frontZ)};
+    collider(lot.id,'Generic neighboring ranch house',bounds.x0,bounds.x1,bounds.z0,bounds.z1,Y,eave,'neighborhood-building');
+    buildings.push({id:lot.id,type:'ranch',side:lot.side,roof:lot.roof,frontGable:lot.frontGable,bounds,frontZ:lot.frontZ,estimated:true});
+    const dz=lot.frontZ+f*.028;
+    box('Neighbor entry recess',.98,2.04,.04,lot.doorX,Y+1.02,dz,dark);
+    box('Neighbor entry door',.82,1.97,.025,lot.doorX,Y+.985,dz+f*.025,siding);
+    for(const side of [-1,1])box('Neighbor door casing',.045,2.09,.07,lot.doorX+side*.50,Y+1.045,dz+f*.04,trim);
+    box('Neighbor door lintel',1.05,.055,.07,lot.doorX,Y+2.07,dz+f*.04,trim);
+    box('Neighbor door knob',.035,.035,.045,lot.doorX+.28,Y+1.03,dz+f*.055,metal);
+    for(const offset of [-5,-2.4,4.8]){
+      if(lot.garageType==='attached'&&Math.sign(offset)===lot.driveSide)continue;
+      if(lot.frontGable&&Math.abs(offset-2.9)<2.5)continue;
+      windowUnit(lot.houseX+offset,Y+1.43,dz,offset===-2.4?1.9:1.55,1.28,f,lot.variant%2===0);
+    }
+    if(lot.frontGable)frontGable(lot,eave-.10);
+    if(lot.porch){
+      box('Neighbor shallow porch slab',6.6,.025,1.14,lot.doorX-.3,Y+.016,lot.frontZ+f*.50,concrete);
+      for(const xx of [lot.doorX-3.2,lot.doorX+2.8])box('Neighbor slender porch post',.095,2.55,.095,xx,Y+1.275,lot.frontZ+f*.82,trim);
+    }
+    for(const offset of [-5.2,4.5])if(!(lot.garageType==='attached'&&Math.sign(offset)===lot.driveSide))hedge(lot.houseX+offset,lot.frontZ+f*1.05,2.9,f);
+    if(lot.garageType==='attached'){
+      const gx=lot.driveX;box('Neighbor attached garage door',5.10,2.12,.045,gx,Y+1.06,dz+f*.035,siding);
+      for(let row=1;row<5;row++)box('Neighbor garage door horizontal seam',5.08,.018,.012,gx,Y+row*.424,dz+f*.063,dark);
+      for(const xx of [gx-2.55,gx+2.55])box('Neighbor garage door jamb',.07,2.18,.07,xx,Y+1.09,dz+f*.06,trim);
+    }else if(lot.garageType==='detached'){
+      const gw=6.15,gd=6.10,gf=lot.garageFrontZ,gb=gf-f*gd,gz=(gf+gb)/2,ge=Y+2.52;
+      box('Neighbor detached garage walls',gw,2.52,gd,lot.garageX,Y+1.26,gz,siding);
+      roofShape('Neighbor detached garage hip roof',lot.garageX,gz,gw+.55,gd+.55,ge,1.28,'hip');
+      for(const offset of [-1.48,1.48]){
+        box('Neighbor detached garage door',2.72,2.10,.04,lot.garageX+offset,Y+1.05,gf+f*.023,trim);
+        for(let row=1;row<5;row++)box('Neighbor garage panel joint',2.70,.015,.012,lot.garageX+offset,Y+row*.42,gf+f*.048,dark);
+      }
+      const b={x0:lot.garageX-gw/2,x1:lot.garageX+gw/2,z0:Math.min(gf,gb),z1:Math.max(gf,gb)};
+      collider(lot.id+'-garage','Generic detached neighboring garage',b.x0,b.x1,b.z0,b.z1,Y,ge,'neighborhood-building');buildings.push({id:lot.id+'-garage',type:'detached-garage',bounds:b,estimated:true});
+    }
+    if(lot.variant%3===0)box('Neighbor modest brick chimney',.62,1.45,.70,lot.houseX-lot.width*.26,eave+rise-.15,z,brick);
+  }
+
+  function oak(id,x,z,scale=1,distant=false){
+    const height=(8.2+random()*1.8)*scale,radius=(4.5+random()*1.0)*scale,trunkR=(.27+random()*.13)*scale;
+    const leanX=(random()-.5)*.60*scale,leanZ=(random()-.5)*.55*scale;
+    curvedLimb(id+' curved trunk',[[x,Y,z],[x+leanX*.25,Y+1.6*scale,z+leanZ*.2],[x+leanX,Y+3.2*scale,z+leanZ],[x+leanX*.7,Y+height*.62,z+leanZ]],trunkR,trunkR*.38,10,8);
+    for(let root=0;root<4;root++){const a=root*1.57+.3;curvedLimb(id+' exposed root',[[x,Y+.15,z],[x+Math.cos(a)*.45*scale,Y+.06,z+Math.sin(a)*.45*scale],[x+Math.cos(a)*.88*scale,Y+.025,z+Math.sin(a)*.88*scale]],trunkR*.28,.025*scale,4,5);}
+    for(let branch=0;branch<5;branch++){
+      const a=branch*2.39996+random()*.35,reach=radius*(.64+random()*.30),tip=[x+Math.cos(a)*reach,Y+height*(.64+random()*.20),z+Math.sin(a)*reach];
+      const mid=[x+Math.cos(a)*reach*.47,Y+height*.48,z+Math.sin(a)*reach*.40];
+      curvedLimb(id+' sweeping oak bough',[[x+leanX*.4,Y+2.1*scale+branch*.19,z+leanZ*.4],mid,tip],trunkR*.63,.047*scale,8,7);
+      for(const side of [-1,1]){const aa=a+side*.5;curvedLimb(id+' forked crown twig',[mid,[x+Math.cos(aa)*reach*.74,Y+height*.66,z+Math.sin(aa)*reach*.74],[x+Math.cos(aa)*reach*1.05,Y+height*.83,z+Math.sin(aa)*reach*1.05]],.075*scale,.018*scale,5,5);}
+    }
+    const clusters=distant?32:55,sprays=distant?36:75;
+    for(let j=0;j<clusters;j++){
+      const a=j*2.39996,ny=-.90+random()*1.80,nr=Math.sqrt(1-ny*ny),r=radius*(.30+random()*.66);
+      const sx=(.65+random()*.55)*scale,sy=(.52+random()*.55)*scale,sz=(.68+random()*.55)*scale;
+      instance(leafTransforms,leafColors,x+Math.cos(a)*nr*r,Y+height*.69+ny*height*.23,z+Math.sin(a)*nr*r,sx,sy,sz,.74+random()*.25,a);
+    }
+    for(let j=0;j<sprays;j++){
+      const a=j*2.39996,ny=-.88+random()*1.76,nr=Math.sqrt(1-ny*ny),r=radius*(.65+random()*.36);
+      const size=.30+random()*.32;
+      instance(sprayTransforms,sprayColors,x+Math.cos(a)*nr*r,Y+height*.70+ny*height*.23,z+Math.sin(a)*nr*r,size*scale,size*scale,size*scale,.79+random()*.23,a);
+    }
+    collider(id,'Mature neighboring oak trunk',x-trunkR-.09,x+trunkR+.09,z-trunkR-.09,z+trunkR+.09,Y,Y+3.5*scale,'neighborhood-tree');
+    trees.push({id,x,z,height,crownRadius:radius,trunkRadius:trunkR,estimated:true,kind:'spreading-deciduous-oak'});
+  }
+  for(const [i,lot]of config.lots.entries()){
+    const treeX=lot.houseX+(lot.variant%2?-3.5:2.9),treeZ=lot.side==='north'?5.2+(i%3)*.45:27.6-(i%3)*.4;
+    oak(lot.id+'-front-oak',treeX,treeZ,i<8?1.02:.94,Math.abs(treeX)>100);
+    if(i%4===0&&lot.side==='north')oak(lot.id+'-back-oak',lot.houseX+3.8,-17.2,.90,true);
+  }
+  for(const [i,p]of [[-176,5],[-180,29],[30,-40],[49,-36],[29,68],[50,72]].entries())oak('distant-context-oak-'+i,p[0],p[1],.85,true);
+
+  for(const x of [-121,-65,-16]){
+    const z=21.75;curvedLimb('Photographed style curved street lamp',[[x,Y,z],[x,Y+4.8,z],[x,Y+5.6,z-.2],[x,Y+5.85,z-1.20]],.047,.033,14,8,metal);
+    box('Gray street lamp head',.22,.13,.56,x,Y+5.82,z-1.38,trim);
+    collider('streetlamp-'+x,'Slim street-lamp post',x-.07,x+.07,z-.07,z+.07,Y,Y+4.8,'neighborhood-street-furniture');
+  }
+  if(config.junction){
+    const x=config.junction.x-config.junction.width/2-1.25,z=site.street.z0-1.05;
+    box('Junction stop-sign post',.055,2.48,.055,x,Y+1.24,z,metal);
+    const shape=new THREE.Shape();for(let i=0;i<8;i++){const a=Math.PI/8+i*Math.PI/4,xx=Math.cos(a)*.32,yy=Math.sin(a)*.32;i?shape.lineTo(xx,yy):shape.moveTo(xx,yy);}shape.closePath();
+    const signGeo=new THREE.ExtrudeGeometry(shape,{depth:.018,bevelEnabled:false});signGeo.rotateY(Math.PI/2);signGeo.translate(x,Y+2.10,z);addGeometry(signGeo,dark,'Unlettered grayscale octagonal junction sign');
+    collider('junction-sign','Slim junction sign post',x-.05,x+.05,z-.05,z+.05,Y,Y+2.4,'neighborhood-street-furniture');
+  }
+
+  for(const [mat,b]of batches){
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(b.positions,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(b.normals,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(b.uvs,2));g.computeBoundingBox();g.computeBoundingSphere();
+    const mesh=new THREE.Mesh(g,mat);mesh.name=mat.name;mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData={monochrome:true,parts:b.parts};group.add(mesh);
+  }
+  const clusterGeometry=new THREE.IcosahedronGeometry(1,1),cp=clusterGeometry.attributes.position;
+  for(let i=0;i<cp.count;i++){const x=cp.getX(i),y=cp.getY(i),z=cp.getZ(i),scale=.90+.10*Math.sin(x*19+y*23+z*31);cp.setXYZ(i,x*scale,y*scale,z*scale);}clusterGeometry.computeVertexNormals();
+  const sprayPositions=[];
+  for(let leaf=0;leaf<6;leaf++){
+    const a=leaf*2.39996,c=Math.cos(a),s=Math.sin(a),y=(leaf%3-.8)*.16;
+    for(const [r,yy,lateral]of [[0,y,0],[.28,y+.10,.04],[.70,y+.035,0],[0,y,0],[.70,y+.035,0],[.30,y-.10,-.04]])sprayPositions.push(c*r-s*lateral,yy,s*r+c*lateral);
+  }
+  const sprayGeometry=new THREE.BufferGeometry();sprayGeometry.setAttribute('position',new THREE.Float32BufferAttribute(sprayPositions,3));sprayGeometry.computeVertexNormals();sprayGeometry.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(sprayPositions.length/3*2),2));
+  function instances(name,geometry,mat,transforms,tones){
+    const mesh=new THREE.InstancedMesh(geometry,mat,transforms.length),color=new THREE.Color();transforms.forEach((m,i)=>{mesh.setMatrixAt(i,m);const c=tones[i];color.setRGB(c,c,c);mesh.setColorAt(i,color);});mesh.name=name;mesh.userData.monochrome=true;mesh.castShadow=true;mesh.receiveShadow=true;mesh.computeBoundingBox();mesh.computeBoundingSphere();group.add(mesh);
+  }
+  instances('Batched mature gray oak crowns',clusterGeometry,leaf,leafTransforms,leafColors);
+  instances('Batched airy gray leaf sprays',sprayGeometry,leafDetail,sprayTransforms,sprayColors);
+  instances('Batched low gray foundation hedges',clusterGeometry,leaf,hedgeTransforms,hedgeColors);
+  group.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(group);
+  const metadata={status:config.status,buildings,trees,houseCount:config.lots.length,treeCount:trees.length,
+    references:['IMG_9923.webp','IMG_9924.webp','IMG_9925.webp','IMG_9926.webp','IMG_9927.webp','IMG_9928.webp','IMG_9929.webp'],
+    bounds:{min:bounds.min.toArray(),max:bounds.max.toArray()},junction:config.junction,
+    protectedParcel:{...site.lot},protectedNeighborTree:{x:site.lot.x1+1.31,z:-25.35},
+    streetViews:{west:{position:[0,1.95,9.0],target:[-80,2.8,15.5]},east:{position:[0,1.95,9.0],target:[39,2.5,16.5]},blockAerial:{position:[-48,100,115],target:[-48,0,14]}},
+    interpretation:'Nearby gabled ranch massing, low roof rhythm, mature spreading trees and street lamps follow the photos. Exact neighboring plans, tree species/positions and historical details are generic approximations. No historical address numbers are authored.'};
+  group.userData={...group.userData,metadata};
+  return{group,colliders,metadata};
+}

@@ -40,11 +40,15 @@ const backyard = buildBackyardMemories(THREE,site);
 const photoProps = buildPhotoProps(THREE,site);
 const scene = new THREE.Group(); scene.add(house.group, grounds.group, interior.group,vehicles.group,furnishings.group,backyard.group,photoProps.group); scene.updateMatrixWorld(true);
 const colliders = [...house.colliders, ...grounds.colliders, ...interior.colliders,...vehicles.colliders,...furnishings.colliders,...backyard.colliders,...photoProps.colliders];
+const defaultYear=1986,eraYears=[1986,1982];
+const activeItems=model=>model.items.filter(item=>item.active!==false);
+function setSceneEra(year){furnishings.setEra(year);photoProps.setEra(year);}
+assert.equal(furnishings.getEra(),defaultYear);assert.equal(photoProps.getEra(),defaultYear);
 const ray = new THREE.Raycaster();
 function hitsAt(x,z,root=scene) {
   ray.set(new THREE.Vector3(x,30,z),new THREE.Vector3(0,-1,0));
   // Decorative lines use a screen/picking proximity threshold, not a surface hit.
-  return ray.intersectObject(root,true).filter(hit=>hit.object.isMesh);
+  return ray.intersectObject(root,true).filter(hit=>hit.object.isMesh&&isVisible(hit.object));
 }
 function heightAt(x,z,root=scene) {
   const hits=hitsAt(x,z,root); assert.ok(hits.length,`No surface beneath (${x}, ${z})`);
@@ -91,20 +95,20 @@ check('reference roof bounds and plan ratios',()=>{
   close((site.house.main.z1-site.house.main.z0)/roofWidth,264/369,1e-9,'main roof depth/width');
 });
 
-let meshCount=0, vertexCount=0, instanceCount=0;
+let meshCount=0, vertexCount=0, instanceCount=0,totalMeshCount=0,totalVertexCount=0,totalInstanceCount=0;
 check('constructed mesh coordinates, indices, transforms, and bounds are finite',()=>{
   scene.traverse(object=>{
     for(const value of object.matrixWorld.elements) assert.ok(Number.isFinite(value),`${object.name}: invalid transform`);
     if(!object.isMesh && !object.isLine)return;
-    meshCount++;
+    totalMeshCount++;if(isVisible(object))meshCount++;
     const geometry=object.geometry;
     for(const [name,attribute] of Object.entries(geometry.attributes)) {
       for(const value of attribute.array)assert.ok(Number.isFinite(value),`${object.name}: invalid ${name}`);
     }
-    const count=geometry.attributes.position.count;vertexCount+=count;
+    const count=geometry.attributes.position.count;totalVertexCount+=count;if(isVisible(object))vertexCount+=count;
     if(geometry.index)for(const index of geometry.index.array)assert.ok(Number.isInteger(index)&&index>=0&&index<count,`${object.name}: invalid triangle index`);
     if(object.isInstancedMesh){
-      instanceCount+=object.count;
+      totalInstanceCount+=object.count;if(isVisible(object))instanceCount+=object.count;
       for(const value of object.instanceMatrix.array)assert.ok(Number.isFinite(value),`${object.name}: invalid instance`);
       object.computeBoundingBox();
     }
@@ -202,7 +206,7 @@ check('both raised garage doors admit a walking route to the remembered belongin
 check('west driveway retains a walking route beside the parked Volvo',()=>{
   const x=-8.68, radius=0.3;
   for(let z=site.street.z0+0.4;z>=site.garage.z1+0.55;z-=0.25){
-    for(const c of colliders){
+    for(const c of colliders.filter(c=>c.enabled!==false)){
       const blocked=x>c.minX-radius&&x<c.maxX+radius&&z>c.minZ-radius&&z<c.maxZ+radius;
       assert.ok(!blocked,`Driveway blocked near z=${z.toFixed(2)} by ${c.name||c.type||'collider'}`);
     }
@@ -393,27 +397,33 @@ check('private corridor clear widths include actual partition thickness',()=>{
   close(clearWidth(4.425,-11.00),.93,.001,'upper private hall clear width');
 });
 
-check('furnishings remain in their assigned rooms at floor scale',()=>{
-  assert.ok(furnishings.items.length>=25,'Expected bathrooms, kitchen, utility appliances, tables, and storage');
+check('each era’s active furnishings remain in their assigned rooms at floor scale',()=>{
   const rooms=new Map(floorPlan.rooms.map(r=>[r.id,r]));
-  for(const item of furnishings.items){
-    const room=rooms.get(item.roomId);assert.ok(room,`Unknown furnishing room ${item.roomId}`);
-    for(const [x,z] of item.footprint)assert.ok(pointInPolygon(x,z,room.polygon)||onPolygonEdge(x,z,room.polygon,.015),`${item.id} footprint leaves ${room.name} at (${x},${z})`);
-    const b=item.geometryBounds;
-    assert.ok(b.min[1]>=floorPlan.floorY+item.bottom-.025,`${item.id} sinks below its placement floor`);
-    assert.ok(b.max[1]<=floorPlan.wallTop+.025,`${item.id} extends through the ceiling`);
-    const xs=item.footprint.map(p=>p[0]),zs=item.footprint.map(p=>p[1]);
-    assert.ok(b.min[0]>=Math.min(...xs)-.065&&b.max[0]<=Math.max(...xs)+.065&&b.min[2]>=Math.min(...zs)-.065&&b.max[2]<=Math.max(...zs)+.065,`${item.id} visible geometry leaves its collision footprint`);
+  for(const year of eraYears){
+    setSceneEra(year);const current=activeItems(furnishings);
+    assert.ok(current.length>=25,`${year}: expected bathrooms, kitchen, utility appliances, tables, and storage`);
+    for(const item of current){
+      const room=rooms.get(item.roomId);assert.ok(room,`Unknown furnishing room ${item.roomId}`);
+      for(const [x,z] of item.footprint)assert.ok(pointInPolygon(x,z,room.polygon)||onPolygonEdge(x,z,room.polygon,.015),`${item.id} footprint leaves ${room.name} at (${x},${z})`);
+      const b=item.geometryBounds;
+      assert.ok(b.min[1]>=floorPlan.floorY+item.bottom-.025,`${item.id} sinks below its placement floor`);
+      assert.ok(b.max[1]<=floorPlan.wallTop+.025,`${item.id} extends through the ceiling`);
+      const xs=item.footprint.map(p=>p[0]),zs=item.footprint.map(p=>p[1]);
+      assert.ok(b.min[0]>=Math.min(...xs)-.065&&b.max[0]<=Math.max(...xs)+.065&&b.min[2]>=Math.min(...zs)-.065&&b.max[2]<=Math.max(...zs)+.065,`${item.id} visible geometry leaves its collision footprint`);
+    }
+    for(const id of ['hall-bath','ensuite','kitchen','utility','dining','living','child','office','master','family','child-closet'])assert.ok(current.some(item=>item.roomId===id),`${year}: no requested furnishings in ${id}`);
   }
-  for(const id of ['hall-bath','ensuite','kitchen','utility','dining','living','child','office','master','family','child-closet'])assert.ok(furnishings.items.some(item=>item.roomId===id),`No requested furnishings in ${id}`);
+  setSceneEra(defaultYear);
 });
 
 check('furniture comparison hides both its meshes and its walking obstacles',()=>{
   furnishings.setVisible(false);
   assert.equal(furnishings.group.visible,false);
   assert.ok(furnishings.colliders.every(c=>c.enabled===false));
+  furnishings.group.traverse(mesh=>{if(mesh.isMesh)assert.equal(isVisible(mesh),false,'Comparison-hidden furniture still renders');});
   furnishings.setVisible(true);
-  assert.ok(furnishings.group.visible&&furnishings.colliders.every(c=>c.enabled===true));
+  assert.ok(furnishings.group.visible&&furnishings.colliders.every(c=>c.enabled===c.eras.includes(defaultYear)));
+  furnishings.group.traverse(mesh=>{if(mesh.isMesh)assert.equal(isVisible(mesh),mesh.userData.eras.includes(defaultYear),'Restoring furniture ignores the selected era');});
 });
 
 check('TV starts on, computer starts off, and both power interactions survive geometry batching',()=>{
@@ -427,7 +437,7 @@ check('TV starts on, computer starts off, and both power interactions survive ge
     target.activate();assert.equal(target.getState().on,!initiallyOn);
     assert.ok(target.getPrompt().endsWith(initiallyOn?'on':'off'));
     target.activate();assert.equal(target.getState().on,initiallyOn);
-    assert.ok(target.furnishingIds.some(id=>furnishings.items.some(item=>item.id===id)));
+    assert.ok(target.furnishingIds.some(id=>activeItems(furnishings).some(item=>item.id===id)));
     assert.ok([target.x,target.y,target.z,target.range].every(Number.isFinite));
   }
   assert.deepEqual(tvPowerStates,[true,false,true],'The TV forwards startup, off, and resume states to its slideshow');
@@ -524,25 +534,31 @@ check('photographed pool and hammock fit their real ground and wall attachments'
   }
 });
 
-check('photo-based bicycle, horse and carriage stand on the ground clear of cars and building walls',()=>{
+check('each era’s photo props stand on the ground clear of cars and building walls',()=>{
   assert.equal(photoProps.items.length,3);
-  for(const item of photoProps.items){
-    const {min,max}=item.geometryBounds,floor=item.spatialScope==='street'?site.roadY:site.yardHeight;
-    close(min[1],floor,.035,`${item.name} ground contact`);
-    if(item.spatialScope==='street')assert.ok(min[2]>site.street.z0&&max[2]<site.street.z1,'Bicycle must be parked on the street');
-    else assert.ok(min[0]>site.lot.x0&&max[0]<site.lot.x1&&min[2]>site.lot.z0&&max[2]<site.house.main.z0,'Backyard photo prop left its intended area');
-    for(const vehicle of vehicles.instances){
-      const b=vehicle.collider;
-      assert.ok(max[0]<b.minX||min[0]>b.maxX||max[2]<b.minZ||min[2]>b.maxZ,`${item.name} overlaps a family car`);
+  for(const year of eraYears){
+    setSceneEra(year);
+    assert.equal(activeItems(photoProps).length,year===1982?2:1);
+    for(const item of activeItems(photoProps)){
+      const {min,max}=item.geometryBounds,floor=item.spatialScope==='street'?site.roadY:site.yardHeight;
+      close(min[1],floor,.035,`${item.name} ground contact`);
+      if(item.spatialScope==='street')assert.ok(min[2]>site.street.z0&&max[2]<site.street.z1,'Bicycle must be parked on the street');
+      else assert.ok(min[0]>site.lot.x0&&max[0]<site.lot.x1&&min[2]>site.lot.z0&&max[2]<site.house.main.z0,'Backyard photo prop left its intended area');
+      for(const vehicle of vehicles.instances){
+        const b=vehicle.collider;
+        assert.ok(max[0]<b.minX||min[0]>b.maxX||max[2]<b.minZ||min[2]>b.maxZ,`${item.name} overlaps a family car`);
+      }
+      for(const b of house.colliders.filter(c=>(c.maxY??0)>floor+1.5)){
+        assert.ok(max[0]<=b.minX||min[0]>=b.maxX||max[2]<=b.minZ||min[2]>=b.maxZ,`${item.name} penetrates a building wall`);
+      }
     }
-    for(const b of house.colliders.filter(c=>(c.maxY??0)>floor+1.5)){
-      assert.ok(max[0]<=b.minX||min[0]>=b.maxX||max[2]<=b.minZ||min[2]>=b.maxZ,`${item.name} penetrates a building wall`);
-    }
+    for(const c of photoProps.colliders.filter(c=>c.enabled!==false))assert.ok(activeItems(photoProps).some(i=>i.id===c.itemId),'Untracked active photograph prop collision');
   }
-  for(const c of photoProps.colliders)assert.ok(photoProps.items.some(i=>i.id===c.itemId),'Untracked photograph prop collision');
+  setSceneEra(defaultYear);
 });
 
-check('the street and backyard routes reach the new photographed objects',()=>{
+function verifyOutdoorNavigation(year){
+  setSceneEra(year);
   const step=.16,radius=.22,x0=site.lot.x0-.5,x1=site.lot.x1+.5,z0=site.lot.z0+.10,z1=site.street.z1-.4;
   const nx=Math.floor((x1-x0)/step)+1,nz=Math.floor((z1-z0)/step)+1,valid=new Uint8Array(nx*nz),seen=new Uint8Array(nx*nz),queue=[];
   const position=i=>[x0+(i%nx)*step,z0+Math.floor(i/nx)*step];
@@ -556,12 +572,14 @@ check('the street and backyard routes reach the new photographed objects',()=>{
     if(x)next.push(i-1);if(x<nx-1)next.push(i+1);if(z)next.push(i-nx);if(z<nz-1)next.push(i+nx);
     for(const n of next)if(valid[n]&&!seen[n]){seen[n]=1;queue.push(n);}
   }
-  const targets=[...photoProps.items,...backyard.items.filter(i=>['backyard-pool','backyard-hammock','backyard-child-swing'].includes(i.id)||i.spatialScope==='rear-wall-planter')];
+  const targets=[...activeItems(photoProps),...activeItems(backyard).filter(i=>['backyard-pool','backyard-hammock','backyard-child-swing'].includes(i.id)||i.spatialScope==='rear-wall-planter')];
   for(const item of targets){
     const {min,max}=item.geometryBounds;
     assert.ok(queue.some(i=>{const [x,z]=position(i);return Math.hypot(Math.max(min[0]-x,0,x-max[0]),Math.max(min[2]-z,0,z-max[2]))<.75;}),`${item.name} has no reachable walking approach from the street`);
   }
-});
+}
+for(const year of eraYears)check(`${year}: street and backyard routes reach the active photographed objects`,()=>verifyOutdoorNavigation(year));
+setSceneEra(defaultYear);
 
 check('both basketball hoops face the street and the small goal is toy-sized',()=>{
   for(const [x,y,z] of [[-11.8,1.17,-17.75],[(site.garage.x0+site.garage.x1)/2,3.45,site.garage.z1+.22]]){
@@ -588,8 +606,10 @@ check('the family bookcase wall closes the unintended northern bypass',()=>{
   ray.far=Infinity;
 });
 
-let reachableRoomCount=0,navigationNodeCount=0,reachableFixtureCount=0;
-check('collision grid reaches every room and closet through the interior doorway network',()=>{
+const eraResults={};
+function verifyIndoorNavigation(year){
+  setSceneEra(year);
+  let reachableRoomCount=0,navigationNodeCount=0,reachableFixtureCount=0;
   // Restrict this search to the indoor footprint. Going outside through one
   // door and re-entering another cannot conceal a disconnected internal plan.
   const step=.05,active=bodyColliders();
@@ -642,8 +662,8 @@ check('collision grid reaches every room and closet through the interior doorway
   assert.equal(failures.length,0,failures.join('\n'));
   // Furnishings must also be approachable from the connected indoor floor.
   // This checks the actual collision grid rather than only item coordinates.
-  for(const item of furnishings.items.filter(i=>i.collide)){
-    const c=furnishings.colliders.find(c=>c.furnishingId===item.id);let nearest=Infinity;
+  for(const item of activeItems(furnishings).filter(i=>i.collide)){
+    const c=furnishings.colliders.find(c=>c.furnishingId===item.id&&c.enabled!==false);assert.ok(c,`${item.name}: active furnishing has no enabled collision`);let nearest=Infinity;
     for(let i=0;i<tail;i++){
       const [x,z]=xy(queue[i]);
       const dx=Math.max(c.minX-x,0,x-c.maxX),dz=Math.max(c.minZ-z,0,z-c.maxZ);
@@ -652,8 +672,20 @@ check('collision grid reaches every room and closet through the interior doorway
     }
     assert.ok(nearest<.90,`${item.name} has no reachable approach within 0.9 m`);reachableFixtureCount++;
   }
-});
+  let activeMeshes=0,activeVertices=0,activeInstances=0;
+  scene.traverse(object=>{
+    if((!object.isMesh&&!object.isLine)||!isVisible(object))return;
+    activeMeshes++;activeVertices+=object.geometry.attributes.position.count;if(object.isInstancedMesh)activeInstances+=object.count;
+  });
+  eraResults[year]={reachableRooms:reachableRoomCount,reachableFurnishings:reachableFixtureCount,navigationNodes:navigationNodeCount,
+    furnishingItems:activeItems(furnishings).length,furnishingColliders:furnishings.colliders.filter(c=>c.enabled!==false).length,
+    photoProps:activeItems(photoProps).length,photoPropColliders:photoProps.colliders.filter(c=>c.enabled!==false).length,
+    meshesAndLines:activeMeshes,vertices:activeVertices,instances:activeInstances};
+}
+for(const year of eraYears)check(`${year}: collision grid reaches every room, closet and active furnishing through the interior doorway network`,()=>verifyIndoorNavigation(year));
+setSceneEra(defaultYear);
 
-console.log(JSON.stringify({result:'passed',checks:results.length,meshesAndLines:meshCount,vertices:vertexCount,instances:instanceCount,
-  reachableRooms:reachableRoomCount,furnishingItems:furnishings.items.length,backyardItems:backyard.items.length,reachableFurnishings:reachableFixtureCount,navigationNodes:navigationNodeCount,avatarRadius,gridResolution:.05,
+console.log(JSON.stringify({result:'passed',checks:results.length,defaultYear,meshesAndLines:eraResults[defaultYear].meshesAndLines,vertices:eraResults[defaultYear].vertices,instances:eraResults[defaultYear].instances,
+  builtResources:{meshesAndLines:totalMeshCount,vertices:totalVertexCount,instances:totalInstanceCount,furnishingItems:furnishings.items.length,furnishingColliders:furnishings.colliders.length},
+  reachableRooms:eraResults[defaultYear].reachableRooms,furnishingItems:eraResults[defaultYear].furnishingItems,backyardItems:activeItems(backyard).length,reachableFurnishings:eraResults[defaultYear].reachableFurnishings,navigationNodes:eraResults[defaultYear].navigationNodes,avatarRadius,gridResolution:.05,eras:eraResults,
   scope:'Geometry only; browser rendering, performance, and survey accuracy are not established.'},null,2));

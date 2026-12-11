@@ -37,6 +37,28 @@ def xyz(v):
     return (v[0], -v[2], v[1])
 
 image_cache = {}
+def property_color_aov(nodes, links, policy=None):
+    """Export the color exemption separately, then desaturate after lighting.
+
+    Three.js uses final display RGB. This offline compositor approximates that
+    stage before Blender's display transform, with the same ownership boundary.
+    """
+    aov=nodes.new('ShaderNodeOutputAOV');aov.name='PropertyKeepColor';aov.aov_name='PropertyKeepColor'
+    aov.inputs['Value'].default_value=0 if policy else 1
+    if not policy or policy['mode']=='always-gray':return
+    position=nodes.new('ShaderNodeNewGeometry');axes=nodes.new('ShaderNodeSeparateXYZ')
+    links.new(position.outputs['Position'],axes.inputs[0])
+    lot=policy['lot'];terms=[]
+    # Blender Y is negative Three Z; all bounds are inclusive.
+    for axis,operation,bound in [('X','GREATER_THAN',lot['x0']-1e-6),('X','LESS_THAN',lot['x1']+1e-6),('Y','GREATER_THAN',-lot['z1']-1e-6),('Y','LESS_THAN',-lot['z0']+1e-6)]:
+        compare=nodes.new('ShaderNodeMath');compare.operation=operation
+        links.new(axes.outputs[axis],compare.inputs[0]);compare.inputs[1].default_value=bound;terms.append(compare.outputs[0])
+    result=terms[0]
+    for term in terms[1:]:
+        multiply=nodes.new('ShaderNodeMath');multiply.operation='MULTIPLY'
+        links.new(result,multiply.inputs[0]);links.new(term,multiply.inputs[1]);result=multiply.outputs[0]
+    links.new(result,aov.inputs['Value'])
+
 def image_for(info):
     file = info['file']
     if file not in image_cache:
@@ -63,6 +85,7 @@ def material(data):
     mat = bpy.data.materials.new(data['name'] + '_' + str(data['id']))
     mat.use_nodes = True
     nodes, links = mat.node_tree.nodes, mat.node_tree.links
+    if source.get('propertyColor'):property_color_aov(nodes,links,data.get('propertyColor'))
     bsdf = nodes.get('Principled BSDF')
     bsdf.inputs['Base Color'].default_value = (*data['color'], 1)
     bsdf.inputs['Roughness'].default_value = data['roughness']
@@ -144,7 +167,11 @@ for data in source.get('lines',[]):
     pts=data['points'];spline=curve.splines.new('POLY');spline.points.add(len(pts)//3-1)
     for i,point in enumerate(spline.points):point.co=(*xyz(pts[i*3:i*3+3]),1)
     obj=bpy.data.objects.new(data['name'],curve);bpy.context.collection.objects.link(obj)
-    mat=bpy.data.materials.new('paving joint');mat.diffuse_color=(*data['color'],1);obj.data.materials.append(mat)
+    mat=bpy.data.materials.new('paving joint');mat.diffuse_color=(*data['color'],1)
+    if source.get('propertyColor'):
+        mat.use_nodes=True;mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'].default_value=(*data['color'],1)
+        property_color_aov(mat.node_tree.nodes,mat.node_tree.links)
+    obj.data.materials.append(mat)
 
 scene=bpy.context.scene;scene.render.engine='CYCLES';scene.cycles.device='CPU'
 scene.cycles.samples=args.samples;scene.cycles.use_denoising=False
@@ -153,6 +180,12 @@ scene.cycles.max_bounces=6;scene.cycles.diffuse_bounces=3;scene.cycles.glossy_bo
 scene.render.resolution_percentage=100
 scene.render.image_settings.file_format='PNG';scene.render.image_settings.color_mode='RGB'
 scene.view_settings.view_transform='AgX';scene.view_settings.look='AgX - Medium High Contrast';scene.view_settings.exposure=0.05
+if source.get('propertyColor'):
+    aov=bpy.context.view_layer.aovs.add();aov.name='PropertyKeepColor';aov.type='VALUE'
+    scene.use_nodes=True;nodes=scene.node_tree.nodes;nodes.clear();links=scene.node_tree.links
+    render=nodes.new('CompositorNodeRLayers');gray=nodes.new('CompositorNodeRGBToBW');mix=nodes.new('CompositorNodeMixRGB');output=nodes.new('CompositorNodeComposite')
+    links.new(render.outputs['Image'],gray.inputs[0]);links.new(render.outputs['PropertyKeepColor'],mix.inputs[0])
+    links.new(gray.outputs[0],mix.inputs[1]);links.new(render.outputs['Image'],mix.inputs[2]);links.new(mix.outputs[0],output.inputs[0])
 world=bpy.data.worlds.new('Daylight sky');scene.world=world;world.use_nodes=True
 nodes=world.node_tree.nodes;links=world.node_tree.links
 background=nodes.get('Background');background.inputs['Strength'].default_value=0.08
@@ -176,6 +209,14 @@ if source.get('sceneMode') in ('room-photo-review','wardrobe-details','tv-room-p
     detail_data=bpy.data.lights.new('Interior review soft fill','AREA');detail_data.energy=125;detail_data.shape='DISK';detail_data.size=2.4;detail_data.color=(1.0,.97,.91)
     detail_fill=bpy.data.objects.new('Interior review soft fill',detail_data);bpy.context.collection.objects.link(detail_fill)
 views={
+    'neighborhood-front':{'position':(-2.5,3.4,21.7),'target':(-2,1.7,-3),'lens':24},
+    'street-west':{'position':(6,1.85,11.25),'target':(-52,2.9,7.4),'lens':31},
+    'street-east':{'position':(-11,1.85,11.35),'target':(38,2.6,7.8),'lens':31},
+    'neighborhood-aerial':{'position':(45,62,72),'target':(-32,0,0),'lens':34},
+    'childhood-1982':{'position':(2.90,1.85,-4.52),'target':(5.65,1.10,-2.16),'lens':25},
+    'childhood-1986':{'position':(2.90,1.85,-4.52),'target':(5.65,1.10,-2.16),'lens':25},
+    'backyard-1982':{'position':(13,11,-32),'target':(-2,1,-20),'lens':38},
+    'backyard-1986':{'position':(13,11,-32),'target':(-2,1,-20),'lens':38},
     'front':{'position':(0,2.1,24),'target':(0,1.7,-1),'lens':40},
     'aerial':{'position':(22,32,34),'target':(-1,0,-8),'lens':40},
     'yard':{'position':(0,4,-32),'target':(0,1.5,-13),'lens':31},
@@ -261,7 +302,7 @@ for name in args.views.split(','):
     webp=out/(name+'.webp')
     subprocess.run([python,'-c','from PIL import Image;import sys;Image.open(sys.argv[1]).save(sys.argv[2],"WEBP",quality=94,method=6)',str(png),str(webp)],check=True)
     item={'view':name,'path':str(webp),'seconds':round(time.time()-start,2),'bytes':webp.stat().st_size,
-          'sceneMode':source.get('sceneMode','exterior'),'includeLabels':source.get('includeLabels',False),'televisionSlideshow':source.get('televisionSlideshow'),'sourceHashes':source['sourceHashes'],'assetHashes':source.get('assetHashes',{})}
+          'sceneMode':source.get('sceneMode','exterior'),'year':source.get('year',1986),'propertyColor':source.get('propertyColor'),'neighborhood':source.get('neighborhood'),'includeLabels':source.get('includeLabels',False),'televisionSlideshow':source.get('televisionSlideshow'),'sourceHashes':source['sourceHashes'],'assetHashes':source.get('assetHashes',{})}
     prior[name]=item;save_provenance()
     results.append(item);print('PREVIEW_READY '+json.dumps(item),flush=True)
 print('PREVIEWS_COMPLETE '+json.dumps(results),flush=True)

@@ -34,6 +34,7 @@ export function buildGrounds(THREE, site, mats = {}) {
   roadMat.roughness = 0.99;
   const curbMat = concrete.clone();
   curbMat.color.multiplyScalar(1.06);
+  curbMat.side=THREE.DoubleSide;
   const jointMat = new THREE.MeshStandardMaterial({color: 0x8c897c, roughness: 1});
   const narrowJointMat = new THREE.MeshStandardMaterial({color: 0x858174, roughness: 1});
   let seed = 5706;
@@ -74,6 +75,7 @@ export function buildGrounds(THREE, site, mats = {}) {
     worldUV(geometry);
     const mesh = new THREE.Mesh(geometry, mat);
     mesh.name = name;
+    if(mat===grass||mat===roadMat||/^street-(center|slab)-joint$/.test(name))mesh.userData.keepColor=true;
     mesh.receiveShadow = true;
     group.add(mesh);
     return mesh;
@@ -105,7 +107,10 @@ export function buildGrounds(THREE, site, mats = {}) {
     walkLeft.push({x:p.x+nx,z:p.z+nz});
     walkRight.push({x:p.x-nx,z:p.z-nz});
   }
-  const pavingPolygons=[drivewayPoints,[...walkLeft,...walkRight.reverse()]];
+  const context=site.neighborhood;
+  const contextPaving=(context?.paving||[]).map(p=>({...p,points:p.points.map(point)}));
+  const junction=context?.junction;
+  const pavingPolygons=[drivewayPoints,[...walkLeft,...walkRight.reverse()],...contextPaving.map(p=>p.points),...(context?.junctionLawnCut?[context.junctionLawnCut.map(point)]:[])];
   function clipPolygon(points,x0,x1,z0,z1) {
     let result=points.map(p=>({...p}));
     for(const [axis,bound,greater] of [['x',x0,true],['x',x1,false],['z',z0,true],['z',z1,false]]) {
@@ -130,16 +135,26 @@ export function buildGrounds(THREE, site, mats = {}) {
     const holes=pavingPolygons.map(p=>clipPolygon(p,x0+0.0005,x1-0.0005,z0+0.0005,z1-0.0005)).filter(p=>p.length>=3);
     return polygon([[x0,z0],[x1,z0],[x1,z1],[x0,z1]],height,grass,name,holes);
   }
+  function lawnBand(x0,x1,z0,z1,height,name){
+    // Near-full-depth driveway holes are numerically fragile when many of
+    // them share one very long, narrow verge. Small independent turf panels
+    // keep every curb ramp open; they are merged to one draw call afterward.
+    const intervals=pavingPolygons.map(p=>clipPolygon(p,x0+.0005,x1-.0005,z0+.0005,z1-.0005)).filter(p=>p.length>=3).map(p=>[Math.min(...p.map(v=>v.x)),Math.max(...p.map(v=>v.x))]).sort((a,b)=>a[0]-b[0]);
+    const merged=[];for(const interval of intervals){const last=merged.at(-1);if(last&&interval[0]<=last[1])last[1]=Math.max(last[1],interval[1]);else merged.push([...interval]);}
+    if(!merged.length)return rect(x0,x1,z0,z1,height,grass,name);
+    const cuts=[x0,...merged.slice(1).map((p,i)=>(merged[i][1]+p[0])/2),x1];
+    for(let i=0;i<cuts.length-1;i++)lawnRect(cuts[i],cuts[i+1],z0,z1,height,name);
+  }
 
-  // The surrounding grass provides an unobtrusive horizon until the block pass.
-  // The parcel itself retains its aerial-derived size and orientation.
+  // The wider block retains the measured parcel at its original coordinates.
   const roadX0 = street.x0 ?? -50;
   const roadX1 = street.x1 ?? 50;
   const groundX0 = Math.min(roadX0 - 40, lot.x0 - 50);
   const groundX1 = Math.max(roadX1 + 40, lot.x1 + 50);
   lawnRect(groundX0, groundX1, lot.z0 - 65, street.z0, Y, 'north-lawn');
-  rect(groundX0, groundX1, street.z1, street.z1 + 70, Y, grass, 'south-lawn');
+  lawnRect(groundX0, groundX1, street.z1, street.z1 + 70, Y, 'south-lawn');
   rect(groundX0, groundX1, street.z0, street.z1, roadY + 0.002, roadMat, 'McKnight-Street');
+  for(const p of context?.junctionPaving||[])polygon(p,roadY+.0025,roadMat,'approximate-Landsdowne-junction');
 
   // Concrete expansion joints follow the road, without an invented painted line.
   const streetMiddle = (street.z0 + street.z1) / 2;
@@ -151,17 +166,44 @@ export function buildGrounds(THREE, site, mats = {}) {
   // The grass verge separates the narrow sidewalk and rolled curb. Paving cuts
   // continue through it, including the descending driveway and footpath ramps.
   if (berm && berm.z1 > berm.z0) {
-    lawnRect(groundX0,groundX1,berm.z0,berm.z1,Y+0.002,'grass-berm');
+    lawnBand(groundX0,groundX1,berm.z0,berm.z1,Y+0.002,'grass-berm');
   }
 
   const sidewalkY = Y + 0.024;
-  rect(groundX0, groundX1, sidewalk.z0, sidewalk.z1, sidewalkY, concrete, 'public-sidewalk');
+  const crossX0=junction?junction.x-junction.width/2:Infinity,crossX1=junction?junction.x+junction.width/2:Infinity;
+  const pavementRuns=junction?[[groundX0,crossX0-2.34],[crossX1+2.34,groundX1]]:[[groundX0,groundX1]];
+  for(const [a,b]of pavementRuns)rect(a,b,sidewalk.z0,sidewalk.z1,sidewalkY,concrete,'public-sidewalk');
   for (let x = Math.floor(groundX0 / 1.55) * 1.55; x < groundX1; x += 1.55) {
+    if(junction&&x>crossX0-2.34&&x<crossX1+2.34)continue;
     rect(x - 0.004, x + 0.004, sidewalk.z0, sidewalk.z1, sidewalkY + 0.003, narrowJointMat, 'sidewalk-expansion-joint');
   }
   // The narrow vertical slab edge makes the sidewalk readable at walking height.
-  box(groundX1-groundX0,0.035,0.025,(groundX0+groundX1)/2,Y+0.006,sidewalk.z0,concrete,'sidewalk-north-edge');
-  box(groundX1-groundX0,0.035,0.025,(groundX0+groundX1)/2,Y+0.006,sidewalk.z1,concrete,'sidewalk-south-edge');
+  for(const [a,b]of pavementRuns)for(const z of [sidewalk.z0,sidewalk.z1])box(b-a,.035,.025,(a+b)/2,Y+.006,z,concrete,'sidewalk-slab-edge');
+  if(context){
+    const opposite=context.oppositeSidewalk;
+    lawnBand(groundX0,groundX1,context.oppositeBerm.z0,context.oppositeBerm.z1,Y+.002,'opposite-grass-berm');
+    for(const [a,b]of pavementRuns){
+      rect(a,b,opposite.z0,opposite.z1,sidewalkY,concrete,'neighborhood-opposite-sidewalk');
+      for(const z of [opposite.z0,opposite.z1])box(b-a,.035,.025,(a+b)/2,Y+.006,z,concrete,'neighborhood-sidewalk-edge');
+    }
+    for(let x=Math.floor(groundX0/1.55)*1.55;x<groundX1;x+=1.55)if(!junction||x<=crossX0-2.34||x>=crossX1+2.34)rect(x-.004,x+.004,opposite.z0,opposite.z1,sidewalkY+.003,narrowJointMat,'sidewalk-expansion-joint');
+    for(const p of contextPaving){
+      if(p.type==='walkway'){polygon(p.points,Y+.018,pavement,'neighborhood-paving-'+p.id);continue;}
+      const elevation=(_x,z)=>roadY+.008+(Y+.018-roadY-.008)*THREE.MathUtils.clamp((z-p.curbZ)/(p.walkRoadEdge-p.curbZ),0,1);
+      const x0=Math.min(...p.points.map(v=>v.x))-1,x1=Math.max(...p.points.map(v=>v.x))+1;
+      const low=Math.min(...p.points.map(v=>v.z)),high=Math.max(...p.points.map(v=>v.z));
+      const ramp=clipPolygon(p.points,x0,x1,Math.min(p.curbZ,p.walkRoadEdge),Math.max(p.curbZ,p.walkRoadEdge));
+      const level=clipPolygon(p.points,x0,x1,p.side==='north'?low:p.walkRoadEdge,p.side==='north'?p.walkRoadEdge:high);
+      if(ramp.length>=3)polygon(ramp,elevation,pavement,'neighborhood-paving-'+p.id+'-ramp');
+      if(level.length>=3)polygon(level,Y+.018,pavement,'neighborhood-paving-'+p.id+'-level');
+    }
+    if(junction){
+      for(const [a,b]of [[crossX0-3.41,crossX0-2.34],[crossX1+2.34,crossX1+3.41]])for(const [z0,z1]of [[junction.z0,sidewalk.z1],[opposite.z0,junction.z1]]){
+        rect(a,b,z0,z1,sidewalkY,concrete,'neighborhood-junction-sidewalk');
+        for(let z=Math.ceil(z0/1.55)*1.55;z<z1;z+=1.55)rect(a,b,z-.004,z+.004,sidewalkY+.003,narrowJointMat,'sidewalk-expansion-joint');
+      }
+    }
+  }
 
   const drivewayHeight = (_x,z) => {
     const t = THREE.MathUtils.clamp((street.z0 - z) / Math.max(0.1,street.z0-sidewalk.z1), 0, 1);
@@ -233,6 +275,8 @@ export function buildGrounds(THREE, site, mats = {}) {
   const openings=[];
   for(let i=0;i+1<driveAtCurb.length;i+=2) openings.push([driveAtCurb[i]-0.18,driveAtCurb[i+1]+0.18]);
   openings.push([walkAtCurb.x-walkWidth/2-0.05,walkAtCurb.x+walkWidth/2+0.05]);
+  for(const p of contextPaving.filter(p=>p.side==='north'&&p.type==='driveway')){const span=spansAtZ(p.points,street.z0-.03);for(let i=0;i+1<span.length;i+=2)openings.push([span[i]-.08,span[i+1]+.08]);}
+  if(junction)openings.push([crossX0-junction.cornerRadius,crossX1+junction.cornerRadius]);
   openings.sort((a,b)=>a[0]-b[0]);
   const merged=[];
   for(const opening of openings) {
@@ -250,13 +294,32 @@ export function buildGrounds(THREE, site, mats = {}) {
     geometry.setIndex(indices);
     geometry.computeVertexNormals();
     worldUV(geometry);
-    const mat=curbMat.clone();mat.side=THREE.DoubleSide;
-    const mesh=new THREE.Mesh(geometry,mat);mesh.name='rolled-curb';mesh.receiveShadow=true;mesh.castShadow=true;group.add(mesh);
+    const mesh=new THREE.Mesh(geometry,curbMat);mesh.name='rolled-curb';mesh.receiveShadow=true;mesh.castShadow=true;group.add(mesh);
   }
   let cursor=groundX0;
   for(const [a,b]of merged){curbSegment(cursor,a,street.z0);cursor=b;}
   curbSegment(cursor,groundX1,street.z0);
-  curbSegment(groundX0,groundX1,street.z1,true);
+  const southOpenings=[];
+  for(const p of contextPaving.filter(p=>p.side==='south'&&p.type==='driveway')){const span=spansAtZ(p.points,street.z1+.03);for(let i=0;i+1<span.length;i+=2)southOpenings.push([span[i]-.08,span[i+1]+.08]);}
+  if(junction)southOpenings.push([crossX0-junction.cornerRadius,crossX1+junction.cornerRadius]);
+  southOpenings.sort((a,b)=>a[0]-b[0]);cursor=groundX0;
+  for(const [a,b]of southOpenings){if(a>cursor)curbSegment(cursor,a,street.z1,true);cursor=Math.max(cursor,b);}
+  curbSegment(cursor,groundX1,street.z1,true);
+  if(junction){
+    const profile=[[-.22,Y+.002],[-.10,Y+.008],[-.035,Y-.012],[.035,roadY+.062],[.14,roadY+.018],[.28,roadY+.008]];
+    function curvedCurb(samples){
+      const positions=[],indices=[];
+      for(const [x,z,nx,nz]of samples)for(const [offset,y]of profile)positions.push(x+nx*offset,y,z+nz*offset);
+      for(let s=0;s<samples.length-1;s++)for(let j=0;j<profile.length-1;j++){const a=s*profile.length+j,b=a+1,c=a+profile.length,d=c+1;indices.push(a,b,c,b,d,c);}
+      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setIndex(indices);g.computeVertexNormals();worldUV(g);
+      const mesh=new THREE.Mesh(g,curbMat);mesh.name='rolled-curb';mesh.castShadow=true;mesh.receiveShadow=true;group.add(mesh);
+    }
+    const r=junction.cornerRadius;
+    for(const [x,normal]of [[crossX0,1],[crossX1,-1]])for(const [a,b]of [[junction.z0,street.z0-r],[street.z1+r,junction.z1]])curvedCurb([[x,a,normal,0],[x,b,normal,0]]);
+    for(const [cx,cz,a,b]of [[crossX0-r,street.z0-r,0,Math.PI/2],[crossX1+r,street.z0-r,Math.PI/2,Math.PI],[crossX0-r,street.z1+r,-Math.PI/2,0],[crossX1+r,street.z1+r,Math.PI,Math.PI*1.5]]){
+      const samples=[];for(let i=0;i<=16;i++){const angle=a+(b-a)*i/16,nx=Math.cos(angle),nz=Math.sin(angle);samples.push([cx+r*nx,cz+r*nz,nx,nz]);}curvedCurb(samples);
+    }
+  }
 
   // The 1982 hammock photograph shows a red-brown, horizontal woven rear
   // fence. Side boundaries retain weathered vertical boards because those
@@ -408,6 +471,7 @@ export function buildGrounds(THREE, site, mats = {}) {
   // A small oak sapling replaces the modern mature tree. Its total height is
   // normalized after modeling, so leaves cannot silently exceed the requested size.
   const sapling=site.sapling;
+  let saplingEraModel=null;
   if(sapling) {
     const saplingGroup=new THREE.Group();saplingGroup.name='front-oak-sapling';
     const stemGeometry=new THREE.CylinderGeometry(0.48,0.72,1,7);
@@ -468,37 +532,52 @@ export function buildGrounds(THREE, site, mats = {}) {
     saplingGroup.position.set(sapling.x,Y-bounds.min.y*factor,sapling.z);
     saplingGroup.userData.heightMetres=targetHeight;
     saplingGroup.userData.crownWidthMetres=crownWidth;
+    saplingEraModel={group:saplingGroup,baseScale:saplingGroup.scale.clone(),localMinY:bounds.min.y,height:targetHeight,width:crownWidth};
     group.add(saplingGroup);
   }
 
   // Hundreds of narrow pavement joints share two draw calls.
   const jointBatches=new Map();
   for(const mesh of [...group.children]) {
-    if(!mesh.isMesh || !/^(street-center-joint|street-slab-joint|sidewalk-expansion-joint|driveway-expansion-joint)$/.test(mesh.name))continue;
-    const key=mesh.material.uuid;
-    if(!jointBatches.has(key))jointBatches.set(key,{material:mesh.material,meshes:[]});
+    if(!mesh.isMesh || !/^(street-center-joint|street-slab-joint|sidewalk-expansion-joint|driveway-expansion-joint|rolled-curb|neighborhood-|sidewalk-slab-edge|grass-berm|opposite-grass-berm)/.test(mesh.name))continue;
+    const category=mesh.name==='rolled-curb'?'rolled-curb':/grass-berm/.test(mesh.name)?'grass-berms':/joint/.test(mesh.name)?'pavement-joints':mesh.name.startsWith('neighborhood-paving')?'neighborhood-paving':'neighborhood-sidewalks';
+    const key=category+mesh.material.uuid;
+    if(!jointBatches.has(key))jointBatches.set(key,{material:mesh.material,meshes:[],category});
     jointBatches.get(key).meshes.push(mesh);
   }
-  for(const {material,meshes} of jointBatches.values()) {
+  for(const {material,meshes,category} of jointBatches.values()) {
     const positions=[],normals=[],uvs=[],indices=[];
     let offset=0;
     for(const mesh of meshes) {
-      const g=mesh.geometry;
+      mesh.updateMatrix();const g=mesh.geometry.clone().applyMatrix4(mesh.matrix);
       positions.push(...g.attributes.position.array);normals.push(...g.attributes.normal.array);uvs.push(...g.attributes.uv.array);
       if(g.index)for(const index of g.index.array)indices.push(index+offset);
       else for(let i=0;i<g.attributes.position.count;i++)indices.push(i+offset);
       offset+=g.attributes.position.count;
-      group.remove(mesh);g.dispose();
+      group.remove(mesh);g.dispose();mesh.geometry.dispose();
     }
     const geometry=new THREE.BufferGeometry();
     geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
     geometry.setAttribute('normal',new THREE.Float32BufferAttribute(normals,3));
     geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));
     geometry.setIndex(indices);
-    const mesh=new THREE.Mesh(geometry,material);mesh.name='pavement-joints';mesh.receiveShadow=true;group.add(mesh);
+    const mesh=new THREE.Mesh(geometry,material);mesh.name=category;if(meshes.every(m=>m.userData.keepColor))mesh.userData.keepColor=true;mesh.receiveShadow=true;mesh.castShadow=category==='rolled-curb';group.add(mesh);
   }
   group.userData.units='metres';
   group.userData.periodPlanting={saplingHeight:site.sapling?.height??1.3716,saplingCrownWidth:site.sapling?.crownWidth??0.90,shrubHeight:maxShrubHeight,palm:false};
   group.userData.periodFence={rear:'Red-brown horizontal woven boards from IMG_9952.jpeg',sides:'Weathered vertical boards; full historical treatment not resolved',boundaryChanged:false};
-  return {group,colliders};
+  let era='1986';
+  function setEra(value){
+    era=String(value)==='1982'?'1982':'1986';
+    if(saplingEraModel){
+      const m=saplingEraModel,height=era==='1982'?.762:m.height,width=era==='1982'?.52:m.width;
+      m.group.scale.set(m.baseScale.x*width/m.width,m.baseScale.y*height/m.height,m.baseScale.z*width/m.width);
+      m.group.position.y=Y-m.localMinY*m.group.scale.y;
+      m.group.userData.heightMetres=height;m.group.userData.crownWidthMetres=width;
+      group.userData.periodPlanting={...group.userData.periodPlanting,era,saplingHeight:height,saplingCrownWidth:width,growth:'1982 size is an inferred younger form; 1986 preserves the corrected reference size.'};
+    }
+    return era;
+  }
+  setEra(era);
+  return {group,colliders,setEra,getEra:()=>era};
 }
