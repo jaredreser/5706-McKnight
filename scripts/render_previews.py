@@ -209,6 +209,10 @@ if source.get('sceneMode') in ('room-photo-review','wardrobe-details','closet-to
     detail_data=bpy.data.lights.new('Interior review soft fill','AREA');detail_data.energy=125;detail_data.shape='DISK';detail_data.size=2.4;detail_data.color=(1.0,.97,.91)
     detail_fill=bpy.data.objects.new('Interior review soft fill',detail_data);bpy.context.collection.objects.link(detail_fill)
 views={
+    'tv-room-complete-v25':{'position':(-.55,1.965,-10.10),'target':(-1.60,1.12,-8.0),'lens':22},
+    'tv-corner-details-v25':{'position':(-.75,1.85,-8.85),'target':(-2.83,1.13,-7.95),'lens':33},
+    'tv-telephone-v25':{'position':(-2.50,1.24,-10.00),'target':(-3.02,1.12,-8.95),'lens':32},
+    'tv-room-open-floor-v25':{'position':(-1.45,7.90,-8.95),'target':(-1.45,.7,-9.0),'lens':30},
     'front-restored-v24':{'position':(-3.2,2.10,13.6),'target':(0,1.92,-1.5),'lens':27},
     'front-six-pane-v24':{'position':(5.10,1.90,3.7),'target':(4.78,1.70,-1.48),'lens':35},
     'red-bicycle-restored-v24':{'position':(-3.4,1.5,18.5),'target':(-.6,.60,15.4),'lens':48},

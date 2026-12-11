@@ -1,18 +1,23 @@
 {
   "version": 1,
-  "slideCount": 43,
+  "slideCount": 45,
   "secondsPerSlide": 5,
-  "loopDurationSeconds": 215,
+  "loopDurationSeconds": 225,
   "settings": {
     "format": "image/webp",
     "maxEdge": 960,
     "quality": 86,
-    "resize": "Complete source frame fitted to the maximum edge; original aspect ratio retained with integer-pixel rounding.",
+    "resize": "Complete source frame fitted to the maximum edge unless sourceTreatment records an authorized print-boundary crop and perspective correction.",
     "colorTreatment": "Original image colors retained through normal image decoding and WebP encoding; no color enhancements or creative edits.",
-    "cropping": false,
-    "perspectiveCorrection": false,
-    "albumFramesPreserved": true,
-    "sourceOriginalsModified": false
+    "cropping": true,
+    "perspectiveCorrection": true,
+    "albumFramesPreserved": false,
+    "sourceOriginalsModified": false,
+    "croppedSources": [
+      "IMG_0040.jpeg",
+      "IMG_0041.jpeg"
+    ],
+    "retainedFrames": "The first 43 slides retain their complete existing frames and encoded bytes. Only IMG_0040.jpeg and IMG_0041.jpeg have the surrounding display margins removed."
   },
   "display": "Existing in-scene television only; slideshow timing and framing are handled by the television runtime.",
   "duplicates": [
@@ -29,9 +34,9 @@
       "reason": "Byte-identical reupload; the original already appears once in the slideshow."
     }
   ],
-  "uniqueSourceHashes": 43,
-  "sourceTotalBytes": 16167687,
-  "outputTotalBytes": 3398398,
+  "uniqueSourceHashes": 45,
+  "sourceTotalBytes": 16929067,
+  "outputTotalBytes": 3499236,
   "slides": [
     {
       "id": "aerial-block",
@@ -763,6 +768,104 @@
       "height": 500,
       "bytes": 13562,
       "outputSha256": "f5eb033305ddc589df0ec9023cd4e3df7dca2c9fffb75b2b6fce296086fa353a"
+    },
+    {
+      "id": "tv-room-green-chair-family",
+      "index": 43,
+      "section": "tv-room",
+      "title": "Family in the green chair beside the TV-room end table",
+      "sourceFilename": "IMG_0040.jpeg",
+      "sourceSha256": "6b7c2f4cad06ddd7d0afe0829169499cc95e3e6013ff17537c3e282620387f90",
+      "sourceBytes": 389264,
+      "sourceWidth": 1536,
+      "sourceHeight": 1152,
+      "filename": "44-tv-room-green-chair-family.webp",
+      "url": "assets/tv-slideshow/44-tv-room-green-chair-family.webp",
+      "width": 960,
+      "height": 640,
+      "bytes": 52994,
+      "outputSha256": "2bd82e20b7a9ee3646770eb9c8f401c310aedc2ccecda2ebe7029b29d5114173",
+      "sourceTreatment": {
+        "method": "manual-photo-quadrilateral",
+        "quadrilateral": [
+          [
+            13,
+            137
+          ],
+          [
+            1458,
+            155
+          ],
+          [
+            1318,
+            984
+          ],
+          [
+            140,
+            999
+          ]
+        ],
+        "pointOrder": "top-left, top-right, bottom-right, bottom-left; source pixels",
+        "outputAspectRatio": [
+          3,
+          2
+        ],
+        "aspectBasis": "Visual estimate of the landscape print, not a measured original size.",
+        "rectifiedWidth": 960,
+        "rectifiedHeight": 640,
+        "interpolation": "Pillow bicubic projective transform, followed by the existing Canvas WebP encoder.",
+        "scope": "Surrounding display margins removed; original photographed people and room content retained. No invented pixels, recoloring or retouching.",
+        "sourceOriginalModified": false
+      }
+    },
+    {
+      "id": "tv-room-chair-telephone",
+      "index": 44,
+      "section": "tv-room",
+      "title": "Family in the green chair beside the telephone and globe lamp",
+      "sourceFilename": "IMG_0041.jpeg",
+      "sourceSha256": "ac1d968da0fceb6de69b51dd52b8d52b590ad6d5ccd7b6f0566671e7edd49860",
+      "sourceBytes": 372116,
+      "sourceWidth": 1536,
+      "sourceHeight": 1152,
+      "filename": "45-tv-room-chair-telephone.webp",
+      "url": "assets/tv-slideshow/45-tv-room-chair-telephone.webp",
+      "width": 960,
+      "height": 640,
+      "bytes": 47844,
+      "outputSha256": "afc7e2bf5721240deb4f056bdd6aeaf43ea13bc355e5f7693fd9ff2fde2c70ec",
+      "sourceTreatment": {
+        "method": "manual-photo-quadrilateral",
+        "quadrilateral": [
+          [
+            40,
+            187
+          ],
+          [
+            1511,
+            134
+          ],
+          [
+            1433,
+            1032
+          ],
+          [
+            150,
+            1098
+          ]
+        ],
+        "pointOrder": "top-left, top-right, bottom-right, bottom-left; source pixels",
+        "outputAspectRatio": [
+          3,
+          2
+        ],
+        "aspectBasis": "Visual estimate of the landscape print, not a measured original size.",
+        "rectifiedWidth": 960,
+        "rectifiedHeight": 640,
+        "interpolation": "Pillow bicubic projective transform, followed by the existing Canvas WebP encoder.",
+        "scope": "Surrounding display margins removed; original photographed people and room content retained. No invented pixels, recoloring or retouching.",
+        "sourceOriginalModified": false
+      }
     }
   ]
 }

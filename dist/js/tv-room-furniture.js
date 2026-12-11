@@ -6,6 +6,7 @@
  * Metre dimensions and incomplete views remain calibrated interpretations.
  */
 import {createFurnishingKit} from './furnishing-kit.js';
+import {tvRoomLayout} from './tv-room-layout.js';
 
 const textureCaches=new WeakMap();
 function canvasMap(THREE,key,width,height,draw,{linear=false,repeat=true}={}){
@@ -152,8 +153,8 @@ export function buildTVRoomFurniture(THREE,site,plan,assets={}){
     return body;
   }
 
-  const sofa=kit.item({id:'family-sofa',name:'Photographed blue family-room sofa',roomId:'family',x:-1.59,z:-7.32,width:2.08,depth:.86,height:.98,yaw:Math.PI,symbol:'sofa',
-    notes:'Dusty teal-blue narrow-channel woven upholstery, separate piped cushions and floor skirt from IMG_9946/9947. Existing south-wall position is retained; dimensions remain approximate.'});
+  const sofa=kit.item({id:'family-sofa',name:'Photographed blue family-room sofa',roomId:'family',...tvRoomLayout.sofa,width:2.08,depth:.86,height:.98,symbol:'sofa',
+    notes:'Dusty teal-blue narrow-channel woven upholstery, separate piped cushions and floor skirt from IMG_9946/9947. The unchanged 2.08 m sofa shifts 0.24 m east along its south wall to make space for the photographed six-sided end table. Dimensions remain approximate.'});
   for(const x of [-.88,.88])for(const z of [-.29,.29])roundedBox(sofa,'Sofa concealed wooden foot',.052,.075,.052,x,.045,z,chairEdge,.008);
   roundedBox(sofa,'Sofa upholstered spring base',2.01,.25,.76,0,.25,.005,blue,.055);
   roundedBox(sofa,'Sofa upholstered supporting back',2.02,.61,.16,0,.635,-.325,blue,.065);
@@ -194,7 +195,7 @@ export function buildTVRoomFurniture(THREE,site,plan,assets={}){
   // IMG_9947; its hidden back and seated pose are restrained interpretations.
   const plushWhite=kit.material('TV-room panda soft warm white plush',0xe9e7d7,{roughness:1,wood:false});
   const plushBlack=kit.material('TV-room panda soft charcoal black plush',0x222622,{roughness:1,wood:false});
-  const panda=kit.item({id:'family-sofa-panda',name:'Photographed black and white plush panda on the blue sofa',roomId:'family',x:-1.04,z:-7.37,width:.34,depth:.29,height:.425,bottom:.497,yaw:Math.PI,category:'detail',symbol:'toy',collide:false,supportId:'family-sofa',supportTopAboveFloor:.505,
+  const panda=kit.item({id:'family-sofa-panda',name:'Photographed black and white plush panda on the blue sofa',roomId:'family',x:tvRoomLayout.sofa.x+.55,z:tvRoomLayout.sofa.z-.05,width:.34,depth:.29,height:.425,bottom:.497,yaw:Math.PI,category:'detail',symbol:'toy',collide:false,supportId:'family-sofa',supportTopAboveFloor:.505,
     notes:'Black and white stuffed panda from IMG_9947, nestled on the opposite sofa cushion from the fish pillow. The reconstructed seated toy is approximately 42 cm tall; hidden shape and placement are inferred.'});
   ellipsoid(panda,'Panda soft white pear-shaped body',0,.146,-.018,.102,.129,.081,plushWhite,16);
   ellipsoid(panda,'Panda broad black plush shoulder band',0,.207,-.014,.113,.048,.084,plushBlack,16);
@@ -258,12 +259,12 @@ export function buildTVRoomFurniture(THREE,site,plan,assets={}){
   const family=plan.rooms.find(r=>r.id==='family'),familyNorth=Math.min(...family.polygon.map(p=>p[1]));
   stripedChair({id:'family-armchair-west',name:'North-wall striped wooden armchair',x:-2.78,z:familyNorth+.43,
     notes:'Striped back, exposed curved walnut arms/frame/legs and plain blue cushion follow IMG_9944, IMG_9960 and IMG_0027. Estimated chair envelope reduced from 0.74×0.80×1.19 m to 0.696×0.744×1.071 m; the seat is about 0.440 m high. North-wall location preserves the kitchen route.'},{bluePillow:true});
-  stripedChair({id:'family-armchair-east',name:'Striped wooden armchair beside the sofa',x:-.09,z:-8.95,yaw:-2.15,
-    notes:'Photo-scaled chair tucked toward the east wall and turned toward the room/TV. Its collision box leaves approximately 0.738 m between the chair and the unchanged small table, compared with 0.375 m previously. The north-shifted book cabinet and hall doorway remain clear; exact placement is inferred.'});
+  stripedChair({id:'family-armchair-east',name:'East-wall striped wooden armchair',...tvRoomLayout.eastChair,
+    notes:'The existing photo-scaled chair is squared against the east wall and faces across the open floor. Its former diagonal collision envelope took up excess circulation space. The book cabinet and hall doorway remain clear; exact placement is inferred.'});
 
-  const tableX=-1.68,tableZ=-8.64,tableHeight=.51;
+  const tableX=tvRoomLayout.snackTable.x,tableZ=tvRoomLayout.snackTable.z,tableHeight=.51;
   const table=kit.item({id:'family-end-table',name:'Photographed small rectangular TV-room table',roomId:'family',x:tableX,z:tableZ,width:.70,depth:.55,height:tableHeight,symbol:'table',
-    notes:'Honey-colored rectangular top, apron and four legs from IMG_9960. Estimated 0.70×0.55 m top, 0.51 m high. Approximately 0.615 m clear between the table and sofa.'});
+    notes:'Honey-colored rectangular top, apron and four legs from IMG_9960. The 0.70×0.55 m top and 0.51 m height are retained. It moves within seated reach of the sofa, leaving a 0.275 m seating gap and a larger continuous floor area to its north. Walking routes pass around the table.'});
   roundedBox(table,'Small table honey-wood top',.70,.032,.55,0,.494,0,honey,.012,{period:.22,woodAlongX:true});
   for(const x of [-.286,.286])for(const z of [-.213,.213])roundedBox(table,'Small table rounded square wooden leg',.046,.474,.046,x,.237,z,honeyEdge,.008);
   for(const z of [-.225,.225])roundedBox(table,'Small table long apron',.582,.094,.023,0,.425,z,honeyEdge,.004,{woodAlongX:true});
@@ -389,13 +390,14 @@ export function buildTVRoomFurniture(THREE,site,plan,assets={}){
   const result=kit.finish();result.group.userData.note='TV-room seating and table from family photographs; estimated dimensions and documented source crops.';
   result.group.userData.photoDetails={sourcePhotos:['IMG_9947.jpeg','IMG_9960.jpeg'],eras:[1982,1986],pandaId:'family-sofa-panda',tableSupportId:'family-end-table',tableTopAboveFloor:tableHeight,
     tableDetailIds:['family-table-glass-bowl','family-table-white-bowl','family-table-toy-horse-brown','family-table-toy-horse-ivory','family-table-toy-horse-black','family-table-toy-figure-red','family-table-toy-figure-blue','family-table-toy-figure-ivory'],collisions:'All photographed tabletop and sofa details are nonblocking, supported by the existing table and sofa colliders.'};
-  result.group.userData.scaleRefinement={sourcePhoto:'IMG_0027.jpeg',globalScaleChanged:false,roomWallsChanged:false,sofaAndTableChanged:false,chairDimensionsBefore:[.74,.80,1.19],chairDimensionsAfter:[.74*.94,.80*.93,1.19*.90],
-    eastChairBefore:{x:-.46,z:-8.93,yaw:-2.75},eastChairAfter:{x:-.09,z:-8.95,yaw:-2.15},tableChairClearanceBefore:.37534,tableChairClearanceAfter:.73830,rugDimensions:[3.12,3.50],
-    notes:'Only the chair models are modestly rescaled. The east chair moves toward the wall, and the existing bookcase becomes the photographed oak door cabinet farther north along that wall. Photo-based dimensions remain estimates.'};
+  result.group.userData.scaleRefinement={sourcePhotos:['IMG_0027.jpeg','IMG_0040.jpeg','IMG_0041.jpeg'],globalScaleChanged:false,roomWallsChanged:false,existingFurnitureSizesRetained:true,
+    sofa:tvRoomLayout.sofa,eastChair:tvRoomLayout.eastChair,snackTable:tvRoomLayout.snackTable,
+    chairDimensions:[.74*.94,.80*.93,1.19*.90],sofaDimensions:[2.08,.86,.98],rugDimensions:[3.12,3.50],
+    notes:'A perimeter arrangement accommodates the third green chair, hexagonal lamp table and small telephone table. The sofa shifts east, the snack table moves within seated reach, and the east striped chair is squared against its wall. Interior partition dimensions and object positions remain estimates.'};
   return {...result,notes:[
     'Blue sofa fabric, piped cushions and floor skirt follow IMG_9946.jpeg and IMG_9947.jpeg. The fish-pillow front is a cropped texture supplied by the asset loader.',
-    'The striped wood-framed chairs and plain blue cushion follow IMG_9944.jpeg, IMG_9960.jpeg and IMG_0027.jpeg. Chair envelopes reduce from 0.74×0.80×1.19 m to 0.696×0.744×1.071 m, giving a roughly 0.440 m seat. The right chair moves toward the east wall with about 0.738 m of clear floor beside the unchanged table; hall and kitchen circulation remain open.',
-    'The little honey-wood table retains its estimated 0.70×0.55×0.51 m dimensions. IMG_0027 replaces the earlier rug interpretation with a 3.12×3.50 m cream/tan field, thin brown angular border, and dark elongated arrow/diamond motifs. Exact rug size and hidden design are estimates.',
+    'The two striped wood-framed chairs and plain blue cushion follow IMG_9944.jpeg, IMG_9960.jpeg and IMG_0027.jpeg. Their previously refined 0.696×0.744×1.071 m envelopes and roughly 0.440 m seat height are retained. The east chair now sits square against its wall, reducing its intrusion into the center of the room.',
+    'The little honey-wood table retains its estimated 0.70×0.55×0.51 m dimensions and moves closer to the sofa for seated use. The 3.12×3.50 m cream/tan rug has the thin brown angular border and dark elongated arrow/diamond motifs from IMG_0027. Exact rug size and hidden design are estimates.',
     'IMG_9947 supplies the sofa’s black-and-white plush panda. IMG_9960 supplies a fuller clear popcorn bowl, second decorated white bowl, and a cluster of small painted figures and horses; their exact identities and placements are inferred. Both eras retain these general household objects.',
   ]};
 }

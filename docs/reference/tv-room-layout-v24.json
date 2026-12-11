@@ -1,0 +1,1457 @@
+{
+  "kind": "Actual assembled family-room audit",
+  "roomPolygon": [
+    [
+      -3.4,
+      -11.298565022421526
+    ],
+    [
+      0.49,
+      -11.298565022421526
+    ],
+    [
+      0.49,
+      -6.75
+    ],
+    [
+      -3.4,
+      -6.75
+    ]
+  ],
+  "finishedBounds": {
+    "minX": -3.334,
+    "maxX": 0.424,
+    "minZ": -11.286565022421525,
+    "maxZ": -6.816
+  },
+  "ceilingAboveFloor": 2.355,
+  "sourceSha256": {
+    "dist/js/site.js": "6dcf36a0ece04c53998ea2b8525360f2a650dae104bf2152de965f00022cdde8",
+    "dist/js/floorplan.js": "0110e0dba9455ab58190ebe6dc295dfa4ae4dcab61c6b892fef9f0f6324ed953",
+    "dist/js/furnishings.js": "fcf2e9268f86576d2ab5e9697e68b236b76f16c1576649d2c6cf9c11cdc76773",
+    "dist/js/tv-room-furniture.js": "0891db4183142335c3d55897877bca060b94415bcc5502166385ee92a3aaddd0",
+    "dist/js/tables-storage.js": "227c271fb794c9efa2ae27b2466f441804474a0db683a3bb4288c5cc0c5d74b9",
+    "dist/js/remembered-interior.js": "ca3a133c5a1d8115dd9a72d2a0fbd7b50c986160c7b9552987f3e12f788e557d",
+    "dist/js/furnishing-kit.js": "615727d193ca7f1aa375c81ed73fdd3d3a49bc986364082d2ba4d6840c3df640"
+  },
+  "years": {
+    "1982": {
+      "items": [
+        {
+          "id": "family-bookshelf",
+          "name": "Photographed oak book cabinet with two lower doors",
+          "x": 0.2,
+          "z": -10.05,
+          "width": 1.02,
+          "depth": 0.4,
+          "height": 1.57,
+          "yaw": -1.5707963267948966,
+          "symbol": "shelf",
+          "collide": true,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -2.9802323386896035e-9,
+              0.4650000016391277,
+              -10.559999990463258
+            ],
+            "max": [
+              0.40000000298023236,
+              2.0349999994933605,
+              -9.540000009536744
+            ]
+          }
+        },
+        {
+          "id": "family-console-tv",
+          "name": "Wood console television",
+          "x": -1.45,
+          "z": -10.92,
+          "width": 1.16,
+          "depth": 0.57,
+          "height": 0.89,
+          "yaw": 0,
+          "symbol": "television",
+          "collide": true,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -2.019999992847443,
+              0.46500000029802324,
+              -11.189999995231629
+            ],
+            "max": [
+              -0.8800000071525573,
+              1.3150000095367431,
+              -10.634999999895692
+            ]
+          }
+        },
+        {
+          "id": "family-sofa",
+          "name": "Photographed blue family-room sofa",
+          "x": -1.59,
+          "z": -7.32,
+          "width": 2.08,
+          "depth": 0.86,
+          "height": 0.98,
+          "yaw": 3.141592653589793,
+          "symbol": "sofa",
+          "collide": true,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -2.6170861553549765,
+              0.4724999985098839,
+              -7.7299973738193515
+            ],
+            "max": [
+              -0.5629138446450235,
+              1.416662201230983,
+              -6.9150000017881394
+            ]
+          }
+        },
+        {
+          "id": "family-sofa-panda",
+          "name": "Photographed black and white plush panda on the blue sofa",
+          "x": -1.04,
+          "z": -7.37,
+          "width": 0.34,
+          "depth": 0.29,
+          "height": 0.425,
+          "yaw": 3.141592653589793,
+          "symbol": "toy",
+          "collide": false,
+          "supportId": "family-sofa",
+          "bottom": 0.497,
+          "geometryBounds": {
+            "min": [
+              -1.2097325483034953,
+              0.9619999999999999,
+              -7.495370313644409
+            ],
+            "max": [
+              -0.8702674516965049,
+              1.38,
+              -7.245
+            ]
+          }
+        },
+        {
+          "id": "family-armchair-west",
+          "name": "North-wall striped wooden armchair",
+          "x": -2.78,
+          "z": -10.868565022421526,
+          "width": 0.6956,
+          "depth": 0.7440000000000001,
+          "height": 1.071,
+          "yaw": 0,
+          "symbol": "chair",
+          "collide": true,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -3.1179764670133587,
+              0.4744822232611477,
+              -11.234172933173824
+            ],
+            "max": [
+              -2.442023532986641,
+              1.5287951016426087,
+              -10.539348956120657
+            ]
+          }
+        },
+        {
+          "id": "family-armchair-east",
+          "name": "Striped wooden armchair beside the sofa",
+          "x": -0.09,
+          "z": -8.95,
+          "width": 0.6956,
+          "depth": 0.7440000000000001,
+          "height": 1.071,
+          "yaw": -2.15,
+          "symbol": "chair",
+          "collide": true,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -0.5340613737471557,
+              0.4744822232611477,
+              -9.402290156453114
+            ],
+            "max": [
+              0.3817418290538952,
+              1.5287951016426087,
+              -8.492164620311403
+            ]
+          }
+        },
+        {
+          "id": "family-end-table",
+          "name": "Photographed small rectangular TV-room table",
+          "x": -1.68,
+          "z": -8.64,
+          "width": 0.7,
+          "depth": 0.55,
+          "height": 0.51,
+          "yaw": 0,
+          "symbol": "table",
+          "collide": true,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -2.0300393927097318,
+              0.46499999654293056,
+              -8.915000005960465
+            ],
+            "max": [
+              -1.3299606072902679,
+              0.9750000007599592,
+              -8.364999964237214
+            ]
+          }
+        },
+        {
+          "id": "family-table-glass-bowl",
+          "name": "Clear glass bowl filled with popcorn on the small table",
+          "x": -1.78,
+          "z": -8.675,
+          "width": 0.225,
+          "depth": 0.225,
+          "height": 0.165,
+          "yaw": 0,
+          "symbol": "bowl",
+          "collide": false,
+          "supportId": "family-end-table",
+          "bottom": 0.51,
+          "geometryBounds": {
+            "min": [
+              -1.8889999973773957,
+              0.975,
+              -8.783999997377396
+            ],
+            "max": [
+              -1.6710000026226044,
+              1.12457375,
+              -8.566000002622605
+            ]
+          }
+        },
+        {
+          "id": "family-table-white-bowl",
+          "name": "Small white bowl with colored decoration",
+          "x": -1.5499999999999998,
+          "z": -8.785,
+          "width": 0.167,
+          "depth": 0.167,
+          "height": 0.08,
+          "yaw": 0,
+          "symbol": "bowl",
+          "collide": false,
+          "supportId": "family-end-table",
+          "bottom": 0.51,
+          "geometryBounds": {
+            "min": [
+              -1.6310000002384184,
+              0.975,
+              -8.866000000238419
+            ],
+            "max": [
+              -1.4689999997615812,
+              1.0540000036358834,
+              -8.703999999761582
+            ]
+          }
+        },
+        {
+          "id": "family-table-toy-horse-brown",
+          "name": "Tiny toy horse on the small table",
+          "x": -1.49,
+          "z": -8.51,
+          "width": 0.108,
+          "depth": 0.052,
+          "height": 0.075,
+          "yaw": 0.1,
+          "symbol": "toy",
+          "collide": false,
+          "supportId": "family-end-table",
+          "bottom": 0.51,
+          "geometryBounds": {
+            "min": [
+              -1.5393542045985042,
+              0.9797123216417547,
+              -8.524935052482741
+            ],
+            "max": [
+              -1.4412168286375868,
+              1.0480000001899898,
+              -8.495064947517259
+            ]
+          }
+        },
+        {
+          "id": "family-table-toy-horse-ivory",
+          "name": "Tiny toy horse on the small table",
+          "x": -1.43,
+          "z": -8.655000000000001,
+          "width": 0.108,
+          "depth": 0.052,
+          "height": 0.075,
+          "yaw": -0.45,
+          "symbol": "toy",
+          "collide": false,
+          "supportId": "family-end-table",
+          "bottom": 0.51,
+          "geometryBounds": {
+            "min": [
+              -1.4767317012199483,
+              0.9797123216417547,
+              -8.681715993785566
+            ],
+            "max": [
+              -1.3852773759095454,
+              1.0480000001899898,
+              -8.631145668748433
+            ]
+          }
+        },
+        {
+          "id": "family-table-toy-horse-black",
+          "name": "Tiny toy horse on the small table",
+          "x": -1.78,
+          "z": -8.47,
+          "width": 0.108,
+          "depth": 0.052,
+          "height": 0.075,
+          "yaw": 0.18,
+          "symbol": "toy",
+          "collide": false,
+          "supportId": "family-end-table",
+          "bottom": 0.51,
+          "geometryBounds": {
+            "min": [
+              -1.829282518387173,
+              0.9797123216417547,
+              -8.487177011516232
+            ],
+            "max": [
+              -1.7315873104195179,
+              1.0480000001899898,
+              -8.452822988483769
+            ]
+          }
+        },
+        {
+          "id": "family-table-toy-figure-red",
+          "name": "Tiny painted figure on the photographed table",
+          "x": -1.415,
+          "z": -8.435,
+          "width": 0.039,
+          "depth": 0.034,
+          "height": 0.078,
+          "yaw": -0.32,
+          "symbol": "toy",
+          "collide": false,
+          "supportId": "family-end-table",
+          "bottom": 0.51,
+          "geometryBounds": {
+            "min": [
+              -1.4343579251430998,
+              0.9749999999869614,
+              -8.452188652141414
+            ],
+            "max": [
+              -1.3956420748569003,
+              1.0499999998882412,
+              -8.417811347858587
+            ]
+          }
+        },
+        {
+          "id": "family-table-toy-figure-blue",
+          "name": "Tiny painted figure on the photographed table",
+          "x": -1.645,
+          "z": -8.495000000000001,
+          "width": 0.039,
+          "depth": 0.034,
+          "height": 0.078,
+          "yaw": 0.4,
+          "symbol": "toy",
+          "collide": false,
+          "supportId": "family-end-table",
+          "bottom": 0.51,
+          "geometryBounds": {
+            "min": [
+              -1.6648567624201103,
+              0.9749999999869614,
+              -8.51303962890663
+            ],
+            "max": [
+              -1.6251432375798898,
+              1.0499999998882412,
+              -8.476960371093371
+            ]
+          }
+        },
+        {
+          "id": "family-table-toy-figure-ivory",
+          "name": "Tiny painted figure on the photographed table",
+          "x": -1.655,
+          "z": -8.855,
+          "width": 0.039,
+          "depth": 0.034,
+          "height": 0.078,
+          "yaw": 0.1,
+          "symbol": "toy",
+          "collide": false,
+          "supportId": "family-end-table",
+          "bottom": 0.51,
+          "geometryBounds": {
+            "min": [
+              -1.6730968502672645,
+              0.9749999999869614,
+              -8.86930040658967
+            ],
+            "max": [
+              -1.6372186206067378,
+              1.0499999998882412,
+              -8.840699593410331
+            ]
+          }
+        },
+        {
+          "id": "family-geometric-rug",
+          "name": "Photographed cream and brown geometric TV-room rug",
+          "x": -1.46,
+          "z": -9.02,
+          "width": 3.12,
+          "depth": 3.5,
+          "height": 0.009,
+          "yaw": 0,
+          "symbol": "rug",
+          "collide": false,
+          "bottom": 0.001,
+          "geometryBounds": {
+            "min": [
+              -3.020007333755493,
+              0.46599999997392294,
+              -10.77
+            ],
+            "max": [
+              0.1000073337554932,
+              0.47280000000000033,
+              -7.27
+            ]
+          }
+        },
+        {
+          "id": "family-photo-wall-finish",
+          "name": "Honey oak TV-room paneling",
+          "x": -1.455,
+          "z": -9.024282511210764,
+          "width": 3.8819999999999997,
+          "depth": 4.540565022421526,
+          "height": 2.355,
+          "yaw": 0,
+          "symbol": "wall",
+          "collide": false,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -3.3400000000474974,
+              0.4699999570846556,
+              -11.288565022469024
+            ],
+            "max": [
+              0.4300000000474975,
+              2.815000014305115,
+              -6.8099999999525025
+            ]
+          }
+        },
+        {
+          "id": "family-rear-window-curtains",
+          "name": "Pale gathered courtyard-window curtains",
+          "x": -0.8550874439461885,
+          "z": -11.233565022421526,
+          "width": 2.554174887892377,
+          "depth": 0.11,
+          "height": 2.17,
+          "yaw": 0,
+          "symbol": "window",
+          "collide": false,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -2.135174891587865,
+              1.0899999999999999,
+              -11.233565022525834
+            ],
+            "max": [
+              0.42500000369548807,
+              2.6252169046923517,
+              -11.189565021661567
+            ]
+          }
+        },
+        {
+          "id": "family-drawing-portrait",
+          "name": "Smiling figure childhood drawing",
+          "x": -0.7121764705882354,
+          "z": -6.821999999999999,
+          "width": 0.3388235294117647,
+          "depth": 0.003,
+          "height": 0.4799999999999999,
+          "yaw": 0,
+          "symbol": "picture",
+          "collide": false,
+          "bottom": 1.51,
+          "geometryBounds": {
+            "min": [
+              -0.8815882341370864,
+              1.9750000053644179,
+              -6.822549999999999
+            ],
+            "max": [
+              -0.5427647070393844,
+              2.454999994635582,
+              -6.821650000012479
+            ]
+          }
+        },
+        {
+          "id": "family-drawing-landscape",
+          "name": "Large childhood painting",
+          "x": -1.4004117647058825,
+          "z": -6.821999999999999,
+          "width": 0.6776470588235294,
+          "depth": 0.003,
+          "height": 0.4799999999999999,
+          "yaw": 0,
+          "symbol": "picture",
+          "collide": false,
+          "bottom": 1.51,
+          "geometryBounds": {
+            "min": [
+              -1.7392352918035845,
+              1.9750000053644179,
+              -6.822549999999999
+            ],
+            "max": [
+              -1.0615882376081804,
+              2.454999994635582,
+              -6.821650000012479
+            ]
+          }
+        },
+        {
+          "id": "family-drawing-abstract",
+          "name": "Small colorful childhood painting",
+          "x": -2.1432352941176473,
+          "z": -6.821999999999999,
+          "width": 0.44799999999999995,
+          "depth": 0.003,
+          "height": 0.35,
+          "yaw": 0,
+          "symbol": "picture",
+          "collide": false,
+          "bottom": 1.5699999999999998,
+          "geometryBounds": {
+            "min": [
+              -2.367235301031786,
+              2.0350000029802318,
+              -6.822549999999999
+            ],
+            "max": [
+              -1.9192352872035086,
+              2.3849999970197673,
+              -6.821650000012479
+            ]
+          }
+        }
+      ],
+      "solids": [
+        {
+          "name": "Photographed oak book cabinet with two lower doors",
+          "type": "furnishing",
+          "furnishingId": "family-bookshelf",
+          "roomId": "family",
+          "minX": -2.7755575615628914e-17,
+          "maxX": 0.4,
+          "minZ": -10.56,
+          "maxZ": -9.540000000000001,
+          "minY": 0.46499999999999997,
+          "maxY": 2.035,
+          "eras": [
+            1982,
+            1986
+          ],
+          "enabled": true
+        },
+        {
+          "name": "Wood console television",
+          "type": "furnishing",
+          "furnishingId": "family-console-tv",
+          "roomId": "family",
+          "minX": -2.03,
+          "maxX": -0.87,
+          "minZ": -11.205,
+          "maxZ": -10.635,
+          "minY": 0.46499999999999997,
+          "maxY": 1.355,
+          "eras": [
+            1982,
+            1986
+          ],
+          "enabled": true
+        },
+        {
+          "name": "Photographed blue family-room sofa",
+          "type": "furnishing",
+          "furnishingId": "family-sofa",
+          "roomId": "family",
+          "minX": -2.63,
+          "maxX": -0.55,
+          "minZ": -7.75,
+          "maxZ": -6.890000000000001,
+          "minY": 0.46499999999999997,
+          "maxY": 1.4449999999999998,
+          "eras": [
+            1982,
+            1986
+          ],
+          "enabled": true
+        },
+        {
+          "name": "North-wall striped wooden armchair",
+          "type": "furnishing",
+          "furnishingId": "family-armchair-west",
+          "roomId": "family",
+          "minX": -3.1277999999999997,
+          "maxX": -2.4322,
+          "minZ": -11.240565022421526,
+          "maxZ": -10.496565022421526,
+          "minY": 0.46499999999999997,
+          "maxY": 1.536,
+          "eras": [
+            1982,
+            1986
+          ],
+          "enabled": true
+        },
+        {
+          "name": "Striped wooden armchair beside the sofa",
+          "type": "furnishing",
+          "furnishingId": "family-armchair-east",
+          "roomId": "family",
+          "minX": -0.5916973462310795,
+          "maxX": 0.41169734623107945,
+          "minZ": -9.444690450998378,
+          "maxZ": -8.45530954900162,
+          "minY": 0.46499999999999997,
+          "maxY": 1.536,
+          "eras": [
+            1982,
+            1986
+          ],
+          "enabled": true
+        },
+        {
+          "name": "Photographed small rectangular TV-room table",
+          "type": "furnishing",
+          "furnishingId": "family-end-table",
+          "roomId": "family",
+          "minX": -2.03,
+          "maxX": -1.33,
+          "minZ": -8.915000000000001,
+          "maxZ": -8.365,
+          "minY": 0.46499999999999997,
+          "maxY": 0.975,
+          "eras": [
+            1982,
+            1986
+          ],
+          "enabled": true
+        }
+      ],
+      "colliderFootprintArea": 4.753265945886969,
+      "overlaps": [],
+      "largestRectangle": {
+        "minX": -3.334,
+        "maxX": -0.5916973462310795,
+        "minZ": -10.496565022421526,
+        "maxZ": -8.915000000000001,
+        "width": 2.7423026537689204,
+        "depth": 1.5815650224215254,
+        "area": 4.337129958094651
+      },
+      "minimumRequestedRectangle": {
+        "minX": -2.4322,
+        "maxX": -0.5916973462310795,
+        "minZ": -10.635,
+        "maxZ": -8.915000000000001,
+        "width": 1.8405026537689204,
+        "depth": 1.7199999999999989,
+        "area": 3.165664564482541
+      },
+      "insetPlayRectangle": {
+        "minX": -2.55,
+        "maxX": -0.45,
+        "minZ": -10.45,
+        "maxZ": -8.66,
+        "width": 2.0999999999999996,
+        "depth": 1.7899999999999991,
+        "hits": [
+          "family-armchair-east",
+          "family-end-table"
+        ]
+      },
+      "routes": [
+        {
+          "radius": 0.22,
+          "diameter": 0.44,
+          "step": 0.01,
+          "start": [
+            0.9,
+            -7.6
+          ],
+          "end": [
+            -3.9,
+            -10.25
+          ],
+          "reached": true,
+          "startBlocked": false,
+          "endBlocked": false
+        },
+        {
+          "radius": 0.35,
+          "diameter": 0.7,
+          "step": 0.01,
+          "start": [
+            0.9,
+            -7.6
+          ],
+          "end": [
+            -3.9,
+            -10.25
+          ],
+          "reached": true,
+          "startBlocked": false,
+          "endBlocked": false
+        }
+      ]
+    },
+    "1986": {
+      "items": [
+        {
+          "id": "family-bookshelf",
+          "name": "Photographed oak book cabinet with two lower doors",
+          "x": 0.2,
+          "z": -10.05,
+          "width": 1.02,
+          "depth": 0.4,
+          "height": 1.57,
+          "yaw": -1.5707963267948966,
+          "symbol": "shelf",
+          "collide": true,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -2.9802323386896035e-9,
+              0.4650000016391277,
+              -10.559999990463258
+            ],
+            "max": [
+              0.40000000298023236,
+              2.0349999994933605,
+              -9.540000009536744
+            ]
+          }
+        },
+        {
+          "id": "family-console-tv",
+          "name": "Wood console television",
+          "x": -1.45,
+          "z": -10.92,
+          "width": 1.16,
+          "depth": 0.57,
+          "height": 0.89,
+          "yaw": 0,
+          "symbol": "television",
+          "collide": true,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -2.019999992847443,
+              0.46500000029802324,
+              -11.189999995231629
+            ],
+            "max": [
+              -0.8800000071525573,
+              1.3150000095367431,
+              -10.634999999895692
+            ]
+          }
+        },
+        {
+          "id": "family-sofa",
+          "name": "Photographed blue family-room sofa",
+          "x": -1.59,
+          "z": -7.32,
+          "width": 2.08,
+          "depth": 0.86,
+          "height": 0.98,
+          "yaw": 3.141592653589793,
+          "symbol": "sofa",
+          "collide": true,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -2.6170861553549765,
+              0.4724999985098839,
+              -7.7299973738193515
+            ],
+            "max": [
+              -0.5629138446450235,
+              1.416662201230983,
+              -6.9150000017881394
+            ]
+          }
+        },
+        {
+          "id": "family-sofa-panda",
+          "name": "Photographed black and white plush panda on the blue sofa",
+          "x": -1.04,
+          "z": -7.37,
+          "width": 0.34,
+          "depth": 0.29,
+          "height": 0.425,
+          "yaw": 3.141592653589793,
+          "symbol": "toy",
+          "collide": false,
+          "supportId": "family-sofa",
+          "bottom": 0.497,
+          "geometryBounds": {
+            "min": [
+              -1.2097325483034953,
+              0.9619999999999999,
+              -7.495370313644409
+            ],
+            "max": [
+              -0.8702674516965049,
+              1.38,
+              -7.245
+            ]
+          }
+        },
+        {
+          "id": "family-armchair-west",
+          "name": "North-wall striped wooden armchair",
+          "x": -2.78,
+          "z": -10.868565022421526,
+          "width": 0.6956,
+          "depth": 0.7440000000000001,
+          "height": 1.071,
+          "yaw": 0,
+          "symbol": "chair",
+          "collide": true,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -3.1179764670133587,
+              0.4744822232611477,
+              -11.234172933173824
+            ],
+            "max": [
+              -2.442023532986641,
+              1.5287951016426087,
+              -10.539348956120657
+            ]
+          }
+        },
+        {
+          "id": "family-armchair-east",
+          "name": "Striped wooden armchair beside the sofa",
+          "x": -0.09,
+          "z": -8.95,
+          "width": 0.6956,
+          "depth": 0.7440000000000001,
+          "height": 1.071,
+          "yaw": -2.15,
+          "symbol": "chair",
+          "collide": true,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -0.5340613737471557,
+              0.4744822232611477,
+              -9.402290156453114
+            ],
+            "max": [
+              0.3817418290538952,
+              1.5287951016426087,
+              -8.492164620311403
+            ]
+          }
+        },
+        {
+          "id": "family-end-table",
+          "name": "Photographed small rectangular TV-room table",
+          "x": -1.68,
+          "z": -8.64,
+          "width": 0.7,
+          "depth": 0.55,
+          "height": 0.51,
+          "yaw": 0,
+          "symbol": "table",
+          "collide": true,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -2.0300393927097318,
+              0.46499999654293056,
+              -8.915000005960465
+            ],
+            "max": [
+              -1.3299606072902679,
+              0.9750000007599592,
+              -8.364999964237214
+            ]
+          }
+        },
+        {
+          "id": "family-table-glass-bowl",
+          "name": "Clear glass bowl filled with popcorn on the small table",
+          "x": -1.78,
+          "z": -8.675,
+          "width": 0.225,
+          "depth": 0.225,
+          "height": 0.165,
+          "yaw": 0,
+          "symbol": "bowl",
+          "collide": false,
+          "supportId": "family-end-table",
+          "bottom": 0.51,
+          "geometryBounds": {
+            "min": [
+              -1.8889999973773957,
+              0.975,
+              -8.783999997377396
+            ],
+            "max": [
+              -1.6710000026226044,
+              1.12457375,
+              -8.566000002622605
+            ]
+          }
+        },
+        {
+          "id": "family-table-white-bowl",
+          "name": "Small white bowl with colored decoration",
+          "x": -1.5499999999999998,
+          "z": -8.785,
+          "width": 0.167,
+          "depth": 0.167,
+          "height": 0.08,
+          "yaw": 0,
+          "symbol": "bowl",
+          "collide": false,
+          "supportId": "family-end-table",
+          "bottom": 0.51,
+          "geometryBounds": {
+            "min": [
+              -1.6310000002384184,
+              0.975,
+              -8.866000000238419
+            ],
+            "max": [
+              -1.4689999997615812,
+              1.0540000036358834,
+              -8.703999999761582
+            ]
+          }
+        },
+        {
+          "id": "family-table-toy-horse-brown",
+          "name": "Tiny toy horse on the small table",
+          "x": -1.49,
+          "z": -8.51,
+          "width": 0.108,
+          "depth": 0.052,
+          "height": 0.075,
+          "yaw": 0.1,
+          "symbol": "toy",
+          "collide": false,
+          "supportId": "family-end-table",
+          "bottom": 0.51,
+          "geometryBounds": {
+            "min": [
+              -1.5393542045985042,
+              0.9797123216417547,
+              -8.524935052482741
+            ],
+            "max": [
+              -1.4412168286375868,
+              1.0480000001899898,
+              -8.495064947517259
+            ]
+          }
+        },
+        {
+          "id": "family-table-toy-horse-ivory",
+          "name": "Tiny toy horse on the small table",
+          "x": -1.43,
+          "z": -8.655000000000001,
+          "width": 0.108,
+          "depth": 0.052,
+          "height": 0.075,
+          "yaw": -0.45,
+          "symbol": "toy",
+          "collide": false,
+          "supportId": "family-end-table",
+          "bottom": 0.51,
+          "geometryBounds": {
+            "min": [
+              -1.4767317012199483,
+              0.9797123216417547,
+              -8.681715993785566
+            ],
+            "max": [
+              -1.3852773759095454,
+              1.0480000001899898,
+              -8.631145668748433
+            ]
+          }
+        },
+        {
+          "id": "family-table-toy-horse-black",
+          "name": "Tiny toy horse on the small table",
+          "x": -1.78,
+          "z": -8.47,
+          "width": 0.108,
+          "depth": 0.052,
+          "height": 0.075,
+          "yaw": 0.18,
+          "symbol": "toy",
+          "collide": false,
+          "supportId": "family-end-table",
+          "bottom": 0.51,
+          "geometryBounds": {
+            "min": [
+              -1.829282518387173,
+              0.9797123216417547,
+              -8.487177011516232
+            ],
+            "max": [
+              -1.7315873104195179,
+              1.0480000001899898,
+              -8.452822988483769
+            ]
+          }
+        },
+        {
+          "id": "family-table-toy-figure-red",
+          "name": "Tiny painted figure on the photographed table",
+          "x": -1.415,
+          "z": -8.435,
+          "width": 0.039,
+          "depth": 0.034,
+          "height": 0.078,
+          "yaw": -0.32,
+          "symbol": "toy",
+          "collide": false,
+          "supportId": "family-end-table",
+          "bottom": 0.51,
+          "geometryBounds": {
+            "min": [
+              -1.4343579251430998,
+              0.9749999999869614,
+              -8.452188652141414
+            ],
+            "max": [
+              -1.3956420748569003,
+              1.0499999998882412,
+              -8.417811347858587
+            ]
+          }
+        },
+        {
+          "id": "family-table-toy-figure-blue",
+          "name": "Tiny painted figure on the photographed table",
+          "x": -1.645,
+          "z": -8.495000000000001,
+          "width": 0.039,
+          "depth": 0.034,
+          "height": 0.078,
+          "yaw": 0.4,
+          "symbol": "toy",
+          "collide": false,
+          "supportId": "family-end-table",
+          "bottom": 0.51,
+          "geometryBounds": {
+            "min": [
+              -1.6648567624201103,
+              0.9749999999869614,
+              -8.51303962890663
+            ],
+            "max": [
+              -1.6251432375798898,
+              1.0499999998882412,
+              -8.476960371093371
+            ]
+          }
+        },
+        {
+          "id": "family-table-toy-figure-ivory",
+          "name": "Tiny painted figure on the photographed table",
+          "x": -1.655,
+          "z": -8.855,
+          "width": 0.039,
+          "depth": 0.034,
+          "height": 0.078,
+          "yaw": 0.1,
+          "symbol": "toy",
+          "collide": false,
+          "supportId": "family-end-table",
+          "bottom": 0.51,
+          "geometryBounds": {
+            "min": [
+              -1.6730968502672645,
+              0.9749999999869614,
+              -8.86930040658967
+            ],
+            "max": [
+              -1.6372186206067378,
+              1.0499999998882412,
+              -8.840699593410331
+            ]
+          }
+        },
+        {
+          "id": "family-geometric-rug",
+          "name": "Photographed cream and brown geometric TV-room rug",
+          "x": -1.46,
+          "z": -9.02,
+          "width": 3.12,
+          "depth": 3.5,
+          "height": 0.009,
+          "yaw": 0,
+          "symbol": "rug",
+          "collide": false,
+          "bottom": 0.001,
+          "geometryBounds": {
+            "min": [
+              -3.020007333755493,
+              0.46599999997392294,
+              -10.77
+            ],
+            "max": [
+              0.1000073337554932,
+              0.47280000000000033,
+              -7.27
+            ]
+          }
+        },
+        {
+          "id": "family-photo-wall-finish",
+          "name": "Honey oak TV-room paneling",
+          "x": -1.455,
+          "z": -9.024282511210764,
+          "width": 3.8819999999999997,
+          "depth": 4.540565022421526,
+          "height": 2.355,
+          "yaw": 0,
+          "symbol": "wall",
+          "collide": false,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -3.3400000000474974,
+              0.4699999570846556,
+              -11.288565022469024
+            ],
+            "max": [
+              0.4300000000474975,
+              2.815000014305115,
+              -6.8099999999525025
+            ]
+          }
+        },
+        {
+          "id": "family-rear-window-curtains",
+          "name": "Pale gathered courtyard-window curtains",
+          "x": -0.8550874439461885,
+          "z": -11.233565022421526,
+          "width": 2.554174887892377,
+          "depth": 0.11,
+          "height": 2.17,
+          "yaw": 0,
+          "symbol": "window",
+          "collide": false,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -2.135174891587865,
+              1.0899999999999999,
+              -11.233565022525834
+            ],
+            "max": [
+              0.42500000369548807,
+              2.6252169046923517,
+              -11.189565021661567
+            ]
+          }
+        },
+        {
+          "id": "family-drawing-portrait",
+          "name": "Smiling figure childhood drawing",
+          "x": -0.7121764705882354,
+          "z": -6.821999999999999,
+          "width": 0.3388235294117647,
+          "depth": 0.003,
+          "height": 0.4799999999999999,
+          "yaw": 0,
+          "symbol": "picture",
+          "collide": false,
+          "bottom": 1.51,
+          "geometryBounds": {
+            "min": [
+              -0.8815882341370864,
+              1.9750000053644179,
+              -6.822549999999999
+            ],
+            "max": [
+              -0.5427647070393844,
+              2.454999994635582,
+              -6.821650000012479
+            ]
+          }
+        },
+        {
+          "id": "family-drawing-landscape",
+          "name": "Large childhood painting",
+          "x": -1.4004117647058825,
+          "z": -6.821999999999999,
+          "width": 0.6776470588235294,
+          "depth": 0.003,
+          "height": 0.4799999999999999,
+          "yaw": 0,
+          "symbol": "picture",
+          "collide": false,
+          "bottom": 1.51,
+          "geometryBounds": {
+            "min": [
+              -1.7392352918035845,
+              1.9750000053644179,
+              -6.822549999999999
+            ],
+            "max": [
+              -1.0615882376081804,
+              2.454999994635582,
+              -6.821650000012479
+            ]
+          }
+        },
+        {
+          "id": "family-drawing-abstract",
+          "name": "Small colorful childhood painting",
+          "x": -2.1432352941176473,
+          "z": -6.821999999999999,
+          "width": 0.44799999999999995,
+          "depth": 0.003,
+          "height": 0.35,
+          "yaw": 0,
+          "symbol": "picture",
+          "collide": false,
+          "bottom": 1.5699999999999998,
+          "geometryBounds": {
+            "min": [
+              -2.367235301031786,
+              2.0350000029802318,
+              -6.822549999999999
+            ],
+            "max": [
+              -1.9192352872035086,
+              2.3849999970197673,
+              -6.821650000012479
+            ]
+          }
+        }
+      ],
+      "solids": [
+        {
+          "name": "Photographed oak book cabinet with two lower doors",
+          "type": "furnishing",
+          "furnishingId": "family-bookshelf",
+          "roomId": "family",
+          "minX": -2.7755575615628914e-17,
+          "maxX": 0.4,
+          "minZ": -10.56,
+          "maxZ": -9.540000000000001,
+          "minY": 0.46499999999999997,
+          "maxY": 2.035,
+          "eras": [
+            1982,
+            1986
+          ],
+          "enabled": true
+        },
+        {
+          "name": "Wood console television",
+          "type": "furnishing",
+          "furnishingId": "family-console-tv",
+          "roomId": "family",
+          "minX": -2.03,
+          "maxX": -0.87,
+          "minZ": -11.205,
+          "maxZ": -10.635,
+          "minY": 0.46499999999999997,
+          "maxY": 1.355,
+          "eras": [
+            1982,
+            1986
+          ],
+          "enabled": true
+        },
+        {
+          "name": "Photographed blue family-room sofa",
+          "type": "furnishing",
+          "furnishingId": "family-sofa",
+          "roomId": "family",
+          "minX": -2.63,
+          "maxX": -0.55,
+          "minZ": -7.75,
+          "maxZ": -6.890000000000001,
+          "minY": 0.46499999999999997,
+          "maxY": 1.4449999999999998,
+          "eras": [
+            1982,
+            1986
+          ],
+          "enabled": true
+        },
+        {
+          "name": "North-wall striped wooden armchair",
+          "type": "furnishing",
+          "furnishingId": "family-armchair-west",
+          "roomId": "family",
+          "minX": -3.1277999999999997,
+          "maxX": -2.4322,
+          "minZ": -11.240565022421526,
+          "maxZ": -10.496565022421526,
+          "minY": 0.46499999999999997,
+          "maxY": 1.536,
+          "eras": [
+            1982,
+            1986
+          ],
+          "enabled": true
+        },
+        {
+          "name": "Striped wooden armchair beside the sofa",
+          "type": "furnishing",
+          "furnishingId": "family-armchair-east",
+          "roomId": "family",
+          "minX": -0.5916973462310795,
+          "maxX": 0.41169734623107945,
+          "minZ": -9.444690450998378,
+          "maxZ": -8.45530954900162,
+          "minY": 0.46499999999999997,
+          "maxY": 1.536,
+          "eras": [
+            1982,
+            1986
+          ],
+          "enabled": true
+        },
+        {
+          "name": "Photographed small rectangular TV-room table",
+          "type": "furnishing",
+          "furnishingId": "family-end-table",
+          "roomId": "family",
+          "minX": -2.03,
+          "maxX": -1.33,
+          "minZ": -8.915000000000001,
+          "maxZ": -8.365,
+          "minY": 0.46499999999999997,
+          "maxY": 0.975,
+          "eras": [
+            1982,
+            1986
+          ],
+          "enabled": true
+        }
+      ],
+      "colliderFootprintArea": 4.753265945886969,
+      "overlaps": [],
+      "largestRectangle": {
+        "minX": -3.334,
+        "maxX": -0.5916973462310795,
+        "minZ": -10.496565022421526,
+        "maxZ": -8.915000000000001,
+        "width": 2.7423026537689204,
+        "depth": 1.5815650224215254,
+        "area": 4.337129958094651
+      },
+      "minimumRequestedRectangle": {
+        "minX": -2.4322,
+        "maxX": -0.5916973462310795,
+        "minZ": -10.635,
+        "maxZ": -8.915000000000001,
+        "width": 1.8405026537689204,
+        "depth": 1.7199999999999989,
+        "area": 3.165664564482541
+      },
+      "insetPlayRectangle": {
+        "minX": -2.55,
+        "maxX": -0.45,
+        "minZ": -10.45,
+        "maxZ": -8.66,
+        "width": 2.0999999999999996,
+        "depth": 1.7899999999999991,
+        "hits": [
+          "family-armchair-east",
+          "family-end-table"
+        ]
+      },
+      "routes": [
+        {
+          "radius": 0.22,
+          "diameter": 0.44,
+          "step": 0.01,
+          "start": [
+            0.9,
+            -7.6
+          ],
+          "end": [
+            -3.9,
+            -10.25
+          ],
+          "reached": true,
+          "startBlocked": false,
+          "endBlocked": false
+        },
+        {
+          "radius": 0.35,
+          "diameter": 0.7,
+          "step": 0.01,
+          "start": [
+            0.9,
+            -7.6
+          ],
+          "end": [
+            -3.9,
+            -10.25
+          ],
+          "reached": true,
+          "startBlocked": false,
+          "endBlocked": false
+        }
+      ]
+    }
+  },
+  "checks": [],
+  "passed": true
+}

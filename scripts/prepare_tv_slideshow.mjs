@@ -1,4 +1,4 @@
-/** Full-photo assets for the existing television slideshow.
+/** Photographic assets for the existing television slideshow.
  * Usage: node scripts/prepare_tv_slideshow.mjs /path/to/original-uploads [--append] [--verify]
  * --verify checks source hashes, reproducible output bytes, dimensions, manifest
  * and catalog without writing files. Original uploads are always read-only.
@@ -11,6 +11,7 @@ import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 import {createRequire} from 'node:module';
 import {createHash} from 'node:crypto';
+import {spawnSync} from 'node:child_process';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const sourceDirectory=process.argv[2],verifyOnly=process.argv.includes('--verify'),appendOnly=process.argv.includes('--append');
@@ -25,6 +26,66 @@ try{canvas=require('@napi-rs/canvas');}
 catch{canvas=require(path.join(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES||'/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules','@napi-rs/canvas'));}
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const maxEdge=960,quality=86;
+
+// Jared authorized manual border cropping. Only these two newly supplied
+// prints are rectified; the first 43 image files and records remain unchanged.
+// Points are observed source-pixel print corners, inset a few pixels to exclude
+// the surrounding desk/speaker. The 3:2 print aspect is a visual estimate.
+const photoCrops=new Map([
+  ['IMG_0040.jpeg',[[13,137],[1458,155],[1318,984],[140,999]]],
+  ['IMG_0041.jpeg',[[40,187],[1511,134],[1433,1032],[150,1098]]],
+]);
+const rectifyPhotoPython=String.raw`
+import io,json,sys
+from PIL import Image
+spec=json.loads(sys.argv[1]);width,height=spec['width'],spec['height']
+corners=spec['quadrilateral']
+destination=((0,0),(width-1,0),(width-1,height-1),(0,height-1))
+rows=[]
+for (u,v),(x,y) in zip(destination,corners):
+    rows.append([u,v,1,0,0,0,-x*u,-x*v,x])
+    rows.append([0,0,0,u,v,1,-y*u,-y*v,y])
+for column in range(8):
+    pivot=max(range(column,8),key=lambda row:abs(rows[row][column]))
+    rows[column],rows[pivot]=rows[pivot],rows[column]
+    scale=rows[column][column]
+    if abs(scale)<1e-12:raise ValueError('Degenerate photo quadrilateral')
+    rows[column]=[value/scale for value in rows[column]]
+    for row in range(8):
+        if row==column:continue
+        factor=rows[row][column]
+        rows[row]=[a-factor*b for a,b in zip(rows[row],rows[column])]
+coefficients=[row[8] for row in rows]
+image=Image.open(io.BytesIO(sys.stdin.buffer.read())).convert('RGB')
+result=image.transform((width,height),Image.Transform.PERSPECTIVE,coefficients,Image.Resampling.BICUBIC)
+result.save(sys.stdout.buffer,format='PNG')
+`;
+async function prepareImage(sourceBytes,sourceFilename){
+  const source=await canvas.loadImage(sourceBytes),quadrilateral=photoCrops.get(sourceFilename);
+  let image=source,treatment=null;
+  if(quadrilateral){
+    assert.equal(source.width,1536);assert.equal(source.height,1152);
+    for(const [x,y] of quadrilateral)assert(x>=0&&x<source.width&&y>=0&&y<source.height);
+    const spec={quadrilateral,width:960,height:640};
+    const python=process.env.CODEX_PRIMARY_RUNTIME_PYTHON||'python3';
+    const converted=spawnSync(python,['-c',rectifyPhotoPython,JSON.stringify(spec)],{input:sourceBytes,maxBuffer:16*1024*1024});
+    assert.equal(converted.status,0,'Photo rectification failed: '+(converted.stderr?.toString()||converted.error||sourceFilename));
+    image=await canvas.loadImage(converted.stdout);
+    treatment={method:'manual-photo-quadrilateral',quadrilateral,
+      pointOrder:'top-left, top-right, bottom-right, bottom-left; source pixels',
+      outputAspectRatio:[3,2],aspectBasis:'Visual estimate of the landscape print, not a measured original size.',
+      rectifiedWidth:960,rectifiedHeight:640,
+      interpolation:'Pillow bicubic projective transform, followed by the existing Canvas WebP encoder.',
+      scope:'Surrounding display margins removed; original photographed people and room content retained. No invented pixels, recoloring or retouching.',
+      sourceOriginalModified:false};
+  }
+  const scale=Math.min(1,maxEdge/Math.max(image.width,image.height));
+  const width=Math.max(1,Math.round(image.width*scale)),height=Math.max(1,Math.round(image.height*scale));
+  const output=canvas.createCanvas(width,height),context=output.getContext('2d');
+  context.imageSmoothingEnabled=true;context.imageSmoothingQuality='high';
+  context.drawImage(image,0,0,width,height);
+  return {bytes:output.toBuffer('image/webp',quality),width,height,sourceWidth:source.width,sourceHeight:source.height,treatment};
+}
 
 // Every unique original attachment appears once. The two layout photographs
 // differ in framing and bytes, so both are intentionally retained. Known
@@ -73,10 +134,12 @@ const sourcePlan=[
   ['rancor-toy','IMG_0038.jpeg','object-reference','Reference photograph of the large Star Wars Rancor toy'],
   ['wicket-toy','IMG_0037.jpeg','object-reference','Reference photograph of Wicket the Ewok toy'],
   ['tie-pilot-toy','IMG_0039.png','object-reference','Reference photograph of the Imperial TIE Fighter Pilot toy'],
+  ['tv-room-green-chair-family','IMG_0040.jpeg','tv-room','Family in the green chair beside the TV-room end table'],
+  ['tv-room-chair-telephone','IMG_0041.jpeg','tv-room','Family in the green chair beside the telephone and globe lamp'],
 ];
 
 const duplicateAliases=new Map([['IMG_9949(1).jpeg','IMG_9949.jpeg'],['IMG_9959(1).jpeg','IMG_9959.jpeg']]);
-assert.equal(sourcePlan.length,43,'Expected all 43 unique supplied photographs.');
+assert.equal(sourcePlan.length,45,'Expected all 45 unique supplied photographs.');
 assert.equal(new Set(sourcePlan.map(item=>item[0])).size,sourcePlan.length,'Slide IDs must be unique.');
 assert.equal(new Set(sourcePlan.map(item=>item[1])).size,sourcePlan.length,'Source filenames must appear once.');
 const found=(await fs.readdir(sourceDirectory)).filter(name=>/\.(?:jpe?g|png|webp)$/i.test(name)).sort();
@@ -116,11 +179,9 @@ for(const [index,[id,sourceFilename,section,title]] of sourcePlan.entries()){
       const sourceBytes=await fs.readFile(path.join(sourceDirectory,sourceFilename));
       assert.equal(hash(sourceBytes),retained.sourceSha256,'Original source has changed: '+sourceFilename);
       if(verifyOnly){
-        const image=await canvas.loadImage(sourceBytes),scale=Math.min(1,maxEdge/Math.max(image.width,image.height));
-        const width=Math.max(1,Math.round(image.width*scale)),height=Math.max(1,Math.round(image.height*scale));
-        const output=canvas.createCanvas(width,height),context=output.getContext('2d');
-        context.imageSmoothingEnabled=true;context.imageSmoothingQuality='high';context.drawImage(image,0,0,width,height);
-        assert.deepEqual(stored,output.toBuffer('image/webp',quality),'Retained output differs from a fresh full-image resize: '+filename);
+        const prepared=await prepareImage(sourceBytes,sourceFilename);
+        assert.deepEqual(stored,prepared.bytes,'Retained output differs from a fresh documented preparation: '+filename);
+        assert.deepEqual(retained.sourceTreatment??null,prepared.treatment,'Retained crop provenance differs: '+filename);
         resizedSources++;
       }
     }
@@ -131,35 +192,32 @@ for(const [index,[id,sourceFilename,section,title]] of sourcePlan.entries()){
   if(previousSources.has(sourceFilename))assert.equal(sourceSha256,previousSources.get(sourceFilename),'Original source has changed: '+sourceFilename);
   if(sourceHashes.has(sourceSha256))throw new Error('Byte-identical sources require explicit review: '+sourceFilename+' and '+sourceHashes.get(sourceSha256));
   sourceHashes.set(sourceSha256,sourceFilename);
-  const image=await canvas.loadImage(sourceBytes);
-  const scale=Math.min(1,maxEdge/Math.max(image.width,image.height));
-  const width=Math.max(1,Math.round(image.width*scale)),height=Math.max(1,Math.round(image.height*scale));
-  const output=canvas.createCanvas(width,height),context=output.getContext('2d');
-  context.imageSmoothingEnabled=true;context.imageSmoothingQuality='high';
-  // The entire decoded image is mapped to the entire output. No source crop,
-  // perspective correction, artwork extraction, overlays or color filters.
-  context.drawImage(image,0,0,width,height);
-  const bytes=output.toBuffer('image/webp',quality);resizedSources++;
-  if(verifyOnly)assert.deepEqual(await fs.readFile(target),bytes,'Output differs from a fresh full-image resize: '+filename);
+  const prepared=await prepareImage(sourceBytes,sourceFilename);
+  const {bytes,width,height,sourceWidth,sourceHeight,treatment}=prepared;resizedSources++;
+  if(verifyOnly)assert.deepEqual(await fs.readFile(target),bytes,'Output differs from a fresh documented preparation: '+filename);
   else await fs.writeFile(target,bytes);
   const stored=await fs.readFile(target),decoded=await canvas.loadImage(stored);
   assert.equal(decoded.width,width);assert.equal(decoded.height,height);
   assert.ok(Math.max(width,height)<=maxEdge);
-  assert.ok(Math.abs(width-image.width*scale)<=.5&&Math.abs(height-image.height*scale)<=.5,'Only integer-pixel rounding may change the ratio.');
+  if(!treatment){
+    const scale=Math.min(1,maxEdge/Math.max(sourceWidth,sourceHeight));
+    assert.ok(Math.abs(width-sourceWidth*scale)<=.5&&Math.abs(height-sourceHeight*scale)<=.5,'Only integer-pixel rounding may change the uncropped ratio.');
+  }
   slides.push({id,index,section,title,sourceFilename,sourceSha256,sourceBytes:sourceBytes.length,
-    sourceWidth:image.width,sourceHeight:image.height,filename,url:'assets/tv-slideshow/'+filename,
-    width,height,bytes:stored.length,outputSha256:hash(stored)});
+    sourceWidth,sourceHeight,filename,url:'assets/tv-slideshow/'+filename,
+    width,height,bytes:stored.length,outputSha256:hash(stored),...(treatment?{sourceTreatment:treatment}:{})});
 }
 
 const manifest={version:1,slideCount:slides.length,secondsPerSlide:5,loopDurationSeconds:slides.length*5,
-  settings:{format:'image/webp',maxEdge,quality,resize:'Complete source frame fitted to the maximum edge; original aspect ratio retained with integer-pixel rounding.',
+  settings:{format:'image/webp',maxEdge,quality,resize:'Complete source frame fitted to the maximum edge unless sourceTreatment records an authorized print-boundary crop and perspective correction.',
     colorTreatment:'Original image colors retained through normal image decoding and WebP encoding; no color enhancements or creative edits.',
-    cropping:false,perspectiveCorrection:false,albumFramesPreserved:true,sourceOriginalsModified:false},
+    cropping:true,perspectiveCorrection:true,albumFramesPreserved:false,sourceOriginalsModified:false,
+    croppedSources:[...photoCrops.keys()],retainedFrames:'The first 43 slides retain their complete existing frames and encoded bytes. Only IMG_0040.jpeg and IMG_0041.jpeg have the surrounding display margins removed.'},
   display:'Existing in-scene television only; slideshow timing and framing are handled by the television runtime.',
   duplicates,uniqueSourceHashes:sourceHashes.size,sourceTotalBytes:slides.reduce((sum,slide)=>sum+slide.sourceBytes,0),
   outputTotalBytes:slides.reduce((sum,slide)=>sum+slide.bytes,0),slides};
 const manifestText=JSON.stringify(manifest,null,2)+'\n';
-const catalogText='/* Generated by scripts/prepare_tv_slideshow.mjs. Full reference photos for the television. */\nexport const tvPhotoSlides = [\n'+slides.map(slide=>{
+const catalogText='/* Generated by scripts/prepare_tv_slideshow.mjs. Supplied photographs for the television. */\nexport const tvPhotoSlides = [\n'+slides.map(slide=>{
   const entry={id:slide.id,filename:slide.filename,width:slide.width,height:slide.height,sourceFilename:slide.sourceFilename,title:slide.title};
   return '  '+JSON.stringify(entry).slice(0,-1)+',url:new URL('+JSON.stringify('../assets/tv-slideshow/'+slide.filename)+',import.meta.url).href},';
 }).join('\n')+'\n];\n';

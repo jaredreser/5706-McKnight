@@ -146,7 +146,7 @@ try{
   assert(tvProbe.controller&&model.tvSlideshow,'The app creates and exposes its real slideshow controller');
   assert.equal(await tvProbe.controller.ready,true,'The actual app supplies a nonempty photo catalog');
   for(let i=0;i<16;i++)await Promise.resolve();
-  assert.equal(model.tvSlideshow.getState().total,43,'All 43 unique photos reach the actual app controller');
+  assert.equal(model.tvSlideshow.getState().total,45,'All 45 unique photos reach the actual app controller');
   assert.equal(model.furnishings.interactives.length,3,'TV, computer and toy racing set retain independent interactions');
   const television=model.furnishings.interactives.find(target=>target.id==='family-tv-power');
   const computer=model.furnishings.interactives.find(target=>target.id==='office-computer-power');
@@ -508,14 +508,14 @@ try{
   assert(parseInt(compassBearing.textContent)>135&&parseInt(compassBearing.textContent)<225,'Backyard viewpoint looks south toward the house');
   assert(document.querySelector('#compass').getAttribute('aria-label').includes('south'),'Compass direction is accessible');
 
-  // Exercise the previously blocked table/chair pinch point with the real
-  // walking controller, in both years, without weakening the avatar collider.
+  // Exercise the clear central route past the seating and side tables with
+  // the real walking controller and unchanged avatar radius in both years.
   for(const year of [1982,1986]){
-    clickYear(year);model.chooseView('walk',[-.96,-8.15]);
+    clickYear(year);model.chooseView('walk',[-.80,-8.15]);
     assert.equal(blocked(model.player.x,model.player.z),false);
     key('ArrowUp');tick(55);key('ArrowUp',false);
-    assert(model.player.z<-9.65,`The east table/chair passage is walkable in ${year}`);
-    near(model.player.x,-.96);
+    assert(model.player.z<-9.65,`The open TV-room floor is walkable in ${year}`);
+    near(model.player.x,-.80);
   }
 
   // Exercise the confirmed rear entrances through the actual view handlers,
@@ -595,7 +595,7 @@ try{
     'grass/road and family-car color exceptions, world-masked paving, and grayscale neighboring trees',
     'TV on and computer off at startup',
     'racing set reachable with Space and touch, real car movement, repeat protection, hidden-page pause and 1982 suppression',
-    '43-photo slideshow on the TV screen only',
+    '45-photo slideshow on the TV screen only',
     'slideshow updates from the actual app RAF',
     'hidden-page pause and visible-page resume respect TV power',
     'year switching preserves an off TV and its paused slideshow',
@@ -607,7 +607,7 @@ try{
     'reachable TV and computer Space prompts with independent power','window blocks interaction','walk through the hammock',
     'Galleria compass across walking, driving, plans and orbit views',
     'lower walking eye, responsive portrait/landscape lens, and unchanged orbit/driving lens',
-    'both eras allow actual walking through the formerly blocked TV-room table/chair passage',
+    'both eras allow actual walking through the TV-room central floor beside all three chairs and tables',
     'both eras walk through the real kitchen and relocated utility doors with full avatar collision',
     'all three exterior door leaves and colliders follow Walk, orbit and cutaway transitions',
     'the old west utility opening and family-room window remain impassable in both eras',

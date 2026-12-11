@@ -1,0 +1,68 @@
+#!/usr/bin/env node
+// Reads the actual assembled room. No source mutations or WebGL are required.
+// Run from the repository root:
+// node scripts/verify_tv_room_layout.mjs --baseline docs/reference/tv-room-layout-v24.json --verify
+// Optional: --repo PATH for another checkout, --output report.json for saved results.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {createHash} from 'node:crypto';
+const args=process.argv.slice(2),value=name=>args[args.indexOf(name)+1];
+const root=path.resolve(args.includes('--repo')?value('--repo'):process.cwd());
+const imported=rel=>import(pathToFileURL(path.join(root,rel)).href);
+const [THREE,{site},{floorPlan},{buildFurnishings},{buildInterior}]=await Promise.all([
+ imported('dist/vendor/three.module.min.js'),imported('dist/js/site.js'),imported('dist/js/floorplan.js'),imported('dist/js/furnishings.js'),imported('dist/js/interior.js')
+]);
+const furnishing=buildFurnishings(THREE,site,floorPlan),interior=buildInterior(THREE,site,floorPlan);
+const room=floorPlan.rooms.find(r=>r.id==='family'),xs=room.polygon.map(p=>p[0]),zs=room.polygon.map(p=>p[1]),t=floorPlan.wallThickness;
+const finished={minX:Math.min(...xs)+t/2+.006,maxX:Math.max(...xs)-t/2-.006,minZ:Math.min(...zs)+.012,maxZ:Math.max(...zs)-t/2-.006};
+const overlap=(a,b,e=1e-8)=>a.minX<b.maxX-e&&a.maxX>b.minX+e&&a.minZ<b.maxZ-e&&a.maxZ>b.minZ+e;
+function largest(solids,minW=1.2,minD=1.2){
+ const a=[finished.minX,finished.maxX,...solids.flatMap(c=>[Math.max(finished.minX,c.minX),Math.min(finished.maxX,c.maxX)])].sort((a,b)=>a-b);
+ const b=[finished.minZ,finished.maxZ,...solids.flatMap(c=>[Math.max(finished.minZ,c.minZ),Math.min(finished.maxZ,c.maxZ)])].sort((a,b)=>a-b);let best=null;
+ for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++){const width=a[j]-a[i];if(width<minW)continue;
+  for(let k=0;k<b.length;k++)for(let l=k+1;l<b.length;l++){const depth=b[l]-b[k],area=width*depth;if(depth<minD||area<=(best?.area||0))continue;
+   const rect={minX:a[i],maxX:a[j],minZ:b[k],maxZ:b[l],width,depth,area};if(!solids.some(c=>overlap(c,rect)))best=rect;
+  }
+ }return best;
+}
+function route(solids,radius){
+ const all=solids.concat(interior.colliders).filter(c=>c.enabled!==false&&(c.maxY??Infinity)>floorPlan.floorY+.06&&(c.minY??-Infinity)<floorPlan.floorY+1.85);
+ const step=.01,x0=-4.28,z0=-11.32,nx=Math.round((1.12-x0)/step)+1,nz=Math.round((-6.80-z0)/step)+1;
+ const blocked=(x,z)=>all.some(c=>x>c.minX-radius&&x<c.maxX+radius&&z>c.minZ-radius&&z<c.maxZ+radius);
+ const start=[.90,-7.60],end=[-3.90,-10.25],idx=(x,z)=>Math.round((z-z0)/step)*nx+Math.round((x-x0)/step),src=idx(...start),dst=idx(...end),seen=new Uint8Array(nx*nz),queue=[src];seen[src]=1;let reached=false;
+ for(let p=0;p<queue.length;p++){const n=queue[p];if(n===dst){reached=true;break;}const ix=n%nx,iz=(n-ix)/nx;
+  for(const [dx,dz]of[[1,0],[-1,0],[0,1],[0,-1]]){const a=ix+dx,b=iz+dz;if(a<0||b<0||a>=nx||b>=nz)continue;const j=b*nx+a;
+   if(!seen[j]&&!blocked(x0+a*step,z0+b*step)){seen[j]=1;queue.push(j);}
+  }
+ }return{radius,diameter:radius*2,step,start,end,reached,startBlocked:blocked(...start),endBlocked:blocked(...end)};
+}
+const inset={minX:-2.55,maxX:-.45,minZ:-10.45,maxZ:-8.66};
+const report={kind:'Actual assembled family-room audit',roomPolygon:room.polygon,finishedBounds:finished,ceilingAboveFloor:floorPlan.wallTop-floorPlan.floorY,sourceSha256:{},years:{},checks:[]};
+for(const rel of ['dist/js/site.js','dist/js/floorplan.js','dist/js/furnishings.js','dist/js/tv-room-furniture.js','dist/js/tv-room-corner.js','dist/js/tv-room-layout.js','dist/js/tables-storage.js','dist/js/remembered-interior.js','dist/js/furnishing-kit.js'])report.sourceSha256[rel]=createHash('sha256').update(fs.readFileSync(path.join(root,rel))).digest('hex');
+for(const year of [1982,1986]){
+ furnishing.setEra(year);
+ const active=furnishing.colliders.filter(c=>c.enabled!==false),solid=active.filter(c=>c.roomId==='family'),items=furnishing.items.filter(i=>i.roomId==='family'&&i.active);
+ const pairs=[];for(let i=0;i<solid.length;i++)for(let j=i+1;j<solid.length;j++)if(overlap(solid[i],solid[j]))pairs.push([solid[i].furnishingId,solid[j].furnishingId]);
+ report.years[year]={items:items.map(i=>({id:i.id,name:i.name,x:i.x,z:i.z,width:i.width,depth:i.depth,height:i.height,yaw:i.yaw,symbol:i.symbol,collide:i.collide,supportId:i.supportId,bottom:i.bottom,geometryBounds:i.geometryBounds})),solids:solid,colliderFootprintArea:solid.reduce((a,c)=>a+(c.maxX-c.minX)*(c.maxZ-c.minZ),0),overlaps:pairs,
+  largestRectangle:largest(solid),minimumRequestedRectangle:largest(solid,1.7,1.6),insetPlayRectangle:{...inset,width:inset.maxX-inset.minX,depth:inset.maxZ-inset.minZ,hits:solid.filter(c=>overlap(c,inset)).map(c=>c.furnishingId)},routes:[route(active,.22),route(active,.35)]};
+}
+const baseline=args.includes('--baseline')?JSON.parse(fs.readFileSync(value('--baseline'),'utf8')):null;
+function check(name,fn){try{fn();report.checks.push({name,pass:true});}catch(error){report.checks.push({name,pass:false,error:error.message});}}
+const close=(a,b,label,tolerance=1e-7)=>assert.ok(Math.abs(a-b)<=tolerance,`${label}: ${a} versus ${b}`);
+if(args.includes('--verify')){
+ check('The room polygon and floor scale remain unchanged',()=>{assert(baseline,'Pass --baseline to verify an integrated model');assert.deepEqual(report.roomPolygon,baseline.roomPolygon);close(report.ceilingAboveFloor,baseline.ceilingAboveFloor,'ceiling');});
+ for(const year of [1982,1986]){const r=report.years[year],before=baseline?.years[year],byId=new Map(r.items.map(i=>[i.id,i]));
+  check(`${year}: three chairs and three tables are real model records`,()=>{assert.equal(r.items.filter(i=>i.collide&&i.symbol==='chair').length,3);assert.equal(r.items.filter(i=>i.collide&&i.symbol==='table').length,3);});
+  check(`${year}: furniture does not overlap`,()=>assert.deepEqual(r.overlaps,[]));
+  check(`${year}: central play rectangle remains clear`,()=>{assert.deepEqual(r.insetPlayRectangle.hits,[]);assert.ok(r.minimumRequestedRectangle?.width>=1.7&&r.minimumRequestedRectangle?.depth>=1.6);});
+  check(`${year}: hall-to-kitchen route clears actual avatar and 70 cm probe`,()=>{for(const route of r.routes)assert.ok(route.reached&&!route.startBlocked&&!route.endBlocked,`Failed diameter ${route.diameter}`);});
+  check(`${year}: sofa, squared east chair, and front table retain dimensions and approved anchors`,()=>{for(const [id,x,z,yaw]of[['family-sofa',-1.35,-7.32,Math.PI],['family-armchair-east',0,-9,-Math.PI/2],['family-end-table',-1.50,-8.30,0]]){const a=byId.get(id),b=before?.items.find(i=>i.id===id);assert(a&&b,id);for(const key of ['width','depth','height'])close(a[key],b[key],id+' '+key);close(a.x,x,id+' x');close(a.z,z,id+' z');close(a.yaw,yaw,id+' yaw');}});
+  check(`${year}: existing supported details move with their sofa or table`,()=>{assert(before);for(const old of before.items.filter(i=>['family-sofa','family-end-table'].includes(i.supportId))){const now=byId.get(old.id),oldSupport=before.items.find(i=>i.id===old.supportId),newSupport=byId.get(old.supportId);assert(now&&oldSupport&&newSupport,old.id);close(now.x-newSupport.x,old.x-oldSupport.x,old.id+' relative x');close(now.z-newSupport.z,old.z-oldSupport.z,old.id+' relative z');close(now.bottom,old.bottom,old.id+' support height');}});
+ }
+}
+report.passed=report.checks.every(c=>c.pass);
+if(args.includes('--output'))fs.writeFileSync(value('--output'),JSON.stringify(report,null,2)+'\n');
+console.log(JSON.stringify({passed:report.passed,checks:report.checks,years:Object.fromEntries(Object.entries(report.years).map(([year,r])=>[year,{items:r.items.length,solids:r.solids.length,largestRectangle:r.largestRectangle,minimumRequestedRectangle:r.minimumRequestedRectangle,insetPlayRectangle:r.insetPlayRectangle,routes:r.routes}]))},null,2));
+if(!report.passed)process.exitCode=1;
