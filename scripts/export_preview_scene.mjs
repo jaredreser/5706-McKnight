@@ -16,6 +16,7 @@ import {buildFurnishings} from '../dist/js/furnishings.js';
 import {buildBackyardMemories} from '../dist/js/backyard-memories.js';
 import {buildPhotoProps} from '../dist/js/photo-props.js';
 import {airplaneArtwork,comicArtwork} from '../dist/js/bedroom-photo-assets.js';
+import {tvRoomArtwork} from '../dist/js/tv-room-photo-assets.js';
 import {buildChildhoodWardrobe} from '../dist/js/childhood-wardrobe.js';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -25,6 +26,7 @@ const interiorView=process.argv.includes('--interior');
 const vehiclesOnly=process.argv.includes('--vehicles-only');
 const garageView=process.argv.includes('--garage');
 const roomPhotoView=process.argv.includes('--room-photos');
+const tvRoomView=process.argv.includes('--tv-room');
 const wardrobeOnly=process.argv.includes('--wardrobe-only');
 const includeLabels=process.argv.includes('--labels');
 const texturesDir=path.join(path.dirname(output),'textures');
@@ -51,11 +53,18 @@ for(const art of Object.values(comicArtwork)){
   const texture=new THREE.CanvasTexture(target);texture.colorSpace=THREE.SRGBColorSpace;texture.name=`Printed cover: ${art.title}`;
   photoAssets[art.textureKey]=texture;
 }
+for(const art of Object.values(tvRoomArtwork)){
+  const image=await canvas.loadImage(fileURLToPath(art.url));
+  if(image.width!==art.width||image.height!==art.height)throw new Error(`TV-room crop dimensions changed: ${art.filename}`);
+  const target=canvas.createCanvas(image.width,image.height);target.getContext('2d').drawImage(image,0,0);
+  const texture=new THREE.CanvasTexture(target);texture.colorSpace=THREE.SRGBColorSpace;texture.name=art.name;
+  photoAssets[art.textureKey]=texture;photoAssets[art.aspectKey]=art.width/art.height;
+}
 const furnishings=buildFurnishings(THREE,site,floorPlan,photoAssets);
 const backyard=buildBackyardMemories(THREE,site);
 const photoProps=buildPhotoProps(THREE,site);
 if(garageView&&house.garage?.roofGroup)house.garage.roofGroup.visible=false;
-if(roomPhotoView){house.roofGroup.visible=false;house.ceilingGroup.visible=false;interior.ceilingGroup.visible=false;house.setDoorsOpen(true);}
+if(roomPhotoView||tvRoomView){house.roofGroup.visible=false;house.ceilingGroup.visible=false;interior.ceilingGroup.visible=false;house.setDoorsOpen(true);}
 if(interiorView){
   house.roofGroup.visible=false;house.ceilingGroup.visible=false;
   house.setDoorsOpen(true);interior.setCutaway(true);furnishings.setCutaway(true);
@@ -79,19 +88,24 @@ if(wardrobeOnly){
   // The Volvo's driveway is 171 mm above the street in the real scene.
   const plinth=new THREE.Mesh(new THREE.BoxGeometry(6,.171,8),new THREE.MeshStandardMaterial({color:0xb9b7aa,roughness:.88}));
   plinth.name='Driveway-height vehicle review floor';plinth.position.set(-10.065,.171/2,-6.25);plinth.receiveShadow=true;group.add(plinth);
+}else if(tvRoomView){
+  // Actual house, room shell and furnishings; unrelated street and garden
+  // objects are omitted from the interior review export to reduce render work.
+  group.add(house.group,interior.group,furnishings.group);
 }else group.add(house.group,grounds.group,interior.group,vehicles.group,furnishings.group,backyard.group,photoProps.group);
 group.updateMatrixWorld(true);
 const payload={
   format:'three-mesh-preview-v1',
-  description:'Exact current house, grounds, interior, and family-vehicle geometry, transforms, UVs, instance colors, authored textures, cropped airplane artwork and printed comic covers. Three Y-up converted to Blender Z-up at import.',
-  sceneMode:wardrobeOnly?'wardrobe-details':roomPhotoView?'room-photo-review':vehiclesOnly?'vehicle-details':garageView?'garage-cutaway':interiorView?'interior-cutaway':'exterior',includeLabels,
+  description:'Actual scene geometry, transforms, UVs, instance colors and textures, including isolated original-pixel artwork and printed comic covers. Three Y-up converted to Blender Z-up at import.',
+  sceneMode:wardrobeOnly?'wardrobe-details':tvRoomView?'tv-room-photo-review':roomPhotoView?'room-photo-review':vehiclesOnly?'vehicle-details':garageView?'garage-cutaway':interiorView?'interior-cutaway':'exterior',includeLabels,
   calibration,site,floorPlan,furnishings:furnishings.items,backyard:backyard.items,photoProps:photoProps.items,garage:house.garage?.items||[],materials:[],meshes:[],lines:[],sourceHashes:{},
 };
-for(const name of ['site.js','house.js','garage-contents.js','grounds.js','materials.js','floorplan.js','interior.js','vehicles.js','period-cars.js','vehicle-kit.js','mustang-ii.js','mustang-emblem.js','volvo-240.js','army-jeep.js','furnishings.js','furnishing-kit.js','bathroom-fixtures.js','kitchen-utility.js','tables-storage.js','remembered-interior.js','backyard-memories.js','photo-props.js','childhood-bedroom.js','childhood-keepsakes.js','childhood-wardrobe.js','bedroom-photo-assets.js']) {
+for(const name of ['site.js','house.js','garage-contents.js','grounds.js','materials.js','floorplan.js','interior.js','vehicles.js','period-cars.js','vehicle-kit.js','mustang-ii.js','mustang-emblem.js','volvo-240.js','army-jeep.js','furnishings.js','furnishing-kit.js','bathroom-fixtures.js','kitchen-utility.js','tables-storage.js','remembered-interior.js','backyard-memories.js','photo-props.js','childhood-bedroom.js','childhood-keepsakes.js','childhood-wardrobe.js','bedroom-photo-assets.js','tv-room-photo-assets.js','tv-room-furniture.js','tv-room-shell.js']) {
   const data=await fs.readFile(path.join(root,'dist/js',name));payload.sourceHashes[name]=createHash('sha256').update(data).digest('hex');
 }
 payload.assetHashes={'assets/bedroom/airplane-needlepoint.webp':createHash('sha256').update(await fs.readFile(fileURLToPath(airplaneArtwork.url))).digest('hex')};
 for(const [id,art] of Object.entries(comicArtwork))payload.assetHashes[`assets/comics/${path.basename(fileURLToPath(art.url))}`]=createHash('sha256').update(await fs.readFile(fileURLToPath(art.url))).digest('hex');
+for(const art of Object.values(tvRoomArtwork))payload.assetHashes[`assets/tv-room/${art.filename}`]=createHash('sha256').update(await fs.readFile(fileURLToPath(art.url))).digest('hex');
 const materialIds=new Map(),textureIds=new Map();
 async function textureInfo(texture) {
   if(!texture)return null;

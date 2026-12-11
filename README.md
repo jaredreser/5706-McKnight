@@ -28,7 +28,7 @@ The hall bathroom has a tub/shower, sink vanity and toilet. The master bathroom 
 
 The kitchen follows the drawing's west-side sink and stove, east-side refrigerator/oven/pantry and cookie-jar counter, rear buffet, breakfast table and smaller children's table. The utility room contains a washer, dryer, cylindrical water heater, and sewing table with a sewing machine. Laundry appliances are placed along its rear wall to keep the confirmed west exterior doorway accessible within the approved room dimensions.
 
-The dining table and chairs, living coffee table and front buffet, child's table and storage, office L-shaped desk and shelves, and family bookcase follow the indicated furniture relationships. Beds occupy the master and child's rooms. The family couch faces a wood console television, with two armchairs along the window side. The office includes a beige CRT and desktop CPU, keyboard, dot-matrix printer, and answering machine. A corner chair and comics add smaller details from the drawing. The child's drawer chest retains its earlier 0.72 m shift along its original wall to keep the bed and drawers accessible.
+The dining table and chairs, living coffee table and front buffet, child's table and storage, office L-shaped desk and shelves, and family bookcase follow the indicated furniture relationships. Beds occupy the master and child's rooms. The blue family couch faces a wood console television, with one striped armchair near the north wall and the other to the couch's right, clear of the hall entrance. The office includes a beige CRT and desktop CPU, keyboard, dot-matrix printer, and answering machine. A corner chair and comics add smaller details from the drawing. The child's drawer chest retains its earlier 0.72 m shift along its original wall to keep the bed and drawers accessible.
 
 Space or the touch action button switches the TV and computer on and off when nearby. Their original screen images are a television test pattern and green text display. Both begin off and have no audio. Finishes without photographic evidence remain provisional. The models are original Three.js geometry with common metric scale and walking collision bounds.
 
@@ -42,7 +42,7 @@ The closet contains the white and blue-gray ringer shirt with **RESER mirrored a
 
 The v10 refinement reduces both lamps to **82%** of their earlier size, keeps their bases on the shelves, and turns the stuffed animals west toward the room from the wall side of the bed. The three larger toys remain supported by the mattress or folded quilt; the small brown toy sits on the carpet just beyond the bed foot. The striped shirt uses the photograph's distinct rust-red, cream and thicker muted dark bands. Smaller custom rounded lettering replaces the generic typeface on the white RESER shirt.
 
-**The Time Machine** now lies on the child's low wooden desk table. **Off on a Comet** is the top cover of six comics on a low shelf inside the child closet. Both are real, edge-cropped Classics Illustrated cover scans, reduced to 384 pixels wide and mapped to the top of the books at their original proportions. The small closet shelf and exact printings are working interpretations. [Comic sources and placement](docs/COMIC_COVERS.md) document the choices. The two green family-room armchairs are pushed back to the north wall with a small clearance, preserving the routes past the television and into the kitchen. The Mustang now uses one more detailed, shallow chrome running-pony relief on its grille, rear fuel cap and four wheel centers; the car dimensions and driving behavior remain the same.
+**The Time Machine** now lies on the child's low wooden desk table. **Off on a Comet** is the top cover of six comics on a low shelf inside the child closet. Both are real, edge-cropped Classics Illustrated cover scans, reduced to 384 pixels wide and mapped to the top of the books at their original proportions. The small closet shelf and exact printings are working interpretations. [Comic sources and placement](docs/COMIC_COVERS.md) document the choices. The TV-room armchairs now use the striped upholstery and exposed wooden frames shown in the family photographs, with a north-wall chair and a second beside the sofa, clear of the hall opening. The Mustang now uses one more detailed, shallow chrome running-pony relief on its grille, rear fuel cap and four wheel centers; the car dimensions and driving behavior remain the same.
 
 The airplane needlepoint uses an **original-pixel crop of the upper four unobstructed airplanes**, placed in a red frame beside the curtains. The full panel's lower-right portion is hidden in the photograph, so the unseen portion has not been reconstructed. From the family photographs, only this isolated artwork texture ships with the site; the complete family photographs and portraits remain private reference material. The small folk textile and geometric quilt are procedural interpretations, rather than extracted photographs.
 
@@ -76,7 +76,7 @@ The garage preserves its calibrated exterior and roof. Interior objects have col
 
 Earlier garage-detail views, before the historical exterior-finish pass: [open garage](dist/previews/garage-open.webp) · [garage contents with roof hidden](dist/previews/garage-cutaway.webp) · [yellow cable handle](dist/previews/cable-car.webp). Their layouts remain in the current model.
 
-### Latest refinements: house, yard and interface
+### House, yard and interface refinements
 
 The roof now uses a darker muted-brown shingle palette. Two real master-bedroom window openings face the backyard on the **north wall**, and the previous inferred east opening is filled. Their count and direction are confirmed; dimensions and spacing remain estimates. Warm-white interior corner joints remove the vertical strip of exposed brick visible from the front entrance while retaining the exterior brick faces.
 
@@ -87,6 +87,16 @@ The Mustang badge now follows the **actual Ford running-pony vector**, including
 The walking HUD drops the speed button and arrow tutorial. Keyboard turning, Space interaction, double-tap-and-hold acceleration, and the plain touch movement pad remain available. The location plaque is larger, with a dark-green panel, warm-gold trim and a locally hosted **Fraunces Bold** face distinct from the Galleria interface. The font adds about 41 KB and is bundled under its [SIL Open Font License](dist/assets/fonts/OFL-Fraunces.txt).
 
 Current refinement views: [front yard and darker roof](dist/previews/front.webp) · [two north-facing master windows](dist/previews/master-north-windows.webp) · [white entrance wall](dist/previews/entrance-hall.webp) · [brown horse swing](dist/previews/horse-swing.webp) · [blue tricycle](dist/previews/blue-tricycle.webp) · [basketball channels](dist/previews/basketball.webp) · [Ford pony emblem](dist/previews/mustang-emblem.webp).
+
+### Television-room photographs
+
+The v12 television-room pass uses five additional family photographs: `IMG_9944.jpeg`, `IMG_9946.jpeg`, `IMG_9947.jpeg`, `IMG_9960.jpeg`, and `IMG_9961.jpeg`. The former provisional sofa is now dusty blue with fine vertical ribs, separate piped cushions and a fabric skirt. Both chairs have exposed curved wooden frames and vertical cream, blue-gray and muted rose stripes. One remains near the north wall; the other sits on the sofa's right side, leaving the east hall opening clear. The small rectangular honey-colored table stands in front of the sofa. A plain blue chair cushion, the remote on the sofa arm, a muted geometric rug, a clear snack bowl and two small toy horses add visible details from the photographs. Sizes and exact positions remain inferred within the approved room geometry.
+
+The fish pillow uses original pixels from the visible fabric in `IMG_9946.jpeg`, reduced to 208 × 200 pixels. The three drawings are individually cropped from `IMG_9961.jpeg` and displayed on separate unframed sheets in their photographed left-to-right order. These are the actual supplied artworks. Perspective correction and downsampling preserve the visible content; the pillow's partly hidden edge is not invented. The complete photographs and people remain outside the public asset bundle. [Texture crops and provenance](docs/TV_ROOM_TEXTURES.md).
+
+Warm oak paneling with vertical grooves and grain covers the television room's interior wall faces, clipped around its existing window and doorways. The kitchen countertops and their visible edges use deep navy ceramic squares with light grout, matching the counter edge visible behind the striped chair in `IMG_9960.jpeg`. Applying that finish to the other existing counter surfaces is an interpretation; the photograph does not establish a navy-tiled floor. The sink openings and calibrated room shell remain intact.
+
+[Television room](dist/previews/tv-room.webp) · [Fish pillow](dist/previews/tv-room-pillow.webp) · [Original childhood drawings](dist/previews/tv-room-drawings.webp) · [Navy kitchen tile](dist/previews/kitchen-blue-tile.webp) · [Furniture decisions](docs/TV_ROOM_FURNITURE.md) · [Wall and counter finishes](docs/TV_ROOM_FINISHES.md)
 
 ### Explore
 
@@ -111,7 +121,7 @@ The interactive walkthrough requires WebGL. Rendered views of the same model are
 
 ![Backyard details refined from the family photographs](dist/previews/backyard-photo.webp)
 
-The rendered previews use the actual scene geometry, authored procedural textures and, in the bedroom, the isolated airplane-art crop and two printed comic covers. Their offline lighting is an approximation of the interactive renderer. The wardrobe detail view isolates the garments at their actual closet positions against a neutral backing for inspection. Each preview records its own source hashes, so older unchanged-area views can be distinguished from the current refinement views.
+The rendered previews use the actual scene geometry, authored procedural textures, the isolated airplane-art crop and two printed comic covers in the bedroom, and the four original artwork/fabric crops in the TV room. Their offline lighting is an approximation of the interactive renderer. The wardrobe detail view isolates the garments at their actual closet positions against a neutral backing for inspection. Each preview records its own source hashes, so older unchanged-area views can be distinguished from the current refinement views.
 
 ## Scale and evidence
 
@@ -159,6 +169,9 @@ node scripts/verify_app_dom.mjs
 | `dist/js/childhood-keepsakes.js` | Two soldier lamps, shelf keepsakes, boats, radio, globe toy and stuffed animals |
 | `dist/js/childhood-wardrobe.js` | Mirrored RESER shirt, red striped bicycle polo and patched taekwondo uniform |
 | `dist/js/bedroom-photo-assets.js` | Loading and attribution for the isolated airplane needlepoint texture |
+| `dist/js/tv-room-furniture.js` | Photographed blue sofa, striped wooden chairs, small table, fish pillow and room details |
+| `dist/js/tv-room-shell.js` | Family-room oak paneling and original childhood drawings around the existing openings |
+| `dist/js/tv-room-photo-assets.js` | Local loading and dimensions of the four isolated TV-room photo textures |
 | `dist/assets/bedroom/airplane-needlepoint.webp` | Original-pixel crop containing the four unobstructed upper airplanes |
 | `dist/js/backyard-memories.js` | Pool, trees, fort, slide, swings, hammock, cable car, garden, patio furniture, and hoops |
 | `dist/js/photo-props.js` | Photo-based red child's bicycle, white spring horse and navy/cream baby carriage |
@@ -184,7 +197,7 @@ The scene geometry and most textures are authored for this reconstruction. The o
 
 ## Verification
 
-The 29 geometry check groups cover the original exterior invariants, room floors and doorways, the corrected family-window/utility-door arrangement, both north master windows and the white entrance sightline, starting vehicles, furnishing bounds, power-interaction state, backyard placement, and visibility/collision agreement. They also verify the closed family-room bypass, street-facing hoops, the neighbor-yard tree exception, and walkable open garage bays with approaches to their contents. Photo checks cover the reduced pool footprint, garage-to-tree hammock attachment, grounded photo props, bedroom orientation and furnishing bounds, and walking approaches. A 5 cm interior navigation grid using the actual collision boxes and a 22 cm avatar radius reaches clear entry positions in all **17 rooms, closets, and halls**, plus an approach to all **54 solid interior furnishings**. The current scene contains **86 interior assemblies**, six garage assemblies, 21 backyard objects and three photo-based outdoor props. Passage widths include the partition thickness.
+The 29 geometry check groups cover the original exterior invariants, room floors and doorways, the corrected family-window/utility-door arrangement, both north master windows and the white entrance sightline, starting vehicles, furnishing bounds, power-interaction state, backyard placement, and visibility/collision agreement. They also verify the closed family-room bypass, street-facing hoops, the neighbor-yard tree exception, and walkable open garage bays with approaches to their contents. Photo checks cover the reduced pool footprint, garage-to-tree hammock attachment, grounded photo props, bedroom orientation and furnishing bounds, and walking approaches. A 5 cm interior navigation grid using the actual collision boxes and a 22 cm avatar radius reaches clear entry positions in all **17 rooms, closets, and halls**, plus an approach to all **54 solid interior furnishings**. The current scene contains **94 interior assemblies**, six garage assemblies, 21 backyard objects and three photo-based outdoor props. Passage widths include the partition thickness.
 
 The 17 deterministic driving checks include all three cars, right/left and reverse steering, braking, boost limits, rotated collision, thin-wall tunneling, moving shared bounds, entry through walls, safe rotated exits, blocked exits, world bounds, pause/release, the Volvo driving out of the actual driveway and entering both open garage bays, and the Jeep stopping at the pool. Eight input checks cover turning intent, keyboard aliases and autorepeat, tap timing, touch boost, release and blur resets, and one Space action per press. The **17 app DOM integration groups** execute the actual app logic with minimal DOM and renderer mocks; they check initialization, keyboard/touch event wiring, interaction reachability, pause/room navigation, keyboard and touch boost after removal of the speed button, a walk-through hammock, compass direction across camera modes, and the bedroom wall finish's cutaway visibility. They do not establish browser layout or graphics rendering.
 
@@ -209,3 +222,12 @@ blender -b --python scripts/render_previews.py -- --scene /tmp/mcknight-wardrobe
 ## Next passes
 
 Refine fixture positions, furniture designs, colors, and finishes against Jared's recollections and interior photographs. Add the remaining remembered furnishings in later passes. Develop the surrounding block when requested.
+
+To reproduce the TV-room photo reviews:
+
+```bash
+node scripts/export_preview_scene.mjs --tv-room --output /tmp/mcknight-tv-room/scene.json
+blender -b --python scripts/render_previews.py -- --scene /tmp/mcknight-tv-room/scene.json --output dist/previews --views tv-room,tv-room-drawings,tv-room-pillow,family-seating,kitchen-blue-tile
+```
+
+The TV-room export includes the actual house, partitions and interior furnishings, with roofs and ceilings hidden for inspection. Street, vehicle and garden geometry is omitted from this interior review export. The interactive scene retains those elements.

@@ -10,6 +10,7 @@ import {buildFurnishings,findRoomWalkPoint,furnishingRoomSummaries} from './furn
 import {buildBackyardMemories} from './backyard-memories.js';
 import {buildPhotoProps} from './photo-props.js';
 import {createBedroomPhotoAssets} from './bedroom-photo-assets.js';
+import {createTVRoomPhotoAssets} from './tv-room-photo-assets.js';
 import {createDrivingController} from './driving.js';
 import {createGameInput} from './game-input.js';
 import {createCompass} from './compass.js';
@@ -67,7 +68,8 @@ const grounds=buildGrounds(THREE,site,mats);
 const interior=buildInterior(THREE,site,floorPlan);
 const vehicles=buildVehicles(THREE,site);
 const bedroomPhotoAssets=createBedroomPhotoAssets(THREE);
-const furnishings=buildFurnishings(THREE,site,floorPlan,bedroomPhotoAssets);
+const tvRoomPhotoAssets=createTVRoomPhotoAssets(THREE);
+const furnishings=buildFurnishings(THREE,site,floorPlan,{...bedroomPhotoAssets,...tvRoomPhotoAssets});
 const backyard=buildBackyardMemories(THREE,site);
 const photoProps=buildPhotoProps(THREE,site);
 scene.add(grounds.group,house.group,interior.group,vehicles.group,furnishings.group,backyard.group,photoProps.group);

@@ -1,14 +1,14 @@
 # 5706 McKnight: remembered interior furnishings
 
-This pass fills the approved room layout using Jared’s drawing, `IMG_9940.jpeg`, and refines the child’s bedroom, closet clothes and hall-bath finishes using the supplied family photographs. The exterior footprint, partitions, door openings, family-room window and utility exterior entrance stay fixed. Family vehicles retain their approved starting locations and driving controls.
+This pass fills the approved room layout using Jared’s drawing, `IMG_9940.jpeg`, and refines the child’s bedroom, closet clothes, hall bath, television room and kitchen counters using the supplied family photographs. The exterior footprint, partitions, door openings, family-room window and utility exterior entrance stay fixed. Family vehicles retain their approved starting locations and driving controls.
 
-The current model contains **86 furnishing assemblies**, including **54 solid furniture or fixture obstacles** and 32 nonblocking floor finishes and tabletop details. Each major assembly can contain many small parts: for example, a vanity includes its basin, faucet and mirror, and the preparation counter includes a toaster and blender.
+The current model contains **94 furnishing assemblies**, including **54 solid furniture or fixture obstacles** and 40 nonblocking floor finishes and tabletop details. Each major assembly can contain many small parts: for example, a vanity includes its basin, faucet and mirror, and the preparation counter includes a toaster and blender.
 
 ## What the drawing establishes
 
 The drawing establishes the broad arrangements: the west kitchen work area, the refrigerator/oven/pantry bank on the kitchen’s east side, the kitchen buffet and two small tables, utility equipment and sewing area, west-side oval dining table, front-wall buffet and living table, the child’s table/drawers/shelf, and the office desk and shelving. These relationships guide the furnishing placement within the already approved room shapes.
 
-The drawing does not provide furniture measurements, reliable cabinet dimensions, bathroom fixture positions, detailed appliance models, or exact materials. Those details remain interpretations. The photographs establish more specific shapes, colors and arrangements in the child’s room and the white tiled bathtub surround. Furniture and fixtures use authored meshes. The airplane needlepoint uses an isolated crop of the actual photographed artwork, with no family members included.
+The drawing does not provide furniture measurements, reliable cabinet dimensions, bathroom fixture positions, detailed appliance models, or exact materials. Those details remain interpretations. The photographs establish more specific shapes, colors and arrangements in the child’s room, television room, white tiled bathtub surround and navy kitchen counters. Furniture and fixtures use authored meshes. The airplane needlepoint, childhood drawings and fish-pillow fabric use isolated crops of the actual photographed artwork, with no family members included.
 
 ## Covered rooms
 
@@ -16,9 +16,9 @@ The drawing does not provide furniture measurements, reliable cabinet dimensions
 |---|---|---:|
 | Dining | Oval dining table and chairs. | 7 |
 | Living | Coffee table, front-wall buffet, and corner armchair. | 3 |
-| Kitchen | Counters, sink, appliances, pantry, breakfast table, and children’s table. | 16 |
+| Kitchen | Navy tiled counters with light grout, sink, appliances, pantry, breakfast table, and children’s table. | 16 |
 | Utility | Washer, dryer, water heater, and sewing table. | 4 |
-| Family room | Couch, two armchairs, wood console TV, end table, and bookcase. | 6 |
+| Family room | Blue ribbed sofa and fish pillow, striped wooden armchairs, small wooden table, paneled walls with the original childhood drawings, console TV, and bookcase. | 14 |
 | Child’s room | Yellow bed and ribboned bolster, headboard shelves, soldier lamps, stuffed animals, The Time Machine on the low wooden table, rocking chair, red curtains, and airplane needlepoint. | 27 |
 | Child closet | Mirrored RESER shirt, striped bicycle shirt, taekwondo uniform with yin-yang patches, and a comic stack topped by Off on a Comet. | 6 |
 | Office | L-shaped desk with CRT computer, keyboard, printer, answering machine, chair, and shelves. | 8 |
@@ -26,7 +26,7 @@ The drawing does not provide furniture measurements, reliable cabinet dimensions
 | Master bedroom | Bed with pillows, cover, and wooden headboard. | 1 |
 | Hall bath | White tiled tub and shower with the photographed ceramic soap holder, toilet, and sink vanity. | 4 |
 
-The furnished model includes the master and child beds, family-room couch and two armchairs, console television, small end table, living corner chair, office computer and printer, keyboard, answering machine and comics. The TV and computer can be switched on and off with Space or the touch Interact button. The computer display is a generic green text screen; neither device plays audio or reproduces a specific remembered program. Backyard objects are documented separately in `docs/BACKYARD_MEMORIES.md`.
+The furnished model includes the master and child beds, family-room couch and two armchairs, console television, small rectangular table, living corner chair, office computer and printer, keyboard, answering machine and comics. The TV and computer can be switched on and off with Space or the touch Interact button. The computer display is a generic green text screen; neither device plays audio or reproduces a specific remembered program. Backyard objects are documented separately in `docs/BACKYARD_MEMORIES.md`.
 
 ## Bedroom photographs
 
@@ -34,11 +34,19 @@ Jared’s stated north-facing position establishes a south-side headboard. The c
 
 The closet contains the mirrored RESER ringer shirt, the striped bicycle shirt, and a white taekwondo uniform with basic yin-yang patches and a white belt. The v10 shirt refinement uses smaller custom rounded heavy RESER letters and the bicycle photograph's broad rust-red, cream, muted dark, and cream horizontal repeat. The red-framed airplane picture contains original image pixels from the unobstructed upper portion of the needlepoint photograph. The hidden lower-right part of the full panel is not reconstructed. Full family photographs are not public assets. See `docs/CHILD_BEDROOM.md`, `docs/CHILD_KEEPSAKES.md` and `docs/CHILD_CLOTHES_AND_BATH.md` for the individual decisions and uncertainties.
 
-The soldier lamps are uniformly reduced to 82% of their earlier size, with their bases on the same shelves. Stuffed animals face west into the room from the wall side of the bed or carpet beside it. The two green TV-room armchairs are pushed back to the north wall, keeping 25 mm footprint clearance and the kitchen and hall routes open.
+The soldier lamps are uniformly reduced to 82% of their earlier size, with their bases on the same shelves. Stuffed animals face west into the room from the wall side of the bed or carpet beside it. The former provisional green TV-room armchairs are now striped, exposed-wood chairs based on the family photographs. Their updated positions preserve the kitchen and hall routes.
 
 The Time Machine lies on the child's low wooden desk table. Six comics occupy a low shelf in the child closet, with Off on a Comet as the visible top cover. Their Classics Illustrated cover scans are edge-cropped and reduced to 384 pixels wide, preserving aspect ratio and avoiding white scan borders. The shelf is a practical placement assumption. The exact printing Jared owned is not established. See `docs/COMIC_COVERS.md` for sources and image processing.
 
 The child’s drawer chest remains in its approved position to preserve an approach beside the east-wall bed. Object sizes and the placement of details not established by a photograph remain estimates; no room walls are moved to fit them.
+
+## Television-room photographs
+
+The family/television room now follows the five supplied room photographs. The south-wall sofa uses dusty blue upholstery with narrow vertical ribs, separate piped cushions and a long fabric skirt. The two high-backed armchairs have cream, blue-gray and muted red vertical stripes, exposed curved wooden arms and wood legs. One chair sits to the sofa's right, clear of the hall doorway; the other remains near the north wall. A small honey-colored wooden table stands in front of the sofa.
+
+The fish pillow carries the actual visible cream-and-gold fish fabric cropped from `IMG_9946.jpeg`. The three childhood drawings use individual original-pixel crops from `IMG_9961.jpeg` and hang as unframed paper sheets on the warm, vertically grooved wood wall. Their image proportions and left-to-right order are preserved. The original source photographs and people are not included as public scene textures.
+
+The photographs establish the furniture finishes and shapes, but they do not establish a measured arrangement. Furniture sizes, the precise chair/table positions, sheet sizes and the continuation of wood paneling around unseen walls are interpretations within the existing room. See `docs/TV_ROOM_FURNITURE.md`, `docs/TV_ROOM_FINISHES.md` and `docs/TV_ROOM_TEXTURES.md` for the construction and image evidence.
 
 ## Bathroom interpretation
 
@@ -49,6 +57,8 @@ The hall tub now has white square tiles with narrow gray grout and a centered ro
 ## Kitchen and utility interpretation
 
 The kitchen work area includes a double sink, electric stove, dishwasher with countertop microwave, preparation counter with blender and toaster, wall cabinets, refrigerator, wall oven, pantry and cookie-jar counter. The stove includes a lower oven as part of its generic appliance design; the separate wall oven follows the explicit label in the sketch. Exact appliance types and cabinet divisions can be revised from photographs or recollections.
+
+The kitchen counter tops and visible edges now use deep navy square tile with light grout, following the counter edge visible behind the striped chair in `IMG_9960.jpeg`. Extending that finish to the other existing counter surfaces is an interpretation. The sink apertures and counter layout remain unchanged.
 
 The narrow utility room is arranged with washer, dryer and sewing table along the back side and a cylindrical water heater toward the east. This arrangement preserves the exterior doorway on the west and the kitchen connection toward the east. The equipment grouping comes from the drawing; its exact arrangement is adjusted to fit the existing room and usable circulation. Laundry appliance controls, sewing machine and table, and the water heater’s exterior fittings are included as recognizable visual details.
 
@@ -96,12 +106,20 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 | Utility | Sewing table and sewing machine | 1.06 × 0.56 × 1.18 | -5.25, -13.94 | 0° | Floor |
 | Utility | Top loading washing machine | 0.70 × 0.66 × 1.10 | -7.18, -13.91 | 0° | Floor |
 | Utility | Cylindrical water heater | 0.64 × 0.68 × 2.22 | -3.94, -13.88 | 0° | Floor |
-| Family room | Family-room east armchair | 0.72 × 0.76 × 0.86 | -0.16, -10.89 | 0° | Floor |
-| Family room | Family-room west armchair | 0.72 × 0.76 × 0.86 | -2.74, -10.89 | 0° | Floor |
+| Family room | Striped wooden armchair beside the sofa | 0.74 × 0.80 × 1.19 | -0.46, -8.93 | -158° | Floor |
+| Family room | North-wall striped wooden armchair | 0.74 × 0.80 × 1.19 | -2.78, -10.87 | 0° | Floor |
 | Family room | Family-room bookcase | 1.02 × 0.30 × 1.57 | 0.25, -9.25 | -90° | Floor |
 | Family room | Wood console television | 1.16 × 0.57 × 0.89 | -1.45, -10.92 | 0° | Floor |
-| Family room | Family-room small end table | 0.50 × 0.50 × 0.52 | -2.97, -7.32 | 0° | Floor |
-| Family room | Family-room couch | 2.08 × 0.86 × 0.91 | -1.59, -7.32 | 180° | Floor |
+| Family room | Small colorful childhood painting | 0.45 × 0.00 × 0.35 | -2.14, -6.82 | 0° | 1.57 m |
+| Family room | Large childhood painting | 0.68 × 0.00 × 0.48 | -1.40, -6.82 | 0° | 1.51 m |
+| Family room | Smiling figure childhood drawing | 0.34 × 0.00 × 0.48 | -0.71, -6.82 | 0° | 1.51 m |
+| Family room | Photographed small rectangular TV-room table | 0.70 × 0.55 × 0.51 | -1.68, -8.64 | 0° | Floor |
+| Family room | Muted geometric TV-room rug | 3.02 × 3.14 × 0.01 | -1.46, -9.02 | 0° | 0.00 m |
+| Family room | Honey oak TV-room paneling | 3.88 × 4.54 × 2.35 | -1.46, -9.02 | 0° | Floor |
+| Family room | Photographed blue family-room sofa | 2.08 × 0.86 × 0.98 | -1.59, -7.32 | 180° | Floor |
+| Family room | Clear glass bowl on the small table | 0.23 × 0.23 × 0.14 | -1.78, -8.68 | 0° | 0.51 m |
+| Family room | Tiny toy horse on the small table | 0.11 × 0.05 × 0.07 | -1.49, -8.51 | 6° | 0.51 m |
+| Family room | Tiny toy horse on the small table | 0.11 × 0.05 × 0.07 | -1.48, -8.75 | -26° | 0.51 m |
 | Child’s room | Framed airplane needlepoint | 0.48 × 0.04 × 1.46 | 2.68, -1.83 | 0° | 0.55 m |
 | Child’s room | Child’s yellow bed | 1.02 × 1.98 × 0.86 | 7.10, -3.18 | 180° | Floor |
 | Child’s room | Reddish bedside radio clock | 0.23 × 0.10 × 0.10 | 6.72, -2.01 | 180° | 0.73 m |
@@ -159,6 +177,9 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - Other fixture positions and finishes retain the practical first interpretation from the sketch; no family photo is used as a bathroom texture.
 - Hall bath: tub/shower on north wall, toilet and sink on west wall. Master bath: north-west vanity, south-west toilet, south-east shower.
 - Doors, partitions, exterior windows and the measured building footprint are unchanged.
+- IMG_9960 shows dark navy glazed square tiles with pale joints along the kitchen counter/pass-through edge. The modeled 100 mm tile pitch and 2.4 mm ivory joints are estimates.
+- The tile finish replaces existing kitchen countertop tops and cut-tile fascias. The metal sink rim, two recessed basins, appliances, cabinet footprints and all circulation openings remain unchanged.
+- Applying the same tile to the preparation counter, dishwasher top, cookie-jar counter and buffet is an inferred continuation of the photographed finish. No floor retiling or new bar across the kitchen-family passage is added.
 - The master bed, family couch and paired armchairs, console TV, office equipment and comics follow IMG_9940.jpeg. The photographed child bedroom and closet have dedicated builders.
 - Furniture models, textiles and electronic displays are original procedural interpretations; their exact early-1980s appearance remains provisional.
 - The child drawer chest moves 0.72 m west along the same wall to provide access beside the east-wall bed. No room geometry changes.
@@ -176,6 +197,12 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - The child closet contains the photographed mirrored RESER ringer shirt and red striped bicycle polo, plus a remembered white taekwondo uniform with basic yin-yang patches.
 - Shirts are original 3D geometry with simple procedural cloth and patch textures. Family photographs are references only and are not published.
 - The three outfits hang in the existing closet footprint. Their soft, thin cloth is non-blocking so the closet doorway and walk point stay accessible.
+- Blue sofa fabric, piped cushions and floor skirt follow IMG_9946.jpeg and IMG_9947.jpeg. The fish-pillow front is a cropped texture supplied by the asset loader.
+- The striped high-back wood-framed chairs and plain blue cushion follow IMG_9944.jpeg and IMG_9960.jpeg. The right chair is moved north of the hall doorway to preserve circulation.
+- The little honey-wood table is estimated at 0.70×0.55×0.51 m. The geometric rug and tiny table details are restrained interpretations of partially visible objects.
+- The TV room is the existing family room. Honey oak vertical paneling, fine grain and narrow dark grooves follow IMG_9946, IMG_9947, IMG_9960 and IMG_9961. Panel widths and unseen wall coverage are estimates.
+- Four-millimetre inside skins and wood trim preserve both existing doorways and the large north window. No curtain, new opening, room boundary or collision volume is added.
+- The three unframed childhood drawings use exact separate crop textures in the photographed left-to-right order. Their physical sizes and south-wall placement above the sofa are inferred.
 - **Oval dining table:** Oval table along the west side follows the drawing; six chairs and wood finish are provisional.
 - **Living-room corner chair:** Angled chair in the front-right corner follows the sketch and leaves the living-room entrance open.
 - **Front-wall buffet:** Buffet follows the front-wall position in the drawing.
@@ -184,11 +211,20 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - **Clothes dryer:** Rear-wall alignment at the west end is inferred to keep the utility exterior door and through-route clear.
 - **Sewing table and sewing machine:** Sewing machine retained in the utility room; table position shifted along the rear wall for circulation.
 - **Top loading washing machine:** Rear-wall alignment at the west end is inferred to keep the utility exterior door and through-route clear.
-- **Family-room east armchair:** Back moved to the north window wall, aligned with the other green armchair and clear of the east bookcase.
-- **Family-room west armchair:** Back moved to the north window wall, with 25 mm footprint clearance. The south side preserves access from the kitchen.
+- **Striped wooden armchair beside the sofa:** Placed to the sofa’s right and forward, angled toward the TV. Its southern extent is north of z=-8.42, keeping the full hall opening clear.
+- **North-wall striped wooden armchair:** High striped back, exposed curved walnut arms/frame/legs and plain blue cushion follow IMG_9944 and IMG_9960. North-wall location preserves the kitchen route.
 - **Family-room bookcase:** Bookshelf follows the east-side book storage drawn beside the family room.
 - **Wood console television:** Original wood console CRT below the family-room window. Space switches an authored test pattern on and off.
-- **Family-room couch:** Couch backs onto the living-room partition and faces the television across the family room.
+- **Small colorful childhood painting:** Exact individually cropped childhood artwork supplied as a texture. Unframed sheets keep the photographed order and relative proportions. Physical size and this south-wall placement above the couch are inferred.
+- **Large childhood painting:** Exact individually cropped childhood artwork supplied as a texture. Unframed sheets keep the photographed order and relative proportions. Physical size and this south-wall placement above the couch are inferred.
+- **Smiling figure childhood drawing:** Exact individually cropped childhood artwork supplied as a texture. Unframed sheets keep the photographed order and relative proportions. Physical size and this south-wall placement above the couch are inferred.
+- **Photographed small rectangular TV-room table:** Honey-colored rectangular top, apron and four legs from IMG_9960. Estimated 0.70×0.55 m top, 0.51 m high. Approximately 0.615 m clear between the table and sofa.
+- **Muted geometric TV-room rug:** Low blue-gray, ivory and dark geometric rug interpreted from the visible borders and diamonds in IMG_9944/9946/9960; the full original motif is not visible.
+- **Honey oak TV-room paneling:** Four-millimetre oak skins cover only existing family-room interior wall faces. Doorways and the courtyard picture window retain their original clear apertures. Extent and panel widths are inferred from the supplied photographs.
+- **Photographed blue family-room sofa:** Dusty teal-blue narrow-channel woven upholstery, separate piped cushions and floor skirt from IMG_9946/9947. Existing south-wall position is retained; dimensions remain approximate.
+- **Clear glass bowl on the small table:** Small clear snack bowl seen in IMG_9960. Contents are a sparse, understated interpretation.
+- **Tiny toy horse on the small table:** Small original toy-horse form, inspired by the handful of miniatures on the photographed table.
+- **Tiny toy horse on the small table:** Small original toy-horse form, inspired by the handful of miniatures on the photographed table.
 - **Framed airplane needlepoint:** Photo texture supplied by the root artwork extraction. Tall red frame follows IMG_9963(1).jpeg; exact hidden portions are not invented by this model.
 - **Child’s yellow bed:** Head and pillow face south. Yellow cover, navy skirt, ivory pillow and dark yellow-tied bolster follow the photographs; size remains twin-scale.
 - **Reddish bedside radio clock:** Low red-brown radio or alarm-clock case with a dark front and cream square control, as visible beside the owl.

@@ -1,0 +1,41 @@
+// These small textures contain only the photographed drawings and visible
+// fish-pillow fabric. Full album pages and family portraits are not site assets.
+export const tvRoomArtwork={
+  portrait:{filename:'drawing-portrait.webp',width:192,height:272,textureKey:'drawingPortraitTexture',aspectKey:'drawingPortraitAspect',name:'Original childhood portrait drawing',reference:'IMG_9961.jpeg'},
+  landscape:{filename:'drawing-landscape.webp',width:384,height:272,textureKey:'drawingLandscapeTexture',aspectKey:'drawingLandscapeAspect',name:'Original childhood landscape drawing',reference:'IMG_9961.jpeg'},
+  abstract:{filename:'drawing-abstract.webp',width:256,height:200,textureKey:'drawingAbstractTexture',aspectKey:'drawingAbstractAspect',name:'Original childhood abstract drawing',reference:'IMG_9961.jpeg'},
+  fishPillow:{filename:'fish-pillow.webp',width:208,height:200,textureKey:'fishPillowTexture',aspectKey:'fishPillowAspect',name:'Photographed fish-pillow fabric',reference:'IMG_9946.jpeg'},
+};
+for(const entry of Object.values(tvRoomArtwork))entry.url=new URL(`../assets/tv-room/${entry.filename}`,import.meta.url);
+
+export function createTVRoomPhotoAssets(THREE){
+  const assets={ready:Promise.resolve(false)};
+  for(const entry of Object.values(tvRoomArtwork)){
+    assets[entry.textureKey]=null;
+    assets[entry.aspectKey]=entry.width/entry.height;
+  }
+  if(typeof document==='undefined'||typeof Image==='undefined')return assets;
+  const pending=[];
+  for(const entry of Object.values(tvRoomArtwork)){
+    const canvas=document.createElement('canvas');canvas.width=entry.width;canvas.height=entry.height;
+    const ctx=canvas.getContext('2d');if(!ctx)continue;
+    ctx.fillStyle=entry.textureKey==='fishPillowTexture'?'#292923':'#e9d8ac';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    const texture=new THREE.CanvasTexture(canvas);
+    texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=4;
+    texture.name=entry.name;texture.userData={reference:entry.reference,loaded:false,originalPixels:true};
+    assets[entry.textureKey]=texture;
+    pending.push(new Promise(resolve=>{
+      const image=new Image();
+      image.onload=()=>{
+        canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;
+        ctx.drawImage(image,0,0);texture.needsUpdate=true;
+        texture.userData.loaded=true;resolve(true);
+      };
+      image.onerror=()=>resolve(false);
+      image.src=entry.url.href;
+    }));
+  }
+  assets.ready=Promise.all(pending).then(results=>results.length===Object.keys(tvRoomArtwork).length&&results.every(Boolean));
+  return assets;
+}

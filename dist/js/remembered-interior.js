@@ -130,21 +130,8 @@ export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,ti
 
   bed({id:'master-bed',name:'Master bed',roomId:'master',x:5.72,z:-14.69,width:1.68,depth:2.08,height:.94,
     notes:'Headboard against the north side as drawn. Queen-scale bed and subdued cover are provisional.'});
-  upholsteredSeat({id:'family-sofa',name:'Family-room couch',roomId:'family',x:-1.59,z:-7.32,width:2.08,depth:.86,height:.91,yaw:Math.PI,
-    notes:'Couch backs onto the living-room partition and faces the television across the family room.'},{sofa:true,mat:woven});
-  const familyNorth=plan.rooms.find(room=>room.id==='family').polygon[0][1];
-  const armchairZ=familyNorth+.76/2+.025;
-  upholsteredSeat({id:'family-armchair-west',name:'Family-room west armchair',roomId:'family',x:-2.74,z:armchairZ,width:.72,depth:.76,height:.86,
-    notes:'Back moved to the north window wall, with 25 mm footprint clearance. The south side preserves access from the kitchen.'});
-  upholsteredSeat({id:'family-armchair-east',name:'Family-room east armchair',roomId:'family',x:-.16,z:armchairZ,width:.72,depth:.76,height:.86,
-    notes:'Back moved to the north window wall, aligned with the other green armchair and clear of the east bookcase.'});
   upholsteredSeat({id:'living-accent-chair',name:'Living-room corner chair',roomId:'living',x:-.15,z:-2.46,width:.66,depth:.71,height:.86,yaw:-Math.PI*.75,
     notes:'Angled chair in the front-right corner follows the sketch and leaves the living-room entrance open.'},{mat:woven});
-  const endTable=kit.item({id:'family-end-table',name:'Family-room small end table',roomId:'family',x:-2.97,z:-7.32,width:.50,depth:.50,height:.52,symbol:'table'});
-  kit.cylinder(endTable,'hexagonal end-table top',.25,.25,.035,0,.5025,0,wood,6);
-  for(let i=0;i<3;i++){const a=i*Math.PI*2/3;kit.box(endTable,'end-table leg',.035,.485,.035,Math.sin(a)*.155,.2425,Math.cos(a)*.155,wood);}
-  kit.cylinder(endTable,'end-table low shelf',.20,.20,.022,0,.16,0,trim,6);
-
   const tv=kit.item({id:'family-console-tv',name:'Wood console television',roomId:'family',x:-1.45,z:-10.92,width:1.16,depth:.57,height:.89,symbol:'television',
     notes:'Original wood console CRT below the family-room window. Space switches an authored test pattern on and off.'});
   for(const sx of [-1,1])for(const sz of [-1,1])kit.box(tv,'console television foot',.065,.11,.065,sx*.46,.055,sz*.20,trim);

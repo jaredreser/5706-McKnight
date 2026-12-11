@@ -165,7 +165,7 @@ fill=bpy.data.objects.new('Soft sky fill',fill_data);bpy.context.collection.obje
 camera_data=bpy.data.cameras.new('Preview camera');camera=bpy.data.objects.new('Preview camera',camera_data);bpy.context.collection.objects.link(camera);scene.camera=camera
 camera_data.clip_start=0.05;camera_data.clip_end=500;camera_data.lens=40;camera_data.sensor_width=36
 detail_fill=None
-if source.get('sceneMode') in ('room-photo-review','wardrobe-details'):
+if source.get('sceneMode') in ('room-photo-review','wardrobe-details','tv-room-photo-review'):
     # Soft photographic fill exposes the small interior details. This belongs
     # only to the offline review setup, not to the interactive scene geometry.
     detail_data=bpy.data.lights.new('Interior review soft fill','AREA');detail_data.energy=125;detail_data.shape='DISK';detail_data.size=2.4;detail_data.color=(1.0,.97,.91)
@@ -196,6 +196,10 @@ views={
     'child-table-comic':{'position':(5.85,1.65,-2.58),'target':(5.18,.83,-3.24),'lens':44},
     'closet-comics':{'position':(4.62,1.56,-4.20),'target':(4.14,.77,-5.17),'lens':44},
     'family-seating':{'position':(-2.10,2.06,-7.33),'target':(-1.43,1.10,-10.72),'lens':28},
+    'tv-room':{'position':(-1.48,1.95,-10.57),'target':(-1.55,1.48,-7.04),'lens':29},
+    'tv-room-pillow':{'position':(-2.11,1.53,-8.28),'target':(-2.18,1.22,-7.26),'lens':50},
+    'tv-room-drawings':{'position':(-1.48,2.10,-9.60),'target':(-1.48,2.10,-6.82),'lens':43},
+    'kitchen-blue-tile':{'position':(-5.48,2.10,-8.36),'target':(-7.28,1.34,-8.60),'lens':33},
     'white-tile-bath':{'position':(3.30,1.95,-11.65),'target':(2.88,1.39,-13.72),'lens':30},
     'plan':{'position':(-1.5,80,-4.7),'target':(-1.5,0,-4.7),'ortho':56},
     'interior':{'position':(18,24,17),'target':(0,.4,-8.8),'lens':50},

@@ -5,17 +5,19 @@ import {buildRememberedInterior} from './remembered-interior.js';
 import {buildChildhoodBedroom} from './childhood-bedroom.js';
 import {buildChildhoodKeepsakes} from './childhood-keepsakes.js';
 import {buildChildhoodWardrobe} from './childhood-wardrobe.js';
+import {buildTVRoomFurniture} from './tv-room-furniture.js';
+import {buildTVRoomShell} from './tv-room-shell.js';
 import {airplaneArtwork} from './bedroom-photo-assets.js';
 import {pointInPolygon} from './floorplan.js';
 
 export const furnishingRoomSummaries={
   'hall-bath':'White tiled tub and shower with the photographed ceramic soap holder, toilet, and sink vanity.',
   ensuite:'Shower, toilet, and sink vanity.',
-  kitchen:'Counters, sink, appliances, pantry, breakfast table, and children’s table.',
+  kitchen:'Navy tiled counters with light grout, sink, appliances, pantry, breakfast table, and children’s table.',
   utility:'Washer, dryer, water heater, and sewing table.',
   dining:'Oval dining table and chairs.',
   living:'Coffee table, front-wall buffet, and corner armchair.',
-  family:'Couch, two armchairs, wood console TV, end table, and bookcase.',
+  family:'Blue ribbed sofa and fish pillow, striped wooden armchairs, small wooden table, paneled walls with the original childhood drawings, console TV, and bookcase.',
   child:'Yellow bed and ribboned bolster, headboard shelves, soldier lamps, stuffed animals, The Time Machine on the low wooden table, rocking chair, red curtains, and airplane needlepoint.',
   'child-closet':'Mirrored RESER shirt, striped bicycle shirt, taekwondo uniform with yin-yang patches, and a comic stack topped by Off on a Comet.',
   master:'Bed with pillows, cover, and wooden headboard.',
@@ -24,12 +26,12 @@ export const furnishingRoomSummaries={
 
 export function buildFurnishings(THREE,site,plan,assets={}){
   const bedroom=buildChildhoodBedroom(THREE,site,plan,{airplaneAspect:airplaneArtwork.width/airplaneArtwork.height,...assets});
-  const parts=[buildBathrooms(THREE,site,plan),buildKitchenUtility(THREE,site,plan),buildTablesStorage(THREE,site,plan),buildRememberedInterior(THREE,site,plan,{...assets,childTableHeight:bedroom.anchors.table.topY}),bedroom,buildChildhoodKeepsakes(THREE,site,plan,bedroom.anchors),buildChildhoodWardrobe(THREE,site,plan)];
+  const parts=[buildBathrooms(THREE,site,plan),buildKitchenUtility(THREE,site,plan),buildTablesStorage(THREE,site,plan),buildRememberedInterior(THREE,site,plan,{...assets,childTableHeight:bedroom.anchors.table.topY}),bedroom,buildChildhoodKeepsakes(THREE,site,plan,bedroom.anchors),buildChildhoodWardrobe(THREE,site,plan),buildTVRoomFurniture(THREE,site,plan,assets),buildTVRoomShell(THREE,site,plan,assets)];
   const group=new THREE.Group();group.name='Remembered interior furnishings';
   group.add(...parts.map(part=>part.group));
   const items=parts.flatMap(part=>part.items),colliders=parts.flatMap(part=>part.colliders);
   const seen=new Set();for(const item of items){if(seen.has(item.id))throw new Error(`Duplicate furnishing ${item.id}`);seen.add(item.id);}
-  group.userData={itemCount:items.length,source:'Jared’s layout and family photographs',note:'The sketch establishes room relationships; family photographs refine the child bedroom, closet clothes and hall-bath finishes. Some dimensions and positions remain estimates.'};
+  group.userData={itemCount:items.length,source:'Jared’s layout and family photographs',note:'The sketch establishes room relationships; family photographs refine the child bedroom, closet clothes, hall bath, TV-room furniture and paneling, and kitchen counter finishes. Some dimensions and positions remain estimates.'};
   return {group,items,colliders,bedroomAnchors:bedroom.anchors,interactives:parts.flatMap(part=>part.interactives||[]),notes:parts.flatMap(part=>part.notes||[]),setCutaway(on){for(const part of parts)part.setCutaway?.(on);},setVisible(on){group.visible=Boolean(on);for(const c of colliders)c.enabled=Boolean(on);}};
 }
 

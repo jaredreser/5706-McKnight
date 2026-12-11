@@ -1,6 +1,7 @@
 /* Kitchen and utility furnishings interpreted from Jared's remembered plan.
  * The shell and its doors are fixed. Exact appliance models, cabinet finishes,
- * and the north-wall laundry alignment remain provisional.
+ * and the north-wall laundry alignment remain provisional. IMG_9960 resolves
+ * the dark navy ceramic counter finish; unseen counter coverage is inferred.
  */
 import {createFurnishingKit} from './furnishing-kit.js';
 
@@ -12,7 +13,9 @@ export function buildKitchenUtility(THREE,site,plan){
   const dark=kit.material('appliance seams and toe recesses',0x282b29,{roughness:.70});
   const almond=kit.material('almond enamel appliances',0xd7cbb1,{roughness:.32,metalness:.10});
   const ivory=kit.material('warm ivory appliance panels',0xe7dfc9,{roughness:.34,metalness:.06});
-  const laminate=kit.material('cream laminate work surfaces',0xcfc5aa,{roughness:.48});
+  const laminate=kit.material('warm utility equipment label',0xcfc5aa,{roughness:.48});
+  const tileGrout=kit.material('Photographed kitchen ivory tile grout',0xd7d0ba,{roughness:.86});
+  const navyTiles=[0x172f43,0x142c3e,0x1b3549].map((color,i)=>kit.material(`Photographed deep navy glazed counter tile ${i+1}`,color,{roughness:.27,metalness:.025}));
   const chrome=kit.material('brushed chrome kitchen fittings',0xb8c1bf,{roughness:.28,metalness:.80});
   const steel=kit.material('stainless steel sink bowls',0xa9b4b1,{roughness:.35,metalness:.70});
   const black=kit.material('black appliance glass',0x1f2b2b,{roughness:.25,metalness:.16});
@@ -40,6 +43,36 @@ export function buildKitchenUtility(THREE,site,plan){
     for(const side of [-1,1])B(parent,'raised panel bevel',.011,Math.max(.03,h-.068),.009,x+side*(w-.062)/2,y,z+.023,edge);
     B(parent,'panel top rail',Math.max(.03,w-.060),.011,.009,x,y+(h-.062)/2,z+.023,edge);
   }
+  function tiledCounter(parent,label,w,h,d,x,y,z){
+    const module=.10,grout=.0024,cap=.0032,yaw=parent.rotation.y;
+    // Grid coordinates come from the item origin projected onto its own axes.
+    // Adjacent runs therefore keep a physical 100 mm pitch rather than
+    // stretching a texture independently across each cabinet or sink strip.
+    const phaseX=parent.position.x*Math.cos(yaw)-parent.position.z*Math.sin(yaw);
+    const phaseZ=parent.position.x*Math.sin(yaw)+parent.position.z*Math.cos(yaw);
+    const x0=x-w/2,x1=x+w/2,z0=z-d/2,z1=z+d/2;
+    B(parent,`${label} ivory grout substrate`,w-.0004,h-cap,d-.0004,x,y-cap/2,z,tileGrout);
+    const cells=(lo,hi,phase)=>{
+      const out=[];
+      for(let i=Math.floor((lo+phase)/module);i<=Math.floor((hi+phase)/module);i++){
+        const a=Math.max(lo,i*module-phase+grout/2),b=Math.min(hi,(i+1)*module-phase-grout/2);
+        if(b-a>.0008)out.push({a,b,index:i});
+      }
+      return out;
+    };
+    const columns=cells(x0,x1,phaseX),rows=cells(z0,z1,phaseZ);
+    for(const col of columns)for(const row of rows){
+      const tw=col.b-col.a,td=row.b-row.a,g=new THREE.BoxGeometry(tw,cap,td),pos=g.attributes.position;
+      const bevel=Math.min(.0008,tw*.15,td*.15);
+      for(let i=0;i<pos.count;i++)if(pos.getY(i)>0)pos.setXYZ(i,pos.getX(i)-Math.sign(pos.getX(i))*bevel,pos.getY(i),pos.getZ(i)-Math.sign(pos.getZ(i))*bevel);
+      g.computeVertexNormals();
+      M(parent,`${label} navy ceramic top tile`,g,navyTiles[Math.abs(col.index*7+row.index*11)%3],(col.a+col.b)/2,y+h/2-cap/2,(row.a+row.b)/2);
+    }
+    // Thin glazed cut-tile fascias fit inside the old counter bounds. Their
+    // cream vertical joints line up with the top courses; sink cutouts stay open.
+    for(const col of columns)for(const side of [-1,1])B(parent,`${label} navy front/back edge tile`,col.b-col.a,h-.0034,.0012,(col.a+col.b)/2,y-.0007,z+side*(d/2-.0006),navyTiles[Math.abs(col.index)%3]);
+    for(const row of rows)for(const side of [-1,1])B(parent,`${label} navy end edge tile`,.0012,h-.0034,row.b-row.a,x+side*(w/2-.0006),y-.0007,(row.a+row.b)/2,navyTiles[Math.abs(row.index)%3]);
+  }
   function cabinet(parent,w,h=.865,d=.60,doors=2,top=true){
     B(parent,'cabinet recessed plinth',w-.05,.10,d-.08,0,.05,-.02,dark);
     if(top){
@@ -60,7 +93,7 @@ export function buildKitchenUtility(THREE,site,plan){
       handle(parent,x,.743,d/2+.053,Math.min(.15,dw*.45));
       handle(parent,x,.542,d/2+.053,Math.min(.13,dw*.40));
     }
-    if(top)B(parent,'laminate countertop',w+.025,.035,d+.035,0,h+.0175,.005,laminate);
+    if(top)tiledCounter(parent,'Cabinet countertop',w+.025,.035,d+.035,0,h+.0175,.005);
   }
   function roundedPath(w,d,r,Path=THREE.Shape){
     const s=new Path(),x=-w/2,z=-d/2;
@@ -122,8 +155,8 @@ export function buildKitchenUtility(THREE,site,plan){
   const sink=kit.item({id:'kitchen-sink',name:'Double kitchen sink and base cabinet',roomId:'kitchen',x:-7.34,z:-8.28,width:1.19,depth:.72,height:1.23,yaw:westYaw,category:'kitchen',symbol:'sink'});
   cabinet(sink,1.16,.865,.59,2,false);
   // A real open countertop aperture surrounds the two lowered basins.
-  for(const x of [-.562,.562])B(sink,'countertop end strip',.063,.035,.64,x,.883,0,laminate);
-  for(const z of [-.287,.287])B(sink,'countertop front and back strip',1.07,.035,.066,0,.883,z,laminate);
+  for(const x of [-.562,.562])tiledCounter(sink,'Sink countertop end strip',.063,.035,.64,x,.883,0);
+  for(const z of [-.287,.287])tiledCounter(sink,'Sink countertop front/back strip',1.07,.035,.066,0,.883,z);
   const rim=roundedPath(1.075,.53,.055);
   for(const cx of [-.2675,.2675]){const hole=roundedPath(.46,.415,.055,THREE.Path);for(const curve of hole.curves){for(const key of ['v0','v1','v2','v3'])if(curve[key])curve[key].x+=cx;}rim.holes.push(hole);}
   const rimGeo=new THREE.ExtrudeGeometry(rim,{depth:.017,bevelEnabled:false,curveSegments:6});rimGeo.rotateX(-Math.PI/2);M(sink,'double sink metal rim',rimGeo,chrome,0,.901,0);
@@ -134,7 +167,7 @@ export function buildKitchenUtility(THREE,site,plan){
   B(dishwasher,'dishwasher toe recess',.57,.10,.54,0,.05,-.015,dark);
   B(dishwasher,'dishwasher control strip',.57,.105,.014,0,.802,.292,dark);
   knob(dishwasher,.195,.806,.308,.030);handle(dishwasher,-.05,.736,.335,.23);
-  B(dishwasher,'dishwasher counter',.62,.035,.64,0,.902,0,laminate);
+  tiledCounter(dishwasher,'Dishwasher countertop',.62,.035,.64,0,.902,0);
   const micro=group(dishwasher,'countertop microwave',0,.933,0);
   enamelBody(micro,'cream microwave housing',.53,.31,.39,0,.155,-.025,ivory);
   B(micro,'microwave black face',.485,.253,.014,0,.155,.179,dark);
@@ -266,5 +299,11 @@ export function buildKitchenUtility(THREE,site,plan){
   pipe(heater,'water heater vent elbow',[[0,2.09,0],[0,2.14,-.08],[0,2.14,-.20]],.067,chrome);
   for(const x of [-.16,.16])pipe(heater,'short utility service pipe',[[x,1.59,0],[x,1.77,0],[x,1.81,-.22]],.012,copper);
   C(heater,'water heater drain cock',.015,.015,.065,0,.17,.293,copper,12).rotation.x=Math.PI/2;
-  return kit.finish();
+  const result=kit.finish();
+  result.group.userData.counterFinish={sourcePhoto:'IMG_9960.jpeg',type:'Deep navy glazed square ceramic with warm ivory grout',tilePitchMetres:.10,groutWidthMetres:.0024,appliedTo:'Existing kitchen countertop tops and exposed edges, including the strips around the unchanged sink aperture',extent:'Photo confirms the pass-through/counter edge; extension to unseen existing counters is inferred',floorChanged:false,layoutChanged:false};
+  return {...result,notes:[
+    'IMG_9960 shows dark navy glazed square tiles with pale joints along the kitchen counter/pass-through edge. The modeled 100 mm tile pitch and 2.4 mm ivory joints are estimates.',
+    'The tile finish replaces existing kitchen countertop tops and cut-tile fascias. The metal sink rim, two recessed basins, appliances, cabinet footprints and all circulation openings remain unchanged.',
+    'Applying the same tile to the preparation counter, dishwasher top, cookie-jar counter and buffet is an inferred continuation of the photographed finish. No floor retiling or new bar across the kitchen-family passage is added.'
+  ]};
 }

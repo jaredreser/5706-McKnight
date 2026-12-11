@@ -1,0 +1,202 @@
+{
+  "version": 1,
+  "method": "Original photographed pixels, perspective-rectified with an inverse homography and bilinear resampling, then encoded as WebP quality 94.",
+  "colorTreatment": "Original photographic colors, illumination, softness and glare retained. No color enhancement or generated content.",
+  "aspectNote": "Output ratios estimate the visible photographed pieces. They are not measurements of the original paper or the complete pillow.",
+  "originalPhotosPublished": false,
+  "peopleIncluded": false,
+  "albumBordersIncluded": false,
+  "unseenContentReconstructed": false,
+  "sources": [
+    {
+      "file": "IMG_9961.jpeg",
+      "width": 1536,
+      "height": 1152,
+      "sha256": "12478e0491c0d99560be4fe90c31632c6e5488e12cb32ea637d0c71156b8c87b"
+    },
+    {
+      "file": "IMG_9946.jpeg",
+      "width": 1152,
+      "height": 1536,
+      "sha256": "037fd39bf9196d1fde1932415438c405e3441abc1d104e1b8f8d60f60f09225b"
+    }
+  ],
+  "outputs": [
+    {
+      "key": "drawingPortraitTexture",
+      "file": "drawing-portrait.webp",
+      "url": "assets/tv-room/drawing-portrait.webp",
+      "sourceFile": "IMG_9961.jpeg",
+      "sourceSha256": "12478e0491c0d99560be4fe90c31632c6e5488e12cb32ea637d0c71156b8c87b",
+      "sourceDimensions": [
+        1536,
+        1152
+      ],
+      "sourceQuadrilateral": [
+        [
+          185,
+          157
+        ],
+        [
+          435,
+          166
+        ],
+        [
+          449,
+          533
+        ],
+        [
+          177,
+          530
+        ]
+      ],
+      "cornerOrder": [
+        "top-left",
+        "top-right",
+        "bottom-right",
+        "bottom-left"
+      ],
+      "width": 192,
+      "height": 272,
+      "aspect": 0.7058823529411765,
+      "bytes": 13958,
+      "sha256": "3c7ed255c208d0a3a23eca94f7960f78c6a04fa958da3c77f934d5a716916233",
+      "coverage": "Left portrait-format childhood drawing: dark smiling figure, purple cheeks and green/blue marks. Curled outer paper margins are trimmed.",
+      "limitations": "Paper curvature and photographed lighting remain visible; no missing marks have been added.",
+      "peopleIncluded": false,
+      "albumBordersIncluded": false
+    },
+    {
+      "key": "drawingLandscapeTexture",
+      "file": "drawing-landscape.webp",
+      "url": "assets/tv-room/drawing-landscape.webp",
+      "sourceFile": "IMG_9961.jpeg",
+      "sourceSha256": "12478e0491c0d99560be4fe90c31632c6e5488e12cb32ea637d0c71156b8c87b",
+      "sourceDimensions": [
+        1536,
+        1152
+      ],
+      "sourceQuadrilateral": [
+        [
+          538,
+          170
+        ],
+        [
+          1038,
+          174
+        ],
+        [
+          1050,
+          518
+        ],
+        [
+          551,
+          534
+        ]
+      ],
+      "cornerOrder": [
+        "top-left",
+        "top-right",
+        "bottom-right",
+        "bottom-left"
+      ],
+      "width": 384,
+      "height": 272,
+      "aspect": 1.411764705882353,
+      "bytes": 17114,
+      "sha256": "e953e4ebe309cb3c34902852624cafa2d11405ac316e45a7901dd7e51249df52",
+      "coverage": "Middle landscape-format childhood drawing with pale colored marks and dark face at upper right. The crop follows the inside of the visible sheet.",
+      "limitations": "The sheet is slightly curled and the album photograph has glare; both remain in the original pixels.",
+      "peopleIncluded": false,
+      "albumBordersIncluded": false
+    },
+    {
+      "key": "drawingAbstractTexture",
+      "file": "drawing-abstract.webp",
+      "url": "assets/tv-room/drawing-abstract.webp",
+      "sourceFile": "IMG_9961.jpeg",
+      "sourceSha256": "12478e0491c0d99560be4fe90c31632c6e5488e12cb32ea637d0c71156b8c87b",
+      "sourceDimensions": [
+        1536,
+        1152
+      ],
+      "sourceQuadrilateral": [
+        [
+          1123,
+          223
+        ],
+        [
+          1448,
+          221
+        ],
+        [
+          1458,
+          469
+        ],
+        [
+          1131,
+          478
+        ]
+      ],
+      "cornerOrder": [
+        "top-left",
+        "top-right",
+        "bottom-right",
+        "bottom-left"
+      ],
+      "width": 256,
+      "height": 200,
+      "aspect": 1.28,
+      "bytes": 11948,
+      "sha256": "457e20e5b2202a13e692bd4da366c114c3e3a4b8869fb6f7dbe12c9b7a7e51ac",
+      "coverage": "Right childhood painting with turquoise, green, yellow, orange and dark strokes, cropped just inside its visible edges.",
+      "limitations": "Peripheral paper edges are trimmed; the photographed brush marks and colors are retained.",
+      "peopleIncluded": false,
+      "albumBordersIncluded": false
+    },
+    {
+      "key": "fishPillowTexture",
+      "file": "fish-pillow.webp",
+      "url": "assets/tv-room/fish-pillow.webp",
+      "sourceFile": "IMG_9946.jpeg",
+      "sourceSha256": "037fd39bf9196d1fde1932415438c405e3441abc1d104e1b8f8d60f60f09225b",
+      "sourceDimensions": [
+        1152,
+        1536
+      ],
+      "sourceQuadrilateral": [
+        [
+          682,
+          477
+        ],
+        [
+          893,
+          451
+        ],
+        [
+          964,
+          663
+        ],
+        [
+          720,
+          686
+        ]
+      ],
+      "cornerOrder": [
+        "top-left",
+        "top-right",
+        "bottom-right",
+        "bottom-left"
+      ],
+      "width": 208,
+      "height": 200,
+      "aspect": 1.04,
+      "bytes": 8262,
+      "sha256": "d51924e9d52c6cd1e1a3d223f0ef0150c73313b8e64618100002671486329a7a",
+      "coverage": "Broad visible center/right area of the dark fish-pattern pillow behind the seated people, including the visible cream and gold fish motifs.",
+      "limitations": "The left edge is partly obscured by hair and the child. That edge is excluded, not reconstructed, mirrored or extended. The photograph does not establish the pillow back or a complete fabric repeat.",
+      "peopleIncluded": false,
+      "albumBordersIncluded": false
+    }
+  ]
+}
