@@ -73,7 +73,7 @@ The model estimates a **108 mm** tile module and places the holder center **1.12
 
 ## Source photographs and privacy
 
-The full family photographs, portraits and bath photograph are private references and are not included in the public site or its source asset bundle. Only the isolated airplane-art crop is extracted from those photographs for use as a texture. The model includes no photographed people. Bedroom fabrics, garments, lamps, toys, bath surfaces and the small folk textile are authored geometry or procedural textures informed by the references. The two printed comic covers have separate sources documented in `COMIC_COVERS.md`.
+The bedroom's wall artwork uses the isolated airplane-art crop. At Jared's later request, compact full-frame copies of all supplied reference photographs, including the bedroom and bath photographs, are also included in the television-only slideshow. Bedroom fabrics, garments, lamps, toys, bath surfaces and the small folk textile are authored geometry or procedural textures informed by the references. The two printed comic covers have separate sources documented in `COMIC_COVERS.md`.
 
 The crop preserves the original visible artwork instead of fabricating the panel's occluded area. Color choices for the remaining model still reflect interpretation of aged prints rather than exact original paint or fabric measurements.
 

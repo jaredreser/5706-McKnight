@@ -1,6 +1,6 @@
 # Objects from the childhood photographs
 
-The new exterior photographs resolve several remembered belongings more clearly than the original drawing. `dist/js/photo-props.js` reconstructs three separate objects using original Three.js geometry. The uploaded photographs, their people, and their image pixels are not included in the published application.
+The new exterior photographs resolve several remembered belongings more clearly than the original drawing. `dist/js/photo-props.js` reconstructs three separate objects using original Three.js geometry. The props use authored geometry. The complete uploaded photographs are included separately as compact images in the television slideshow.
 
 | Reference | Object | Details carried into the model |
 | --- | --- | --- |

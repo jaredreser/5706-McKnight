@@ -18,7 +18,7 @@ The drawing does not provide furniture measurements, reliable cabinet dimensions
 | Living | Coffee table, front-wall buffet, and corner armchair. | 3 |
 | Kitchen | Navy tiled counters with light grout, sink, appliances, pantry, breakfast table, and children’s table. | 16 |
 | Utility | Washer, dryer, water heater, and sewing table. | 4 |
-| Family room | Blue ribbed sofa and fish pillow, striped wooden armchairs, small wooden table, paneled walls with the original childhood drawings, console TV, and bookcase. | 14 |
+| Family room | Blue ribbed sofa and fish pillow, striped wooden armchairs, small table, paneled walls with childhood drawings, and the console TV playing a five-second family-photo slideshow. | 14 |
 | Child’s room | Yellow bed and ribboned bolster, headboard shelves, soldier lamps, stuffed animals, The Time Machine on the low wooden table, rocking chair, red curtains, and airplane needlepoint. | 27 |
 | Child closet | Mirrored RESER shirt, striped bicycle shirt, taekwondo uniform with yin-yang patches, and a comic stack topped by Off on a Comet. | 6 |
 | Office | L-shaped desk with CRT computer, keyboard, printer, answering machine, chair, and shelves. | 8 |
@@ -26,13 +26,13 @@ The drawing does not provide furniture measurements, reliable cabinet dimensions
 | Master bedroom | Bed with pillows, cover, and wooden headboard. | 1 |
 | Hall bath | White tiled tub and shower with the photographed ceramic soap holder, toilet, and sink vanity. | 4 |
 
-The furnished model includes the master and child beds, family-room couch and two armchairs, console television, small rectangular table, living corner chair, office computer and printer, keyboard, answering machine and comics. The TV and computer can be switched on and off with Space or the touch Interact button. The computer display is a generic green text screen; neither device plays audio or reproduces a specific remembered program. Backyard objects are documented separately in `docs/BACKYARD_MEMORIES.md`.
+The furnished model includes the master and child beds, family-room couch and two armchairs, console television, small rectangular table, living corner chair, office computer and printer, keyboard, answering machine and comics. The TV and computer can be switched on and off with Space or the touch Interact button. The TV starts on and loops through all 28 supplied pictures at five seconds each. Space pauses the sequence by switching the TV off and resumes it when switched back on. The computer starts off with its generic green text display. Both displays are silent. Backyard objects are documented separately in `docs/BACKYARD_MEMORIES.md`.
 
 ## Bedroom photographs
 
 Jared’s stated north-facing position establishes a south-side headboard. The child’s bed now has a yellow mattress cover, a dark skirt, white pillow, dark bolster with yellow ties, and a folded geometric quilt. Behind it are shelves with two model boats, a handled case, gray cat, globe toy, books, pale owl and radio. Two distinct soldier lamps have pleated yellow shades. The large striped tiger, red-haired rag doll, yellow floppy cloth animal and small brown plush follow the visible toys. A 0.36 m high wooden table, dark wooden rocking chair with red upholstery, brown carpet, and red curtains with dark ties and white louvers complete this pass.
 
-The closet contains the mirrored RESER ringer shirt, the striped bicycle shirt, and a white taekwondo uniform with basic yin-yang patches and a white belt. The v10 shirt refinement uses smaller custom rounded heavy RESER letters and the bicycle photograph's broad rust-red, cream, muted dark, and cream horizontal repeat. The red-framed airplane picture contains original image pixels from the unobstructed upper portion of the needlepoint photograph. The hidden lower-right part of the full panel is not reconstructed. Full family photographs are not public assets. See `docs/CHILD_BEDROOM.md`, `docs/CHILD_KEEPSAKES.md` and `docs/CHILD_CLOTHES_AND_BATH.md` for the individual decisions and uncertainties.
+The closet contains the mirrored RESER ringer shirt, the striped bicycle shirt, and a white taekwondo uniform with basic yin-yang patches and a white belt. The v10 shirt refinement uses smaller custom rounded heavy RESER letters and the bicycle photograph's broad rust-red, cream, muted dark, and cream horizontal repeat. The red-framed airplane picture contains original image pixels from the unobstructed upper portion of the needlepoint photograph. The hidden lower-right part of the full panel is not reconstructed. Full-frame copies of the reference photographs are included separately in the television slideshow. See `docs/CHILD_BEDROOM.md`, `docs/CHILD_KEEPSAKES.md` and `docs/CHILD_CLOTHES_AND_BATH.md` for the individual decisions and uncertainties.
 
 The soldier lamps are uniformly reduced to 82% of their earlier size, with their bases on the same shelves. Stuffed animals face west into the room from the wall side of the bed or carpet beside it. The former provisional green TV-room armchairs are now striped, exposed-wood chairs based on the family photographs. Their updated positions preserve the kitchen and hall routes.
 
@@ -44,7 +44,7 @@ The child’s drawer chest remains in its approved position to preserve an appro
 
 The family/television room now follows the five supplied room photographs. The south-wall sofa uses dusty blue upholstery with narrow vertical ribs, separate piped cushions and a long fabric skirt. The two high-backed armchairs have cream, blue-gray and muted red vertical stripes, exposed curved wooden arms and wood legs. One chair sits to the sofa's right, clear of the hall doorway; the other remains near the north wall. A small honey-colored wooden table stands in front of the sofa.
 
-The fish pillow carries the actual visible cream-and-gold fish fabric cropped from `IMG_9946.jpeg`. The three childhood drawings use individual original-pixel crops from `IMG_9961.jpeg` and hang as unframed paper sheets on the warm, vertically grooved wood wall. Their image proportions and left-to-right order are preserved. The original source photographs and people are not included as public scene textures.
+The fish pillow carries the actual visible cream-and-gold fish fabric cropped from `IMG_9946.jpeg`. The three childhood drawings use individual original-pixel crops from `IMG_9961.jpeg` and hang as unframed paper sheets on the warm, vertically grooved wood wall. Their image proportions and left-to-right order are preserved. Full-frame copies of the supplied photographs are included separately in the television-only slideshow.
 
 The photographs establish the furniture finishes and shapes, but they do not establish a measured arrangement. Furniture sizes, the precise chair/table positions, sheet sizes and the continuation of wood paneling around unseen walls are interpretations within the existing room. See `docs/TV_ROOM_FURNITURE.md`, `docs/TV_ROOM_FINISHES.md` and `docs/TV_ROOM_TEXTURES.md` for the construction and image evidence.
 
@@ -181,9 +181,9 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - The tile finish replaces existing kitchen countertop tops and cut-tile fascias. The metal sink rim, two recessed basins, appliances, cabinet footprints and all circulation openings remain unchanged.
 - Applying the same tile to the preparation counter, dishwasher top, cookie-jar counter and buffet is an inferred continuation of the photographed finish. No floor retiling or new bar across the kitchen-family passage is added.
 - The master bed, family couch and paired armchairs, console TV, office equipment and comics follow IMG_9940.jpeg. The photographed child bedroom and closet have dedicated builders.
-- Furniture models, textiles and electronic displays are original procedural interpretations; their exact early-1980s appearance remains provisional.
+- Furniture models and textiles are authored interpretations. The television alone displays the full reference photographs; the office computer keeps its generic green text screen.
 - The child drawer chest moves 0.72 m west along the same wall to provide access beside the east-wall bed. No room geometry changes.
-- The television and office CRT power on with Space when approached. Both start off, have no autoplay audio, and support headless rendering.
+- The television starts on with a silent, five-second looping photo slideshow. Space pauses it by turning the TV off, and resumes it when switched back on. The office computer starts off and retains its separate Space power switch.
 - North-facing seated portrait establishes the headboard and keepsakes to the south. Photo-left corresponds to east.
 - Yellow mattress cover, dark bolster tied yellow, red gathered curtains and white louvers follow the family photographs.
 - The low table is .36 m high; rocking chair placement and exact furniture dimensions are inferred within the existing room.
@@ -214,7 +214,7 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - **Striped wooden armchair beside the sofa:** Placed to the sofa’s right and forward, angled toward the TV. Its southern extent is north of z=-8.42, keeping the full hall opening clear.
 - **North-wall striped wooden armchair:** High striped back, exposed curved walnut arms/frame/legs and plain blue cushion follow IMG_9944 and IMG_9960. North-wall location preserves the kitchen route.
 - **Family-room bookcase:** Bookshelf follows the east-side book storage drawn beside the family room.
-- **Wood console television:** Original wood console CRT below the family-room window. Space switches an authored test pattern on and off.
+- **Wood console television:** Wood console CRT below the family-room window. It starts with the family-photo slideshow, changes pictures every five seconds, and keeps Space as its power switch.
 - **Small colorful childhood painting:** Exact individually cropped childhood artwork supplied as a texture. Unframed sheets keep the photographed order and relative proportions. Physical size and this south-wall placement above the couch are inferred.
 - **Large childhood painting:** Exact individually cropped childhood artwork supplied as a texture. Unframed sheets keep the photographed order and relative proportions. Physical size and this south-wall placement above the couch are inferred.
 - **Smiling figure childhood drawing:** Exact individually cropped childhood artwork supplied as a texture. Unframed sheets keep the photographed order and relative proportions. Physical size and this south-wall placement above the couch are inferred.

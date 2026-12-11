@@ -17,6 +17,8 @@ import {buildBackyardMemories} from '../dist/js/backyard-memories.js';
 import {buildPhotoProps} from '../dist/js/photo-props.js';
 import {airplaneArtwork,comicArtwork} from '../dist/js/bedroom-photo-assets.js';
 import {tvRoomArtwork} from '../dist/js/tv-room-photo-assets.js';
+import {createTVPhotoSlideshow} from '../dist/js/tv-photo-slideshow.js';
+import {tvPhotoSlides} from '../dist/js/tv-photo-catalog.js';
 import {buildChildhoodWardrobe} from '../dist/js/childhood-wardrobe.js';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -27,6 +29,7 @@ const vehiclesOnly=process.argv.includes('--vehicles-only');
 const garageView=process.argv.includes('--garage');
 const roomPhotoView=process.argv.includes('--room-photos');
 const tvRoomView=process.argv.includes('--tv-room');
+const tvPhotoIndex=Number(arg('--tv-photo-index','0'));
 const wardrobeOnly=process.argv.includes('--wardrobe-only');
 const includeLabels=process.argv.includes('--labels');
 const texturesDir=path.join(path.dirname(output),'textures');
@@ -60,7 +63,10 @@ for(const art of Object.values(tvRoomArtwork)){
   const texture=new THREE.CanvasTexture(target);texture.colorSpace=THREE.SRGBColorSpace;texture.name=art.name;
   photoAssets[art.textureKey]=texture;photoAssets[art.aspectKey]=art.width/art.height;
 }
-const furnishings=buildFurnishings(THREE,site,floorPlan,photoAssets);
+const tvSlideshow=createTVPhotoSlideshow(THREE,{slides:tvPhotoSlides,initialIndex:tvPhotoIndex,now:()=>0,createCanvas:(w,h)=>canvas.createCanvas(w,h),loadImage:url=>canvas.loadImage(fileURLToPath(url))});
+if(!await tvSlideshow.ready)throw new Error('Could not load the television photograph for preview.');
+const furnishings=buildFurnishings(THREE,site,floorPlan,{...photoAssets,tvSlideshow});
+tvSlideshow.setPlaying(false,0);
 const backyard=buildBackyardMemories(THREE,site);
 const photoProps=buildPhotoProps(THREE,site);
 if(garageView&&house.garage?.roofGroup)house.garage.roofGroup.visible=false;
@@ -98,14 +104,15 @@ const payload={
   format:'three-mesh-preview-v1',
   description:'Actual scene geometry, transforms, UVs, instance colors and textures, including isolated original-pixel artwork and printed comic covers. Three Y-up converted to Blender Z-up at import.',
   sceneMode:wardrobeOnly?'wardrobe-details':tvRoomView?'tv-room-photo-review':roomPhotoView?'room-photo-review':vehiclesOnly?'vehicle-details':garageView?'garage-cutaway':interiorView?'interior-cutaway':'exterior',includeLabels,
-  calibration,site,floorPlan,furnishings:furnishings.items,backyard:backyard.items,photoProps:photoProps.items,garage:house.garage?.items||[],materials:[],meshes:[],lines:[],sourceHashes:{},
+  calibration,site,floorPlan,furnishings:furnishings.items,backyard:backyard.items,photoProps:photoProps.items,televisionSlideshow:tvSlideshow.getState(),garage:house.garage?.items||[],materials:[],meshes:[],lines:[],sourceHashes:{},
 };
-for(const name of ['site.js','house.js','garage-contents.js','grounds.js','materials.js','floorplan.js','interior.js','vehicles.js','period-cars.js','vehicle-kit.js','mustang-ii.js','mustang-emblem.js','volvo-240.js','army-jeep.js','furnishings.js','furnishing-kit.js','bathroom-fixtures.js','kitchen-utility.js','tables-storage.js','remembered-interior.js','backyard-memories.js','photo-props.js','childhood-bedroom.js','childhood-keepsakes.js','childhood-wardrobe.js','bedroom-photo-assets.js','tv-room-photo-assets.js','tv-room-furniture.js','tv-room-shell.js']) {
+for(const name of ['site.js','house.js','garage-contents.js','grounds.js','materials.js','floorplan.js','interior.js','vehicles.js','period-cars.js','vehicle-kit.js','mustang-ii.js','mustang-emblem.js','volvo-240.js','army-jeep.js','furnishings.js','furnishing-kit.js','bathroom-fixtures.js','kitchen-utility.js','tables-storage.js','remembered-interior.js','backyard-memories.js','photo-props.js','childhood-bedroom.js','childhood-keepsakes.js','childhood-wardrobe.js','bedroom-photo-assets.js','tv-room-photo-assets.js','tv-room-furniture.js','tv-room-shell.js','tv-photo-slideshow.js','tv-photo-catalog.js']) {
   const data=await fs.readFile(path.join(root,'dist/js',name));payload.sourceHashes[name]=createHash('sha256').update(data).digest('hex');
 }
 payload.assetHashes={'assets/bedroom/airplane-needlepoint.webp':createHash('sha256').update(await fs.readFile(fileURLToPath(airplaneArtwork.url))).digest('hex')};
 for(const [id,art] of Object.entries(comicArtwork))payload.assetHashes[`assets/comics/${path.basename(fileURLToPath(art.url))}`]=createHash('sha256').update(await fs.readFile(fileURLToPath(art.url))).digest('hex');
 for(const art of Object.values(tvRoomArtwork))payload.assetHashes[`assets/tv-room/${art.filename}`]=createHash('sha256').update(await fs.readFile(fileURLToPath(art.url))).digest('hex');
+for(const slide of tvPhotoSlides)payload.assetHashes[`assets/tv-slideshow/${slide.filename}`]=createHash('sha256').update(await fs.readFile(fileURLToPath(slide.url))).digest('hex');
 const materialIds=new Map(),textureIds=new Map();
 async function textureInfo(texture) {
   if(!texture)return null;
@@ -122,7 +129,7 @@ async function materialInfo(mat) {
   if(materialIds.has(mat.uuid))return materialIds.get(mat.uuid);
   const id=payload.materials.length;materialIds.set(mat.uuid,id);
   const item={id,name:mat.name||mat.userData.previewKind||`material-${id}`,kind:mat.userData.previewKind||null,
-    color:mat.color?.toArray()||[1,1,1],roughness:mat.roughness??0.9,metalness:mat.metalness??0,
+    color:mat.color?.toArray()||[1,1,1],roughness:mat.roughness??0.9,metalness:mat.metalness??0,unlit:Boolean(mat.isMeshBasicMaterial),
     opacity:mat.opacity??1,transparent:mat.transparent??false,side:mat.side??0,
     clearcoat:mat.clearcoat??0,clearcoatRoughness:mat.clearcoatRoughness??0.1,bumpScale:mat.bumpScale??0,
     map:await textureInfo(mat.map),bumpMap:await textureInfo(mat.bumpMap),

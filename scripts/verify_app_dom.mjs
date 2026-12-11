@@ -4,6 +4,8 @@
  * DISCLAIMER: this runs the actual app.js and real Three.js geometry against a
  * minimal DOM and mocked WebGLRenderer/PMREMGenerator. It checks initialization,
  * input handlers, movement, view transitions and reachable interaction prompts.
+ * The real TV controller receives fixture image I/O and a real software canvas;
+ * its update calls are observed to verify the actual app RAF/power wiring.
  * It is not a browser layout, native keyboard-default-action or WebGL rendering
  * test. No screenshots or visual-quality claims are produced.
  *
@@ -97,10 +99,25 @@ globalThis.matchMedia=()=>({matches:!touchMode});
 globalThis.innerWidth=1280;globalThis.innerHeight=800;globalThis.devicePixelRatio=1;
 globalThis.location={href:'http://localhost/?view=walk'};
 globalThis.requestAnimationFrame=fn=>frameQueue.push(fn);
+const fixturePhoto=canvasModule.createCanvas(80,50),fixtureContext=fixturePhoto.getContext('2d');
+fixtureContext.fillStyle='#8f7054';fixtureContext.fillRect(0,0,80,50);
+const tvProbe={controller:null,updateTimes:[],loadImage:async()=>fixturePhoto,createCanvas:(width,height)=>canvasModule.createCanvas(width,height)};
+globalThis.__tvAppProbe=tvProbe;
 
 const temp=await fs.mkdtemp(path.join(os.tmpdir(),'mcknight-dom-'));
 try{
   let app=await fs.readFile(path.join(dist,'js/app.js'),'utf8');
+  const slideshowImport="import {createTVPhotoSlideshow} from './tv-photo-slideshow.js';";
+  assert(app.includes(slideshowImport),'The actual app imports the TV slideshow controller');
+  app=app.replace(slideshowImport,`
+    import {createTVPhotoSlideshow as actualCreateTVPhotoSlideshow} from './tv-photo-slideshow.js';
+    const createTVPhotoSlideshow=(THREE,options={})=>{
+      const probe=globalThis.__tvAppProbe;
+      const controller=actualCreateTVPhotoSlideshow(THREE,{...options,loadImage:probe.loadImage,createCanvas:probe.createCanvas,now:()=>performance.now()});
+      probe.controller=controller;
+      return {...controller,update(nowMs){probe.updateTimes.push(nowMs);return controller.update(nowMs);}};
+    };
+  `);
   const threeURL=pathToFileURL(path.join(dist,'vendor/three.module.min.js')).href;
   assert(app.includes("import * as THREE from '../vendor/three.module.min.js';"),'Expected the app Three.js import');
   app=app.replace("import * as THREE from '../vendor/three.module.min.js';",`
@@ -117,17 +134,47 @@ try{
   const entry=path.join(temp,'app-mocked.mjs');await fs.writeFile(entry,app);await import(pathToFileURL(entry).href);
   const model=window.mcknight;
   assert(model&&model.view==='walk','Actual app initializes in Walk');
+  assert(tvProbe.controller&&model.tvSlideshow,'The app creates and exposes its real slideshow controller');
+  assert.equal(await tvProbe.controller.ready,true,'The actual app supplies a nonempty photo catalog');
+  for(let i=0;i<16;i++)await Promise.resolve();
+  assert.equal(model.tvSlideshow.getState().total,28,'All 28 photos reach the actual app controller');
+  assert.equal(model.furnishings.interactives.length,2,'TV and computer retain their independent power interactions');
+  const television=model.furnishings.interactives.find(target=>target.id==='family-tv-power');
+  const computer=model.furnishings.interactives.find(target=>target.id==='office-computer-power');
+  assert.equal(television.getState().on,true,'TV starts on');
+  assert.equal(computer.getState().on,false,'Computer starts off');
+  assert.equal(model.tvSlideshow.getState().playing,true,'TV slideshow starts playing');
+  const screenMaterials=new Set();
+  model.scene.traverse(object=>{for(const material of object.material?(Array.isArray(object.material)?object.material:[object.material]):[])screenMaterials.add(material);});
+  const tvMaterial=[...screenMaterials].find(material=>material.name==='remembered television curved glass');
+  const computerMaterial=[...screenMaterials].find(material=>material.name==='remembered computer curved phosphor glass');
+  assert(tvMaterial?.isMeshBasicMaterial);assert.equal(tvMaterial.toneMapped,false);
+  assert.equal(tvMaterial.map,tvProbe.controller.texture);assert.equal(computerMaterial.map,null);
+  assert.deepEqual([...screenMaterials].filter(material=>material.map===tvProbe.controller.texture||material.emissiveMap===tvProbe.controller.texture),[tvMaterial],'Only the TV screen uses the slideshow texture');
   const tick=(count=1)=>{for(let i=0;i<count;i++){clock+=16;frameQueue.shift()?.(clock);}};
   const key=(code,down=true,repeat=false)=>document.activeElement.fire(down?'keydown':'keyup',{code,repeat});
   const player=()=>({...model.player});
   const near=(a,b,tolerance=1e-6)=>assert(Math.abs(a-b)<tolerance,`${a} approximately equals ${b}`);
   const spawn=()=>model.chooseView('walk',[1.35,8.8]);
 
+  const firstUpdateCount=tvProbe.updateTimes.length;
   tick(2);const start=player();
+  assert.equal(tvProbe.updateTimes.length,firstUpdateCount+2,'Every actual app frame updates the slideshow');
+  assert.equal(tvProbe.updateTimes.at(-1),clock,'The RAF clock reaches the slideshow unchanged');
+  near(model.tvSlideshow.getState().elapsedMs,32);
   assert.equal(document.querySelector('#boost'),undefined,'Removed speed button has no remaining DOM or event dependency');
   assert.equal(document.querySelector('#hint').hidden,true,'Walking does not show the arrow-key tutorial');
   assert.equal(document.querySelector('#joystick').hidden,!touchMode,'The plain movement pad remains available on touch screens only');
   assert.equal(document.querySelector('#location-name').textContent,'House and yard','The larger location plaque updates from actual player position');
+
+  const setHidden=hidden=>{document.hidden=hidden;for(const fn of document.events.visibilitychange||[])fn({type:'visibilitychange',target:document});};
+  setHidden(true);
+  assert.equal(model.tvSlideshow.getState().playing,false,'A hidden page pauses the TV clock');
+  const hiddenState=model.tvSlideshow.getState();clock+=6000;tick(2);
+  assert.equal(model.tvSlideshow.getState().index,hiddenState.index);
+  near(model.tvSlideshow.getState().elapsedMs,hiddenState.elapsedMs);
+  setHidden(false);assert.equal(model.tvSlideshow.getState().playing,true,'A visible page resumes an on TV');tick(2);
+  near(model.tvSlideshow.getState().elapsedMs,hiddenState.elapsedMs+32);
   const compassDirection=document.querySelector('#compass-direction'),compassBearing=document.querySelector('#compass-bearing');
   assert.equal(compassDirection.textContent,'N');assert.equal(compassBearing.textContent,'000°');
   key('ArrowRight');tick(10);key('ArrowRight',false);
@@ -228,8 +275,31 @@ try{
       }
     }
     assert(point,`${target.id} has a collision-free reachable interaction prompt`);
-    const before=target.getPrompt();key('Space');key('Space',false);tick(2);
+    const before=target.getPrompt(),initiallyOn=target.getState().on;key('Space');key('Space',false);tick(2);
     assert.notEqual(target.getPrompt(),before,`${target.id} activates with Space`);
+    assert.equal(target.getState().on,!initiallyOn);
+    if(target.id==='family-tv-power'){
+      assert.equal(model.tvSlideshow.getState().playing,false,'Space turns the TV off and pauses the slideshow');
+      assert.equal(tvMaterial.map,null,'The switched-off screen does not display its photo');
+      const paused=model.tvSlideshow.getState();tick(10);
+      near(model.tvSlideshow.getState().remainingMs,paused.remainingMs);
+      assert.equal(model.tvSlideshow.getState().index,paused.index);
+      setHidden(true);setHidden(false);
+      assert.equal(model.tvSlideshow.getState().playing,false,'Visibility cannot restart a TV that is switched off');
+    }else{
+      assert(computerMaterial.map,'Space retains the computer’s separate terminal texture');
+      assert.notEqual(computerMaterial.map,tvProbe.controller.texture,'The computer never shows TV photos');
+      assert.equal(model.tvSlideshow.getState().playing,true,'Computer power does not pause the television');
+    }
+    key('Space',true,true);key('Space',false);tick(1);
+    assert.equal(target.getState().on,!initiallyOn,'Repeated Space does not toggle power again');
+    key('Space');key('Space',false);tick(2);
+    assert.equal(target.getState().on,initiallyOn,`${target.id} switches back to its startup state`);
+    assert.equal(target.getPrompt(),before);
+    if(target.id==='family-tv-power'){
+      assert.equal(model.tvSlideshow.getState().playing,true,'Space resumes the same slideshow');
+      assert.equal(tvMaterial.map,tvProbe.controller.texture,'Power restores the existing single texture');
+    }else assert.equal(computerMaterial.map,null);
     reachablePrompts.push(target.id);
   }
   assert(reachablePrompts.includes('family-tv-power')&&reachablePrompts.includes('office-computer-power'));
@@ -243,7 +313,9 @@ try{
   assert(parseInt(compassBearing.textContent)>135&&parseInt(compassBearing.textContent)<225,'Backyard viewpoint looks south toward the house');
   assert(document.querySelector('#compass').getAttribute('aria-label').includes('south'),'Compass direction is accessible');
 
-  console.log(JSON.stringify({passed:true,pointer:touchMode?'coarse':'fine',scope:'Actual app event/state integration with mocked DOM and renderer, not a WebGL or browser-layout test',checks:['startup with simplified HUD and live location title','turn rather than strafe','forward heading','tap then hold 2x','Space enter and safe exit','no repeated Space activation','car acceleration and right steering','pause/resume across views','Shift speed shortcut without a speed button','touch cancellation','touch tap then hold speed and release','room navigation releases paused car','bedroom wall cutaway visibility and walking restoration','reachable TV and computer Space prompts','window blocks interaction','walk through the hammock','Galleria compass across walking, driving, plans and orbit views'],reachablePrompts},null,2));
+  assert.equal(tvProbe.updateTimes.at(-1),clock,'The slideshow stays wired to the app RAF through all view transitions');
+  console.log(JSON.stringify({passed:true,pointer:touchMode?'coarse':'fine',scope:'Actual app event/state integration with mocked DOM/renderer and fixture slideshow image I/O, not a WebGL or browser-layout test',checks:['startup with simplified HUD and live location title','TV on and computer off at startup','28-photo slideshow on the TV screen only','slideshow updates from the actual app RAF','hidden-page pause and visible-page resume respect TV power','turn rather than strafe','forward heading','tap then hold 2x','Space enter and safe exit','no repeated Space activation','car acceleration and right steering','pause/resume across views','Shift speed shortcut without a speed button','touch cancellation','touch tap then hold speed and release','room navigation releases paused car','bedroom wall cutaway visibility and walking restoration','reachable TV and computer Space prompts with independent power','window blocks interaction','walk through the hammock','Galleria compass across walking, driving, plans and orbit views'],reachablePrompts},null,2));
 }finally{
+  tvProbe.controller?.dispose();delete globalThis.__tvAppProbe;
   await fs.rm(temp,{recursive:true,force:true});
 }

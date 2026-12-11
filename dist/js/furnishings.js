@@ -17,7 +17,7 @@ export const furnishingRoomSummaries={
   utility:'Washer, dryer, water heater, and sewing table.',
   dining:'Oval dining table and chairs.',
   living:'Coffee table, front-wall buffet, and corner armchair.',
-  family:'Blue ribbed sofa and fish pillow, striped wooden armchairs, small wooden table, paneled walls with the original childhood drawings, console TV, and bookcase.',
+  family:'Blue ribbed sofa and fish pillow, striped wooden armchairs, small table, paneled walls with childhood drawings, and the console TV playing a five-second family-photo slideshow.',
   child:'Yellow bed and ribboned bolster, headboard shelves, soldier lamps, stuffed animals, The Time Machine on the low wooden table, rocking chair, red curtains, and airplane needlepoint.',
   'child-closet':'Mirrored RESER shirt, striped bicycle shirt, taekwondo uniform with yin-yang patches, and a comic stack topped by Off on a Comet.',
   master:'Bed with pillows, cover, and wooden headboard.',

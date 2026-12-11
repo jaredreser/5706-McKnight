@@ -1,5 +1,5 @@
 // These small textures contain only the photographed drawings and visible
-// fish-pillow fabric. Full album pages and family portraits are not site assets.
+// fish-pillow fabric. Full photographs use the separate television slideshow.
 export const tvRoomArtwork={
   portrait:{filename:'drawing-portrait.webp',width:192,height:272,textureKey:'drawingPortraitTexture',aspectKey:'drawingPortraitAspect',name:'Original childhood portrait drawing',reference:'IMG_9961.jpeg'},
   landscape:{filename:'drawing-landscape.webp',width:384,height:272,textureKey:'drawingLandscapeTexture',aspectKey:'drawingLandscapeAspect',name:'Original childhood landscape drawing',reference:'IMG_9961.jpeg'},

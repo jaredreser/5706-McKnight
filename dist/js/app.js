@@ -11,6 +11,8 @@ import {buildBackyardMemories} from './backyard-memories.js';
 import {buildPhotoProps} from './photo-props.js';
 import {createBedroomPhotoAssets} from './bedroom-photo-assets.js';
 import {createTVRoomPhotoAssets} from './tv-room-photo-assets.js';
+import {createTVPhotoSlideshow} from './tv-photo-slideshow.js';
+import {tvPhotoSlides} from './tv-photo-catalog.js';
 import {createDrivingController} from './driving.js';
 import {createGameInput} from './game-input.js';
 import {createCompass} from './compass.js';
@@ -69,7 +71,10 @@ const interior=buildInterior(THREE,site,floorPlan);
 const vehicles=buildVehicles(THREE,site);
 const bedroomPhotoAssets=createBedroomPhotoAssets(THREE);
 const tvRoomPhotoAssets=createTVRoomPhotoAssets(THREE);
-const furnishings=buildFurnishings(THREE,site,floorPlan,{...bedroomPhotoAssets,...tvRoomPhotoAssets});
+const tvSlideshow=createTVPhotoSlideshow(THREE,{slides:tvPhotoSlides});
+const furnishings=buildFurnishings(THREE,site,floorPlan,{...bedroomPhotoAssets,...tvRoomPhotoAssets,tvSlideshow,onTVPowerChange:on=>tvSlideshow.setPlaying(on&&!document.hidden)});
+const televisionPower=furnishings.interactives.find(target=>target.id==='family-tv-power');
+document.addEventListener('visibilitychange',()=>tvSlideshow.setPlaying(televisionPower.getState().on&&!document.hidden));
 const backyard=buildBackyardMemories(THREE,site);
 const photoProps=buildPhotoProps(THREE,site);
 scene.add(grounds.group,house.group,interior.group,vehicles.group,furnishings.group,backyard.group,photoProps.group);
@@ -293,6 +298,7 @@ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();$('#error').hi
 let previous=performance.now(),frames=0;
 function animate(now){
   requestAnimationFrame(animate);const dt=Math.min((now-previous)/1000,.04);previous=now;
+  tvSlideshow.update(now);
   if(view==='walk'){
     const command=input.sample();
     if(driving.active){
@@ -318,4 +324,4 @@ const initialView=new URL(location.href).searchParams.get('view');
 chooseView(['rooms','cutaway','front','yard','walk','plan'].includes(initialView)?initialView:'aerial');requestAnimationFrame(animate);
 
 // Small read-only inspection surface for verifying the geometry and running view checks.
-window.mcknight={site,calibration,floorPlan,scene,renderer,house,interior,vehicles,furnishings,backyard,photoProps,driving,get camera(){return camera;},get view(){return view;},get player(){return {x:walkPos.x,z:walkPos.z,yaw:walkYaw};},chooseView,get statistics(){return{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries};}};
+window.mcknight={site,calibration,floorPlan,scene,renderer,house,interior,vehicles,furnishings,backyard,photoProps,driving,tvSlideshow,get camera(){return camera;},get view(){return view;},get player(){return {x:walkPos.x,z:walkPos.z,yaw:walkYaw};},chooseView,get statistics(){return{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries};}};

@@ -6,7 +6,7 @@
 import {createFurnishingKit} from './furnishing-kit.js';
 import {comicArtwork} from './bedroom-photo-assets.js';
 
-export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,timeMachineTexture=null,offOnACometTexture=null}={}){
+export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,timeMachineTexture=null,offOnACometTexture=null,tvSlideshow=null,onTVPowerChange=null}={}){
   const kit=createFurnishingKit(THREE,plan,'Remembered furniture and electronics');
   const wood=kit.material('remembered walnut furniture',0x79563c,{roughness:.53});
   const trim=kit.material('remembered dark walnut edges',0x4c3829,{roughness:.57});
@@ -24,7 +24,10 @@ export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,ti
   const woven=kit.material('remembered warm striped sofa fabric',0xb09b76,{roughness:.98});
   const masterCover=kit.material('remembered master bed cover',0xb39470,{roughness:.99});
   const childCover=kit.material('remembered child blue checked cover',0x70858b,{roughness:.99});
-  const tvScreen=kit.material('remembered television curved glass',0x283632,{roughness:.22,metalness:.06,emissive:0x000000});
+  // The picture itself is unlit, so room lighting cannot wash out the photos.
+  // A single mutable canvas texture stays on this existing curved CRT surface.
+  const tvScreen=new THREE.MeshBasicMaterial({color:0x283632,toneMapped:false});
+  tvScreen.name='remembered television curved glass';
   const computerScreen=kit.material('remembered computer curved phosphor glass',0x1d3027,{roughness:.24,metalness:.05,emissive:0x000000});
   const tvLamp=kit.material('remembered television power lamp',0x493b2b,{roughness:.38,emissive:0x000000});
   const computerLamp=kit.material('remembered computer power lamp',0x38492b,{roughness:.38,emissive:0x000000});
@@ -133,7 +136,7 @@ export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,ti
   upholsteredSeat({id:'living-accent-chair',name:'Living-room corner chair',roomId:'living',x:-.15,z:-2.46,width:.66,depth:.71,height:.86,yaw:-Math.PI*.75,
     notes:'Angled chair in the front-right corner follows the sketch and leaves the living-room entrance open.'},{mat:woven});
   const tv=kit.item({id:'family-console-tv',name:'Wood console television',roomId:'family',x:-1.45,z:-10.92,width:1.16,depth:.57,height:.89,symbol:'television',
-    notes:'Original wood console CRT below the family-room window. Space switches an authored test pattern on and off.'});
+    notes:'Wood console CRT below the family-room window. It starts with the family-photo slideshow, changes pictures every five seconds, and keeps Space as its power switch.'});
   for(const sx of [-1,1])for(const sz of [-1,1])kit.box(tv,'console television foot',.065,.11,.065,sx*.46,.055,sz*.20,trim);
   roundedBox(tv,'wood console television cabinet',1.14,.73,.51,0,.485,-.015,wood,.025);
   kit.box(tv,'television lower wood plinth',1.10,.065,.50,0,.1325,-.015,trim);
@@ -243,35 +246,32 @@ export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,ti
 
   // The photographed wardrobe is built in childhood-wardrobe.js.
 
-  const televisionImage=canvasTexture(384,288,(c,w,h)=>{
-    const colors=['#bfc3b6','#c4b954','#66a6a4','#6e9b62','#ae6c97','#985748','#536e9b'];
-    for(let i=0;i<colors.length;i++){c.fillStyle=colors[i];c.fillRect(i*w/colors.length,0,w/colors.length+1,h*.72);}
-    c.fillStyle='#142528';c.fillRect(0,h*.72,w,h*.28);c.fillStyle='#d7d4b8';c.font='20px monospace';c.textAlign='center';c.fillText('CHANNEL 3',w/2,h*.87);
-    c.fillStyle='rgba(0,0,0,.14)';for(let y=0;y<h;y+=3)c.fillRect(0,y,w,1);
-  });
+  const televisionImage=tvSlideshow?.texture||null;
   const computerImage=canvasTexture(384,288,(c,w,h)=>{
     c.fillStyle='#07160d';c.fillRect(0,0,w,h);c.fillStyle='#67cf76';c.font='20px monospace';
     for(const [i,text] of ['5706 MCKNIGHT','PERSONAL COMPUTER','','READY.','> _'].entries())c.fillText(text,24,42+i*35);
     c.fillStyle='rgba(0,0,0,.17)';for(let y=0;y<h;y+=3)c.fillRect(0,y,w,1);
   });
-  function powerSwitch({id,name,roomId,x,z,y,range,furnishingIds,screen,lamp,texture,offColor,onColor,label}){
-    let on=false;
+  function powerSwitch({id,name,roomId,x,z,y,range,furnishingIds,screen,lamp,texture,offColor,onColor,label,initialOn=false,onPowerChange=null}){
+    let on=Boolean(initialOn);
     function apply(){
       screen.color.setHex(on?(texture?0xffffff:onColor):offColor);screen.map=on?texture:null;
-      screen.emissive.setHex(on?(texture?0xffffff:onColor):0x000000);screen.emissiveIntensity=on?.32:0;screen.emissiveMap=on?texture:null;screen.needsUpdate=true;
+      if(screen.emissive){screen.emissive.setHex(on?(texture?0xffffff:onColor):0x000000);screen.emissiveIntensity=on?.32:0;screen.emissiveMap=on?texture:null;}
+      screen.needsUpdate=true;
       lamp.color.setHex(on?0x9bb66a:0x3d4130);lamp.emissive.setHex(on?0x789c3e:0x000000);lamp.emissiveIntensity=on?.65:0;lamp.needsUpdate=true;
+      onPowerChange?.(on);
     }
     apply();
     return {id,name,roomId,x,z,y,range,furnishingIds,actionLabel:'Power',getPrompt(){return `Turn ${label} ${on?'off':'on'}`;},getState(){return {on};},activate(){on=!on;apply();return `${name} ${on?'on':'off'}.`;}};
   }
   const interactives=[
-    powerSwitch({id:'family-tv-power',name:'Family-room television',label:'TV',roomId:'family',x:-1.58,z:-10.63,y:plan.floorY+.505,range:2.2,furnishingIds:['family-console-tv'],screen:tvScreen,lamp:tvLamp,texture:televisionImage,offColor:0x283632,onColor:0x719d8b}),
+    powerSwitch({id:'family-tv-power',name:'Family-room television',label:'TV',roomId:'family',x:-1.58,z:-10.63,y:plan.floorY+.505,range:2.2,furnishingIds:['family-console-tv'],screen:tvScreen,lamp:tvLamp,texture:televisionImage,offColor:0x283632,onColor:0x101512,initialOn:true,onPowerChange:onTVPowerChange||((on)=>tvSlideshow?.setPlaying(on))}),
     powerSwitch({id:'office-computer-power',name:'Office computer',label:'computer',roomId:'office',x:4.963,z:-6.07,y:plan.floorY+1.141,range:1.65,furnishingIds:['office-computer','office-desk-main','office-keyboard'],screen:computerScreen,lamp:computerLamp,texture:computerImage,offColor:0x1d3027,onColor:0x54b769}),
   ];
   return {...kit.finish(),interactives,notes:[
     'The master bed, family couch and paired armchairs, console TV, office equipment and comics follow IMG_9940.jpeg. The photographed child bedroom and closet have dedicated builders.',
-    'Furniture models, textiles and electronic displays are original procedural interpretations; their exact early-1980s appearance remains provisional.',
+    'Furniture models and textiles are authored interpretations. The television alone displays the full reference photographs; the office computer keeps its generic green text screen.',
     'The child drawer chest moves 0.72 m west along the same wall to provide access beside the east-wall bed. No room geometry changes.',
-    'The television and office CRT power on with Space when approached. Both start off, have no autoplay audio, and support headless rendering.',
+    'The television starts on with a silent, five-second looping photo slideshow. Space pauses it by turning the TV off, and resumes it when switched back on. The office computer starts off and retains its separate Space power switch.',
   ]};
 }

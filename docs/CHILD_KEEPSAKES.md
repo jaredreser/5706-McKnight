@@ -13,7 +13,7 @@ Jared explicitly identifies his seated position in `IMG_9956.jpeg` as facing nor
 | `IMG_9948.jpeg` | Blue-uniform toy-soldier lamp, red cap and white hat band, black boots, round dark base and pleated yellow shade |
 | `IMG_9962.jpeg` | The yellow mattress and shelving relationship, with small objects supported by actual furniture |
 
-The yellow cloth animal's exact species and the small brown plush toy's full appearance are not established by the photographs. Their unseen surfaces are restrained interpretations. No people or full family photographs are included as model textures.
+The yellow cloth animal's exact species and the small brown plush toy's full appearance are not established by the photographs. Their unseen surfaces are restrained interpretations. The keepsakes use authored model textures. Full-frame family photographs appear separately on the television through its slideshow.
 
 ## Modeled objects
 

@@ -30,7 +30,7 @@ The two north-facing master windows are confirmed by Jared's recollection. Each 
 
 The open garage bays, stored garage belongings, house doors, room connections, calibrated site dimensions, and car placements are preserved. Roof and ceiling details remain in their existing visibility groups for cutaway views.
 
-All finishes and details are original procedural textures and geometry. The family photographs serve as references and are not included as published texture images.
+These exterior finishes and details use original procedural textures and geometry. The complete reference photographs are also available as compact full-frame images in the television slideshow.
 
 ## Yard and boundary details
 

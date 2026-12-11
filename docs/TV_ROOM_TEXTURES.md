@@ -12,7 +12,7 @@ These four textures are direct extracts from Jared's supplied family photographs
 | `IMG_9944.jpeg` | 1152 × 1536 | Inspected for the striped chair; no pixels extracted |
 | `IMG_9947.jpeg` | 1536 × 1152 | Inspected for the ribbed sofa and panda; no pixels extracted |
 
-Only the selected artwork and fabric regions are included in the public textures. People, album borders and complete family photographs are outside these extracts. The source photos remain external inputs to the extraction script.
+These four wall and pillow textures contain only the selected artwork and fabric regions. The complete photographs are included separately as compact full-frame copies for the television slideshow. The original source files remain unchanged inputs to the extraction script.
 
 ## Texture contract
 

@@ -1,0 +1,124 @@
+/** Full-photo assets for the existing television slideshow.
+ * Usage: node scripts/prepare_tv_slideshow.mjs /path/to/original-uploads [--verify]
+ * --verify checks source hashes, reproducible output bytes, dimensions, manifest
+ * and catalog without writing files. Original uploads are always read-only.
+ */
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
+import {createRequire} from 'node:module';
+import {createHash} from 'node:crypto';
+
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const sourceDirectory=process.argv[2],verifyOnly=process.argv.includes('--verify');
+if(!sourceDirectory)throw new Error('Pass the directory containing all 28 original house photographs.');
+if(process.argv.slice(3).some(value=>value!=='--verify'))throw new Error('Only --verify is supported after the input directory.');
+const outputDirectory=path.join(root,'dist/assets/tv-slideshow');
+const catalogPath=path.join(root,'dist/js/tv-photo-catalog.js');
+const manifestPath=path.join(outputDirectory,'manifest.json');
+const require=createRequire(import.meta.url);
+let canvas;
+try{canvas=require('@napi-rs/canvas');}
+catch{canvas=require(path.join(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES||'/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules','@napi-rs/canvas'));}
+const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+const maxEdge=960,quality=86;
+
+// Every original attachment appears once. The two layout photographs differ in
+// framing and bytes, so both are intentionally retained.
+const sourcePlan=[
+  ['aerial-block','IMG_9929.webp','exterior-aerial','Aerial view of McKnight Street'],
+  ['aerial-lot','IMG_9930.webp','exterior-aerial','Aerial view of the house and backyard'],
+  ['front-walk','IMG_9931.webp','exterior-aerial','Front porch and curving walk'],
+  ['front-house','IMG_9924.webp','exterior-aerial','Front of 5706 McKnight'],
+  ['front-yard','IMG_9923.webp','exterior-aerial','Front yard and driveway'],
+  ['house-side','IMG_9925.webp','exterior-aerial','Side of the house from the street'],
+  ['driveway-garage','IMG_9926.webp','exterior-aerial','Driveway and detached garage'],
+  ['street-east','IMG_9927.webp','exterior-aerial','Looking east along McKnight Street'],
+  ['street-west','IMG_9928.webp','exterior-aerial','Looking west along McKnight Street'],
+  ['red-bicycle','IMG_9964(1).jpeg','exterior-aerial','Red bicycle in front of the house'],
+  ['layout-original','IMG_3787.jpeg','layout','Remembered house and yard layout'],
+  ['layout-detail','IMG_9940.jpeg','layout','A closer view of the remembered layout'],
+  ['backyard-gathering','IMG_9958.jpeg','backyard','Gathering in the backyard'],
+  ['spring-horse','IMG_9959.jpeg','backyard','White spring horse beside the house'],
+  ['hammock-carriage','IMG_9952.jpeg','backyard','Hammock, baby carriage and swing'],
+  ['hammock-family','IMG_9951.jpeg','backyard','Family photograph in the hammock'],
+  ['inflatable-pool','IMG_9949.jpeg','backyard','Small inflatable pool in the backyard'],
+  ['bedroom-wide','IMG_9962.jpeg','bedroom-bath','Bedroom, low play table and curtains'],
+  ['bedroom-headboard','IMG_9956.jpeg','bedroom-bath','Bed and headboard keepsakes'],
+  ['bedroom-stuffed-animals','IMG_9955.jpeg','bedroom-bath','Stuffed animals in the bedroom'],
+  ['bedroom-lamp','IMG_9948.jpeg','bedroom-bath','Blue soldier lamp and patchwork quilt'],
+  ['bedroom-airplanes','IMG_9963(1).jpeg','bedroom-bath','Airplane needlepoint beside the curtains'],
+  ['bathroom-white-tiles','IMG_9954.jpeg','bedroom-bath','Bath and white tile soap holder'],
+  ['tv-room-table','IMG_9960.jpeg','tv-room','Family around the TV-room table'],
+  ['tv-room-striped-chair','IMG_9944.jpeg','tv-room','Striped chair photographs in the album'],
+  ['tv-room-panda','IMG_9947.jpeg','tv-room','Panda on the ribbed sofa'],
+  ['tv-room-fish-pillow','IMG_9946.jpeg','tv-room','Fish-pattern pillow in the TV room'],
+  ['tv-room-drawings','IMG_9961.jpeg','tv-room','Childhood drawings on the paneled wall'],
+];
+
+assert.equal(sourcePlan.length,28,'Expected all 28 supplied attachments.');
+assert.equal(new Set(sourcePlan.map(item=>item[0])).size,28,'Slide IDs must be unique.');
+assert.equal(new Set(sourcePlan.map(item=>item[1])).size,28,'Source filenames must appear once.');
+const found=(await fs.readdir(sourceDirectory)).filter(name=>/\.(?:jpe?g|png|webp)$/i.test(name)).sort();
+assert.deepEqual(found,sourcePlan.map(item=>item[1]).sort(),'Input images and the full catalog must match exactly.');
+
+let previous=null;
+try{previous=JSON.parse(await fs.readFile(manifestPath,'utf8'));}
+catch(error){if(error.code!=='ENOENT')throw error;if(verifyOnly)throw new Error('No existing slideshow manifest to verify.');}
+const previousSources=new Map(previous?.slides?.map(slide=>[slide.sourceFilename,slide.sourceSha256])||[]);
+const slides=[],sourceHashes=new Map();
+if(!verifyOnly)await fs.mkdir(outputDirectory,{recursive:true});
+
+for(const [index,[id,sourceFilename,section,title]] of sourcePlan.entries()){
+  const sourceBytes=await fs.readFile(path.join(sourceDirectory,sourceFilename)),sourceSha256=hash(sourceBytes);
+  if(previousSources.has(sourceFilename))assert.equal(sourceSha256,previousSources.get(sourceFilename),'Original source has changed: '+sourceFilename);
+  if(sourceHashes.has(sourceSha256))throw new Error('Byte-identical sources require explicit review: '+sourceFilename+' and '+sourceHashes.get(sourceSha256));
+  sourceHashes.set(sourceSha256,sourceFilename);
+  const image=await canvas.loadImage(sourceBytes);
+  const scale=Math.min(1,maxEdge/Math.max(image.width,image.height));
+  const width=Math.max(1,Math.round(image.width*scale)),height=Math.max(1,Math.round(image.height*scale));
+  const output=canvas.createCanvas(width,height),context=output.getContext('2d');
+  context.imageSmoothingEnabled=true;context.imageSmoothingQuality='high';
+  // The entire decoded image is mapped to the entire output. No source crop,
+  // perspective correction, artwork extraction, overlays or color filters.
+  context.drawImage(image,0,0,width,height);
+  const bytes=output.toBuffer('image/webp',quality),filename=String(index+1).padStart(2,'0')+'-'+id+'.webp';
+  const target=path.join(outputDirectory,filename);
+  if(verifyOnly)assert.deepEqual(await fs.readFile(target),bytes,'Output differs from a fresh full-image resize: '+filename);
+  else await fs.writeFile(target,bytes);
+  const stored=await fs.readFile(target),decoded=await canvas.loadImage(stored);
+  assert.equal(decoded.width,width);assert.equal(decoded.height,height);
+  assert.ok(Math.max(width,height)<=maxEdge);
+  assert.ok(Math.abs(width-image.width*scale)<=.5&&Math.abs(height-image.height*scale)<=.5,'Only integer-pixel rounding may change the ratio.');
+  slides.push({id,index,section,title,sourceFilename,sourceSha256,sourceBytes:sourceBytes.length,
+    sourceWidth:image.width,sourceHeight:image.height,filename,url:'assets/tv-slideshow/'+filename,
+    width,height,bytes:stored.length,outputSha256:hash(stored)});
+}
+
+const manifest={version:1,slideCount:slides.length,secondsPerSlide:5,loopDurationSeconds:slides.length*5,
+  settings:{format:'image/webp',maxEdge,quality,resize:'Complete source frame fitted to the maximum edge; original aspect ratio retained with integer-pixel rounding.',
+    colorTreatment:'Original image colors retained through normal image decoding and WebP encoding; no color enhancements or creative edits.',
+    cropping:false,perspectiveCorrection:false,albumFramesPreserved:true,sourceOriginalsModified:false},
+  display:'Existing in-scene television only; slideshow timing and framing are handled by the television runtime.',
+  duplicates:[],uniqueSourceHashes:sourceHashes.size,sourceTotalBytes:slides.reduce((sum,slide)=>sum+slide.sourceBytes,0),
+  outputTotalBytes:slides.reduce((sum,slide)=>sum+slide.bytes,0),slides};
+const manifestText=JSON.stringify(manifest,null,2)+'\n';
+const catalogText='/* Generated by scripts/prepare_tv_slideshow.mjs. Full reference photos for the television. */\nexport const tvPhotoSlides = [\n'+slides.map(slide=>{
+  const entry={id:slide.id,filename:slide.filename,width:slide.width,height:slide.height,sourceFilename:slide.sourceFilename,title:slide.title};
+  return '  '+JSON.stringify(entry).slice(0,-1)+',url:new URL('+JSON.stringify('../assets/tv-slideshow/'+slide.filename)+',import.meta.url).href},';
+}).join('\n')+'\n];\n';
+if(verifyOnly){
+  assert.equal(await fs.readFile(manifestPath,'utf8'),manifestText,'Manifest must reproduce exactly.');
+  assert.equal(await fs.readFile(catalogPath,'utf8'),catalogText,'Catalog must reproduce exactly.');
+}else{
+  await fs.writeFile(manifestPath,manifestText);
+  await fs.writeFile(catalogPath,catalogText);
+}
+const outputFiles=(await fs.readdir(outputDirectory)).filter(name=>name.endsWith('.webp')).sort();
+assert.deepEqual(outputFiles,slides.map(slide=>slide.filename).sort(),'Unexpected or missing slideshow image files.');
+console.log(JSON.stringify({mode:verifyOnly?'verified':'prepared and verified',slideCount:slides.length,
+  uniqueSourceHashes:sourceHashes.size,secondsPerSlide:5,loopDurationSeconds:slides.length*5,
+  sourceTotalBytes:manifest.sourceTotalBytes,outputTotalBytes:manifest.outputTotalBytes,
+  manifestSha256:hash(Buffer.from(manifestText)),catalogSha256:hash(Buffer.from(catalogText)),
+  sections:Object.fromEntries([...new Set(slides.map(slide=>slide.section))].map(section=>[section,slides.filter(slide=>slide.section===section).length]))}));

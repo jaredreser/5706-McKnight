@@ -85,6 +85,11 @@ def material(data):
         if data['transparent']:
             links.new(texture.outputs['Alpha'],bsdf.inputs['Alpha'])
     links.new(albedo,bsdf.inputs['Base Color'])
+    if data.get('unlit'):
+        emission=nodes.new('ShaderNodeEmission');emission.inputs['Strength'].default_value=1
+        links.new(albedo,emission.inputs['Color'])
+        links.new(emission.outputs[0],nodes.get('Material Output').inputs['Surface'])
+        return mat
     if data.get('bumpMap') and data.get('bumpScale'):
         height=texture
         if height is None or data['bumpMap']['file'] != data.get('map',{}).get('file'):
@@ -198,6 +203,7 @@ views={
     'family-seating':{'position':(-2.10,2.06,-7.33),'target':(-1.43,1.10,-10.72),'lens':28},
     'tv-room':{'position':(-1.48,1.95,-10.57),'target':(-1.55,1.48,-7.04),'lens':29},
     'tv-room-pillow':{'position':(-2.11,1.53,-8.28),'target':(-2.18,1.22,-7.26),'lens':50},
+    'television-slideshow':{'position':(-1.59,1.38,-9.32),'target':(-1.58,.985,-10.65),'lens':46},
     'tv-room-drawings':{'position':(-1.48,2.10,-9.60),'target':(-1.48,2.10,-6.82),'lens':43},
     'kitchen-blue-tile':{'position':(-5.48,2.10,-8.36),'target':(-7.28,1.34,-8.60),'lens':33},
     'white-tile-bath':{'position':(3.30,1.95,-11.65),'target':(2.88,1.39,-13.72),'lens':30},
@@ -255,7 +261,7 @@ for name in args.views.split(','):
     webp=out/(name+'.webp')
     subprocess.run([python,'-c','from PIL import Image;import sys;Image.open(sys.argv[1]).save(sys.argv[2],"WEBP",quality=94,method=6)',str(png),str(webp)],check=True)
     item={'view':name,'path':str(webp),'seconds':round(time.time()-start,2),'bytes':webp.stat().st_size,
-          'sceneMode':source.get('sceneMode','exterior'),'includeLabels':source.get('includeLabels',False),'sourceHashes':source['sourceHashes'],'assetHashes':source.get('assetHashes',{})}
+          'sceneMode':source.get('sceneMode','exterior'),'includeLabels':source.get('includeLabels',False),'televisionSlideshow':source.get('televisionSlideshow'),'sourceHashes':source['sourceHashes'],'assetHashes':source.get('assetHashes',{})}
     prior[name]=item;save_provenance()
     results.append(item);print('PREVIEW_READY '+json.dumps(item),flush=True)
 print('PREVIEWS_COMPLETE '+json.dumps(results),flush=True)

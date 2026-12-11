@@ -32,7 +32,10 @@ const house = buildHouse(THREE,site,mats);
 const grounds = buildGrounds(THREE,site,mats);
 const interior = buildInterior(THREE,site,floorPlan);
 const vehicles = buildVehicles(THREE,site);
-const furnishings = buildFurnishings(THREE,site,floorPlan);
+// A sentinel texture exercises the real TV material wiring without requiring
+// browser image facilities in these geometry checks.
+const tvSlideshow={texture:new THREE.Texture()},tvPowerStates=[];
+const furnishings = buildFurnishings(THREE,site,floorPlan,{tvSlideshow,onTVPowerChange:on=>tvPowerStates.push(on)});
 const backyard = buildBackyardMemories(THREE,site);
 const photoProps = buildPhotoProps(THREE,site);
 const scene = new THREE.Group(); scene.add(house.group, grounds.group, interior.group,vehicles.group,furnishings.group,backyard.group,photoProps.group); scene.updateMatrixWorld(true);
@@ -413,17 +416,51 @@ check('furniture comparison hides both its meshes and its walking obstacles',()=
   assert.ok(furnishings.group.visible&&furnishings.colliders.every(c=>c.enabled===true));
 });
 
-check('TV and computer power interactions retain their state after geometry batching',()=>{
+check('TV starts on, computer starts off, and both power interactions survive geometry batching',()=>{
   assert.equal(furnishings.interactives.length,2);
+  const expectedStartup=new Map([['family-tv-power',true],['office-computer-power',false]]);
   for(const target of furnishings.interactives){
-    assert.ok(target.getPrompt().includes('on'));
-    assert.equal(target.getState().on,false);
-    target.activate();assert.equal(target.getState().on,true);
-    assert.ok(target.getPrompt().includes('off'));
-    target.activate();assert.equal(target.getState().on,false);
+    assert.ok(expectedStartup.has(target.id));
+    const initiallyOn=expectedStartup.get(target.id);
+    assert.equal(target.getState().on,initiallyOn);
+    assert.ok(target.getPrompt().endsWith(initiallyOn?'off':'on'));
+    target.activate();assert.equal(target.getState().on,!initiallyOn);
+    assert.ok(target.getPrompt().endsWith(initiallyOn?'on':'off'));
+    target.activate();assert.equal(target.getState().on,initiallyOn);
     assert.ok(target.furnishingIds.some(id=>furnishings.items.some(item=>item.id===id)));
     assert.ok([target.x,target.y,target.z,target.range].every(Number.isFinite));
   }
+  assert.deepEqual(tvPowerStates,[true,false,true],'The TV forwards startup, off, and resume states to its slideshow');
+});
+
+check('the unlit photo texture belongs only to the correctly oriented television screen',()=>{
+  const materials=new Set(),screens=[];
+  furnishings.group.traverse(object=>{
+    for(const material of object.material?(Array.isArray(object.material)?object.material:[object.material]):[]){
+      materials.add(material);
+      if(material.name==='remembered television curved glass')screens.push(object);
+    }
+  });
+  const tvMaterial=[...materials].find(material=>material.name==='remembered television curved glass');
+  const computerMaterial=[...materials].find(material=>material.name==='remembered computer curved phosphor glass');
+  assert(tvMaterial?.isMeshBasicMaterial,'Photographs use an unlit TV material');
+  assert.equal(tvMaterial.toneMapped,false);assert.equal(tvMaterial.map,tvSlideshow.texture);
+  assert(computerMaterial,'The separate computer screen material remains present');
+  assert.equal(computerMaterial.map,null,'Computer starts with its screen off');
+  assert.deepEqual([...materials].filter(material=>material.map===tvSlideshow.texture||material.emissiveMap===tvSlideshow.texture),[tvMaterial]);
+  assert.equal(screens.length,1,'Only the TV picture tube carries the slideshow');
+  const mesh=screens[0],position=mesh.geometry.attributes.position,uv=mesh.geometry.attributes.uv;
+  assert(position&&uv,'The physical CRT retains photo UV coordinates after batching');
+  const left=[],right=[],top=[],bottom=[],point=new THREE.Vector3();
+  for(let i=0;i<position.count;i++){
+    point.fromBufferAttribute(position,i).applyMatrix4(mesh.matrixWorld);
+    if(uv.getX(i)<.1)left.push(point.x);if(uv.getX(i)>.9)right.push(point.x);
+    if(uv.getY(i)<.1)bottom.push(point.y);if(uv.getY(i)>.9)top.push(point.y);
+  }
+  assert(left.length&&right.length&&top.length&&bottom.length);
+  const mean=values=>values.reduce((a,b)=>a+b,0)/values.length;
+  assert(mean(right)>mean(left),'TV photos are not horizontally mirrored');
+  assert(mean(top)>mean(bottom),'TV photo top points toward the top of the physical CRT');
 });
 
 check('backyard placement respects the confirmed neighbor tree and garage hoop attachments',()=>{
