@@ -3,6 +3,7 @@
  * the headboard and the photographed shelves belong behind him to the south.
  */
 import {createFurnishingKit} from './furnishing-kit.js';
+import {paintBedroomFolkTextile,bedroomFolkTextileEvidence} from './bedroom-folk-textile.js';
 
 export function buildChildhoodBedroom(THREE,site,plan,assets={}){
   const kit=createFurnishingKit(THREE,plan,'Photographed childhood bedroom');
@@ -178,14 +179,25 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
   for(const z of [-.31,.31])kit.box(t,'low play table end apron',.94,.065,.032,0,.283,z,oak);
 
   const rocker=kit.item({id:'child-rocking-chair',name:'Dark wooden rocking chair',roomId:'child',x:3.65,z:-2.47,width:.74,depth:.94,height:1.12,bottom:.002,symbol:'chair',
-    notes:'Curved runners and arms, turned posts and red cushions follow the chair beside the curtained window. Placement is estimated on the window’s west side.'});
+    photoReference:'IMG_9962.jpeg',armDetail:'rolled wooden scroll ends',
+    notes:'Curved runners, pronounced rolled scroll ends on the arms, turned posts and red cushions follow the chair beside the curtained window. Placement is estimated on the window’s west side.'});
   for(const x of [-.29,.29]){
     tube(rocker,'curved wooden rocker runner',[[x,.095,-.46],[x,.035,-.29],[x,.023,0],[x,.038,.28],[x,.115,.46]],.024,rockerWood,34);
     rod(rocker,'rocker front turned leg',[x,.045,-.26],[x*.91,.43,-.23],.022,rockerWood,12);
     rod(rocker,'rocker rear leg',[x,.045,.26],[x*.92,.45,.21],.023,rockerWood,12);
     rod(rocker,'rocker tall back post',[x*.92,.40,.21],[x*.92,1.02,.31],.023,rockerWood,12);
     rod(rocker,'rocker arm front spindle',[x*.96,.41,-.24],[x*.96,.68,-.24],.018,rockerWood,12);
-    tube(rocker,'sweeping curved rocker arm',[[x*.96,.68,-.27],[x*1.08,.655,-.13],[x*1.09,.69,.11],[x*.94,.80,.27]],.023,rockerWood,32);
+    tube(rocker,'sweeping curved rocker arm',[[x*.94,.80,.27],[x*1.09,.69,.11],[x*1.08,.655,-.13],[x*.98,.696,-.247],[x*.96,.711,-.286]],.023,rockerWood,32);
+    // An inward spiral forms the open scroll photographed at each arm front.
+    // It remains inside the existing runner footprint and collision volume.
+    const curl=[];
+    for(let i=0;i<=32;i++){
+      const t=i/32,a=Math.PI/2+t*Math.PI*1.90,r=.075-.043*t;
+      curl.push([x*.96,.636+Math.sin(a)*r,-.286+Math.cos(a)*r]);
+    }
+    tube(rocker,'photographed rolled scroll end on rocker arm',curl,.0185,rockerWood,64);
+    const scrollTip=kit.mesh(rocker,'rounded inward rocker scroll tip',new THREE.SphereGeometry(.019,14,10),rockerWood,...curl.at(-1));
+    scrollTip.scale.x=1.08;
     for(const y of [.48,.58])kit.cylinder(rocker,'turned arm spindle bead',.025,.025,.025,x*.96,y,-.24,rockerWood,12);
   }
   horizontalBoard(rocker,'rocker rounded wood seat',.61,.53,.035,.426,rockerWood,.075);
@@ -240,6 +252,32 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
   }
   anchors.window={...window,z:S-.017,curtainBottom:.08,curtainTop:2.10};
 
+  const fanCream=kit.material('child photographed fan hanging cream folds',0xe8d0a7,{roughness:.92,side:THREE.DoubleSide});
+  const fanBacking=kit.material('child fan hanging dark V backing',0x3b302d,{roughness:.94});
+  const fan=kit.item({id:'child-window-fan-hanging',name:'Cream pleated fan-shaped window hanging',roomId:'child',x:window.x+window.width*.28,z:S-.104,width:.28,depth:.105,height:.334,bottom:1.56,yaw:Math.PI,
+    collide:false,category:'window-detail',symbol:'keepsake',photoReference:'IMG_9962.jpeg',support:'south window shutter, mounting interpreted',
+    identity:'Unidentified decorative object; no lamp or powered behavior is assigned.',
+    notes:'The wide bedroom photograph shows a cream fan of folds above a dark V-shaped backing near the photograph-left window edge. Dimensions and hidden attachment are estimated. The object remains in both years because its date is unknown.'});
+  const vBacking=new THREE.Shape();
+  [[-.119,.179],[-.083,.205],[0,.097],[.083,.205],[.119,.179],[0,.011]].forEach(([x,y],i)=>i?vBacking.lineTo(x,y):vBacking.moveTo(x,y));vBacking.closePath();
+  kit.mesh(fan,'dark pointed V behind cream fan',new THREE.ExtrudeGeometry(vBacking,{depth:.007,bevelEnabled:true,bevelThickness:.0015,bevelSize:.0015,bevelSegments:1}),fanBacking);
+  const fanPositions=[],fanUV=[],folds=12,rings=5;
+  function fanPoint(i,j){
+    const fraction=j/rings,angle=Math.PI/2-.64+i/folds*1.28,radius=.004+fraction*.222;
+    return [Math.cos(angle)*radius,.073+Math.sin(angle)*radius,.010+fraction*(i%2?.023:.002)];
+  }
+  for(let i=0;i<folds;i++)for(let j=0;j<rings;j++){
+    const a=fanPoint(i,j),b=fanPoint(i+1,j),d=fanPoint(i,j+1),e=fanPoint(i+1,j+1);
+    for(const [point,u,v]of [[a,i/folds,j/rings],[b,(i+1)/folds,j/rings],[d,i/folds,(j+1)/rings],[b,(i+1)/folds,j/rings],[e,(i+1)/folds,(j+1)/rings],[d,i/folds,(j+1)/rings]]){
+      fanPositions.push(...point);fanUV.push(u,v);
+    }
+  }
+  const fanGeometry=new THREE.BufferGeometry();fanGeometry.setAttribute('position',new THREE.Float32BufferAttribute(fanPositions,3));fanGeometry.setAttribute('uv',new THREE.Float32BufferAttribute(fanUV,2));fanGeometry.computeVertexNormals();
+  kit.mesh(fan,'twelve physical cream paper-like fan pleats',fanGeometry,fanCream);
+  tube(fan,'fine bound fan top edge',Array.from({length:folds+1},(_,i)=>fanPoint(i,rings)),.0018,fanCream,48);
+  tube(fan,'short cream hanging loop',[[0,.296,.010],[-.007,.317,.006],[0,.331,.004],[.007,.317,.006],[0,.296,.010]],.0017,fanCream,20);
+  rod(fan,'unobtrusive rear hanging attachment',[0,.255,-.062],[0,.255,.004],.004,fanBacking,8);
+
   // Supplied original-photo texture is framed, never redrawn in this module.
   const aspect=Number.isFinite(assets.airplaneAspect)&&assets.airplaneAspect>0?assets.airplaneAspect:.235;
   const imageH=Math.min(1.56,.43/aspect),imageW=imageH*aspect,frameW=imageW+.05,frameH=imageH+.05;
@@ -253,36 +291,27 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
   const image=kit.mesh(art,'photographed airplane needlepoint',new THREE.PlaneGeometry(imageW,imageH),picture,0,frameH/2,-.015);image.rotation.y=Math.PI;
   image.castShadow=false;
 
-  // A restrained original canvas pattern evokes the folk textile visible over
-  // the headboard. Only the separate airplane artwork uses photograph pixels.
+  // Only the separate airplane artwork uses photograph pixels. This textile
+  // reconstructs exposed stitched motifs without the photographed occluders.
   const folk=kit.material('child headboard folk textile',0xffffff,{roughness:1});
   if(!folk.map){
-    const map=canvasMap(512,256,(c,w,h)=>{
-      c.fillStyle='#3a3029';c.fillRect(0,0,w,h);
-      const hills=['#5d683b','#6e7944','#455b38'];
-      for(let i=0;i<5;i++){c.fillStyle=hills[i%3];c.beginPath();c.moveTo(0,52+i*40);for(let x=0;x<=512;x+=24)c.lineTo(x,48+i*40+Math.sin(x*.024+i)*26);c.lineTo(512,256);c.lineTo(0,256);c.fill();}
-      for(const [x,y,s]of [[40,104,1],[144,44,.72],[260,146,.8],[388,85,.7]]){
-        c.fillStyle='#e4d5ad';c.fillRect(x,y,48*s,43*s);c.fillStyle='#a95238';c.beginPath();c.moveTo(x-7*s,y);c.lineTo(x+24*s,y-35*s);c.lineTo(x+55*s,y);c.fill();
-        c.fillStyle='#497a91';c.fillRect(x+7*s,y+11*s,13*s,17*s);c.fillRect(x+31*s,y+18*s,12*s,25*s);
-      }
-      for(const [x,y]of [[106,171],[212,107],[328,47],[461,183]]){
-        c.fillStyle='#dac5a2';c.beginPath();c.arc(x,y-17,7,0,Math.PI*2);c.fill();c.fillStyle='#d3d1b5';c.beginPath();c.moveTo(x-5,y-10);c.lineTo(x+6,y-10);c.lineTo(x+17,y+22);c.lineTo(x-17,y+22);c.fill();
-        c.fillStyle='#b46940';c.fillRect(x-12,y+22,7,14);c.fillRect(x+6,y+22,7,14);
-      }
-      c.fillStyle='#ddbc58';for(const [x,y]of [[82,225],[288,84],[412,226]]){c.beginPath();c.ellipse(x,y,17,6,-.2,0,Math.PI*2);c.fill();}
-      c.strokeStyle='rgba(17,20,14,.13)';c.lineWidth=1;for(let i=0;i<512;i+=3){c.beginPath();c.moveTo(i,0);c.lineTo(i,256);c.stroke();}
-    });if(map){folk.map=map;folk.needsUpdate=true;}
+    const map=canvasMap(768,384,paintBedroomFolkTextile);if(map){folk.map=map;folk.needsUpdate=true;}
   }
   const hanging=kit.item({id:'child-headboard-wall-textile',name:'Small folk textile above headboard',roomId:'child',x:7.08,z:S-.016,width:1.08,depth:.020,height:.54,bottom:1.59,collide:false,category:'wall-art',symbol:'picture',
-    notes:'Original procedural village/figure pattern follows the visible colors and motif relationships above the headboard, not an exact reproduction.'});
+    photoReferences:bedroomFolkTextileEvidence.sources,artworkEvidence:bedroomFolkTextileEvidence,
+    notes:'Authored stitched-scene interpretation follows the exposed red/ochre/blue roofs, cream walls, dotted dress and carrying-bar figures, olive branching forms and gold patches. Family members and other occluders are excluded; hidden portions and the complete narrative are not established.'});
   kit.box(hanging,'dark textile hanging border',1.08,.54,.016,0,.27,0,quiltEdge);
   const folkFace=kit.mesh(hanging,'village folk textile face',new THREE.PlaneGeometry(1.045,.505),folk,0,.27,-.010);folkFace.rotation.y=Math.PI;folkFace.castShadow=false;
 
   const result=kit.finish();
+  const fanRecord=result.items.find(record=>record.id==='child-window-fan-hanging');
+  const [fanMin,fanMax]=[fanRecord.geometryBounds.min,fanRecord.geometryBounds.max];
+  Object.assign(fanRecord,{x:(fanMin[0]+fanMax[0])/2,z:(fanMin[2]+fanMax[2])/2,width:fanMax[0]-fanMin[0],depth:fanMax[2]-fanMin[2],height:fanMax[1]-fanMin[1],bottom:fanMin[1]-plan.floorY,
+    footprint:[[fanMin[0],fanMin[2]],[fanMax[0],fanMin[2]],[fanMax[0],fanMax[2]],[fanMin[0],fanMax[2]]]});
   const wallBatches=result.group.children.filter(mesh=>mesh.material===wallPaint);
   let cutaway=false;
   const applyCutaway=()=>{for(const mesh of wallBatches)mesh.visible=result.group.visible&&!cutaway&&mesh.userData.eras.includes(result.getEra());};
-  result.group.userData={...result.group.userData,referencePhotos:['IMG_9962.jpeg','IMG_9956.jpeg','IMG_9948.jpeg','IMG_9963(1).jpeg'],bedHeadDirection:'south',southWindowPreserved:true};
+  result.group.userData={...result.group.userData,referencePhotos:['IMG_9962.jpeg','IMG_9956.jpeg','IMG_9955.jpeg','IMG_9948.jpeg','IMG_9963(1).jpeg'],bedHeadDirection:'south',southWindowPreserved:true,folkTextileEvidence:bedroomFolkTextileEvidence};
   return {...result,anchors,
     setEra(year){result.setEra(year);applyCutaway();return result.getEra();},
     setVisible(on){result.setVisible(on);applyCutaway();},
@@ -290,6 +319,8 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
     'North-facing seated portrait establishes the headboard and keepsakes to the south. Photo-left corresponds to east.',
     'Yellow mattress cover, dark bolster tied yellow, red gathered curtains and white louvers follow the family photographs.',
     'The low table is .36 m high; rocking chair placement and exact furniture dimensions are inferred within the existing room.',
+    'The rocker has open rolled scroll ends. A cream pleated fan with dark V backing follows the photographed window hanging; its identity is unknown and it has no lamp behavior.',
+    'The folk textile retains its wall position but has more specific stitched figures, roof shapes and olive/gold motifs, with obscured portions explicitly interpreted.',
     'Pale blue inner finish panels preserve every existing entry, closet and window opening. They hide in cutaway views.',
     'The yellow bed, its pillow/bolster, folded quilt and headboard shelves belong to the 1986 view. Walls, curtains, rocking chair, table, wall art and carpet remain available in both eras.',
   ]};

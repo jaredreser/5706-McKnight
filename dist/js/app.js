@@ -261,6 +261,7 @@ function interactionTarget(){
   if(!furnishings.group.visible)return null;
   let nearest=null,distance=Infinity;
   for(const target of furnishings.interactives||[]){
+    if(target.isAvailable&&!target.isAvailable())continue;
     const d=Math.hypot(target.x-walkPos.x,target.z-walkPos.z);
     if(d<distance&&d<=(target.range??1.8)&&visibleInteraction(target)){nearest=target;distance=d;}
   }
@@ -313,6 +314,7 @@ let previous=performance.now(),frames=0;
 function animate(now){
   requestAnimationFrame(animate);const dt=Math.min((now-previous)/1000,.04);previous=now;
   tvSlideshow.update(now);
+  if(!document.hidden)furnishings.update(dt);
   if(view==='walk'){
     const command=input.sample();
     if(driving.active){

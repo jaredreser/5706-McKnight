@@ -147,7 +147,7 @@ try{
   assert.equal(await tvProbe.controller.ready,true,'The actual app supplies a nonempty photo catalog');
   for(let i=0;i<16;i++)await Promise.resolve();
   assert.equal(model.tvSlideshow.getState().total,29,'All 29 unique photos reach the actual app controller');
-  assert.equal(model.furnishings.interactives.length,2,'TV and computer retain their independent power interactions');
+  assert.equal(model.furnishings.interactives.length,3,'TV, computer and toy racing set retain independent interactions');
   const television=model.furnishings.interactives.find(target=>target.id==='family-tv-power');
   const computer=model.furnishings.interactives.find(target=>target.id==='office-computer-power');
   assert.equal(television.getState().on,true,'TV starts on');
@@ -204,8 +204,8 @@ try{
   function assertEraItems(year){
     assertYearUI(year);assert.equal(model.furnishings.getEra(),year);assert.equal(model.photoProps.getEra(),year);assert.equal(Number(model.grounds.getEra()),year);
     for(const id of ['child-crib-1982','child-yellow-drummer-lamp-1982'])assertItemEra(model.furnishings,id,year===1982);
-    for(const id of ['child-bed','child-patchwork-quilt','child-headboard-shelves','child-yellow-drummer-lamp','child-reser-shirt','child-red-striped-polo','child-taekwondo-uniform','child-comic-stack','child-table-comic'])assertItemEra(model.furnishings,id,year===1986);
-    for(const id of ['child-blue-soldier-lamp','child-small-brown-plush'])assertItemEra(model.furnishings,id,true);
+    for(const id of ['child-bed','child-patchwork-quilt','child-headboard-shelves','child-yellow-drummer-lamp','child-reser-shirt','child-red-striped-polo','child-taekwondo-uniform','child-blue-shirt-suspenders','child-navy-tracksuit','child-comic-stack','child-table-comic','child-slot-car-racing-set','child-racing-controller','child-racing-controller-cord','child-cream-upright-toy'])assertItemEra(model.furnishings,id,year===1986);
+    for(const id of ['child-blue-soldier-lamp','child-small-brown-plush','child-window-fan-hanging','hall-bath-orange-cup','hall-bath-turquoise-container'])assertItemEra(model.furnishings,id,true);
     for(const id of ['photo-baby-carriage','photo-spring-horse','photo-mothers-bicycle'])assertItemEra(model.photoProps,id,year===1982);
     assertItemEra(model.photoProps,'photo-red-bicycle',year===1986);
     assert(model.furnishings.getRoomSummary('child').includes(year===1982?'crib':'bed'),'Room description follows the visible bed/crib era');
@@ -423,7 +423,7 @@ try{
 
   assert.equal(model.photoProps.items.length,4,'Both photo-based bicycles, horse and pram are integrated into the actual app');
   const reachablePrompts=[];
-  for(const target of model.furnishings.interactives||[]){
+  for(const target of model.furnishings.interactives.filter(item=>item.id!=='child-racing-control')){
     let point=null;
     for(let x=target.x-target.range;!point&&x<=target.x+target.range;x+=.30){
       for(let z=target.z-target.range;z<=target.z+target.range;z+=.30){
@@ -463,6 +463,31 @@ try{
     reachablePrompts.push(target.id);
   }
   assert(reachablePrompts.includes('family-tv-power')&&reachablePrompts.includes('office-computer-power'));
+  const racing=model.furnishings.interactives.find(target=>target.id==='child-racing-control');
+  assert(racing&&racing.isAvailable(),'1986 racing controller is enabled');
+  let racingPoint=null;
+  for(let x=racing.x-racing.range;!racingPoint&&x<=racing.x+racing.range;x+=.20){
+    for(let z=racing.z-racing.range;z<=racing.z+racing.range;z+=.20){
+      if(Math.hypot(x-racing.x,z-racing.z)>racing.range||blocked(x,z))continue;
+      model.chooseView('walk',[x,z]);
+      if(!document.querySelector('#interact').disabled&&document.querySelector('#interact-label').textContent===racing.getPrompt()){racingPoint=[x,z];break;}
+    }
+  }
+  assert(racingPoint,'Racing controller has a clear walking approach');
+  const parkedRacers=racing.getState().carPositions;
+  key('Space');key('Space',false);tick(20);
+  assert.equal(racing.getState().running,true);assert.notDeepEqual(racing.getState().carPositions,parkedRacers,'Actual app RAF drives both toy cars');
+  key('Space',true,true);key('Space',false);assert.equal(racing.getState().running,true,'Holding Space does not repeatedly toggle the cars');
+  const beforeHidden=racing.getState().carPositions;setHidden(true);tick(20);assert.deepEqual(racing.getState().carPositions,beforeHidden,'Hidden page pauses toy animation');setHidden(false);
+  document.querySelector('#interact').fire('click');tick(3);
+  assert.equal(racing.getState().running,false,'The existing touch Interact button stops the toy cars');
+  const stoppedRacers=racing.getState().carPositions;tick(20);assert.deepEqual(racing.getState().carPositions,stoppedRacers);
+  document.querySelector('#interact').fire('click');assert.equal(racing.getState().running,true);
+  clickYear(1982);tick(2);assert.equal(racing.isAvailable(),false);assert.equal(racing.getState().running,false);
+  assert.notEqual(document.querySelector('#interact-label').textContent,racing.getPrompt(),'No unavailable racing prompt in 1982');
+  clickYear(1986);model.chooseView('walk',racingPoint);tick(2);assert.equal(racing.getState().running,false);assert.equal(document.querySelector('#interact-label').textContent,'Start toy cars');
+  const furnishingsSwitch=document.querySelector('#show-furnishings');furnishingsSwitch.onchange({target:{checked:false}});assert.equal(racing.isAvailable(),false);assert.equal(document.querySelector('#interact').disabled,true);furnishingsSwitch.onchange({target:{checked:true}});
+  reachablePrompts.push(racing.id);
   model.chooseView('walk',[-1.58,-12.15]);assert.equal(document.querySelector('#interact').disabled,true,'Cannot operate the TV through the rear window');
   const hammock=model.backyard.items.find(item=>item.id==='backyard-hammock');
   model.chooseView('walk',[hammock.x,hammock.z+1.10]);key('ArrowUp');tick(80);key('ArrowUp',false);
@@ -484,6 +509,7 @@ try{
     'new bicycle recovers an overlapping parked Jeep without moving other cars',
     'grass/road color exceptions, world-masked paving/cars, and grayscale neighboring trees',
     'TV on and computer off at startup',
+    'racing set reachable with Space and touch, real car movement, repeat protection, hidden-page pause and 1982 suppression',
     '29-photo slideshow on the TV screen only',
     'slideshow updates from the actual app RAF',
     'hidden-page pause and visible-page resume respect TV power',

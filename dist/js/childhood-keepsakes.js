@@ -41,6 +41,8 @@ export function buildChildhoodKeepsakes(THREE,site,plan,anchors={}){
     cat:kit.material('gray cat figure mottled coat',0x837e70,{roughness:.87}),
     catDark:kit.material('gray cat figure darker markings',0x5c5b52,{roughness:.90}),
     globe:kit.material('blue globe toy enamel',0x4e8fa8,{roughness:.32}),
+    toyCream:kit.material('photographed upright toy cream tan finish',0xd6bd94,{roughness:.68}),
+    toyKnob:kit.material('photographed upright toy red top knob',0xba4d35,{roughness:.42}),
   };
   function canvasMap(mat,draw){
     if(mat.map||typeof document==='undefined')return;
@@ -397,6 +399,28 @@ export function buildChildhoodKeepsakes(THREE,site,plan,anchors={}){
     fitSupportedItem(p,{facing:'west',surfaceY:.006,support:'bedroom carpet beyond bed foot',supportId:'child-photo-carpet',eastEdge:eastWall-.08});
   }
 
+  {
+    const p=item('child-cream-upright-toy','Cream upright toy with red top and yellow curved piece',6.28+bx,-2.55+bz,.25,.18,.33,.006,'IMG_9962.jpeg',
+      'The small object beside the bed has a cream/tan upright, a red rounded top and a yellow curved piece. Its hidden faces, dimensions and placement are estimated. No brand or operating mechanism is assigned.',
+      {eras:[1986],support:'bedroom carpet beside bed',supportId:'child-photo-carpet',identity:'unidentified photographed upright toy',eraBasis:'Visible with the later-childhood racing layout; assigned to 1986.'});
+    kit.box(p,'upright toy broad cream base',.205,.029,.145,0,.0145,0,m.toyCream);
+    kit.box(p,'upright toy thin dark base seam',.183,.003,.126,0,.030,0,m.wood);
+    kit.box(p,'upright toy tall cream post',.042,.250,.040,-.062,.155,-.019,m.toyCream);
+    blob(p,'upright toy photographed red top knob',-.062,.299,-.019,.024,.024,.024,m.toyKnob,18);
+    // Small face marks are visible but do not establish whether these are
+    // holes, fasteners or painted detail, so they remain shallow dark insets.
+    for(const y of [.088,.143,.207,.250])kit.box(p,'upright toy small dark face mark',.006,.009,.001,-.062,y,.0016,m.wood);
+    for(const x of [.011,.080])kit.box(p,'upright toy short cream arch side',.023,.111,.049,x,.087,.012,m.toyCream);
+    kit.box(p,'upright toy cream bridge over open recess',.093,.024,.049,.0455,.154,.012,m.toyCream);
+    kit.box(p,'upright toy small cream foreground block',.036,.038,.031,-.005,.049,.052,m.toyCream);
+    tube(p,'upright toy yellow curved piece',[
+      [.081,.113,.008],[.111,.147,.008],[.113,.185,.007],
+      [.094,.208,.004],[.068,.207,.003],[.060,.188,.004]
+    ],.007,m.yellow,24);
+    blob(p,'upright toy yellow curve rounded end',.060,.188,.004,.007,.007,.007,m.yellow,10);
+    fitSupportedItem(p,{facing:'west',surfaceY:.006,support:'bedroom carpet beside bed',supportId:'child-photo-carpet'});
+  }
+
   const result=kit.finish();
   // The shared kit records nominal dimensions before batching. Replace just the
   // resized/reoriented records with the matching visible geometry measurements.
@@ -409,6 +433,7 @@ export function buildChildhoodKeepsakes(THREE,site,plan,anchors={}){
     'Yellow drummer and blue soldier lamps, four plush toys, two boats, handled case, gray cat, pale owl, globe toy, books and radio follow the supplied photographs.',
     'Both soldier lamps are 82% of their previous size, scaled about their supported shelf bases.',
     'All four plush faces look west from the east side of the room. Tiger and rag doll sit on the mattress, yellow cloth animal on the quilt, and small brown companion on the carpet beyond the bed foot.',
+    'A small cream/tan upright toy with a red top and yellow curved piece rests on the carpet beside the bed in 1986. Its identity and hidden construction remain unspecified.',
     'Visible transformed vertex bounds determine the resized lamps and relocated plush footprints and heights. They add no separate walking collision volumes.',
     'In 1982 the later headboard keepsakes and mattress/quilt-supported toys are hidden. The yellow drummer lamp moves to a separate, supported west-shelf position; the blue lamp and floor-supported brown toy remain.',
     'Toy identities, exact dimensions, reverse sides and the blue lamp’s resting location remain inferred.',

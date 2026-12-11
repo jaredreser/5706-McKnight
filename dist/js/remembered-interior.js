@@ -241,8 +241,8 @@ export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,ti
   for(const x of [-.277,.277])kit.box(comicShelf,'low wooden comic shelf side',.036,.252,.38,x,.126,0,wood);
   comicStack({id:'child-comic-stack',name:'Comics topped by Off on a Comet',roomId:'child-closet',eras:[1986],x:4.14,z:-5.17,width:.23,depth:.325,height:.037,bottom:.28,yaw:0,
     notes:'Six thin comics in the child closet, topped by the full-bleed Classics Illustrated Off on a Comet cover. The exact owned printing is not established.'},6,comicArtwork.offOnAComet,cometCover);
-  comicStack({id:'child-table-comic',name:'The Time Machine on child’s desk table',roomId:'child',eras:[1986],x:5.18,z:-3.24,width:.23,depth:.325,height:.007,bottom:childTableHeight,yaw:.09,
-    notes:'The Time Machine painted Classics Illustrated cover on the existing low wooden table, with its original cover proportions and no white scan border.'},1,comicArtwork.timeMachine,timeCover);
+  comicStack({id:'child-table-comic',name:'The Time Machine on child’s desk table',roomId:'child',eras:[1986],x:5.19,z:-2.975,width:.23,depth:.325,height:.007,bottom:childTableHeight,yaw:Math.PI/2,
+    notes:'The Time Machine Classics Illustrated cover rests at the front edge of the low wooden table, clear of the toy racetrack, with its original cover proportions and no white scan border.'},1,comicArtwork.timeMachine,timeCover);
 
   // The photographed wardrobe is built in childhood-wardrobe.js.
 

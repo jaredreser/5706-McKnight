@@ -1,5 +1,5 @@
 /* TV-room furniture reconstructed from Jared's family photographs.
- * IMG_9947: dusty blue, fine vertical upholstery channels.
+ * IMG_9947: dusty blue, fine vertical upholstery channels and a plush panda.
  * IMG_9946: sofa cushions, skirt and printed fish pillow.
  * IMG_9944 / IMG_9960: striped wooden armchairs, rug and little honey-wood table.
  * Metre dimensions and incomplete views remain calibrated interpretations.
@@ -188,6 +188,32 @@ export function buildTVRoomFurniture(THREE,site,plan,assets={}){
   roundedBox(remote,'Remote charcoal top',.053,.005,.157,0,.026,0,dark,.005);
   for(let row=0;row<7;row++)for(let col=0;col<3;col++)roundedBox(remote,'Remote small raised key',.009,.003,.012,(col-1)*.015,.030,-.054+row*.018,remoteKeys,.0015);
 
+  // The panda is a separate, nonblocking furnishing on the existing seat.
+  // Its soft body, dark shoulder band, ears and eye patches are visible in
+  // IMG_9947; its hidden back and seated pose are restrained interpretations.
+  const plushWhite=kit.material('TV-room panda soft warm white plush',0xe9e7d7,{roughness:1,wood:false});
+  const plushBlack=kit.material('TV-room panda soft charcoal black plush',0x222622,{roughness:1,wood:false});
+  const panda=kit.item({id:'family-sofa-panda',name:'Photographed black and white plush panda on the blue sofa',roomId:'family',x:-1.04,z:-7.37,width:.34,depth:.29,height:.425,bottom:.497,yaw:Math.PI,category:'detail',symbol:'toy',collide:false,supportId:'family-sofa',supportTopAboveFloor:.505,
+    notes:'Black and white stuffed panda from IMG_9947, nestled on the opposite sofa cushion from the fish pillow. The reconstructed seated toy is approximately 42 cm tall; hidden shape and placement are inferred.'});
+  ellipsoid(panda,'Panda soft white pear-shaped body',0,.146,-.018,.102,.129,.081,plushWhite,16);
+  ellipsoid(panda,'Panda broad black plush shoulder band',0,.207,-.014,.113,.048,.084,plushBlack,16);
+  for(const side of [-1,1]){
+    const arm=ellipsoid(panda,'Panda dangling black stuffed arm',side*.111,.161,.037,.044,.096,.046,plushBlack,14);arm.rotation.z=side*.16;
+    ellipsoid(panda,'Panda seated black plush foot',side*.064,.039,.062,.057,.039,.065,plushBlack,14);
+  }
+  ellipsoid(panda,'Panda round white head',0,.302,-.020,.114,.102,.090,plushWhite,18);
+  for(const side of [-1,1]){
+    ellipsoid(panda,'Panda rounded black ear',side*.084,.377,-.028,.041,.041,.023,plushBlack,14);
+    const patch=ellipsoid(panda,'Panda black oval eye patch',side*.051,.316,.056,.028,.038,.016,plushBlack,14);patch.rotation.z=side*-.25;
+    ellipsoid(panda,'Panda small dark button eye',side*.048,.320,.071,.008,.008,.005,dark,10);
+    ellipsoid(panda,'Panda tiny button-eye glint',side*.048-.002,.323,.075,.0018,.0018,.001,plushWhite,7);
+  }
+  ellipsoid(panda,'Panda soft white muzzle',0,.277,.065,.058,.033,.036,plushWhite,14);
+  ellipsoid(panda,'Panda black stitched nose',0,.292,.101,.017,.011,.008,dark,12);
+  rail(panda,'Panda short stitched mouth',[[0,.287,.107],[0,.274,.102],[-.009,.268,.098]],.0015,plushBlack,{segments:10,radial:5});
+  rail(panda,'Panda second stitched smile',[[0,.274,.102],[.008,.269,.098],[.014,.271,.093]],.0015,plushBlack,{segments:8,radial:5});
+  ellipsoid(panda,'Panda small white rear tail',0,.087,-.098,.028,.029,.027,plushWhite,12);
+
   function stripedChair(def,{bluePillow=false}={}){
     const p=kit.item({roomId:'family',width:.74,depth:.80,height:1.19,symbol:'chair',...def});
     // Cabriole-like front legs and gently swept rear supports are visible wood.
@@ -238,17 +264,51 @@ export function buildTVRoomFurniture(THREE,site,plan,assets={}){
   for(const x of [-.298,.298])roundedBox(table,'Small table end apron',.023,.094,.438,x,.425,0,honeyEdge,.004);
 
   const glass=kit.material('TV-room clear glass snack bowl',0xdfe9e7,{roughness:.10,metalness:0,transparent:true,opacity:.27,depthWrite:false,side:THREE.DoubleSide,wood:false});
-  const bowl=kit.item({id:'family-table-glass-bowl',name:'Clear glass bowl on the small table',roomId:'family',x:tableX-.10,z:tableZ-.035,width:.225,depth:.225,height:.145,bottom:tableHeight,category:'detail',symbol:'bowl',collide:false,
-    notes:'Small clear snack bowl seen in IMG_9960. Contents are a sparse, understated interpretation.'});
+  const bowl=kit.item({id:'family-table-glass-bowl',name:'Clear glass bowl filled with popcorn on the small table',roomId:'family',x:tableX-.10,z:tableZ-.035,width:.225,depth:.225,height:.165,bottom:tableHeight,category:'detail',symbol:'bowl',collide:false,supportId:'family-end-table',supportTopAboveFloor:tableHeight,
+    notes:'Clear glass popcorn bowl from IMG_9960. The original bowl footprint is retained, with a full mound of small irregular warm-white popcorn pieces inside the lip.'});
   const profile=[[.039,0],[.055,.006],[.069,.028],[.087,.067],[.105,.119],[.109,.138],[.106,.142],[.103,.138],[.101,.119],[.083,.068],[.065,.031],[.050,.012],[.039,.008]].map(p=>new THREE.Vector2(...p));
   const bowlMesh=kit.mesh(bowl,'Thin clear glass bowl shell',new THREE.LatheGeometry(profile,32),glass);bowlMesh.castShadow=false;
   const rim=kit.mesh(bowl,'Rounded clear glass bowl lip',new THREE.TorusGeometry(.106,.0024,6,36),glass,0,.140,0);rim.rotation.x=Math.PI/2;rim.castShadow=false;
-  const snack=kit.material('TV-room small ivory snack pieces',0xe5dab9,{roughness:.94,wood:false});
-  for(let i=0;i<10;i++){const a=i*2.4,r=.025+.004*(i%4);ellipsoid(bowl,'Few small snack pieces',Math.cos(a)*r,.026+(i%3)*.009,Math.sin(a)*r,.009,.008,.010,snack,8);}
+  const snack=kit.material('TV-room warm white popcorn pieces',0xf0e5c7,{roughness:1,wood:false});
+  const toasted=kit.material('TV-room popcorn toasted kernel and tiny toy faces',0xc5965d,{roughness:.90,wood:false});
+  const fillProfile=[[0,.011],[.049,.014],[.063,.033],[.078,.066],[.093,.106],[.092,.123],[.066,.139],[.027,.145],[0,.144]].map(p=>new THREE.Vector2(...p));
+  kit.mesh(bowl,'Popcorn packed body within clear glass shell',new THREE.LatheGeometry(fillProfile,24),snack);
+  function popcornKernel(x,y,z,index){
+    const seed=2.399963*index,scale=.87+(index%5)*.055;
+    for(let lobe=0;lobe<3;lobe++){
+      const a=seed+lobe*Math.PI*2/3,dx=Math.cos(a)*.0043,dz=Math.sin(a)*.0043;
+      const kernel=kit.mesh(bowl,'Small irregular popped corn lobe',new THREE.SphereGeometry(1,7,5),snack,x+dx,y+(lobe===1?.0022:-.001),z+dz);
+      kernel.scale.set(.0061*scale,.0065*scale,.0057*scale);kernel.rotation.y=a;
+    }
+    if(index%5===0)ellipsoid(bowl,'Tiny golden popcorn kernel center',x,y+.0048,z,.0017,.0020,.0018,toasted,7);
+  }
+  // A shallow spiral covers the mound, while two rings make recognizable
+  // kernels visible through the glass instead of a featureless solid fill.
+  for(let i=0;i<32;i++){
+    const a=i*2.399963,r=.092*Math.sqrt((i+.5)/32),y=.142-.018*(r/.092)**2;
+    popcornKernel(Math.cos(a)*r,y,Math.sin(a)*r,i);
+  }
+  for(let row=0;row<2;row++)for(let i=0;i<16;i++){
+    const a=i*Math.PI/8+row*.18,r=row?.084:.071,y=row?.099:.063;
+    popcornKernel(Math.cos(a)*r,y+(i%3)*.003,Math.sin(a)*r,32+row*16+i);
+  }
+  const toyRed=kit.material('TV-room miniature muted red paint',0x9b463b,{roughness:.56,wood:false});
+  const toyBlue=kit.material('TV-room miniature dark blue paint',0x2c4354,{roughness:.56,wood:false});
+  const whiteGlaze=kit.material('TV-room small white glazed decorated bowl',0xeee9dc,{roughness:.28,wood:false});
+  const whiteBowl=kit.item({id:'family-table-white-bowl',name:'Small white bowl with colored decoration',roomId:'family',x:tableX+.13,z:tableZ-.145,width:.167,depth:.167,height:.080,bottom:tableHeight,category:'detail',symbol:'bowl',collide:false,supportId:'family-end-table',supportTopAboveFloor:tableHeight,
+    notes:'The second white bowl and its small colored decoration are visible in IMG_9960. The exact motif and unseen interior are interpreted without assigning a brand.'});
+  const whiteProfile=[[.029,0],[.035,.006],[.045,.020],[.063,.048],[.079,.071],[.081,.076],[.077,.079],[.074,.074],[.059,.049],[.041,.024],[.030,.009],[0,.009],[0,.003],[.029,0]].map(p=>new THREE.Vector2(...p));
+  kit.mesh(whiteBowl,'Small white bowl open glazed shell',new THREE.LatheGeometry(whiteProfile,28),whiteGlaze);
+  const decoratedRim=kit.mesh(whiteBowl,'White bowl fine muted red line below rim',new THREE.TorusGeometry(.0749,.0012,5,36),toyRed,0,.066,0);decoratedRim.rotation.x=Math.PI/2;
+  for(const angle of [.20,2.30,4.40]){
+    const x=Math.sin(angle),z=Math.cos(angle);
+    ellipsoid(whiteBowl,'Small blue painted bowl accent',x*.0666,.052,z*.0666,.0033,.0048,.0033,toyBlue,7);
+    for(const side of [-1,1])ellipsoid(whiteBowl,'Small red painted bowl accent',Math.sin(angle+side*.10)*.0666,.053,Math.cos(angle+side*.10)*.0666,.0023,.0030,.0023,toyRed,7);
+  }
   const toyBrown=kit.material('TV-room miniature brown toy horse',0x6d4230,{roughness:.58,wood:false});
   const toyIvory=kit.material('TV-room miniature ivory toy horse',0xc9c5b0,{roughness:.62,wood:false});
   function tinyHorse(id,x,z,mat,yaw){
-    const p=kit.item({id,name:'Tiny toy horse on the small table',roomId:'family',x,z,width:.108,depth:.052,height:.075,bottom:tableHeight,yaw,category:'detail',symbol:'toy',collide:false,
+    const p=kit.item({id,name:'Tiny toy horse on the small table',roomId:'family',x,z,width:.108,depth:.052,height:.075,bottom:tableHeight,yaw,category:'detail',symbol:'toy',collide:false,supportId:'family-end-table',supportTopAboveFloor:tableHeight,
       notes:'Small original toy-horse form, inspired by the handful of miniatures on the photographed table.'});
     ellipsoid(p,'Toy horse small body',0,.043,0,.030,.014,.012,mat);
     for(const xx of [-.020,.020])for(const zz of [-.007,.007])rod(p,'Toy horse little leg',[xx,.005,zz],[xx*.85,.041,zz],.003,.004,mat,6);
@@ -258,7 +318,26 @@ export function buildTVRoomFurniture(THREE,site,plan,assets={}){
     rail(p,'Toy horse tail',[[.026,.048,0],[.040,.041,0],[.047,.029,0]],.0022,mat,{segments:10,radial:5});
   }
   tinyHorse('family-table-toy-horse-brown',tableX+.19,tableZ+.13,toyBrown,.10);
-  tinyHorse('family-table-toy-horse-ivory',tableX+.20,tableZ-.11,toyIvory,-.45);
+  tinyHorse('family-table-toy-horse-ivory',tableX+.25,tableZ-.015,toyIvory,-.45);
+  tinyHorse('family-table-toy-horse-black',tableX-.10,tableZ+.170,plushBlack,.18);
+  function tinyFigure(id,x,z,coat,yaw){
+    const figure=kit.item({id,name:'Tiny painted figure on the photographed table',roomId:'family',x,z,width:.039,depth:.034,height:.078,bottom:tableHeight,yaw,category:'detail',symbol:'toy',collide:false,supportId:'family-end-table',supportTopAboveFloor:tableHeight,
+      notes:'Small painted figure interpreted from the miniatures in IMG_9960. Exact characters and manufacturers are not legible in the photograph.'});
+    kit.cylinder(figure,'Toy figure small oval display base',.016,.017,.003,0,.0015,0,toyIvory,10).scale.z=.75;
+    for(const side of [-1,1]){
+      rod(figure,'Toy figure short dark leg',[side*.005,.005,0],[side*.005,.027,0],.0035,.0035,dark,6);
+      ellipsoid(figure,'Toy figure little shoe',side*.006,.007,.003,.005,.004,.008,dark,7);
+      rod(figure,'Toy figure little painted arm',[side*.008,.043,0],[side*.014,.029,.001],.0038,.0032,coat,6);
+      ellipsoid(figure,'Toy figure small hand',side*.014,.028,.001,.0034,.0036,.0035,toasted,7);
+    }
+    kit.cylinder(figure,'Toy figure painted jacket',.009,.010,.022,0,.036,0,coat,8);
+    ellipsoid(figure,'Toy figure small head',0,.055,0,.009,.010,.008,toasted,8);
+    kit.cylinder(figure,'Toy figure dark hat brim',.012,.012,.002,0,.064,0,dark,10);
+    kit.cylinder(figure,'Toy figure painted hat',.008,.009,.010,0,.070,0,coat,8);
+  }
+  tinyFigure('family-table-toy-figure-red',tableX+.265,tableZ+.205,toyRed,-.32);
+  tinyFigure('family-table-toy-figure-blue',tableX+.035,tableZ+.145,toyBlue,.40);
+  tinyFigure('family-table-toy-figure-ivory',tableX+.025,tableZ-.215,toyIvory,.10);
 
   const rugMap=canvasMap(THREE,'TV-room interpreted blue-gray ivory geometric rug',1024,1024,(ctx,w,h)=>{
     ctx.fillStyle='#aaa99a';ctx.fillRect(0,0,w,h);
@@ -279,9 +358,12 @@ export function buildTVRoomFurniture(THREE,site,plan,assets={}){
   const top=kit.mesh(rug,'Woven geometric rug top',new THREE.PlaneGeometry(3.008,3.128),rugMat,0,.0068,0);top.rotation.x=-Math.PI/2;top.castShadow=false;
 
   const result=kit.finish();result.group.userData.note='TV-room seating and table from family photographs; estimated dimensions and documented source crops.';
+  result.group.userData.photoDetails={sourcePhotos:['IMG_9947.jpeg','IMG_9960.jpeg'],eras:[1982,1986],pandaId:'family-sofa-panda',tableSupportId:'family-end-table',tableTopAboveFloor:tableHeight,
+    tableDetailIds:['family-table-glass-bowl','family-table-white-bowl','family-table-toy-horse-brown','family-table-toy-horse-ivory','family-table-toy-horse-black','family-table-toy-figure-red','family-table-toy-figure-blue','family-table-toy-figure-ivory'],collisions:'All photographed tabletop and sofa details are nonblocking, supported by the existing table and sofa colliders.'};
   return {...result,notes:[
     'Blue sofa fabric, piped cushions and floor skirt follow IMG_9946.jpeg and IMG_9947.jpeg. The fish-pillow front is a cropped texture supplied by the asset loader.',
     'The striped high-back wood-framed chairs and plain blue cushion follow IMG_9944.jpeg and IMG_9960.jpeg. The right chair is moved north of the hall doorway to preserve circulation.',
     'The little honey-wood table is estimated at 0.70×0.55×0.51 m. The geometric rug and tiny table details are restrained interpretations of partially visible objects.',
+    'IMG_9947 supplies the sofa’s black-and-white plush panda. IMG_9960 supplies a fuller clear popcorn bowl, second decorated white bowl, and a cluster of small painted figures and horses; their exact identities and placements are inferred. Both eras retain these general household objects.',
   ]};
 }

@@ -19,6 +19,10 @@ export function buildBathrooms(THREE,site,plan){
   const mirror=kit.material('bathroom mirror silver',0xb2c8ca,{metalness:.96,roughness:.09});
   const glass=kit.material('clear shower glass',0xc3dbd5,{roughness:.12,transparent:true,opacity:.20,depthWrite:false,side:THREE.DoubleSide});
   const lamp=kit.material('bathroom opal lamp globes',0xfff2d1,{roughness:.42,emissive:0xffe1a1,emissiveIntensity:.18});
+  const orangePlastic=kit.material('photographed orange bath cup plastic',0xcf641f,{roughness:.39});
+  const orangeInside=kit.material('orange bath cup shaded inside',0xb85518,{roughness:.46,side:THREE.DoubleSide});
+  const turquoisePlastic=kit.material('photographed pale turquoise pouring container',0x8ab9b8,{roughness:.38});
+  const turquoiseInside=kit.material('turquoise bath container inside',0x72a5a6,{roughness:.44,side:THREE.DoubleSide});
 
   function tileMaterial(name,color,grout){
     const mat=kit.material(name,color,{roughness:.67});
@@ -191,6 +195,32 @@ export function buildBathrooms(THREE,site,plan){
     for(let i=0;i<6;i++){const ring=kit.mesh(o,'curtain ring',new THREE.TorusGeometry(.026,.003,6,16),chrome,-.79+i*.047,2.077,.354);ring.rotation.y=Math.PI/2;}
   }
 
+  function bathPlayCups(){
+    // Both photographed cups rest on the long back rim, close to the central
+    // soap holder. Their small bases fit within the real flat porcelain ring.
+    const cup=kit.item({id:'hall-bath-orange-cup',name:'Orange plastic bath cup',roomId:'hall-bath',x:2.58,z:-13.78,width:.098,depth:.098,height:.124,bottom:.51,category:'detail',symbol:'cup',collide:false,supportId:'hall-bathtub',photoReference:'IMG_9954.jpeg',
+      notes:'Small open orange beaker from the bath photograph. The resting position on the back tub rim and estimated 12 cm height are inferred; no unseen handle is added.'});
+    const outerBase=ellipse(.064,.064,40),outerTop=ellipse(.092,.092,40),innerBase=ellipse(.054,.054,40),innerTop=ellipse(.084,.084,40);
+    kit.mesh(cup,'orange cup tapered outside wall',loft([{points:outerBase,y:0},{points:outerBase,y:.008},{points:outerTop,y:.120}]),orangePlastic);
+    kit.mesh(cup,'orange cup hollow inside wall',loft([{points:innerBase,y:.005},{points:innerTop,y:.120}],true),orangeInside);
+    kit.mesh(cup,'orange cup interior bottom',cap(innerBase,.005),orangeInside);
+    kit.mesh(cup,'orange cup flat underside',cap(outerBase,0),orangePlastic);
+    const lip=kit.mesh(cup,'orange cup rounded drinking rim',new THREE.TorusGeometry(.044,.003,7,40),orangePlastic,0,.120,0);lip.rotation.x=Math.PI/2;
+
+    const pour=kit.item({id:'hall-bath-turquoise-container',name:'Pale turquoise bath pouring container',roomId:'hall-bath',x:3.12,z:-13.777,width:.182,depth:.146,height:.186,bottom:.51,yaw:0,category:'detail',symbol:'cup',collide:false,supportId:'hall-bathtub',photoReference:'IMG_9954.jpeg',
+      notes:'The photograph shows a broad, nearly square mouth and tapered pale turquoise sides. The open vessel follows those visible features; it has no guessed handle, label or decorative motif. Position on the back tub rim is inferred.'});
+    const base=roundedOutline(.116,.082,.013,6),mouth=roundedOutline(.176,.140,.020,6),insideBase=roundedOutline(.105,.071,.009,6),insideMouth=roundedOutline(.167,.131,.016,6);
+    kit.mesh(pour,'turquoise container tapered outside walls',loft([{points:base,y:0},{points:base,y:.009},{points:mouth,y:.182}]),turquoisePlastic);
+    kit.mesh(pour,'turquoise container hollow inner walls',loft([{points:insideBase,y:.005},{points:insideMouth,y:.182}],true),turquoiseInside);
+    kit.mesh(pour,'turquoise container flat interior bottom',cap(insideBase,.005),turquoiseInside);
+    kit.mesh(pour,'turquoise container flat underside',cap(base,0),turquoisePlastic);
+    kit.mesh(pour,'turquoise container broad open lip',flatRing(mouth,insideMouth,.182),turquoisePlastic);
+    const rimPath=mouth.map(([x,z])=>[x,.182,z]);rimPath.push(rimPath[0]);
+    tube(pour,'turquoise container softly rounded square rim',rimPath,.0022,turquoisePlastic);
+    const bottomEdge=base.map(([x,z])=>[x,.006,z]);bottomEdge.push(bottomEdge[0]);
+    tube(pour,'turquoise container molded base seam',bottomEdge,.0013,turquoisePlastic);
+  }
+
   function vanity({id,roomId,x,z,width,yaw}){
     const depth=.54,o=kit.item({id,name:roomId==='hall-bath'?'Hall bathroom sink and vanity':'Master bathroom sink and vanity',roomId,x,z,width,depth,height:2.09,yaw,category:'bathroom',symbol:'sink',notes:'Wood vanity, recessed ivory basin, mirror and globe lights are provisional finishes.'});
     const bodyW=width-.04,bodyD=depth-.08;
@@ -284,6 +314,7 @@ export function buildBathrooms(THREE,site,plan){
   bathFloor('hall-bath',2.89265,-12.60,1.875,2.56);
   bathFloor('ensuite',6.35298,-11.225,2.666,2.01);
   bathtub();
+  bathPlayCups();
   toilet({id:'hall-toilet',roomId:'hall-bath',x:2.31,z:-12.60,yaw:Math.PI/2});
   vanity({id:'hall-vanity',roomId:'hall-bath',x:2.22,z:-11.84,width:.85,yaw:Math.PI/2});
   vanity({id:'master-vanity',roomId:'ensuite',x:5.62,z:-11.96,width:1.08,yaw:0});
@@ -292,6 +323,7 @@ export function buildBathrooms(THREE,site,plan){
   const result=kit.finish();
   result.notes=[
     'IMG_9954 establishes the hall tub’s white square glazed tiles and projecting ceramic soap holder centered along the long wall. The estimated tile module is 108 mm; the holder center is 1.12 m above the bathroom floor.',
+    'The orange beaker and pale turquoise pouring container from IMG_9954 are hollow plastic geometry resting on the back tub rim near the soap holder. Both remain in the two remembered years, add no collision, and contain no guessed handles or brands.',
     'Other fixture positions and finishes retain the practical first interpretation from the sketch; no family photo is used as a bathroom texture.',
     'Hall bath: tub/shower on north wall, toilet and sink on west wall. Master bath: north-west vanity, south-west toilet, south-east shower.',
     'Doors, partitions, exterior windows and the measured building footprint are unchanged.'

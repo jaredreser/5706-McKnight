@@ -427,9 +427,11 @@ check('furniture comparison hides both its meshes and its walking obstacles',()=
 });
 
 check('TV starts on, computer starts off, and both power interactions survive geometry batching',()=>{
-  assert.equal(furnishings.interactives.length,2);
+  assert.equal(furnishings.interactives.length,3);
   const expectedStartup=new Map([['family-tv-power',true],['office-computer-power',false]]);
-  for(const target of furnishings.interactives){
+  const powerTargets=furnishings.interactives.filter(target=>expectedStartup.has(target.id));
+  assert.equal(powerTargets.length,2);
+  for(const target of powerTargets){
     assert.ok(expectedStartup.has(target.id));
     const initiallyOn=expectedStartup.get(target.id);
     assert.equal(target.getState().on,initiallyOn);

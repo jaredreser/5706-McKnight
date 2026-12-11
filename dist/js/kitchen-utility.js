@@ -242,6 +242,59 @@ export function buildKitchenUtility(THREE,site,plan){
   B(buffet,'buffet back upstand',1.49,.055,.025,0,.920,-.255,edge);
   const snackDetails=addKitchenSnacks(THREE,kit,{x:buffet.position.x,z:buffet.position.z,top:.900,rimMaterial:navyTiles[0]});
 
+  // IMG_9960 shows a pair of tall dark wooden stools and several rounded
+  // brown counter objects. The approved plan has no bar across its family
+  // room opening, so the stools tuck beside the existing buffet instead.
+  // No counter, appliance, doorway or snack package is moved for this detail.
+  const stoolWood=kit.material('Photographed dark brown wooden counter stools',0x4c3525,{roughness:.47});
+  function stoolRod(parent,name,a,b,r0=.016,r1=.016){
+    const p0=new THREE.Vector3(...a),p1=new THREE.Vector3(...b),delta=p1.clone().sub(p0);
+    const object=C(parent,name,r1,r0,delta.length(),...p0.add(p1).multiplyScalar(.5).toArray(),stoolWood,10);
+    object.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());return object;
+  }
+  const counterStoolIds=['kitchen-counter-stool-west','kitchen-counter-stool-east'];
+  for(const [index,x] of [-7.04,-6.47].entries()){
+    const stool=kit.item({id:counterStoolIds[index],name:index?'East dark wooden kitchen counter stool':'West dark wooden kitchen counter stool',roomId:'kitchen',x,z:-11.66,width:.43,depth:.39,height:1.035,yaw:Math.PI,category:'furniture',symbol:'chair',collide:true,
+      notes:'Pair of tall dark wooden stools visible at the counter in IMG_9960. Seat height is 0.665 m for the existing 0.900 m buffet. Their placement along this buffet is inferred so the remembered kitchen-family passage stays open.'});
+    enamelBody(stool,'Dark wooden counter stool rounded square seat',.366,.034,.340,0,.641,0,stoolWood);
+    for(const sideX of [-1,1])for(const sideZ of [-1,1]){
+      const foot=[sideX*.186,.003,sideZ*.166],top=[sideX*.147,.618,sideZ*.126];
+      stoolRod(stool,'Counter stool slightly splayed dark wooden leg',foot,top,.016,.020);
+      C(stool,'Counter stool foot in contact with floor',.016,.016,.004,sideX*.186,.002,sideZ*.166,stoolWood,10);
+      // Modest collars suggest the turned wood visible in the photograph.
+      C(stool,'Counter stool turned leg collar',.021,.021,.025,sideX*.157,.475,sideZ*.136,stoolWood,12);
+    }
+    for(const side of [-1,1]){
+      stoolRod(stool,'Counter stool low side foot stretcher',[side*.170,.245,-.148],[side*.170,.245,.148],.014,.014);
+      stoolRod(stool,'Counter stool front and rear foot stretcher',[-.170,.290,side*.148],[.170,.290,side*.148],.014,.014);
+      stoolRod(stool,'Counter stool tall back upright',[side*.158,.610,-.140],[side*.169,1.010,-.167],.019,.018);
+    }
+    B(stool,'Counter stool dark seat apron',.320,.074,.022,0,.580,.140,stoolWood);
+    for(const y of [.824,.981])enamelBody(stool,'Counter stool broad wooden back rail',.334,.044,.032,0,y,-.162,stoolWood);
+  }
+  const potteryBrown=kit.material('Photographed rounded brown kitchen pottery',0x795d45,{roughness:.40,wood:false});
+  const potteryDark=kit.material('Photographed dark brown glazed pottery lids',0x382e24,{roughness:.29,wood:false});
+  function potteryItem(def){return kit.item({roomId:'kitchen',bottom:.900,category:'detail',symbol:'bowl',collide:false,supportId:'kitchen-buffet',supportTopAboveFloor:.900,sourcePhoto:'IMG_9960.jpeg',...def});}
+  function potteryShell(parent,name,profile,mat){return M(parent,name,new THREE.LatheGeometry(profile.map(p=>new THREE.Vector2(...p)),28),mat);}
+  const crock=potteryItem({id:'kitchen-counter-brown-crock',name:'Rounded brown pottery crock on the kitchen counter',x:-6.80,z:-12.305,width:.214,depth:.214,height:.257,
+    notes:'Rounded brown pottery silhouette partly visible on the counter in IMG_9960. Its size, rim, unseen reverse and buffet placement are estimates; no maker or contents are assumed.'});
+  potteryShell(crock,'Brown pottery broad rounded body',[[0,0],[.061,0],[.070,.008],[.092,.042],[.104,.102],[.102,.160],[.086,.209],[.071,.230],[.074,.243],[.078,.247],[.076,.253],[.068,.253],[.065,.242],[.067,.232],[.079,.209],[.094,.158],[.096,.104],[.084,.046],[.062,.012],[0,.012]],potteryBrown);
+  const crockLip=M(crock,'Brown pottery softly rolled rim',new THREE.TorusGeometry(.072,.005,6,32),potteryBrown,0,.251,0);crockLip.rotation.x=Math.PI/2;
+  C(crock,'Brown crock shaded inner base',.061,.061,.003,0,.014,0,potteryDark,24);
+
+  const smallJar=potteryItem({id:'kitchen-counter-small-lidded-jar',name:'Small rounded brown jar with a dark lid',x:-6.33,z:-12.325,width:.148,depth:.148,height:.215,
+    notes:'The small rounded brown counter object and dark top in IMG_9960 guide this plain glazed vessel. Exact lid profile, dimensions and placement are inferred.'});
+  potteryShell(smallJar,'Small brown jar rounded body',[[0,0],[.045,0],[.052,.009],[.070,.039],[.073,.100],[.062,.158],[.046,.176],[.044,.181],[0,.181]],potteryBrown);
+  potteryShell(smallJar,'Small jar dark domed lid',[[0,.178],[.048,.178],[.052,.182],[.050,.188],[.036,.195],[0,.199]],potteryDark);
+  M(smallJar,'Small dark pottery lid knob',new THREE.SphereGeometry(.011,12,8),potteryDark,0,.203,0);
+
+  const liddedDish=potteryItem({id:'kitchen-counter-dark-lidded-dish',name:'Low dark lidded dish on the kitchen counter',x:-7.05,z:-12.040,width:.190,depth:.190,height:.078,
+    notes:'A low dark lid-like counter object appears between the rounded vessels in IMG_9960. This small covered dish is an estimated interpretation, with no assumed brand or function.'});
+  potteryShell(liddedDish,'Low dark rounded covered dish',[[0,0],[.058,0],[.068,.005],[.084,.018],[.090,.033],[.093,.039],[0,.039]],potteryDark);
+  potteryShell(liddedDish,'Low dish shallow domed lid',[[0,.039],[.092,.039],[.094,.042],[.087,.047],[.060,.056],[.020,.062],[0,.062]],potteryDark);
+  C(liddedDish,'Dark dish small lid handle stem',.007,.009,.010,0,.065,0,potteryDark,10);
+  const lidKnob=M(liddedDish,'Dark dish oval lid knob',new THREE.SphereGeometry(1,12,8),potteryDark,0,.072,0);lidKnob.scale.set(.015,.006,.011);
+
   // UTILITY: a clear strip is retained along the south side between both
   // doorways. The north-wall laundry arrangement adapts the sketch to the
   // shallow room and to Jared's confirmed west exterior entrance.
@@ -304,10 +357,15 @@ export function buildKitchenUtility(THREE,site,plan){
   const result=kit.finish();
   result.group.userData.counterFinish={sourcePhoto:'IMG_9960.jpeg',type:'Deep navy glazed square ceramic with warm ivory grout',tilePitchMetres:.10,groutWidthMetres:.0024,appliedTo:'Existing kitchen countertop tops and exposed edges, including the strips around the unchanged sink aperture',extent:'Photo confirms the pass-through/counter edge; extension to unseen existing counters is inferred',floorChanged:false,layoutChanged:false};
   result.group.userData.snacks=snackDetails;
+  result.group.userData.photoCounterDetails={sourcePhoto:'IMG_9960.jpeg',eras:[1982,1986],stoolIds:counterStoolIds,stoolSeatAboveFloor:.665,counterTopAboveFloor:.900,supportId:'kitchen-buffet',
+    potteryIds:['kitchen-counter-brown-crock','kitchen-counter-small-lidded-jar','kitchen-counter-dark-lidded-dish'],
+    placement:'Two stools along the south edge of the existing north buffet and pottery in unused counter space. Placement is inferred; the approved floor plan and wide kitchen-family opening are retained.',
+    collisions:'Stools have their own compact floor colliders. Pottery is nonblocking on the already-solid buffet.'};
   return {...result,notes:[
     'IMG_9960 shows dark navy glazed square tiles with pale joints along the kitchen counter/pass-through edge. The modeled 100 mm tile pitch and 2.4 mm ivory joints are estimates.',
     'The tile finish replaces existing kitchen countertop tops and cut-tile fascias. The metal sink rim, two recessed basins, appliances, cabinet footprints and all circulation openings remain unchanged.',
     'Applying the same tile to the preparation counter, dishwasher top, cookie-jar counter and buffet is an inferred continuation of the photographed finish. No floor retiling or new bar across the kitchen-family passage is added.',
-    'Goldfish Cheddar, a generic circus-style animal-cracker carton, and Nilla Wafers sit on the buffet with a small plate of individually modeled crackers in both years. Package sizes and placement are inferred. The original Goldfish artwork follows the cream/red/black bag in IMG_9955.jpeg; other package graphics are authored period-inspired interpretations.'
+    'Goldfish Cheddar, a generic circus-style animal-cracker carton, and Nilla Wafers sit on the buffet with a small plate of individually modeled crackers in both years. Package sizes and placement are inferred. The original Goldfish artwork follows the cream/red/black bag in IMG_9955.jpeg; other package graphics are authored period-inspired interpretations.',
+    'IMG_9960 supplies two tall dark wooden stools and partially visible brown pottery/dark lidded counter objects. The stools use a 0.665 m seat height for the existing 0.900 m buffet; this counter placement is inferred to preserve the approved kitchen-family passage. All remain in both eras, and the snack packages are unchanged.'
   ]};
 }

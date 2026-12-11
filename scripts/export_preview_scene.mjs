@@ -119,7 +119,7 @@ const payload={
   year,propertyColor:propertyColor?.getState()||null,neighborhood:neighborhood.metadata,
   calibration,site,floorPlan,furnishings:furnishings.items,backyard:backyard.items,photoProps:photoProps.items,televisionSlideshow:tvSlideshow.getState(),garage:house.garage?.items||[],materials:[],meshes:[],lines:[],sourceHashes:{},
 };
-for(const name of ['site.js','house.js','garage-contents.js','grounds.js','neighborhood.js','property-color.js','era-controls.js','materials.js','floorplan.js','interior.js','vehicles.js','period-cars.js','vehicle-kit.js','mustang-ii.js','mustang-emblem.js','volvo-240.js','army-jeep.js','furnishings.js','furnishing-kit.js','bathroom-fixtures.js','kitchen-utility.js','kitchen-snacks.js','tables-storage.js','remembered-interior.js','backyard-memories.js','photo-props.js','mothers-bicycle.js','childhood-bedroom.js','childhood-crib.js','childhood-keepsakes.js','childhood-wardrobe.js','bedroom-photo-assets.js','tv-room-photo-assets.js','tv-room-furniture.js','tv-room-shell.js','tv-photo-slideshow.js','tv-photo-catalog.js']) {
+for(const name of (await fs.readdir(path.join(root,'dist/js'))).filter(name=>name.endsWith('.js')).sort()) {
   const data=await fs.readFile(path.join(root,'dist/js',name));payload.sourceHashes[name]=createHash('sha256').update(data).digest('hex');
 }
 payload.assetHashes={'assets/bedroom/airplane-needlepoint.webp':createHash('sha256').update(await fs.readFile(fileURLToPath(airplaneArtwork.url))).digest('hex')};
