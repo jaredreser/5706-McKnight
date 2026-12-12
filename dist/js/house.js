@@ -4,6 +4,7 @@
  */
 import {buildGarageContents} from './garage-contents.js';
 import {buildGarageDoors} from './garage-doors.js';
+import {buildEastSideCondenser} from './east-side-condenser.js';
 import {buildFrontEntry} from './front-entry.js';
 
 export function buildHouse(THREE, site, mats) {
@@ -253,7 +254,7 @@ export function buildHouse(THREE, site, mats) {
       for(let column=1;column<columns;column++)box(name+' full-height center divider',-innerWidth/2+paneWidth*column,height/2,.090,bar,height-.035,.042,frameMat,frame);
       for(let row=1;row<rows;row++)box(name+' full-width horizontal divider',0,.030+paneHeight*row,.090,width-.035,bar,.042,frameMat,frame);
       windowDetails.push({name,x,bottom,z,width,height,rotation,columns,rows,paneCount:columns*rows,
-        construction:'Simple full-height rectangular grid',reference:'IMG_0031/0033; Jared explicitly confirmed six panes in the right front window.'});
+        construction:'Simple full-height rectangular grid',reference:style.reference||'IMG_0031/0033; Jared explicitly confirmed six panes in the right front window.'});
       return frame;
     }
     let cursor=-width/2;
@@ -485,7 +486,9 @@ export function buildHouse(THREE, site, mats) {
     ...frontWindows.map(window=>windowOpening(window.x,window.width,window.bottom,window.height)),
     doorOpening(doorX,dw,dh)
   ],base,wallTop);
-  exteriorWall('east exterior wall',[right,front],[right,east?east.z0:rear],[],base,wallTop);
+  const eastWindows=h.exteriorOpenings.eastWindows;
+  exteriorWall('east exterior wall',[right,front],[right,east?east.z0:rear],
+    eastWindows.map(w=>windowOpening(w.z,w.width,porchY+w.sillAboveFloor,w.height)),base,wallTop);
   if(east){
     exteriorWall('east wing rear wall',[right,east.z0],[east.x0,east.z0],
       masterRearWindows.centers.map(x=>windowOpening(x,masterRearWindows.width,
@@ -642,6 +645,19 @@ export function buildHouse(THREE, site, mats) {
     box('porch lantern glass',lampX,lampY,front+0.14,0.13,0.21,0.11,m.glass);
     for(const yy of [lampY-0.13,lampY+0.13]) box('porch lantern cap',lampX,yy,front+0.14,0.18,0.035,0.16,warmMetal);
   }
+
+  const sideGlass = rearWindowGlass.clone();
+  sideGlass.name = 'East wall screened glazing';
+  sideGlass.color.setHex(0x4a5654);
+  sideGlass.opacity = 0.60;
+  for (const side of eastWindows) {
+    windowUnit('east '+side.room+' window',right+.016,porchY+side.sillAboveFloor,side.z,
+      side.width,side.height,Math.PI/2,1,1,{...rearWindowStyle,glass:sideGlass,
+        grid:{columns:side.panels,rows:1},reference:'IMG_0074/0075/0078: screened opening facing the east passage.'});
+  }
+  const condenser=buildEastSideCondenser(THREE,site,right);
+  work.add(condenser.group);
+  colliders.push(condenser.collider);
 
   // West-side window and shutters are clearly visible in the driveway views.
   windowUnit('west side window',left-0.016,base+1.10,sideWindowZ,0.83,1.03,-Math.PI/2,1,2,frontWindowStyle);
@@ -960,7 +976,7 @@ export function buildHouse(THREE, site, mats) {
   group.userData.frontDoor={...frontEntry.details};
   group.userData.porch={x0:left,x1:right,z0:front,z1:main.z1-0.20,y:porchY};
   group.userData.referenceNote='Approved footprint and rooms retained. Jared confirmed two north-facing master windows and a white wall at the front-hall sightline. Family photographs guide muted reddish brick, dark reddish-brown roof, cream garage lap siding, pale metal window frames, sash tracks at the rear, smaller six-pane front grids with era-specific flanking shutters, folded gutters, offset downspouts and a paired eave light. IMG_0031/0033 refine the front with plain slim cream-white posts, a pale gable and continuous plain porch header. IMG_0046 resolves paired paneled entry leaves with four upper glass lights, brass pull handles and 5706 centered above on the pale cream casing. Entry leaves are dark charcoal blue in 1981 and warm white in 1987. IMG_0045 narrows the west, middle and right/front openings to 1.40, 1.90 and 1.70 m while retaining their centers; the right window has six panes. Exterior shutters are dark blue-green in 1981 and white in 1987. IMG_0079 sets the size, sill height and spacing of the two north-facing master windows in both years. Window dimensions, hidden details, fixture locations and exact colors remain estimates.';
-  group.userData.photoExterior={references:['IMG_0079.webp','IMG_9958.jpeg','IMG_9959.jpeg','IMG_9949.jpeg','IMG_9952.jpeg','IMG_9951.jpeg','IMG_9964(1).jpeg','IMG_9949(1).jpeg','IMG_9950.jpeg','IMG_9959(1).jpeg','IMG_0031.jpeg','IMG_0033.jpeg','IMG_0045.jpeg','IMG_0046.jpeg'],brickModule:[.23,.075],garageLapExposure:.25,colors:'Photo-informed muted reddish brick and darker reddish-brown roof; aged print color remains uncertain',footprintChanged:false,openingsChanged:true,openingCorrection:'Two master windows face north; the inferred east-facing opening is closed.',latestRefinement:{openingBoundsChanged:true,windowConstruction:'Six rectangular panes and paired shutters at each front opening; widths are 1.40, 1.90 and 1.70 m with matching interior window dressings. The west/middle shutter envelopes have approximately 0.96 m of clear brick between them. Rear courtyard sash construction is unchanged.',roofFittings:'Open folded gutter channels, rectangular offset downspouts, and a separate two-direction lamp under the north eave.',frontReferences:['IMG_0031.jpeg','IMG_0033.jpeg','IMG_0045.jpeg','IMG_0046.jpeg'],frontFinish:'Exterior shutters are dark blue-green for 1981 and warm white for 1987. Pale frames, plain cream-white porch posts and header, and the pale main gable remain. The IMG_0046 entry has dark charcoal-blue leaves in 1981 and warm-white leaves in 1987, with four upper lights, eight molded panels, paired brass pulls and 5706 centered on fixed cream casing.',preserved:'Calibrated roof and wall footprint, room boundaries, porch-post positions, doors and rear courtyard family window bounds. All three smaller front openings retain their centers and restore brick at both sides.'}};
+  group.userData.photoExterior={references:['IMG_0079.webp','IMG_9958.jpeg','IMG_9959.jpeg','IMG_9949.jpeg','IMG_9952.jpeg','IMG_9951.jpeg','IMG_9964(1).jpeg','IMG_9949(1).jpeg','IMG_9950.jpeg','IMG_9959(1).jpeg','IMG_0031.jpeg','IMG_0033.jpeg','IMG_0045.jpeg','IMG_0046.jpeg'],brickModule:[.23,.075],garageLapExposure:.25,colors:'Photo-informed muted reddish brick and darker reddish-brown roof; aged print color remains uncertain',footprintChanged:false,openingsChanged:true,openingCorrection:'Two master windows face north. The later east-passage photographs locate a separate east-facing opening near the rear corner.',latestRefinement:{openingBoundsChanged:true,windowConstruction:'Six rectangular panes and paired shutters at each front opening; widths are 1.40, 1.90 and 1.70 m with matching interior window dressings. The west/middle shutter envelopes have approximately 0.96 m of clear brick between them. Rear courtyard sash construction is unchanged.',roofFittings:'Open folded gutter channels, rectangular offset downspouts, and a separate two-direction lamp under the north eave.',frontReferences:['IMG_0031.jpeg','IMG_0033.jpeg','IMG_0045.jpeg','IMG_0046.jpeg'],frontFinish:'Exterior shutters are dark blue-green for 1981 and warm white for 1987. Pale frames, plain cream-white porch posts and header, and the pale main gable remain. The IMG_0046 entry has dark charcoal-blue leaves in 1981 and warm-white leaves in 1987, with four upper lights, eight molded panels, paired brass pulls and 5706 centered on fixed cream casing.',preserved:'Calibrated roof and wall footprint, room boundaries, porch-post positions, doors and rear courtyard family window bounds. All three smaller front openings retain their centers and restore brick at both sides.'}};
   group.userData.photoExterior.references.push('IMG_0032.jpeg');
   group.userData.photoExterior.latestRearRefinement={sourcePhoto:'IMG_0032.jpeg',roomAssignments:'Kitchen glazed door and utility screen door confirmed by Jared',
     openingsChanged:['Kitchen doorway added on west courtyard return','Utility doorway moved to north wall of west wing','Former west driveway-facing utility aperture closed'],
@@ -972,6 +988,9 @@ export function buildHouse(THREE, site, mats) {
   group.userData.rearPhotoDetails=rearPhotoDetails;
   group.userData.outerWallThickness=.20;
   group.userData.interiorCornerJoints=interiorCornerJoints;
+  group.userData.eastWindows=eastWindows.map(w=>({...w,x:right,bottom:porchY+w.sillAboveFloor,normal:[1,0,0]}));
+  group.userData.eastCondenser={...h.eastCondenser,x:condenser.group.position.x,groundY:site.yardHeight};
+  group.userData.photoExterior.references.push('IMG_0074.webp','IMG_0075.webp','IMG_0078.webp');
   group.userData.masterRearWindows=east?masterRearWindows.centers.map(x=>({x,z:east.z0,
     bottom:porchY+masterRearWindows.sillAboveFloor,width:masterRearWindows.width,
     height:masterRearWindows.height,normal:[0,0,-1],axis:'x'})):[];

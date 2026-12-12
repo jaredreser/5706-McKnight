@@ -426,7 +426,7 @@ check('the superseded west driveway utility opening is a solid rendered and coll
   setSceneEra(defaultYear);
 });
 
-check('two master-bedroom openings face north and the former east window is a solid wall',()=>{
+check('two master-bedroom openings face north and the east wall retains its brick pier',()=>{
   const windows=house.group.userData.masterRearWindows;
   const master=floorPlan.rooms.find(room=>room.id==='master');
   assert.equal(windows.length,2);
@@ -457,9 +457,41 @@ check('two master-bedroom openings face north and the former east window is a so
   const right=site.house.main.x1-site.house.wallInset;
   const oldEastZ=(site.house.eastWing.z0+site.house.main.z0)/2;
   const oldEastHit=sample([right+.8,2.18,oldEastZ],[-1,0,0]);
-  assert.equal(oldEastHit?.object.material.userData.role,'brick','Old east-facing window is closed with exterior brick');
+  assert.equal(oldEastHit?.object.material.userData.role,'brick','Solid brick separates the master side window from the bath');
   const pierHit=sample([(windows[0].x+windows[1].x)/2,2.18,windows[0].z-.8],[0,0,1]);
   assert.equal(pierHit?.object.material.userData.role,'brick','The two north windows retain a solid pier between them');
+});
+
+check('the four east windows reach the inferred rooms and the condenser fits the side passage',()=>{
+  const sideWindows=house.group.userData.eastWindows;
+  assert.deepEqual(sideWindows.map(w=>w.room),['child','office','ensuite','master']);
+  const glassBarriers=house.colliders.filter(c=>c.name==='east exterior wall window glazing');
+  assert.equal(glassBarriers.length,4);
+  const ac=house.group.userData.eastCondenser;
+  const envelope=house.colliders.find(c=>c.name==='East side outdoor AC condenser');
+  assert.ok(envelope && envelope.minX>sideWindows[0].x);
+  assert.ok(envelope.maxZ<sideWindows[1].z-sideWindows[1].width/2);
+  assert.ok(envelope.minZ>sideWindows[2].z+sideWindows[2].width/2);
+  assert.ok(site.lot.x1-.075-envelope.maxX>2*avatarRadius,'Visitor fits between the concrete pad and the fence');
+  for(const year of eraYears){
+    setSceneEra(year);
+    for(const w of sideWindows){
+      const r=floorPlan.rooms.find(room=>room.id===w.room);
+      for(const fraction of [-.47,.47])assert(pointInPolygon(w.x-.26,w.z+fraction*w.width,r.polygon),'Jamb clear of room partition');
+      const z=w.z+w.width*.23,y=w.bottom+w.height*.55;
+      const glass=glassBarriers.find(c=>z>c.minZ && z<c.maxZ && y>c.minY && y<c.maxY);
+      assert.ok(glass,'Window retains collision');
+      for(const sign of [-1,1]){
+        const ray=new THREE.Raycaster(new THREE.Vector3(w.x+sign*.36,y,z),new THREE.Vector3(-sign,0,0),0,.65);
+        const hits=ray.intersectObjects([house.group,interior.group,furnishings.group],true).filter(hit=>hit.object.isMesh&&isVisible(hit.object));
+        assert.equal(hits[0]?.object.material.name,'East wall screened glazing',year+' '+w.room+' glazing visible from either side');
+      }
+    }
+    const ray=new THREE.Raycaster(new THREE.Vector3(ac.x,ac.groundY+1.3,ac.z-.04),new THREE.Vector3(0,-1,0),0,1);
+    const hit=ray.intersectObject(house.group,true).find(h=>h.object.isMesh&&isVisible(h.object));
+    assert.equal(hit?.object.material.name,'Galvanized fan guard','Top grille present in both years');
+  }
+  setSceneEra(defaultYear);
 });
 
 check('front windows have separated shutters and the right opening has exactly six real glass panes',()=>{

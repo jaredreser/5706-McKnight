@@ -41,7 +41,7 @@ The photographs are aged color prints, with differing light and noticeable warm 
 - The house brick has a muted reddish-brown palette, lightly varied faces, pale warm-gray mortar and small surface marks. The new front photographs refine the earlier orange-tan interpretation, and the surface relief is more restrained. The procedural repeat covers 0.92 by 0.90 m, representing four 230 mm brick modules and twelve 75 mm courses. These are practical scale estimates. The courses use a shared world origin across piers, window heads and lower wall sections.
 - House and garage roofs use dark reddish-brown shingles with staggered joints, subtle grain, and darker irregular lower edges. Jared's follow-up correction darkens the earlier tan-brown palette; `IMG_0031.jpeg` and `IMG_0033.jpeg` guide the subdued red-brown cast. The estimated exposure is 130 mm. Roof surfaces, valleys, ridges and eave outlines have not moved.
 - Garage siding uses broad 250 mm cream courses with fine vertical grain. Small modeled lower edges give the laps a shadow, and corner boards finish the wall ends.
-- Rear windows use thin pale aged-metal frames, recessed sash tracks, overlapping meeting rails, small sash latches, a light lower insect-screen layer, and shallow concrete-colored sills. Jared confirmed that the master bedroom has two separate windows on the north wall facing the backyard. Both have real openings through that same wall, and the previously inferred east-facing opening is closed. The photo-based spacing and the inferred closet corner are described below.
+- Rear windows use thin pale aged-metal frames, recessed sash tracks, overlapping meeting rails, small sash latches, a light lower insect-screen layer, and shallow concrete-colored sills. Jared confirmed that the master bedroom has two separate windows on the north wall facing the backyard. Both have real openings through that same wall. The side-yard photographs also locate a separate east-facing master window near the corner. The photo-based spacing and the inferred closet corner are described below.
 - Cream gutters and soffits follow the rear eaves and garage perimeter. Curved downspout offsets connect to the rear walls, and a small globe fitting sits beside the family-room window. The exact downspout and lamp positions are inferred from the photographed relationships.
 - The two concave courtyard wall joints are finished in warm-white plaster. Previously, the perpendicular wall strips stopped at the outer corner and exposed a 200 mm brick end inside the entrance-hall sightline. The corrected joints meet the existing finished interior wall planes while preserving the exterior brick faces and measured outline.
 
@@ -66,6 +66,19 @@ The front shrubs return to the exact rounded leafy crown construction used befor
 These corrections preserve the building footprint, room dimensions, roof surfaces, porch posts and front-door opening. They apply in both years. The front width and shrub dimensions remain modeling estimates.
 
 [Restored front](../dist/previews/front-restored-v24.webp) · [Six-pane grid and white shutters](../dist/previews/front-six-pane-v24.webp).
+
+## East side yard
+
+IMG_0074 and IMG_0075 look toward the backyard with the family house on the left. IMG_0078 looks back toward the street from the northeast corner. The large window at the right edge of IMG_0078 is on the previously modeled north face. The neighboring house and second condenser visible across the boundary in IMG_0075 are separate from the family parcel.
+
+| Opening from street to backyard | Inferred interior | Width × height | Evidence |
+| --- | --- | --- | --- |
+| Frontmost | Child’s bedroom | 1.13 × 1.32 m | The edge of an opening appears at the left of IMG_0074. Its width is the least certain. |
+| Broad, divided opening | Office | 1.82 × 1.37 m | Two dark panels, a narrow central metal bar and a projecting sill are clear in IMG_0075. |
+| Smaller opening beyond the condenser | Master bath | 0.82 × 0.77 m | A higher sill and shorter opening correspond to the bathroom zone between the office and rear bedroom. |
+| Near the rear corner | Master bedroom | 1.10 × 1.36 m | IMG_0078 shows the side opening before the corner turns onto the north face. |
+
+Both years share the openings. Room assignments follow the existing partitions. The outdoor unit is between the office and bath windows, alongside the brick wall on the house side of the fence. The low rectangular cabinet, louvered coil faces, propeller fan and concentric wire guard are an unbranded 1980s interpretation. The photos locate the equipment but do not establish the earlier make, model or finish.
 
 ## Master-window correction
 

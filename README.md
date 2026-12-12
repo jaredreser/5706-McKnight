@@ -2,6 +2,12 @@
 
 A browser walkthrough reconstructing the Reser family home at 5706 McKnight in **1981 and 1987**.
 
+## East side yard
+
+The photographs suggest four windows on the east brick wall. From street to backyard, the floor plan places them in the child’s bedroom, office, master bath, and master bedroom. The office has the broad two-panel opening. A period-style outdoor AC condenser sits just beyond it toward the backyard. The room assignments and the cabinet design are estimates.
+
+[East wall overview](dist/previews/east-wall-overview.webp) · [Condenser from the side passage](dist/previews/east-side-yard.webp)
+
 ## Backyard windows
 
 The two north-facing bedroom windows follow the proportions and spacing in the backyard photograph. Their aligned heads sit just beneath the soffit, with a wide brick pier between the frames. [View the north wall from the yard](dist/previews/master-north-windows.webp).

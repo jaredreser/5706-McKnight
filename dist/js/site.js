@@ -96,6 +96,9 @@ export const site = {
     wallY: 0.43, wallHeight: 2.47, eaveY: 2.98, ridgeY: 4.86,
     ridgeZ: (810 - 964) / 22.3,
     porchDepth: 1.6, frontDoorX: 1.35, wallInset: 0.34,
+    // Condenser body dimensions are a period estimate. Offset is measured
+    // from the outside brick face to the center of its pad.
+    eastCondenser: {z:-9.18, offset:.393, width:.61, depth:.77, height:.74, padWidth:.67, padDepth:.86},
     exteriorOpenings: {
       frontDoor: {width:1.38,height:2.12},
       // IMG_0045 resolves the narrow west, broader middle and moderate east
@@ -110,6 +113,14 @@ export const site = {
       },
       // Jared confirmed the family room had a large window here, not a door.
       familyWindow: {width:2.60,height:1.40,sillAboveFloor:.65},
+      // IMG_0074/75 look north; IMG_0078 looks south from the northeast corner.
+      // Street-to-yard order is visible. Room identities and dimensions are inferred.
+      eastWindows: [
+        {room:'child',  z:-3.57, width:1.13, height:1.32, sillAboveFloor:.82, panels:1},
+        {room:'office', z:-7.53, width:1.82, height:1.37, sillAboveFloor:.77, panels:2},
+        {room:'ensuite',z:-11.64,width:.82,  height:.77,  sillAboveFloor:1.37,panels:1},
+        {room:'master', z:-15.10,width:1.10, height:1.36, sillAboveFloor:.865,panels:1},
+      ],
       // IMG_0079, viewed from the yard: east is on the left. Frame centers
       // fall 18% and 69% across the 6.27 m brick face from the east corner.
       // These are wall cutouts. The casing adds about 7 cm in width and 11 cm in height.

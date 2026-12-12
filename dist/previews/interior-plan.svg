@@ -101,6 +101,29 @@
 <line x1="924.17" y1="227.792" x2="924.17" y2="239.392" stroke="#6b9287" stroke-width="1.2" />
 <line x1="951.14" y1="227.792" x2="951.14" y2="239.392" stroke="#6b9287" stroke-width="1.2" />
 <line x1="978.11" y1="227.792" x2="978.11" y2="239.392" stroke="#6b9287" stroke-width="1.2" />
+<rect x="1004.672" y="920.17" width="11.948" height="65.54" fill="#e1eeea" stroke="none" stroke-width="0"/>
+<line x1="1012.966" y1="920.17" x2="1012.966" y2="985.71" stroke="#6b9287" stroke-width="1.4" />
+<line x1="1008.326" y1="920.17" x2="1008.326" y2="985.71" stroke="#6b9287" stroke-width="1.4" />
+<line x1="1004.846" y1="920.17" x2="1016.446" y2="920.17" stroke="#6b9287" stroke-width="1.2" />
+<line x1="1004.846" y1="985.71" x2="1016.446" y2="985.71" stroke="#6b9287" stroke-width="1.2" />
+<rect x="1004.672" y="670.48" width="11.948" height="105.56" fill="#e1eeea" stroke="none" stroke-width="0"/>
+<line x1="1012.966" y1="670.48" x2="1012.966" y2="776.04" stroke="#6b9287" stroke-width="1.4" />
+<line x1="1008.326" y1="670.48" x2="1008.326" y2="776.04" stroke="#6b9287" stroke-width="1.4" />
+<line x1="1004.846" y1="670.48" x2="1016.446" y2="670.48" stroke="#6b9287" stroke-width="1.2" />
+<line x1="1004.846" y1="723.26" x2="1016.446" y2="723.26" stroke="#6b9287" stroke-width="1.2" />
+<line x1="1004.846" y1="776.04" x2="1016.446" y2="776.04" stroke="#6b9287" stroke-width="1.2" />
+<rect x="1004.672" y="461.1" width="11.948" height="47.56" fill="#e1eeea" stroke="none" stroke-width="0"/>
+<line x1="1012.966" y1="461.1" x2="1012.966" y2="508.66" stroke="#6b9287" stroke-width="1.4" />
+<line x1="1008.326" y1="461.1" x2="1008.326" y2="508.66" stroke="#6b9287" stroke-width="1.4" />
+<line x1="1004.846" y1="461.1" x2="1016.446" y2="461.1" stroke="#6b9287" stroke-width="1.2" />
+<line x1="1004.846" y1="508.66" x2="1016.446" y2="508.66" stroke="#6b9287" stroke-width="1.2" />
+<rect x="1004.672" y="252.3" width="11.948" height="63.8" fill="#e1eeea" stroke="none" stroke-width="0"/>
+<line x1="1012.966" y1="252.3" x2="1012.966" y2="316.1" stroke="#6b9287" stroke-width="1.4" />
+<line x1="1008.326" y1="252.3" x2="1008.326" y2="316.1" stroke="#6b9287" stroke-width="1.4" />
+<line x1="1004.846" y1="252.3" x2="1016.446" y2="252.3" stroke="#6b9287" stroke-width="1.2" />
+<line x1="1004.846" y1="316.1" x2="1016.446" y2="316.1" stroke="#6b9287" stroke-width="1.2" />
+<rect x="1021.55" y="605.23" width="35.38" height="44.66" fill="#c8c6b8" stroke="#777768" stroke-width="1"/>
+<text x="1039.24" y="631.04" font-size="10" fill="#264b3a" text-anchor="middle" >AC</text>
 <circle cx="100.795" cy="1143.76" r="4.8" fill="#3f5d4b"/>
 <circle cx="294" cy="1143.76" r="4.8" fill="#3f5d4b"/>
 <circle cx="491.2" cy="1143.76" r="4.8" fill="#3f5d4b"/>

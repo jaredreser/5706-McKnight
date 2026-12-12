@@ -99,6 +99,19 @@ for(const x of openingConfig.masterRearWindows.centers){
   for(const xx of [x-half,x,x+half])line([xx,ez],[xx,ez+t],'#6b9287',1.2);
 }
 
+for (const opening of openingConfig.eastWindows) {
+  const start=opening.z-opening.width/2,end=opening.z+opening.width/2;
+  rect(right-t-.003,start,right+.003,end,'#e1eeea');
+  for (const fraction of [.30,.70]) line([right-t*fraction,start],[right-t*fraction,end],'#6b9287',1.4);
+  for (let i=0;i<=opening.panels;i++) {
+    const z=start+opening.width*i/opening.panels;
+    line([right-t,z],[right,z],'#6b9287',1.2);
+  }
+}
+const ac=h.eastCondenser,acX=right+ac.offset;
+rect(acX-ac.width/2,ac.z-ac.depth/2,acX+ac.width/2,ac.z+ac.depth/2,'#c8c6b8','#777768',1);
+modelText('AC',acX,ac.z+.06,10,ink);
+
 // Porch posts and all three actual exterior thresholds are useful orientation.
 for(const x of [h.main.x0+.42,-4.5,-1.1,h.frontDoorX-.88,h.frontDoorX+.88,h.main.x1-.42]){
   add(`<circle cx="${n(X(x))}" cy="${n(Y(-.28))}" r="4.8" fill="${wall}"/>`);

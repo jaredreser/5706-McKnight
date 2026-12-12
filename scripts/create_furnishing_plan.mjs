@@ -222,16 +222,20 @@ function windowHorizontal(x,z,w,direction=1,divisions=2){
   for(const q of [.28,.72])line([x-w/2,z+t*direction*q],[x+w/2,z+t*direction*q],palette.blueLine,1.4);
   for(let i=0;i<=divisions;i++)line([x-w/2+w*i/divisions,z],[x-w/2+w*i/divisions,z1],palette.blueLine,1.1);
 }
-function windowVertical(x,z,w,direction=1){
+function windowVertical(x,z,w,direction=1,panels=2){
   const x1=x+t*direction;rect(Math.min(x,x1)-.003,z-w/2,Math.max(x,x1)+.003,z+w/2,'#e6f1f0');
   for(const q of [.28,.72])line([x+t*direction*q,z-w/2],[x+t*direction*q,z+w/2],palette.blueLine,1.4);
-  for(const q of [-.5,0,.5])line([x,z+w*q],[x1,z+w*q],palette.blueLine,1.1);
+  for(let i=0;i<=panels;i++){const at=z-w/2+w*i/panels;line([x,at],[x1,at],palette.blueLine,1.1);}
 }
 windowHorizontal(courtX,rear,doors.familyWindow.width,1,3);
 const span=right-left;
 for(const window of Object.values(doors.frontWindows))windowHorizontal(left+span*window.centerFraction,front,window.width??span*window.widthFraction,-1,window.columns);
 windowHorizontal((h.westWing.x0+h.westWing.x1)/2,wz,1.20,1,2);
 for(const x of doors.masterRearWindows.centers)windowHorizontal(x,ez,doors.masterRearWindows.width,1,2);
+for(const opening of doors.eastWindows)windowVertical(right,opening.z,opening.width,-1,opening.panels);
+const ac=h.eastCondenser,acX=right+ac.offset;
+rect(acX-ac.width/2,ac.z-ac.depth/2,acX+ac.width/2,ac.z+ac.depth/2,'#c8c6b8','#777768',1);
+text('AC',X(acX),Y(ac.z)+4,11);
 windowVertical(left,rear+(front-rear)*.31,.83,1);
 for(const x of h.porchPostXs||[left+.08,left+span*.22,left+span*.43,h.frontDoorX-.88,h.frontDoorX+.88,right-.08])add(`<circle cx="${n(X(x))}" cy="${n(Y(-.28))}" r="4.4" fill="${palette.wall}"/>`);
 

@@ -123,7 +123,12 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
     wallPlane('north blue finish over doorway','x',N+plan.wallThickness/2+.003,lo,hi,opening.height,wallHeight,1);cursor=hi;
   }
   wallPlane('north blue finish end pier','x',N+plan.wallThickness/2+.003,cursor,R-.004,.08,wallHeight,1);
-  wallPlane('east blue inside finish','z',R-.003,N+.064,S-.004,.08,wallHeight,-1);
+  const sideWindow=site.house.exteriorOpenings.eastWindows.find(w=>w.room==='child');
+  const sideStart=sideWindow.z-sideWindow.width/2,sideEnd=sideWindow.z+sideWindow.width/2;
+  wallPlane('east blue north pier','z',R-.003,N+.064,sideStart,.08,wallHeight,-1);
+  wallPlane('east blue south pier','z',R-.003,sideEnd,S-.004,.08,wallHeight,-1);
+  wallPlane('east blue below side window','z',R-.003,sideStart,sideEnd,.08,sideWindow.sillAboveFloor,-1);
+  wallPlane('east blue above side window','z',R-.003,sideStart,sideEnd,sideWindow.sillAboveFloor+sideWindow.height,wallHeight,-1);
   wallPlane('west blue inside finish','z',L+plan.wallThickness/2+.003,N+.064,S-.004,.08,wallHeight,1);
   const h=site.house,left=h.main.x0+h.wallInset,right=h.main.x1-h.wallInset,w=right-left;
   const eastWindow=h.exteriorOpenings.frontWindows?.east;
