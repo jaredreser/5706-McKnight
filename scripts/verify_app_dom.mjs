@@ -108,7 +108,8 @@ globalThis.matchMedia=()=>({matches:!touchMode});
 globalThis.innerWidth=1280;globalThis.innerHeight=800;globalThis.devicePixelRatio=1;
 const explicitAerial=process.argv.includes('--aerial');
 const entryLink=process.argv.includes('--entry');
-const photoTargets={'parents-bath':[6.514,-10.5],'bath-counter':[6.709,-10.494],
+const photoTargets={office:[6.024,-8.58],'office-desk':[4.795,-5.89],'office-bowl':[6.317,-8.535],'office-incense':[4.08,-7.13],
+  'parents-bath':[6.514,-10.5],'bath-counter':[6.709,-10.494],
   'bath-picture':[7.295,-10.527],'bath-stool':[6.5,-10.807],parents:[5.68,-15.37],vanity:[7.50,-13.82],needlepoint:[4.292,-15.411],
   'lacquer-box':[7.391,-14.16],flacons:[7.40,-13.54],'tall-chest':[5.746,-12.64],
   'tv-east':[.05,-9.545],'front-brass':[1.35,-2.22],hammock:[-2.20,-22.55],
@@ -188,7 +189,7 @@ try{
   assert.equal(await tvProbe.controller.ready,true,'The actual app supplies a nonempty photo catalog');
   for(let i=0;i<16;i++)await Promise.resolve();
   assert.equal(model.tvSlideshow.getState().total,57,'All 57 unique photos reach the actual app controller');
-  assert.equal(model.furnishings.interactives.length,5,'TV, computer, clothes rail, vanity stool and racing set have independent interactions');
+  assert.equal(model.furnishings.interactives.length,6,'TV, computer, incense burner, clothes rail, vanity stool and racing set have independent interactions');
   const television=model.furnishings.interactives.find(target=>target.id==='family-tv-power');
   const computer=model.furnishings.interactives.find(target=>target.id==='office-computer-power');
   assert.equal(television.getState().on,true,'TV starts on');
@@ -238,6 +239,13 @@ try{
       assert.equal(document.querySelector('#interact-label').textContent,'Tuck stool back');
       document.querySelector('#interact').fire('click');tick(42);near(stool.getState().offset,0);
     }
+    if(photoView==='office-incense'){
+      const burner=model.furnishings.interactives.find(i=>i.id==='office-incense-turn');
+      assert.equal(document.querySelector('#interact-label').textContent,'Turn incense burner');
+      key('Space');key('Space',false);tick(64);near(burner.getState().angle,Math.PI);
+      document.querySelector('#interact').fire('click');tick(64);near(burner.getState().angle,0);
+      assert.equal(computer.getState().on,false);
+    }
     if(photoView==='needlepoint'){
       const west=model.interior.bedroomCloset;
       assert.equal(west.interactives[0].getPrompt(),'Open closet');
@@ -251,6 +259,30 @@ try{
     }
     const [cx,cz]=photoTargets[photoView];
     near(yaw,Math.atan2(x-cx,z-cz));
+    if(photoView==='office'){
+      const roomCanvas=model.renderer.domElement;
+      model.chooseView('rooms');tick(2);
+      model.camera.updateMatrixWorld(true);
+      const officePoint=model.camera.position.clone().set(5.67,.465,-7.17).project(model.camera);
+      const event={clientX:(1+officePoint.x)*innerWidth/2,clientY:(1-officePoint.y)*innerHeight/2,pointerId:1};
+      assert.equal(document.querySelector('#office-details').hidden,true);
+      roomCanvas.fire('pointerdown',event);roomCanvas.fire('pointerup',event);
+      assert.equal(document.querySelector('#room-title').textContent,'Office');
+      assert.equal(document.querySelector('#office-details').hidden,false);
+      document.querySelector('#enter-room').fire('click');tick(2);
+      near(model.player.x,x);near(model.player.z,z);
+      for(const [id,lens,height] of [['bowl',42,1.255],['incense',28,.996],['desk',60,1.50]]){
+        model.chooseView('rooms');document.querySelector('#see-'+id).fire('click');tick(2);
+        assert.equal(model.view,'walk');near(model.camera.fov,lens);
+        near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),height);
+        if(id!=='desk'){
+          if(id==='bowl')roomCanvas.fire('wheel',{deltaY:120});
+          else{key('ArrowDown');tick(3);key('ArrowDown',false);}
+          tick(75);near(model.camera.fov,60);
+          near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),1.50);
+        }
+      }
+    }
     spawn();
   }
   if(furnitureLink){

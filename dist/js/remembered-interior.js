@@ -149,52 +149,70 @@ export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,ti
     }
   }
 
-  const computer=kit.item({id:'office-computer',name:'Office CRT and desktop computer',roomId:'office',x:4.95,z:-5.86,width:.58,depth:.43,height:.57,bottom:.75,yaw:Math.PI,collide:false,symbol:'computer',
-    notes:'Beige desktop CPU and curved green-phosphor CRT on the existing L desk. Exact model is provisional; Space switches the screen on and off.'});
-  roundedBox(computer,'desktop CPU case',.56,.15,.416,0,.075,0,cream,.012);
-  kit.box(computer,'CPU front panel',.53,.108,.008,0,.079,.211,cream);
-  for(let i=0;i<2;i++){
-    kit.box(computer,'five-inch disk drive bezel',.18,.040,.006,.126,.05+i*.056,.211,dark);
-    kit.box(computer,'disk drive shutter',.163,.014,.004,.126,.05+i*.056,.212,keyDark);
-    kit.box(computer,'disk drive latch',.015,.027,.005,.177,.05+i*.056,.212,cream);
-  }
-  for(let i=0;i<6;i++)kit.box(computer,'CPU ventilation slot',.060,.004,.004,-.167,.043+i*.012,.212,dark);
-  kit.box(computer,'CPU power indicator',.012,.007,.004,-.241,.109,.212,computerLamp);
-  roundedBox(computer,'CRT swivel pedestal',.24,.045,.22,0,.173,-.015,keyDark,.025);
+  const computer=kit.item({id:'office-computer',name:'Office CRT computer',roomId:'office',x:4.95,z:-5.86,width:.46,depth:.43,height:.397,bottom:.75,yaw:Math.PI,collide:false,symbol:'computer',
+    notes:'Ivory CRT on the low base seen in the office footage. Space switches its green screen on and off.'});
+  roundedBox(computer,'CRT swivel pedestal',.325,.026,.274,0,.013,-.015,cream,.012);
+  kit.cylinder(computer,'Swivel joint',.122,.132,.021,0,.035,0,keyDark);
+  kit.box(computer,'CRT power indicator',.012,.005,.004,-.18,.085,.184,computerLamp);
   const crtCase=new THREE.BoxGeometry(.45,.345,.325);
   const cp=crtCase.attributes.position;
   for(let i=0;i<cp.count;i++)if(cp.getZ(i)<0){cp.setX(i,cp.getX(i)*.73);cp.setY(i,cp.getY(i)*.78);}
-  crtCase.computeVertexNormals();kit.mesh(computer,'tapered ivory monitor housing',crtCase,cream,0,.382,-.008);
-  roundedBox(computer,'CRT face frame',.44,.337,.035,0,.382,.165,cream,.028);
-  roundedBox(computer,'CRT dark face recess',.364,.278,.013,-.013,.391,.188,dark,.031);
-  curvedScreen(computer,'convex green-phosphor CRT',.326,.239,.012,-.013,.391,.195,computerScreen);
-  kit.box(computer,'CRT brightness switch',.023,.012,.008,.160,.246,.189,keyDark);
-  for(const x of [-.205,.205])for(let i=0;i<5;i++)kit.box(computer,'CRT side cooling vent',.004,.055,.009,x,.38,-.075+i*.025,dark);
+  crtCase.computeVertexNormals();kit.mesh(computer,'tapered ivory monitor housing',crtCase,cream,0,.215,-.008);
+  roundedBox(computer,'CRT face frame',.44,.337,.035,0,.215,.165,cream,.028);
+  roundedBox(computer,'CRT dark face recess',.364,.278,.013,-.013,.224,.188,dark,.031);
+  curvedScreen(computer,'convex green-phosphor CRT',.326,.239,.012,-.013,.224,.195,computerScreen);
+  kit.box(computer,'CRT brightness switch',.023,.012,.008,.160,.079,.189,keyDark);
+  for(const side of [-1,1])for(let i=0;i<10;i++){
+    const z=-.047+i*.014,slope=(.225-.225*.73)/.325;
+    const x=.225-slope*(.1545-z);
+    kit.box(computer,'CRT side cooling vent',.002,.051,.006,side*x,.215,z,dark).rotation.y=side*Math.atan(slope);
+  }
 
   const keyboard=kit.item({id:'office-keyboard',name:'Office keyboard',roomId:'office',x:4.95,z:-6.155,width:.54,depth:.15,height:.048,bottom:.75,yaw:Math.PI,collide:false,symbol:'computer'});
   roundedBox(keyboard,'ivory keyboard case',.54,.027,.15,0,.0135,0,cream,.012);
-  for(let row=0;row<4;row++)for(let col=0;col<17;col++){
-    if(row===3&&col>2&&col<9)continue;
-    roundedBox(keyboard,'individual keyboard key',.024,.012,.021,-.238+col*.028,.033,-.051+row*.029,col>12?keyDark:keycaps,.003);
+  // Separate the numeric pad and reserve an uninterrupted space-bar slot.
+  for(const [x,w] of [[-.06,.388],[.199,.11]])kit.box(keyboard,'Key well',w,.002,.131,x,.027,0,metal);
+  for(let row=0;row<5;row++){
+    for(let col=0;col<15;col++){
+      if(row===4&&col>=3&&col<=10)continue;
+      const x=-.2385+col*.0255,z=-.051+row*.0255;
+      const modifier=col===0||col===14||row===4;
+      roundedBox(keyboard,'Individual keyboard key',.022,.012,.022,x,.034,z,modifier?keyDark:keycaps,.003);
+      kit.box(keyboard,'Key legend',modifier ? .011 : .005,.0006,.003,x-.003,.0402,z-.004,metal);
+    }
+    for(let col=0;col<4;col++){
+      const x=.1605+col*.0255,z=-.051+row*.0255;
+      roundedBox(keyboard,'Numeric keypad',.022,.012,.022,x,.034,z,row===0||col===3?keyDark:keycaps,.003);
+      kit.box(keyboard,'Keypad legend',.004,.0006,.004,x,.0402,z,metal);
+    }
   }
-  roundedBox(keyboard,'keyboard space bar',.192,.012,.021,-.07,.033,.036,keycaps,.003);
+  roundedBox(keyboard,'Keyboard space bar',.2,.012,.022,-.07275,.034,.051,keycaps,.003);
 
-  const printer=kit.item({id:'office-printer',name:'Office dot-matrix printer',roomId:'office',x:4.075,z:-7.03,width:.46,depth:.40,height:.31,bottom:.75,yaw:Math.PI/2,collide:false,symbol:'computer'});
-  roundedBox(printer,'dot-matrix printer housing',.45,.135,.37,0,.0675,.005,cream,.018);
-  kit.box(printer,'printer carriage opening',.365,.013,.10,0,.14,-.052,dark);
-  const roller=kit.cylinder(printer,'printer paper roller',.022,.022,.365,0,.152,-.083,dark,12);roller.rotation.z=Math.PI/2;
-  kit.box(printer,'continuous paper rising from printer',.348,.148,.004,0,.233,-.112,paper);
-  kit.box(printer,'continuous paper feed at carriage',.348,.004,.105,0,.145,-.046,paper);
-  kit.box(printer,'folded printer paper on output tray',.348,.012,.095,0,.142,.107,paper);
-  for(let i=0;i<8;i++){
-    kit.box(printer,'printer paper perforation line',.32,.0015,.0045,0,.173+i*.016,-.108,keyDark);
-    for(const sx of [-1,1]){const hole=kit.cylinder(printer,'tractor-feed paper hole',.003,.003,.001,sx*.164,.175+i*.016,-.108,dark,6);hole.rotation.x=Math.PI/2;}
+  const chrome=kit.material('Printer trim',0xb9babc,{roughness:.29,metalness:.65});
+  const printer=kit.item({id:'office-printer',name:'Office dot-matrix printer',roomId:'office',x:4.286,z:-5.968,width:.527,depth:.424,height:.242,bottom:.75,yaw:Math.PI,collide:false,symbol:'computer'});
+  roundedBox(printer,'Dot-matrix printer housing',.488,.158,.396,0,.086,.005,cream,.014);
+  for(const x of [-.201,.201])for(const z of [-.14,.14])kit.cylinder(printer,'Rubber pad',.021,.021,.011,x,.0055,z,keyDark,10);
+  kit.box(printer,'Carriage well',.403,.008,.161,0,.166,-.034,dark);
+  kit.cylinder(printer,'Black platen',.02,.02,.383,0,.179,-.074,dark,24).rotation.z=Math.PI/2;
+  kit.cylinder(printer,'Print-head rail',.005,.005,.378,0,.18,.003,chrome,12).rotation.z=Math.PI/2;
+  kit.box(printer,'Print head',.046,.026,.033,-.127,.179,-.013,keyDark);
+  kit.box(printer,'Continuous paper entering platen',.344,.097,.002,0,.211,-.137,paper).rotation.x=-.8;
+  for(let i=0;i<7;i++)for(const sx of [-1,1]){
+    const t=i*.014-.042;
+    const hole=kit.cylinder(printer,'Tractor feed hole',.0023,.0023,.001,sx*.164,.212+t*Math.cos(.8),-.136-t*Math.sin(.8),keyDark,8);
+    hole.rotation.x=Math.PI/2-.8;
   }
-  for(let i=0;i<3;i++)kit.box(printer,'printer control key',.016,.008,.025,.194,.14,-.03+i*.04,keyDark);
-  const platen=kit.cylinder(printer,'printer side platen knob',.024,.024,.025,.215,.118,-.078,keyDark,12);platen.rotation.z=Math.PI/2;
+  kit.box(printer,'Recessed printer controls',.107,.072,.006,.141,.077,.205,dark);
+  for(let j=0;j<4;j++){
+    kit.box(printer,'Printer key',.016,.025,.007,.108+j*.022,.064,.21,keycaps);
+    kit.box(printer,'Printer indicator',.008,.004,.002,.108+j*.022,.094,.21,j===0?paper:keyDark);
+  }
+  kit.cylinder(printer,'Printer platen knob',.027,.027,.028,.252,.116,-.076,keyDark,18).rotation.z=Math.PI/2;
+  kit.cylinder(printer,'Silver knob center',.013,.013,.007,.268,.116,-.076,chrome,16).rotation.z=Math.PI/2;
+  for(let i=0;i<9;i++)kit.box(printer,'Printer ventilation',.002,.034,.004,.244,.087,.021+i*.011,keyDark);
 
-  const answer=kit.item({id:'office-answering-machine',name:'Office answering machine',roomId:'office',x:4.16,z:-5.95,width:.34,depth:.25,height:.115,bottom:.75,yaw:Math.PI,collide:false,symbol:'computer',
-    notes:'Compact cassette-style answering machine beside the office computer, as labelled in the drawing.'});
+  const answer=kit.item({id:'office-answering-machine',name:'Office answering machine',roomId:'office',x:4.08,z:-6.513,width:.34,depth:.25,height:.115,bottom:.75,yaw:Math.PI/2,collide:false,symbol:'computer',
+    notes:'Compact cassette-style answering machine on the office desk return.'});
   roundedBox(answer,'answering-machine case',.34,.09,.25,0,.045,0,cream,.022);
   kit.box(answer,'answering-machine cassette window',.14,.008,.105,-.055,.094,-.027,dark);
   for(const x of [-.092,-.018]){
@@ -278,10 +296,10 @@ export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,ti
   }
   const interactives=[
     powerSwitch({id:'family-tv-power',name:'Family-room television',label:'TV',roomId:'family',x:-1.858,z:-10.63,y:plan.floorY+.54,range:2.2,furnishingIds:['family-console-tv'],screen:tvScreen,lamp:tvLamp,texture:televisionImage,offColor:0x283632,onColor:0x101512,initialOn:true,onPowerChange:onTVPowerChange||((on)=>tvSlideshow?.setPlaying(on))}),
-    powerSwitch({id:'office-computer-power',name:'Office computer',label:'computer',roomId:'office',x:4.963,z:-6.07,y:plan.floorY+1.141,range:1.65,furnishingIds:['office-computer','office-desk-main','office-keyboard'],screen:computerScreen,lamp:computerLamp,texture:computerImage,offColor:0x1d3027,onColor:0x54b769}),
+    powerSwitch({id:'office-computer-power',name:'Office computer',label:'computer',roomId:'office',x:4.963,z:-6.07,y:plan.floorY+.974,range:1.65,furnishingIds:['office-computer','office-desk-main','office-keyboard'],screen:computerScreen,lamp:computerLamp,texture:computerImage,offColor:0x1d3027,onColor:0x54b769}),
   ];
   return {...kit.finish(),interactives,notes:[
-    'The family couch and paired armchairs, console TV, office equipment and comics follow IMG_9940.jpeg. The photographed child bedroom and closet have dedicated builders.',
+    'The family couch and paired armchairs, console TV, and comics follow IMG_9940.jpeg. Office equipment follows the home video. The photographed child bedroom and closet have dedicated builders.',
     'Furniture models and textiles are authored interpretations. The television alone displays the full reference photographs; the office computer keeps its generic green text screen.',
     'The child drawer chest moves 0.72 m west along the same wall to provide access beside the east-wall bed. No room geometry changes.',
     'The television starts on with a silent, five-second looping photo slideshow. Space pauses it by turning the TV off, and resumes it when switched back on. The office computer starts off and retains its separate Space power switch.',

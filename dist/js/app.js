@@ -127,7 +127,8 @@ function updateMeasures(year){
 let view='walk',yaw=.40,pitch=.63,distance=55,target=new THREE.Vector3(-1,0,-8),panTarget=target.clone();
 // Start aligned with the double doors on the public sidewalk.
 const startX=site.house.frontDoorX,startZ=(site.sidewalk.z0+site.sidewalk.z1)/2;
-let stoolCloseup=false;
+// Detail links use a lower eye and a tighter field until the first step.
+let detailView=null;
 let walkYaw=0,walkPitch=0,walkPos=new THREE.Vector3(startX,surfaceHeight(startX,startZ)+walkView.eyeHeight,startZ);
 let selectedRoom=null,showRoomNames=false,hasWalked=false;
 const keys=input.keys;const touches=new Map();let drag=null,pinchDistance=0;
@@ -135,12 +136,16 @@ function orbitCamera(){const horizontal=distance*Math.cos(pitch);perspective.pos
 const isPlan=()=>view==='plan'||view==='rooms';
 function resizePlan(){const aspect=innerWidth/innerHeight;const halfHeight=view==='rooms'?Math.max(10.8,9.4/aspect):Math.max(27,15/aspect);ortho.left=-halfHeight*aspect;ortho.right=halfHeight*aspect;ortho.top=halfHeight;ortho.bottom=-halfHeight;ortho.updateProjectionMatrix();}
 function updatePerspectiveLens(force=false){
-  const fov=view==='walk'&&!driving.active?walkingFov(perspective.aspect):walkView.orbitFov;
+  let fov=view==='walk'&&!driving.active?walkingFov(perspective.aspect):walkView.orbitFov;
+  if(view==='walk'&&!driving.active&&detailView?.fov){
+    const halfAngle=detailView.fov*Math.PI/360;
+    fov=360/Math.PI*Math.atan(Math.tan(halfAngle)/Math.min(1,perspective.aspect));
+  }
   if(force||Math.abs(perspective.fov-fov)>1e-8){perspective.fov=fov;perspective.updateProjectionMatrix();}
 }
 function chooseView(next,spawn=null){
   resetControls();driving.pause();view=next;
-  if(spawn)driving.release();
+  if(spawn){driving.release();detailView=null;}
   updatePerspectiveLens();
   document.body.dataset.mode=next==='walk'?(driving.active?'drive':'walk'):next;
   for(const btn of document.querySelectorAll('[data-view]')){const active=btn.dataset.view===next;btn.classList.toggle('selected',active);btn.setAttribute('aria-pressed',active);}
@@ -160,7 +165,7 @@ function chooseView(next,spawn=null){
   } else {
     camera=perspective;perspective.up.set(0,1,0);
     if(next==='walk'){
-      if(spawn||!hasWalked){stoolCloseup=false;const [x,z]=spawn||[startX,startZ];walkPos.set(x,surfaceHeight(x,z)+walkView.eyeHeight,z);walkYaw=0;walkPitch=0;}
+      if(spawn||!hasWalked){detailView=null;const [x,z]=spawn||[startX,startZ];walkPos.set(x,surfaceHeight(x,z)+walkView.eyeHeight,z);walkYaw=0;walkPitch=0;}
       hasWalked=true;updatePlayHUD();
     }
     else if(next==='front'){target.set(0,1.85,-1.3);yaw=0;pitch=.015;distance=25.5;orbitCamera();}
@@ -176,6 +181,7 @@ function chooseView(next,spawn=null){
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>chooseView(b.dataset.view)));
 function selectRoom(room){
   selectedRoom=room;
+  $('#office-details').hidden=room?.id!=='office'||!furnishings.group.visible;
   while(selectedOutline.children.length){const o=selectedOutline.children[0];selectedOutline.remove(o);o.geometry.dispose();o.material.dispose();}
   if(room){
     const points=room.polygon.map(([x,z])=>new THREE.Vector3(x,floorPlan.wallTop+.015,z));points.push(points[0].clone());
@@ -193,17 +199,13 @@ $('#enter-room').onclick=()=>{
   house.setDoorsOpen(true);
   if(selectedRoom?.id==='master-closet')interior.bedroomCloset.setOpen(true);
   if(selectedRoom?.id==='linen')interior.closet.setOpen(true);
-  if(selectedRoom?.id==='master'||selectedRoom?.id==='ensuite'){
-    const [x,z,cx,cz,pitch]=selectedRoom.id==='master'?bedroomViews.parents:bedroomViews['parents-bath'];
-    if(!blocked(x,z)){
-      chooseView('walk',[x,z]);walkYaw=Math.atan2(x-cx,z-cz);walkPitch=pitch;return;
-    }
-  }
+  const viewId={master:'parents',ensuite:'parents-bath',office:'office'}[selectedRoom?.id];
+  if(viewId&&openInteriorView(viewId))return;
   const p=findRoomWalkPoint(selectedRoom,colliders,floorPlan.floorY)||[1.35,-2.5];
   if(!blocked(p[0],p[1]))chooseView('walk',p);
   else chooseView('walk',[1.35,-2.5]);
 };
-$('#show-furnishings').onchange=e=>{furnishings.setVisible(e.target.checked);updatePlayHUD();};
+$('#show-furnishings').onchange=e=>{furnishings.setVisible(e.target.checked);$('#office-details').hidden=selectedRoom?.id!=='office'||!e.target.checked;updatePlayHUD();};
 $('#show-room-names').onchange=e=>{showRoomNames=e.target.checked;interior.labelsGroup.visible=(view==='rooms'||view==='cutaway')&&showRoomNames;};
 selectRoom(null);
 function showMeasures(visible){measureGroup.visible=visible;$('#measure-panel').hidden=!visible;$('#measure-toggle').setAttribute('aria-pressed',visible);}
@@ -329,6 +331,7 @@ function blocked(x,z){
   return colliders.some(c=>c.enabled!==false&&(c.maxY??Infinity)>floor+.06&&(c.minY??-Infinity)<floor+1.85&&x>c.minX-r&&x<c.maxX+r&&z>c.minZ-r&&z<c.maxZ+r);
 }
 function moveWalk(strafe,forward){
+  if(forward||strafe)detailView=null;
   const dx=strafe*Math.cos(walkYaw)-forward*Math.sin(walkYaw),dz=-strafe*Math.sin(walkYaw)-forward*Math.cos(walkYaw);
   const steps=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.08));
   for(let i=0;i<steps;i++){
@@ -360,8 +363,7 @@ function animate(now){
       house.updateDoors(walkPos,dt);
       interior.closet.update(walkPos,dt);
       interior.bedroomCloset.update(walkPos,dt);
-      if(command.forward)stoolCloseup=false;
-      const height=stoolCloseup ? .601 : walkView.eyeHeight;
+      const height=detailView?.height??walkView.eyeHeight;
       walkPos.y=THREE.MathUtils.lerp(walkPos.y,surfaceHeight(walkPos.x,walkPos.z)+height,Math.min(1,dt*12));
       perspective.position.copy(walkPos);perspective.rotation.order='YXZ';perspective.rotation.set(walkPitch,walkYaw,0);
     }
@@ -415,11 +417,15 @@ const initialYear=legacyYearAliases[requestedYear]??requestedYear;
 const eraControls=createEraControls({document,initialYear,onChange:year=>applyYear(year),onActivate:()=>renderer.domElement.focus({preventScroll:true})});
 applyYear(eraControls.getYear(),{announce:false});
 const initialView=new URL(location.href).searchParams.get('view');
-const bedroomViews={
+const interiorViews={
+  office:[5.953,-6.06,6.024,-8.58,-.184],
+  'office-bowl':[6.35,-8.141,6.317,-8.535,-.178,{height:1.255,fov:42}],
+  'office-incense':[4.646,-7.30,4.08,-7.13,-.213,{height:.996,fov:28}],
+  'office-desk':[4.25,-7.769,4.795,-5.89,-.275],
   'parents-bath':[6.785,-11.742,6.514,-10.5,-.345],
   'bath-counter':[6.986,-11.33,6.709,-10.494,-.59],
   'bath-picture':[7.21,-11.076,7.295,-10.527,-.747],
-  'bath-stool':[6.987,-11.591,6.5,-10.807,-.269],
+  'bath-stool':[6.987,-11.591,6.5,-10.807,-.269,{height:.601}],
   parents:[4.80,-12.717,5.68,-15.37,-.251],
   vanity:[5.86,-13.143,7.50,-13.82,-.208],
   needlepoint:[4.688,-14.042,4.292,-15.411,-.507],
@@ -427,10 +433,16 @@ const bedroomViews={
   flacons:[6.864,-13.831,7.4,-13.54,-.687],
   'tall-chest':[6.856,-14.597,5.746,-12.64,-.237],
 };
-if(Object.hasOwn(bedroomViews,initialView)){
-  const [x,z,cx,cz,pitch]=bedroomViews[initialView];
+function openInteriorView(id){
+  const [x,z,cx,cz,pitch,detail]=interiorViews[id];
+  if(blocked(x,z))return false;
   chooseView('walk',[x,z]);walkYaw=Math.atan2(x-cx,z-cz);walkPitch=pitch;
-  if(initialView==='bath-stool'){stoolCloseup=true;walkPos.y=surfaceHeight(x,z)+.601;}
+  if(detail){detailView=detail;walkPos.y=surfaceHeight(x,z)+detail.height;updatePerspectiveLens();}
+  return true;
+}
+for(const name of ['bowl','incense','desk'])$('#see-'+name).onclick=()=>openInteriorView('office-'+name);
+if(Object.hasOwn(interiorViews,initialView)){
+  if(!openInteriorView(initialView))chooseView('walk');
 }else if(initialView==='entry')chooseView('walk',[floorPlan.entrance.axis,house.group.userData.frontDoor.z-.28]);
 else if(initialView==='front-brass'){
   chooseView('walk',[site.house.frontDoorX,house.group.userData.frontDoor.z+3.25]);walkYaw=0;walkPitch=-.04;

@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict';
+import * as T from '../dist/vendor/three.module.min.js';
+import {site} from '../dist/js/site.js';
+import {floorPlan as plan} from '../dist/js/floorplan.js';
+import {buildMothersOffice} from '../dist/js/mothers-office.js';
+import {buildRememberedInterior} from '../dist/js/remembered-interior.js';
+import {buildTablesStorage} from '../dist/js/tables-storage.js';
+
+const room=buildMothersOffice(T,site,plan);
+const all=[...room.items,...buildRememberedInterior(T,site,plan).items,...buildTablesStorage(T,site,plan).items];
+const item=id=>all.find(o=>o.id==='office-'+id);
+const near=(a,b)=>assert(Math.abs(a-b)<.0005,a+' differs from '+b);
+const shelf=item('shelf'),low=item('low-shelf'),bowl=item('bowl'),burner=item('incense');
+near(low.x+low.width/2,shelf.x-shelf.width/2);
+assert(low.height<shelf.height*.54);
+assert(bowl.x<shelf.x&&bowl.x>shelf.x-shelf.width/4);
+near(bowl.bottom,low.height);
+near(bowl.geometryBounds.min[1],plan.floorY+bowl.bottom);
+assert(bowl.geometryBounds.max[1]<plan.floorY+bowl.bottom+.308);
+const names=[];
+room.group.traverse(o=>{if(o.isMesh)names.push(...o.userData.parts);});
+const count=s=>names.filter(name=>name===s).length;
+assert.equal(count('Small framed miniature'),4);
+assert.equal(count('Curved tripod leg'),3);
+assert.equal(count('Indigo boot'),3);
+assert.equal(count('Pierced bronze lid panel'),32);
+assert.equal(count('Orange lower spine label'),21);
+assert(count('Bound volume')>150);
+assert.equal(count('Scalloped rolled gilt rim'),1);
+const printer=item('printer'),computer=item('computer'),pencil=item('pencil'),desk=item('desk-main');
+near(printer.bottom,desk.height);near(computer.bottom,desk.height);
+near(burner.bottom,item('desk-return').height+.008);
+assert(printer.geometryBounds.max[0]<pencil.geometryBounds.min[0]&&pencil.geometryBounds.max[0]<item('keyboard').geometryBounds.min[0]);
+assert(printer.geometryBounds.min[2]>desk.geometryBounds.min[2]);
+assert.equal(computer.yaw,printer.yaw);
+const action=room.interactives[0];
+for(const year of [1981,1987]){
+  room.setEra(year);assert(bowl.active&&burner.active);
+  action.activate();room.update(.25);
+  assert(action.getState().angle>0&&action.getState().angle<Math.PI);
+  room.update(1);near(action.getState().angle,Math.PI);
+  const group=room.group.getObjectByName('Turn the Chinese incense burner');
+  const bounds=new T.Box3().setFromObject(group),center=bounds.getCenter(new T.Vector3());
+  near(center.x,burner.x);near(center.z,burner.z);near(bounds.min.y,burner.bottom+plan.floorY);
+  action.activate();room.update(1);near(action.getState().angle,0);
+}
+console.log('Office shelving, bowl, reversible turn, printer and CRT placements verified in both years.');

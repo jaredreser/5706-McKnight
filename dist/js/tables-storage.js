@@ -125,16 +125,17 @@ export function buildTablesStorage(THREE,site,plan,assets={}){
   }
   function deskSegment(def,{pedestal=false}={}){
     const {width:w,depth:d,height:h}=def,p=kit.item({category:'furniture',symbol:'desk',...def});
-    board(p,'wood desk worktop',w,d,.045,h-.045,wood,{radius:.025});
+    board(p,'wood desk worktop',w,d,.045,h-.045,chestnut,{radius:.015});
     kit.box(p,'desk rear modesty panel',w-.10,.36,.024,0,h-.245,-d/2+.045,edge);
     for(const sx of [-1,1])for(const sz of [-1,1])kit.box(p,'desk square leg',.045,h-.045,.045,sx*(w/2-.075),(h-.045)/2,sz*(d/2-.07),wood);
     if(pedestal){
-      const x=w/2-.25;
-      kit.box(p,'desk drawer pedestal',.37,h-.125,d-.095,x,(h-.125)/2+.06,-.015,wood);
+      const x=w/2-.276;
+      kit.box(p,'desk drawer pedestal',.524,h-.125,d-.095,x,(h-.125)/2+.06,-.015,wood);
       for(let row=0;row<3;row++){
         const dh=(h-.19)/3,y=.07+(row+.5)*dh;
-        kit.box(p,'desk drawer front',.343,dh-.014,.022,x,y,d/2-.032,oak);
-        kit.box(p,'desk drawer pull',.10,.012,.018,x,y+.015,d/2-.012,brass);
+        kit.box(p,'desk drawer front',.485,dh-.014,.022,x,y,d/2-.032,oak);
+        kit.box(p,'Recessed desk handle',.223,.024,.004,x,y+.041,d/2-.019,inset);
+        kit.box(p,'Wood drawer grip',.216,.012,.011,x,y+.05,d/2-.016,wood);
       }
     }
     return p;
@@ -186,8 +187,7 @@ export function buildTablesStorage(THREE,site,plan,assets={}){
   // of the L as a solid collision box. Closet access stays clear to the east.
   deskSegment({id:'office-desk-main',name:'Office desk main worktop',roomId:'office',x:4.75,z:-5.94,width:1.90,depth:.60,height:.75,yaw:Math.PI,notes:'L-shaped desk follows the southwest office corner of the sketch.'},{pedestal:true});
   deskSegment({id:'office-desk-return',name:'Office desk return',roomId:'office',x:4.075,z:-6.83,width:.55,depth:1.18,height:.75});
-  officeChair({id:'office-chair',name:'Office swivel chair',roomId:'office',x:5.15,z:-6.96});
-  bookshelf({id:'office-shelf',name:'Office north-wall shelf',roomId:'office',x:6.65,z:-8.57,width:1.70,depth:.32,height:1.66},{levels:4});
+  officeChair({id:'office-chair',name:'Office swivel chair',roomId:'office',x:5.21,z:-6.895});
   // IMG_0027 resolves this same remembered storage piece as an oak lower
   // two-door cabinet with books above. Reuse its ID and the east wall rather
   // than crowding the room with an additional cabinet. The northward shift

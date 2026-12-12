@@ -42,7 +42,8 @@ if(!['open','closed'].includes(garageDoorState))throw new Error('Preview --garag
 const roomPhotoView=process.argv.includes('--room-photos');
 const furnitureDetails=process.argv.includes('--with-patio');
 const bathView=process.argv.includes('--parents-bath');
-const tvRoomView=bathView||process.argv.includes('--tv-room');
+const officeView=process.argv.includes('--office');
+const tvRoomView=officeView||bathView||process.argv.includes('--tv-room');
 const propertyDetails=process.argv.includes('--property-details');
 const eastElevation=process.argv.includes('--east-elevation');
 const hallView=process.argv.includes('--entrance-hall');
@@ -161,7 +162,7 @@ group.updateMatrixWorld(true);
 const payload={
   format:'three-mesh-preview-v1',
   description:'Actual scene geometry, transforms, UVs, instance colors and textures, including isolated original-pixel artwork, the reference-guided 1987 painting recreation and printed comic covers. Three Y-up converted to Blender Z-up at import.',
-  sceneMode:closetToysOnly?'closet-toy-display-details':wardrobeOnly?'wardrobe-details':hallView?'entrance-hall':frontEntryView?'front-entry-details':eastElevation?'east-elevation':rearWindowView?'rear-window-review':bathView?'parents-bath-review':tvRoomView?'tv-room-photo-review':roomPhotoView?'room-photo-review':vehiclesOnly?'vehicle-details':garageView?'garage-cutaway':interiorView?'interior-cutaway':propertyDetails?'property-details':'exterior',includeLabels,
+  sceneMode:closetToysOnly?'closet-toy-display-details':wardrobeOnly?'wardrobe-details':hallView?'entrance-hall':frontEntryView?'front-entry-details':eastElevation?'east-elevation':rearWindowView?'rear-window-review':officeView?'office-review':bathView?'parents-bath-review':tvRoomView?'tv-room-photo-review':roomPhotoView?'room-photo-review':vehiclesOnly?'vehicle-details':garageView?'garage-cutaway':interiorView?'interior-cutaway':propertyDetails?'property-details':'exterior',includeLabels,
   year,sky:daylightSky,garageDoors:house.garage?.controls.getState()||null,propertyColor:propertyColor?.getState()||null,neighborhood:neighborhood.metadata,
   calibration,site,floorPlan,furnishings:furnishings.items,backyard:backyard.items,photoProps:photoProps.items,televisionSlideshow:tvSlideshow.getState(),garage:house.garage?.items||[],materials:[],meshes:[],lines:[],sourceHashes:{},
 };
@@ -207,6 +208,9 @@ const vector=new THREE.Vector3(),normal=new THREE.Vector3();
 const instance=new THREE.Matrix4(),matrix=new THREE.Matrix4(),normalMatrix=new THREE.Matrix3();
 let triangleCount=0;
 for(const object of objects) {
+  // A batch can span several rooms. Keep shared batches and the house shell.
+  const owners=object.userData.furnishingIds;
+  if(officeView&&owners?.length&&!owners.some(id=>id.startsWith('office-')))continue;
   if(object.isLine){
     const a=object.geometry.attributes.position,points=[];
     for(let i=0;i<a.count;i++){vector.fromBufferAttribute(a,i).applyMatrix4(object.matrixWorld);points.push(...vector.toArray());}

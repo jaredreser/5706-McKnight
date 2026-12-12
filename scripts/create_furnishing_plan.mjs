@@ -69,7 +69,23 @@ function itemSymbol(item){
   const l=(x0,y0,x1,y1,extra='')=>add(`<line x1="${n(x0)}" y1="${n(y0)}" x2="${n(x1)}" y2="${n(y1)}" ${extra}/>`);
   const e=(cx,cy,rx,ry,ef='none',extra='')=>add(`<ellipse cx="${n(cx)}" cy="${n(cy)}" rx="${n(rx)}" ry="${n(ry)}" fill="${ef}" ${extra}/>`);
   const label=(s,sz=.13)=>add(`<text x="0" y="${n(sz*.34)}" text-anchor="middle" font-size="${sz}" font-family="DejaVu Sans,Arial,sans-serif" fill="${stroke}" stroke="none">${esc(s)}</text>`);
-  if(item.id==='master-bed'){
+  if(item.id==='office-incense'){
+    e(0,0,.085,.085,'#852318');e(0,0,.057,.057,'#6d5832');e(0,0,.017,.017,'#f6c266');
+  }else if(item.id==='office-bowl'){
+    e(0,0,.114,.037,'#e9a49b');e(0,.005,.073,.017,'#fff5e3');
+  }else if(item.id==='office-stand'){
+    r(-w/2,-d/2,w,d,'#473536',.008);e(-.116,0,.056,.056,'#241819');
+  }else if(item.id==='office-plant'){
+    e(0,0,.14,.14,'#9c704b');
+    for(let j=0;j<9;j++){
+      const a=j*Math.PI*2/9;
+      e(.152*Math.cos(a),.152*Math.sin(a),.069,.069,j%2?'#79936e':'#577850');
+    }
+  }else if(item.id==='office-pencil'){
+    l(0,-.08,0,.08,'stroke="#d79928"');
+  }else if(item.id==='office-basket'){
+    e(0,0,.13,.12,palette.cream);
+  }else if(item.id==='master-bed'){
     r(-w/2,-d/2,w,d,palette.wood,.04);
     r(-w/2+.03,-d/2+.08,w-.06,d-.11,'#bed1d8',.065);
     for(const sx of [-1,1]){
@@ -361,7 +377,7 @@ text('2 m / 6.6 ft',71+scale,1576,12,palette.muted);
 text(`${activeItems.length} active ${year} assemblies · same coordinates as the 3D scene`,1380,1580,12,palette.muted,'end');
 text('Source: family layout and photographs + approved room geometry. Reconstruction study, not an architectural survey.',1380,1607,11,palette.muted,'end');
 
-const sourceFiles=['site.js','floorplan.js','furnishing-kit.js','furnishings.js','parents-bedroom.js','bedroom-mirror.js','parents-bathroom.js','bathroom-fixtures.js','kitchen-utility.js','kitchen-photo-details.js','kitchen-snacks.js','tables-storage.js','formal-dining-set.js','remembered-interior.js','childhood-bedroom.js','bedroom-folk-textile.js','bedroom-racing-set.js','childhood-crib.js','childhood-changing-table.js','baby-photo-props.js','baby-playroom-toys.js','family-room-crib.js','childhood-keepsakes.js','childhood-wardrobe.js','family-shelf.js','closet-toy-shelf.js','closet-toy-assets.js','closet-toy-catalog.js','bedroom-photo-assets.js','tv-room-layout.js','tv-room-furniture.js','tv-room-stereo.js','tv-room-corner.js','tv-room-shell.js','tv-room-photo-assets.js','front-room-curtains.js'];
+const sourceFiles=['site.js','floorplan.js','furnishing-kit.js','furnishings.js','mothers-office.js','office-enamel.js','parents-bedroom.js','bedroom-mirror.js','parents-bathroom.js','bathroom-fixtures.js','kitchen-utility.js','kitchen-photo-details.js','kitchen-snacks.js','tables-storage.js','formal-dining-set.js','remembered-interior.js','childhood-bedroom.js','bedroom-folk-textile.js','bedroom-racing-set.js','childhood-crib.js','childhood-changing-table.js','baby-photo-props.js','baby-playroom-toys.js','family-room-crib.js','childhood-keepsakes.js','childhood-wardrobe.js','family-shelf.js','closet-toy-shelf.js','closet-toy-assets.js','closet-toy-catalog.js','bedroom-photo-assets.js','tv-room-layout.js','tv-room-furniture.js','tv-room-stereo.js','tv-room-corner.js','tv-room-shell.js','tv-room-photo-assets.js','front-room-curtains.js'];
 const sourceHashes={};for(const file of sourceFiles)sourceHashes[file]=createHash('sha256').update(await fs.readFile(path.join(root,'dist/js',file))).digest('hex');
 const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title description"><title id="title">5706 McKnight furnished interior plan, ${year}</title><desc id="description">Scaled ${year} plan showing only this era's active furnishings: ${year===1981?'an inferred bedroom crib and the photographed natural wooden family-room crib':'the photographed yellow child bed'}, seating, television, office equipment, bathroom fixtures, kitchen appliances, utility equipment, tables and storage. Furniture footprints and door gaps match the 3D model. Separate exits connect the kitchen east to the courtyard and the utility north to the backyard; the former west utility opening is closed. The family-room opening remains a large window. Backyard is up and front porch down. Exact fixture choices and finishes are provisional.</desc><metadata>${esc(JSON.stringify({source:'IMG_9940.jpeg',year,floorPlanVersion:floorPlan.version,rearExteriorDoors:rearDoorDiagrams,scalePixelsPerMeter:scale,assemblies:activeItems.length,activeItemIds:activeItems.map(item=>item.id),sourceHashes}))}</metadata><g font-family="DejaVu Sans,Arial,Helvetica,sans-serif">${out.join('\n')}</g></svg>`;
 await fs.mkdir(path.join(root,'dist/previews'),{recursive:true});
@@ -424,6 +440,12 @@ The 1981 walker sits between the television and record console, with clearance f
 
 The photographs establish the furniture finishes and shapes, but they do not establish a measured arrangement. Furniture sizes, the precise chair/table positions, sheet sizes and the continuation of wood paneling around unseen walls are interpretations within the existing room. See \`docs/TV_ROOM_FURNITURE.md\`, \`docs/TV_ROOM_FINISHES.md\` and \`docs/TV_ROOM_TEXTURES.md\` for the construction and image evidence.
 
+## Mother’s office
+
+The low case stands to the left of the taller two-bay bookcase on the north wall. The third shelf down in its left bay holds the bowl. The twelve scallops, plum branches and pink blossoms follow the close-up. The Chinese incense burner has a single gilded dragon around the body, a pierced bronze lid and three feet. Its position on the desk return is an estimate. Space or Interact turns the burner to show the other side.
+
+The computer has a low base, with the keyboard directly in front. A yellow pencil lies between the keyboard and the dot-matrix printer. The corkboard holds several pinned sheets. The answering machine remains on the desk. The same arrangement appears in both years pending earlier photographs. Exact measurements, equipment makes, spines and hidden ornament are interpretations.
+
 ## Bathroom interpretation
 
 The parents’ bathroom has a south-wall mirror above two rows of light blue square tiles and a rounded tile cap. The paler countertop uses the same estimated 108 mm tile on the diagonal. A plant and the yellow floral picture occupy the left end as you face the mirror. Only the surface of the picture and its painted frame is sampled from IMG_0133. IMG_0134 and IMG_0136 guide the pink jar, brushes, wall fittings and recessed sink. The towel on the opposite wall is inferred from its reflection.
@@ -452,9 +474,9 @@ The washer and dryer face north from the south partition at X = −7.34 and −6
 
 ## Tables and storage interpretation
 
-The oval polished-mahogany dining table has six matching carved splat-back chairs with dark upholstered seats, based on the supplied IMG_0050.jpeg dining-room photograph and the approved furniture visualization. Original table/chair centers and access routes are retained. The kitchen breakfast table has two chairs, and the smaller kids table has a stool. The living room has a low coffee table and front-wall buffet. The child’s room has the photographed low wooden table and rocking chair, drawer chest and shelf. The office has an L-shaped desk, swivel chair and north-wall shelf; the family room has the photographed oak book cabinet along its east side. The large front living/dining room has the patterned curtains, cream sheers and dark poles from \`IMG_0026.jpeg\`, around its existing street-facing windows.
+The oval polished-mahogany dining table has six matching carved splat-back chairs with dark upholstered seats, based on the supplied IMG_0050.jpeg dining-room photograph and the approved furniture visualization. Original table/chair centers and access routes are retained. The kitchen breakfast table has two chairs, and the smaller kids table has a stool. The living room has a low coffee table and front-wall buffet. The child’s room has the photographed low wooden table and rocking chair, drawer chest and shelf. The office has an L-shaped desk, swivel chair and two north-wall bookcases. The family room has the photographed oak book cabinet along its east side. The large front living/dining room has the patterned curtains, cream sheers and dark poles from \`IMG_0026.jpeg\`, around its existing street-facing windows.
 
-The dining style and color are photo-guided; its exact furniture dimensions and any hidden construction remain estimated. Cabinet fronts and other furniture details not established by photographs remain assumptions. Book spines are plain and unmarked. The office desk is built from two touching rectangular segments so the empty working space inside the L remains open for walking.
+The dining style and color are photo-guided; its exact furniture dimensions and any hidden construction remain estimated. Cabinet fronts and other furniture details not established by photographs remain assumptions. Office book spines use decorative markings because titles are unclear. The office desk is built from two touching rectangular segments so the empty working space inside the L remains open for walking.
 
 ## Coordinates and dimensions
 
