@@ -33,6 +33,8 @@ if(![1982,1986].includes(year))throw new Error('Preview --year must be 1982 or 1
 const interiorView=process.argv.includes('--interior');
 const vehiclesOnly=process.argv.includes('--vehicles-only');
 const garageView=process.argv.includes('--garage');
+const garageDoorState=arg('--garage-doors','open');
+if(!['open','closed'].includes(garageDoorState))throw new Error('Preview --garage-doors must be open or closed.');
 const roomPhotoView=process.argv.includes('--room-photos');
 const tvRoomView=process.argv.includes('--tv-room');
 const propertyDetails=process.argv.includes('--property-details');
@@ -80,7 +82,8 @@ const furnishings=buildFurnishings(THREE,site,floorPlan,{...photoAssets,...close
 tvSlideshow.setPlaying(false,0);
 const backyard=buildBackyardMemories(THREE,site);
 const photoProps=buildPhotoProps(THREE,site);
-furnishings.setEra(year);photoProps.setEra(year);grounds.setEra(year);backyard.setEra(year);
+house.setEra(year);furnishings.setEra(year);photoProps.setEra(year);grounds.setEra(year);backyard.setEra(year);
+house.garage?.controls.setOpen(garageDoorState==='open',{immediate:true});
 if(garageView&&house.garage?.roofGroup)house.garage.roofGroup.visible=false;
 if(roomPhotoView||tvRoomView){house.roofGroup.visible=false;house.ceilingGroup.visible=false;interior.ceilingGroup.visible=false;house.setDoorsOpen(true);}
 if(interiorView){
@@ -129,7 +132,7 @@ const payload={
   format:'three-mesh-preview-v1',
   description:'Actual scene geometry, transforms, UVs, instance colors and textures, including isolated original-pixel artwork and printed comic covers. Three Y-up converted to Blender Z-up at import.',
   sceneMode:closetToysOnly?'closet-toy-display-details':wardrobeOnly?'wardrobe-details':tvRoomView?'tv-room-photo-review':roomPhotoView?'room-photo-review':vehiclesOnly?'vehicle-details':garageView?'garage-cutaway':interiorView?'interior-cutaway':propertyDetails?'property-details':'exterior',includeLabels,
-  year,propertyColor:propertyColor?.getState()||null,neighborhood:neighborhood.metadata,
+  year,garageDoors:house.garage?.controls.getState()||null,propertyColor:propertyColor?.getState()||null,neighborhood:neighborhood.metadata,
   calibration,site,floorPlan,furnishings:furnishings.items,backyard:backyard.items,photoProps:photoProps.items,televisionSlideshow:tvSlideshow.getState(),garage:house.garage?.items||[],materials:[],meshes:[],lines:[],sourceHashes:{},
 };
 for(const name of (await fs.readdir(path.join(root,'dist/js'))).filter(name=>name.endsWith('.js')).sort()) {

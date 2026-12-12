@@ -229,7 +229,7 @@ function windowVertical(x,z,w,direction=1){
 }
 windowHorizontal(courtX,rear,doors.familyWindow.width,1,3);
 const span=right-left;
-for(const [center,fraction,sections] of [[.135,.155,2],[.355,.175,3],[.80,.225,3]])windowHorizontal(left+span*center,front,span*fraction,-1,sections);
+for(const window of Object.values(doors.frontWindows))windowHorizontal(left+span*window.centerFraction,front,window.width??span*window.widthFraction,-1,window.columns);
 windowHorizontal((h.westWing.x0+h.westWing.x1)/2,wz,1.20,1,2);
 for(const x of doors.masterRearWindows.centers)windowHorizontal(x,ez,doors.masterRearWindows.width,1,2);
 windowVertical(left,rear+(front-rear)*.31,.83,1);

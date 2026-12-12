@@ -37,6 +37,7 @@ const photoCrops=new Map([
   ['IMG_0042.jpeg',[[42,137],[1484,112],[1436,991],[155,1067]]],
   ['IMG_0043.jpeg',[[2,177],[1486,160],[1431,1079],[75,1149]]],
   ['IMG_0044.jpeg',[[2,139],[1432,146],[1339,1016],[93,1036]]],
+  ['IMG_0045.jpeg',[[2,264],[1468,252],[1348,950],[59,964]]],
 ]);
 const rectifyPhotoPython=String.raw`
 import io,json,sys
@@ -142,10 +143,11 @@ const sourcePlan=[
   ['baby-wicker-bassinet','IMG_0042.jpeg','baby-memories','Baby in the white wicker bassinet with a colorful liner'],
   ['baby-changing-table-mobile','IMG_0043.jpeg','baby-memories','Baby on the changing table below the hanging mobile'],
   ['baby-super-coupe-walker','IMG_0044.jpeg','baby-memories','Baby in the white Super Coupe walker'],
+  ['front-house-curb-garage','IMG_0045.jpeg','exterior-aerial','1982 front of the house, 5706 curb number and garage door windows'],
 ];
 
 const duplicateAliases=new Map([['IMG_9949(1).jpeg','IMG_9949.jpeg'],['IMG_9959(1).jpeg','IMG_9959.jpeg']]);
-assert.equal(sourcePlan.length,48,'Expected all 48 unique supplied photographs.');
+assert.equal(sourcePlan.length,49,'Expected all 49 unique supplied photographs.');
 assert.equal(new Set(sourcePlan.map(item=>item[0])).size,sourcePlan.length,'Slide IDs must be unique.');
 assert.equal(new Set(sourcePlan.map(item=>item[1])).size,sourcePlan.length,'Source filenames must appear once.');
 const found=(await fs.readdir(sourceDirectory)).filter(name=>/\.(?:jpe?g|png|webp)$/i.test(name)).sort();
@@ -218,7 +220,7 @@ const manifest={version:1,slideCount:slides.length,secondsPerSlide:5,loopDuratio
   settings:{format:'image/webp',maxEdge,quality,resize:'Complete source frame fitted to the maximum edge unless sourceTreatment records an authorized print-boundary crop and perspective correction.',
     colorTreatment:'Original image colors retained through normal image decoding and WebP encoding; no color enhancements or creative edits.',
     cropping:true,perspectiveCorrection:true,albumFramesPreserved:false,sourceOriginalsModified:false,
-    croppedSources:[...photoCrops.keys()],retainedFrames:'The first 45 slides retain their existing frames, encoded bytes and per-slide records. The first 43 preserve full source frames; IMG_0040.jpeg and IMG_0041.jpeg retain their earlier print crops. Only the three new IMG_0042.jpeg, IMG_0043.jpeg and IMG_0044.jpeg prints are prepared in this extension.'},
+    croppedSources:[...photoCrops.keys()],retainedFrames:'The first 48 slides retain their existing frames, encoded bytes and per-slide records. The first 43 preserve full source frames; IMG_0040.jpeg through IMG_0044.jpeg retain their earlier print crops. Only the new IMG_0045.jpeg front-house print is prepared in this extension.'},
   display:'Existing in-scene television only; slideshow timing and framing are handled by the television runtime.',
   duplicates,uniqueSourceHashes:sourceHashes.size,sourceTotalBytes:slides.reduce((sum,slide)=>sum+slide.sourceBytes,0),
   outputTotalBytes:slides.reduce((sum,slide)=>sum+slide.bytes,0),slides};

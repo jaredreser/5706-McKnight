@@ -266,9 +266,9 @@ function interactionTarget(){
   if(driving.active)return {kind:'exit',label:'Get out'};
   const car=driving.nearestVehicle(walkPos);
   if(car)return {kind:'car',car,label:`Drive ${car.id==='mustang'?'Mustang':car.id==='volvo'?'Volvo':'Jeep'}`};
-  if(!furnishings.group.visible)return null;
   let nearest=null,distance=Infinity;
-  for(const target of furnishings.interactives||[]){
+  const targets=[...(furnishings.group.visible?furnishings.interactives:[]),...(house.garage?.interactives||[])];
+  for(const target of targets){
     if(target.isAvailable&&!target.isAvailable())continue;
     const d=Math.hypot(target.x-walkPos.x,target.z-walkPos.z);
     if(d<distance&&d<=(target.range??1.8)&&visibleInteraction(target)){nearest=target;distance=d;}
@@ -320,10 +320,17 @@ function moveWalk(strafe,forward){
 window.addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);perspective.aspect=innerWidth/innerHeight;updatePerspectiveLens(true);resizePlan();});
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();$('#error').hidden=false;$('#error-message').textContent='The browser paused its graphics context. Reload the view to continue.';});
 let previous=performance.now(),frames=0;
+function garageOpeningOccupied(zone){
+  if(view==='walk'&&!driving.active&&walkPos.x>zone.minX-.22&&walkPos.x<zone.maxX+.22&&walkPos.z>zone.minZ-.22&&walkPos.z<zone.maxZ+.22)return true;
+  return vehicles.colliders.some(c=>c.enabled!==false&&c.maxX>zone.minX&&c.minX<zone.maxX&&c.maxZ>zone.minZ&&c.minZ<zone.maxZ);
+}
 function animate(now){
   requestAnimationFrame(animate);const dt=Math.min((now-previous)/1000,.04);previous=now;
   tvSlideshow.update(now);
-  if(!document.hidden)furnishings.update(dt);
+  if(!document.hidden){
+    furnishings.update(dt);
+    house.garage?.controls.update(dt,{occupied:garageOpeningOccupied});
+  }
   if(view==='walk'){
     const command=input.sample();
     if(driving.active){
@@ -361,7 +368,7 @@ function clearWalkingPosition(){
 function applyYear(year,{announce=true}={}){
   const disabled=new Set(colliders.filter(c=>c.enabled===false));
   resetControls();driving.pause();
-  furnishings.setEra(year);photoProps.setEra(year);grounds.setEra(year);backyard.setEra(year);
+  house.setEra(year);furnishings.setEra(year);photoProps.setEra(year);grounds.setEra(year);backyard.setEra(year);
   $('#room-drawing').setAttribute('href',year===1982?'./previews/furnished-plan-1982.svg':'./previews/furnished-plan.svg');
   // A newly visible crib or outdoor toy must not trap a visitor or parked car.
   driving.clearNewObstacles(colliders.filter(c=>disabled.has(c)&&c.enabled!==false));

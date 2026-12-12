@@ -1,4 +1,5 @@
 import {buildEastFence} from './east-fence.js';
+import {buildCurbAddress} from './curb-address.js';
 
 /**
  * Exterior ground surfaces and period planting. All coordinates are metres.
@@ -333,6 +334,11 @@ export function buildGrounds(THREE, site, mats = {}) {
   let cursor=groundX0;
   for(const [a,b]of merged){curbSegment(cursor,a,street.z0);cursor=b;}
   curbSegment(cursor,groundX1,street.z0);
+  // IMG_0045 shows the painted address just east of the driveway ramp.
+  // Follow the existing curb profile and keep the driveway opening clear.
+  const drivewayCurbEast=Math.max(...driveAtCurb)+.18;
+  const curbAddress=buildCurbAddress(THREE,{x:drivewayCurbEast+.54,streetZ:street.z0,yardY:Y,roadY});
+  group.add(curbAddress);group.userData.curbAddress=curbAddress.userData.curbAddress;
   const southOpenings=[];
   for(const p of contextPaving.filter(p=>p.side==='south'&&p.type==='driveway')){const span=spansAtZ(p.points,street.z1+.03);for(let i=0;i+1<span.length;i+=2)southOpenings.push([span[i]-.08,span[i+1]+.08]);}
   if(junction)southOpenings.push([crossX0-junction.cornerRadius,crossX1+junction.cornerRadius]);

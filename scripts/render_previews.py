@@ -209,6 +209,11 @@ if source.get('sceneMode') in ('room-photo-review','wardrobe-details','closet-to
     detail_data=bpy.data.lights.new('Interior review soft fill','AREA');detail_data.energy=125;detail_data.shape='DISK';detail_data.size=2.4;detail_data.color=(1.0,.97,.91)
     detail_fill=bpy.data.objects.new('Interior review soft fill',detail_data);bpy.context.collection.objects.link(detail_fill)
 views={
+    'front-1982-v27':{'position':(-3.2,2.10,13.6),'target':(0,1.92,-1.5),'lens':27},
+    'front-1986-v27':{'position':(-3.2,2.10,13.6),'target':(0,1.92,-1.5),'lens':27},
+    'garage-closed-v27':{'position':(-9.2,1.90,-16.25),'target':(-7.85,1.42,-21.6),'lens':25},
+    'garage-open-v27':{'position':(-9.2,1.90,-16.25),'target':(-7.85,1.42,-21.6),'lens':25},
+    'curb-address-v27':{'position':(-7.25,.66,14.0),'target':(-7.24,.08,12.65),'lens':30},
     'child-nursery-1982-v26':{'position':(6.60,1.965,-2.08),'target':(3.50,1.35,-3.10),'lens':23},
     'changing-table-mobile-v26':{'position':(5.30,1.80,-3.06),'target':(2.74,1.66,-3.15),'lens':24},
     'wicker-bassinet-v26':{'position':(6.35,1.72,-3.13),'target':(5.78,.80,-2.20),'lens':38},
@@ -349,7 +354,7 @@ for name in args.views.split(','):
     webp=out/(name+'.webp')
     subprocess.run([python,'-c','from PIL import Image;import sys;Image.open(sys.argv[1]).save(sys.argv[2],"WEBP",quality=94,method=6)',str(png),str(webp)],check=True)
     item={'view':name,'path':str(webp),'seconds':round(time.time()-start,2),'bytes':webp.stat().st_size,'camera':v,
-          'sceneMode':source.get('sceneMode','exterior'),'year':source.get('year',1986),'propertyColor':source.get('propertyColor'),'neighborhood':source.get('neighborhood'),'includeLabels':source.get('includeLabels',False),'televisionSlideshow':source.get('televisionSlideshow'),'sourceHashes':source['sourceHashes'],'assetHashes':source.get('assetHashes',{})}
+          'sceneMode':source.get('sceneMode','exterior'),'year':source.get('year',1986),'garageDoors':source.get('garageDoors'),'propertyColor':source.get('propertyColor'),'neighborhood':source.get('neighborhood'),'includeLabels':source.get('includeLabels',False),'televisionSlideshow':source.get('televisionSlideshow'),'sourceHashes':source['sourceHashes'],'assetHashes':source.get('assetHashes',{})}
     prior[name]=item;save_provenance()
     results.append(item);print('PREVIEW_READY '+json.dumps(item),flush=True)
 print('PREVIEWS_COMPLETE '+json.dumps(results),flush=True)

@@ -59,9 +59,12 @@ export function buildFrontRoomCurtains(THREE,site,plan){
   const finial=kit.material('front-room dark turned curtain finials',0x4d3b29,{wood:false,roughness:.61,metalness:.25});
   const top=2.17,low=.045,rodY=2.225;
   const windows=[
-    {id:'front-dining',name:'Front dining window',x:L+W*.135,width:W*.155,roomId:'dining'},
-    {id:'front-living',name:'Front living window',x:L+W*.355,width:W*.175,roomId:'living'},
-  ];
+    {id:'front-dining',name:'Front dining window',opening:'west',roomId:'dining'},
+    {id:'front-living',name:'Front living window',opening:'middle',roomId:'living'},
+  ].map(window=>{
+    const opening=h.exteriorOpenings.frontWindows[window.opening];
+    return {...window,x:L+W*opening.centerFraction,width:opening.width??W*opening.widthFraction};
+  });
   const roomBounds=['dining','living'].map(id=>{
     const room=plan.rooms.find(r=>r.id===id);if(!room)throw new Error('Missing front room: '+id);
     return {id,minX:Math.min(...room.polygon.map(p=>p[0])),maxX:Math.max(...room.polygon.map(p=>p[0]))};

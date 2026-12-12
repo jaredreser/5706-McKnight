@@ -3,6 +3,7 @@
  * Roof outlines are the measured bounds; wall offsets are explicit below.
  */
 import {buildGarageContents} from './garage-contents.js';
+import {buildGarageDoors} from './garage-doors.js';
 
 export function buildHouse(THREE, site, mats) {
   const work = new THREE.Group();
@@ -41,7 +42,6 @@ export function buildHouse(THREE, site, mats) {
   const foundation = m.concrete.clone();
   foundation.color.multiplyScalar(0.84);
   const recess = new THREE.MeshStandardMaterial({color:0x26302e, roughness:0.9});
-  const shutter = new THREE.MeshStandardMaterial({color:0x4e5750, roughness:0.87});
   const insideWall = new THREE.MeshStandardMaterial({color:0xe9e3d7, roughness:0.94});
   insideWall.name='Warm white interior exterior-wall finish';
   const windowGlass = m.glass.clone();
@@ -66,9 +66,11 @@ export function buildHouse(THREE, site, mats) {
   const frontSashPaint=new THREE.MeshStandardMaterial({color:0xd8d4c8,roughness:.66,metalness:.12});
   frontSashPaint.name='Front window pale painted frame';
   const frontShutterPaint=new THREE.MeshStandardMaterial({color:0xf1eee5,roughness:.82});
-  frontShutterPaint.name='Front window white shutter paint';
+  frontShutterPaint.name='Front window era shutter paint';
+  frontShutterPaint.userData.keepColor=true;
   const frontShutterRecess=new THREE.MeshStandardMaterial({color:0xdad5c8,roughness:.88});
-  frontShutterRecess.name='White shutter shallow louver recess';
+  frontShutterRecess.name='Front shutter shallow louver recess';
+  frontShutterRecess.userData.keepColor=true;
   const windowDetails=[];
   const roofPhotoDetails={downspouts:[],pairedLight:null};
   const rearPhotoDetails={sourcePhotos:['IMG_0032.jpeg'],roofFittings:[],electricalService:null,
@@ -334,23 +336,23 @@ export function buildHouse(THREE, site, mats) {
     parent.position.set(x,bottom,z); parent.rotation.y=rotation; work.add(parent);
     for (const sign of [-1,1]) {
       const sx = sign*(width/2+0.22);
-      box('side window shutter',sx,height/2,0.055,0.34,height+0.04,0.065,shutter,parent);
-      for(let i=0;i<13;i++) box('shutter louvre',sx,0.06+i*(height-0.12)/12,0.093,0.27,0.018,0.028,m.dark,parent,false);
+      box('side window shutter',sx,height/2,0.055,0.34,height+0.04,0.065,frontShutterRecess,parent);
+      for(let i=0;i<13;i++) box('shutter louvre',sx,0.06+i*(height-0.12)/12,0.093,0.27,0.018,0.028,frontShutterPaint,parent,false);
     }
   }
   function frontShuttersAt(name,x,bottom,z,width,height,shutterWidth){
-    const parent=new THREE.Group();parent.name=name+' white side shutters';
+    const parent=new THREE.Group();parent.name=name+' paired side shutters';
     parent.position.set(x,bottom,z);work.add(parent);
     for(const side of [-1,1]){
       const cx=side*(width/2+.060+shutterWidth/2);
-      box(name+' white shutter panel',cx,height/2,.043,shutterWidth,height+.06,.045,frontShutterRecess,parent);
-      for(const edge of [-1,1])box(name+' white shutter vertical stile',cx+edge*(shutterWidth/2-.023),height/2,.076,.046,height+.06,.030,frontShutterPaint,parent);
-      for(const yy of [-.007,height/2,height+.007])box(name+' white shutter cross rail',cx,yy,.076,shutterWidth,.046,.030,frontShutterPaint,parent);
+      box(name+' shutter panel',cx,height/2,.043,shutterWidth,height+.06,.045,frontShutterRecess,parent);
+      for(const edge of [-1,1])box(name+' shutter vertical stile',cx+edge*(shutterWidth/2-.023),height/2,.076,.046,height+.06,.030,frontShutterPaint,parent);
+      for(const yy of [-.007,height/2,height+.007])box(name+' shutter cross rail',cx,yy,.076,shutterWidth,.046,.030,frontShutterPaint,parent);
       const leaves=Math.floor(height/.063);
       for(let i=0;i<leaves;i++){
         const yy=.042+i*(height-.084)/(leaves-1);
         if(Math.abs(yy-height/2)<.032)continue;
-        const louver=box(name+' white shutter louver',cx,yy,.076,shutterWidth-.074,.045,.014,frontShutterPaint,parent,false);
+        const louver=box(name+' shutter louver',cx,yy,.076,shutterWidth-.074,.045,.014,frontShutterPaint,parent,false);
         louver.rotation.x=-.34;
       }
     }
@@ -869,8 +871,8 @@ export function buildHouse(THREE, site, mats) {
   const utilityDoorDetails=rearDoor('utility',utilityDoor,true);
   const kitchenDoorDetails=rearDoor('kitchen',kitchenDoor,false);
 
-  // Detached garage. Jared confirmed both doors should be open, so this is a
-  // hollow wall shell with real passable bays, not the former solid volume.
+  // Preserve the detached garage and its open default. The photo-informed
+  // moving doors are attached after batching so their transforms stay live.
   if(g){
     const gb=g.wallY??0.14, ge=g.eaveY??2.75, gr=g.ridgeY??3.95, gi=g.wallInset??0.23;
     const gx0=g.x0+gi,gx1=g.x1-gi,gz0=g.z0+gi,gz1=g.z1-gi;
@@ -915,18 +917,7 @@ export function buildHouse(THREE, site, mats) {
       const cx=center+side*(garageDoorW/2+0.12),a=cx-garageDoorW/2,b=cx+garageDoorW/2;
       volume('garage open bay header',{x0:a,x1:b,z0:gz1-thickness,z1:gz1},gb+garageDoorH,garageTop,m.siding);
       box('garage header interior finish',cx,(gb+garageDoorH+garageTop)/2,gz1-thickness-.006,garageDoorW,garageTop-gb-garageDoorH,.012,insideWall);
-      const raisedY=gb+garageDoorH+.16,raisedZ=gz1-garageDoorH/2-.16;
-      // The four sectional panels lie overhead on their tracks. Their visible
-      // underside stays more than 2.2 m above the garage floor.
-      box('raised white garage door',cx,raisedY,raisedZ,garageDoorW,.045,garageDoorH,m.trim);
-      for(let row=0;row<4;row++){
-        const zz=gz1-.16-(row+.5)*garageDoorH/4;
-        box('raised garage door section joint',cx,raisedY-.027,gz1-.16-row*garageDoorH/4,garageDoorW,.008,.015,recess);
-        for(let col=0;col<4;col++){
-          const xx=cx-garageDoorW/2+(col+0.5)*garageDoorW/4;
-          box('raised garage door recessed panel',xx,raisedY-.034,zz,garageDoorW/4-.11,.018,garageDoorH/4-.105,doorPanel);
-        }
-      }
+      const raisedY=gb+garageDoorH+.16;
       for(const xx of [a-.04,b+.04]){
         box('garage door jamb',xx,gb+garageDoorH/2,gz1+.09,.075,garageDoorH+.12,.10,m.trim);
         colliders.push({name:'garage doorway jamb',minX:xx-.0375,maxX:xx+.0375,minZ:gz1+.04,maxZ:gz1+.14,minY:gb,maxY:gb+garageDoorH+.06});
@@ -938,11 +929,8 @@ export function buildHouse(THREE, site, mats) {
           pipe('garage curved track bend',[xx,raisedY+.05-r+r*Math.sin(t0),gz1-.16+r*Math.cos(t0)],[xx,raisedY+.05-r+r*Math.sin(t1),gz1-.16+r*Math.cos(t1)],.018,m.metal);
         }
         for(const zz of [gz1-.42,gz1-garageDoorH-.18])beam('garage door track ceiling hanger',[xx,raisedY+.05,zz],[xx,ge-.15,zz],.027,.027,m.metal);
-        for(let row=0;row<4;row++)pipe('garage door roller axle',[xx-.045,raisedY+.03,gz1-.16-(row+.5)*garageDoorH/4],[xx+.045,raisedY+.03,gz1-.16-(row+.5)*garageDoorH/4],.014,m.metal);
       }
       box('garage door lintel',cx,gb+garageDoorH+0.04,gz1+0.09,garageDoorW+0.16,0.09,0.10,m.trim);
-      box('raised garage door rubber seal',cx,raisedY-.024,gz1-.15,garageDoorW,.024,.035,m.dark);
-      box('raised garage door handle',cx,raisedY-.065,raisedZ+.45,.14,.034,.036,m.metal);
       doorways.push({id:side<0?'garage-west-bay':'garage-east-bay',centerX:cx,minX:a+.015,maxX:b-.015,outerZ:gz1+.14,innerZ:gz1-thickness,floorY:gb,clearHeight:garageDoorH,raisedDoorBottom:raisedY-.082,faces:[0,0,1]});
     }
     box('garage center pier bright face',center,gb+garageDoorH/2,gz1+.07,.18,garageDoorH,.12,m.trim);
@@ -993,14 +981,14 @@ export function buildHouse(THREE, site, mats) {
   work.traverse(o=>{if(o.isMesh)o.geometry.dispose();});
   group.userData.frontDoor={x:doorX,z:front,y:porchY};
   group.userData.porch={x0:left,x1:right,z0:front,z1:main.z1-0.20,y:porchY};
-  group.userData.referenceNote='Approved footprint and rooms retained. Jared confirmed two north-facing master windows and a white wall at the front-hall sightline. Family photographs guide muted reddish brick, dark reddish-brown roof, cream garage lap siding, pale metal window frames, sash tracks at the rear, simple six-pane front grids with white flanking shutters, folded gutters, offset downspouts and a paired eave light. IMG_0031/0033 refine the front with plain slim cream-white posts, a pale gable, continuous plain porch header and white paired doors with four dark upper lights. The right/front window is narrowed to 2.20 m and its six panes follow Jared’s explicit correction. Window dimensions, hidden details, fixture locations and exact colors remain estimates.';
-  group.userData.photoExterior={references:['IMG_9958.jpeg','IMG_9959.jpeg','IMG_9949.jpeg','IMG_9952.jpeg','IMG_9951.jpeg','IMG_9964(1).jpeg','IMG_9949(1).jpeg','IMG_9950.jpeg','IMG_9959(1).jpeg','IMG_0031.jpeg','IMG_0033.jpeg'],brickModule:[.23,.075],garageLapExposure:.25,colors:'Photo-informed muted reddish brick and darker reddish-brown roof; aged print color remains uncertain',footprintChanged:false,openingsChanged:true,openingCorrection:'Two master windows face north; the inferred east-facing opening is closed.',latestRefinement:{openingBoundsChanged:true,windowConstruction:'Six full-height rectangular panes and white flanking shutters at each front opening; the right opening is 2.20 m wide with matching bedroom window dressing. Rear courtyard sash construction is unchanged.',roofFittings:'Open folded gutter channels, rectangular offset downspouts, and a separate two-direction lamp under the north eave.',frontReferences:['IMG_0031.jpeg','IMG_0033.jpeg'],frontFinish:'White shutters beside all front windows, pale frames, plain cream-white porch posts and header, pale main gable, and soft white paired entry leaves with four dark upper lights.',preserved:'Calibrated roof and wall footprint, room boundaries, porch-post positions and doors; left front and rear aperture bounds remain unchanged. The narrowed right opening restores brick at both sides and keeps its original center.'}};
+  group.userData.referenceNote='Approved footprint and rooms retained. Jared confirmed two north-facing master windows and a white wall at the front-hall sightline. Family photographs guide muted reddish brick, dark reddish-brown roof, cream garage lap siding, pale metal window frames, sash tracks at the rear, smaller six-pane front grids with era-specific flanking shutters, folded gutters, offset downspouts and a paired eave light. IMG_0031/0033 refine the front with plain slim cream-white posts, a pale gable, continuous plain porch header and white paired doors with four dark upper lights. IMG_0045 narrows the west, middle and right/front openings to 1.40, 1.90 and 1.70 m while retaining their centers; the right window has six panes. Exterior shutters are dark blue-green in 1982 and white in 1986. Window dimensions, hidden details, fixture locations and exact colors remain estimates.';
+  group.userData.photoExterior={references:['IMG_9958.jpeg','IMG_9959.jpeg','IMG_9949.jpeg','IMG_9952.jpeg','IMG_9951.jpeg','IMG_9964(1).jpeg','IMG_9949(1).jpeg','IMG_9950.jpeg','IMG_9959(1).jpeg','IMG_0031.jpeg','IMG_0033.jpeg','IMG_0045.jpeg'],brickModule:[.23,.075],garageLapExposure:.25,colors:'Photo-informed muted reddish brick and darker reddish-brown roof; aged print color remains uncertain',footprintChanged:false,openingsChanged:true,openingCorrection:'Two master windows face north; the inferred east-facing opening is closed.',latestRefinement:{openingBoundsChanged:true,windowConstruction:'Six rectangular panes and paired shutters at each front opening; widths are 1.40, 1.90 and 1.70 m with matching interior window dressings. The west/middle shutter envelopes have approximately 0.96 m of clear brick between them. Rear courtyard sash construction is unchanged.',roofFittings:'Open folded gutter channels, rectangular offset downspouts, and a separate two-direction lamp under the north eave.',frontReferences:['IMG_0031.jpeg','IMG_0033.jpeg','IMG_0045.jpeg'],frontFinish:'Exterior shutters are dark blue-green for 1982 and warm white for 1986. Pale frames, plain cream-white porch posts and header, pale main gable, and soft white paired entry leaves with four dark upper lights remain.',preserved:'Calibrated roof and wall footprint, room boundaries, porch-post positions, doors and rear aperture bounds. All three smaller front openings retain their centers and restore brick at both sides.'}};
   group.userData.photoExterior.references.push('IMG_0032.jpeg');
   group.userData.photoExterior.latestRearRefinement={sourcePhoto:'IMG_0032.jpeg',roomAssignments:'Kitchen glazed door and utility screen door confirmed by Jared',
     openingsChanged:['Kitchen doorway added on west courtyard return','Utility doorway moved to north wall of west wing','Former west driveway-facing utility aperture closed'],
     preserved:'Family picture window, all other window apertures, interior room boundaries, front entrance and facade, roof planes and footprint',
     roofFittings:rearPhotoDetails.roofFittings.map(({id})=>id),electricalService:'Round meter, narrow weathered cabinet, conduits and short drip loop'};
-  group.userData.frontPhotoDetails={sourcePhotos:['IMG_0031.jpeg','IMG_0033.jpeg'],door:{x:doorX,z:front,width:dw,height:dh,leaves:2,upperLights:4,decorativeLowerPanels:false},porchPosts:{centers:postPositions,width:.09,decorativeCapitals:false},header:{height:.13,depth:.13},mainGable:'Plain pale painted interpretation; the photos do not resolve a board joint pattern',roofGeometryChanged:false,footprintChanged:false,frontWallApertureChanged:true,windowConstructionChanged:true,collidersChanged:true,windows:frontWindows.map(({id,x,width,height,columns,rows,shutterWidth})=>({id,x,width,height,columns,rows,panes:columns*rows,whiteShutters:true,shutterWidth})),rightWindowWidthBasis:'2.20 m photo estimate, with six panes explicitly confirmed by Jared; room footprint unchanged',eraAssignment:[1982,1986],uncertainty:'Photo colors are affected by age and exposure. Exact paint/roof product, porch connection details and hidden door construction remain estimates.'};
+  group.userData.frontPhotoDetails={sourcePhotos:['IMG_0031.jpeg','IMG_0033.jpeg','IMG_0045.jpeg'],door:{x:doorX,z:front,width:dw,height:dh,leaves:2,upperLights:4,decorativeLowerPanels:false},porchPosts:{centers:postPositions,width:.09,decorativeCapitals:false},header:{height:.13,depth:.13},mainGable:'Plain pale painted interpretation; the photos do not resolve a board joint pattern',roofGeometryChanged:false,footprintChanged:false,frontWallApertureChanged:true,windowConstructionChanged:true,collidersChanged:true,windows:frontWindows.map(({id,x,width,height,columns,rows,shutterWidth})=>({id,x,width,height,columns,rows,panes:columns*rows,whiteShutters:true,shutterWidth})),rightWindowWidthBasis:'1.70 m estimate from IMG_0045, with six panes explicitly confirmed by Jared; room footprint unchanged',shutterPaintByYear:{1982:'dark blue-green',1986:'warm white'},frontWidthEstimates:[1.40,1.90,1.70],eraAssignment:[1982,1986],uncertainty:'Photo colors are affected by age and exposure. Exact paint/roof product, porch connection details and hidden door construction remain estimates.'};
   group.userData.windowDetails=windowDetails;
   group.userData.roofPhotoDetails=roofPhotoDetails;
   group.userData.rearPhotoDetails=rearPhotoDetails;
@@ -1019,8 +1007,12 @@ export function buildHouse(THREE, site, mats) {
   let garage=null;
   if(garageInfo){
     const contents=buildGarageContents(THREE,site);group.add(contents.group);colliders.push(...contents.colliders);
-    garage={...garageInfo,...contents,roofGroup:categories.garageRoof};
+    const controls=buildGarageDoors(THREE,site,garageInfo);group.add(controls.group);colliders.push(...controls.colliders);
+    garage={...garageInfo,...contents,roofGroup:categories.garageRoof,controls,interactives:controls.interactives};
+    Object.defineProperty(garage,'doorsOpen',{enumerable:true,get:()=>controls.isOpen()});
     group.userData.garage={...garageInfo,items:contents.items,notes:contents.notes};
+    Object.defineProperty(group.userData.garage,'doorsOpen',{enumerable:true,get:()=>controls.isOpen()});
+    group.userData.garage.photoDoors=controls.group.userData;
   }
   function setDoorsOpen(open){
     categories.frontDoor.visible=!open;categories.utilityDoor.visible=!open;categories.kitchenDoor.visible=!open;
@@ -1028,5 +1020,19 @@ export function buildHouse(THREE, site, mats) {
     group.userData.doorsOpen=!!open;
   }
   setDoorsOpen(false);
-  return {group,colliders,roofGroup:categories.roof,ceilingGroup:categories.ceiling,garage,setDoorsOpen};
+  let currentEra=1986;
+  function setEra(year){
+    if(year!==1982&&year!==1986)throw new RangeError('House era must be 1982 or 1986.');
+    currentEra=year;
+    frontShutterPaint.color.setHex(year===1982?0x293e40:0xf1eee5);
+    frontShutterRecess.color.setHex(year===1982?0x1d2d2f:0xdad5c8);
+    group.userData.shutterYear=year;
+    group.userData.shutterColor=year===1982?'dark blue-green':'warm white';
+    for(const window of group.userData.frontPhotoDetails.windows){
+      window.whiteShutters=year===1986;window.shutterColor=group.userData.shutterColor;
+    }
+    return year;
+  }
+  setEra(1986);
+  return {group,colliders,roofGroup:categories.roof,ceilingGroup:categories.ceiling,garage,setDoorsOpen,setEra,getEra:()=>currentEra};
 }

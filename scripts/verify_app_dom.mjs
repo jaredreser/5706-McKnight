@@ -146,7 +146,7 @@ try{
   assert(tvProbe.controller&&model.tvSlideshow,'The app creates and exposes its real slideshow controller');
   assert.equal(await tvProbe.controller.ready,true,'The actual app supplies a nonempty photo catalog');
   for(let i=0;i<16;i++)await Promise.resolve();
-  assert.equal(model.tvSlideshow.getState().total,48,'All 48 unique photos reach the actual app controller');
+  assert.equal(model.tvSlideshow.getState().total,49,'All 49 unique photos reach the actual app controller');
   assert.equal(model.furnishings.interactives.length,3,'TV, computer and toy racing set retain independent interactions');
   const television=model.furnishings.interactives.find(target=>target.id==='family-tv-power');
   const computer=model.furnishings.interactives.find(target=>target.id==='office-computer-power');
@@ -560,6 +560,52 @@ try{
     assert(model.player.z<window.z-.20,`${year}: the family-room window incorrectly admits the avatar`);
   }
 
+  // The physical garage buttons use the same reachable interaction routing on
+  // desktop and touch, while door animation follows the actual app RAF.
+  const garage=model.house.garage,garageControls=garage.controls;
+  assert.equal(garage.interactives.length,2,'Garage can be operated from both sides');
+  const outsideButton=garage.interactives.find(target=>target.id==='garage-door-button-outside');
+  const insideButton=garage.interactives.find(target=>target.id==='garage-door-button-inside');
+  const garageSolids=[...garageControls.colliders];
+  const shutterMaterial=[...screenMaterials].find(material=>material.name==='Front window era shutter paint');
+  assert(shutterMaterial,'Actual app retains the era-controlled shutter material');
+  for(const year of [1982,1986]){
+    clickYear(year);assert.equal(model.house.getEra(),year);
+    assert.equal(shutterMaterial.color.getHex(),year===1982?0x293e40:0xf1eee5,'Year button changes the live shutter paint');
+    garageControls.setOpen(true,{immediate:true});
+    model.chooseView('walk',[outsideButton.x,garage.frontZ+.85]);tick(10);
+    assert.equal(document.querySelector('#interact-label').textContent,'Close garage doors','Outside button is reachable');
+    key('Space');key('Space',false);tick(185);
+    assert.equal(garageControls.getState().closed,true,'Space closes the animated garage doors');
+    assert(garageSolids.every(c=>c.enabled),'Closed doors have live colliders');
+    const bay=garage.doorways[0];
+    model.chooseView('walk',[bay.centerX,garage.frontZ+.80]);key('ArrowUp');tick(55);key('ArrowUp',false);
+    assert(model.player.z>garage.frontZ+.20,'Walking cannot pass through a closed garage door');
+    model.chooseView('front');tick(2);assert.equal(garageControls.getState().closed,true,'Changing the view does not reset the garage doors');
+    model.chooseView('walk',[outsideButton.x,garage.frontZ+.85]);tick(10);
+    assert.equal(document.querySelector('#interact-label').textContent,'Open garage doors');
+    document.querySelector('#interact').fire('click');tick(185);
+    assert.equal(garageControls.isOpen(),true,'The touch Interact button opens the animated garage doors');
+    assert(garageSolids.every(c=>!c.enabled),'Raised doors remove their doorway barriers');
+    model.chooseView('walk',[bay.centerX,garage.frontZ+.80]);key('ArrowUp');tick(55);key('ArrowUp',false);
+    assert(model.player.z<garage.frontZ-.60,'Walking enters the open garage bay');
+    model.chooseView('walk',[insideButton.x,garage.frontZ-.85]);tick(10);
+    assert.equal(document.querySelector('#interact-label').textContent,'Close garage doors','Inside button remains reachable');
+    garageSolids.forEach((collider,index)=>assert.equal(garageControls.colliders[index],collider));
+  }
+  const bay=garage.doorways[0],beforeObstructions=garageControls.getState().obstructionCount;
+  model.chooseView('walk',[bay.centerX,garage.frontZ+.15]);
+  garageControls.setOpen(false);tick(5);
+  assert(garageControls.getState().targetOpen,'A visitor in the doorway reverses a closing door');
+  assert(garageControls.getState().obstructionCount>beforeObstructions);
+  assert(!blocked(model.player.x,model.player.z),'Door obstruction reversal keeps the visitor clear');
+  model.chooseView('walk',[outsideButton.x,garage.frontZ+.85]);
+  garageControls.setOpen(false);tick(25);
+  const pausedGarage=garageControls.getState().openness;
+  setHidden(true);tick(30);assert.equal(garageControls.getState().openness,pausedGarage,'Hidden page pauses garage motion');setHidden(false);
+  garageControls.setOpen(true,{immediate:true});
+  reachablePrompts.push(outsideButton.id,insideButton.id);
+
   // The walking lens responds to actual view transitions and viewport changes.
   // These are camera/projection checks, not a claim of live-browser rendering.
   const resize=(width,height)=>{globalThis.innerWidth=width;globalThis.innerHeight=height;for(const fn of window.events.resize||[])fn({type:'resize'});};
@@ -595,7 +641,7 @@ try{
     'grass/road and family-car color exceptions, world-masked paving, and grayscale neighboring trees',
     'TV on and computer off at startup',
     'racing set reachable with Space and touch, real car movement, repeat protection, hidden-page pause and 1982 suppression',
-    '48-photo slideshow on the TV screen only',
+    '49-photo slideshow on the TV screen only',
     'slideshow updates from the actual app RAF',
     'hidden-page pause and visible-page resume respect TV power',
     'year switching preserves an off TV and its paused slideshow',
@@ -611,6 +657,10 @@ try{
     'both eras walk through the real kitchen and relocated utility doors with full avatar collision',
     'all three exterior door leaves and colliders follow Walk, orbit and cutaway transitions',
     'the old west utility opening and family-room window remain impassable in both eras',
+    'live exterior shutter paint follows both era buttons',
+    'garage wall controls operate with Space and touch and retain state across views',
+    'closed garage doors block walking and raised doors allow entry in both eras',
+    'garage motion pauses with a hidden page and reverses for a visitor in the opening',
   ];
   console.log(JSON.stringify({passed:true,pointer:touchMode?'coarse':'fine',scope:'Actual app event/state integration with mocked DOM/renderer and fixture slideshow image I/O, not a WebGL or browser-layout test',checks,reachablePrompts,recoveredWalkers,recoveredCar:'jeep'},null,2));
 }finally{

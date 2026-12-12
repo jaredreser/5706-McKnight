@@ -1,5 +1,19 @@
 # Exterior refinement from family photographs
 
+## Current v27 refinement from IMG_0045
+
+The original street photograph shows a narrow west opening, a broader middle opening and a moderate right bedroom opening. It also shows brick separating adjacent shutter pairs, the painted curb number and a partly visible pale garage door. The previous western shutter envelopes overlapped by approximately 7 mm. The corrected front aperture widths are **1.40 / 1.90 / 1.70 m** west to east, with the existing centers, sill height and 1.48 m window height retained. These dimensions are photo-informed estimates. The right grid remains exactly two columns by three rows. The front living/dining curtains now read the same configuration as the wall openings; the child's interior dressing already does so.
+
+The .38 / .38 / .42 m paired exterior shutters retain a .06 m gap beside their openings. Approximately .96 m of brick now separates the west and middle shutter envelopes. Jared identifies the baby-era shutters as a very dark greenish blue and the later shutters as white. `house.setEra` changes the original live paint materials to dark blue-green in 1982 and warm white in 1986. The interior bedroom louvers remain white. Room bounds, roof planes, porch posts and doors do not move.
+
+Black **5706** is painted on a shallow white patch following the rolled curb immediately east of the driveway. The .72 m patch faces the street and adds no collision volume. It is shared by both years.
+
+The northwest detached garage retains both existing bays and contents. Each moving cream door has four small dark glazed apertures in an upper section. Outside and inside center-pier buttons operate the paired doors. They start open, animate into their overhead tracks, and preserve their state across year/view changes. The partly visible photo resolves one door; matching the second leaf and its operating hardware is an interpretation. [Garage geometry and interaction](GARAGE_DOORS.md).
+
+[1982 front](../dist/previews/front-1982-v27.webp) · [1986 front](../dist/previews/front-1986-v27.webp) · [Closed garage doors](../dist/previews/garage-closed-v27.webp) · [Open garage](../dist/previews/garage-open-v27.webp) · [Painted curb](../dist/previews/curb-address-v27.webp)
+
+The sections below document earlier modeling passes and their original evidence. Their saved previews retain their own source hashes.
+
 Jared's historical backyard and street-facing photographs provide evidence for the original finishes and small details. `IMG_0031.jpeg` and `IMG_0033.jpeg` show the front entrance, porch and west gable more clearly. `IMG_0032.jpeg` adds the rear roof fittings, electrical service and two rear doors, whose room assignments Jared confirmed. The already calibrated aerial footprint remains the geometric reference.
 
 ## Building evidence
@@ -108,7 +122,7 @@ The red street bicycle, white spring horse and navy/cream baby carriage are deta
 
 ## Review views
 
-[Current front](../dist/previews/front-restored-v24.webp) · [Six-pane front windows](../dist/previews/front-six-pane-v24.webp) · [Restored red bicycle](../dist/previews/red-bicycle-restored-v24.webp)
+[Version 24 front](../dist/previews/front-restored-v24.webp) · [Six-pane front windows](../dist/previews/front-six-pane-v24.webp) · [Restored red bicycle](../dist/previews/red-bicycle-restored-v24.webp)
 
 The following earlier views retain their original provenance; the v24 front and bicycle corrections above supersede the corresponding historical appearances.
 

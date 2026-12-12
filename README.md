@@ -2,13 +2,25 @@
 
 A browser walkthrough reconstructing Jared Reser's childhood home in **1982 and 1986**.
 
-## Latest: photographed baby furnishings for 1982
+## Latest: front-window proportions, era shutters, curb address and operating garage doors
+
+The new original street photograph, `IMG_0045.jpeg`, corrects the oversized front openings. Their estimated widths are now **1.40 m west, 1.90 m middle and 1.70 m east**, preserving the established centers and the house footprint. The western shutter pairs have about **0.96 m of clear brick between them**. The right bedroom window retains **six panes**. Interior curtains and louvers follow the same smaller openings.
+
+The exterior shutters are **dark blue-green in 1982** and **warm white in 1986**, following Jared's identification of the two periods. The bedroom's interior white louvers remain white. A shallow white painted patch on the street-facing curb now carries black **5706**, just east of the driveway.
+
+The detached garage has **cream sectional doors with four dark glazed windows per leaf**. Walk up to the small button on the center post and press **Space** or tap **Interact** to open or close both doors. A second button works from inside. The doors start open, preserve their state when the year or view changes, and reverse if a visitor or car occupies the opening. Door/window proportions and the matching second leaf are reconstruction estimates from the partly visible original door.
+
+The new photograph is also on the TV. Its **49 unique pictures** remain on screen for **five seconds each**, for a nominal **4:05 loop**. All 48 previous prepared images and records are unchanged.
+
+[Front in 1982](dist/previews/front-1982-v27.webp) · [Front in 1986](dist/previews/front-1986-v27.webp) · [Garage closed](dist/previews/garage-closed-v27.webp) · [Garage open](dist/previews/garage-open-v27.webp) · [Curb address](dist/previews/curb-address-v27.webp) · [Exterior evidence](docs/EXTERIOR_PHOTOS.md) · [Garage operation](docs/GARAGE_DOORS.md)
+
+## Previous addition: photographed baby furnishings for 1982
 
 Three additional family photographs guide the **dark wooden changing dresser and pale changing pad**, **pink-lid powder container**, **hanging mobile**, **white wicker bassinet** and **cream baby walker**. These additions appear only in **1982**. The mobile's enlarged colored motifs make its photographed shapes easier to see in the walkthrough. Their exact sizes and hidden construction remain reconstruction estimates.
 
 The changing dresser occupies the west side of the child's room. A pale side cabinet supports the existing blue soldier lamp in the baby-era arrangement, and the yellow drummer lamp moves to the existing north drawers. The later west shelf remains exclusive to 1986. The bassinet sits near the crib beneath the street-facing window, an inferred position because its photograph does not establish the room. The walker stands at the northeast edge of the television room, with the photographed wood paneling supporting that room assignment. Its precise placement is also inferred. Returning to **1986** restores the established bed, shelves, lamps and childhood belongings.
 
-The television includes **48 unique pictures**, shown for **five seconds each**, for a nominal **four-minute loop**. The three new baby prints have their surrounding album margins removed and their photographic rectangles straightened. The earlier 45 prepared pictures, their source records and every original upload remain unchanged.
+That v26 update brought the television to **48 unique pictures**, shown for **five seconds each**, for its then-current **four-minute loop**. The three new baby prints have their surrounding album margins removed and their photographic rectangles straightened. The earlier 45 prepared pictures, their source records and every original upload remain unchanged.
 
 [1982 nursery](dist/previews/child-nursery-1982-v26.webp) · [Changing table and mobile](dist/previews/changing-table-mobile-v26.webp) · [Wicker bassinet](dist/previews/wicker-bassinet-v26.webp) · [Baby walker](dist/previews/baby-walker-v26.webp) · [Changing-table evidence](docs/CHILD_CHANGING_TABLE.md) · [Bassinet and walker evidence](docs/BABY_PHOTO_PROPS.md) · [Year assignments](docs/ERAS.md)
 
@@ -18,13 +30,13 @@ The two new family photographs add the **green padded chair with its zigzag afgh
 
 The furniture follows a revised perimeter arrangement: the green-chair group occupies the west side, the east striped chair sits square to its wall, and the snack table moves toward the sofa. The sofa retains its plausible **2.08 × 0.86 m** footprint. The **3.89 × 4.55 m** room polygon remains unchanged; its interior dimensions and the new furniture sizes are reconstruction estimates, not historical measurements. The actual-model audit verifies a **2.46 × 1.85 m continuous clear-floor rectangle** and a hall-to-kitchen route for both the normal visitor and a **0.70 m clearance probe**. The central space also serves circulation.
 
-That v25 update brought the television to **45 pictures**, shown for **five seconds each**, for its then-current **3:45 loop**. Its two new prints were cropped to their photographic edges and straightened, with all original uploads preserved. The current 48-picture sequence also includes the three baby photographs described above.
+That v25 update brought the television to **45 pictures**, shown for **five seconds each**, for its then-current **3:45 loop**. Its two new prints were cropped to their photographic edges and straightened, with all original uploads preserved. The current 49-picture sequence also includes the three baby photographs and the new front-house photograph described above.
 
 [Complete TV room](dist/previews/tv-room-complete-v25.webp) · [Corner details](dist/previews/tv-corner-details-v25.webp) · [Cream telephone](dist/previews/tv-telephone-v25.webp) · [Open-floor view](dist/previews/tv-room-open-floor-v25.webp) · [Room scale and clearances](docs/ROOM_SCALE_REVIEW.md) · [Furniture dimensions](docs/TV_ROOM_FURNITURE.md) · [New corner evidence](docs/TV_ROOM_CORNER.md)
 
 ## Previous corrections: front windows, simpler closet and red bicycle
 
-The front shrubs return to their earlier **rounded leafy crowns**, with configured height and width of **0.98 m** and depth of **0.86 m**. The original open front approach and the young oak's deterministic shape and era sizes remain intact. The front windows now use a dedicated **two-column, three-row grid of six panes**, with paired **white painted louvered shutters**. The right/east bedroom opening is narrowed to **2.20 × 1.48 m**, retaining its center. Its width is a visual estimate, not a survey measurement. The child's interior window dressing follows the same opening configuration. The house footprint, room dimensions, roof, porch posts and entrance remain unchanged.
+The front shrubs return to their earlier **rounded leafy crowns**, with configured height and width of **0.98 m** and depth of **0.86 m**. The original open front approach and the young oak's deterministic shape and era sizes remain intact. In that v24 revision, the front windows used a dedicated **two-column, three-row grid of six panes**, with paired **white painted louvered shutters**. The right/east bedroom opening was narrowed to **2.20 × 1.48 m**, retaining its center. The v27 refinement above supersedes that width and the white-only exterior shutter assignment. Its width is a visual estimate, not a survey measurement. The child's interior window dressing follows the same opening configuration. The house footprint, room dimensions, roof, porch posts and entrance remain unchanged.
 
 The child's closet now contains only the **mirrored RESER shirt**, **horizontal-striped bicycle shirt** and **taekwondo uniform**. The later-added light-blue shirt with suspenders and navy tracksuit are removed, along with the fan-shaped hanging by the bedroom window. **The Time Machine** is angled toward the bedroom doorway, with a small adjustment to the comic’s position on the low table. The four red/yellow/blue bin stacks continue to support the wooden tabletop.
 
@@ -38,7 +50,7 @@ One continuous white-background image above the bedroom closet clothes brings **
 
 The scene fills a **1.82 × 0.435 m** white-backed display above a single shallow wooden tray. The earlier separate cards and intermediate shelf are removed. A **3640 × 870 PNG** supplies one stable **2184 × 522 runtime texture**; the photographic figures share one flat image surface. Original source files remain byte-for-byte intact. The wardrobe and comics remain accessible. In 1982 the tray and blank white backing remain visible. **Pretender Bumblebee dates to 1989** and is intentionally included in the requested remembered collection, rather than presented as a documented 1986 release.
 
-The toy-scene update preserved the then-current **43-picture television sequence**. The two v25 TV-room photographs brought it to 45, and the three v26 baby photographs bring the current total to 48. Its four supplied toy-reference photographs retain their places in that sequence. Downloaded web references, isolated toy cutouts and the combined closet scene are excluded from the TV slideshow.
+The toy-scene update preserved the then-current **43-picture television sequence**. The two v25 TV-room photographs brought it to 45, and the three v26 baby photographs brought the total to 48; the new v27 street photograph brings it to 49. Its four supplied toy-reference photographs retain their places in that sequence. Downloaded web references, isolated toy cutouts and the combined closet scene are excluded from the TV slideshow.
 
 [Combined closet toy scene](dist/previews/closet-toy-scene.webp) · [Doorway view](dist/previews/closet-toy-scene-walking.webp) · [Collection, sources and limitations](docs/CLOSET_TOYS.md)
 
@@ -50,7 +62,7 @@ Jared’s low wooden bedroom table stands on **four stacks of colored open-front
 
 Goldfish, animal-cracker and Nilla Wafers package lettering and graphics are refined using family photographs and older package references. Exact package editions are distinguished from period interpretations in [the packaging notes](docs/KITCHEN_SNACKS.md). The modern surroundings in the new object photos are not added to the period rooms.
 
-That update brought the television to 39 photographs. Four later toy references brought it to 43, the two v25 TV-room photographs to 45, and the three v26 baby photographs to the current total of 48.
+That update brought the television to 39 photographs. Four later toy references brought it to 43, the two v25 TV-room photographs to 45, and the three v26 baby photographs to 48, and the v27 street photograph to the current total of 49.
 
 [Cookie jar](dist/previews/kitchen-ceramic-cookie-jar.webp) · [Colored bin table supports](dist/previews/child-table-colored-bins.webp) · [Period snack packages](dist/previews/kitchen-period-snacks.webp) · [Cookie jar photo notes](docs/COOKIE_JAR.md) · [Bedroom construction](docs/CHILD_BEDROOM.md)
 
@@ -60,7 +72,7 @@ The backyard photograph, `IMG_0032.jpeg`, adds a green-and-cream woven folding l
 
 Jared identifies the photo's left glass-paneled door as the **kitchen door** and the farther-right screened door as the **utility door**. The kitchen opens through the west courtyard return, and the utility opens through the north wall of the projecting west wing. The old inferred driveway-facing utility aperture is closed. The family room retains its broad window. Washer and dryer remain at the west end of the utility room but now face north from the opposite partition, and the sewing table shifts 0.25 m east to keep the real entrance usable. The raised planter moves beneath the broad window to clear the kitchen landing.
 
-These shared architectural and garden details appear in both years. That update expanded the TV to 37 photographs. The later object and family-photo additions bring the current total to 48.
+These shared architectural and garden details appear in both years. That update expanded the TV to 37 photographs. The later object, family and street photographs bring the current total to 49.
 
 [Rear courtyard](dist/previews/rear-photo-courtyard.webp) · [Kitchen and utility doors](dist/previews/rear-photo-doors.webp) · [Roof fittings](dist/previews/rear-photo-roof.webp) · [Photo evidence and placement notes](docs/REAR_COURTYARD_PHOTO.md)
 

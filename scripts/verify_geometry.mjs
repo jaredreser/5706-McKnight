@@ -385,12 +385,12 @@ check('two master-bedroom openings face north and the former east window is a so
   assert.equal(pierHit?.object.material.userData.role,'brick','The two north windows retain a solid pier between them');
 });
 
-check('front windows have white shutters and the right opening has exactly six real glass panes',()=>{
+check('front windows have separated shutters and the right opening has exactly six real glass panes',()=>{
   const windows=house.group.userData.windowDetails.filter(window=>window.name.startsWith('front '));
   assert.equal(windows.length,3);
   const east=windows.find(window=>window.name==='front east windows');
   assert.deepEqual([east.columns,east.rows,east.paneCount],[2,3,6]);
-  close(east.width,2.20,.0001,'right front opening width');
+  close(east.width,1.70,.0001,'right front opening width');
   const parts=[];house.group.traverse(object=>{if(object.isMesh)parts.push(...(object.userData.parts||[]));});
   assert.equal(parts.filter(name=>name==='front east windows rectangular glass pane').length,6);
   assert.equal(parts.filter(name=>name==='front east windows fine upper vertical muntin').length,0);
@@ -401,11 +401,39 @@ check('front windows have white shutters and the right opening has exactly six r
     assert.equal(hit?.object.material.userData.role,'glass','Each of the six pane centers must reach visible glazing');
   }
   for(const window of windows){
-    assert.equal(parts.filter(name=>name===window.name+' white shutter panel').length,2,'Each front window needs both side shutters');
+    assert.equal(parts.filter(name=>name===window.name+' shutter panel').length,2,'Each front window needs both side shutters');
   }
-  const shutterMeshes=[];house.group.traverse(object=>{if(object.isMesh&&/Front window white shutter paint|White shutter shallow louver recess/.test(object.material.name))shutterMeshes.push(object);});
+  const front=house.group.userData.frontPhotoDetails.windows;
+  assert.deepEqual(front.map(window=>window.width),[1.40,1.90,1.70]);
+  const envelopes=front.map(window=>({min:window.x-window.width/2-.06-window.shutterWidth,max:window.x+window.width/2+.06+window.shutterWidth}));
+  for(let i=1;i<envelopes.length;i++)assert(envelopes[i].min-envelopes[i-1].max>.75,'Separate window shutter pairs need visible brick space');
+  const brickX=(envelopes[0].max+envelopes[1].min)/2;
+  const brick=new THREE.Raycaster(new THREE.Vector3(brickX,1.65,east.z+.3),new THREE.Vector3(0,0,-1),0,.6).intersectObject(house.group,true)[0];
+  assert.equal(brick?.object.material.userData.role,'brick','The space between shutter pairs must be brick wall');
+  for(const window of windows){
+    const edge=window.x+window.width/2+.022;
+    const hit=new THREE.Raycaster(new THREE.Vector3(edge,1.7,window.z+.3),new THREE.Vector3(0,0,-1),0,.6).intersectObject(house.group,true)[0];
+    assert(hit,'The narrowed aperture must restore physical wall/frame at its edge');
+  }
+});
+
+check('exterior shutter paint changes by era without rebuilding openings or changing interior louvers',()=>{
+  const shutterMeshes=[];house.group.traverse(object=>{if(object.isMesh&&/Front window era shutter paint|Front shutter shallow louver recess/.test(object.material.name))shutterMeshes.push(object);});
   assert(shutterMeshes.length>=2);
-  assert(shutterMeshes.every(mesh=>Math.min(mesh.material.color.r,mesh.material.color.g,mesh.material.color.b)>.56),'Shutters must be painted white rather than dark');
+  const geometry=shutterMeshes.map(mesh=>mesh.geometry),solids=[...house.colliders];
+  for(const year of [1982,1986,1982,1986]){
+    house.setEra(year);assert.equal(house.getEra(),year);
+    assert.equal(house.group.userData.shutterYear,year);
+    for(const mesh of shutterMeshes){
+      assert.equal(mesh.material.userData.keepColor,true);
+      const c=mesh.material.color;
+      if(year===1982){assert(Math.max(c.r,c.g,c.b)<.12);assert(c.g>c.r&&c.b>c.r,'1982 paint must retain its blue-green hue');}
+      else assert(Math.min(c.r,c.g,c.b)>.56,'1986 exterior shutters must be white');
+    }
+    assert.deepEqual(shutterMeshes.map(mesh=>mesh.geometry),geometry);
+    house.colliders.forEach((collider,index)=>assert.equal(collider,solids[index]));
+  }
+  assert.throws(()=>house.setEra(1984),/1982 or 1986/);
 });
 
 check('front-door sightline reaches a white interior corner while courtyard faces remain brick',()=>{

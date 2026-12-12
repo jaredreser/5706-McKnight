@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "slideCount": 48,
+  "slideCount": 49,
   "secondsPerSlide": 5,
-  "loopDurationSeconds": 240,
+  "loopDurationSeconds": 245,
   "settings": {
     "format": "image/webp",
     "maxEdge": 960,
@@ -18,9 +18,10 @@
       "IMG_0041.jpeg",
       "IMG_0042.jpeg",
       "IMG_0043.jpeg",
-      "IMG_0044.jpeg"
+      "IMG_0044.jpeg",
+      "IMG_0045.jpeg"
     ],
-    "retainedFrames": "The first 45 slides retain their existing frames, encoded bytes and per-slide records. The first 43 preserve full source frames; IMG_0040.jpeg and IMG_0041.jpeg retain their earlier print crops. Only the three new IMG_0042.jpeg, IMG_0043.jpeg and IMG_0044.jpeg prints are prepared in this extension."
+    "retainedFrames": "The first 48 slides retain their existing frames, encoded bytes and per-slide records. The first 43 preserve full source frames; IMG_0040.jpeg through IMG_0044.jpeg retain their earlier print crops. Only the new IMG_0045.jpeg front-house print is prepared in this extension."
   },
   "display": "Existing in-scene television only; slideshow timing and framing are handled by the television runtime.",
   "duplicates": [
@@ -37,9 +38,9 @@
       "reason": "Byte-identical reupload; the original already appears once in the slideshow."
     }
   ],
-  "uniqueSourceHashes": 48,
-  "sourceTotalBytes": 17914893,
-  "outputTotalBytes": 3595008,
+  "uniqueSourceHashes": 49,
+  "sourceTotalBytes": 18430260,
+  "outputTotalBytes": 3686058,
   "slides": [
     {
       "id": "aerial-block",
@@ -1002,6 +1003,55 @@
           [
             93,
             1036
+          ]
+        ],
+        "pointOrder": "top-left, top-right, bottom-right, bottom-left; source pixels",
+        "outputAspectRatio": [
+          3,
+          2
+        ],
+        "aspectBasis": "Visual estimate of the landscape print, not a measured original size.",
+        "rectifiedWidth": 960,
+        "rectifiedHeight": 640,
+        "interpolation": "Pillow bicubic projective transform, followed by the existing Canvas WebP encoder.",
+        "scope": "Surrounding display margins removed; original photographed people and room content retained. No invented pixels, recoloring or retouching.",
+        "sourceOriginalModified": false
+      }
+    },
+    {
+      "id": "front-house-curb-garage",
+      "index": 48,
+      "section": "exterior-aerial",
+      "title": "1982 front of the house, 5706 curb number and garage door windows",
+      "sourceFilename": "IMG_0045.jpeg",
+      "sourceSha256": "e745afed7706bd5d325a7ffb4819f705cc4175fbea4e76671aab4c3fff2f0227",
+      "sourceBytes": 515367,
+      "sourceWidth": 1536,
+      "sourceHeight": 1152,
+      "filename": "49-front-house-curb-garage.webp",
+      "url": "assets/tv-slideshow/49-front-house-curb-garage.webp",
+      "width": 960,
+      "height": 640,
+      "bytes": 91050,
+      "outputSha256": "bebaebea31ca14a82c0c25d0a6e5fe51f9ae1d3800ef0ca6344214a67d1ef500",
+      "sourceTreatment": {
+        "method": "manual-photo-quadrilateral",
+        "quadrilateral": [
+          [
+            2,
+            264
+          ],
+          [
+            1468,
+            252
+          ],
+          [
+            1348,
+            950
+          ],
+          [
+            59,
+            964
           ]
         ],
         "pointOrder": "top-left, top-right, bottom-right, bottom-left; source pixels",

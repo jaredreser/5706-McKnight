@@ -98,13 +98,15 @@ export const site = {
     porchDepth: 1.6, frontDoorX: 1.35, wallInset: 0.34,
     exteriorOpenings: {
       frontDoor: {width:1.38,height:2.12},
-      // Jared confirmed six panes in the right/front bedroom window. Its
-      // narrower opening and white side shutters follow IMG_0031/0033;
-      // dimensions are photo estimates within the existing room footprint.
+      // IMG_0045 resolves the narrow west, broader middle and moderate east
+      // openings, with brick visibly separating their paired shutters.
+      // Fixed widths are photo estimates; centers and room bounds stay put.
+      // Jared confirms six panes at the right, dark blue-green shutters in
+      // 1982 and white shutters by 1986.
       frontWindows: {
-        west:{centerFraction:.135,widthFraction:.155,height:1.48,sillAboveBase:.53,columns:2,rows:3,shutterWidth:.38},
-        middle:{centerFraction:.355,widthFraction:.175,height:1.48,sillAboveBase:.53,columns:2,rows:3,shutterWidth:.38},
-        east:{centerFraction:.80,width:2.20,height:1.48,sillAboveBase:.53,columns:2,rows:3,shutterWidth:.42},
+        west:{centerFraction:.135,width:1.40,height:1.48,sillAboveBase:.53,columns:2,rows:3,shutterWidth:.38},
+        middle:{centerFraction:.355,width:1.90,height:1.48,sillAboveBase:.53,columns:2,rows:3,shutterWidth:.38},
+        east:{centerFraction:.80,width:1.70,height:1.48,sillAboveBase:.53,columns:2,rows:3,shutterWidth:.42},
       },
       // Jared confirmed the family room had a large window here, not a door.
       familyWindow: {width:2.60,height:1.40,sillAboveFloor:.65},

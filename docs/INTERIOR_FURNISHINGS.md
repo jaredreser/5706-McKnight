@@ -26,7 +26,7 @@ The drawing does not provide furniture measurements, reliable cabinet dimensions
 | Master bedroom | Bed with pillows, cover, and wooden headboard. | 1 |
 | Hall bath | White tiled tub and shower with the photographed ceramic soap holder, orange bath cup and turquoise pouring cup, toilet, and sink vanity. | 6 |
 
-The furnished model includes the master and child beds, family-room couch and three armchairs, console television, small rectangular table, hexagonal lamp table, compact telephone table, living corner chair, office computer and printer, keyboard, answering machine and comics. The TV and computer can be switched on and off with Space or the touch Interact button. The TV starts on and loops through all 48 unique supplied pictures at five seconds each. Space pauses the sequence by switching the TV off and resumes it when switched back on. The computer starts off with its generic green text display. Both displays are silent. Backyard objects are documented separately in `docs/BACKYARD_MEMORIES.md`.
+The furnished model includes the master and child beds, family-room couch and three armchairs, console television, small rectangular table, hexagonal lamp table, compact telephone table, living corner chair, office computer and printer, keyboard, answering machine and comics. The TV and computer can be switched on and off with Space or the touch Interact button. The TV starts on and loops through all 49 unique supplied pictures at five seconds each. Space pauses the sequence by switching the TV off and resumes it when switched back on. The computer starts off with its generic green text display. Both displays are silent. Backyard objects are documented separately in `docs/BACKYARD_MEMORIES.md`.
 
 ## Bedroom photographs
 
@@ -93,9 +93,9 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 | Dining | Dining chair | 0.48 × 0.50 × 0.92 | -7.05, -4.77 | 90° | Floor |
 | Dining | Dining chair | 0.48 × 0.50 × 0.92 | -7.05, -3.73 | 90° | Floor |
 | Dining | Oval dining table | 1.05 × 2.15 × 0.76 | -6.25, -4.25 | 0° | Floor |
-| Dining | Front dining window patterned curtains and cream sheers | 3.08 × 0.12 × 2.27 | -5.77, -1.86 | 0° | Floor |
-| Dining | Front living window patterned curtains and cream sheers | 0.58 × 0.12 × 2.27 | -3.69, -1.86 | 0° | Floor |
-| Living | Front living window patterned curtains and cream sheers | 2.82 × 0.12 × 2.27 | -1.99, -1.86 | 0° | Floor |
+| Dining | Front dining window patterned curtains and cream sheers | 2.02 × 0.12 × 2.27 | -5.77, -1.86 | 0° | Floor |
+| Dining | Front living window patterned curtains and cream sheers | 0.14 × 0.12 × 2.27 | -3.47, -1.86 | 0° | Floor |
+| Living | Front living window patterned curtains and cream sheers | 2.38 × 0.12 × 2.27 | -2.21, -1.86 | 0° | Floor |
 | Living | Living-room corner chair | 0.66 × 0.71 × 0.86 | -0.15, -2.46 | -135° | Floor |
 | Living | Front-wall buffet | 1.85 × 0.44 × 0.76 | -1.80, -2.14 | 180° | Floor |
 | Living | Living-room coffee table | 1.30 × 0.72 × 0.44 | -1.50, -4.30 | 0° | Floor |
@@ -193,7 +193,7 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 | Child’s room | Large orange and black stuffed tiger | 0.46 × 0.30 × 0.56 | 7.44, -3.13 | -90° | 0.60 m |
 | Child’s room | Low wooden play table | 1.08 × 0.80 × 0.36 | 5.05, -3.22 | 0° | Floor |
 | Child’s room | The Time Machine on child’s desk table | 0.23 × 0.33 × 0.01 | 5.05, -3.02 | -131° | 0.36 m |
-| Child’s room | White shutters and tied red curtains | 2.33 × 0.10 × 2.15 | 4.77, -1.86 | 0° | 0.03 m |
+| Child’s room | White shutters and tied red curtains | 1.83 × 0.10 × 2.15 | 4.77, -1.86 | 0° | 0.03 m |
 | Child’s room | Yellow floppy cloth animal | 0.24 × 0.21 × 0.45 | 7.48, -3.98 | -90° | 0.66 m |
 | Child’s room | Yellow drummer soldier lamp | 0.25 × 0.25 × 0.58 | 7.51, -2.00 | 180° | 1.13 m |
 | Child closet | Child closet clothes rail | 1.88 × 0.31 × 0.14 | 4.60, -5.35 | 0° | 1.70 m |
