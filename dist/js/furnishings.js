@@ -29,7 +29,7 @@ export const furnishingRoomSummaries={
   utility:'Washer and dryer beneath the Big City Four poster, water heater, and sewing table.',
   dining:'Oval polished mahogany dining table and six carved splat-back chairs with dark upholstered seats, with the photographed taupe patterned curtains and cream sheers at the street-facing window.',
   living:'Coffee table, front-wall buffet, corner armchair, and the photographed taupe patterned curtains and cream sheers at the street-facing window.',
-  family:'Blue ribbed sofa, two striped wooden armchairs, green chair with a pink, rust, cream and olive zigzag blanket, six-sided lamp table, cream corded telephone and small reading lamp, cream and brown rug, oak book cabinet, snack table, childhood drawings, and the TV’s five-second family-photo slideshow.',
+  family:'Light blue sofa with pink pillows, remotes and magazine rack. By the window are the McIntosh speaker, apricot chair and TV with a five-second slideshow. A Yamaha record player sits by the oak cupboard, books, LPs and striped chair. The green chair and telephone are by the kitchen.',
   child:'Yellow bed, ribboned bolster, village painting, headboard boats and keepsakes, soldier lamps, stuffed animals, playable racing set and The Time Machine facing the room door on a low wooden table supported by four red/yellow/blue bin stacks, curled rocking chair, red curtains and airplane needlepoint.',
   'child-closet':'Use Next outfit to move the rail. It holds the hand-painted T-shirt, mirrored RESER shirt, striped bicycle polo, patterned sweater and taekwondo uniform. Below are comics topped by Off on a Comet, and all 17 remembered toys together in one photographic scene on a white-backed shelf.',
   master:'Bed with pillows, cover, and wooden headboard.',
@@ -40,7 +40,7 @@ export const furnishingEraRoomSummaries={
   1981:{
     kitchen:'Smooth pale blue counters and backsplash, honey oak cabinets, a Quasar microwave and a white-tipped tap. Blue placemats and a brass vase sit by the open oak shutters.',
     child:'Cream and wood crib, white woven bassinet, dark changing dresser on the west wall with a pale pad and pink-lidded powder tub, hanging rainbow mobile, blue soldier lamp on a pale side cabinet, yellow drummer lamp on the drawer chest, rocking chair, low wooden table on colored bins, red curtains and airplane needlepoint.',
-    family:'Blue ribbed sofa, two striped wooden armchairs, six-sided wood table with the large brass urn lamp, natural wooden crib with blue bedding and a star/cloud mobile, cream and brown rug, oak book cabinet, snack table, cream wheeled baby walker, polished wooden rocking horse, colorful donut rings on a red stacking cone, and the TV’s five-second family-photo slideshow.',
+    family:'Blue ribbed sofa, two striped wooden armchairs, six-sided wood table with the large brass urn lamp, natural wooden crib with blue bedding and a star/cloud mobile, cream and brown rug, oak bookcase with LPs and a Yamaha turntable, snack table, cream wheeled baby walker, polished wooden rocking horse, colorful donut rings on a red stacking cone, and the TV’s five-second family-photo slideshow.',
     'child-closet':'Closet rail, drawer storage, low wooden shelf, and an empty upper display shelf with a white backing.',
   },
   1987:{child:furnishingRoomSummaries.child,'child-closet':furnishingRoomSummaries['child-closet']},

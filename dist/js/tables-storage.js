@@ -1,3 +1,4 @@
+import {buildStereo} from './tv-room-stereo.js';
 /* First furnishing pass interpreted from Jared's hand-drawn room plan.
  * The table and storage locations follow the drawing. Finishes and individual
  * furniture designs are provisional, original meshes rather than exact brands.
@@ -220,8 +221,8 @@ export function buildTablesStorage(THREE,site,plan,assets={}){
         doorWood.map.anisotropy=4;doorWood.color.setHex(0xffffff);
       }
     }
-    const cabinet=kit.item({id:'family-bookshelf',name:'East-wall oak cupboard with recessed bookshelves',roomId:'family',x:.20,z:-10.05,width:1.02,depth:.40,height:1.57,yaw:-Math.PI/2,category:'storage',symbol:'shelf',sourcePhoto:'IMG_0105.jpeg',sourcePhotos:['IMG_0105.jpeg','IMG_0027.jpeg'],
-      notes:'Flat paired oak doors with high brass knobs, a raised plinth and a thick ledge beneath the book row. IMG_0105 shows a matching set of slender volumes on the left. Upper shelf contents and dimensions beyond the print are inferred. The east-wall footprint remains clear of the hall.'});
+    const cabinet=kit.item({id:'family-bookshelf',name:'East-wall oak cupboard with recessed bookshelves',roomId:'family',x:.20,z:-9.944,width:1.02,depth:.40,height:2.23,yaw:-Math.PI/2,category:'storage',symbol:'shelf',sourcePhoto:'IMG_0105.jpeg',sourcePhotos:['IMG_0105.jpeg','IMG_0027.jpeg','IMG_0118.jpeg'],
+      notes:'Flat paired oak doors with high brass knobs, a raised plinth and a thick ledge beneath the book row. IMG_0105 shows a matching set of slender volumes on the left. The home video adds three more rows of books, plates and ornaments above the first. Book titles and the exact dimensions are unknown. The east-wall footprint remains clear of the hall.'});
     const ledge=.772;
     kit.box(cabinet,'Cupboard shadow plinth',.934,.061,.335,0,.0305,-.022,inset);
     kit.box(cabinet,'Cupboard oak toe rail',.995,.054,.373,0,.078,-.008,cabinetWood);
@@ -238,21 +239,35 @@ export function buildTablesStorage(THREE,site,plan,assets={}){
       kit.mesh(cabinet,'Cupboard round brass knob',new THREE.SphereGeometry(.014,20,12),pulls,side*.070,.562,.193);
     }
     board(cabinet,'Cupboard thick oak ledge',1.02,.40,.062,ledge-.062,cabinetWood,{radius:.007});
-    kit.box(cabinet,'Bookshelf recessed oak back',.980,.763,.016,0,1.153,-.184,cabinetEdge);
-    for(const side of [-1,1])kit.box(cabinet,'Bookshelf upright',.026,.763,.317,side*.478,1.153,-.032,cabinetWood);
-    board(cabinet,'Shelf above collected volumes',.966,.324,.029,1.134,cabinetWood,{radius:.005,z:-.029});
-    board(cabinet,'Bookcase upper oak cap',1.02,.365,.035,1.535,cabinetWood,{radius:.008,z:-.01});
+    // Align both bays. The record console is deeper than the cupboards
+    // so the deck can slide out in front of a row of 12-inch LP jackets.
+    const left=kit.item({id:'family-record-console',name:'East wall LP shelves with a projecting player tray',roomId:'family',
+      x:.025,z:-10.814,width:.72,depth:.75,height:2.23,yaw:-Math.PI/2,category:'storage',symbol:'shelf',sourcePhoto:'IMG_0118.jpeg',
+      notes:'Left bay beneath the books. The lower storage is obscured in the home video. The player sits forward of the record sleeves.'});
+    const lp=new THREE.Group();lp.position.z=-.175;left.add(lp);
+    kit.box(lp,'Record cabinet toe kick',.653,.080,.345,0,.04,-.019,inset);
+    kit.box(lp,'Shadow inside record cabinet',.68,.64,.025,0,.395,-.177,inset);
+    for(const x of [-.34,.34])kit.box(lp,'Record console side',.032,.64,.38,x,.395,0,cabinetWood);
+    for(const y of [.078,.423])kit.box(lp,'Record console shelf',.682,.036,.378,0,y,0,cabinetWood);
+    board(lp,'Turntable oak pullout',.72,.75,.062,ledge-.062,cabinetWood,{radius:.008,z:.175});
+    buildStereo(THREE,kit,{trayX:-.14,trayZ:-10.814,trayTop:ledge});
+    for(const [p,w] of [[lp,.716],[cabinet,1.01]]){
+      kit.box(p,'Bookshelf recessed oak back',w-.012,1.422,.016,0,1.483,-.185,cabinetEdge);
+      for(const side of [-1,1])kit.box(p,'Bookshelf upright',.021,1.422,.334,side*(w/2-.013),1.483,-.026,cabinetWood);
+      for(const y of [1.134,1.49,1.846])board(p,'Oak shelf with rolled front edge',w-.044,.332,.026,y,cabinetWood,{radius:.005,z:-.026});
+      board(p,'Bookcase upper oak cap',w,.36,.036,2.194,cabinetWood,{radius:.007,z:-.01});
+    }
     const books=[0x503128,0x2e373a,0x77463b,0x564134,0xc2a47c,0x403d42,0x59605d].map((color,i)=>kit.material('Family room book cloth '+i,color,{roughness:.84,wood:false}));
     const gilt=kit.material('Worn gilt on cloth bindings',0xc29f64,{roughness:.58,metalness:.17});
-    function volume(x,y,w,h,d,index,series=false){
+    function volume(x,y,w,h,d,index,series=false,parent=cabinet){
       const center=x+w/2,z=.113+.008*Math.sin(x*120);
-      kit.box(cabinet,series?'Matching slim volume':'Clothbound family book',w-.0016,h,d,center,y+h/2,z-d/2,books[index]);
-      kit.box(cabinet,'Top page edges',w-.005,.002,d-.017,center,y+h-.003,z-d/2,paper);
+      kit.box(parent,series?'Matching slim volume':'Clothbound family book',w-.0016,h,d,center,y+h/2,z-d/2,books[index]);
+      kit.box(parent,'Top page edges',w-.005,.002,d-.017,center,y+h-.003,z-d/2,paper);
       for(const v of series?[.11,.77,.82,.91]:[.12,.70,.75]){
-        kit.box(cabinet,'Gilt spine rule',w*(series?.47:.72),.002,.0015,center,y+h*v,z+.001,gilt);
+        kit.box(parent,'Gilt spine rule',w*(series?.47:.72),.002,.0015,center,y+h*v,z+.001,gilt);
       }
-      if(series)kit.box(cabinet,'Slim vertical gilt stamp',.0024,.085,.001,center,y+h*.55,z+.001,gilt);
-      else for(let i=0;i<3;i++)kit.box(cabinet,'Stamped title line',w*(i===2?.32:.58),.0025,.001,center,y+h*.65-i*.007,z+.001,gilt);
+      if(series)kit.box(parent,'Slim vertical gilt stamp',.0024,.085,.001,center,y+h*.55,z+.001,gilt);
+      else for(let i=0;i<3;i++)kit.box(parent,'Stamped title line',w*(i===2?.32:.58),.0025,.001,center,y+h*.65-i*.007,z+.001,gilt);
       return x+w;
     }
     let x=-.445;
@@ -260,12 +275,52 @@ export function buildTablesStorage(THREE,site,plan,assets={}){
     for(const [w,h,col] of [[34,340,4],[34,338,4],[65,335,3],[44,299,2],[43,304,2],[46,276,0],[30,262,4],[48,267,1],[48,264,6],[55,279,5],[22,268,4],[25,243,0],[28,218,3],[23,259,2],[19,297,5],[15,210,6]]){
       x=volume(x,ledge,w/1000,h/1000,.195+w/2000,col);
     }
-    let upper=-.444;
-    for(let j=0;j<8;j++)upper=volume(upper,1.163,.041+.005*(j%3),.237+.017*((j*3)%5),.19,(j+2)%7);
-    for(let j=0;j<3;j++){
-      const w=.293-.013*j,y=1.163+j*.047,xc=.264-j*.013;
-      kit.box(cabinet,'Stacked linen cover',w,.046,.194,xc,y+.023,-.002,books[5-j]);
-      kit.box(cabinet,'Stacked page edge',w-.009,.035,.009,xc,y+.023,.095,paper);
+    function row(p,x,end,y,seed,h=.22){
+      for(let i=0;x<end-.016;i++){
+        const n=seed+i*7+i*i,w=Math.min(end-x,.021+.005*(n%6));
+        x=volume(x,y,w,h+.012*(n%7),.177+.007*(n%5),(seed+i*3+Math.floor(i/3))%books.length,false,p);
+      }
+    }
+    row(cabinet,-.461,.078,1.16,10);
+    row(cabinet,-.088,.46,1.516,20,.236);
+    row(cabinet,-.46,.095,1.872,5,.209);
+    row(lp,-.063,.024,1.16,14,.13);
+    row(lp,.03,.321,1.16,7,.212);
+    row(lp,-.32,.142,1.516,3,.227);
+    row(lp,-.321,.166,1.872,12);
+    for(let i=0;i<4;i++){
+      const w=.23-.007*i,y=1.16+.036*i;
+      kit.box(lp,'Stacked linen cover',w,.035,.18,-.195+i*.006,y+.0175,.023,books[5-i]);
+      kit.box(lp,'Stacked page edge',w-.008,.026,.006,-.195+i*.006,y+.018,.112,paper);
+    }
+    for(const [y,n,h] of [[.096,39,.299],[.772,47,.31]]){
+      for(let i=0;i<n;i++){
+        const xx=-.303+i*.0128;
+        const jacket=kit.box(lp,'LP jacket',.0118,h-.002*(i%4),.304,xx,y+h/2,-.018,books[(i*5+Math.floor(i/4))%7]);
+        jacket.rotation.z=.003*(i%3);
+        kit.box(lp,'Album spine type',.003,.10,.002,xx,y+.19,.135,paper);
+      }
+    }
+    kit.box(lp,'Receiver dark case',.49,.137,.287,0,.512,.022,inset);
+    kit.box(lp,'Brushed receiver front',.482,.13,.009,0,.512,.169,chrome);
+    kit.box(lp,'Tuning dial',.338,.054,.006,-.053,.536,.177,dark);
+    for(let i=0;i<30;i++)kit.box(lp,'Receiver scale',.002,i%5?.007:.016,.002,-.206+i*.0104,.534,.181,paper);
+    for(const x of [-.20,-.15,-.10,.075,.166])kit.cylinder(lp,'Receiver knob',x>.1?.035:.014,x>.1?.035:.014,.022,x,x>.1?.510:.477,.185,chrome,16).rotation.x=Math.PI/2;
+    const ivory=kit.material('Glazed white display plates',0xf5eedb,{roughness:.25}),jade=kit.material('Willow green plate decoration',0x35655b);
+    for(const [x,y,r] of [[-.286,1.516,.109],[.279,1.872,.129]]){
+      const plate=new THREE.Group();cabinet.add(plate);plate.position.set(x,y+r+.009,.024);plate.rotation.x=-.18;
+      kit.cylinder(plate,'Display plate',r,r,.015,0,0,0,ivory,40).rotation.x=Math.PI/2;
+      for(const frac of [.69,.88,.979])kit.mesh(plate,'Painted plate rings',new THREE.TorusGeometry(r*frac,.0026,5,36),frac>.9?gilt:jade,0,0,.009);
+      for(let k=0;k<8;k++){
+        const a=k*Math.PI/4;
+        const leaf=kit.mesh(plate,'Painted rosette',new THREE.SphereGeometry(.011,8,5),jade,Math.sin(a)*.032,Math.cos(a)*.032,.009);
+        leaf.scale.set(.66,1.8,.20);leaf.rotation.z=-a;
+      }
+      for(const side of [-1,1])kit.box(cabinet,'Brass display easel',.009,.027,.066,x+side*.037,y+.0135,.041,pulls);
+    }
+    for(const [p,x,y] of [[lp,.234,1.516],[cabinet,.272,1.16],[lp,.238,1.872]]){
+      const profile=[[.034,0],[.026,.015],[.044,.047],[.043,.072],[.019,.102],[.018,.124],[.024,.133],[.017,.134]];
+      kit.mesh(p,'Little turned shelf ornament',new THREE.LatheGeometry(profile.map(a=>new THREE.Vector2(...a)),16),pulls,x,y,.045);
     }
   }
 

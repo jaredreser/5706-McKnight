@@ -742,9 +742,36 @@ export function buildHouse(THREE, site, mats) {
   // The upper sash is three lights high and the lower sash two in each
   // equal section. The small hall window in the wider view has one rail.
   const courtyardStyle={frame:m.trim,glass:rearWindowGlass,sill:m.brick,reference:'IMG_0032 and IMG_0080'};
+  const pictureGlass=rearWindowGlass.clone();pictureGlass.opacity=.16;
+  pictureGlass.name='Family window light neutral glazing';
   windowUnit('family room picture window',courtX,porchY+familyWindow.sillAboveFloor,rear-.016,
     familyWindow.width,familyWindow.height,Math.PI,3,3,
-    {...courtyardStyle,meeting:.41,divisions:{columns:3,upperRows:3,lowerRows:2}});
+    {...courtyardStyle,glass:pictureGlass,meeting:.41,divisions:{columns:3,upperRows:3,lowerRows:2}});
+  // Viewed past the west arm of the chair through the left picture bay.
+  // The bracket scrolls hang on the brick beyond the kitchen-door jamb.
+  if(west){
+    const x=west.x1,z=kitchenDoor.z-1.38,y=porchY+1.39;
+    const iron=fallback(0x35312a,.64);iron.name='Courtyard shelf black iron';
+    box('Pale plant ledge on courtyard brick',x+.127,y,z,.254,.041,1.09,m.trim);
+    for(const s of [-1,1]){
+      const zz=z+s*.348;
+      box('Plant shelf wall strap',x+.008,y-.173,zz,.016,.308,.031,iron);
+      box('Plant shelf bearer',x+.114,y-.031,zz,.222,.018,.026,iron);
+      const curl=new THREE.CatmullRomCurve3([[.016,-.27],[.048,-.29],[.071,-.262],[.027,-.208],[.04,-.15],[.122,-.135],[.196,-.098],[.209,-.034]].map(([dx,dy])=>new THREE.Vector3(x+dx,y+dy,zz)));
+      addMesh('Curled wrought iron shelf bracket',new THREE.TubeGeometry(curl,26,.008,7),iron);
+    }
+    const clay=fallback(0x96563d),foliage=fallback(0x46673e);
+    for(const [offset,r] of [[-.29,.096],[.035,.076],[.335,.087]]){
+      const pot=addMesh('Small patio shelf pot',new THREE.CylinderGeometry(r,r*.71,.134,18),clay);
+      pot.position.set(x+.124,y+.0875,z+offset);
+      for(let j=0;j<10;j++){
+        const a=j*2.4,leaf=addMesh('Plant on courtyard shelf',new THREE.SphereGeometry(1,7,5),foliage);
+        leaf.scale.set(.028,.080,.041);leaf.rotation.set(.5*Math.cos(a),0,-.75*Math.sin(a));
+        leaf.position.set(x+.124+.058*Math.sin(a),y+.182+.019*(j%3),z+offset+.07*Math.cos(a));
+      }
+    }
+    rearPhotoDetails.windowShelf={wallX:x,centerZ:z,height:y,width:1.09,reference:'IMG_0115.jpeg'};
+  }
   windowUnit('small courtyard hall window',hallWindow.x,porchY+hallWindow.sillAboveFloor,rear-.016,
     hallWindow.width,hallWindow.height,Math.PI,1,1,
     {...courtyardStyle,meeting:.5,divisions:{columns:1,upperRows:1,lowerRows:1}});

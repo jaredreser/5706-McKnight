@@ -135,18 +135,46 @@ export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,ti
     notes:'Headboard against the north side as drawn. Queen-scale bed and subdued cover are provisional.'});
   upholsteredSeat({id:'living-accent-chair',name:'Living-room corner chair',roomId:'living',x:-.15,z:-2.46,width:.66,depth:.71,height:.86,yaw:-Math.PI*.75,
     notes:'Angled chair in the front-right corner follows the sketch and leaves the living-room entrance open.'},{mat:woven});
-  const tv=kit.item({id:'family-console-tv',name:'Wood console television',roomId:'family',x:-1.45,z:-10.92,width:1.16,depth:.57,height:.89,symbol:'television',
-    notes:'Wood console CRT below the family-room window. It starts with the family-photo slideshow, changes pictures every five seconds, and keeps Space as its power switch.'});
-  for(const sx of [-1,1])for(const sz of [-1,1])kit.box(tv,'console television foot',.065,.11,.065,sx*.46,.055,sz*.20,trim);
-  roundedBox(tv,'wood console television cabinet',1.14,.73,.51,0,.485,-.015,wood,.025);
-  kit.box(tv,'television lower wood plinth',1.10,.065,.50,0,.1325,-.015,trim);
-  kit.box(tv,'television front dark inset',1.055,.58,.022,0,.505,.247,dark);
-  roundedBox(tv,'television screen outer trim',.80,.54,.018,-.13,.505,.252,brass,.055);
-  roundedBox(tv,'television screen rubber bezel',.755,.497,.018,-.13,.505,.261,dark,.055);
-  curvedScreen(tv,'convex television picture tube',.704,.449,.012,-.13,.505,.273,tvScreen);
-  for(let i=0;i<10;i++)kit.box(tv,'television speaker grille slat',.14,.012,.013,.431,.285+i*.025,.267,wood);
-  for(const y of [.68,.58]){const knob=kit.cylinder(tv,'television channel and volume knob',.035,.035,.024,.431,y,.267,metal,16);knob.rotation.x=Math.PI/2;kit.box(tv,'television knob index',.003,.022,.005,.431,y+.009,.281,paper);}
-  kit.box(tv,'television power indicator',.016,.008,.005,.431,.745,.280,tvLamp);
+  // IMG_0119 separates the tabletop CRT from its open two-tier stand.
+  const tv=kit.item({id:'family-console-tv',name:'Curved CRT, low stand and planter',roomId:'family',x:-1.78,z:-10.91,width:.82,depth:.538,height:1.175,symbol:'television',sourcePhoto:'IMG_0119.jpeg',
+    notes:'The dark set has a vertical control panel and a low open stand. The five-second photo slideshow and Space power control remain on the curved tube.'});
+  const housing=kit.material('Television smoked walnut veneer',0x4d372e,{roughness:.54});
+  const rim=kit.material('CRT pewter reveal',0x746e65,{roughness:.33,metalness:.44});
+  const ebony=kit.material('Stained television stand',0x3a3029,{roughness:.42});
+  for(const sx of [-1,1])for(const sz of [-1,1]){
+    kit.box(tv,'Stand square post',.043,.284,.043,sx*.315,.142,sz*.184,ebony);
+    kit.box(tv,'Stand ferrule',.045,.025,.045,sx*.315,.018,sz*.184,metal);
+  }
+  for(const y of [.094,.274])kit.box(tv,'Open television stand shelf',.716,.026,.45,0,y,0,ebony);
+  for(let i=0;i<3;i++)kit.box(tv,'Cassette box on stand',.19,.025,.108,.181,.1195+i*.026,.075, i===1?trim:dark);
+  roundedBox(tv,'Dark woodgrain television cabinet',.804,.505,.492,0,.5395,-.011,housing,.017);
+  roundedBox(tv,'Television front dark inset',.785,.487,.018,0,.54,.236,dark,.013);
+  roundedBox(tv,'Television pewter surround',.594,.449,.014,-.078,.54,.246,rim,.044);
+  roundedBox(tv,'Television screen rubber bezel',.58,.435,.014,-.078,.54,.251,dark,.053);
+  curvedScreen(tv,'convex television picture tube',.548,.405,.021,-.078,.54,.259,tvScreen);
+  kit.box(tv,'Control panel metal lip',.144,.446,.014,.301,.54,.245,rim);
+  for(const y of [.435,.658])kit.box(tv,'Recessed tuning panel',.132,.202,.009,.301,y,.253,dark);
+  for(let i=0;i<16;i++)kit.box(tv,'CRT side speaker grille',.11,.0025,.005,.301,.385+i*.008,.260,ebony);
+  for(const y of [.615,.705]){
+    kit.cylinder(tv,'CRT tuning wheel',.032,.032,.016,.302,y,.264,metal,18).rotation.x=Math.PI/2;
+    kit.box(tv,'Channel index',.003,.019,.003,.302,y+.011,.273,paper);
+  }
+  kit.box(tv,'Power pushbutton',.031,.022,.009,.306,.361,.261,rim);
+  kit.box(tv,'television power indicator',.009,.005,.006,.269,.362,.262,tvLamp);
+  const crock=kit.material('Brown earthenware planter',0x5a4034,{roughness:.42});
+  const greens=[0x476241,0x607849,0x344c35].map((c,i)=>kit.material('Trailing TV plant '+i,c,{side:THREE.DoubleSide,roughness:.77}));
+  kit.cylinder(tv,'Pot on the television',.119,.087,.142,.069,.863,-.034,crock,26);
+  kit.cylinder(tv,'Ceramic pot rim',.129,.129,.024,.069,.932,-.034,crock,26);
+  kit.cylinder(tv,'Potting soil',.119,.119,.005,.069,.945,-.034,dark,24);
+  for(let i=0;i<16;i++){
+    const a=i*2.4,len=.11+.026*(i%6),rise=.08+.025*(i%5);
+    const pt=t=>[.069+Math.cos(a)*len*t,.945+rise*t-.22*(i%2)*t*t,-.034+Math.sin(a)*len*t];
+    for(let j=1;j<=4;j++){
+      const v=pt(j/4);rod(tv,'Trailing green stem',pt((j-1)/4),v,.0023,greens[2],5);
+      const leaf=kit.mesh(tv,'Pointed oval leaf',new THREE.SphereGeometry(1,7,4),greens[(i+j)%3],...v);
+      leaf.scale.set(.059,.006,.026);leaf.rotation.set(0,-a+(j%2?1:-1),.43-(i%2)*j*.32,'YXZ');
+    }
+  }
 
   const computer=kit.item({id:'office-computer',name:'Office CRT and desktop computer',roomId:'office',x:4.95,z:-5.86,width:.58,depth:.43,height:.57,bottom:.75,yaw:Math.PI,collide:false,symbol:'computer',
     notes:'Beige desktop CPU and curved green-phosphor CRT on the existing L desk. Exact model is provisional; Space switches the screen on and off.'});
@@ -276,7 +304,7 @@ export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,ti
     return {id,name,roomId,x,z,y,range,furnishingIds,actionLabel:'Power',getPrompt(){return `Turn ${label} ${on?'off':'on'}`;},getState(){return {on};},activate(){on=!on;apply();return `${name} ${on?'on':'off'}.`;}};
   }
   const interactives=[
-    powerSwitch({id:'family-tv-power',name:'Family-room television',label:'TV',roomId:'family',x:-1.58,z:-10.63,y:plan.floorY+.505,range:2.2,furnishingIds:['family-console-tv'],screen:tvScreen,lamp:tvLamp,texture:televisionImage,offColor:0x283632,onColor:0x101512,initialOn:true,onPowerChange:onTVPowerChange||((on)=>tvSlideshow?.setPlaying(on))}),
+    powerSwitch({id:'family-tv-power',name:'Family-room television',label:'TV',roomId:'family',x:-1.858,z:-10.63,y:plan.floorY+.54,range:2.2,furnishingIds:['family-console-tv'],screen:tvScreen,lamp:tvLamp,texture:televisionImage,offColor:0x283632,onColor:0x101512,initialOn:true,onPowerChange:onTVPowerChange||((on)=>tvSlideshow?.setPlaying(on))}),
     powerSwitch({id:'office-computer-power',name:'Office computer',label:'computer',roomId:'office',x:4.963,z:-6.07,y:plan.floorY+1.141,range:1.65,furnishingIds:['office-computer','office-desk-main','office-keyboard'],screen:computerScreen,lamp:computerLamp,texture:computerImage,offColor:0x1d3027,onColor:0x54b769}),
   ];
   return {...kit.finish(),interactives,notes:[

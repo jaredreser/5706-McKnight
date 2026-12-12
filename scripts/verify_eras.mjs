@@ -73,9 +73,9 @@ check('playset alternates toddler and horse seats without hidden collision or ex
 const tvTexture=new THREE.Texture(),powerCalls=[];
 const furnishings=buildFurnishings(THREE,site,floorPlan,{tvSlideshow:{texture:tvTexture},onTVPowerChange:on=>powerCalls.push(on)});
 const props=buildPhotoProps(THREE,site);
-const laterIds=['family-green-padded-chair','family-chair-chevron-afghan','family-telephone-table','family-cream-corded-telephone','family-telephone-coiled-cord','family-glass-reading-lamp','family-telephone-table-stemmed-glass','family-drawing-portrait','family-drawing-landscape','family-drawing-abstract','child-bed','child-patchwork-quilt','child-headboard-shelves','child-yellow-drummer-lamp','child-shelf','child-blue-soldier-lamp','child-stuffed-tiger','child-red-yarn-rag-doll','child-yellow-cloth-animal','child-reser-shirt','child-painted-shirt','child-family-portraits','child-taekwondo-uniform','child-comic-stack','child-table-comic','child-slot-car-racing-set','child-racing-controller','child-racing-controller-cord','child-cream-upright-toy'];
-const babyIds=['family-wooden-crib-1981','family-crib-star-cloud-mobile-1981','child-crib-1982','child-yellow-drummer-lamp-1982','child-blue-soldier-lamp-1982','child-changing-dresser-1982','child-changing-top-cloth-1982','child-changing-pad-1982','child-baby-powder-1982','child-nursery-lamp-stand-1982','child-rainbow-mobile-1982','baby-woven-bassinet-1982','baby-walker-1982'];
-const sharedIds=['family-corner-hex-table','family-corner-brass-urn-lamp','child-photo-carpet','child-small-brown-plush','child-table','hall-bath-orange-cup','hall-bath-turquoise-container','family-sofa-panda','family-table-white-bowl','kitchen-counter-stool-west','kitchen-counter-stool-east','kitchen-counter-brown-crock','kitchen-counter-small-lidded-jar','kitchen-counter-dark-lidded-dish'];
+const laterIds=['family-mcintosh','family-window-chair','family-remote-table','family-magazine-rack','kitchen-serving-ledge','family-green-padded-chair','family-chair-chevron-afghan','family-telephone-table','family-cream-corded-telephone','family-telephone-coiled-cord','family-glass-reading-lamp','family-telephone-table-stemmed-glass','family-drawing-portrait','family-drawing-landscape','family-drawing-abstract','child-bed','child-patchwork-quilt','child-headboard-shelves','child-yellow-drummer-lamp','child-shelf','child-blue-soldier-lamp','child-stuffed-tiger','child-red-yarn-rag-doll','child-yellow-cloth-animal','child-reser-shirt','child-painted-shirt','child-family-portraits','child-taekwondo-uniform','child-comic-stack','child-table-comic','child-slot-car-racing-set','child-racing-controller','child-racing-controller-cord','child-cream-upright-toy'];
+const babyIds=['family-armchair-west','family-sofa-panda','family-wooden-crib-1981','family-crib-star-cloud-mobile-1981','child-crib-1982','child-yellow-drummer-lamp-1982','child-blue-soldier-lamp-1982','child-changing-dresser-1982','child-changing-top-cloth-1982','child-changing-pad-1982','child-baby-powder-1982','child-nursery-lamp-stand-1982','child-rainbow-mobile-1982','baby-woven-bassinet-1982','baby-walker-1982'];
+const sharedIds=['family-corner-hex-table','family-corner-brass-urn-lamp','child-photo-carpet','child-small-brown-plush','child-table','hall-bath-orange-cup','hall-bath-turquoise-container','family-yamaha','family-record-console','family-table-white-bowl','kitchen-counter-stool-west','kitchen-counter-stool-east','kitchen-counter-brown-crock','kitchen-counter-small-lidded-jar','kitchen-counter-dark-lidded-dish'];
 
 check('kitchen surfaces switch together while hardware, the Quasar, jars and breakfast nook stay put',()=>{
   const batches=meshes(furnishings.group);
@@ -110,6 +110,32 @@ check('1987 defaults and 1981 substitutions show exactly the intended bedroom an
     if(year===1981)assert.doesNotMatch(furnishings.getRoomSummary('child-closet'),/shirt|uniform|comic/i);
   }
   for(const record of furnishings.items.filter(record=>record.supportId==='child-bed'||record.supportId==='child-patchwork-quilt'||record.supportId==='child-headboard-shelves'))assert.deepEqual(record.eras,[1987],`${record.id}: hidden support cannot leave floating details`);
+});
+
+check('Home-video seating, original hi-fi and four book rows use the right years and positions',()=>{
+  for(const year of [1981,1987,1981,1987]){
+    furnishings.setEra(year);
+    const get=id=>item(furnishings,'family-'+id);
+    const parts=meshes(furnishings.group).filter(effectiveVisible).flatMap(m=>m.userData.parts??[]);
+    const count=name=>parts.filter(s=>s===name).length;
+    const late=year===1987;
+    assert.equal(count('Pink end pillow soft front'),late?2:0);
+    assert.equal(count('Loose powder blue back soft front'),late?3:0);
+    assert.equal(count('Original photographed fish throw pillow soft front'),late?0:1);
+    assert.equal(count('Handheld remote'),late?2:0);
+    assert.equal(count('Splayed magazine rack spindle'),late?18:0);
+    assert.equal(count('Inset black loudspeaker cloth'),late?1:0);
+    assert.equal(count('Oak shelf with rolled front edge'),6);
+    assert.equal(count('Display plate'),2);
+    assert.equal(count('Raised concentric textured ring'),3);
+    assert.equal(count('Bent chrome S tonearm'),1);
+    assert.equal(count('Power pushbutton'),1);
+    assert(get('mcintosh').x<get('window-chair').x&&get('window-chair').x<get('console-tv').x);
+    assert(get('sofa').x<get('remote-table').x&&get('remote-table').x<get('magazine-rack').x);
+    assert(get('yamaha').z<get('bookshelf').z);
+    assert(get('bookshelf').height>2.18);
+    close(get('yamaha').geometryBounds.min[1],floorPlan.floorY+get('yamaha').supportTopAboveFloor);
+  }
 });
 
 check('crib remains inside the existing bed footprint with a flat low mattress and clear floor toy',()=>{

@@ -46,8 +46,8 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
     for(const side of [-1,1])B(parent,'handle post',.014,.017,.020,x+side*w*.38,y,z-.017,chrome);
   }
   const {doorFace,taps,microwave,pasta,wallDetails}=kitchenDetails(THREE,kit,{B,C,M,group,pipe,chrome,dark,wood,glass,navyTiles,tileGrout,blue});
-  function counter(parent,label,w,h,d,x,y,z){
-    B(parent,label+' pale blue slab',w,h,d,x,y,z,blue).userData.eras=[1981];
+  function counter(parent,label,w,h,d,x,y,z,laterOnly=false){
+    if(!laterOnly)B(parent,label+' pale blue slab',w,h,d,x,y,z,blue).userData.eras=[1981];
     const start=parent.children.length;
     const module=.10,grout=.0024,cap=.0032,yaw=parent.rotation.y;
     // Grid coordinates come from the item origin projected onto its own axes.
@@ -241,9 +241,28 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
   B(fridge,'freezer dark gasket',.721,.016,.012,0,1.194,.335,dark);
   for(const [y,h] of [[.938,.37],[1.443,.30]]){B(fridge,'refrigerator vertical handle',.023,h,.042,-.275,y,.365,chrome);for(const side of [-1,1])B(fridge,'fridge handle bracket',.026,.025,.030,-.275,y+side*(h/2-.015),.343,chrome);}
   B(fridge,'small fridge badge',.10,.025,.005,.21,1.70,.336,chrome);
-  const cookie=kit.item({id:'kitchen-cookie-counter',name:'Counter with cookie jar',roomId:'kitchen',x:eastBankX,z:-9.09,width:.43,depth:.72,height:1.24,yaw:eastYaw,category:'kitchen',symbol:'counter',sourcePhoto:'IMG_0035.jpeg',
+  const cookie=kit.item({id:'kitchen-cookie-counter',name:'Counter with cookie jar',roomId:'kitchen',x:eastBankX,z:-9.09,width:.43,depth:.88,height:1.24,yaw:eastYaw,category:'kitchen',symbol:'counter',sourcePhoto:'IMG_0035.jpeg',
     notes:'The photographed rounded tan glazed cookie crock rests on its original-size counter, which follows the shared kitchen/TV-room divider west with the appliance bank. Dark reddish-brown rim, stepped lid, disk-topped knob and small ceramic side lugs follow the photograph. Dimensions, hidden reverse and glaze colors are estimates; no maker or date is asserted.'});
   cabinet(cookie,.405,.865,.58,1,true);
+  // IMG_0121 looks past the jar to the breakfast table. Complete the
+  // short paneled return on the den side without moving the wall jambs.
+  const bar=kit.item({id:'kitchen-serving-ledge',roomId:'kitchen',name:'Tiled serving ledge on iron brackets',eras:[1987],
+    x:eastBankX+.073,z:-9.519,width:.732,depth:.428,height:.90,category:'kitchen',symbol:'counter',
+    sourcePhoto:'IMG_0121.jpeg',notes:'The short return projects toward the family room. Its depth is estimated from the jar and the kitchen opening.'});
+  B(bar,'Oak breakfast return',.573,.865,.399,-.065,.4325,.013,wood);
+  counter(bar,'Serving ledge',.732,.035,.428,0,.8825,0,true);
+  // A continuous paneled back runs under the overhang on both cabinets.
+  // Local negative Z on the jar unit faces the TV room.
+  counter(cookie,'Extended jar ledge',.430,.035,.136,0,.8825,-.371,true);
+  for(const [unit,x,z,rot] of [[bar,.226,.013,Math.PI/2],[cookie,0,-.297,Math.PI]]){
+    const finish=group(unit,'Pass-through panel and bracket',x,0,z);
+    finish.rotation.y=rot;
+    for(let j=-1;j<=1;j++)B(finish,'Vertical matched oak apron',.132,.861,.011,j*.134,.432,0,wood);
+    B(finish,'Bracket wall strip',.021,.174,.012,0,.775,.011,dark);
+    B(finish,'Bracket top strip',.021,.011,.132,0,.858,.071,dark);
+    B(finish,'Diagonal bracket',.016,.174,.013,0,.787,.067,dark).rotation.x=.66;
+    finish.traverse(o=>{if(o.isMesh)o.userData.eras=[1987];});
+  }
   // IMG_0035 shows a squat glazed pottery crock, not the earlier ochre
   // cylinder with a label. Keep its remembered counter and horizontal center.
   const jar=group(cookie,'Photographed rounded ceramic cookie jar',0,.900,.012);

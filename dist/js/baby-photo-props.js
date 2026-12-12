@@ -6,7 +6,7 @@ import {createFurnishingKit} from './furnishing-kit.js';
 
 export const babyPhotoPropDefaults=Object.freeze({
   bassinet:Object.freeze({roomId:'child',x:5.78,z:-2.20,yaw:Math.PI/2,width:.53,depth:.96,height:.65}),
-  walker:Object.freeze({roomId:'family',x:-.43,z:-10.90,yaw:0,width:.78,depth:.70,height:.68}),
+  walker:Object.freeze({roomId:'family',x:-.87,z:-10.90,yaw:0,width:.78,depth:.70,height:.68}),
 });
 
 const textures=new WeakMap();

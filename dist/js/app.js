@@ -402,6 +402,16 @@ else if(initialView==='front-brass'){
   chooseView('walk',[-.56,-17.76]);walkYaw=Math.atan2(1.64,4.79);walkPitch=-.060;
 }else if(initialView==='tv-east'){
   chooseView('walk',[-2.70,-9.17]);walkYaw=Math.atan2(-2.75,.375);walkPitch=-.34;
+}else if(initialView==='tv-window'){
+  chooseView('walk',[-1.48,-8.26]);walkYaw=Math.atan2(.69,2.65);walkPitch=-.275;
+}else if(initialView==='window-shelf'){
+  chooseView('walk',[-1.33,-10.23]);walkYaw=Math.atan2(1.788,3.15);walkPitch=-.062;
+}else if(initialView==='tv-sofa'){
+  chooseView('walk',[-1.90,-10.24]);walkYaw=Math.atan2(-.055,-2.85);walkPitch=-.27;
+}else if(initialView==='turntable'){
+  chooseView('walk',[-1.015,-10.218]);walkYaw=Math.atan2(-.875,.596);walkPitch=-.555;
+}else if(initialView==='tv-breakfast'){
+  chooseView('walk',[-2.24,-9.209]);walkYaw=Math.atan2(3.57,1.081);walkPitch=-.15;
 }else if(initialView==='courtyard'){
   chooseView('walk',[-.31,-16.45]);walkYaw=Math.PI-.12;walkPitch=-.035;
 }else if(initialView==='closet'){

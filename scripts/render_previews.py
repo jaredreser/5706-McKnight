@@ -237,6 +237,14 @@ views={
     'brass-pulls':{'position':(1.49,1.49,-1.13),'target':(1.20,1.385,-2.22),'lens':38},
     'garage-hammock':{'position':(-.56,1.47,-17.76),'target':(-2.20,1.37,-22.55),'lens':29},
     'woven-cedar':{'position':(-.15,1.24,-26.32),'target':(1.45,1.0,-29.78),'lens':35},
+    'stereo-wall':{'position':(-2.96,1.71,-9.89),'target':(-.02,1.56,-9.94),'lens':29},
+    'yamaha':{'position':(-.597,1.963,-10.718),'target':(-.14,1.31,-10.81),'lens':41},
+    'mcintosh':{'position':(-3.46,1.525,-9.45),'target':(-3.5,.989,-11.075),'lens':35},
+    'tv-window':{'position':(-1.48,1.656,-8.055),'target':(-2.17,1.241,-10.91),'lens':27},
+    'patio-shelf':{'position':(-1.33,1.755,-10.23),'target':(-3.118,1.71,-13.38),'lens':51},
+    'pink-pillows':{'position':(-1.96,1.61,-10.424),'target':(-1.846,1.186,-7.39),'lens':27},
+    'remotes':{'position':(-.644,1.635,-8.291),'target':(-.597,.911,-7.29),'lens':36},
+    'breakfast-view':{'position':(-2.24,1.846,-9.209),'target':(-5.81,1.482,-10.29),'lens':33},
     'east-cupboard':{'position':(-2.95,1.38,-9.17),'target':(.06,1.12,-9.545),'lens':33},
     'tv-room-weave':{'position':(-2.92,2.48,-8.11),'target':(-.89,.66,-9.37),'lens':23},
     'driveway-clock':{'position':(-8.53,1.51,6.20),'target':(-9.24,.494,4.55),'lens':36},
@@ -416,10 +424,12 @@ for name in args.views.split(','):
     camera.location=xyz(v['position'])
     if detail_fill is not None:
         # Avoid reflecting the preview light disk over the courtyard glazing.
-        detail_fill.visible_glossy=name not in ('courtyard-glazing','backyard-north','kitchen-1981','kitchen-1987','quasar','breakfast-1981')
+        detail_fill.visible_glossy=name not in ('yamaha','patio-shelf','tv-window','breakfast-view','courtyard-glazing','backyard-north','kitchen-1981','kitchen-1987','quasar','breakfast-1981')
         light_position=list(v['position']);light_position[1]+=.45
         detail_fill.location=xyz(light_position);aim(detail_fill,xyz(v['target']))
-        detail_fill.data.energy=56 if name in ('family-frames','painted-shirt','closet-rail') else 125
+        detail_fill.data.energy={'yamaha':12,'mcintosh':46,'remotes':42,'patio-shelf':28,
+                                 'tv-window':84,'pink-pillows':95,'stereo-wall':89,
+                                 'family-frames':56,'painted-shirt':56,'closet-rail':56}.get(name,125)
     if name in ('plan','rooms'):
         camera.rotation_euler=(0,0,0);camera_data.type='ORTHO';camera_data.ortho_scale=v['ortho']
         scene.render.resolution_x=1100;scene.render.resolution_y=1100 if name=='rooms' else 1400
@@ -432,9 +442,14 @@ for name in args.views.split(','):
     start=time.time();bpy.ops.render.render(write_still=True)
     webp=out/(name+'.webp')
     # Reduce Monte Carlo noise on interior close-ups when OIDN is unavailable.
-    if (source.get('sceneMode')=='entrance-hall' or name=='front-entry-open') and shutil.which('ffmpeg'):
+    if (source.get('sceneMode') in ('entrance-hall','tv-room-photo-review') or name=='front-entry-open') and shutil.which('ffmpeg'):
+        cleanup='format=gbrp,nlmeans=s=5.8:p=3:r=7,format=yuv444p,unsharp=5:5:0.36,format=rgb24'
+        if source.get('sceneMode')=='tv-room-photo-review':
+            # Reduce path-tracing noise in the shadowed den without blurring
+            # shelf edges, clockwork-sized controls and the book bindings.
+            cleanup='format=gbrp,nlmeans=s=17:p=5:r=9,format=yuv444p,unsharp=5:5:0.34,format=rgb24'
         subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-filter_threads','3','-i',str(png),
-                        '-vf','format=gbrp,nlmeans=s=5.8:p=3:r=7,format=yuv444p,unsharp=5:5:0.36,format=rgb24','-frames:v','1','-c:v','libwebp',
+                        '-vf',cleanup,'-frames:v','1','-c:v','libwebp',
                         '-quality','94','-compression_level','6','-y',str(webp)],check=True)
     else:
         subprocess.run([python,'-c','from PIL import Image;import sys;Image.open(sys.argv[1]).save(sys.argv[2],"WEBP",quality=94,method=6)',str(png),str(webp)],check=True)

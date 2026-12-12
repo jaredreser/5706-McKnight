@@ -108,7 +108,9 @@ globalThis.matchMedia=()=>({matches:!touchMode});
 globalThis.innerWidth=1280;globalThis.innerHeight=800;globalThis.devicePixelRatio=1;
 const explicitAerial=process.argv.includes('--aerial');
 const entryLink=process.argv.includes('--entry');
-const photoView=['tv-east','front-brass','hammock'].find(id=>process.argv.includes('--'+id));
+const photoTargets={'tv-east':[.05,-9.545],'front-brass':[1.35,-2.22],hammock:[-2.20,-22.55],
+  'window-shelf':[-3.118,-13.38],'tv-sofa':[-1.845,-7.39],'tv-window':[-2.17,-10.91],turntable:[-.14,-10.814],'tv-breakfast':[-5.81,-10.29]};
+const photoView=Object.keys(photoTargets).find(id=>process.argv.includes('--'+id));
 const furnitureLink=['dining','lawn-chair','kitchen','breakfast'].find(id=>process.argv.includes('--'+id));
 const yardLink=['courtyard','garage-side'].find(id=>process.argv.includes('--'+id));
 globalThis.location={href:photoView?'http://localhost/?view='+photoView:furnitureLink?'http://localhost/?view='+furnitureLink:yardLink?'http://localhost/?view='+yardLink:entryLink?'http://localhost/?view=entry':explicitAerial?'http://localhost/?view=aerial':'http://localhost/'};
@@ -213,7 +215,7 @@ try{
       if(photoView==='front-brass')near(model.house.group.getObjectByName('frontLeft').rotation.y,0);
       if(photoView==='hammock')near(model.house.group.getObjectByName('house-garageSideDoor').rotation.y,0);
     }
-    const [cx,cz]=photoView==='front-brass'?[1.35,-2.22]:photoView==='hammock'?[-2.20,-22.55]:[.05,-9.545];
+    const [cx,cz]=photoTargets[photoView];
     near(yaw,Math.atan2(x-cx,z-cz));
     spawn();
   }

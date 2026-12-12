@@ -2,7 +2,22 @@
 
 A browser walkthrough reconstructing the Reser family home at 5706 McKnight in **1981 and 1987**.
 
-## Family photographs of the front entrance, hammock and TV room
+## The TV room in the home movies
+
+[Face the TV](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=tv-window&year=1987) to see the McIntosh speaker, padded chair with a blue cushion and the CRT on its open stand. Space or Interact switches the family slideshow on and off. [Look through the window](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=window-shelf&year=1987) for a short shelf on curled iron brackets on the brick wall beyond the kitchen door.
+
+[Turn toward the sofa](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=tv-sofa&year=1987) and change years to compare the ribbed blue upholstery and fish pillow in 1981 with the lighter blue replacement and pink pillows in 1987. The open table with remotes stands between the later sofa and the magazine rack. [Look into the kitchen](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=tv-breakfast&year=1987) to see the breakfast table beyond the cookie jar and bracketed return.
+
+[Look east](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=tv-east&year=1987) for the two bays of books, records, display plates and small ornaments. [Inspect the Yamaha YP-211](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=turntable&year=1987) on the left side. Its bare turntable mat, speed lever, S-shaped tonearm and headshell follow the photograph of the surviving player.
+
+The cupboard, turntable and TV appear in both years. The 1981 walker sits a little closer to the TV to clear the record shelves. The home movies guide the 1987 window chair and speaker placement. The fabric colors, pot on the speaker, shelf height, decorative pieces and cabinet below the turntable are estimates. All nine references informed the geometry. The existing 57-picture slideshow is unchanged.
+
+| Window and seating | East wall and stereo |
+| --- | --- |
+| ![Window, speaker and television](dist/previews/tv-window.webp) | ![Bookcase with LP and book storage](dist/previews/stereo-wall.webp) |
+| ![1987 sofa and magazine rack](dist/previews/pink-pillows.webp) | ![Yamaha record player](dist/previews/yamaha.webp) |
+
+## Earlier work on the entrance, hammock and TV room
 
 [Stand outside the 1981 front doors](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=front-brass&year=1981) just beyond their opening distance. IMG_0104 shows matching brass thumb latches and tapered pulls on clipped-corner plates. The single deadbolt and peephole are on the right. The ribbed letter flap is on the left. The same hardware follows the doors when they swing open and when the paint changes in 1987.
 

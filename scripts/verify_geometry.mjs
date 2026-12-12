@@ -439,11 +439,29 @@ check('large divided courtyard window and small sash are real openings into sepa
         const y=w.bottom+(j+.5)*w.height/rows,px=x+((k+.5)/columns-.5)*part.width;
         const ray=new THREE.Raycaster(new THREE.Vector3(px,y,w.z-.43),new THREE.Vector3(0,0,1),0,.72);
         const hits=ray.intersectObjects([house.group,interior.group,furnishings.group],true).filter(hit=>hit.object.isMesh&&isVisible(hit.object));
-        assert.equal(hits[0]?.object.material.name,'Rear window neutral glazing',name+' clear pane '+[j,k]);
+        assert.equal(hits[0]?.object.material.name,id==='family'?'Family window light neutral glazing':'Rear window neutral glazing',name+' clear pane '+[j,k]);
+        close(hits[0].object.material.opacity,id==='family'?.16:.27,1e-6,'glazing opacity');
         assert(!hits.some(hit=>/interior exterior-wall finish|oak paneling/.test(hit.object.material.name)),name+' backing is cut through');
       }
     }
   }
+});
+
+check('the bracketed patio shelf is visible through the family-room glass and clear of the door',()=>{
+  const {windowShelf:shelf}=house.group.userData.rearPhotoDetails;
+  const door=site.house.exteriorOpenings.kitchenDoor;
+  close(shelf.wallX,door.x,.001,'Mounted to the courtyard wall');
+  assert(shelf.centerZ+shelf.width/2<door.z-door.width/2);
+  const parts=[];house.group.traverse(o=>parts.push(...(o.userData.parts??[])));
+  assert.equal(parts.filter(x=>x==='Curled wrought iron shelf bracket').length,2);
+  const eye=new THREE.Vector3(-1.33,1.755,-10.23);
+  const visibleShelf=[-.40,-.22,0,.22,.40].filter(dz=>{
+    const target=new THREE.Vector3(shelf.wallX+.252,shelf.height,shelf.centerZ+dz);
+    const ray=new THREE.Raycaster(eye,target.clone().sub(eye).normalize(),0,eye.distanceTo(target)+.01);
+    const hits=ray.intersectObjects([house.group,furnishings.group,interior.group],true).filter(hit=>hit.object.isMesh&&isVisible(hit.object));
+    return hits[0]?.object.material.name==='Family window light neutral glazing'&&hits.some(hit=>hit.object.userData.parts?.includes('Pale plant ledge on courtyard brick'));
+  });
+  assert(visibleShelf.length>=2,'A clear view through at least two parts of the window must reach the shelf');
 });
 
 check('photographed kitchen and utility doors enter their named rooms while the family window stays a barrier',()=>{

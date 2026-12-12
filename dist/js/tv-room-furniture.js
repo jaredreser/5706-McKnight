@@ -155,8 +155,8 @@ export function buildTVRoomFurniture(THREE,site,plan,assets={}){
     return body;
   }
 
-  const sofa=kit.item({id:'family-sofa',name:'Photographed blue family-room sofa',roomId:'family',...tvRoomLayout.sofa,width:2.08,depth:.86,height:.98,symbol:'sofa',
-    notes:'Dusty teal-blue narrow-channel woven upholstery, separate piped cushions and floor skirt from IMG_9946/9947. The unchanged 2.08 m sofa follows the sofa-side tables and green chair 0.65 m west as the kitchen partition moves, retaining its relationship to the six-sided lamp table. Dimensions remain approximate.'});
+  const sofa=kit.item({id:'family-sofa',name:'Blue skirted sofa with year-specific upholstery',roomId:'family',...tvRoomLayout.sofa,width:2.08,depth:.86,height:.98,symbol:'sofa',
+    sourcePhotos:['IMG_9946.jpeg','IMG_9947.jpeg','IMG_0116.jpeg'],notes:'Ribbed teal and fish cushion in 1981. In 1987 the lighter blue couch has three loose backs, a split skirt and rose cushions at both ends. Both use the established 2.08 m span.'});
   for(const x of [-.88,.88])for(const z of [-.29,.29])roundedBox(sofa,'Sofa concealed wooden foot',.052,.075,.052,x,.045,z,chairEdge,.008);
   roundedBox(sofa,'Sofa upholstered spring base',2.01,.25,.76,0,.25,.005,blue,.055);
   roundedBox(sofa,'Sofa upholstered supporting back',2.02,.61,.16,0,.635,-.325,blue,.065);
@@ -192,12 +192,80 @@ export function buildTVRoomFurniture(THREE,site,plan,assets={}){
   roundedBox(remote,'Remote charcoal top',.053,.005,.157,0,.026,0,dark,.005);
   for(let row=0;row<7;row++)for(let col=0;col<3;col++)roundedBox(remote,'Remote small raised key',.009,.003,.012,(col-1)*.015,.030,-.054+row*.018,remoteKeys,.0015);
 
+  // The replacement sofa keeps the same occupied floor area. The kit batches
+  // individual meshes by year, so the two versions share one collider.
+  const dateMeshes=(p,year)=>p.traverse(o=>{if(o.isMesh)o.userData.eras=[year];});
+  dateMeshes(sofa,1981);
+  const late=new THREE.Group();sofa.add(late);
+  const cornflower=kit.material('Powder blue sofa fabric',0x8da7d4,{wood:false,roughness:.95});
+  const cord=kit.material('Periwinkle cord',0x728cb6,{wood:false,roughness:.94});
+  const rose=kit.material('Rose pink cotton throw pillows',0xeca8ac,{wood:false,roughness:.96});
+  const blush=kit.material('Blush welt',0xf3c3bc,{wood:false,roughness:.97});
+  const terracotta=kit.material('Apricot tub chair fabric',0xdc9575,{wood:false,roughness:.92});
+  const peach=kit.material('Peach upholstery piping',0xe1ae8a,{wood:false,roughness:.96});
+  for(const m of [cornflower,rose,terracotta]){m.bumpMap=maps.blueBump;m.bumpScale=.00014;}
+  roundedBox(late,'Low padded sofa base',2.048,.286,.815,0,.186,0,cornflower,.031);
+  roundedBox(late,'Upholstered back rail',2.016,.625,.139,0,.59,-.345,cornflower,.05);
+  for(const side of [-1,1])roundedBox(late,'Low padded end',.12,.354,.763,side*.962,.441,0,cornflower,.055);
+  function boxSeat(p,w,d,x,y,z,cloth,welt){
+
+    // The cushion lies flat, with an eased top edge and stitched boxing.
+    const outline=roundedShape(w-.061,d-.061,.045);
+    const pad=kit.mesh(p,'Boxed loose seat',new THREE.ExtrudeGeometry(outline,{depth:.096,bevelSize:.0305,bevelThickness:.0305,bevelSegments:4,curveSegments:5}),cloth,x,y,z);
+    pad.geometry.translate(0,0,-.048);pad.rotation.x=-Math.PI/2;physicalUV(pad.geometry);
+    const u=w/2-.004,v=d/2-.004;
+    for(const dy of [-.057,.057])rail(p,'Boxed seat piping',[[-u+.05,v],[0,v],[u-.05,v],[u,v-.05],[u,0],[u,-v+.05],[u-.05,-v],[0,-v],[-u+.05,-v],[-u,-v+.05],[-u,0],[-u,v-.05]].map(([a,b])=>[x+a,y+dy,z+b]),.0029,welt,{closed:true,segments:48,radial:5});
+  }
+  for(let i=-1;i<=1;i++){
+    boxSeat(late,.589,.601,i*.597,.404,.105,cornflower,cord);
+    const back=cushion(late,'Loose powder blue back',.617,.515,.194,cornflower,{piping:cord});
+    back.position.set(i*.604,.699+(i===0?-.018:.009),-.193);back.rotation.set(-.145,i*-.032,.035*i+.022);
+    const x=i*.683;
+    // A narrow inverted box pleat between the three skirt panels.
+    const skirt=roundedBox(late,'Sky blue kick pleat',.674,.303,.023,x,.179,.408,cornflower,.012);
+    skirt.rotation.x=-.021;
+  }
+  for(const i of [-1,1]){
+    const pillow=cushion(late,'Pink end pillow',.41,.354,.153,rose,{piping:blush,segments:16});
+    pillow.position.set(i*.691,.671,-.014);pillow.rotation.set(-.22,-i*.29,-i*.124);
+    const accent=cushion(late,'Outer blush pillow',.255,.316,.138,blush,{piping:rose});
+    accent.position.set(i*.848,.646,.050);accent.rotation.set(-.12,-i*1.22,i*.045);
+  }
+  dateMeshes(late,1987);
+
+  const tub=kit.item({id:'family-window-chair',name:'Apricot upholstered window chair with blue cushion',roomId:'family',eras:[1987],
+    x:-2.753,z:-10.854,yaw:.106,width:.792,depth:.714,height:.875,symbol:'chair',sourcePhotos:['IMG_0115.jpeg','IMG_0120.jpeg'],
+    notes:'The curved padded sides wrap around the loose blue back pillow. The home video gives the fabric a strong warm cast, so the apricot tone is approximate.'});
+  roundedBox(tub,'Chair recessed foot',.65,.067,.573,0,.0335,0,chairEdge,.029);
+  roundedBox(tub,'Apricot chair base',.743,.279,.664,0,.189,0,terracotta,.053);
+  boxSeat(tub,.576,.511,0,.397,.078,terracotta,peach);
+  // Sweep a soft, rising horseshoe around the seat. Each arm rolls into
+  // the back in a continuous curve ending at the front of the cushion.
+  const path=new THREE.CatmullRomCurve3([[-.339,.619,.28],[-.34,.65,.076],[-.331,.743,-.183],[-.251,.797,-.269],[0,.827,-.294],[.251,.797,-.269],[.331,.743,-.183],[.34,.65,.076],[.339,.619,.28]].map(v=>new THREE.Vector3(...v)));
+  const positions=[],tri=[],piping=[],N=40;
+  for(let i=0;i<=N;i++){
+    const v=path.getPointAt(i/N),d=path.getTangentAt(i/N),n=new THREE.Vector3(-d.z,0,d.x).normalize();
+    for(const [j,[r,h]] of [[-.051,.193],[-.055,v.y-.021],[-.044,v.y+.013],[-.024,v.y+.025],[.024,v.y+.025],[.044,v.y+.013],[.055,v.y-.021],[.051,.193]].entries()){
+      positions.push(v.x+n.x*r,h,v.z+n.z*r);
+      if(j===5)piping.push(positions.slice(-3));
+      if(i>0){const a=(i-1)*8+j,b=(i-1)*8+(j+1)%8;tri.push(a,b,b+8,a,b+8,a+8);}
+    }
+  }
+  for(const start of [0,8*N])for(let j=1;j<7;j++)tri.push(start,start+j,start+j+1);
+  const wrap=new THREE.BufferGeometry();wrap.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));wrap.setIndex(tri);wrap.computeVertexNormals();
+  wrap.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(positions.length/3*2),2));physicalUV(wrap);
+  terracotta.side=THREE.DoubleSide;
+  kit.mesh(tub,'Continuous upholstered barrel arms',wrap,terracotta);
+  rail(tub,'Sewn roll around chair arms',piping,.0045,peach,{segments:66});
+  const bluePad=cushion(tub,'Oversize plain blue chair pillow',.501,.429,.146,plainBlue,{piping:bluePiping});
+  bluePad.position.set(0,.679,-.147);bluePad.rotation.set(-.205,0,-.067);
+
   // The panda is a separate, nonblocking furnishing on the existing seat.
   // Its soft body, dark shoulder band, ears and eye patches are visible in
   // IMG_9947; its hidden back and seated pose are restrained interpretations.
   const plushWhite=kit.material('TV-room panda soft warm white plush',0xe9e7d7,{roughness:1,wood:false});
   const plushBlack=kit.material('TV-room panda soft charcoal black plush',0x222622,{roughness:1,wood:false});
-  const panda=kit.item({id:'family-sofa-panda',name:'Photographed black and white plush panda on the blue sofa',roomId:'family',x:tvRoomLayout.sofa.x+.55,z:tvRoomLayout.sofa.z-.05,width:.34,depth:.29,height:.425,bottom:.497,yaw:Math.PI,category:'detail',symbol:'toy',collide:false,supportId:'family-sofa',supportTopAboveFloor:.505,
+  const panda=kit.item({id:'family-sofa-panda',eras:[1981],name:'Photographed black and white plush panda on the blue sofa',roomId:'family',x:tvRoomLayout.sofa.x+.55,z:tvRoomLayout.sofa.z-.05,width:.34,depth:.29,height:.425,bottom:.497,yaw:Math.PI,category:'detail',symbol:'toy',collide:false,supportId:'family-sofa',supportTopAboveFloor:.505,
     notes:'Black and white stuffed panda from IMG_9947, nestled on the opposite sofa cushion from the fish pillow. The reconstructed seated toy is approximately 42 cm tall; hidden shape and placement are inferred.'});
   ellipsoid(panda,'Panda soft white pear-shaped body',0,.146,-.018,.102,.129,.081,plushWhite,16);
   ellipsoid(panda,'Panda broad black plush shoulder band',0,.207,-.014,.113,.048,.084,plushBlack,16);
@@ -265,10 +333,48 @@ export function buildTVRoomFurniture(THREE,site,plan,assets={}){
     return p;
   }
   const family=plan.rooms.find(r=>r.id==='family'),familyNorth=Math.min(...family.polygon.map(p=>p[1]));
-  stripedChair({id:'family-armchair-west',name:'North-wall striped wooden armchair',x:tvRoomLayout.northChair.x,z:familyNorth+.43,
+  stripedChair({id:'family-armchair-west',eras:[1981],name:'North-wall striped wooden armchair',x:tvRoomLayout.northChair.x,z:familyNorth+.43,
     notes:'Striped back, exposed curved walnut arms/frame/legs and plain blue cushion follow IMG_9944, IMG_9960 and IMG_0027. The 0.696×0.744×1.071 m chair follows the west partition correction while keeping its north-wall setback and roughly 0.440 m seat height. The added short north return closes the enlarged room behind it; the kitchen route remains open.'},{bluePillow:true});
   stripedChair({id:'family-armchair-east',name:'East-wall striped wooden armchair',...tvRoomLayout.eastChair,
     notes:'The existing photo-scaled chair is squared against the east wall and faces across the open floor. Its former diagonal collision envelope took up excess circulation space. The book cabinet and hall doorway remain clear; exact placement is inferred.'});
+
+  // Looking south, the left end of the couch is east. The open cubby
+  // and flared magazine stand sit between the sofa arm and the hall.
+  const sideTable=kit.item({id:'family-remote-table',roomId:'family',name:'Open honey oak remote table',eras:[1987],
+    x:-.698,z:-7.207,yaw:Math.PI,width:.47,depth:.51,height:.56,symbol:'table',collide:false,
+    sourcePhoto:'IMG_0117.jpeg',notes:'Two remotes rest above an open shelf. This small table and magazine rack keep the same walk-through behavior as the other TV-room side tables.'});
+  for(const y of [.548,.385])roundedBox(sideTable,'End table oak shelf',.45,.024,.495,0,y,0,honey,.007,{woodAlongX:true});
+  for(const x of [-.215,.215]){
+    kit.box(sideTable,'Cubbyside',.019,.14,.49,x,.466,0,honey);
+    for(const z of [-.183,.183])rod(sideTable,'Splayed oak table leg',[x,.006,z*1.23],[x*.764,.378,z],.013,.023,honeyEdge);
+  }
+  kit.box(sideTable,'Shadowed back of cubby',.414,.14,.019,0,.466,-.235,chairEdge);
+  const magPaper=kit.material('Magazine pages',0xe6d6b7,{roughness:.84});
+  const guide=kit.box(sideTable,'Programme guide on shelf',.178,.023,.235,.008,.413,.086,plainBlue);guide.rotation.y=-.26;
+  const pages=kit.box(sideTable,'Programme guide paper',.174,.017,.236,.008,.413,.086,magPaper);pages.rotation.y=-.26;
+  for(const [x,z,a,scale] of [[.073,.065,-1.12,1.17],[-.119,.120,.39,.83]]){
+    const control=new THREE.Group();sideTable.add(control);control.position.set(x,.56,z);control.rotation.y=a;control.scale.setScalar(scale);
+    roundedBox(control,'Handheld remote',.069,.027,.191,0,.0135,0,dark,.008);
+    roundedBox(control,'Inset keypad',.062,.003,.171,0,.027,0,remoteEdge,.005);
+    for(let r=0;r<6;r++)for(let k=-1;k<=1;k++)kit.box(control,'Remote key',.013,.004,.012,k*.018,.03,.057-r*.02,r===0&&k===1?terracotta:r<2?magPaper:remoteKeys);
+    kit.box(control,'Remote rocker',.043,.005,.016,0,.03,-.068,magPaper);
+  }
+  const rack=kit.item({id:'family-magazine-rack',roomId:'family',name:'Slatted wooden magazine rack',eras:[1987],
+    x:-.229,z:-7.269,yaw:Math.PI,width:.41,depth:.306,height:.358,symbol:'rack',collide:false,
+    sourcePhoto:'IMG_0117.jpeg',notes:'Open spindle sides flare out from a narrow foot. The titles are unreadable.'});
+  kit.box(rack,'Magazine trough bottom',.378,.032,.162,0,.027,0,honeyEdge);
+  for(const sign of [-1,1]){
+    roundedBox(rack,'Magazine stand hand rail',.406,.026,.026,0,.337,sign*.135,honey,.009,{woodAlongX:true});
+    for(let i=-4;i<=4;i++)rod(rack,'Splayed magazine rack spindle',[i*.043,.033,.067*sign],[i*.048,.337,.135*sign],.006,.0075,honey);
+    rod(rack,'Rack end brace',[sign*.19,.327,-.134],[sign*.19,.327,.134],.009,.009,honey);
+  }
+  for(let j=0;j<5;j++){
+    const height=.24+.013*(j%3);
+    const issue=kit.box(rack,'Magazine with tinted cover',.204,height,.012,.035*Math.sin(j*4),.043+height/2,(j-2)*.032,[chairWood,plainBlue,magPaper,chairEdge,terracotta][j]);
+    issue.rotation.x=(j-2)*.159;
+    kit.box(issue,'Magazine leaves',.199,height+.001,.008,0,0,0,magPaper);
+    kit.box(issue,'Magazine masthead',.157,.024,.002,0,height*.38,.006,magPaper);
+  }
 
   const tableX=tvRoomLayout.snackTable.x,tableZ=tvRoomLayout.snackTable.z,tableHeight=.51;
   const table=kit.item({id:'family-end-table',name:'Photographed small rectangular TV-room table',roomId:'family',x:tableX,z:tableZ,width:.70,depth:.55,height:tableHeight,symbol:'table',collide:false,
