@@ -125,6 +125,18 @@ function itemSymbol(item){
     r(-w/2,-d/2,w,d,fill,.015);r(-w/2+.04,-d/2+.04,w-.08,d-.08,'#f3fafa',.012);
     e(0,0,.035,.035,stroke);for(const sx of [-1,1])for(const sz of [-1,1])l(0,0,sx*(w/2-.055),sz*(d/2-.055),'stroke-width=".008"');
     l(-w/2+.05,d/2-.015,w/2-.05,d/2-.015,'stroke-dasharray=".05 .035"');
+  }else if(item.id==='master-vanity'){
+    r(-w/2,-d/2,w,d,fill,.015);
+    l(-w/2,-.25,w/2,-.25);
+    r(-.445,-.228,.59,.46,'#fff7ec',.044);
+    e(-.15,.02,.022,.022,stroke);l(-.15,-.178,-.15,-.046);
+    for(const knob of [-.25,-.05])e(knob,-.176,.02,.02,stroke);
+    e(-1.10,-.10,.135,.125,'#74925f');e(-.56,-.02,.08,.08,'#efbbab');
+  }else if(s==='wicker-stool'){
+    e(0,0,.199,.199,'#f1d7a0','fill-opacity=".53" stroke-dasharray=".035 .02"');
+    e(0,0,.163,.163,'none','stroke-width=".009"');
+  }else if(s==='towel'){
+    l(-.25,0,.25,0);r(-.16,-.026,.32,.066,'#ffde9c',.013);
   }else if(s==='sink'){
     r(-w/2,-d/2,w,d,item.category==='kitchen'?palette.cream:fill,.025);
     if(item.id==='kitchen-sink'){
@@ -311,7 +323,7 @@ for(const x of h.porchPostXs||[left+.08,left+span*.22,left+span*.43,h.frontDoorX
 const labelPositions={
   dining:[-4.42,-4.1],living:[-1.45,-5.52],kitchen:[-5.30,-8.38],utility:[-5.59,-12.91],
   family:[floorPlan.kitchenFamilyLayout.centerX,-9.70],entry:[1.42,-5.16],hall:[2.95,-6.65],child:[4.53,-2.20],
-  office:[6.53,-7.08],ensuite:[6.45,-11.48],'hall-bath':[3.17,-12.45],master:[5.76,-13.266],
+  office:[6.53,-7.08],ensuite:[6.93,-11.51],'hall-bath':[3.17,-12.45],master:[5.76,-13.266],
 };
 const roomLabels={entry:['Entrance','hall'],hall:['Private hall'],ensuite:['Master bath'],'master-closet':['Master','closet']};
 for(const room of floorPlan.rooms){
@@ -349,7 +361,7 @@ text('2 m / 6.6 ft',71+scale,1576,12,palette.muted);
 text(`${activeItems.length} active ${year} assemblies · same coordinates as the 3D scene`,1380,1580,12,palette.muted,'end');
 text('Source: family layout and photographs + approved room geometry. Reconstruction study, not an architectural survey.',1380,1607,11,palette.muted,'end');
 
-const sourceFiles=['site.js','floorplan.js','furnishing-kit.js','furnishings.js','parents-bedroom.js','bedroom-mirror.js','bathroom-fixtures.js','kitchen-utility.js','kitchen-photo-details.js','kitchen-snacks.js','tables-storage.js','formal-dining-set.js','remembered-interior.js','childhood-bedroom.js','bedroom-folk-textile.js','bedroom-racing-set.js','childhood-crib.js','childhood-changing-table.js','baby-photo-props.js','baby-playroom-toys.js','family-room-crib.js','childhood-keepsakes.js','childhood-wardrobe.js','family-shelf.js','closet-toy-shelf.js','closet-toy-assets.js','closet-toy-catalog.js','bedroom-photo-assets.js','tv-room-layout.js','tv-room-furniture.js','tv-room-stereo.js','tv-room-corner.js','tv-room-shell.js','tv-room-photo-assets.js','front-room-curtains.js'];
+const sourceFiles=['site.js','floorplan.js','furnishing-kit.js','furnishings.js','parents-bedroom.js','bedroom-mirror.js','parents-bathroom.js','bathroom-fixtures.js','kitchen-utility.js','kitchen-photo-details.js','kitchen-snacks.js','tables-storage.js','formal-dining-set.js','remembered-interior.js','childhood-bedroom.js','bedroom-folk-textile.js','bedroom-racing-set.js','childhood-crib.js','childhood-changing-table.js','baby-photo-props.js','baby-playroom-toys.js','family-room-crib.js','childhood-keepsakes.js','childhood-wardrobe.js','family-shelf.js','closet-toy-shelf.js','closet-toy-assets.js','closet-toy-catalog.js','bedroom-photo-assets.js','tv-room-layout.js','tv-room-furniture.js','tv-room-stereo.js','tv-room-corner.js','tv-room-shell.js','tv-room-photo-assets.js','front-room-curtains.js'];
 const sourceHashes={};for(const file of sourceFiles)sourceHashes[file]=createHash('sha256').update(await fs.readFile(path.join(root,'dist/js',file))).digest('hex');
 const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title description"><title id="title">5706 McKnight furnished interior plan, ${year}</title><desc id="description">Scaled ${year} plan showing only this era's active furnishings: ${year===1981?'an inferred bedroom crib and the photographed natural wooden family-room crib':'the photographed yellow child bed'}, seating, television, office equipment, bathroom fixtures, kitchen appliances, utility equipment, tables and storage. Furniture footprints and door gaps match the 3D model. Separate exits connect the kitchen east to the courtyard and the utility north to the backyard; the former west utility opening is closed. The family-room opening remains a large window. Backyard is up and front porch down. Exact fixture choices and finishes are provisional.</desc><metadata>${esc(JSON.stringify({source:'IMG_9940.jpeg',year,floorPlanVersion:floorPlan.version,rearExteriorDoors:rearDoorDiagrams,scalePixelsPerMeter:scale,assemblies:activeItems.length,activeItemIds:activeItems.map(item=>item.id),sourceHashes}))}</metadata><g font-family="DejaVu Sans,Arial,Helvetica,sans-serif">${out.join('\n')}</g></svg>`;
 await fs.mkdir(path.join(root,'dist/previews'),{recursive:true});
@@ -414,7 +426,11 @@ The photographs establish the furniture finishes and shapes, but they do not est
 
 ## Bathroom interpretation
 
-The hall bathroom receives a bathtub with shower hardware along its north end, a toilet and a sink vanity. The master bathroom receives a separate shower, toilet and sink vanity. These are practical layouts fitted inside the existing bathroom polygons and clear doorways. The sketch establishes two bathrooms but does not establish this tub/shower allocation or their precise positions.
+The parents’ bathroom has a south-wall mirror above two rows of light blue square tiles and a rounded tile cap. The paler countertop uses the same estimated 108 mm tile on the diagonal. A plant and the yellow floral picture occupy the left end as you face the mirror. Only the surface of the picture and its painted frame is sampled from IMG_0133. IMG_0134 and IMG_0136 guide the pink jar, brushes, wall fittings and recessed sink. The towel on the opposite wall is inferred from its reflection.
+
+The round wicker stool in IMG_0135 and IMG_0137 slides forward from the open space beneath the basin. Press Space or use Interact nearby to slide it back. The shower in the northwest and toilet beside it are estimates that leave the south counter and the bedroom doorway clear. Both years share the same layout.
+
+The hall bathroom retains its north tub and shower, toilet and vanity.
 
 The hall tub now has white square tiles with narrow gray grout and a centered rounded ceramic soap holder, following the bath photograph. The holder has a recessed dish, rounded upper lip, side returns and ridged tray. Tile size, holder dimensions and the other porcelain, chrome and wood finishes remain estimates. Basin recesses, toilet bowls, tub interiors, drains, taps and shower fittings are modeled as visible geometry so the spaces can be reviewed from both a cutaway and normal walking height.
 

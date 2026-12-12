@@ -1,4 +1,5 @@
-import {createBedroomMirror} from './bedroom-mirror.js';
+import {bathPicture} from './parents-bathroom.js';
+import {createBedroomMirror,createBathroomMirror} from './bedroom-mirror.js';
 import * as THREE from '../vendor/three.module.min.js';
 import {site, calibration, surfaceHeight} from './site.js';
 import {makeMaterials} from './materials.js';
@@ -77,7 +78,7 @@ const grounds=buildGrounds(THREE,site,mats);
 const neighborhood=buildNeighborhood(THREE,site,mats);
 const interior=buildInterior(THREE,site,floorPlan);
 const vehicles=buildVehicles(THREE,site);
-const bedroomPhotoAssets=createBedroomPhotoAssets(THREE, [utilityPosterArtwork]);
+const bedroomPhotoAssets=createBedroomPhotoAssets(THREE, [utilityPosterArtwork,bathPicture]);
 const tvRoomPhotoAssets=createTVRoomPhotoAssets(THREE);
 const closetToyAssets=createClosetToyAssets(THREE);
 const tvSlideshow=createTVPhotoSlideshow(THREE,{slides:tvPhotoSlides});
@@ -91,6 +92,7 @@ scene.add(grounds.group,neighborhood.group,house.group,interior.group,vehicles.g
 // Grass, roads, the family vehicles and the yellow zip-wire grip carry explicit
 // keepColor tags. The surrounding neighborhood still uses grayscale treatment.
 const propertyColor=applyPropertyColor(THREE,scene,site.lot,{keepColorObjects:[house.group,interior.group,furnishings.group]});
+const bathroomMirror=createBathroomMirror(THREE,renderer,scene,furnishings,floorPlan);
 const bedroomMirror=createBedroomMirror(THREE,renderer,scene,furnishings,floorPlan);
 const colliders=[...house.colliders,...grounds.colliders,...neighborhood.colliders,...interior.colliders,...vehicles.colliders,...furnishings.colliders,...backyard.colliders,...photoProps.colliders];
 const driving=createDrivingController({THREE,site,vehicles,colliders,surfaceHeight});
@@ -125,6 +127,7 @@ function updateMeasures(year){
 let view='walk',yaw=.40,pitch=.63,distance=55,target=new THREE.Vector3(-1,0,-8),panTarget=target.clone();
 // Start aligned with the double doors on the public sidewalk.
 const startX=site.house.frontDoorX,startZ=(site.sidewalk.z0+site.sidewalk.z1)/2;
+let stoolCloseup=false;
 let walkYaw=0,walkPitch=0,walkPos=new THREE.Vector3(startX,surfaceHeight(startX,startZ)+walkView.eyeHeight,startZ);
 let selectedRoom=null,showRoomNames=false,hasWalked=false;
 const keys=input.keys;const touches=new Map();let drag=null,pinchDistance=0;
@@ -157,7 +160,7 @@ function chooseView(next,spawn=null){
   } else {
     camera=perspective;perspective.up.set(0,1,0);
     if(next==='walk'){
-      if(spawn||!hasWalked){const [x,z]=spawn||[startX,startZ];walkPos.set(x,surfaceHeight(x,z)+walkView.eyeHeight,z);walkYaw=0;walkPitch=0;}
+      if(spawn||!hasWalked){stoolCloseup=false;const [x,z]=spawn||[startX,startZ];walkPos.set(x,surfaceHeight(x,z)+walkView.eyeHeight,z);walkYaw=0;walkPitch=0;}
       hasWalked=true;updatePlayHUD();
     }
     else if(next==='front'){target.set(0,1.85,-1.3);yaw=0;pitch=.015;distance=25.5;orbitCamera();}
@@ -190,8 +193,8 @@ $('#enter-room').onclick=()=>{
   house.setDoorsOpen(true);
   if(selectedRoom?.id==='master-closet')interior.bedroomCloset.setOpen(true);
   if(selectedRoom?.id==='linen')interior.closet.setOpen(true);
-  if(selectedRoom?.id==='master'){
-    const [x,z,cx,cz,pitch]=bedroomViews.parents;
+  if(selectedRoom?.id==='master'||selectedRoom?.id==='ensuite'){
+    const [x,z,cx,cz,pitch]=selectedRoom.id==='master'?bedroomViews.parents:bedroomViews['parents-bath'];
     if(!blocked(x,z)){
       chooseView('walk',[x,z]);walkYaw=Math.atan2(x-cx,z-cz);walkPitch=pitch;return;
     }
@@ -357,7 +360,9 @@ function animate(now){
       house.updateDoors(walkPos,dt);
       interior.closet.update(walkPos,dt);
       interior.bedroomCloset.update(walkPos,dt);
-      walkPos.y=THREE.MathUtils.lerp(walkPos.y,surfaceHeight(walkPos.x,walkPos.z)+walkView.eyeHeight,Math.min(1,dt*12));
+      if(command.forward)stoolCloseup=false;
+      const height=stoolCloseup ? .601 : walkView.eyeHeight;
+      walkPos.y=THREE.MathUtils.lerp(walkPos.y,surfaceHeight(walkPos.x,walkPos.z)+height,Math.min(1,dt*12));
       perspective.position.copy(walkPos);perspective.rotation.order='YXZ';perspective.rotation.set(walkPitch,walkYaw,0);
     }
     if(frames%8===0)updatePlayHUD();
@@ -368,8 +373,10 @@ function animate(now){
   if(isPlan())compass.update(0);
   else{camera.getWorldDirection(compassDirection);compass.update(Math.atan2(compassDirection.x,-compassDirection.z));}
   if(isPlan())$('#scale-bar div').style.width=`${5*innerHeight/(ortho.top-ortho.bottom)*ortho.zoom}px`;
-  bedroomMirror.update(camera,view==='walk'&&!driving.active&&!document.hidden,lowQuality,
-    furnishings.getEra()+interior.bedroomCloset.door.rotation.y+(frames===0?10:0));
+  const reflecting=view==='walk'&&!driving.active&&!document.hidden;
+  const reflectionState=furnishings.getEra()+interior.bedroomCloset.door.rotation.y+(frames===0?10:0);
+  bedroomMirror.update(camera,reflecting,lowQuality,reflectionState);
+  bathroomMirror.update(camera,reflecting,lowQuality,reflectionState);
   renderer.render(scene,camera);frames++;
   if(frames===3){$('#loading').classList.add('done');setTimeout(()=>$('#loading').remove(),800);}
 }
@@ -409,6 +416,10 @@ const eraControls=createEraControls({document,initialYear,onChange:year=>applyYe
 applyYear(eraControls.getYear(),{announce:false});
 const initialView=new URL(location.href).searchParams.get('view');
 const bedroomViews={
+  'parents-bath':[6.785,-11.742,6.514,-10.5,-.345],
+  'bath-counter':[6.986,-11.33,6.709,-10.494,-.59],
+  'bath-picture':[7.21,-11.076,7.295,-10.527,-.747],
+  'bath-stool':[6.987,-11.591,6.5,-10.807,-.269],
   parents:[4.80,-12.717,5.68,-15.37,-.251],
   vanity:[5.86,-13.143,7.50,-13.82,-.208],
   needlepoint:[4.688,-14.042,4.292,-15.411,-.507],
@@ -419,6 +430,7 @@ const bedroomViews={
 if(Object.hasOwn(bedroomViews,initialView)){
   const [x,z,cx,cz,pitch]=bedroomViews[initialView];
   chooseView('walk',[x,z]);walkYaw=Math.atan2(x-cx,z-cz);walkPitch=pitch;
+  if(initialView==='bath-stool'){stoolCloseup=true;walkPos.y=surfaceHeight(x,z)+.601;}
 }else if(initialView==='entry')chooseView('walk',[floorPlan.entrance.axis,house.group.userData.frontDoor.z-.28]);
 else if(initialView==='front-brass'){
   chooseView('walk',[site.house.frontDoorX,house.group.userData.frontDoor.z+3.25]);walkYaw=0;walkPitch=-.04;

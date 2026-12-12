@@ -2,6 +2,19 @@
 
 A browser walkthrough reconstructing the Reser family home at 5706 McKnight in **1981 and 1987**.
 
+## Parents’ bathroom
+
+[Enter the bathroom](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=parents-bath&year=1987) from the bedroom side. Move across the vanity to see the south wall mirror reflect the room and doorway. [Look down at the sink](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=bath-counter&year=1987) for the diagonal tile joints, two brushes, pink jar and wall-mounted soap dish. The [floral picture](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=bath-picture&year=1987) beside the plant uses the frame and picture surface from IMG_0133.
+
+[Look under the sink](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=bath-stool&year=1987) and press **Space** or tap **Interact** to pull the wicker stool forward. Repeat to tuck it back. Walking returns the low camera to standing height.
+
+The photos guide both years. The dimensions, exact shades, hardware and the positions of the shower and toilet opposite the vanity are estimates. The previews use the model with offline lighting.
+
+| South wall | Details |
+| --- | --- |
+| ![Mirror and open vanity](dist/previews/parents-bath.webp) | ![Pale blue tile and sink](dist/previews/bath-counter.webp) |
+| ![Picture and plant](dist/previews/bath-picture.webp) | ![Woven stool beneath the basin](dist/previews/bath-stool.webp) |
+
 ## Parents’ bedroom
 
 [Step inside](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=parents&year=1987) to see the curved walnut headboard, blue bedding and apricot pillows. The two small bedside cabinets hold lamps and books. Beside the [needlepoint chair](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=needlepoint&year=1987), press Space or tap Interact to open the west closet.

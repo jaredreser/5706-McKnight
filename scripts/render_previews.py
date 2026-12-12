@@ -133,6 +133,11 @@ for data in source['meshes']:
     faces=[indices[i:i+3] for i in range(0,len(indices),3)]
     mesh=bpy.data.meshes.new(data['name']); mesh.from_pydata(vertices,[],faces);mesh.update()
     obj=bpy.data.objects.new(data['name'],mesh);bpy.context.collection.objects.link(obj)
+    if source.get('sceneMode')=='parents-bath-review' and data['name'].endswith(' ceiling'):
+        # Admit the same overhead daylight as in the other interior previews,
+        # while allowing the ceiling to appear in the mirror.
+        obj.visible_shadow=False
+        obj.visible_diffuse=False
     if data['name']=='blue-sky-dome':
         # The browser's unlit background does not block the sun or illuminate
         # nearby meshes. Preserve that behavior with the actual colored dome.
@@ -209,7 +214,7 @@ fill=bpy.data.objects.new('Soft sky fill',fill_data);bpy.context.collection.obje
 camera_data=bpy.data.cameras.new('Preview camera');camera=bpy.data.objects.new('Preview camera',camera_data);bpy.context.collection.objects.link(camera);scene.camera=camera
 camera_data.clip_start=0.05;camera_data.clip_end=500;camera_data.lens=40;camera_data.sensor_width=36
 detail_fill=None
-if source.get('sceneMode') in ('room-photo-review','wardrobe-details','closet-toy-display-details','tv-room-photo-review','property-details','front-entry-details','rear-window-review'):
+if source.get('sceneMode') in ('room-photo-review','wardrobe-details','closet-toy-display-details','tv-room-photo-review','parents-bath-review','property-details','front-entry-details','rear-window-review'):
     # Soft photographic fill exposes the small interior details. This belongs
     # only to the offline review setup, not to the interactive scene geometry.
     detail_data=bpy.data.lights.new('Interior review soft fill','AREA');detail_data.energy=125;detail_data.shape='DISK';detail_data.size=2.4;detail_data.color=(1.0,.97,.91)
@@ -237,6 +242,10 @@ views={
     'brass-pulls':{'position':(1.49,1.49,-1.13),'target':(1.20,1.385,-2.22),'lens':38},
     'garage-hammock':{'position':(-.56,1.47,-17.76),'target':(-2.20,1.37,-22.55),'lens':29},
     'woven-cedar':{'position':(-.15,1.24,-26.32),'target':(1.45,1.0,-29.78),'lens':35},
+    'parents-bath':{'position':(6.525,1.483,-11.593),'target':(6.444,1.390,-10.527),'lens':12.8},
+    'bath-counter':{'position':(6.963,1.940,-11.43),'target':(6.778,1.371,-10.495),'lens':23.5},
+    'bath-picture':{'position':(6.897,1.626,-11.122),'target':(7.288,1.491,-10.556),'lens':29},
+    'bath-stool':{'position':(6.876,1.137,-11.607),'target':(6.508,.786,-10.727),'lens':29},
     'parents':{'position':(5.57,1.887,-13.154),'target':(5.728,1.412,-15.35),'lens':17},
     'vanity':{'position':(5.85,2.039,-13.14),'target':(7.5,1.493,-13.82),'lens':18.5},
     'needlepoint':{'position':(4.786,1.8,-13.932),'target':(4.198,1.237,-15.235),'lens':24},
@@ -430,10 +439,10 @@ for name in args.views.split(','):
     camera.location=xyz(v['position'])
     if detail_fill is not None:
         # Avoid reflecting the preview light disk over the courtyard glazing.
-        detail_fill.visible_glossy=name not in ('vanity','flacons','lacquer-box','parents','tall-chest','needlepoint','yamaha','patio-shelf','tv-window','breakfast-view','courtyard-glazing','backyard-north','kitchen-1981','kitchen-1987','quasar','breakfast-1981')
+        detail_fill.visible_glossy=name not in ('parents-bath','bath-counter','bath-picture','bath-stool','vanity','flacons','lacquer-box','parents','tall-chest','needlepoint','yamaha','patio-shelf','tv-window','breakfast-view','courtyard-glazing','backyard-north','kitchen-1981','kitchen-1987','quasar','breakfast-1981')
         light_position=list(v['position']);light_position[1]+=.45
         detail_fill.location=xyz(light_position);aim(detail_fill,xyz(v['target']))
-        detail_fill.data.energy={'parents':68,'vanity':58,'needlepoint':42,'lacquer-box':9,'flacons':10,'tall-chest':80,'yamaha':12,'mcintosh':46,'remotes':42,'patio-shelf':28,
+        detail_fill.data.energy={'parents-bath':31,'bath-counter':13,'bath-picture':13,'bath-stool':21,'parents':68,'vanity':58,'needlepoint':42,'lacquer-box':9,'flacons':10,'tall-chest':80,'yamaha':12,'mcintosh':46,'remotes':42,'patio-shelf':28,
                                  'tv-window':84,'pink-pillows':95,'stereo-wall':89,
                                  'family-frames':56,'painted-shirt':56,'closet-rail':56}.get(name,125)
     if name in ('plan','rooms'):
@@ -448,12 +457,15 @@ for name in args.views.split(','):
     start=time.time();bpy.ops.render.render(write_still=True)
     webp=out/(name+'.webp')
     # Reduce Monte Carlo noise on interior close-ups when OIDN is unavailable.
-    if (source.get('sceneMode') in ('entrance-hall','tv-room-photo-review') or name=='front-entry-open') and shutil.which('ffmpeg'):
+    if (source.get('sceneMode') in ('entrance-hall','tv-room-photo-review','parents-bath-review') or name=='front-entry-open') and shutil.which('ffmpeg'):
         cleanup='format=gbrp,nlmeans=s=5.8:p=3:r=7,format=yuv444p,unsharp=5:5:0.36,format=rgb24'
         if source.get('sceneMode')=='tv-room-photo-review':
             # Reduce path-tracing noise in the shadowed den without blurring
             # shelf edges, clockwork-sized controls and the book bindings.
             cleanup='format=gbrp,nlmeans=s=17:p=5:r=9,format=yuv444p,unsharp=5:5:0.34,format=rgb24'
+        if source.get('sceneMode')=='parents-bath-review':
+            # Preserve the sunburst weave, brush bristles and thin grout.
+            cleanup='format=gbrp,nlmeans=s=8:p=5:r=9,format=yuv444p,unsharp=5:5:0.60,format=rgb24'
         subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-filter_threads','3','-i',str(png),
                         '-vf',cleanup,'-frames:v','1','-c:v','libwebp',
                         '-quality','94','-compression_level','6','-y',str(webp)],check=True)

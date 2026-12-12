@@ -108,7 +108,8 @@ globalThis.matchMedia=()=>({matches:!touchMode});
 globalThis.innerWidth=1280;globalThis.innerHeight=800;globalThis.devicePixelRatio=1;
 const explicitAerial=process.argv.includes('--aerial');
 const entryLink=process.argv.includes('--entry');
-const photoTargets={parents:[5.68,-15.37],vanity:[7.50,-13.82],needlepoint:[4.292,-15.411],
+const photoTargets={'parents-bath':[6.514,-10.5],'bath-counter':[6.709,-10.494],
+  'bath-picture':[7.295,-10.527],'bath-stool':[6.5,-10.807],parents:[5.68,-15.37],vanity:[7.50,-13.82],needlepoint:[4.292,-15.411],
   'lacquer-box':[7.391,-14.16],flacons:[7.40,-13.54],'tall-chest':[5.746,-12.64],
   'tv-east':[.05,-9.545],'front-brass':[1.35,-2.22],hammock:[-2.20,-22.55],
   'window-shelf':[-3.118,-13.38],'tv-sofa':[-1.845,-7.39],'tv-window':[-2.17,-10.91],turntable:[-.14,-10.814],'tv-breakfast':[-5.81,-10.29]};
@@ -187,7 +188,7 @@ try{
   assert.equal(await tvProbe.controller.ready,true,'The actual app supplies a nonempty photo catalog');
   for(let i=0;i<16;i++)await Promise.resolve();
   assert.equal(model.tvSlideshow.getState().total,57,'All 57 unique photos reach the actual app controller');
-  assert.equal(model.furnishings.interactives.length,4,'TV, computer, clothes rail and racing set have independent interactions');
+  assert.equal(model.furnishings.interactives.length,5,'TV, computer, clothes rail, vanity stool and racing set have independent interactions');
   const television=model.furnishings.interactives.find(target=>target.id==='family-tv-power');
   const computer=model.furnishings.interactives.find(target=>target.id==='office-computer-power');
   assert.equal(television.getState().on,true,'TV starts on');
@@ -223,11 +224,19 @@ try{
       if(photoView==='front-brass')near(model.house.group.getObjectByName('frontLeft').rotation.y,0);
       if(photoView==='hammock')near(model.house.group.getObjectByName('house-garageSideDoor').rotation.y,0);
     }
-    if(photoView==='vanity'){
+    if(photoView==='vanity'||photoView==='parents-bath'){
       const count=model.renderer.mirrorPasses;
       assert(count>=2,'The real app invokes the reflection camera in both years.');
       tick(5);assert.equal(model.renderer.mirrorPasses,count,'Idle reflection is cached.');
       assert.equal(model.renderer.getRenderTarget(),null);
+    }
+    if(photoView==='bath-stool'||photoView==='parents-bath'){
+      const stool=model.furnishings.interactives.find(i=>i.id==='bath-wicker-stool');
+      assert.equal(stool.getPrompt(),'Pull out stool');
+      key('Space');key('Space',false);tick(42);
+      assert.equal(stool.getPrompt(),'Tuck stool back');near(stool.getState().offset,-.31);
+      assert.equal(document.querySelector('#interact-label').textContent,'Tuck stool back');
+      document.querySelector('#interact').fire('click');tick(42);near(stool.getState().offset,0);
     }
     if(photoView==='needlepoint'){
       const west=model.interior.bedroomCloset;

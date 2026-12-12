@@ -1,17 +1,21 @@
+import {bathMirrorName} from './parents-bathroom.js';
 import {mirrorName} from './parents-bedroom.js';
 import {pointInPolygon} from './floorplan.js';
 
-// The east mirror is vertical. Look west from the reflected eye and use
+// Look west (bedroom) or north (bathroom) from the reflected eye and use
 // the glass itself as the projection window. The near plane cuts away the
 // wall and the back of the frame. The arched mesh supplies the silhouette.
 // Local +X on the glass is south, hence the reversed U in parents-bedroom.
-export function projectMirror(camera,eye,bounds){
-  const {min,max}=bounds,plane=min.x,d=plane-eye.x;
+export function projectMirror(camera,eye,bounds,south=false){
+  const {min,max}=bounds,plane=south?min.z:min.x,d=plane-(south?eye.z:eye.x);
   if(d<.02)return false;
   const near=d+.002,scale=near/d,far=18;
-  camera.position.set(plane+d,eye.y,eye.z);camera.rotation.set(0,Math.PI/2,0);
+  if(south)camera.position.set(eye.x,eye.y,plane+d);
+  else camera.position.set(plane+d,eye.y,eye.z);
+  camera.rotation.set(0,south?0:Math.PI/2,0);
+  const left=south?min.x-eye.x:eye.z-max.z, right=south?max.x-eye.x:eye.z-min.z;
   camera.near=near;camera.far=far;
-  camera.projectionMatrix.makePerspective((eye.z-max.z)*scale,(eye.z-min.z)*scale,
+  camera.projectionMatrix.makePerspective(left*scale,right*scale,
     (max.y-eye.y)*scale,(min.y-eye.y)*scale,near,far);
   camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
   camera.updateMatrixWorld(true);
@@ -19,9 +23,17 @@ export function projectMirror(camera,eye,bounds){
 }
 
 export function createBedroomMirror(T,renderer,scene,furnishings,plan){
-  const room=plan.rooms.find(r=>r.id==='master');
+  return createMirror(T,renderer,scene,furnishings,plan,false);
+}
+export function createBathroomMirror(T,renderer,scene,furnishings,plan){
+  return createMirror(T,renderer,scene,furnishings,plan,true);
+}
+function createMirror(T,renderer,scene,furnishings,plan,south){
+  const room=plan.rooms.find(r=>r.id===(south?'ensuite':'master'));
+  const name=south?bathMirrorName:mirrorName;
+  const width=south?768:384,height=south?312:512;
   let glass;
-  furnishings.group.traverse(o=>{if(o.isMesh&&o.material.name===mirrorName)glass=o;});
+  furnishings.group.traverse(o=>{if(o.isMesh&&o.material.name===name)glass=o;});
   if(!glass||!renderer.getRenderTarget||!renderer.setRenderTarget)return {update(){},dispose(){}};
   const bounds=new T.Box3().setFromObject(glass);
   const camera=new T.PerspectiveCamera(),frustum=new T.Frustum(),matrix=new T.Matrix4();
@@ -37,14 +49,14 @@ export function createBedroomMirror(T,renderer,scene,furnishings,plan){
     if(valid&&lastState===state&&quality===lowQuality&&previous.distanceToSquared(eye)<1e-8)return;
     observer.updateMatrixWorld(true);
     frustum.setFromProjectionMatrix(matrix.multiplyMatrices(observer.projectionMatrix,observer.matrixWorldInverse));
-    if(!frustum.intersectsBox(bounds)||!projectMirror(camera,eye,bounds))return;
+    if(!frustum.intersectsBox(bounds)||!projectMirror(camera,eye,bounds,south))return;
     if(!target){
-      target=new T.WebGLRenderTarget(384,512,{depthBuffer:true,stencilBuffer:false});
-      target.texture.name='Parents room reflection';
-      reflective=new T.MeshBasicMaterial({name:mirrorName,map:target.texture,color:0xf5fbfa});
+      target=new T.WebGLRenderTarget(width,height,{depthBuffer:true,stencilBuffer:false});
+      target.texture.name=name+' reflection';
+      reflective=new T.MeshBasicMaterial({name,map:target.texture,color:0xf5fbfa});
     }
     if(quality!==lowQuality){
-      quality=lowQuality;target.setSize(quality?192:384,quality?256:512);
+      quality=lowQuality;target.setSize(quality?width/2:width,quality?height/2:height);
     }
     const active=renderer.getRenderTarget(),shadow=renderer.shadowMap.autoUpdate;
     valid=false;

@@ -2,7 +2,7 @@
 
 This pass fills the approved room layout using Jared’s drawing, `IMG_9940.jpeg`, and refines the child’s bedroom, closet clothes, hall bath, television room and kitchen counters using the supplied family photographs. The exterior footprint, room partitions and large family-room window are retained. IMG_0032 and Jared’s clarification establish separate kitchen and utility rear exits: the kitchen opens east into the courtyard and the utility opens north from the projecting west wing. The former inferred utility opening on the driveway side is closed; exact door coordinates and widths remain reconstruction estimates. Family vehicles retain their approved starting locations and driving controls.
 
-The default 1987 view contains **163 active furnishing assemblies**, including **70 solid furniture or fixture obstacles** and 93 nonblocking floor finishes and tabletop details. Each major assembly can contain many small parts: for example, a vanity includes its basin, faucet and mirror, and the preparation counter includes a toaster and blender. The separate 1981 view substitutes an inferred crib and hides later bed-supported keepsakes, child-sized outfits and comics; see `docs/ERAS.md`.
+The default 1987 view contains **165 active furnishing assemblies**, including **70 solid furniture or fixture obstacles** and 95 nonblocking floor finishes and tabletop details. Each major assembly can contain many small parts: for example, a vanity includes its basin, faucet and mirror, and the preparation counter includes a toaster and blender. The separate 1981 view substitutes an inferred crib and hides later bed-supported keepsakes, child-sized outfits and comics; see `docs/ERAS.md`.
 
 ## What the drawing establishes
 
@@ -22,7 +22,7 @@ The drawing does not provide furniture measurements, reliable cabinet dimensions
 | Child’s room | Yellow bed, ribboned bolster, village painting, headboard boats and keepsakes, soldier lamps, stuffed animals, playable racing set and The Time Machine facing the room door on a low wooden table supported by four red/yellow/blue bin stacks, curled rocking chair, red curtains and airplane needlepoint. | 32 |
 | Child closet | Use Next outfit to move the rail. It holds the hand-painted T-shirt, mirrored RESER shirt, striped bicycle polo, patterned sweater and taekwondo uniform. Below are comics topped by Off on a Comet, and all 17 remembered toys together in one photographic scene on a white-backed shelf. | 10 |
 | Office | L-shaped desk with CRT computer, keyboard, printer, answering machine, chair, and shelves. | 8 |
-| Master bath | Shower, toilet, and sink vanity. | 4 |
+| Master bath | South wall mirror, light blue tiled counter, floral picture and plant. Use Interact by the sink to pull out the wicker stool. | 6 |
 | Master bedroom | An arched mirror, crystal bottles and Russian lacquer box sit above a bow-front dresser. The bed faces a tall chest. A needlepoint chair sits by the west closet. Use Space or Interact to open it. | 12 |
 | Hall bath | White tiled tub and shower with the photographed ceramic soap holder, orange bath cup and turquoise pouring cup, toilet, and sink vanity. | 6 |
 
@@ -60,7 +60,11 @@ The photographs establish the furniture finishes and shapes, but they do not est
 
 ## Bathroom interpretation
 
-The hall bathroom receives a bathtub with shower hardware along its north end, a toilet and a sink vanity. The master bathroom receives a separate shower, toilet and sink vanity. These are practical layouts fitted inside the existing bathroom polygons and clear doorways. The sketch establishes two bathrooms but does not establish this tub/shower allocation or their precise positions.
+The parents’ bathroom has a south-wall mirror above two rows of light blue square tiles and a rounded tile cap. The paler countertop uses the same estimated 108 mm tile on the diagonal. A plant and the yellow floral picture occupy the left end as you face the mirror. Only the surface of the picture and its painted frame is sampled from IMG_0133. IMG_0134 and IMG_0136 guide the pink jar, brushes, wall fittings and recessed sink. The towel on the opposite wall is inferred from its reflection.
+
+The round wicker stool in IMG_0135 and IMG_0137 slides forward from the open space beneath the basin. Press Space or use Interact nearby to slide it back. The shower in the northwest and toilet beside it are estimates that leave the south counter and the bedroom doorway clear. Both years share the same layout.
+
+The hall bathroom retains its north tub and shower, toilet and vanity.
 
 The hall tub now has white square tiles with narrow gray grout and a centered rounded ceramic soap holder, following the bath photograph. The holder has a recessed dish, rounded upper lip, side returns and ridged tray. Tile size, holder dimensions and the other porcelain, chrome and wood finishes remain estimates. Basin recesses, toilet bowls, tub interiors, drains, taps and shower fittings are modeled as visible geometry so the spaces can be reviewed from both a cutaway and normal walking height.
 
@@ -236,9 +240,11 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 | Office | Office dot-matrix printer | 0.46 × 0.40 × 0.31 | 4.08, -7.03 | 90° | 0.75 m |
 | Office | Office north-wall shelf | 1.70 × 0.32 × 1.66 | 6.65, -8.57 | 0° | Floor |
 | Master bath | Master bathroom tile floor | 2.67 × 2.01 × 0.01 | 6.35, -11.22 | 0° | 0.00 m |
-| Master bath | Master bathroom shower | 0.94 × 0.95 × 2.14 | 7.18, -10.73 | 180° | Floor |
-| Master bath | Master bathroom toilet | 0.44 × 0.72 × 0.96 | 5.40, -10.72 | 90° | Floor |
-| Master bath | Master bathroom sink and vanity | 1.08 × 0.54 × 2.09 | 5.62, -11.96 | 0° | Floor |
+| Master bath | Master bathroom shower | 0.94 × 0.95 × 2.14 | 5.50, -11.75 | 0° | Floor |
+| Master bath | Master bathroom toilet | 0.44 × 0.72 × 0.96 | 6.29, -11.87 | 0° | Floor |
+| Master bath | Butter yellow towel and bar | 0.55 × 0.14 × 0.54 | 6.32, -12.16 | 0° | 1.07 m |
+| Master bath | Blue tiled vanity and wall mirror | 2.64 × 0.58 × 2.17 | 6.35, -10.51 | 180° | Floor |
+| Master bath | Round wicker stool | 0.41 × 0.41 × 0.47 | 6.50, -10.71 | 0° | Floor |
 | Master bedroom | Bed with arched headboard | 1.54 × 2.09 × 1.25 | 5.76, -14.72 | 0° | Floor |
 | Master bedroom | Framed landscape | 0.76 × 0.04 × 0.45 | 5.76, -15.83 | 0° | 1.53 m |
 | Master bedroom | Gathered window drapes | 1.16 × 0.14 × 1.52 | 3.65, -15.79 | 0° | 0.79 m |
@@ -262,8 +268,8 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 
 - IMG_9954 establishes the hall tub’s white square glazed tiles and projecting ceramic soap holder centered along the long wall. The estimated tile module is 108 mm; the holder center is 1.12 m above the bathroom floor.
 - The orange beaker and pale turquoise pouring container from IMG_9954 are hollow plastic geometry resting on the back tub rim near the soap holder. Both remain in the two remembered years, add no collision, and contain no guessed handles or brands.
-- Other fixture positions and finishes retain the practical first interpretation from the sketch; no family photo is used as a bathroom texture.
-- Hall bath: tub/shower on north wall, toilet and sink on west wall. Master bath: north-west vanity, south-west toilet, south-east shower.
+- IMG_0133 to IMG_0137 establish the south vanity, light blue tiles, large mirror, plant, picture and wicker stool. The face of the floral frame is sampled from IMG_0133.
+- Hall bath: tub/shower on north wall, toilet and sink on west wall. Master bath: south vanity, estimated north toilet and northwest shower.
 - Doors, partitions, exterior windows and the measured building footprint are unchanged.
 - IMG_0102 suggests a smooth pale blue worktop and backsplash for 1981. IMG_0109 and IMG_9960 guide the 1987 navy square tiles, cream joints and ivory counter edge. Coverage beyond the photos is inferred.
 - Both kitchens use golden oak doors, exposed dark hinges, bow pulls, amber switches, a white faucet tip, a second tap, pasta canisters and a period Quasar interpretation. The range and hood turn onto the south wall. The sink and east appliance bank stay in place.
@@ -434,9 +440,10 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - **Office answering machine:** Compact cassette-style answering machine beside the office computer, as labelled in the drawing.
 - **Office CRT and desktop computer:** Beige desktop CPU and curved green-phosphor CRT on the existing L desk. Exact model is provisional; Space switches the screen on and off.
 - **Office desk main worktop:** L-shaped desk follows the southwest office corner of the sketch.
-- **Master bathroom shower:** Compact stand-alone shower in the southeast corner, with a glass door facing north.
+- **Master bathroom shower:** Compact stand-alone shower in the northwest corner, with a glass door facing south. Position estimated.
 - **Master bathroom toilet:** Conventional tank toilet, provisional position.
-- **Master bathroom sink and vanity:** Wood vanity, recessed ivory basin, mirror and globe lights are provisional finishes.
+- **Blue tiled vanity and wall mirror:** South wall. Diagonal tile, two straight courses of blue backsplash, framed picture, plant, powder jar, brushes and an open stool bay.
+- **Round wicker stool:** Light movable cane stool beneath the sink. Pull forward and tuck back with Interact.
 - **Bed with arched headboard:** IMG_0126 and IMG_0127. Layered blue and apricot pillows and a folded peach cover at the foot.
 - **Framed landscape:** Frame position inferred from the edge above the furniture. Landscape is illustrative.
 - **Gathered window drapes:** Folded fabric at the north jambs.

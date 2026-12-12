@@ -4,9 +4,10 @@
  * retain their practical first-pass layouts.
  * Local fixture front is +Z; all dimensions are metres.
  */
+import {addParentsVanity,enableWickerStool} from './parents-bathroom.js';
 import {createFurnishingKit} from './furnishing-kit.js';
 
-export function buildBathrooms(THREE,site,plan){
+export function buildBathrooms(THREE,site,plan,assets={}){
   const kit=createFurnishingKit(THREE,plan,'Bathroom fixtures');
   const porcelain=kit.material('warm ivory bathroom porcelain',0xece9d9,{roughness:.23});
   const inner=kit.material('ivory basin interior',0xe4e4d7,{roughness:.22,side:THREE.DoubleSide});
@@ -281,7 +282,7 @@ export function buildBathrooms(THREE,site,plan){
   }
 
   function shower(){
-    const w=.94,d=.95,o=kit.item({id:'master-shower',name:'Master bathroom shower',roomId:'ensuite',x:7.18,z:-10.73,width:w,depth:d,height:2.14,yaw:Math.PI,category:'bathroom',symbol:'shower',notes:'Compact stand-alone shower in the southeast corner, with a glass door facing north.'});
+    const w=.94,d=.95,o=kit.item({id:'master-shower',name:'Master bathroom shower',roomId:'ensuite',x:5.50,z:-11.75,width:w,depth:d,height:2.14,yaw:0,category:'bathroom',symbol:'shower',notes:'Compact stand-alone shower in the northwest corner, with a glass door facing south. Position estimated.'});
     const outside=roundedOutline(w,d,.025),inside=roundedOutline(w-.10,d-.10,.025),bottom=roundedOutline(w-.14,d-.14,.028);
     kit.mesh(o,'shower tray apron',loft([{points:outside,y:.01},{points:outside,y:.12}]),porcelain);
     kit.mesh(o,'shower tray rim',flatRing(outside,inside,.12),porcelain);
@@ -317,15 +318,16 @@ export function buildBathrooms(THREE,site,plan){
   bathPlayCups();
   toilet({id:'hall-toilet',roomId:'hall-bath',x:2.31,z:-12.60,yaw:Math.PI/2});
   vanity({id:'hall-vanity',roomId:'hall-bath',x:2.22,z:-11.84,width:.85,yaw:Math.PI/2});
-  vanity({id:'master-vanity',roomId:'ensuite',x:5.62,z:-11.96,width:1.08,yaw:0});
-  toilet({id:'master-toilet',roomId:'ensuite',x:5.40,z:-10.72,yaw:Math.PI/2});
+  addParentsVanity(THREE,kit,assets,{roundedOutline,loft,cap,flatRing,tube,sphere,drain,chrome,porcelain,shadow});
+  toilet({id:'master-toilet',roomId:'ensuite',x:6.29,z:-11.865,yaw:0});
   shower();
   const result=kit.finish();
+  enableWickerStool(result,plan.floorY);
   result.notes=[
     'IMG_9954 establishes the hall tub’s white square glazed tiles and projecting ceramic soap holder centered along the long wall. The estimated tile module is 108 mm; the holder center is 1.12 m above the bathroom floor.',
     'The orange beaker and pale turquoise pouring container from IMG_9954 are hollow plastic geometry resting on the back tub rim near the soap holder. Both remain in the two remembered years, add no collision, and contain no guessed handles or brands.',
-    'Other fixture positions and finishes retain the practical first interpretation from the sketch; no family photo is used as a bathroom texture.',
-    'Hall bath: tub/shower on north wall, toilet and sink on west wall. Master bath: north-west vanity, south-west toilet, south-east shower.',
+    'IMG_0133 to IMG_0137 establish the south vanity, light blue tiles, large mirror, plant, picture and wicker stool. The face of the floral frame is sampled from IMG_0133.',
+    'Hall bath: tub/shower on north wall, toilet and sink on west wall. Master bath: south vanity, estimated north toilet and northwest shower.',
     'Doors, partitions, exterior windows and the measured building footprint are unchanged.'
   ];
   return result;
