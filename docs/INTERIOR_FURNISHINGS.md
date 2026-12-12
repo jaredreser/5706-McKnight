@@ -6,7 +6,7 @@ The default 1986 view contains **137 active furnishing assemblies**, including *
 
 ## What the drawing establishes
 
-The drawing establishes the broad arrangements: the west kitchen work area, the refrigerator/oven/pantry bank on the kitchen’s east side, the kitchen buffet and two small tables, utility equipment and sewing area, west-side oval dining table, front-wall buffet and living table, the child’s table/drawers/shelf, and the office desk and shelving. These relationships guide the furnishing placement within the already approved room shapes.
+The drawing establishes the broad arrangements: the west kitchen work area, the refrigerator/oven/pantry bank on the kitchen’s east side, the kitchen buffet and two small tables, utility equipment and sewing area, west-side rectangular mahogany dining table, front-wall buffet and living table, the child’s table/drawers/shelf, and the office desk and shelving. These relationships guide the furnishing placement within the already approved room shapes.
 
 The drawing does not provide furniture measurements, reliable cabinet dimensions, bathroom fixture positions, detailed appliance models, or exact materials. Those details remain interpretations. The photographs establish more specific shapes, colors and arrangements in the child’s room, television room, white tiled bathtub surround and navy kitchen counters. Furniture and fixtures use authored meshes. The airplane needlepoint, childhood drawings and fish-pillow fabric use isolated crops of the actual photographed artwork, with no family members included.
 
@@ -14,7 +14,7 @@ The drawing does not provide furniture measurements, reliable cabinet dimensions
 
 | Room | Included in this pass | Assemblies |
 |---|---|---:|
-| Dining | Oval dining table and chairs, with the photographed taupe patterned curtains and cream sheers at the street-facing window. | 9 |
+| Dining | Rectangular polished mahogany dining table and six carved splat-back chairs with dark upholstered seats, with the photographed taupe patterned curtains and cream sheers at the street-facing window. | 9 |
 | Living | Coffee table, front-wall buffet, corner armchair, and the photographed taupe patterned curtains and cream sheers at the street-facing window. | 4 |
 | Kitchen | Navy tiled counters, appliances, the rounded ceramic cookie jar, two wooden counter stools, brown pottery, breakfast and children’s tables, and Goldfish crackers, animal crackers and Nilla Wafers in period packaging. | 27 |
 | Utility | Washer, dryer, water heater, and sewing table. | 4 |
@@ -74,9 +74,9 @@ The washer and dryer remain grouped at the west end shown in the sketch, moved a
 
 ## Tables and storage interpretation
 
-The oval dining table has six wooden chairs. The kitchen breakfast table has two chairs, and the smaller kids table has a stool. The living room has a low coffee table and front-wall buffet. The child’s room has the photographed low wooden table and rocking chair, drawer chest and shelf. The office has an L-shaped desk, swivel chair and north-wall shelf; the family room has the photographed oak book cabinet along its east side. The large front living/dining room has the patterned curtains, cream sheers and dark poles from `IMG_0026.jpeg`, around its existing street-facing windows.
+The rectangular polished-mahogany dining table has six matching carved splat-back chairs with dark upholstered seats, based on the supplied IMG_0050.jpeg dining-room photograph and the approved furniture visualization. Original table/chair centers and access routes are retained. The kitchen breakfast table has two chairs, and the smaller kids table has a stool. The living room has a low coffee table and front-wall buffet. The child’s room has the photographed low wooden table and rocking chair, drawer chest and shelf. The office has an L-shaped desk, swivel chair and north-wall shelf; the family room has the photographed oak book cabinet along its east side. The large front living/dining room has the patterned curtains, cream sheers and dark poles from `IMG_0026.jpeg`, around its existing street-facing windows.
 
-Chair counts, wood colors, cabinet fronts and furniture details not established by photographs remain assumptions. Book spines are plain and unmarked. The office desk is built from two touching rectangular segments so the empty working space inside the L remains open for walking.
+The dining style and color are photo-guided; its exact furniture dimensions and any hidden construction remain estimated. Cabinet fronts and other furniture details not established by photographs remain assumptions. Book spines are plain and unmarked. The office desk is built from two touching rectangular segments so the empty working space inside the L remains open for walking.
 
 ## Coordinates and dimensions
 
@@ -86,13 +86,13 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 
 | Room | Assembly | Width × depth × height, m | Center X, Z, m | Rotation | Bottom above floor |
 |---|---|---:|---:|---:|---:|
-| Dining | Dining chair | 0.48 × 0.50 × 0.92 | -5.45, -4.77 | -90° | Floor |
-| Dining | Dining chair | 0.48 × 0.50 × 0.92 | -5.45, -3.73 | -90° | Floor |
-| Dining | Dining chair | 0.48 × 0.50 × 0.92 | -6.25, -5.62 | 0° | Floor |
-| Dining | Dining chair | 0.48 × 0.50 × 0.92 | -6.25, -2.88 | 180° | Floor |
-| Dining | Dining chair | 0.48 × 0.50 × 0.92 | -7.05, -4.77 | 90° | Floor |
-| Dining | Dining chair | 0.48 × 0.50 × 0.92 | -7.05, -3.73 | 90° | Floor |
-| Dining | Oval dining table | 1.05 × 2.15 × 0.76 | -6.25, -4.25 | 0° | Floor |
+| Dining | Carved mahogany dining chair | 0.50 × 0.54 × 1.00 | -5.45, -4.77 | -90° | Floor |
+| Dining | Carved mahogany dining chair | 0.50 × 0.54 × 1.00 | -5.45, -3.73 | -90° | Floor |
+| Dining | Carved mahogany dining chair | 0.50 × 0.54 × 1.00 | -6.25, -5.62 | 0° | Floor |
+| Dining | Carved mahogany dining chair | 0.50 × 0.54 × 1.00 | -6.25, -2.88 | 180° | Floor |
+| Dining | Carved mahogany dining chair | 0.50 × 0.54 × 1.00 | -7.05, -4.77 | 90° | Floor |
+| Dining | Carved mahogany dining chair | 0.50 × 0.54 × 1.00 | -7.05, -3.73 | 90° | Floor |
+| Dining | Rectangular mahogany dining table | 1.08 × 2.08 × 0.78 | -6.25, -4.25 | 0° | Floor |
 | Dining | Front dining window patterned curtains and cream sheers | 2.02 × 0.12 × 2.27 | -5.77, -1.86 | 0° | Floor |
 | Dining | Front living window patterned curtains and cream sheers | 0.14 × 0.12 × 2.27 | -3.47, -1.86 | 0° | Floor |
 | Living | Front living window patterned curtains and cream sheers | 2.38 × 0.12 × 2.27 | -2.21, -1.86 | 0° | Floor |
