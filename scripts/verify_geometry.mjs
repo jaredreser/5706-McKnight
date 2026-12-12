@@ -862,11 +862,11 @@ check('furniture comparison hides both its meshes and its walking obstacles',()=
   furnishings.group.traverse(mesh=>{if(mesh.isMesh)assert.equal(isVisible(mesh),false,'Comparison-hidden furniture still renders');});
   furnishings.setVisible(true);
   assert.ok(furnishings.group.visible&&furnishings.colliders.every(c=>c.enabled===c.eras.includes(defaultYear)));
-  furnishings.group.traverse(mesh=>{if(mesh.isMesh)assert.equal(isVisible(mesh),mesh.userData.eras.includes(defaultYear),'Restoring furniture ignores the selected era');});
+  furnishings.group.traverse(mesh=>{if(mesh.isMesh)assert.equal(isVisible(mesh),mesh.userData.eras.includes(defaultYear)&&mesh.userData.onRail!==false,'Restoring furniture ignores the selected era');});
 });
 
 check('TV starts on, computer starts off, and both power interactions survive geometry batching',()=>{
-  assert.equal(furnishings.interactives.length,3);
+  assert.equal(furnishings.interactives.length,4);
   const expectedStartup=new Map([['family-tv-power',true],['office-computer-power',false]]);
   const powerTargets=furnishings.interactives.filter(target=>expectedStartup.has(target.id));
   assert.equal(powerTargets.length,2);

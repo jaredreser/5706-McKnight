@@ -1,12 +1,11 @@
 /* Childhood clothes interpreted from Jared's family photographs.
  * IMG_9956 shows the mirrored RESER ringer shirt; IMG_9964(1) shows the striped
  * bicycle polo. The taekwondo patches follow Jared's remembered description.
- * Jared's later simplification retains these three outfits only, with wider
- * spacing on the existing rail.
+ * The conveyor exposes three of five childhood outfits at a time.
  */
 import {createFurnishingKit} from './furnishing-kit.js';
 
-export function buildChildhoodWardrobe(THREE,site,plan){
+export function buildChildhoodWardrobe(THREE,site,plan,assets={}){
   const kit=createFurnishingKit(THREE,plan,'Photographed childhood closet clothes');
   const cloth=kit.material('child closet warm white cotton',0xe9e4d5,{roughness:1});
   const blue=kit.material('child RESER shirt blue gray binding',0x7f929a,{roughness:1});
@@ -152,13 +151,19 @@ export function buildChildhoodWardrobe(THREE,site,plan){
     ],.0045,metal,26);
   }
   const hangerYaw=50*Math.PI/180;
-  function garment(def){return kit.item({roomId:'child-closet',z:-5.19,yaw:hangerYaw,depth:.13,category:'detail',symbol:'clothes',collide:false,eras:[1987],eraBasis:'Child-sized photographed outfits assigned to the later childhood era as an inference.',...def});}
+  function garment(def){return kit.item({motion:def.id,roomId:'child-closet',z:-5.19,yaw:hangerYaw,depth:.13,category:'detail',symbol:'clothes',collide:false,eras:[1987],eraBasis:'Child-sized photographed outfits assigned to the later childhood era as an inference.',...def});}
   const rail=kit.item({id:'child-closet-clothes-rail',name:'Child closet clothes rail',roomId:'child-closet',x:4.60,z:-5.35,width:1.88,depth:.31,height:.14,bottom:1.70,category:'detail',symbol:'clothes',collide:false,
     notes:'Three evenly spaced angled hangers share the existing rail. The rail position and hanging height are retained; exact spacing remains a practical estimate.'});
   rod(rail,'shared horizontal closet clothes rail',[-.93,.055,.150],[.93,.055,.150],.013,metal,16);
   for(const x of [-.90,.90]){
     kit.box(rail,'closet rail wall bracket',.045,.083,.017,x,.047,-.136,metal);
     rod(rail,'closet rail short support arm',[x,.055,-.132],[x,.055,.150],.008,metal);
+  }
+
+  kit.box(rail,'Enclosed conveyor track',1.84,.018,.035,0,.079,.15,wood);
+  for(const side of [-1,1]){
+    const wheel=kit.cylinder(rail,'End pulley',.031,.031,.016,side*.881,.064,.178,dark,20);
+    wheel.rotation.x=Math.PI/2;
   }
 
   const research=garment({id:'child-reser-shirt',name:'Mirrored RESER ringer shirt',x:4.14,width:.59,height:.78,bottom:1.03,photoReference:'IMG_9956.jpeg',lettering:'RESER',letteringMirrored:true,
@@ -207,16 +212,95 @@ export function buildChildhoodWardrobe(THREE,site,plan){
     kit.mesh(uniform,name+' embroidered rim',new THREE.TorusGeometry(r,.0018,5,36),cloth,x,y,.031);
   }
   hanger(uniform,.41,.46);
+  // The fabric texture samples just the painted area from IMG_0113. Its
+  // irregular brush edges and dot spacing belong to the original shirt.
+  const painted=garment({id:'child-painted-shirt',name:'Hand-painted T-shirt',x:4.60,width:.59,height:.78,bottom:1.03,photoReference:'IMG_0113.jpeg'});
+  const ink=kit.material('Original painted cotton',0xffffff,{roughness:1});
+  if(assets.paintedCotton)ink.map=assets.paintedCotton;
+  kit.mesh(painted,'Ivory painted shirt body',shapeGeometry(shirtShape()),cloth);
+  const fabric=new THREE.PlaneGeometry(.338,.538,24,36),pos=fabric.attributes.position;
+  for(let i=0;i<pos.count;i++){
+    const x=pos.getX(i),y=pos.getY(i);
+    pos.setZ(i,.0017*Math.cos(x*78+y*4)+.0007*Math.sin(44*y+x*8));
+  }
+  fabric.computeVertexNormals();
+  kit.mesh(painted,'Painted dots, red ladder and figures',fabric,ink,0,.278,.026);
+  tube(painted,'Cream tee collar',[[-.066,.617,.019],[-.046,.570,.025],[0,.550,.028],[.046,.570,.025],[.066,.617,.019]],.012,cream,30);
+  for(const s of [-1,1])rod(painted,'Cotton sleeve seam',[s*.276,.421,.022],[s*.239,.322,.022],.005,seam);
+  rod(painted,'Painted tee hem',[-.167,.009,.022],[.167,.009,.022],.003,cream);
+  hanger(painted,1.03);
+
+  // The same striped pullover appears in the trapeze and both glider views.
+  const knit=kit.material('Red jumper with patterned yoke',0xffffff,{roughness:1});
+  if(!knit.map)knit.map=texture(640,680,(c,w,h)=>{
+    c.fillStyle='#a52e39';c.fillRect(0,0,w,h);
+    for(const [y,d,color] of [[0,90,'#417b71'],[82,61,'#bc4365'],[144,33,'#65895b'],[431,80,'#c84364'],[511,43,'#d6a029'],[614,66,'#567993']]){
+      c.fillStyle=color;c.fillRect(0,y,w,d);
+    }
+    for(let x=0;x<w;x+=54){
+      c.fillStyle='#204047';c.fillRect(x,511,34,14);c.fillRect(x+25,511,12,30);c.fillRect(x+11,534,26,11);
+      c.fillRect(x+14,454,19,24);c.fillStyle='#ecd0a6';c.fillRect(x+17,444,13,12);
+      c.fillRect(x+15,489,5,12);c.fillRect(x+28,489,5,12);c.fillStyle='#45967d';
+      c.fillRect(x+8,476,31,15);c.fillRect(x+18,102,18,22);c.fillRect(x+11,109,32,10);
+    }
+    cottonGrain(c,w,h);
+    for(let x=0;x<w;x+=5){c.fillStyle='rgba(12,25,44,.14)';c.fillRect(x,0,2,h);}
+  });
+  const jumper=garment({id:'child-glider-sweater',name:'Patterned glider sweater',x:4.60,width:.62,height:.78,bottom:1.03,photoReference:'IMG_0108.jpeg'});
+  const outline=new THREE.Shape();
+  [[-.168,0],[.168,0],[.178,.375],[.207,.06],[.283,.07],[.267,.423],[.191,.568],[.066,.616],[0,.54],[-.066,.616],[-.191,.568],[-.267,.423],[-.283,.07],[-.207,.06],[-.178,.375]].forEach(([x,y],i)=>i?outline.lineTo(x,y):outline.moveTo(x,y));
+  outline.closePath();
+  kit.mesh(jumper,'Long patterned pullover',shirtUV(shapeGeometry(outline)),knit);
+  for(const s of [-1,1]){
+    rod(jumper,'Ribbed V neck',[s*.071,.615,.021],[0,.54,.021],.014,blue);
+    kit.box(jumper,'Ribbed cuff',.077,.046,.044,s*.245,.074,0,blue);
+  }
+  hanger(jumper,1.03);
   const result=kit.finish();
-  result.group.userData.photoReferences=['IMG_9956.jpeg','IMG_9964(1).jpeg'];
+  const order=[research,painted,uniform,polo,jumper].map(g=>g.userData.furnishingId);
+  const rack=order.map(id=>({id,item:result.items.find(i=>i.id===id),meshes:result.group.children.filter(m=>m.userData.motion===id)}));
+  let first=0,progress=0,pending=0,shown=true;
+  const available=()=>shown&&result.getEra()===1987;
+  // Outer hangers turn into the sides of the opening. When the first
+  // disappears behind the jamb, the next emerges behind the other jamb.
+  function arrange(){
+    const t=progress*progress*(3-2*progress);
+    for(let k=0;k<rack.length;k++){
+      const {item,meshes}=rack[(first+k)%rack.length],slot=k-1-t;
+      const display=slot>=-1.50&&slot<1.50;
+      const yaw=THREE.MathUtils.clamp(-slot,-1,1)*.935;
+      const q=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),yaw-item.yaw);
+      const shift=new THREE.Vector3(item.x,0,item.z).applyQuaternion(q).multiplyScalar(-1);
+      shift.add(new THREE.Vector3(4.60+slot*.464,0,-5.19));
+      for(const m of meshes){
+        m.userData.onRail=display;m.visible=display&&available();
+        if(display){m.quaternion.copy(q);m.position.copy(shift);}
+      }
+    }
+  }
+  const control={id:'child-clothes-control',name:'Closet conveyor',x:4.60,y:plan.floorY+1.49,z:-5.04,
+    range:1.42,roomId:'child-closet',furnishingIds:['child-closet-clothes-rail'],isAvailable:available,
+    getPrompt:()=>'Next outfit',getState:()=>({first,progress,pending,available:available(),center:rack[(first+1)%rack.length].id}),
+    activate(){
+      if(!available())return;
+      pending=Math.min(pending+1,rack.length);
+      return rack[(first+pending+1)%rack.length].item.name;
+    }};
+  function update(dt){
+    if(!pending||!available()||!(dt>0))return;
+    progress+=dt/.78;
+    while(progress>=1&&pending){progress-=1;pending--;first=(first+1)%rack.length;}
+    if(!pending)progress=0;
+    arrange();
+  }
+  const setEra=result.setEra,setVisible=result.setVisible;
+  result.setEra=year=>{setEra(year);arrange();return year;};
+  result.setVisible=on=>{shown=!!on;setVisible(on);arrange();};
+  result.update=update;result.interactives=[control];arrange();
+  result.group.userData.photoReferences=['IMG_9956.jpeg','IMG_9964(1).jpeg','IMG_0113.jpeg','IMG_0108.jpeg'];
   result.group.userData.lettering={text:'RESER',transform:'mirror horizontal across the entire word and its glyphs',style:'photo-traced rounded heavy vector glyphs',width:reserMark.width,height:30*reserMark.width/wordWidth,torsoWidth:.34};
   result.group.userData.poloStripeRepeat=stripeRepeat;
-  result.group.userData.hangerLayout={count:3,yawDegrees:50,spacing:.46,railY:1.755,garmentCenterZ:-5.19};
-  result.notes=[
-    'The child closet contains only the photographed mirrored RESER ringer shirt, red striped bicycle polo and remembered white taekwondo uniform with basic yin-yang patches, following Jared’s simplified selection.',
-    'The clothes are original 3D geometry with procedural cloth and patch textures; the reference portraits are not used as garment artwork.',
-    'Three angled hangers sit .46 m apart inside the existing closet footprint. The original shirt sizes, RESER lettering, polo stripe artwork and uniform patches are preserved. Soft, thin cloth is non-blocking so the doorway and walk point stay accessible.',
-    'The three child-sized outfits and their hangers appear in 1987 only as a later-childhood inference. The shared closet rail and the separate unified toy display remain unchanged.'
-  ];
+  result.group.userData.hangerLayout={count:3,inventory:order,spacing:.464,railY:1.755,garmentCenterZ:-5.19};
+  result.notes=['Three of the five outfits appear at a time in 1987. The center hanger turns toward the doorway as the rail advances. The original painted shirt fabric, patterned sweater, RESER shirt, bicycle polo and taekwondo uniform travel on the same rail.'];
   return result;
 }

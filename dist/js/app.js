@@ -83,7 +83,7 @@ const tvSlideshow=createTVPhotoSlideshow(THREE,{slides:tvPhotoSlides});
 const furnishings=buildFurnishings(THREE,site,floorPlan,{...bedroomPhotoAssets,...tvRoomPhotoAssets,...closetToyAssets,tvSlideshow,onTVPowerChange:on=>tvSlideshow.setPlaying(on&&!document.hidden)});
 const televisionPower=furnishings.interactives.find(target=>target.id==='family-tv-power');
 document.addEventListener('visibilitychange',()=>tvSlideshow.setPlaying(televisionPower.getState().on&&!document.hidden));
-const backyard=buildBackyardMemories(THREE,site);
+const backyard=buildBackyardMemories(THREE,site,year=>{eraControls.setYear(year);});
 const photoProps=buildPhotoProps(THREE,site);
 scene.add(grounds.group,neighborhood.group,house.group,interior.group,vehicles.group,furnishings.group,backyard.group,photoProps.group);
 // Preserve the original live screen materials and keep our house fully colored.
@@ -272,7 +272,7 @@ function interactionTarget(){
   const car=driving.nearestVehicle(walkPos);
   if(car)return {kind:'car',car,label:`Drive ${car.id==='mustang'?'Mustang':car.id==='volvo'?'Volvo':'Jeep'}`};
   let nearest=null,distance=Infinity;
-  const targets=[...(furnishings.group.visible?furnishings.interactives:[]),...interior.closet.interactives,...(house.garage?.interactives||[])];
+  const targets=[...(furnishings.group.visible?furnishings.interactives:[]),...interior.closet.interactives,...(backyard.group.visible?backyard.interactives:[]),...(house.garage?.interactives||[])];
   for(const target of targets){
     if(target.isAvailable&&!target.isAvailable())continue;
     const d=Math.hypot(target.x-walkPos.x,target.z-walkPos.z);
@@ -334,7 +334,7 @@ function animate(now){
   requestAnimationFrame(animate);const dt=Math.min((now-previous)/1000,.04);previous=now;
   tvSlideshow.update(now);
   if(!document.hidden){
-    furnishings.update(dt);
+    furnishings.update(dt);backyard.update(dt);
     house.garage?.controls.update(dt,{occupied:garageOpeningOccupied});
   }
   if(view==='walk'){
@@ -398,6 +398,14 @@ const initialView=new URL(location.href).searchParams.get('view');
 if(initialView==='entry')chooseView('walk',[floorPlan.entrance.axis,house.group.userData.frontDoor.z-.28]);
 else if(initialView==='courtyard'){
   chooseView('walk',[-.31,-16.45]);walkYaw=Math.PI-.12;walkPitch=-.035;
+}else if(initialView==='closet'){
+  chooseView('walk',[4.53,-4.105]);walkYaw=-.065;walkPitch=-.168;
+}else if(initialView==='portraits'){
+  chooseView('walk',[3.55,-3.355]);walkYaw=Math.atan2(.9,-.215);walkPitch=-.61;
+}else if(initialView==='glider'){
+  chooseView('walk',[3.11,-20.56]);walkYaw=-Math.PI+.058;walkPitch=-.36;
+}else if(initialView==='time-machine'){
+  chooseView('walk',[-8.78,6.08]);walkYaw=Math.atan2(.48,1.53);walkPitch=-.60;
 }else if(initialView==='kitchen'){
   chooseView('walk',[-5.25,-8.51]);walkYaw=Math.atan2(2.09,-.23);walkPitch=-.235;
 }else if(initialView==='breakfast'){

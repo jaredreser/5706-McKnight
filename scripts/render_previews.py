@@ -230,6 +230,12 @@ if source.get('sceneMode')=='entrance-hall':
     scene.cycles.diffuse_bounces=1
     scene.cycles.sample_clamp_indirect=.85
 views={
+    'closet-rail':{'position':(4.60,1.87,-3.53),'target':(4.60,1.75,-5.19),'lens':32},
+    'family-frames':{'position':(3.54,1.46,-3.17),'target':(2.64,1.292,-3.15),'lens':36},
+    'painted-shirt':{'position':(4.60,1.85,-4.42),'target':(4.60,1.81,-5.19),'lens':25},
+    'driveway-clock':{'position':(-8.53,1.51,6.20),'target':(-9.24,.494,4.55),'lens':36},
+    'timber-glider':{'position':(3.82,1.24,-21.74),'target':(3.23,1.06,-18.88),'lens':35},
+    'yellow-trapeze':{'position':(1.69,1.34,-20.51),'target':(1.89,1.57,-18.02),'lens':34},
     'kitchen-1987':{'position':(-5.16,1.96,-8.63),'target':(-7.40,1.57,-8.40),'lens':22},
     'kitchen-1981':{'position':(-5.16,1.96,-8.63),'target':(-7.40,1.57,-8.40),'lens':22},
     'quasar':{'position':(-6.10,1.79,-7.92),'target':(-7.31,1.54,-7.45),'lens':31},
@@ -407,6 +413,7 @@ for name in args.views.split(','):
         detail_fill.visible_glossy=name not in ('courtyard-glazing','backyard-north','kitchen-1981','kitchen-1987','quasar','breakfast-1981')
         light_position=list(v['position']);light_position[1]+=.45
         detail_fill.location=xyz(light_position);aim(detail_fill,xyz(v['target']))
+        detail_fill.data.energy=56 if name in ('family-frames','painted-shirt','closet-rail') else 125
     if name in ('plan','rooms'):
         camera.rotation_euler=(0,0,0);camera_data.type='ORTHO';camera_data.ortho_scale=v['ortho']
         scene.render.resolution_x=1100;scene.render.resolution_y=1100 if name=='rooms' else 1400

@@ -73,7 +73,7 @@ check('playset alternates toddler and horse seats without hidden collision or ex
 const tvTexture=new THREE.Texture(),powerCalls=[];
 const furnishings=buildFurnishings(THREE,site,floorPlan,{tvSlideshow:{texture:tvTexture},onTVPowerChange:on=>powerCalls.push(on)});
 const props=buildPhotoProps(THREE,site);
-const laterIds=['family-green-padded-chair','family-chair-chevron-afghan','family-telephone-table','family-cream-corded-telephone','family-telephone-coiled-cord','family-glass-reading-lamp','family-telephone-table-stemmed-glass','family-drawing-portrait','family-drawing-landscape','family-drawing-abstract','child-bed','child-patchwork-quilt','child-headboard-shelves','child-yellow-drummer-lamp','child-shelf','child-blue-soldier-lamp','child-stuffed-tiger','child-red-yarn-rag-doll','child-yellow-cloth-animal','child-reser-shirt','child-red-striped-polo','child-taekwondo-uniform','child-comic-stack','child-table-comic','child-slot-car-racing-set','child-racing-controller','child-racing-controller-cord','child-cream-upright-toy'];
+const laterIds=['family-green-padded-chair','family-chair-chevron-afghan','family-telephone-table','family-cream-corded-telephone','family-telephone-coiled-cord','family-glass-reading-lamp','family-telephone-table-stemmed-glass','family-drawing-portrait','family-drawing-landscape','family-drawing-abstract','child-bed','child-patchwork-quilt','child-headboard-shelves','child-yellow-drummer-lamp','child-shelf','child-blue-soldier-lamp','child-stuffed-tiger','child-red-yarn-rag-doll','child-yellow-cloth-animal','child-reser-shirt','child-painted-shirt','child-family-portraits','child-taekwondo-uniform','child-comic-stack','child-table-comic','child-slot-car-racing-set','child-racing-controller','child-racing-controller-cord','child-cream-upright-toy'];
 const babyIds=['family-wooden-crib-1981','family-crib-star-cloud-mobile-1981','child-crib-1982','child-yellow-drummer-lamp-1982','child-blue-soldier-lamp-1982','child-changing-dresser-1982','child-changing-top-cloth-1982','child-changing-pad-1982','child-baby-powder-1982','child-nursery-lamp-stand-1982','child-rainbow-mobile-1982','baby-woven-bassinet-1982','baby-walker-1982'];
 const sharedIds=['family-corner-hex-table','family-corner-brass-urn-lamp','child-photo-carpet','child-small-brown-plush','child-table','hall-bath-orange-cup','hall-bath-turquoise-container','family-sofa-panda','family-table-white-bowl','kitchen-counter-stool-west','kitchen-counter-stool-east','kitchen-counter-brown-crock','kitchen-counter-small-lidded-jar','kitchen-counter-dark-lidded-dish'];
 
@@ -99,6 +99,10 @@ check('1987 defaults and 1981 substitutions show exactly the intended bedroom an
   assert.equal(furnishings.getEra(),1987);assert.equal(props.getEra(),1987);
   for(const year of [1987,1981,1987]){
     furnishings.setEra(year);eraState(furnishings,year);
+    for(const id of ['child-glider-sweater','child-red-striped-polo']){
+      visible(furnishings,id,false);
+      assert.equal(item(furnishings,id).active,year===1987);
+    }
     for(const id of laterIds)visible(furnishings,id,year===1987);
     for(const id of babyIds)visible(furnishings,id,year===1981);
     for(const id of sharedIds)visible(furnishings,id,true);

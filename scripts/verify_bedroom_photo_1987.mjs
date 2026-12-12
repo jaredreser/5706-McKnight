@@ -14,7 +14,7 @@ import {fileURLToPath} from 'node:url';
 import * as THREE from '../dist/vendor/three.module.min.js';
 import {site} from '../dist/js/site.js';
 import {floorPlan} from '../dist/js/floorplan.js';
-import {airplaneArtwork,bedroomFolkPainting,comicArtwork,createBedroomPhotoAssets} from '../dist/js/bedroom-photo-assets.js';
+import {airplaneArtwork,bedroomFolkPainting,comicArtwork,keepsakeArt,createBedroomPhotoAssets} from '../dist/js/bedroom-photo-assets.js';
 import {buildChildhoodBedroom} from '../dist/js/childhood-bedroom.js';
 import {buildChildhoodKeepsakes} from '../dist/js/childhood-keepsakes.js';
 
@@ -87,7 +87,7 @@ async function release(request,{fail=false}={}){
 }
 function restoreGlobal(name,descriptor){if(descriptor)Object.defineProperty(globalThis,name,descriptor);else delete globalThis[name];}
 const assets=createBedroomPhotoAssets(THREE),paintingTexture=assets.folkPaintingTexture;
-const assetKeys=['airplaneTexture','folkPaintingTexture','timeMachineTexture','offOnACometTexture'];
+const assetKeys=['airplaneTexture','folkPaintingTexture','timeMachineTexture','offOnACometTexture',...keepsakeArt.map(art=>art.textureKey)];
 const assetTextures=assetKeys.map(key=>assets[key]),initialVersion=paintingTexture.version;
 const bedroom=buildChildhoodBedroom(THREE,site,floorPlan,assets);
 const keepsakes=buildChildhoodKeepsakes(THREE,site,floorPlan,bedroom.anchors);
@@ -100,8 +100,8 @@ const originalItems=[...bedroom.items,...keepsakes.items],originalColliders=[...
 
 try{
   await check('the actual room holds one stable painting texture before its delayed image arrives',async()=>{
-    assert.equal(requests.length,4);assert.equal(new Set(requests.map(request=>request.url)).size,4);
-    assert.deepEqual(new Set(requests.map(request=>request.url)),new Set([airplaneArtwork.url,bedroomFolkPainting.url,...Object.values(comicArtwork).map(art=>art.url)].map(url=>url.href)));
+    assert.equal(requests.length,assetKeys.length);assert.equal(new Set(requests.map(request=>request.url)).size,assetKeys.length);
+    assert.deepEqual(new Set(requests.map(request=>request.url)),new Set([airplaneArtwork.url,bedroomFolkPainting.url,...[...Object.values(comicArtwork),...keepsakeArt].map(art=>art.url)].map(url=>url.href)));
     for(const texture of assetTextures){assert(texture?.isCanvasTexture);assert.equal(texture.colorSpace,THREE.SRGBColorSpace);assert.notEqual(texture.userData.loaded,true);}
     assert.equal(face.material.map,paintingTexture);assert.equal(paintingTexture.userData.reference,'IMG_0055.jpeg');
     assert.deepEqual(pixel(imageCanvas,100,100),[48,40,36,255]);
@@ -217,16 +217,16 @@ try{
     [...bedroom.items,...keepsakes.items].forEach((record,index)=>assert.equal(record,originalItems[index]));
     [...bedroom.colliders,...keepsakes.colliders].forEach((record,index)=>assert.equal(record,originalColliders[index]));
     assetKeys.forEach((key,index)=>assert.equal(assets[key],assetTextures[index]));
-    assert.equal(requests.length,4);assert(requests.every(request=>request.releases===1));
+    assert.equal(requests.length,assetKeys.length);assert(requests.every(request=>request.releases===1));
   });
 
   await check('a missing painting settles on its stable placeholder without retrying or replacing the texture',async()=>{
     const offset=requests.length,failed=createBedroomPhotoAssets(THREE),texture=failed.folkPaintingTexture,placeholder=texture.image;
-    const failedRequests=requests.slice(offset);assert.equal(failedRequests.length,4);
+    const failedRequests=requests.slice(offset);assert.equal(failedRequests.length,assetKeys.length);
     await Promise.all(failedRequests.map(request=>release(request,{fail:request.url===bedroomFolkPainting.url.href})));
     assert.equal(await settled(failed.ready,'Missing painting did not settle'),false);
     assert.equal(failed.folkPaintingTexture,texture);assert.equal(texture.image,placeholder);assert.equal(texture.userData.loaded,false);
-    assert.deepEqual(pixel(placeholder,100,100),[48,40,36,255]);assert.equal(requests.length,offset+4);
+    assert.deepEqual(pixel(placeholder,100,100),[48,40,36,255]);assert.equal(requests.length,offset+assetKeys.length);
     assetKeys.forEach(key=>failed[key].dispose());
   });
 

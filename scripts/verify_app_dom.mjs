@@ -176,7 +176,7 @@ try{
   assert.equal(await tvProbe.controller.ready,true,'The actual app supplies a nonempty photo catalog');
   for(let i=0;i<16;i++)await Promise.resolve();
   assert.equal(model.tvSlideshow.getState().total,57,'All 57 unique photos reach the actual app controller');
-  assert.equal(model.furnishings.interactives.length,3,'TV, computer and toy racing set retain independent interactions');
+  assert.equal(model.furnishings.interactives.length,4,'TV, computer, clothes rail and racing set have independent interactions');
   const television=model.furnishings.interactives.find(target=>target.id==='family-tv-power');
   const computer=model.furnishings.interactives.find(target=>target.id==='office-computer-power');
   assert.equal(television.getState().on,true,'TV starts on');
@@ -246,14 +246,14 @@ try{
     assert.equal(item.active,active,`${id} item activity matches the selected year`);
     const meshes=[];collection.group.traverse(object=>{if(object.isMesh&&object.userData.furnishingIds?.includes(id))meshes.push(object);});
     assert(meshes.length,`${id} has actual batched geometry`);
-    assert(meshes.every(object=>visibleInScene(object)===active),`${id} mesh visibility matches the selected year`);
+    assert(meshes.every(object=>visibleInScene(object)===(active&&object.userData.onRail!==false)),`${id} mesh visibility matches the selected year`);
     const colliders=collection.colliders.filter(c=>(c.furnishingId||c.itemId)===id);
     assert(colliders.every(c=>c.enabled===active),`${id} collision parts match its visible state`);
   }
   function assertEraItems(year){
     assertYearUI(year);assert.equal(model.furnishings.getEra(),year);assert.equal(model.photoProps.getEra(),year);assert.equal(Number(model.grounds.getEra()),year);
     for(const id of ['child-crib-1982','child-yellow-drummer-lamp-1982','child-blue-soldier-lamp-1982','child-changing-dresser-1982','child-changing-top-cloth-1982','child-changing-pad-1982','child-baby-powder-1982','child-nursery-lamp-stand-1982','child-rainbow-mobile-1982','baby-woven-bassinet-1982','baby-walker-1982'])assertItemEra(model.furnishings,id,year===1981);
-    for(const id of ['child-bed','child-patchwork-quilt','child-headboard-shelves','child-yellow-drummer-lamp','child-shelf','child-blue-soldier-lamp','child-reser-shirt','child-red-striped-polo','child-taekwondo-uniform','child-comic-stack','child-table-comic','child-slot-car-racing-set','child-racing-controller','child-racing-controller-cord','child-cream-upright-toy'])assertItemEra(model.furnishings,id,year===1987);
+    for(const id of ['child-bed','child-patchwork-quilt','child-headboard-shelves','child-yellow-drummer-lamp','child-shelf','child-blue-soldier-lamp','child-family-portraits','child-painted-shirt','child-glider-sweater','child-reser-shirt','child-red-striped-polo','child-taekwondo-uniform','child-comic-stack','child-table-comic','child-slot-car-racing-set','child-racing-controller','child-racing-controller-cord','child-cream-upright-toy'])assertItemEra(model.furnishings,id,year===1987);
     for(const id of ['child-small-brown-plush','hall-bath-orange-cup','hall-bath-turquoise-container'])assertItemEra(model.furnishings,id,true);
     for(const id of ['family-green-padded-chair','family-chair-chevron-afghan','family-telephone-table','family-cream-corded-telephone','family-telephone-coiled-cord','family-glass-reading-lamp','family-telephone-table-stemmed-glass','family-drawing-portrait','family-drawing-landscape','family-drawing-abstract'])assertItemEra(model.furnishings,id,year===1987);
     for(const id of ['family-wooden-crib-1981','family-crib-star-cloud-mobile-1981'])assertItemEra(model.furnishings,id,year===1981);
@@ -490,7 +490,42 @@ try{
     'photo-red-plastic-bat','photo-large-white-softball','photo-radio-flyer-wagon'
   ].sort(),'The photographed bicycles, horse, pram, red bat, white ball and Radio Flyer wagon are integrated into the actual app');
   const reachablePrompts=[];
-  for(const target of model.furnishings.interactives.filter(item=>item.id!=='child-racing-control')){
+  const rail=model.furnishings.interactives.find(i=>i.id==='child-clothes-control');
+  const visibleHangers=()=>{
+    const ids=new Set();
+    model.furnishings.group.traverseVisible(o=>{if(o.isMesh&&o.userData.onRail)ids.add(o.userData.motion);});
+    return ids;
+  };
+  const promptAt=(x,z,label)=>{
+    assert(!blocked(x,z),'Unobstructed approach to '+label);
+    model.chooseView('walk',[x,z]);tick(9);
+    assert.equal(document.querySelector('#interact-label').textContent,label);
+  };
+  const space=()=>{key('Space');key('Space',false);};
+  promptAt(4.53,-4.105,'Next outfit');
+  assert.equal(rail.getState().center,'child-painted-shirt');
+  const centers=new Set();
+  for(let i=0;i<5;i++){
+    centers.add(rail.getState().center);
+    if(i%2)document.querySelector('#interact').fire('click');else space();
+    for(let j=0;j<5;j++){tick(10);assert.equal(visibleHangers().size,3);}
+  }
+  assert.equal(centers.size,5);assert.equal(rail.getState().center,'child-painted-shirt');
+  clickYear(1981);tick(10);assert.equal(visibleHangers().size,0);assert(!rail.isAvailable());
+  clickYear(1987);assert.equal(visibleHangers().size,3);
+  assert(!blocked(3.55,-3.355),'Clear approach to portrait shelf');
+  const glide=model.backyard.interactives.find(i=>i.id==='glider-push');
+  promptAt(3.11,-20.56,'Push glider');
+  const post=model.backyard.group.children.find(o=>o.userData.motion==='glider-post');
+  const rest=post.matrix.clone();space();tick(30);
+  assert(glide.getState().running&&!rest.equals(post.matrix));
+  document.querySelector('#interact').fire('click');assert(!glide.getState().running);
+  promptAt(-8.78,6.08,'Travel to 1981');space();tick(9);
+  assertYearUI(1981);assert(!glide.isAvailable());
+  assert.equal(document.querySelector('#interact-label').textContent,'Travel to 1987');
+  document.querySelector('#interact').fire('click');tick(9);assertYearUI(1987);
+  reachablePrompts.push(rail.id,glide.id,'driveway-travel');
+  for(const target of model.furnishings.interactives.filter(item=>item.id.endsWith('-power'))){
     let point=null;
     for(let x=target.x-target.range;!point&&x<=target.x+target.range;x+=.30){
       for(let z=target.z-target.range;z<=target.z+target.range;z+=.30){

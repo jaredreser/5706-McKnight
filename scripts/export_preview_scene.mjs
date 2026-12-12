@@ -1,4 +1,5 @@
 /** Export the actual browser model for offline Blender preview rendering. */
+import {keepsakeArt} from '../dist/js/bedroom-photo-assets.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -75,7 +76,7 @@ const photoAssets={airplaneTexture,airplaneAspect:airplaneArtwork.width/airplane
   const texture=new THREE.CanvasTexture(target);texture.colorSpace=THREE.SRGBColorSpace;texture.name=bedroomFolkPainting.name;
   photoAssets[bedroomFolkPainting.textureKey]=texture;photoAssets.folkPaintingAspect=image.width/image.height;
 }
-for(const art of [...Object.values(comicArtwork), utilityPosterArtwork]){
+for(const art of [...Object.values(comicArtwork), ...keepsakeArt, utilityPosterArtwork]){
   const image=await canvas.loadImage(fileURLToPath(art.url));
   const target=canvas.createCanvas(image.width,image.height);target.getContext('2d').drawImage(image,0,0);
   const texture=new THREE.CanvasTexture(target);texture.colorSpace=THREE.SRGBColorSpace;texture.name=art.name ?? `Printed cover: ${art.title}`;
@@ -119,7 +120,7 @@ if(closetToysOnly){
 }else if(wardrobeOnly){
   // Isolated review of the authored clothes at their actual closet positions.
   // A neutral floor/backing makes details visible without the doorway piers.
-  const wardrobe=buildChildhoodWardrobe(THREE,site,floorPlan);wardrobe.setEra(year);group.add(wardrobe.group);
+  const wardrobe=buildChildhoodWardrobe(THREE,site,floorPlan,photoAssets);wardrobe.setEra(year);group.add(wardrobe.group);
   const backing=new THREE.MeshStandardMaterial({color:0xc9cbc2,roughness:.95});
   const floor=new THREE.Mesh(new THREE.BoxGeometry(3,.03,2.8),backing);floor.position.set(4.6,floorPlan.floorY-.015,-4.5);floor.receiveShadow=true;group.add(floor);
   const wall=new THREE.Mesh(new THREE.BoxGeometry(3,2.5,.03),backing);wall.position.set(4.6,floorPlan.floorY+1.25,-5.54);wall.receiveShadow=true;group.add(wall);
@@ -149,7 +150,8 @@ if(closetToysOnly){
 }else if(propertyDetails){
   // Close property reviews retain the actual lot, exterior and photo props;
   // distant generic neighbors are omitted to reduce offline render memory.
-  group.add(house.group,grounds.group,interior.group,vehicles.group,furnishings.group,backyard.group,photoProps.group);
+  group.add(house.group,grounds.group,vehicles.group,backyard.group,photoProps.group);
+  if(!process.argv.includes('--outdoor-only'))group.add(interior.group,furnishings.group);
 }else group.add(house.group,grounds.group,neighborhood.group,interior.group,vehicles.group,furnishings.group,backyard.group,photoProps.group);
 if(!roomPhotoView&&!tvRoomView&&!interiorView&&!vehiclesOnly&&!wardrobeOnly&&!closetToysOnly&&!frontEntryView&&!eastElevation&&!rearWindowView)group.add(buildDaylightSky(THREE));
 const propertyColor=vehiclesOnly||wardrobeOnly||closetToysOnly?null:applyPropertyColor(THREE,group,site.lot,{keepColorObjects:[house.group,interior.group,furnishings.group]});

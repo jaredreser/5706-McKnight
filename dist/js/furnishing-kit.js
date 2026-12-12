@@ -88,8 +88,10 @@ export function createFurnishingKit(THREE,plan,name='Interior furnishings'){
       const owner=owners.get(object),monochrome=owner?.monochrome===true;
       const shared=owner?.eras||supportedEras;
       const eras=object.userData.eras?eraList(object.userData.eras).filter(year=>shared.includes(year)):shared;
-      const key=`${eras.join(',')}:${Number(monochrome)}:${object.material.uuid}:${Number(object.castShadow)}:${Number(object.receiveShadow)}`;
-      if(!batches.has(key))batches.set(key,{material:object.material,eras,monochrome,furnishingIds:new Set(),cast:object.castShadow,receive:object.receiveShadow,positions:[],normals:[],uvs:[],parts:[]});
+      // Keep each moving linkage or hanger together after batching by material.
+      const motion=object.userData.motion||owner?.motion||'';
+      const key=`${motion}:${eras.join(',')}:${Number(monochrome)}:${object.material.uuid}:${Number(object.castShadow)}:${Number(object.receiveShadow)}`;
+      if(!batches.has(key))batches.set(key,{material:object.material,eras,monochrome,motion,furnishingIds:new Set(),cast:object.castShadow,receive:object.receiveShadow,positions:[],normals:[],uvs:[],parts:[]});
       const b=batches.get(key),g=object.geometry.index?object.geometry.toNonIndexed():object.geometry.clone();g.applyMatrix4(object.matrixWorld);
       if(owner)b.furnishingIds.add(owner.id);
       const p=g.attributes.position,n=g.attributes.normal,uv=g.attributes.uv;
@@ -102,7 +104,7 @@ export function createFurnishingKit(THREE,plan,name='Interior furnishings'){
     for(const b of batches.values()){
       const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(b.positions,3));geometry.setAttribute('normal',new THREE.Float32BufferAttribute(b.normals,3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(b.uvs,2));geometry.computeBoundingSphere();
       const object=new THREE.Mesh(geometry,b.material);object.name=`${name}: ${b.material.name}`;
-      object.userData={parts:b.parts,eras:b.eras,monochrome:b.monochrome,furnishingIds:[...b.furnishingIds]};
+      object.userData={motion:b.motion,parts:b.parts,eras:b.eras,monochrome:b.monochrome,furnishingIds:[...b.furnishingIds]};
       object.castShadow=b.cast;object.receiveShadow=b.receive;group.add(object);renderBatches.push(object);
     }
     function applyEra(){

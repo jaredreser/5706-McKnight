@@ -2,6 +2,20 @@
 
 A browser walkthrough reconstructing the Reser family home at 5706 McKnight in **1981 and 1987**.
 
+## The painted shirt and summer playset
+
+In the [1987 closet](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=closet&year=1987), press **Space** or tap **Next outfit**. Three hangers are visible at a time. The first group centers the hand-painted shirt between the RESER shirt and the taekwondo uniform. Advance the rail to see the bicycle polo and the patterned sweater from the backyard pictures.
+
+On the [red bedroom shelf](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=portraits&year=1987), the blue frame holds Jared’s great-grandmother. The red frames hold his paternal grandparents and maternal grandfather, in that order. The last photo uses the portion visible beside the shelf edge. A white **DM Reser** label floats above the swirls of color inside the glass ball.
+
+The [driveway Time Machine](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=time-machine) switches years in place. Use **Space** or tap **Travel** beside the clock. At the [1987 playset](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=glider&year=1987), use **Push glider** to set the wooden seat in motion. The Summer 1984 photograph guided the later playset, with the toddler seat retained in 1981. The yellow rope trapeze hangs from a short extension beside the A-frame. Its exact location is an estimate.
+
+| Bedroom | Outdoors |
+| --- | --- |
+| ![Three outfits on the rail](dist/previews/closet-rail.webp) | ![Driveway clock and tube](dist/previews/driveway-clock.webp) |
+| ![The hand-painted shirt](dist/previews/painted-shirt.webp) | ![Suspended wood glider](dist/previews/timber-glider.webp) |
+| ![Three portraits and glass ball](dist/previews/family-frames.webp) | ![Yellow rope trapeze](dist/previews/yellow-trapeze.webp) |
+
 ## Kitchen photographs
 
 Walk into the [1981 kitchen](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=kitchen&year=1981), [1987 kitchen](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=kitchen&year=1987) or [breakfast nook](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=breakfast&year=1981). Switch years from the same spot to compare the worktops and backsplash.

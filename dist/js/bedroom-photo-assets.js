@@ -31,6 +31,14 @@ export const comicArtwork={
   offOnAComet:{url:new URL('../assets/comics/off-on-a-comet.webp',import.meta.url),width:384,height:564,title:'Off on a Comet',textureKey:'offOnACometTexture'},
 };
 
+// Isolated planes for the three linked frame openings and the painted fabric.
+export const keepsakeArt=[
+  ['great-grandmother',246,288,'greatGrandmother'],['paternal-grandparents',272,252,'paternalGrandparents'],
+  ['maternal-grandfather',122,192,'maternalGrandfather'],['painted-cotton',452,774,'paintedCotton'],
+].map(([name,width,height,textureKey])=>({name,width,height,textureKey,
+  reference:textureKey==='paintedCotton'?'IMG_0113.jpeg':'IMG_0112.jpeg',
+  url:new URL('../assets/bedroom/'+name+'.webp',import.meta.url)}));
+
 export function createBedroomPhotoAssets(THREE, additionalArtwork = []){
   const assets={airplaneTexture:null,airplaneAspect:airplaneArtwork.width/airplaneArtwork.height,folkPaintingTexture:null,folkPaintingAspect:bedroomFolkPainting.width/bedroomFolkPainting.height,timeMachineTexture:null,offOnACometTexture:null,ready:Promise.resolve(false)};
   if(typeof document==='undefined'||typeof Image==='undefined')return assets;
@@ -56,7 +64,7 @@ export function createBedroomPhotoAssets(THREE, additionalArtwork = []){
   loadTexture(airplaneArtwork,'airplaneTexture','Photographed airplane needlepoint');
   loadTexture(bedroomFolkPainting,bedroomFolkPainting.textureKey,bedroomFolkPainting.name);
   for(const info of Object.values(comicArtwork))loadTexture(info,info.textureKey,`Printed cover: ${info.title}`);
-  for (const art of additionalArtwork) loadTexture(art, art.textureKey, art.name);
+  for (const art of [...keepsakeArt,...additionalArtwork]) loadTexture(art, art.textureKey, art.name);
   assets.ready=Promise.all(pending).then(results=>results.every(Boolean));
   return assets;
 }
