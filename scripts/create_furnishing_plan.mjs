@@ -99,7 +99,7 @@ function itemSymbol(item){
   }else if(s==='water-heater'){
     e(0,0,w/2-.015,d/2-.025,fill);e(0,0,w*.12,w*.12,'#f8faf6');l(-w*.18,-d*.24,-w*.18,-d/2+.02);l(w*.18,-d*.24,w*.18,-d/2+.02);
   }else if(s==='table'){
-    if(item.id==='dining-table'){e(0,0,w/2,d/2,fill);e(0,0,w/2-.035,d/2-.035,'none','stroke-width=".008"');}
+    if(item.id==='dining-table'){r(-w/2,-d/2,w,d,fill,.030);r(-w/2+.035,-d/2+.035,w-.070,d-.070,'none',.022,'stroke-width=".008"');}
     else{r(-w/2,-d/2,w,d,fill,.045);r(-w/2+.035,-d/2+.035,w-.07,d-.07,'none',.025,'stroke-width=".008"');}
     if(item.id==='utility-sewing-table'){
       r(-w*.30,-d*.24,w*.56,d*.48,'#f5f1e3',.025);l(-w*.14,-d*.18,w*.19,-d*.18);l(w*.19,-d*.18,w*.19,d*.15);e(-w*.17,0,.032,.032,stroke);
