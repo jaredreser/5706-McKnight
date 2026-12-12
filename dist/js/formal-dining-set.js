@@ -3,8 +3,8 @@
  * Geometry stays inside the established navigation footprints.
  */
 export function buildFormalDiningSet(THREE,kit){
-  const mahogany=kit.material('photographed glossy dark mahogany dining furniture',0x492819,{roughness:.30,metalness:.015});
-  const trim=kit.material('polished mahogany carved raised edges',0x61371f,{roughness:.28,metalness:.012});
+  const mahogany=kit.material('photographed glossy dark mahogany dining furniture',0x492819,{roughness:.30,metalness:.015,wood:true});
+  const trim=kit.material('polished mahogany carved raised edges',0x61371f,{roughness:.28,metalness:.012,wood:true});
   const shadow=kit.material('dark mahogany recessed carving',0x301d17,{roughness:.47});
   const cushion=kit.material('dark brown dining chair upholstered seats',0x46382d,{roughness:.91,wood:false});
 
