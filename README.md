@@ -2,6 +2,12 @@
 
 A browser walkthrough reconstructing the Reser family home at 5706 McKnight in **1981 and 1987**.
 
+## Driveway windows and utility entrance
+
+The two west-facing windows line up with the kitchen sink and the buffet end of the kitchen. Both have paired louvered shutters. Cream vertical boards with recessed joints cover the east and west gables above the brick. From the backyard, the utility screen door sits just to the right of the meter. The room assignments for the windows and the exact offsets are estimates.
+
+[Driveway view](dist/previews/west-driveway.webp) · [West gable](dist/previews/west-wall-overview.webp) · [North utility entrance](dist/previews/north-utility-entry.webp)
+
 ## East side yard
 
 The photographs suggest four windows on the east brick wall. From street to backyard, the floor plan places them in the child’s bedroom, office, master bath, and master bedroom. The office has the broad two-panel opening. A period-style outdoor AC condenser sits just beyond it toward the backyard. The room assignments and the cabinet design are estimates.
@@ -86,7 +92,7 @@ Verification passes **37 geometry groups**, **10 era groups**, **15 room-layout 
 
 The **1982** front oak keeps its approved small size. In **1986** it is taller and fuller, representing four more years of growth. The red childhood bicycle now stands on the **front grass east of the walkway in 1986 only**. The extra small green garage bicycle is hidden in 1982, while Mom's green bicycle and yellow child carrier remain in that year. The backyard tree carries the **little chair swing in 1982** and the **tire swing in 1986**. The later wooden horse is **22% smaller**, with its chains still reaching the playset beam. The playset retains fresh pale wood in 1982 and has darker weathered timber in 1986.
 
-The rear electrical cabinet and meter are centered on the brick pier **east of the utility window**, to the left when looking at that wall from the backyard. Indoors, the kitchen opening extends **0.50 m toward the cookie counter**, restoring the remembered view of its blue tiles and ceramic jar from the center of the TV room. All three little TV-room tables are walk-through. Nilla Wafers has larger, darker lettering and its broad face turns toward the approach; the child's water cup is silver. The cream telephone has a continuous rounded handset and a connected coiled cord hanging over the room-facing side of its table.
+The rear electrical cabinet and meter sit on the brick pier between the patio corner and the utility door. Indoors, the kitchen opening extends **0.50 m toward the cookie counter**, restoring the remembered view of its blue tiles and ceramic jar from the center of the TV room. All three little TV-room tables are walk-through. Nilla Wafers has larger, darker lettering and its broad face turns toward the approach; the child's water cup is silver. The cream telephone has a continuous rounded handset and a connected coiled cord hanging over the room-facing side of its table.
 
 The year, movement and geometry checks pass, including actual mesh sightlines from the TV-room center and visibility/collision consistency after repeated year changes. Actual-model renders check the small visual details. The cloud preview browser has graphics acceleration disabled, so live WebGL and device GPU performance remain unverified in this environment.
 
@@ -160,7 +166,7 @@ That update brought the television to 39 photographs. Four later toy references 
 
 The backyard photograph, `IMG_0032.jpeg`, adds a green-and-cream woven folding lawn chair, pale gathered side curtains behind the large family-room window, and a narrow concrete margin along the rear walls. The roof has a ribbed silver turbine ventilator, a weathered capped vent and a short dark pipe. A round electricity meter, gray cabinet, conduits and service loop follow the photographed utility fittings. Sizes and exact positions remain interpretations. The tall plant initially modeled from this photograph was removed at Jared's request in v24.
 
-Jared identifies the photo's left glass-paneled door as the **kitchen door** and the farther-right screened door as the **utility door**. The kitchen opens through the west courtyard return, and the utility opens through the north wall of the projecting west wing. The old inferred driveway-facing utility aperture is closed. The family room retains its broad window. Washer and dryer remain at the west end of the utility room but now face north from the opposite partition, and the sewing table shifts 0.25 m east to keep the real entrance usable. The raised planter moves beneath the broad window to clear the kitchen landing.
+Jared identifies the photo's left glass-paneled door as the **kitchen door** and the farther-right screened door as the **utility door**. The kitchen opens through the west courtyard return, and the utility opens through the north wall of the projecting west wing. The old inferred driveway-facing utility aperture is closed. The family room retains its broad window. Washer and dryer remain at the west end of the utility room but now face north from the opposite partition, and the sewing table sits beneath the north window west of the entrance. The raised planter moves beneath the broad window to clear the kitchen landing.
 
 These shared architectural and garden details appear in both years. That update expanded the TV to 37 photographs. The later object, family and street photographs bring the current total to 49.
 

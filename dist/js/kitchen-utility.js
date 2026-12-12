@@ -451,10 +451,15 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
     new THREE.PlaneGeometry(faceWidth, faceHeight), print, 0, height / 2, depth / 2 + 0.0006);
   face.castShadow = false;
 
-  const sewing=kit.item({id:'utility-sewing-table',name:'Sewing table and sewing machine',roomId:'utility',x:-5.00,z:-13.94,width:1.06,depth:.56,height:1.18,category:'table',symbol:'table',notes:'Sewing machine retained along the rear utility wall; table shifted 0.25 m east to leave a route between the north exterior door, laundry equipment and kitchen connection.'});
-  B(sewing,'sewing cabinet top',1.05,.04,.55,0,.755,0,wood);
-  for(const x of [-.46,.46])for(const z of [-.20,.20])B(sewing,'sewing table leg',.045,.725,.045,x,.3625,z,wood);
-  B(sewing,'sewing table apron',.98,.12,.025,0,.68,.23,wood);handle(sewing,.30,.68,.259,.14);
+  // The photographed exit occupies the former sewing-table bay. A shallow
+  // table fits beneath the north window with walking space at the machines.
+  const sewing=kit.item({id:'utility-sewing-table',name:'Sewing table and sewing machine',
+    roomId:'utility',x:site.house.exteriorOpenings.utilityWindow.x,z:-13.995,
+    width:1.06,depth:.48,height:1.18,category:'table',symbol:'table',
+    notes:'Estimated position beneath the utility window, west of the north entrance.'});
+  B(sewing,'sewing cabinet top',1.05,.04,.47,0,.755,0,wood);
+  for(const x of [-.46,.46])for(const z of [-.18,.18])B(sewing,'sewing table leg',.045,.725,.045,x,.3625,z,wood);
+  B(sewing,'sewing table apron',.98,.12,.025,0,.68,.19,wood);handle(sewing,.30,.68,.219,.14);
   const machine=group(sewing,'ivory sewing machine',-.04,.78,.015);
   B(machine,'sewing machine base',.46,.035,.205,0,.0175,0,ivory);
   enamelBody(machine,'sewing motor column',.115,.265,.16,.15,.161,-.008,ivory);

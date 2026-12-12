@@ -91,23 +91,26 @@ const fw=openingConfig.familyWindow.width;
 rect(courtX-fw/2,rear-.005,courtX+fw/2,rear+t+.005,'#e1eeea');
 for(const z of [rear+t*.30,rear+t*.70])line([courtX-fw/2,z],[courtX+fw/2,z],'#6b9287',1.4);
 for(const x of [courtX-fw/2,courtX-fw/6,courtX+fw/6,courtX+fw/2])line([x,rear],[x,rear+t],'#6b9287',1.2);
-// The two remembered master windows share the north wall and source dimensions.
-for(const x of openingConfig.masterRearWindows.centers){
-  const half=openingConfig.masterRearWindows.width/2;
-  rect(x-half,ez-.005,x+half,ez+t+.005,'#e1eeea');
-  for(const z of [ez+t*.30,ez+t*.70])line([x-half,z],[x+half,z],'#6b9287',1.4);
-  for(const xx of [x-half,x,x+half])line([xx,ez],[xx,ez+t],'#6b9287',1.2);
+function northWindow(x,z,width){
+  const half=width/2;
+  rect(x-half,z-.005,x+half,z+t+.005,'#e1eeea');
+  for(const y of [z+t*.30,z+t*.70])line([x-half,y],[x+half,y],'#6b9287',1.4);
+  for(const xx of [x-half,x,x+half])line([xx,z],[xx,z+t],'#6b9287',1.2);
 }
+for(const x of openingConfig.masterRearWindows.centers)northWindow(x,ez,openingConfig.masterRearWindows.width);
+northWindow(openingConfig.utilityWindow.x,wz,openingConfig.utilityWindow.width);
 
-for (const opening of openingConfig.eastWindows) {
+function sideWindow(opening,x) {
   const start=opening.z-opening.width/2,end=opening.z+opening.width/2;
-  rect(right-t-.003,start,right+.003,end,'#e1eeea');
-  for (const fraction of [.30,.70]) line([right-t*fraction,start],[right-t*fraction,end],'#6b9287',1.4);
+  rect(x-.003,start,x+t+.003,end,'#e1eeea');
+  for (const fraction of [.30,.70]) line([x+t*fraction,start],[x+t*fraction,end],'#6b9287',1.4);
   for (let i=0;i<=opening.panels;i++) {
     const z=start+opening.width*i/opening.panels;
-    line([right-t,z],[right,z],'#6b9287',1.2);
+    line([x,z],[x+t,z],'#6b9287',1.2);
   }
 }
+for(const opening of openingConfig.eastWindows)sideWindow(opening,right-t);
+for(const opening of openingConfig.westWindows)sideWindow(opening,left);
 const ac=h.eastCondenser,acX=right+ac.offset;
 rect(acX-ac.width/2,ac.z-ac.depth/2,acX+ac.width/2,ac.z+ac.depth/2,'#c8c6b8','#777768',1);
 modelText('AC',acX,ac.z+.06,10,ink);
@@ -158,7 +161,7 @@ line([right,front],[8.72,front],'#b9c3ae',.8);
 text('FRONT YARD / McKNIGHT STREET',555,1194,13,muted,'middle','letter-spacing="1.4"');
 add('<path d="M64 1223H1086" stroke="#c7cebb"/>');
 text('How to read this plan',64,1258,22,ink,'start','font-family="Georgia,serif"');
-text('Wall gaps show clear doorways. Blue lines mark the family and master windows. Door swings are not yet confirmed.',64,1285,14,muted,'start');
+text('Wall gaps show clear doorways. Blue lines mark the side and backyard windows. Door swings are unconfirmed.',64,1285,14,muted,'start');
 text('Interior proportions are estimates fitted inside the fixed exterior. Dimensions describe room zones.',64,1307,14,muted,'start');
 text('Room geometry only. See the furnished plan for fixtures and furniture in the same coordinates.',64,1329,14,muted,'start');
 const legend=[['Living spaces',colors.living],['Bedrooms / office',colors.bedroom],['Kitchen / baths',colors.service],['Closets',colors.closet],['Circulation',colors.hall]];

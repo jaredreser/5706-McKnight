@@ -68,9 +68,9 @@ The buffet holds a cream Pepperidge Farm Goldfish bag, an older red-and-yellow B
 
 The backyard photo supplies a small handled water cup, whose silver finish Jared confirmed, and a rounded red food dish on a light base. They sit on the kids table in the kitchen with a small spoon. The table and stool move 0.25 m west to clear the turn toward the rear entrances after the shared wall moves. Their dishes retain their support-relative offsets at the table's 0.52 m height above the floor and appear in both years. Their sizes, the food dish lid and precise positions remain interpretations. See `docs/BACKYARD_PHOTO_DETAILS.md` for the photo evidence and measured model bounds.
 
-Jared identifies the photograph’s white multi-light door as the **kitchen exit** and the separate screened door as the **utility exit**. Within the fixed room footprint, the kitchen door is placed in the east-facing courtyard return at X = -3.30, Z = -12.00, with width 0.82 m. The utility door is placed in the west wing’s north wall at X = -7.17, Z = -14.46, with width 0.90 m. Room identities and the distinct doors are confirmed; these positions, widths, landings and step depths are estimates. The family room retains its large courtyard-facing window.
+Jared identifies the photograph’s white multi-light door as the **kitchen exit** and the separate screened door as the **utility exit**. Within the fixed room footprint, the kitchen door is placed in the east-facing courtyard return at X = -3.30, Z = -12.00, with width 0.82 m. The utility door is placed in the west wing’s north wall at X = -5.20, Z = -14.46, with width 0.90 m. Room identities and the distinct doors are confirmed; these positions, widths, landings and step depths are estimates. The family room retains its large courtyard-facing window.
 
-The washer and dryer remain grouped at the west end shown in the sketch, moved against the south utility partition at X = −7.34 and −6.53, Z = −12.94, facing north. The sewing table stays along the rear wall with a small 0.25 m eastward shift to X = −5.00; the water heater remains toward the east. These limited furniture moves leave a route from the north exterior door through the narrow room to the existing kitchen connection. Appliance controls, the sewing machine and table, and water-heater fittings are retained; no room wall is moved to make them fit.
+The washer and dryer face north from the south partition at X = −7.34 and −6.53, Z = −12.94. The utility exit in IMG_0080 occupies the former sewing-table position. The table now sits under the estimated north window west of the door. Its 48 cm depth allows passage beside the laundry machines. The water heater occupies the eastern end of the room.
 
 ## Tables and storage interpretation
 
@@ -128,7 +128,7 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 | Kitchen | Wall oven in wood cabinet | 0.65 × 0.74 × 2.14 | -4.49, -7.72 | -90° | Floor |
 | Utility | Framed Big City Four poster | 0.61 × 0.02 × 0.81 | -6.94, -12.62 | 180° | 1.30 m |
 | Utility | Clothes dryer | 0.70 × 0.66 × 1.10 | -6.53, -12.94 | 180° | Floor |
-| Utility | Sewing table and sewing machine | 1.06 × 0.56 × 1.18 | -5.00, -13.94 | 0° | Floor |
+| Utility | Sewing table and sewing machine | 1.06 × 0.48 × 1.18 | -6.99, -13.99 | 0° | Floor |
 | Utility | Top loading washing machine | 0.70 × 0.66 × 1.10 | -7.34, -12.94 | 180° | Floor |
 | Utility | Cylindrical water heater | 0.64 × 0.68 × 2.22 | -3.94, -13.88 | 0° | Floor |
 | Family room | East-wall striped wooden armchair | 0.70 × 0.74 × 1.07 | 0.00, -9.00 | -90° | Floor |
@@ -322,7 +322,7 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - **Small plate of Goldfish, animal crackers and Nilla wafers:** A 22 cm ivory dessert plate holds individually modeled fish-shaped cheddar crackers, elephant/lion/camel animal crackers, and round domed vanilla wafers. Contents and arrangement are inferred.
 - **Electric stove and oven:** Stove on the southwest work run follows the sketch; coil model and almond finish are provisional.
 - **Clothes dryer:** Placed at the west end against the south utility partition, facing north, to keep the photo-confirmed north exterior door usable. The equipment remains at the west end shown in the sketch; exact positions are inferred.
-- **Sewing table and sewing machine:** Sewing machine retained along the rear utility wall; table shifted 0.25 m east to leave a route between the north exterior door, laundry equipment and kitchen connection.
+- **Sewing table and sewing machine:** Estimated position beneath the utility window, west of the north entrance.
 - **Top loading washing machine:** Placed at the west end against the south utility partition, facing north, to keep the photo-confirmed north exterior door usable. The equipment remains at the west end shown in the sketch; exact positions are inferred.
 - **East-wall striped wooden armchair:** The existing photo-scaled chair is squared against the east wall and faces across the open floor. Its former diagonal collision envelope took up excess circulation space. The book cabinet and hall doorway remain clear; exact placement is inferred.
 - **North-wall striped wooden armchair:** Striped back, exposed curved walnut arms/frame/legs and plain blue cushion follow IMG_9944, IMG_9960 and IMG_0027. The 0.696×0.744×1.071 m chair follows the west partition correction while keeping its north-wall setback and roughly 0.440 m seat height. The added short north return closes the enlarged room behind it; the kitchen route remains open.

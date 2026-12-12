@@ -407,7 +407,44 @@ check('photographed kitchen and utility doors enter their named rooms while the 
     close(surfaceHeight(door.x+normal[0]*.25,door.z+normal[2]*.25),floorPlan.floorY,1e-6,`${id} landing height`);
   }
   close(house.group.userData.kitchenDoor.z,-12.00,.001,'confirmed kitchen door is on the short west courtyard return');
-  close(house.group.userData.utilityDoor.x,-7.17,.001,'confirmed utility screen door is at the north end of the west wing');
+  const utility=house.group.userData.utilityDoor;
+  const corner=site.house.westWing.x1-site.house.wallInset;
+  close(corner-utility.x,1.90,.01,'utility entrance about two door widths from the patio corner');
+  const meter=house.group.userData.rearPhotoDetails.electricalService;
+  assert.ok(meter.x<corner && meter.cabinetFaceBounds.minX>utility.x+utility.width/2,'Meter on the brick pier east of the door');
+  assert.ok(house.colliders.some(c=>c.name==='west wing rear wall below window' && c.minX < -7.17 && c.maxX > -7.17),
+    'The earlier door position has a solid wall below the utility window');
+});
+
+check('two screened kitchen apertures face the driveway, and both gables have vertical siding',()=>{
+  const windows=house.group.userData.westWindows;
+  assert.deepEqual(windows.map(w=>w.location),['sink','buffet']);
+  assert.equal(house.colliders.filter(c=>c.name==='west exterior wall window glazing').length,2);
+  const [sink,buffet]=windows;
+  close(sink.z,furnishings.items.find(i=>i.id==='kitchen-sink').z,.001,'sink centered beneath window');
+  assert.ok(sink.bottom>buffet.bottom && sink.width<buffet.width);
+  close(sink.bottom+sink.height,buffet.bottom+buffet.height,.001,'aligned window heads');
+  const kitchen=floorPlan.rooms.find(room=>room.id==='kitchen');
+  const parts=house.group.children.flatMap(group=>group.children.flatMap(mesh=>mesh.userData.parts||[]));
+  for(const w of windows){
+    const name='west kitchen '+w.location+' window';
+    assert.equal(parts.filter(part=>part===name+' shutter panel').length,2);
+    for(const sign of [-1,1]){
+      const z=w.z+sign*w.width*.44;
+      assert.ok(pointInPolygon(w.x+.26,z,kitchen.polygon));
+      for(const side of [-1,1]){
+        const ray=new THREE.Raycaster(new THREE.Vector3(w.x+side*.42,w.bottom+.58,z),new THREE.Vector3(-side,0,0),0,.76);
+        const hits=ray.intersectObjects([house.group,interior.group,furnishings.group],true).filter(hit=>hit.object.isMesh&&isVisible(hit.object));
+        assert.equal(hits[0]?.object.material.name,'West wall screened glazing',name+' clear of cabinets and partitions');
+      }
+    }
+  }
+  for(const sign of [-1,1]){
+    const x=sign<0?sink.x:house.group.userData.eastWindows[0].x;
+    const cast=new THREE.Raycaster(new THREE.Vector3(x+sign*.7,3.42,-6.7),new THREE.Vector3(-sign,0,0),0,1);
+    const hit=cast.intersectObject(house.roofGroup,true)[0];
+    assert.match(hit.object.material.name,/gable board/);
+  }
 });
 
 check('the superseded west driveway utility opening is a solid rendered and colliding wall',()=>{

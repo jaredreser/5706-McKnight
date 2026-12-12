@@ -230,13 +230,13 @@ function windowVertical(x,z,w,direction=1,panels=2){
 windowHorizontal(courtX,rear,doors.familyWindow.width,1,3);
 const span=right-left;
 for(const window of Object.values(doors.frontWindows))windowHorizontal(left+span*window.centerFraction,front,window.width??span*window.widthFraction,-1,window.columns);
-windowHorizontal((h.westWing.x0+h.westWing.x1)/2,wz,1.20,1,2);
+windowHorizontal(doors.utilityWindow.x,wz,doors.utilityWindow.width,1,2);
 for(const x of doors.masterRearWindows.centers)windowHorizontal(x,ez,doors.masterRearWindows.width,1,2);
 for(const opening of doors.eastWindows)windowVertical(right,opening.z,opening.width,-1,opening.panels);
 const ac=h.eastCondenser,acX=right+ac.offset;
 rect(acX-ac.width/2,ac.z-ac.depth/2,acX+ac.width/2,ac.z+ac.depth/2,'#c8c6b8','#777768',1);
 text('AC',X(acX),Y(ac.z)+4,11);
-windowVertical(left,rear+(front-rear)*.31,.83,1);
+for(const opening of doors.westWindows)windowVertical(left,opening.z,opening.width,1,opening.panels);
 for(const x of h.porchPostXs||[left+.08,left+span*.22,left+span*.43,h.frontDoorX-.88,h.frontDoorX+.88,right-.08])add(`<circle cx="${n(X(x))}" cy="${n(Y(-.28))}" r="4.4" fill="${palette.wall}"/>`);
 
 // Room labels sit in clear zones and have a light halo. Dimensions are kept in
@@ -357,7 +357,7 @@ The backyard photo supplies a small handled water cup, whose silver finish Jared
 
 Jared identifies the photograph’s white multi-light door as the **kitchen exit** and the separate screened door as the **utility exit**. Within the fixed room footprint, the kitchen door is placed in the east-facing courtyard return at X = ${m(doors.kitchenDoor.x)}, Z = ${m(doors.kitchenDoor.z)}, with width ${m(doors.kitchenDoor.width)} m. The utility door is placed in the west wing’s north wall at X = ${m(doors.utilityDoor.x)}, Z = ${m(doors.utilityDoor.z)}, with width ${m(doors.utilityDoor.width)} m. Room identities and the distinct doors are confirmed; these positions, widths, landings and step depths are estimates. The family room retains its large courtyard-facing window.
 
-The washer and dryer remain grouped at the west end shown in the sketch, moved against the south utility partition at X = −7.34 and −6.53, Z = −12.94, facing north. The sewing table stays along the rear wall with a small 0.25 m eastward shift to X = −5.00; the water heater remains toward the east. These limited furniture moves leave a route from the north exterior door through the narrow room to the existing kitchen connection. Appliance controls, the sewing machine and table, and water-heater fittings are retained; no room wall is moved to make them fit.
+The washer and dryer face north from the south partition at X = −7.34 and −6.53, Z = −12.94. The utility exit in IMG_0080 occupies the former sewing-table position. The table now sits under the estimated north window west of the door. Its 48 cm depth allows passage beside the laundry machines. The water heater occupies the eastern end of the room.
 
 ## Tables and storage interpretation
 

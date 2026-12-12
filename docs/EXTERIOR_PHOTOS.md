@@ -67,6 +67,21 @@ These corrections preserve the building footprint, room dimensions, roof surface
 
 [Restored front](../dist/previews/front-restored-v24.webp) · [Six-pane grid and white shutters](../dist/previews/front-six-pane-v24.webp).
 
+## Driveway and northwest entrance
+
+`IMG_0082.webp` looks north along the driveway. The small, high opening fits between the range hood and the upper kitchen cabinets, centered above the sink. The larger opening lies beyond the cabinets toward the buffet. The photo shows the two dark screens, louvered shutters, and aligned heads. The fitted dimensions and room positions are estimates. The driveway is open in both years as Jared remembers it.
+
+| West opening | Center Z | Width × height | Sill above floor |
+| --- | --- | --- | --- |
+| Kitchen sink | −8.28 m | 0.86 × 1.10 m | 1.04 m |
+| Buffet end of kitchen | −11.52 m | 1.60 × 1.43 m | 0.71 m |
+
+The cream gables show vertical seams and small notches above the brick in the driveway and east passage views. The model uses individual boards about 18 cm wide with beveled edges, clipped to each roof slope. The exact wood profile and spacing are inferred.
+
+`IMG_0080.webp` places the center of the north-facing utility door about two door widths west of the patio corner. The meter and cabinet occupy the brick pier between the corner and the door. The wall farther west is partly hidden by the garage in this view. The model places the earlier utility window and sewing table in that bay. This is the least certain part of the placement.
+
+[Driveway](../dist/previews/west-driveway.webp) · [North entrance](../dist/previews/north-utility-entry.webp)
+
 ## East side yard
 
 IMG_0074 and IMG_0075 look toward the backyard with the family house on the left. IMG_0078 looks back toward the street from the northeast corner. The large window at the right edge of IMG_0078 is on the previously modeled north face. The neighboring house and second condenser visible across the boundary in IMG_0075 are separate from the family parcel.
@@ -120,16 +135,16 @@ These architectural details appear in **both 1982 and 1986**. No photo establish
 
 The turbine has a rounded silver head, curved folded seams and a short throat. The small capped vent has a weathered hood and stem; the short pipe has an open rim and recessed dark bore. The photo does not establish the precise functions of the two smaller fittings. Their geometry is merged with the existing roof visibility category, so all three disappear in roof-off views. Existing cream gutters, eaves, downspouts and lights already represent the photographed construction and are retained without duplicate channels.
 
-The round meter and tall gray service cabinet are placed on the **west wing's north wall**, at **X −6.45 m, Z −14.458 m**, between the utility door and the existing rear window. The cabinet is modeled **0.30 m wide, 0.62 m high and 0.14 m deep**, centered at **Y 1.22 m**; its top lip is 0.318 m wide. The meter is **0.218 m in diameter**, centered at **Y 1.93 m**, with a pale face, metal housing and rounded glass cover. Small seams, vertical weathering, conduit saddles, an offset conduit and a short dark drip loop capture the visible character. The narrow cabinet aspect ratio and exact placement are interpretations constrained by the existing wall openings. No brand, meter reading, wiring arrangement or concealed equipment is claimed. This wall-mounted assembly remains visible with the shell and adds no independent collision box.
+The round meter and tall gray service cabinet are placed on the **west wing's north wall**, at **X −3.92 m, Z −14.458 m**, between the patio corner and the utility door. The cabinet is modeled **0.30 m wide, 0.62 m high and 0.14 m deep**, centered at **Y 1.22 m**; its top lip is 0.318 m wide. The meter is **0.218 m in diameter**, centered at **Y 1.93 m**, with a pale face, metal housing and rounded glass cover. Small seams, vertical weathering, conduit saddles, an offset conduit and a short dark drip loop capture the visible character. The narrow cabinet aspect ratio and exact placement are interpretations constrained by the existing wall openings. No brand, meter reading, wiring arrangement or concealed equipment is claimed. This wall-mounted assembly remains visible with the shell and adds no independent collision box.
 
 Jared confirmed that the **narrow white glazed door belongs to the kitchen** and the **far-right screen door belongs to the utility room**. The model now follows those room assignments:
 
 | Exit | Model center X, Z | Clear opening | Outward direction |
 | --- | --- | --- | --- |
 | Kitchen multi-light door | −3.300, −12.000 m | 0.82 × 2.04 m | East, into the courtyard |
-| Utility screen door | −7.170, −14.458 m | 0.90 × 2.04 m | North, behind the utility wing |
+| Utility screen door | −5.200, −14.458 m | 0.90 × 2.04 m | North, behind the utility wing |
 
-The exact dimensions, pane count and positions within the confirmed rooms remain estimates. The kitchen door has a white lower panel and upper divided glazing; the utility door has a white frame, two dark screen panels and a low kick rail. Both have a 0.50 m landing and a further 0.32 m lower step. Their finished threshold is at **Y 0.465 m** and the lower step top at **Y 0.3165 m**. The former provisional utility opening on the west driveway-facing wall is filled with continuous exterior brick and interior finish. The family room retains its broad window and has no exterior door. That rear-door pass preserved the interior partitions and all eight then-current window units; the later east/front width correction is described above.
+The exact dimensions, pane count and positions within the confirmed rooms remain estimates. The kitchen door has a white lower panel and upper divided glazing; the utility door has a white frame, two dark screen panels and a solid lower panel. Both have a 0.50 m landing and a further 0.32 m lower step. Their finished threshold is at **Y 0.465 m** and the lower step top at **Y 0.3165 m**. The former provisional utility opening on the west driveway-facing wall is filled with continuous exterior brick and interior finish. The family room retains its broad window and has no exterior door. That rear-door pass preserved the interior partitions and all eight then-current window units; the later east/front width correction is described above.
 
 The original door-opening control operates all three exterior leaves and their matching closed-door colliders. In the rear-door pass, the house/garage collider count changed from **74 to 78** only through the deliberate rear-door and wall replacements; all **59 collider records outside the three affected wall runs and rear-door records** were unchanged. At that stage, a focused geometry check confirmed unchanged front-entry, porch, gable and roof-surface vertex data, unchanged window metadata, finite geometry, and actual roof-ray contact at each vent base. These are historical results from that pass, not validation claims for the subsequent v24 front-window change. All rear additions apply in both eras. `house.group.userData.rearPhotoDetails`, `kitchenDoor`, `utilityDoor` and `rearDoorCorrection` record the references, placements, opening states and uncertainty.
 

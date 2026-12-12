@@ -113,6 +113,12 @@ export const site = {
       },
       // Jared confirmed the family room had a large window here, not a door.
       familyWindow: {width:2.60,height:1.40,sillAboveFloor:.65},
+      // IMG_0082 looks up the driveway. The high single light lines up with
+      // the sink, and the deeper two-light opening fits beyond the wall cabinets.
+      westWindows: [
+        {room:'kitchen', location:'sink', z:-8.28, width:.86, height:1.10, sillAboveFloor:1.04, panels:1, shutterWidth:.34},
+        {room:'kitchen', location:'buffet', z:-11.52, width:1.60, height:1.43, sillAboveFloor:.71, panels:2, shutterWidth:.35},
+      ],
       // IMG_0074/75 look north; IMG_0078 looks south from the northeast corner.
       // Street-to-yard order is visible. Room identities and dimensions are inferred.
       eastWindows: [
@@ -130,7 +136,10 @@ export const site = {
       // Positions and widths are estimated within the calibrated shell.
       kitchenDoor: {x:(303-369)/22.3-.34,z:-12.00,width:.82,height:2.04,
         normal:[1,0,0],axis:'z',landingDepth:.50,stepDepth:.32},
-      utilityDoor: {x:-7.17,z:(634-964)/22.3+.34,width:.90,height:2.04,
+      // IMG_0080 shows about two door widths from the patio corner to the
+      // center of the door. The earlier estimated window is in the hidden bay.
+      utilityWindow: {x:-6.99,width:1.20,height:1.12,sillAboveFloor:.885},
+      utilityDoor: {x:-5.20,z:(634-964)/22.3+.34,width:.90,height:2.04,
         normal:[0,0,-1],axis:'x',landingDepth:.50,stepDepth:.32},
     },
   },
