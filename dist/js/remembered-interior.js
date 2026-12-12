@@ -10,20 +10,16 @@ export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,ti
   const kit=createFurnishingKit(THREE,plan,'Remembered furniture and electronics');
   const wood=kit.material('remembered walnut furniture',0x79563c,{roughness:.53});
   const trim=kit.material('remembered dark walnut edges',0x4c3829,{roughness:.57});
-  const oak=kit.material('remembered honey oak bed',0xa07a4c,{roughness:.63});
   const dark=kit.material('remembered cabinet and equipment recesses',0x252824,{roughness:.82});
   const brass=kit.material('remembered small aged brass details',0xa88e59,{roughness:.39,metalness:.64});
   const cream=kit.material('remembered ivory electronic housings',0xc7be9e,{roughness:.56});
   const keycaps=kit.material('remembered light ivory keyboard caps',0xe4ddc3,{roughness:.61});
   const keyDark=kit.material('remembered grey keyboard keys',0x8a8b7d,{roughness:.68});
   const paper=kit.material('remembered warm paper edges',0xe1d7b9,{roughness:.93});
-  const sheet=kit.material('remembered ivory sheets and pillows',0xe8e1ca,{roughness:.98});
   const uniformSeam=kit.material('remembered karate lapels and belt',0xbfb9a4,{roughness:.98});
   const metal=kit.material('remembered dark equipment hardware',0x686d68,{roughness:.43,metalness:.60});
   const sage=kit.material('remembered moss seating fabric',0x7e8161,{roughness:.97});
   const woven=kit.material('remembered warm striped sofa fabric',0xb09b76,{roughness:.98});
-  const masterCover=kit.material('remembered master bed cover',0xb39470,{roughness:.99});
-  const childCover=kit.material('remembered child blue checked cover',0x70858b,{roughness:.99});
   // The picture itself is unlit, so room lighting cannot wash out the photos.
   // A single mutable canvas texture stays on this existing curved CRT surface.
   const tvScreen=new THREE.MeshBasicMaterial({color:0x283632,toneMapped:false});
@@ -58,7 +54,7 @@ export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,ti
     });
     if(texture){texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.repeat.set(2,2);mat.map=texture;mat.needsUpdate=true;}
   }
-  textile(woven,'stripes');textile(sage,'weave');textile(masterCover,'weave');textile(childCover,'checks');
+  textile(woven,'stripes');textile(sage,'weave');
 
   function roundedShape(w,h,r){
     const s=new THREE.Shape(),x=w/2,y=h/2; r=Math.min(r,x,y);
@@ -92,27 +88,6 @@ export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,ti
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(indices);g.computeVertexNormals();
     return kit.mesh(parent,name,g,mat,x,y,z);
   }
-  function bed(def,{child=false}={}){
-    const {width:w,depth:d}=def,p=kit.item({symbol:'bed',category:'furniture',...def}),frame=child?oak:wood;
-    for(const sx of [-1,1])for(const sz of [-1,1])kit.box(p,'solid bed post',.065,.32,.065,sx*(w/2-.07),.16,sz*(d/2-.08),frame);
-    kit.box(p,'bed frame side',.045,.17,d-.11,-w/2+.037,.255,0,frame);
-    kit.box(p,'bed frame side',.045,.17,d-.11,w/2-.037,.255,0,frame);
-    kit.box(p,'bed frame foot rail',w-.05,.18,.055,0,.25,d/2-.045,frame);
-    roundedBox(p,'wood headboard',w-.02,.50,.07,0,.67,-d/2+.045,frame,.06);
-    kit.box(p,'headboard inset panel',w-.20,.28,.014,0,.69,-d/2+.088,child?trim:oak);
-    roundedBox(p,'box spring',w-.10,.16,d-.16,0,.365,.015,sheet,.035);
-    roundedBox(p,'soft mattress',w-.115,.16,d-.17,0,.515,.018,sheet,.065);
-    roundedBox(p,'textured bedspread',w-.095,.065,d*.69,0,.598,d*.12,child?childCover:masterCover,.045);
-    roundedBox(p,'folded sheet at pillows',w-.125,.025,.18,0,.613,-d*.22,sheet,.012);
-    const count=child?1:2,pw=child?.60:.62;
-    for(let i=0;i<count;i++){
-      const px=count===1?0:(i-.5)*.70;
-      roundedBox(p,'plump ivory pillow',pw,.11,.38,px,.633,-d*.335,sheet,.07);
-      kit.box(p,'pillowcase end seam',.005,.032,.33,px+pw*.42,.667,-d*.335,uniformSeam);
-    }
-    for(const sx of [-1,1])kit.box(p,'stitched cover border',.014,.012,d*.60,sx*(w/2-.087),.635,d*.13,sheet);
-    return p;
-  }
   function upholsteredSeat(def,{sofa=false,mat=sage}={}){
     const {width:w,depth:d,height:h}=def,p=kit.item({category:'furniture',symbol:sofa?'sofa':'chair',...def});
     for(const sx of [-1,1])for(const sz of [-1,1])kit.box(p,'tapered wooden seat foot',.045,.12,.045,sx*(w/2-.11),.06,sz*(d/2-.12),trim);
@@ -131,8 +106,6 @@ export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,ti
     return p;
   }
 
-  bed({id:'master-bed',name:'Master bed',roomId:'master',x:5.72,z:-14.69,width:1.68,depth:2.08,height:.94,
-    notes:'Headboard against the north side as drawn. Queen-scale bed and subdued cover are provisional.'});
   upholsteredSeat({id:'living-accent-chair',name:'Living-room corner chair',roomId:'living',x:-.15,z:-2.46,width:.66,depth:.71,height:.86,yaw:-Math.PI*.75,
     notes:'Angled chair in the front-right corner follows the sketch and leaves the living-room entrance open.'},{mat:woven});
   // IMG_0119 separates the tabletop CRT from its open two-tier stand.
@@ -308,7 +281,7 @@ export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,ti
     powerSwitch({id:'office-computer-power',name:'Office computer',label:'computer',roomId:'office',x:4.963,z:-6.07,y:plan.floorY+1.141,range:1.65,furnishingIds:['office-computer','office-desk-main','office-keyboard'],screen:computerScreen,lamp:computerLamp,texture:computerImage,offColor:0x1d3027,onColor:0x54b769}),
   ];
   return {...kit.finish(),interactives,notes:[
-    'The master bed, family couch and paired armchairs, console TV, office equipment and comics follow IMG_9940.jpeg. The photographed child bedroom and closet have dedicated builders.',
+    'The family couch and paired armchairs, console TV, office equipment and comics follow IMG_9940.jpeg. The photographed child bedroom and closet have dedicated builders.',
     'Furniture models and textiles are authored interpretations. The television alone displays the full reference photographs; the office computer keeps its generic green text screen.',
     'The child drawer chest moves 0.72 m west along the same wall to provide access beside the east-wall bed. No room geometry changes.',
     'The television starts on with a silent, five-second looping photo slideshow. Space pauses it by turning the TV off, and resumes it when switched back on. The office computer starts off and retains its separate Space power switch.',

@@ -1,3 +1,4 @@
+import {createBedroomMirror} from './bedroom-mirror.js';
 import * as THREE from '../vendor/three.module.min.js';
 import {site, calibration, surfaceHeight} from './site.js';
 import {makeMaterials} from './materials.js';
@@ -90,6 +91,7 @@ scene.add(grounds.group,neighborhood.group,house.group,interior.group,vehicles.g
 // Grass, roads, the family vehicles and the yellow zip-wire grip carry explicit
 // keepColor tags. The surrounding neighborhood still uses grayscale treatment.
 const propertyColor=applyPropertyColor(THREE,scene,site.lot,{keepColorObjects:[house.group,interior.group,furnishings.group]});
+const bedroomMirror=createBedroomMirror(THREE,renderer,scene,furnishings,floorPlan);
 const colliders=[...house.colliders,...grounds.colliders,...neighborhood.colliders,...interior.colliders,...vehicles.colliders,...furnishings.colliders,...backyard.colliders,...photoProps.colliders];
 const driving=createDrivingController({THREE,site,vehicles,colliders,surfaceHeight});
 const input=createGameInput();
@@ -164,6 +166,7 @@ function chooseView(next,spawn=null){
     else{target.set(-1,.2,-8);yaw=.40;pitch=.63;distance=55;orbitCamera();}
   }
   if(next==='walk'&&interior.closet.occupied(walkPos))interior.closet.setOpen(true);
+  if(next==='walk'&&interior.bedroomCloset.occupied(walkPos))interior.bedroomCloset.setOpen(true);
   house.setDoorsOpen(cutaway||next==='walk',next==='walk'?walkPos:null);
   renderer.domElement.focus({preventScroll:true});
 }
@@ -185,7 +188,14 @@ function selectRoom(room){
 }
 $('#enter-room').onclick=()=>{
   house.setDoorsOpen(true);
+  if(selectedRoom?.id==='master-closet')interior.bedroomCloset.setOpen(true);
   if(selectedRoom?.id==='linen')interior.closet.setOpen(true);
+  if(selectedRoom?.id==='master'){
+    const [x,z,cx,cz,pitch]=bedroomViews.parents;
+    if(!blocked(x,z)){
+      chooseView('walk',[x,z]);walkYaw=Math.atan2(x-cx,z-cz);walkPitch=pitch;return;
+    }
+  }
   const p=findRoomWalkPoint(selectedRoom,colliders,floorPlan.floorY)||[1.35,-2.5];
   if(!blocked(p[0],p[1]))chooseView('walk',p);
   else chooseView('walk',[1.35,-2.5]);
@@ -272,7 +282,7 @@ function interactionTarget(){
   const car=driving.nearestVehicle(walkPos);
   if(car)return {kind:'car',car,label:`Drive ${car.id==='mustang'?'Mustang':car.id==='volvo'?'Volvo':'Jeep'}`};
   let nearest=null,distance=Infinity;
-  const targets=[...(furnishings.group.visible?furnishings.interactives:[]),...interior.closet.interactives,...(backyard.group.visible?backyard.interactives:[]),...(house.garage?.interactives||[])];
+  const targets=[...(furnishings.group.visible?furnishings.interactives:[]),...interior.closet.interactives,...interior.bedroomCloset.interactives,...(backyard.group.visible?backyard.interactives:[]),...(house.garage?.interactives||[])];
   for(const target of targets){
     if(target.isAvailable&&!target.isAvailable())continue;
     const d=Math.hypot(target.x-walkPos.x,target.z-walkPos.z);
@@ -346,6 +356,7 @@ function animate(now){
       moveWalk(0,command.forward*dt*speed);
       house.updateDoors(walkPos,dt);
       interior.closet.update(walkPos,dt);
+      interior.bedroomCloset.update(walkPos,dt);
       walkPos.y=THREE.MathUtils.lerp(walkPos.y,surfaceHeight(walkPos.x,walkPos.z)+walkView.eyeHeight,Math.min(1,dt*12));
       perspective.position.copy(walkPos);perspective.rotation.order='YXZ';perspective.rotation.set(walkPitch,walkYaw,0);
     }
@@ -357,6 +368,8 @@ function animate(now){
   if(isPlan())compass.update(0);
   else{camera.getWorldDirection(compassDirection);compass.update(Math.atan2(compassDirection.x,-compassDirection.z));}
   if(isPlan())$('#scale-bar div').style.width=`${5*innerHeight/(ortho.top-ortho.bottom)*ortho.zoom}px`;
+  bedroomMirror.update(camera,view==='walk'&&!driving.active&&!document.hidden,lowQuality,
+    furnishings.getEra()+interior.bedroomCloset.door.rotation.y+(frames===0?10:0));
   renderer.render(scene,camera);frames++;
   if(frames===3){$('#loading').classList.add('done');setTimeout(()=>$('#loading').remove(),800);}
 }
@@ -395,7 +408,18 @@ const initialYear=legacyYearAliases[requestedYear]??requestedYear;
 const eraControls=createEraControls({document,initialYear,onChange:year=>applyYear(year),onActivate:()=>renderer.domElement.focus({preventScroll:true})});
 applyYear(eraControls.getYear(),{announce:false});
 const initialView=new URL(location.href).searchParams.get('view');
-if(initialView==='entry')chooseView('walk',[floorPlan.entrance.axis,house.group.userData.frontDoor.z-.28]);
+const bedroomViews={
+  parents:[4.80,-12.717,5.68,-15.37,-.251],
+  vanity:[5.86,-13.143,7.50,-13.82,-.208],
+  needlepoint:[4.688,-14.042,4.292,-15.411,-.507],
+  'lacquer-box':[6.879,-14.195,7.391,-14.16,-.799],
+  flacons:[6.864,-13.831,7.4,-13.54,-.687],
+  'tall-chest':[6.856,-14.597,5.746,-12.64,-.237],
+};
+if(Object.hasOwn(bedroomViews,initialView)){
+  const [x,z,cx,cz,pitch]=bedroomViews[initialView];
+  chooseView('walk',[x,z]);walkYaw=Math.atan2(x-cx,z-cz);walkPitch=pitch;
+}else if(initialView==='entry')chooseView('walk',[floorPlan.entrance.axis,house.group.userData.frontDoor.z-.28]);
 else if(initialView==='front-brass'){
   chooseView('walk',[site.house.frontDoorX,house.group.userData.frontDoor.z+3.25]);walkYaw=0;walkPitch=-.04;
 }else if(initialView==='hammock'){

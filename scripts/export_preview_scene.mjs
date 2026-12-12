@@ -1,5 +1,5 @@
 /** Export the actual browser model for offline Blender preview rendering. */
-import {keepsakeArt} from '../dist/js/bedroom-photo-assets.js';
+import {keepsakeArt,lacquerBoxArt} from '../dist/js/bedroom-photo-assets.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -76,7 +76,7 @@ const photoAssets={airplaneTexture,airplaneAspect:airplaneArtwork.width/airplane
   const texture=new THREE.CanvasTexture(target);texture.colorSpace=THREE.SRGBColorSpace;texture.name=bedroomFolkPainting.name;
   photoAssets[bedroomFolkPainting.textureKey]=texture;photoAssets.folkPaintingAspect=image.width/image.height;
 }
-for(const art of [...Object.values(comicArtwork), ...keepsakeArt, utilityPosterArtwork]){
+for(const art of [...Object.values(comicArtwork), ...keepsakeArt, lacquerBoxArt, utilityPosterArtwork]){
   const image=await canvas.loadImage(fileURLToPath(art.url));
   const target=canvas.createCanvas(image.width,image.height);target.getContext('2d').drawImage(image,0,0);
   const texture=new THREE.CanvasTexture(target);texture.colorSpace=THREE.SRGBColorSpace;texture.name=art.name ?? `Printed cover: ${art.title}`;
@@ -167,6 +167,7 @@ for(const name of (await fs.readdir(path.join(root,'dist/js'))).filter(name=>nam
   const data=await fs.readFile(path.join(root,'dist/js',name));payload.sourceHashes[name]=createHash('sha256').update(data).digest('hex');
 }
 payload.assetHashes={'assets/bedroom/airplane-needlepoint.webp':createHash('sha256').update(await fs.readFile(fileURLToPath(airplaneArtwork.url))).digest('hex')};
+payload.assetHashes['assets/bedroom/russian-box-lid.webp']=createHash('sha256').update(await fs.readFile(fileURLToPath(lacquerBoxArt.url))).digest('hex');
 payload.assetHashes['assets/utility/big-city-four.webp']=createHash('sha256').update(await fs.readFile(fileURLToPath(utilityPosterArtwork.url))).digest('hex');
 payload.assetHashes['assets/bedroom/'+bedroomFolkPainting.filename]=createHash('sha256').update(await fs.readFile(fileURLToPath(bedroomFolkPainting.url))).digest('hex');
 for(const [id,art] of Object.entries(comicArtwork))payload.assetHashes[`assets/comics/${path.basename(fileURLToPath(art.url))}`]=createHash('sha256').update(await fs.readFile(fileURLToPath(art.url))).digest('hex');

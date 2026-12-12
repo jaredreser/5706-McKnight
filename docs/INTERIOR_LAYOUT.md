@@ -75,6 +75,7 @@ Jared identified the glass-paneled opening in `IMG_0032.jpeg` as the kitchen doo
 - The front living and dining spaces are open to each other; the family room has a dividing wall and a separate hall entry.
 - Jared confirmed a solid wall beside the television, north of the family-room bookcase. The family/hall partition now meets the courtyard wall, closing the extra 1.40 m northern bypass while retaining the hall doorway and the kitchen opening.
 - The entrance ends at the six-panel closet door. A broad cased opening leads left to the living room. The far openings lead left to the family room and right to the bedrooms. The hidden closet depth and interior wall lengths are inferred.
+- The parents’ closet door opens from the west side of the bedroom just south of the needlepoint chair. Its exact hinge position and swing into the closet are estimates.
 - The west rear bathroom is interpreted as the hall bath; the east bathroom is entered from the master bedroom.
 - The two closets between office and child’s room are interpreted as opening into opposite rooms.
 - The doorway into the closet above the office is inferred from circulation needs.

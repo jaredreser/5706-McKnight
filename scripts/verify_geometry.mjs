@@ -1107,6 +1107,7 @@ check('the family bookcase wall closes the unintended northern bypass',()=>{
 
 const eraResults={};
 function verifyIndoorNavigation(year){
+  interior.bedroomCloset.setOpen(true);
   interior.closet.setOpen(true);
   setSceneEra(year);
   let reachableRoomCount=0,navigationNodeCount=0,reachableFixtureCount=0;
@@ -1199,6 +1200,7 @@ function verifyIndoorNavigation(year){
 }
 for(const year of eraYears)check(`${year}: collision grid reaches every room, closet and active furnishing through the interior doorway network`,()=>verifyIndoorNavigation(year));
 interior.closet.setOpen(false);
+interior.bedroomCloset.setOpen(false);
 setSceneEra(defaultYear);
 
 console.log(JSON.stringify({result:'passed',checks:results.length,defaultYear,meshesAndLines:eraResults[defaultYear].meshesAndLines,vertices:eraResults[defaultYear].vertices,instances:eraResults[defaultYear].instances,

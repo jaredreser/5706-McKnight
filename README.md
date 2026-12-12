@@ -2,6 +2,20 @@
 
 A browser walkthrough reconstructing the Reser family home at 5706 McKnight in **1981 and 1987**.
 
+## Parents’ bedroom
+
+[Step inside](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=parents&year=1987) to see the curved walnut headboard, blue bedding and apricot pillows. The two small bedside cabinets hold lamps and books. Beside the [needlepoint chair](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=needlepoint&year=1987), press Space or tap Interact to open the west closet.
+
+[Face the east dresser](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=vanity&year=1987) and walk a few steps to change the reflection in the arched mirror. Walk mode renders the room from the reflected eye position. There is no player model in this first-person view. Take a closer look at the [Russian box](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=lacquer-box&year=1987) and the [crystal bottles](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=flacons&year=1987). The miniature is the picture inside the lid border from IMG_0124. The [south chest](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=tall-chest&year=1987) stands 4½ feet tall.
+
+The same arrangement appears in both years. The indoor tree is visible beside the bed and the dresser. Its species, the embroidery, exact furniture dimensions and the scenes in the partly visible wall frames are interpretations. These previews use the scene geometry with offline lighting.
+
+| North wall | East wall |
+| --- | --- |
+| ![Headboard and nightstands](dist/previews/parents.webp) | ![Bow-front dresser and arched mirror](dist/previews/vanity.webp) |
+| ![Chair and closet](dist/previews/needlepoint.webp) | ![Painted box lid](dist/previews/lacquer-box.webp) |
+| ![Tall chest on the south wall](dist/previews/tall-chest.webp) | ![Cut crystal perfume bottles](dist/previews/flacons.webp) |
+
 ## The TV room in the home movies
 
 [Face the TV](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=tv-window&year=1987) to see the McIntosh speaker, padded chair with a blue cushion and the CRT on its open stand. Space or Interact switches the family slideshow on and off. [Look through the window](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=window-shelf&year=1987) for a short shelf on curled iron brackets on the brick wall beyond the kitchen door.

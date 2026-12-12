@@ -2,7 +2,7 @@
 
 This pass fills the approved room layout using Jared’s drawing, `IMG_9940.jpeg`, and refines the child’s bedroom, closet clothes, hall bath, television room and kitchen counters using the supplied family photographs. The exterior footprint, room partitions and large family-room window are retained. IMG_0032 and Jared’s clarification establish separate kitchen and utility rear exits: the kitchen opens east into the courtyard and the utility opens north from the projecting west wing. The former inferred utility opening on the driveway side is closed; exact door coordinates and widths remain reconstruction estimates. Family vehicles retain their approved starting locations and driving controls.
 
-The default 1987 view contains **152 active furnishing assemblies**, including **63 solid furniture or fixture obstacles** and 89 nonblocking floor finishes and tabletop details. Each major assembly can contain many small parts: for example, a vanity includes its basin, faucet and mirror, and the preparation counter includes a toaster and blender. The separate 1981 view substitutes an inferred crib and hides later bed-supported keepsakes, child-sized outfits and comics; see `docs/ERAS.md`.
+The default 1987 view contains **163 active furnishing assemblies**, including **70 solid furniture or fixture obstacles** and 93 nonblocking floor finishes and tabletop details. Each major assembly can contain many small parts: for example, a vanity includes its basin, faucet and mirror, and the preparation counter includes a toaster and blender. The separate 1981 view substitutes an inferred crib and hides later bed-supported keepsakes, child-sized outfits and comics; see `docs/ERAS.md`.
 
 ## What the drawing establishes
 
@@ -23,7 +23,7 @@ The drawing does not provide furniture measurements, reliable cabinet dimensions
 | Child closet | Use Next outfit to move the rail. It holds the hand-painted T-shirt, mirrored RESER shirt, striped bicycle polo, patterned sweater and taekwondo uniform. Below are comics topped by Off on a Comet, and all 17 remembered toys together in one photographic scene on a white-backed shelf. | 10 |
 | Office | L-shaped desk with CRT computer, keyboard, printer, answering machine, chair, and shelves. | 8 |
 | Master bath | Shower, toilet, and sink vanity. | 4 |
-| Master bedroom | Bed with pillows, cover, and wooden headboard. | 1 |
+| Master bedroom | An arched mirror, crystal bottles and Russian lacquer box sit above a bow-front dresser. The bed faces a tall chest. A needlepoint chair sits by the west closet. Use Space or Interact to open it. | 12 |
 | Hall bath | White tiled tub and shower with the photographed ceramic soap holder, orange bath cup and turquoise pouring cup, toilet, and sink vanity. | 6 |
 
 The furnished model includes the master and child beds, family-room couch and three armchairs, McIntosh speaker, Yamaha turntable, small remote table, magazine rack, television on an open stand, small rectangular table, hexagonal lamp table, compact telephone table, living corner chair, office computer and printer, keyboard, answering machine and comics. The TV and computer can be switched on and off with Space or the touch Interact button. The TV starts on and loops through all 57 unique supplied pictures at five seconds each. Space pauses the sequence by switching the TV off and resumes it when switched back on. The computer starts off with its generic green text display. Both displays are silent. Backyard objects are documented separately in `docs/BACKYARD_MEMORIES.md`.
@@ -45,6 +45,8 @@ The child’s drawer chest remains in its approved position to preserve an appro
 ## Television-room photographs
 
 Looking east in IMG_0105, the cabinet stands left of the striped chair. Its flat veneer doors meet beneath two high round brass knobs. A thick ledge supports a matching run of slim books, two pale spines and a row of taller hardbacks. The later video in IMG_0118 reveals two bays with four rows of books, LPs, display plates and small ornaments above the cupboard. The Yamaha YP-211 follows IMG_0140. I placed it on a projecting tray beneath the left bay, where the video obscures the support. The plain receiver, titles, ornament designs and shelf sizes are estimates. The seat and back share broad taupe bands separated by ivory bands and narrow russet pinstripes. The rug has a fringed cream field with angular red-brown lines, groups of dark tapered shapes and small crosses. The pattern continues across the hidden portion by repeating the visible motifs.
+
+The parents’ room uses the same arrangement in both years because the film does not establish a change. IMG_0122 through IMG_0125 show the east dresser, framed arched mirror, cut crystal, cosmetics, hamper and the painted Russian box. The miniature on its lid is taken from the picture area of IMG_0124. IMG_0126, IMG_0127, IMG_0130 and IMG_0131 locate the curved headboard, pale blue and peach bedding, nightstands, shaded lamps, books and needlepoint armchair. The plant at the bed’s right and dresser’s left is interpreted as one tall tree. The south chest in IMG_0132 is 4½ feet tall. Other dimensions, the botanical species, the embroidery and the subjects of the framed prints are estimates. The original closet recess remains accessible through its new six-panel door.
 
 The family/television room follows the supplied room photographs, including the clearer rug and cabinet in `IMG_0027.jpeg` and the sofa-side corner in `IMG_0040.jpeg` and `IMG_0041.jpeg`. In 1981 the south-wall sofa uses dusty blue upholstery with narrow vertical ribs, separate piped cushions and a long fabric skirt. The 1981 striped chairs stay on the north and east walls. In 1987 the east chair remains and an apricot chair with a blue cushion sits near the north window, between the McIntosh loudspeaker and the TV. IMG_0093 shows the original speaker. IMG_0115 and IMG_0120 locate it relative to the chair and the courtyard shelf. The shelf’s pots, its position on the kitchen wing and the dark pot on the speaker are interpretations. IMG_0119 shows the curved TV on a low stand with a plant.
 
@@ -237,7 +239,18 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 | Master bath | Master bathroom shower | 0.94 × 0.95 × 2.14 | 7.18, -10.73 | 180° | Floor |
 | Master bath | Master bathroom toilet | 0.44 × 0.72 × 0.96 | 5.40, -10.72 | 90° | Floor |
 | Master bath | Master bathroom sink and vanity | 1.08 × 0.54 × 2.09 | 5.62, -11.96 | 0° | Floor |
-| Master bedroom | Master bed | 1.68 × 2.08 × 0.94 | 5.72, -14.69 | 0° | Floor |
+| Master bedroom | Bed with arched headboard | 1.54 × 2.09 × 1.25 | 5.76, -14.72 | 0° | Floor |
+| Master bedroom | Framed landscape | 0.76 × 0.04 × 0.45 | 5.76, -15.83 | 0° | 1.53 m |
+| Master bedroom | Gathered window drapes | 1.16 × 0.14 × 1.52 | 3.65, -15.79 | 0° | 0.79 m |
+| Master bedroom | Gathered window drapes | 1.16 × 0.14 × 1.52 | 6.83, -15.79 | 0° | 0.79 m |
+| Master bedroom | Bow-front dresser and arched mirror | 1.35 × 0.53 × 2.04 | 7.45, -13.82 | -90° | Floor |
+| Master bedroom | East nightstand and lamp | 0.38 × 0.45 × 1.33 | 6.79, -15.47 | 0° | Floor |
+| Master bedroom | Laundry hamper with woven sides | 0.45 × 0.41 × 0.70 | 7.49, -12.82 | -90° | Floor |
+| Master bedroom | Floral needlepoint armchair | 0.55 × 0.59 × 0.96 | 4.29, -15.41 | 14° | Floor |
+| Master bedroom | Tall potted plant | 0.70 × 0.73 × 2.17 | 7.37, -15.26 | 0° | Floor |
+| Master bedroom | Framed landscape | 0.76 × 0.04 × 0.45 | 5.78, -12.39 | 180° | 1.65 m |
+| Master bedroom | Four-and-a-half-foot walnut chest | 1.28 × 0.49 × 1.37 | 5.75, -12.64 | 180° | Floor |
+| Master bedroom | West nightstand and lamp | 0.38 × 0.45 × 1.33 | 4.79, -15.47 | 0° | Floor |
 | Hall bath | Orange plastic bath cup | 0.10 × 0.10 × 0.12 | 2.58, -13.78 | 0° | 0.51 m |
 | Hall bath | Hall bathroom tile floor | 1.88 × 2.56 × 0.01 | 2.89, -12.60 | 0° | 0.00 m |
 | Hall bath | Pale turquoise bath pouring container | 0.18 × 0.15 × 0.19 | 3.12, -13.78 | 0° | 0.51 m |
@@ -258,7 +271,7 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - Cream/red/black Goldfish packaging follows the family photograph; yellow Nilla packaging follows a print ad attributed to 1983; the red/yellow Barnum’s Animals wagon is an inferred household brand based on older carton artwork. Shared period reconstructions serve both years; exact 1981/1987 editions are unverified.
 - IMG_9960 supplies two tall dark wooden stools and partially visible brown pottery/dark lidded counter objects. The stools use a 0.665 m seat height for the existing 0.900 m buffet; this counter placement is inferred to preserve the approved kitchen-family passage. All remain in both eras, and the snack packages are unchanged.
 - IMG_0024 supplies a loop-handled water cup and a rounded red-orange food dish with a light base. Jared confirms that the water cup is silver. Both sit on the existing 0.520 m-high kitchen kids table in both eras, with a small pale spoon. Their broad silhouettes follow the photo; size, hidden surfaces, water level and the lid interpretation are estimates.
-- The master bed, family couch and paired armchairs, console TV, office equipment and comics follow IMG_9940.jpeg. The photographed child bedroom and closet have dedicated builders.
+- The family couch and paired armchairs, console TV, office equipment and comics follow IMG_9940.jpeg. The photographed child bedroom and closet have dedicated builders.
 - Furniture models and textiles are authored interpretations. The television alone displays the full reference photographs; the office computer keeps its generic green text screen.
 - The child drawer chest moves 0.72 m west along the same wall to provide access beside the east-wall bed. No room geometry changes.
 - The television starts on with a silent, five-second looping photo slideshow. Space pauses it by turning the TV off, and resumes it when switched back on. The office computer starts off and retains its separate Space power switch.
@@ -424,7 +437,18 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - **Master bathroom shower:** Compact stand-alone shower in the southeast corner, with a glass door facing north.
 - **Master bathroom toilet:** Conventional tank toilet, provisional position.
 - **Master bathroom sink and vanity:** Wood vanity, recessed ivory basin, mirror and globe lights are provisional finishes.
-- **Master bed:** Headboard against the north side as drawn. Queen-scale bed and subdued cover are provisional.
+- **Bed with arched headboard:** IMG_0126 and IMG_0127. Layered blue and apricot pillows and a folded peach cover at the foot.
+- **Framed landscape:** Frame position inferred from the edge above the furniture. Landscape is illustrative.
+- **Gathered window drapes:** Folded fabric at the north jambs.
+- **Gathered window drapes:** Folded fabric at the north jambs.
+- **Bow-front dresser and arched mirror:** IMG_0122 to IMG_0125. The glass faces west. The lacquer miniature uses only the picture within the box lid.
+- **East nightstand and lamp:** Dark bedside cabinet, books and a lamp with a parchment shade.
+- **Laundry hamper with woven sides:** Lidded hamper to the right when facing the east dresser.
+- **Floral needlepoint armchair:** The chair turns toward the foot of the bed just north of the closet opening. Rose pattern interpreted from IMG_0130 and IMG_0131.
+- **Tall potted plant:** One tiered, feathery indoor tree between the right bedside table and the left end of the dresser.
+- **Framed landscape:** Frame position inferred from the edge above the furniture. Landscape is illustrative.
+- **Four-and-a-half-foot walnut chest:** IMG_0132, on the south wall between the two open doorways.
+- **West nightstand and lamp:** Dark bedside cabinet, books and a lamp with a parchment shade.
 - **Orange plastic bath cup:** Small open orange beaker from the bath photograph. The resting position on the back tub rim and estimated 12 cm height are inferred; no unseen handle is added.
 - **Pale turquoise bath pouring container:** The photograph shows a broad, nearly square mouth and tapered pale turquoise sides. The open vessel follows those visible features; it has no guessed handle, label or decorative motif. Position on the back tub rim is inferred.
 - **Hall bath tub and shower:** Tub/shower across the north wall retains the approved position. IMG_9954 supplies white square wall tiles and the ceramic soap holder centered along its long wall; exact tile size and mounting height are estimates.

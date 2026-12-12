@@ -36,7 +36,7 @@ const entrance=Object.freeze({
 });
 
 export const floorPlan={
-  version:9,
+  version:10,
   source:'Floor sketch, furnishing plan and entrance views IMG_0081 and IMG_0097 through IMG_0099',
   status:'The hall openings follow the view through the front doors. Dimensions are estimates.',
   floorY:h.wallY+.035,
@@ -94,7 +94,7 @@ export const floorPlan={
     horizontal('master-south',-12.3,3.9,R,[['master-entry',4.43,.86],['ensuite-entry',7.05,.82]]),
     vertical('master-window-recess-side',closetReturnX,EB,closetReturnZ),
     horizontal('master-window-recess-back',closetReturnZ,closetReturnX,3.9),
-    vertical('master-service-wall',3.9,closetReturnZ,-10.55,[['master-closet-entry',-14.95,.82],['hall-bath-entry',-11.85,.80]]),
+    vertical('master-service-wall',3.9,closetReturnZ,-10.55,[['master-closet-entry',-14.69,.82],['hall-bath-entry',-11.85,.80]]),
     horizontal('master-closet-bath',-13.95,E,3.9),
     horizontal('hall-bath-south',-11.25,E,3.9),
     vertical('hall-bath-return',E,h.main.z0+h.wallInset,-11.25),
@@ -116,6 +116,7 @@ export const floorPlan={
     'The front living and dining spaces are open to each other; the family room has a dividing wall and a separate hall entry.',
     'Jared confirmed a solid wall beside the television, north of the family-room bookcase. The family/hall partition now meets the courtyard wall, closing the extra 1.40 m northern bypass while retaining the hall doorway and the kitchen opening.',
     'The entrance ends at the six-panel closet door. A broad cased opening leads left to the living room. The far openings lead left to the family room and right to the bedrooms. The hidden closet depth and interior wall lengths are inferred.',
+    'The parents’ closet door opens from the west side of the bedroom just south of the needlepoint chair. Its exact hinge position and swing into the closet are estimates.',
     'The west rear bathroom is interpreted as the hall bath; the east bathroom is entered from the master bedroom.',
     'The two closets between office and child’s room are interpreted as opening into opposite rooms.',
     'The doorway into the closet above the office is inferred from circulation needs.',

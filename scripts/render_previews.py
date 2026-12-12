@@ -237,6 +237,12 @@ views={
     'brass-pulls':{'position':(1.49,1.49,-1.13),'target':(1.20,1.385,-2.22),'lens':38},
     'garage-hammock':{'position':(-.56,1.47,-17.76),'target':(-2.20,1.37,-22.55),'lens':29},
     'woven-cedar':{'position':(-.15,1.24,-26.32),'target':(1.45,1.0,-29.78),'lens':35},
+    'parents':{'position':(5.57,1.887,-13.154),'target':(5.728,1.412,-15.35),'lens':17},
+    'vanity':{'position':(5.85,2.039,-13.14),'target':(7.5,1.493,-13.82),'lens':18.5},
+    'needlepoint':{'position':(4.786,1.8,-13.932),'target':(4.198,1.237,-15.235),'lens':24},
+    'lacquer-box':{'position':(6.974,1.801,-14.175),'target':(7.392,1.41,-14.155),'lens':44},
+    'flacons':{'position':(6.91,1.62,-13.85),'target':(7.428,1.469,-13.576),'lens':37},
+    'tall-chest':{'position':(6.08,1.77,-15.166),'target':(5.756,1.476,-12.59),'lens':25},
     'stereo-wall':{'position':(-2.96,1.71,-9.89),'target':(-.02,1.56,-9.94),'lens':29},
     'yamaha':{'position':(-.597,1.963,-10.718),'target':(-.14,1.31,-10.81),'lens':41},
     'mcintosh':{'position':(-3.46,1.525,-9.45),'target':(-3.5,.989,-11.075),'lens':35},
@@ -424,10 +430,10 @@ for name in args.views.split(','):
     camera.location=xyz(v['position'])
     if detail_fill is not None:
         # Avoid reflecting the preview light disk over the courtyard glazing.
-        detail_fill.visible_glossy=name not in ('yamaha','patio-shelf','tv-window','breakfast-view','courtyard-glazing','backyard-north','kitchen-1981','kitchen-1987','quasar','breakfast-1981')
+        detail_fill.visible_glossy=name not in ('vanity','flacons','lacquer-box','parents','tall-chest','needlepoint','yamaha','patio-shelf','tv-window','breakfast-view','courtyard-glazing','backyard-north','kitchen-1981','kitchen-1987','quasar','breakfast-1981')
         light_position=list(v['position']);light_position[1]+=.45
         detail_fill.location=xyz(light_position);aim(detail_fill,xyz(v['target']))
-        detail_fill.data.energy={'yamaha':12,'mcintosh':46,'remotes':42,'patio-shelf':28,
+        detail_fill.data.energy={'parents':68,'vanity':58,'needlepoint':42,'lacquer-box':9,'flacons':10,'tall-chest':80,'yamaha':12,'mcintosh':46,'remotes':42,'patio-shelf':28,
                                  'tv-window':84,'pink-pillows':95,'stereo-wall':89,
                                  'family-frames':56,'painted-shirt':56,'closet-rail':56}.get(name,125)
     if name in ('plan','rooms'):

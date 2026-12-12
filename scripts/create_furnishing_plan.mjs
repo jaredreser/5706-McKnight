@@ -59,7 +59,7 @@ for(const room of floorPlan.rooms)polygon(room.polygon,room.kind==='closet'?'#ea
 function itemSymbol(item){
   // The diagram shows the three outfits visible on first entering the room.
   if(['child-glider-sweater','child-red-striped-polo'].includes(item.id))return;
-  if(['wall-finish','window-dressing','wall-art'].includes(item.category))return;
+  if(['wall-finish','window-dressing','wall-art'].includes(item.category)||['art','curtain'].includes(item.symbol))return;
   const w=item.width,d=item.depth,s=item.symbol||item.category,blue=['bathtub','shower','toilet','sink','water-heater'].includes(s);
   const appliance=item.category==='appliance'||s==='wall-cabinet'||s==='counter'||s==='pantry';
   const fill=blue?palette.blue:appliance?palette.cream:palette.wood;
@@ -69,7 +69,41 @@ function itemSymbol(item){
   const l=(x0,y0,x1,y1,extra='')=>add(`<line x1="${n(x0)}" y1="${n(y0)}" x2="${n(x1)}" y2="${n(y1)}" ${extra}/>`);
   const e=(cx,cy,rx,ry,ef='none',extra='')=>add(`<ellipse cx="${n(cx)}" cy="${n(cy)}" rx="${n(rx)}" ry="${n(ry)}" fill="${ef}" ${extra}/>`);
   const label=(s,sz=.13)=>add(`<text x="0" y="${n(sz*.34)}" text-anchor="middle" font-size="${sz}" font-family="DejaVu Sans,Arial,sans-serif" fill="${stroke}" stroke="none">${esc(s)}</text>`);
-  if(s==='floor'||s==='rug'){
+  if(item.id==='master-bed'){
+    r(-w/2,-d/2,w,d,palette.wood,.04);
+    r(-w/2+.03,-d/2+.08,w-.06,d-.11,'#bed1d8',.065);
+    for(const sx of [-1,1]){
+      r(sx*.36-.345,-d/2+.14,.69,.29,'#f4f5ed',.065);
+      r(sx*.36-.30,-d/2+.34,.60,.20,'#f1b887',.06);
+    }
+    r(-.276,-.568,.552,.183,'#f4f5ed',.063);
+    r(-w/2+.03,d/2-.648,w-.06,.615,'#ec9f71',.03);
+    l(-w/2+.04,d/2-.573,w/2-.04,d/2-.573);
+  }else if(item.id==='master-pine'){
+    for(let i=0;i<8;i++){
+      const a=i*Math.PI/4;
+      e(.15*Math.cos(a),.15*Math.sin(a),.13,.115,'#89a47e');
+    }
+    e(0,0,.145,.145,'#728963');
+  }else if(item.id==='master-needlepoint'){
+    r(-w/2,-d/2,w,d,palette.wood,.11);
+    r(-w*.425,-d*.35,w*.85,d*.8,'#f5e4c7',.12);
+    e(0,0,.132,.115,'none','stroke="#728963" stroke-width=".029"');
+    e(0,0,.06,.05,'#cd7664');
+  }else if(item.id==='master-hamper'){
+    r(-w/2,-d/2,w,d,'#968d9d',.04);
+    r(-w/2+.03,-d/2+.03,w-.06,d-.06,'#d8a773',.03);
+  }else if(item.roomId==='master'&&s==='table'){
+    r(-w/2,-d/2,w,d,palette.wood,.035);
+    e(0,-.052,.148,.148,'#f6e0ae');e(0,-.052,.069,.069,'#fff6dc');
+  }else if(item.roomId==='master'&&s==='cabinet'){
+    r(-w/2,-d/2,w,d,palette.wood,.094);l(0,-d*.32,0,d*.46);
+    if(item.id==='master-east-dresser'){
+      r(-.42,-.211,.84,.057,'#c9dee1');
+      r(-.51,-.034,.23,.154,'#a89c50');
+      for(const x of [.08,.21,.33,.46])e(x,.017,.049,.049,'#ffedcc');
+    }
+  }else if(s==='floor'||s==='rug'){
     const carpet=item.id==='child-photo-carpet',rug=item.roomId==='family';
     r(-w/2,-d/2,w,d,carpet?'#d5c1a1':rug?'#ddc9a7':'#edf3f1',0,'stroke="#d5e1dc"');
     if(rug){
@@ -127,8 +161,7 @@ function itemSymbol(item){
     r(-w/2,-d/2,w,d,palette.wood,.025);
     r(-w/2+.045,-d/2+.07,w-.09,d-.14,'#d5d6bd',.08);
     r(-w/2+.04,-d/2,w-.08,.085,palette.woodLine,.02);
-    const count=item.id==='master-bed'?2:1;
-    for(let i=0;i<count;i++)r(-w/2+.10+i*(w-.20)/count,-d/2+.16,(w-.20)/count-.035,.35,'#f4eddb',.065);
+    r(-w/2+.10,-d/2+.16,w-.235,.35,'#f4eddb',.065);
     l(-w/2+.05,-d*.12,w/2-.05,-d*.12);
   }else if(s==='sofa'){
     const blueSofa=item.id==='family-sofa';
@@ -278,7 +311,7 @@ for(const x of h.porchPostXs||[left+.08,left+span*.22,left+span*.43,h.frontDoorX
 const labelPositions={
   dining:[-4.42,-4.1],living:[-1.45,-5.52],kitchen:[-5.30,-8.38],utility:[-5.59,-12.91],
   family:[floorPlan.kitchenFamilyLayout.centerX,-9.70],entry:[1.42,-5.16],hall:[2.95,-6.65],child:[4.53,-2.20],
-  office:[6.53,-7.08],ensuite:[6.45,-11.48],'hall-bath':[3.17,-12.45],master:[5.83,-12.80],
+  office:[6.53,-7.08],ensuite:[6.45,-11.48],'hall-bath':[3.17,-12.45],master:[5.76,-13.266],
 };
 const roomLabels={entry:['Entrance','hall'],hall:['Private hall'],ensuite:['Master bath'],'master-closet':['Master','closet']};
 for(const room of floorPlan.rooms){
@@ -316,7 +349,7 @@ text('2 m / 6.6 ft',71+scale,1576,12,palette.muted);
 text(`${activeItems.length} active ${year} assemblies · same coordinates as the 3D scene`,1380,1580,12,palette.muted,'end');
 text('Source: family layout and photographs + approved room geometry. Reconstruction study, not an architectural survey.',1380,1607,11,palette.muted,'end');
 
-const sourceFiles=['site.js','floorplan.js','furnishing-kit.js','furnishings.js','bathroom-fixtures.js','kitchen-utility.js','kitchen-photo-details.js','kitchen-snacks.js','tables-storage.js','formal-dining-set.js','remembered-interior.js','childhood-bedroom.js','bedroom-folk-textile.js','bedroom-racing-set.js','childhood-crib.js','childhood-changing-table.js','baby-photo-props.js','baby-playroom-toys.js','family-room-crib.js','childhood-keepsakes.js','childhood-wardrobe.js','family-shelf.js','closet-toy-shelf.js','closet-toy-assets.js','closet-toy-catalog.js','bedroom-photo-assets.js','tv-room-layout.js','tv-room-furniture.js','tv-room-stereo.js','tv-room-corner.js','tv-room-shell.js','tv-room-photo-assets.js','front-room-curtains.js'];
+const sourceFiles=['site.js','floorplan.js','furnishing-kit.js','furnishings.js','parents-bedroom.js','bedroom-mirror.js','bathroom-fixtures.js','kitchen-utility.js','kitchen-photo-details.js','kitchen-snacks.js','tables-storage.js','formal-dining-set.js','remembered-interior.js','childhood-bedroom.js','bedroom-folk-textile.js','bedroom-racing-set.js','childhood-crib.js','childhood-changing-table.js','baby-photo-props.js','baby-playroom-toys.js','family-room-crib.js','childhood-keepsakes.js','childhood-wardrobe.js','family-shelf.js','closet-toy-shelf.js','closet-toy-assets.js','closet-toy-catalog.js','bedroom-photo-assets.js','tv-room-layout.js','tv-room-furniture.js','tv-room-stereo.js','tv-room-corner.js','tv-room-shell.js','tv-room-photo-assets.js','front-room-curtains.js'];
 const sourceHashes={};for(const file of sourceFiles)sourceHashes[file]=createHash('sha256').update(await fs.readFile(path.join(root,'dist/js',file))).digest('hex');
 const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title description"><title id="title">5706 McKnight furnished interior plan, ${year}</title><desc id="description">Scaled ${year} plan showing only this era's active furnishings: ${year===1981?'an inferred bedroom crib and the photographed natural wooden family-room crib':'the photographed yellow child bed'}, seating, television, office equipment, bathroom fixtures, kitchen appliances, utility equipment, tables and storage. Furniture footprints and door gaps match the 3D model. Separate exits connect the kitchen east to the courtyard and the utility north to the backyard; the former west utility opening is closed. The family-room opening remains a large window. Backyard is up and front porch down. Exact fixture choices and finishes are provisional.</desc><metadata>${esc(JSON.stringify({source:'IMG_9940.jpeg',year,floorPlanVersion:floorPlan.version,rearExteriorDoors:rearDoorDiagrams,scalePixelsPerMeter:scale,assemblies:activeItems.length,activeItemIds:activeItems.map(item=>item.id),sourceHashes}))}</metadata><g font-family="DejaVu Sans,Arial,Helvetica,sans-serif">${out.join('\n')}</g></svg>`;
 await fs.mkdir(path.join(root,'dist/previews'),{recursive:true});
@@ -366,6 +399,8 @@ The child’s drawer chest remains in its approved position to preserve an appro
 ## Television-room photographs
 
 Looking east in IMG_0105, the cabinet stands left of the striped chair. Its flat veneer doors meet beneath two high round brass knobs. A thick ledge supports a matching run of slim books, two pale spines and a row of taller hardbacks. The later video in IMG_0118 reveals two bays with four rows of books, LPs, display plates and small ornaments above the cupboard. The Yamaha YP-211 follows IMG_0140. I placed it on a projecting tray beneath the left bay, where the video obscures the support. The plain receiver, titles, ornament designs and shelf sizes are estimates. The seat and back share broad taupe bands separated by ivory bands and narrow russet pinstripes. The rug has a fringed cream field with angular red-brown lines, groups of dark tapered shapes and small crosses. The pattern continues across the hidden portion by repeating the visible motifs.
+
+The parents’ room uses the same arrangement in both years because the film does not establish a change. IMG_0122 through IMG_0125 show the east dresser, framed arched mirror, cut crystal, cosmetics, hamper and the painted Russian box. The miniature on its lid is taken from the picture area of IMG_0124. IMG_0126, IMG_0127, IMG_0130 and IMG_0131 locate the curved headboard, pale blue and peach bedding, nightstands, shaded lamps, books and needlepoint armchair. The plant at the bed’s right and dresser’s left is interpreted as one tall tree. The south chest in IMG_0132 is 4½ feet tall. Other dimensions, the botanical species, the embroidery and the subjects of the framed prints are estimates. The original closet recess remains accessible through its new six-panel door.
 
 The family/television room follows the supplied room photographs, including the clearer rug and cabinet in \`IMG_0027.jpeg\` and the sofa-side corner in \`IMG_0040.jpeg\` and \`IMG_0041.jpeg\`. In 1981 the south-wall sofa uses dusty blue upholstery with narrow vertical ribs, separate piped cushions and a long fabric skirt. The 1981 striped chairs stay on the north and east walls. In 1987 the east chair remains and an apricot chair with a blue cushion sits near the north window, between the McIntosh loudspeaker and the TV. IMG_0093 shows the original speaker. IMG_0115 and IMG_0120 locate it relative to the chair and the courtyard shelf. The shelf’s pots, its position on the kitchen wing and the dark pot on the speaker are interpretations. IMG_0119 shows the curved TV on a low stand with a plant.
 

@@ -110,42 +110,50 @@ export function buildEntranceHall(THREE,{plan,trim,wallsGroup,headerGroup,ceilin
   }
   box(headerGroup,'hall closet stepped lintel',trim,axis,floor+height+.048,face+.024,width+.112,.016,.013);
   box(headerGroup,'hall closet top stop',trim,axis,floor+height-.006,end+.041,width-.032,.013,.014);
-  const door=new THREE.Group();door.name='hinged six-panel hall closet';
-  const hingeX=left+.004,hingeZ=end-.009,leafWidth=width-.008,thick=.039;
-  box(door,'hall closet six-panel leaf',enamel,leafWidth/2,height/2+.003,thick/2,leafWidth,height-.017,thick);
-  // Four mitred bevels surround each inset. The little square panels are
-  // over two long, narrow panels and a shorter pair at the foot.
-  function bevel(name,m,x,y,w,h,border,z0,z1){
-    const rect=(inset,z)=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([sx,sy])=>[x+sx*(w/2-inset),y+sy*(h/2-inset),z]);
-    const a=rect(0,z0),b=rect(border,z1),tri=[];
-    for(let i=0;i<4;i++){
-      const k=(i+1)%4;tri.push(...a[i],...a[k],...b[k],...a[i],...b[k],...b[i]);
+  // Both interior closet doors use this moulding profile and knob.
+  function makeLeaf(width,height,location,rightHinge=false){
+    const door=new THREE.Group();door.name='hinged six-panel '+location;
+    const leafWidth=width-.008,thick=.039;
+    box(door,location+' six-panel leaf',enamel,leafWidth/2,height/2+.003,thick/2,leafWidth,height-.017,thick);
+    // Four mitred bevels surround each inset. The little square panels are
+    // over two long, narrow panels and a shorter pair at the foot.
+    function bevel(name,m,x,y,w,h,border,z0,z1){
+      const rect=(inset,z)=>[[-1,-1],[1,-1],[1,1],[-1,1]].map(([sx,sy])=>[x+sx*(w/2-inset),y+sy*(h/2-inset),z]);
+      const a=rect(0,z0),b=rect(border,z1),tri=[];
+      for(let i=0;i<4;i++){
+        const k=(i+1)%4;tri.push(...a[i],...a[k],...b[k],...a[i],...b[k],...b[i]);
+      }
+      facets(door,name,m,tri);
     }
-    facets(door,name,m,tri);
-  }
-  for(const [name,lo,hi] of [['upper',1.729,1.908],['middle',.892,1.631],['lower',.155,.715]]){
+    for(const [name,lo,hi] of [['upper',1.729,1.908],['middle',.892,1.631],['lower',.155,.715]]){
+      for(const sign of [-1,1]){
+        const x=leafWidth/2+sign*(.119+(width-.61)/4),y=(lo+hi)/2,w=.147+(width-.61)/2,h=hi-lo;
+        bevel('closet '+name+' outer molded bead',enamel,x,y,w,h,.009,thick+.0004,thick+.010);
+        bevel('closet '+name+' recessed bevel',chamfer,x,y,w-.018,h-.018,.013,thick+.010,thick+.001);
+        bevel('closet '+name+' fine line',reveal,x,y,w-.044,h-.044,.003,thick+.001,thick+.002);
+        bevel('closet '+name+' raised bevel',enamel,x,y,w-.050,h-.050,.009,thick+.002,thick+.007);
+        box(door,'closet '+name+' panel field',enamel,x,y,thick+.0035,w-.068,h-.068,.007);
+      }
+    }
+    const hinge=rightHinge?leafWidth-.001:.001;
+    for(const y of [.215,.995,1.79]){
+      cylinder(door,'brass closet hinge',brass,hinge,y,thick,.006,.006,.087);
+      cylinder(door,'hinge painted barrel',trim,hinge,y,thick,.0065,.0065,.072);
+    }
+    const knobX=rightHinge?.060:leafWidth-.060,knobY=.925;
     for(const sign of [-1,1]){
-      const x=leafWidth/2+sign*.119,y=(lo+hi)/2,w=.147,h=hi-lo;
-      bevel('closet '+name+' outer molded bead',enamel,x,y,w,h,.009,thick+.0004,thick+.010);
-      bevel('closet '+name+' recessed bevel',chamfer,x,y,w-.018,h-.018,.013,thick+.010,thick+.001);
-      bevel('closet '+name+' fine line',reveal,x,y,w-.044,h-.044,.003,thick+.001,thick+.002);
-      bevel('closet '+name+' raised bevel',enamel,x,y,w-.050,h-.050,.009,thick+.002,thick+.007);
-      box(door,'closet '+name+' panel field',enamel,x,y,thick+.0035,w-.068,h-.068,.007);
+      const knob=(label,m,dist,r,h)=>cylinder(door,'closet '+label,m,knobX,knobY,thick/2+sign*(thick/2+dist),r,r,h,true);
+      knob('rose',dark,.005,.049,.010);knob('brass face',brass,.012,.041,.006);
+      knob('stem',dark,.023,.016,.028);
+      ball(door,'closet round brass knob',brass,knobX,knobY,thick/2+sign*(thick/2+.052),.033,.91);
     }
+    // Merge in hinge-local coordinates before placing the pivot in the hall.
+    batchChildren(door);
+    if(rightHinge)for(const child of door.children)child.geometry.translate(-leafWidth,0,0);
+    return door;
   }
-  for(const y of [.215,.995,1.79]){
-    cylinder(door,'left brass closet hinge',brass,.001,y,thick,.006,.006,.087);
-    cylinder(door,'left hinge painted barrel',trim,.001,y,thick,.0065,.0065,.072);
-  }
-  const knobX=leafWidth-.060,knobY=.925;
-  for(const sign of [-1,1]){
-    const knob=(label,m,dist,r,h)=>cylinder(door,'closet '+label,m,knobX,knobY,thick/2+sign*(thick/2+dist),r,r,h,true);
-    knob('rose',dark,.005,.049,.010);knob('brass face',brass,.012,.041,.006);
-    knob('stem',dark,.023,.016,.028);
-    ball(door,'closet round brass knob',brass,knobX,knobY,thick/2+sign*(thick/2+.052),.033,.91);
-  }
-  // Merge in hinge-local coordinates before placing the pivot in the hall.
-  batchChildren(door);
+  const door=makeLeaf(width,height,'hall closet');
+  const hingeX=left+.004,hingeZ=end-.009,leafWidth=width-.008,thick=.039;
   door.position.set(hingeX,floor,hingeZ);
   // Keep the closet closed in the view from the street. Only the knob
   // interaction moves it. A visitor can always leave the closet.
@@ -174,12 +182,12 @@ export function buildEntranceHall(THREE,{plan,trim,wallsGroup,headerGroup,ceilin
   }
   setOpen(false);
   const target={
-    id:'entry-closet',name:'Hall closet',x:hingeX+knobX,y:floor+knobY,z:face+.026,range:1.16,
+    id:'entry-closet',name:'Hall closet',x:hingeX+leafWidth-.060,y:floor+.925,z:face+.026,range:1.16,
     getPrompt:()=>open?'Close closet':'Open closet',
     activate(walker){
       if(open&&occupied(walker))return 'Step into the hall to close the closet.';
       open=!open;
     }
   };
-  return {door,setOpen,update,occupied,interactives:[target],collider};
+  return {door,setOpen,update,occupied,interactives:[target],collider,makeLeaf};
 }

@@ -1,3 +1,4 @@
+import {pointInPolygon} from './floorplan.js';
 import {buildEntranceHall} from './entrance-hall.js';
 /* First-pass interior shell. Room locations come from floorplan.js, not this
  * builder. Plain finishes and cased, open doorways make the layout reviewable.
@@ -188,11 +189,51 @@ export function buildInterior(THREE, site, plan) {
     }
   }
   const closet=buildEntranceHall(THREE,{plan,trim,wallsGroup,headerGroup,ceilingGroup,colliders,addMesh,batchChildren});
-  group.add(closet.door);
+  const bedroomCloset=westCloset(THREE,plan,colliders,closet.makeLeaf);
+  group.add(closet.door,bedroomCloset.door);
   batchChildren(wallsGroup);batchChildren(headerGroup);batchChildren(ceilingGroup);
   group.userData.note='First-pass room divisions interpreted from Jared’s sketch. Dimensions and neutral finishes are provisional.';
   group.userData.floorY=floorY;
-  return {group,colliders,ceilingGroup,labelsGroup,headerGroup,closet,
+  return {group,colliders,ceilingGroup,labelsGroup,headerGroup,closet,bedroomCloset,
     setCutaway(on){headerGroup.visible=!on;ceilingGroup.visible=!on;labelsGroup.visible=on;}
   };
+}
+
+// North hinge, south knob. The leaf opens into the existing walk-in closet
+// to keep the chair and the passage beside the bed clear.
+function westCloset(THREE,plan,colliders,makeLeaf){
+  const wall=plan.walls.find(w=>w.id==='master-service-wall');
+  const {center,width,height}=wall.openings.find(o=>o.id==='master-closet-entry');
+  const x=wall.a[0]-.008,z=wall.a[1]+center-width/2+.005,w=width-.01;
+  const door=makeLeaf(width,height,'bedroom closet',true);
+  door.position.set(x,plan.floorY,z);
+  const collider={name:'West bedroom closet door',minY:plan.floorY,maxY:plan.floorY+height,enabled:true};
+  colliders.push(collider);
+  let open=false,phase=0;
+  function pose(t){
+    phase=t;
+    const a=Math.PI/2*t*t*(3-2*t);
+    door.rotation.y=Math.PI/2-a;door.updateMatrixWorld(true);
+    collider.minX=x-w*Math.sin(a);collider.maxX=x+.04*Math.cos(a);
+    collider.minZ=z-.04*Math.sin(a);collider.maxZ=z+w*Math.cos(a);
+  }
+  function setOpen(value){open=Boolean(value);pose(open?1:0);}
+  const closet=plan.rooms.find(r=>r.id==='master-closet');
+  function occupied(p){
+    return p&&(pointInPolygon(p.x,p.z,closet.polygon)||
+      (p.x>=x-.1&&p.x<x+.265&&p.z>z-.04&&p.z<z+width+.04));
+  }
+  function update(p,dt){
+    if(occupied(p))open=true;
+    const next=THREE.MathUtils.clamp(phase+(open?dt:-dt)/.61,0,1);
+    if(next!==phase)pose(next);
+  }
+  setOpen(false);
+  const knob={id:'parents-closet',name:'Bedroom closet',x:x+.073,y:plan.floorY+.925,z:z+w-.06,range:1.18,
+    getPrompt:()=>open?'Close closet':'Open closet',
+    activate(p){
+      if(open&&occupied(p))return 'Step into the bedroom to close the closet.';
+      open=!open;
+    }};
+  return {door,collider,occupied,setOpen,update,interactives:[knob]};
 }

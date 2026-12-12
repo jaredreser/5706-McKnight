@@ -108,7 +108,9 @@ globalThis.matchMedia=()=>({matches:!touchMode});
 globalThis.innerWidth=1280;globalThis.innerHeight=800;globalThis.devicePixelRatio=1;
 const explicitAerial=process.argv.includes('--aerial');
 const entryLink=process.argv.includes('--entry');
-const photoTargets={'tv-east':[.05,-9.545],'front-brass':[1.35,-2.22],hammock:[-2.20,-22.55],
+const photoTargets={parents:[5.68,-15.37],vanity:[7.50,-13.82],needlepoint:[4.292,-15.411],
+  'lacquer-box':[7.391,-14.16],flacons:[7.40,-13.54],'tall-chest':[5.746,-12.64],
+  'tv-east':[.05,-9.545],'front-brass':[1.35,-2.22],hammock:[-2.20,-22.55],
   'window-shelf':[-3.118,-13.38],'tv-sofa':[-1.845,-7.39],'tv-window':[-2.17,-10.91],turntable:[-.14,-10.814],'tv-breakfast':[-5.81,-10.29]};
 const photoView=Object.keys(photoTargets).find(id=>process.argv.includes('--'+id));
 const furnitureLink=['dining','lawn-chair','kitchen','breakfast'].find(id=>process.argv.includes('--'+id));
@@ -141,7 +143,13 @@ try{
     class MockRenderer{
       constructor(){this.domElement=document.createElement('canvas');this.shadowMap={};this.capabilities={getMaxAnisotropy:()=>8};this.info={render:{calls:0,triangles:0},memory:{textures:0,geometries:0}};}
       setSize(w,h){this.domElement.width=w;this.domElement.height=h;}
-      setPixelRatio(){}render(){this.info.render.calls++;}
+      setPixelRatio(){}
+      setRenderTarget(target){this.target=target;}
+      getRenderTarget(){return this.target??null;}
+      render(scene,camera){
+        this.info.render.calls++;
+        if(this.target)this.mirrorPasses=(this.mirrorPasses||0)+1;
+      }
     }
     class MockPMREM{fromEquirectangular(){return{texture:new RealTHREE.Texture()};}dispose(){}}
     const THREE={...RealTHREE,WebGLRenderer:MockRenderer,PMREMGenerator:MockPMREM};
@@ -214,6 +222,23 @@ try{
       near(model.player.x,x);near(model.player.z,z);
       if(photoView==='front-brass')near(model.house.group.getObjectByName('frontLeft').rotation.y,0);
       if(photoView==='hammock')near(model.house.group.getObjectByName('house-garageSideDoor').rotation.y,0);
+    }
+    if(photoView==='vanity'){
+      const count=model.renderer.mirrorPasses;
+      assert(count>=2,'The real app invokes the reflection camera in both years.');
+      tick(5);assert.equal(model.renderer.mirrorPasses,count,'Idle reflection is cached.');
+      assert.equal(model.renderer.getRenderTarget(),null);
+    }
+    if(photoView==='needlepoint'){
+      const west=model.interior.bedroomCloset;
+      assert.equal(west.interactives[0].getPrompt(),'Open closet');
+      key('Space');key('Space',false);tick(43);
+      assert.equal(west.interactives[0].getPrompt(),'Close closet');
+      for(const z of [-14.8,-14.69,-14.56])for(const x of [4.3,4.1,3.9,3.7,3.5]){
+        assert(!blocked(x,z),'Closet approach blocked at '+x+','+z);
+      }
+      key('Space');key('Space',false);tick(43);
+      assert(blocked(3.90,-14.69),'Closed door stops the walker');
     }
     const [cx,cz]=photoTargets[photoView];
     near(yaw,Math.atan2(x-cx,z-cz));

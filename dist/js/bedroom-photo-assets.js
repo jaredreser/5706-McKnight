@@ -32,6 +32,13 @@ export const comicArtwork={
 };
 
 // Isolated planes for the three linked frame openings and the painted fabric.
+export const lacquerBoxArt={
+  name:'Russian lacquer box miniature',textureKey:'lacquerBoxTexture',
+  url:new URL('../assets/bedroom/russian-box-lid.webp',import.meta.url),
+  width:384,height:240,reference:'IMG_0124.jpeg',placeholder:'#908231',
+  corners:[[490,282],[1141,362],[1070,754],[424,694]],
+};
+
 export const keepsakeArt=[
   ['great-grandmother',246,288,'greatGrandmother'],['paternal-grandparents',272,252,'paternalGrandparents'],
   ['maternal-grandfather',122,192,'maternalGrandfather'],['painted-cotton',452,774,'paintedCotton'],
@@ -64,7 +71,7 @@ export function createBedroomPhotoAssets(THREE, additionalArtwork = []){
   loadTexture(airplaneArtwork,'airplaneTexture','Photographed airplane needlepoint');
   loadTexture(bedroomFolkPainting,bedroomFolkPainting.textureKey,bedroomFolkPainting.name);
   for(const info of Object.values(comicArtwork))loadTexture(info,info.textureKey,`Printed cover: ${info.title}`);
-  for (const art of [...keepsakeArt,...additionalArtwork]) loadTexture(art, art.textureKey, art.name);
+  for (const art of [...keepsakeArt,lacquerBoxArt,...additionalArtwork]) loadTexture(art, art.textureKey, art.name);
   assets.ready=Promise.all(pending).then(results=>results.every(Boolean));
   return assets;
 }
