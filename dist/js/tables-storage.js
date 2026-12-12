@@ -3,6 +3,7 @@
  * furniture designs are provisional, original meshes rather than exact brands.
  */
 import {createFurnishingKit} from './furnishing-kit.js';
+import {buildFormalDiningSet} from './formal-dining-set.js';
 
 export function buildTablesStorage(THREE,site,plan){
   const kit=createFurnishingKit(THREE,plan,'Tables and storage');
@@ -150,14 +151,9 @@ export function buildTablesStorage(THREE,site,plan){
     return p;
   }
 
-  // The oval dining table stays to the west, as drawn, with circulation on its
-  // east side between the open living room and the kitchen doorway.
-  table({id:'dining-table',name:'Oval dining table',roomId:'dining',x:-6.25,z:-4.25,width:1.05,depth:2.15,height:.755,notes:'Oval table along the west side follows the drawing; six chairs and wood finish are provisional.'},{oval:true});
-  for(const [id,x,z,yaw] of [
-    ['west-north',-7.05,-4.77,Math.PI/2],['west-south',-7.05,-3.73,Math.PI/2],
-    ['east-north',-5.45,-4.77,-Math.PI/2],['east-south',-5.45,-3.73,-Math.PI/2],
-    ['north',-6.25,-5.62,0],['south',-6.25,-2.88,Math.PI]
-  ])chair({id:`dining-chair-${id}`,name:'Dining chair',roomId:'dining',x,z,yaw});
+  // Photograph-informed formal 1981/1987 dining suite. Preserve original
+  // centers, facing directions and furniture IDs for navigation/collision.
+  buildFormalDiningSet(THREE,kit);
   cabinet({id:'living-buffet',name:'Front-wall buffet',roomId:'living',x:-1.80,z:-2.14,width:1.85,depth:.44,height:.76,yaw:Math.PI,notes:'Buffet follows the front-wall position in the drawing.'});
   table({id:'living-coffee-table',name:'Living-room coffee table',roomId:'living',x:-1.50,z:-4.30,width:1.30,depth:.72,height:.44},{lowerShelf:true});
 
