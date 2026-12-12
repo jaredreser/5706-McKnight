@@ -17,19 +17,21 @@ import {buildVehicles} from '../dist/js/vehicles.js';
 import {buildFurnishings} from '../dist/js/furnishings.js';
 import {buildBackyardMemories} from '../dist/js/backyard-memories.js';
 import {buildPhotoProps} from '../dist/js/photo-props.js';
-import {airplaneArtwork,comicArtwork} from '../dist/js/bedroom-photo-assets.js';
+import {utilityPosterArtwork} from '../dist/js/kitchen-utility.js';
+import {airplaneArtwork,comicArtwork,bedroomFolkPainting} from '../dist/js/bedroom-photo-assets.js';
 import {tvRoomArtwork} from '../dist/js/tv-room-photo-assets.js';
 import {createTVPhotoSlideshow} from '../dist/js/tv-photo-slideshow.js';
 import {tvPhotoSlides} from '../dist/js/tv-photo-catalog.js';
 import {buildChildhoodWardrobe} from '../dist/js/childhood-wardrobe.js';
 import {createClosetToyAssets,toyPhotoCatalog,toySceneArtwork} from '../dist/js/closet-toy-assets.js';
 import {buildClosetToyShelf} from '../dist/js/closet-toy-shelf.js';
+import {daylightSky,buildDaylightSky} from '../dist/js/sky.js';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const arg=(flag,fallback)=>{const i=process.argv.indexOf(flag);return i<0?fallback:process.argv[i+1];};
 const output=path.resolve(arg('--output','/tmp/mcknight-preview/scene.json'));
-const year=Number(arg('--year','1986'));
-if(![1982,1986].includes(year))throw new Error('Preview --year must be 1982 or 1986.');
+const year=Number(arg('--year','1987'));
+if(![1981,1987].includes(year))throw new Error('Preview --year must be 1981 or 1987.');
 const interiorView=process.argv.includes('--interior');
 const vehiclesOnly=process.argv.includes('--vehicles-only');
 const garageView=process.argv.includes('--garage');
@@ -38,6 +40,7 @@ if(!['open','closed'].includes(garageDoorState))throw new Error('Preview --garag
 const roomPhotoView=process.argv.includes('--room-photos');
 const tvRoomView=process.argv.includes('--tv-room');
 const propertyDetails=process.argv.includes('--property-details');
+const frontEntryView=process.argv.includes('--front-entry');
 const tvPhotoIndex=Number(arg('--tv-photo-index','0'));
 const wardrobeOnly=process.argv.includes('--wardrobe-only');
 const closetToysOnly=process.argv.includes('--closet-toys-only');
@@ -61,10 +64,17 @@ const artworkCanvas=canvas.createCanvas(artworkImage.width,artworkImage.height);
 artworkCanvas.getContext('2d').drawImage(artworkImage,0,0);
 const airplaneTexture=new THREE.CanvasTexture(artworkCanvas);airplaneTexture.colorSpace=THREE.SRGBColorSpace;airplaneTexture.name='Photographed airplane needlepoint';
 const photoAssets={airplaneTexture,airplaneAspect:airplaneArtwork.width/airplaneArtwork.height};
-for(const art of Object.values(comicArtwork)){
+{
+  const image=await canvas.loadImage(fileURLToPath(bedroomFolkPainting.url));
+  if(image.width!==bedroomFolkPainting.width||image.height!==bedroomFolkPainting.height)throw new Error('Bedroom painting texture dimensions changed.');
+  const target=canvas.createCanvas(image.width,image.height);target.getContext('2d').drawImage(image,0,0);
+  const texture=new THREE.CanvasTexture(target);texture.colorSpace=THREE.SRGBColorSpace;texture.name=bedroomFolkPainting.name;
+  photoAssets[bedroomFolkPainting.textureKey]=texture;photoAssets.folkPaintingAspect=image.width/image.height;
+}
+for(const art of [...Object.values(comicArtwork), utilityPosterArtwork]){
   const image=await canvas.loadImage(fileURLToPath(art.url));
   const target=canvas.createCanvas(image.width,image.height);target.getContext('2d').drawImage(image,0,0);
-  const texture=new THREE.CanvasTexture(target);texture.colorSpace=THREE.SRGBColorSpace;texture.name=`Printed cover: ${art.title}`;
+  const texture=new THREE.CanvasTexture(target);texture.colorSpace=THREE.SRGBColorSpace;texture.name=art.name ?? `Printed cover: ${art.title}`;
   photoAssets[art.textureKey]=texture;
 }
 for(const art of Object.values(tvRoomArtwork)){
@@ -117,6 +127,10 @@ if(closetToysOnly){
   // The Volvo's driveway is 171 mm above the street in the real scene.
   const plinth=new THREE.Mesh(new THREE.BoxGeometry(6,.171,8),new THREE.MeshStandardMaterial({color:0xb9b7aa,roughness:.88}));
   plinth.name='Driveway-height vehicle review floor';plinth.position.set(-10.065,.171/2,-6.25);plinth.receiveShadow=true;group.add(plinth);
+}else if(frontEntryView){
+  // Close doorway reviews keep the real porch, shell and interior wall faces.
+  // Omit unrelated furnishings and landscaping from this offline export only.
+  group.add(house.group,interior.group);
 }else if(tvRoomView||roomPhotoView){
   // Actual house, room shell and furnishings; unrelated street and garden
   // objects are omitted from the interior review export to reduce render work.
@@ -126,19 +140,22 @@ if(closetToysOnly){
   // distant generic neighbors are omitted to reduce offline render memory.
   group.add(house.group,grounds.group,interior.group,vehicles.group,furnishings.group,backyard.group,photoProps.group);
 }else group.add(house.group,grounds.group,neighborhood.group,interior.group,vehicles.group,furnishings.group,backyard.group,photoProps.group);
+if(!roomPhotoView&&!tvRoomView&&!interiorView&&!vehiclesOnly&&!wardrobeOnly&&!closetToysOnly&&!frontEntryView)group.add(buildDaylightSky(THREE));
 const propertyColor=vehiclesOnly||wardrobeOnly||closetToysOnly?null:applyPropertyColor(THREE,group,site.lot,{keepColorObjects:[house.group,interior.group,furnishings.group]});
 group.updateMatrixWorld(true);
 const payload={
   format:'three-mesh-preview-v1',
-  description:'Actual scene geometry, transforms, UVs, instance colors and textures, including isolated original-pixel artwork and printed comic covers. Three Y-up converted to Blender Z-up at import.',
-  sceneMode:closetToysOnly?'closet-toy-display-details':wardrobeOnly?'wardrobe-details':tvRoomView?'tv-room-photo-review':roomPhotoView?'room-photo-review':vehiclesOnly?'vehicle-details':garageView?'garage-cutaway':interiorView?'interior-cutaway':propertyDetails?'property-details':'exterior',includeLabels,
-  year,garageDoors:house.garage?.controls.getState()||null,propertyColor:propertyColor?.getState()||null,neighborhood:neighborhood.metadata,
+  description:'Actual scene geometry, transforms, UVs, instance colors and textures, including isolated original-pixel artwork, the reference-guided 1987 painting recreation and printed comic covers. Three Y-up converted to Blender Z-up at import.',
+  sceneMode:closetToysOnly?'closet-toy-display-details':wardrobeOnly?'wardrobe-details':frontEntryView?'front-entry-details':tvRoomView?'tv-room-photo-review':roomPhotoView?'room-photo-review':vehiclesOnly?'vehicle-details':garageView?'garage-cutaway':interiorView?'interior-cutaway':propertyDetails?'property-details':'exterior',includeLabels,
+  year,sky:daylightSky,garageDoors:house.garage?.controls.getState()||null,propertyColor:propertyColor?.getState()||null,neighborhood:neighborhood.metadata,
   calibration,site,floorPlan,furnishings:furnishings.items,backyard:backyard.items,photoProps:photoProps.items,televisionSlideshow:tvSlideshow.getState(),garage:house.garage?.items||[],materials:[],meshes:[],lines:[],sourceHashes:{},
 };
 for(const name of (await fs.readdir(path.join(root,'dist/js'))).filter(name=>name.endsWith('.js')).sort()) {
   const data=await fs.readFile(path.join(root,'dist/js',name));payload.sourceHashes[name]=createHash('sha256').update(data).digest('hex');
 }
 payload.assetHashes={'assets/bedroom/airplane-needlepoint.webp':createHash('sha256').update(await fs.readFile(fileURLToPath(airplaneArtwork.url))).digest('hex')};
+payload.assetHashes['assets/utility/big-city-four.webp']=createHash('sha256').update(await fs.readFile(fileURLToPath(utilityPosterArtwork.url))).digest('hex');
+payload.assetHashes['assets/bedroom/'+bedroomFolkPainting.filename]=createHash('sha256').update(await fs.readFile(fileURLToPath(bedroomFolkPainting.url))).digest('hex');
 for(const [id,art] of Object.entries(comicArtwork))payload.assetHashes[`assets/comics/${path.basename(fileURLToPath(art.url))}`]=createHash('sha256').update(await fs.readFile(fileURLToPath(art.url))).digest('hex');
 for(const art of Object.values(tvRoomArtwork))payload.assetHashes[`assets/tv-room/${art.filename}`]=createHash('sha256').update(await fs.readFile(fileURLToPath(art.url))).digest('hex');
 for(const slide of tvPhotoSlides)payload.assetHashes[`assets/tv-slideshow/${slide.filename}`]=createHash('sha256').update(await fs.readFile(fileURLToPath(slide.url))).digest('hex');

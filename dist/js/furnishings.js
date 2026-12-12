@@ -7,6 +7,8 @@ import {buildBedroomRacingSet} from './bedroom-racing-set.js';
 import {buildChildhoodCrib} from './childhood-crib.js';
 import {buildChildhoodChangingTable} from './childhood-changing-table.js';
 import {buildBabyPhotoProps} from './baby-photo-props.js';
+import {buildBabyPlayroomToys} from './baby-playroom-toys.js';
+import {buildFamilyRoomCrib} from './family-room-crib.js';
 import {buildChildhoodKeepsakes} from './childhood-keepsakes.js';
 import {buildChildhoodWardrobe} from './childhood-wardrobe.js';
 import {buildClosetToyShelf} from './closet-toy-shelf.js';
@@ -22,38 +24,38 @@ export const furnishingRoomSummaries={
   'hall-bath':'White tiled tub and shower with the photographed ceramic soap holder, orange bath cup and turquoise pouring cup, toilet, and sink vanity.',
   ensuite:'Shower, toilet, and sink vanity.',
   kitchen:'Navy tiled counters, appliances, the rounded ceramic cookie jar, two wooden counter stools, brown pottery, breakfast and children’s tables, and Goldfish crackers, animal crackers and Nilla Wafers in period packaging.',
-  utility:'Washer, dryer, water heater, and sewing table.',
+  utility:'Washer and dryer beneath the Big City Four poster, water heater, and sewing table.',
   dining:'Rectangular polished mahogany dining table and six carved splat-back chairs with dark upholstered seats, with the photographed taupe patterned curtains and cream sheers at the street-facing window.',
   living:'Coffee table, front-wall buffet, corner armchair, and the photographed taupe patterned curtains and cream sheers at the street-facing window.',
   family:'Blue ribbed sofa, two striped wooden armchairs, green chair with a pink, rust, cream and olive zigzag blanket, six-sided lamp table, cream corded telephone and small reading lamp, cream and brown rug, oak book cabinet, snack table, childhood drawings, and the TV’s five-second family-photo slideshow.',
-  child:'Yellow bed, ribboned bolster, headboard keepsakes and textile, soldier lamps, stuffed animals, playable racing set and The Time Machine facing the room door on a low wooden table supported by four red/yellow/blue bin stacks, curled rocking chair, red curtains and airplane needlepoint.',
+  child:'Yellow bed, ribboned bolster, village painting, headboard boats and keepsakes, soldier lamps, stuffed animals, playable racing set and The Time Machine facing the room door on a low wooden table supported by four red/yellow/blue bin stacks, curled rocking chair, red curtains and airplane needlepoint.',
   'child-closet':'Mirrored RESER shirt, striped bicycle polo and taekwondo uniform with yin-yang patches, comics topped by Off on a Comet, and all 17 remembered toys together in one photographic scene on a white-backed shelf.',
   master:'Bed with pillows, cover, and wooden headboard.',
   office:'L-shaped desk with CRT computer, keyboard, printer, answering machine, chair, and shelves.',
 };
 
 export const furnishingEraRoomSummaries={
-  1982:{
+  1981:{
     child:'Cream and wood crib, white woven bassinet, dark changing dresser on the west wall with a pale pad and pink-lidded powder tub, hanging rainbow mobile, blue soldier lamp on a pale side cabinet, yellow drummer lamp on the drawer chest, rocking chair, low wooden table on colored bins, red curtains and airplane needlepoint.',
-    family:`${furnishingRoomSummaries.family} A cream wheeled baby walker with a red seat is parked beside the television in 1982.`,
+    family:'Blue ribbed sofa, two striped wooden armchairs, six-sided wood table with the large brass urn lamp, natural wooden crib with blue bedding and a star/cloud mobile, cream and brown rug, oak book cabinet, snack table, cream wheeled baby walker, polished wooden rocking horse, colorful donut rings on a red stacking cone, and the TV’s five-second family-photo slideshow.',
     'child-closet':'Closet rail, drawer storage, low wooden shelf, and an empty upper display shelf with a white backing.',
   },
-  1986:{child:furnishingRoomSummaries.child,'child-closet':furnishingRoomSummaries['child-closet']},
+  1987:{child:furnishingRoomSummaries.child,'child-closet':furnishingRoomSummaries['child-closet']},
 };
 
 export function buildFurnishings(THREE,site,plan,assets={}){
   const bedroom=buildChildhoodBedroom(THREE,site,plan,{airplaneAspect:airplaneArtwork.width/airplaneArtwork.height,...assets});
   const nursery=buildChildhoodChangingTable(THREE,site,plan);
   const babyProps=buildBabyPhotoProps(THREE,site,plan);
-  const parts=[buildBathrooms(THREE,site,plan),buildKitchenUtility(THREE,site,plan),buildTablesStorage(THREE,site,plan),buildRememberedInterior(THREE,site,plan,{...assets,childTableHeight:bedroom.anchors.table.topY}),bedroom,buildBedroomRacingSet(THREE,site,plan,bedroom.anchors),buildChildhoodCrib(THREE,site,plan,bedroom.anchors),nursery,babyProps,buildChildhoodKeepsakes(THREE,site,plan,{...bedroom.anchors,nursery:nursery.anchors}),buildChildhoodWardrobe(THREE,site,plan),buildClosetToyShelf(THREE,site,plan,assets),buildTVRoomFurniture(THREE,site,plan,assets),buildTVRoomCorner(THREE,site,plan,{layout:tvRoomLayout.corner}),buildTVRoomShell(THREE,site,plan,assets),buildFrontRoomCurtains(THREE,site,plan)];
+  const parts=[buildBathrooms(THREE,site,plan),buildKitchenUtility(THREE,site,plan,assets),buildTablesStorage(THREE,site,plan),buildRememberedInterior(THREE,site,plan,{...assets,childTableHeight:bedroom.anchors.table.topY}),bedroom,buildBedroomRacingSet(THREE,site,plan,bedroom.anchors),buildChildhoodCrib(THREE,site,plan,bedroom.anchors),nursery,babyProps,buildBabyPlayroomToys(THREE,site,plan),buildFamilyRoomCrib(THREE,site,plan),buildChildhoodKeepsakes(THREE,site,plan,{...bedroom.anchors,nursery:nursery.anchors}),buildChildhoodWardrobe(THREE,site,plan),buildClosetToyShelf(THREE,site,plan,assets),buildTVRoomFurniture(THREE,site,plan,assets),buildTVRoomCorner(THREE,site,plan,{layout:tvRoomLayout.corner}),buildTVRoomShell(THREE,site,plan,assets),buildFrontRoomCurtains(THREE,site,plan)];
   const group=new THREE.Group();group.name='Remembered interior furnishings';
   group.add(...parts.map(part=>part.group));
   const items=parts.flatMap(part=>part.items),colliders=parts.flatMap(part=>part.colliders);
   const seen=new Set();for(const item of items){if(seen.has(item.id))throw new Error(`Duplicate furnishing ${item.id}`);seen.add(item.id);}
-  let currentYear=1986,visible=true,cutaway=false;
+  let currentYear=1987,visible=true,cutaway=false;
   function applyCutaway(){for(const part of parts)part.setCutaway?.(cutaway);}
   function setEra(year){
-    if(![1982,1986].includes(year))throw new Error('Choose the 1982 or 1986 furnishing era.');
+    if(![1981,1987].includes(year))throw new Error('Choose the 1981 or 1987 furnishing era.');
     for(const part of parts)part.setEra?.(year);
     currentYear=year;group.userData.currentYear=year;applyCutaway();return currentYear;
   }

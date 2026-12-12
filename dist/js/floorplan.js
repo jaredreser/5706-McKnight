@@ -10,26 +10,36 @@ const L=h.main.x0+h.wallInset+t,R=h.main.x1-h.wallInset-t;
 const F=h.main.z1-h.porchDepth-t,B=h.main.z0+h.wallInset+t;
 const W=h.westWing.x1-h.wallInset-t,WB=h.westWing.z0+h.wallInset+t;
 const E=h.eastWing.x0+h.wallInset+t,EB=h.eastWing.z0+h.wallInset+t;
+const sharedWallX=-4.05,previousSharedWallX=-3.4;
+// Jared's room-proportion correction moves only the kitchen/family divider.
+// Wall-attached furnishings use this same offset without changing their scale.
+export const kitchenFamilyLayout=Object.freeze({
+  wallX:sharedWallX,previousWallX:previousSharedWallX,shiftX:sharedWallX-previousSharedWallX,
+  northZ:B,southZ:-6.75,eastX:.49,centerX:(sharedWallX+.49)/2,
+  northReturnZ:B-p/2,northReturnEndX:W,
+  kidsTableShiftX:-.25,
+});
 const rect=(x0,z0,x1,z1)=>[[x0,z0],[x1,z0],[x1,z1],[x0,z1]];
 const room=(id,name,polygon,label,kind,labelWidth,dimensionLabel='')=>({id,name,polygon,label,kind,labelWidth,dimensionLabel});
 const horizontal=(id,z,x0,x1,openings=[])=>({id,a:[x0,z],b:[x1,z],openings:openings.map(([id,x,width,kind='door'])=>({id,center:x-x0,width,height:2.04,kind}))});
 const vertical=(id,x,z0,z1,openings=[])=>({id,a:[x,z0],b:[x,z1],openings:openings.map(([id,z,width,kind='door'])=>({id,center:z-z0,width,height:2.04,kind}))});
 
 export const floorPlan={
-  version:6,
+  version:8,
   source:'Jared’s hand-drawn plan, IMG_3787.jpeg and IMG_9940.jpeg',
   status:'First interpretation: room connections follow the sketch; dimensions remain provisional.',
   floorY:h.wallY+.035,
   wallTop:h.eaveY-.16,
   wallThickness:p,
   exteriorThickness:t,
+  kitchenFamilyLayout,
   footprint:[[L,F],[R,F],[R,EB],[E,EB],[E,B],[W,B],[W,WB],[L,WB]],
   rooms:[
     room('dining','Dining',rect(L,-6.75,-3.4,F),[-5.63,-4.05],'living',2.7,'Open to living'),
     room('living','Living',rect(-3.4,-6.75,.49,F),[-1.48,-4.05],'living',2.7),
-    room('kitchen','Kitchen',[[L,-12.55],[W,-12.55],[W,B],[-3.4,B],[-3.4,-6.75],[L,-6.75]],[-5.60,-9.3],'service',2.7),
+    room('kitchen','Kitchen',[[L,-12.55],[W,-12.55],[W,B],[sharedWallX,B],[sharedWallX,-6.75],[L,-6.75]],[(L+sharedWallX)/2,-9.3],'service',2.7),
     room('utility','Utility',rect(L,WB,W,-12.55),[-5.60,-13.40],'service',2.7),
-    room('family','Family room',rect(-3.4,B,.49,-6.75),[-1.50,-9.3],'living',3),
+    room('family','Family room',rect(sharedWallX,B,.49,-6.75),[kitchenFamilyLayout.centerX,-9.3],'living',3),
     room('entry','Entrance hall',rect(.49,-7.10,2.35,F),[1.42,-3.6],'hall',1.65),
     room('hall','Private hall',[
       [.49,-7.10],[2.35,-7.10],[2.35,-4.85],[3.55,-4.85],[3.55,-8.85],
@@ -48,10 +58,15 @@ export const floorPlan={
   ],
   walls:[
     horizontal('utility-kitchen',-12.55,L,W,[['utility-entry',-4.12,.90]]),
-    vertical('kitchen-family',-3.4,B,-6.75,[['kitchen-family-opening',-10.25,1.75,'opening']]),
-    horizontal('kitchen-dining',-6.75,L,-3.4,[['kitchen-dining-entry',-4.31,1.10]]),
+    // Keep the north jamb, but extend the opening 0.50 m toward the cookie
+    // counter so its navy tiles and jar are visible from the TV-room center.
+    vertical('kitchen-family',sharedWallX,kitchenFamilyLayout.northReturnZ,-6.75,[['kitchen-family-opening',-10.00,2.25,'opening']]),
+    // The enlarged room reaches under the fixed west wing. Close its short
+    // north edge with a real wall whose south face meets the courtyard face B.
+    horizontal('family-kitchen-north-return',kitchenFamilyLayout.northReturnZ,sharedWallX,W),
+    horizontal('kitchen-dining',-6.75,L,sharedWallX,[['kitchen-dining-entry',-4.31+kitchenFamilyLayout.shiftX,1.10]]),
     vertical('dining-return',-3.4,-6.75,-6.30),
-    horizontal('family-living',-6.75,-3.4,.49),
+    horizontal('family-living',-6.75,sharedWallX,.49),
     vertical('living-entry-hall',.49,-6.75,F,[['living-entry',-3.55,1.50,'opening']]),
     // Jared confirmed that the space north of the bookcase, beside the TV and
     // linen closet, is a solid wall. Continue to the courtyard's inner face;
@@ -95,6 +110,8 @@ export const floorPlan={
     'Jared confirmed a large family-room window facing the courtyard, with no outside door there.',
     'Jared identified the left glass-paneled door in IMG_0032 as the kitchen door and the right screened door as the utility door. The kitchen now opens through the west courtyard return and the utility through the projecting wing north wall. The former inferred west driveway opening is closed. Exact positions and dimensions remain estimates.',
     'The first furnishings follow IMG_9940.jpeg. Exact fixture sizes, bathroom arrangements, and finishes are provisional.',
+    'Jared remembers seeing the blue kitchen counter and cookie jar from the middle of the TV room. The 2.25 m kitchen-family opening retains its north and south jamb positions along the wall while the wall and its cookie counter move west together.',
+    'Jared identifies the kitchen as too large and the family room as too small. Moving their shared wall 0.65 m west transfers about 2.96 square metres to the family room without changing the calibrated exterior or other rooms. The east kitchen appliance bank and west family seating follow that wall. A short north return closes the corner under the west wing, and the 1.10 m dining doorway shifts west by the same amount.',
   ],
 };
 

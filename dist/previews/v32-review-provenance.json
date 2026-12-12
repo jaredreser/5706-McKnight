@@ -1,0 +1,271 @@
+{
+  "format": "mcknight-v32-review",
+  "note": "Five actual-model offline renders. Scene geometry, materials, transforms and source assets match the published source. Lighting is an offline approximation. The cushion close-up isolates unchanged patio meshes and omits unrelated surroundings.",
+  "sourceHashes": {
+    "app.js": "33a111654dfcfee35ab536655e5a600ad166f7253d9faee3d290be5b4375719b",
+    "army-jeep.js": "c7c9c680765b1750f78211dffd406b63d5623a9af281e1808207a9e3cec0eace",
+    "baby-photo-props.js": "09dd5812b639f178a5ec3d97c504bf50fd892f519452fd0fc064c6035c8716d1",
+    "baby-playroom-toys.js": "4e3e672ea3493ae4e09491c3ec8cd05b95f94257f99d89695e1ef6a2a3825568",
+    "backyard-memories.js": "1e110f28fef179171055471516a1f73e7b130669d35b36cb156ea68e86137254",
+    "bathroom-fixtures.js": "a8039eb6f9cc80ae190e824051aa9abfece2eccdb326e05a56bc7742ccf8f3f6",
+    "bedroom-folk-textile.js": "48aebf6e490c1bd11395c26f386291ebf5660bfea3d73c0c41ca6f577d773e44",
+    "bedroom-photo-assets.js": "5b4d9779560c967c8aa8cb69f8788819baf5be13b032d5de6ed69c6def9c0c28",
+    "bedroom-racing-set.js": "7790dec2b275c02d2667d7489850a89d84328a37f8fea75b16b7595a6433857a",
+    "childhood-bedroom.js": "84f66dc0f6c4daed8e5863ad3350ebbc89cb9d93b08782ab5ec719844cfeee24",
+    "childhood-changing-table.js": "4f44c5e9fd0f030c73519be6adbe359fd3fbaad7ff8df449e51b20d06802c947",
+    "childhood-crib.js": "a80a482948cea7f09b24c3d91572fe8e117a1ace0f433c672015e84f1603ee31",
+    "childhood-keepsakes.js": "e9e69160c4307ad25c7a05eba431f512dddd66f094b87bb12fb56ce57446f94b",
+    "childhood-wardrobe.js": "0ac9e2a0bc6afcb6f9ad10667b14bd957dfa52e7f57cdd18c809364ab242d141",
+    "closet-toy-assets.js": "4973dce9ea36d4300b34278c46fba9a1afb2918c2f4de3abf3b444d589068427",
+    "closet-toy-catalog.js": "b9caaa16effde27e55771f84d5e264c1a18c2c14ff898902a72a2a05361f4409",
+    "closet-toy-shelf.js": "0629bbeb665c06dbfb51e2b50fae60e227108979eb45eb323e50e8ce568df622",
+    "compass.js": "5a10b3bed28c33ee8ece4c4fd93bd64bd2d99212b7553fd800b87adcac19e045",
+    "curb-address.js": "db047d630dba9fc6f2e56b6b31a9a1b54192e81dd37bd1d48ea0cb13aa3dd21d",
+    "driving.js": "1983ff0e967354d1d5bbb3ee4917586a9ff5f61c7bf564f069d0425aacf840dd",
+    "east-fence.js": "a9758d5b1f73ccc297b7778926ba8520502e709429e8ac2acff1cebf952b734a",
+    "era-controls.js": "27542574903f1e0c481a18d031ad8de11c2db744dc2d440a06e8f9f2add87db1",
+    "floorplan.js": "98a70b17aba5dc25dc4af2466c9000f723736eb36b16603e958bd3befd828f73",
+    "front-entry.js": "ea07d7a6d7940a18ea52577c664a00f1436318171f873ca91c12433e4da79d79",
+    "front-room-curtains.js": "4a0a8e940e959bb9eb0f715a1f523225f21dbbd0f61e2516c4c6b3f323c091e9",
+    "furnishing-kit.js": "cf8b77101aa94f081b1a7b9515d7ab48c779f1f8287e13ba6deea58c82c1153b",
+    "furnishings.js": "acd70cb2b89c101387654dde51b51f3352922bbe21c1af54718c4ec0849b8d82",
+    "game-input.js": "789a3742aa963ff6e47c607b5adaca8aba1bba1dffec3d4822e73c0807958085",
+    "garage-contents.js": "8041933a9014a04ba302449152d7d426747abcd734a8ab9ae25708e98d82e3eb",
+    "garage-doors.js": "d463dd415c7ca3b286b3bce1e760ffc62cf3a6d7b399179baeb766bf76f24f6e",
+    "grounds.js": "45af45fb8560cd320a47fb906becb6602a474b7d08368d52186804a301a5c277",
+    "house.js": "ab1f819e741a36653bab80cc80d24b1b4874cd82a275d55a73e5004a85eb2263",
+    "interior.js": "29ab6465fbabb90b31c8cad219ee407fe3c864b6ea870bf201d5f8a2d325b225",
+    "kitchen-snacks.js": "53b4d2e37cf811dcb555df8b2562b6ab34554f8db3fb5a053623029451e1c39b",
+    "kitchen-utility.js": "adb4a66f165d301a00f82c71475a6f41f55b1f7434f37476eae403e12ec93c77",
+    "materials.js": "b87ce1481aa82bbbc77194fcd4437163ee4091afd7d194142b09881ba74ff8a1",
+    "mothers-bicycle.js": "5e71fe3af906b5ba262f838087e6e9b749e243dcd03412ef3a2f686d4aee1e6d",
+    "mustang-emblem.js": "5af472c72f08af6fa54af696e864fd389a4eb7cec8d585a3f8a9f41a114e7189",
+    "mustang-ii.js": "6ff9410d51194bd7465b8a982410b1611b0112b40b0617d0fb40f0820c7c38d1",
+    "neighborhood.js": "5814a1d9d480357d0fdfa27f5cd91a7a95ad4c07d0093300a3fe3fc604260c83",
+    "patio-photo-set.js": "950283508c72e3ea45b33d7f6b875ac1304520946e685aa2d106b8e202ad6dd3",
+    "period-cars.js": "af9666fadae49d58e1128425fc35c3d430a0ee54d604858313a9bdde59fe9d8c",
+    "photo-props.js": "4944e2d0df93069e9fcd69b48d6c7bc64a9c58c8f2d3c8003ef5d50b838a40c4",
+    "property-color.js": "b838b09906e7011c2159d598d9ed5acad4dbaf75dd8e0b8e5047d3556420079f",
+    "radio-flyer-mark.js": "091e285e8dcb04ed40df296dcd2c7eeedd7b8193bae3a95ad1fdbc7eed7c5430",
+    "remembered-interior.js": "bb76a0120c850978798158fcdbab45044dec04777e9582001024a9b8a6296851",
+    "site.js": "5da7dc6adeba6669995dc9ca39e3e8a4a03c0fe4cc6c4357496fa0c0ce7f11f8",
+    "tables-storage.js": "f5aa837606be1b96970473623f6ba9159260b5db958983a30041e86f96882ac7",
+    "tv-photo-catalog.js": "e76fe8a2b4d96ecb290a991dd0f86758df5829f5b1d45a616b1f1fdb611b2fad",
+    "tv-photo-slideshow.js": "dfa3f936bc5a0139cc3b79386e05675c7d2b81f164cccef58725e4e04cd272e0",
+    "tv-room-corner.js": "7fc233eeebf854e307513b70ee95a672f99aca38177cfe5c0aba9ec24d1e2737",
+    "tv-room-furniture.js": "3a3134fdbbc137ffbc55d3a029345734c4213803428cd6242804ca683dc29ce1",
+    "tv-room-layout.js": "47e841244b07d865fadd2508d3314a08c234728c14bec30c29a07ef289211bfe",
+    "tv-room-photo-assets.js": "24186871330c05995f4288c5d82293f438dbba569535c74a55101df4e692d0b3",
+    "tv-room-shell.js": "fedc06679340c23aa40bd96e2e6127cb0825d33965ca384cfb9b02269dac7257",
+    "vehicle-kit.js": "d633f95a63425ffdf8df3d5a3b9f81e64cd5cff688ce48d1f45c2e1989528471",
+    "vehicles.js": "7a2853d1210a578766d9634ea7d154b4f33030c74f04a8e12d1710e0eb0640e8",
+    "volvo-240.js": "6bf18b2ae7b0b4eb7abe2f7614bffe3e5f151bbe861d755573b80317c3288e7f",
+    "walk-view.js": "6cfac93eea50f4efdc9646f9c4f05083c93958c2bc6e26574aecd022a4082f1e",
+    "yard-toys.js": "db23dfd82b387cd15c476670309fff8811893e5bd25b1af038909991dc66c49c"
+  },
+  "assetHashes": {
+    "assets/bedroom/airplane-needlepoint.webp": "51eabc18e6caadba72d0285f53b38ff761b45f5600ab61fd11134b10d218adf3",
+    "assets/bedroom/folk-painting-1987.webp": "05e999205da6cdaa5b1158392751a8011423fd91cea5b7c598554f8beab56845",
+    "assets/comics/the-time-machine.webp": "f59ebfcfec886f30556386542e6390ae531cabde90e718306942d904d2d6d6bb",
+    "assets/comics/off-on-a-comet.webp": "0ab8aff8bb81781ffb0b9208a4c8bf3c663c051dbb6aac3421ccc9600f265d7e",
+    "assets/tv-room/drawing-portrait.webp": "3c7ed255c208d0a3a23eca94f7960f78c6a04fa958da3c77f934d5a716916233",
+    "assets/tv-room/drawing-landscape.webp": "e953e4ebe309cb3c34902852624cafa2d11405ac316e45a7901dd7e51249df52",
+    "assets/tv-room/drawing-abstract.webp": "457e20e5b2202a13e692bd4da366c114c3e3a4b8869fb6f7dbe12c9b7a7e51ac",
+    "assets/tv-room/fish-pillow.webp": "d51924e9d52c6cd1e1a3d223f0ef0150c73313b8e64618100002671486329a7a",
+    "assets/tv-slideshow/01-aerial-block.webp": "0631f7946d0e618d9be3d7abdb2c54a9fa5db8faa1f4acf889f2028d3970a8b7",
+    "assets/tv-slideshow/02-aerial-lot.webp": "2c1ba0855ea1cfb83b2dc9a50d1eab6454901c417438963debf2e65f9dd351d4",
+    "assets/tv-slideshow/03-front-walk.webp": "df27296d02747007cb9ef642d0b017a2a5bfd1e1f3d73ab08381217cef92c891",
+    "assets/tv-slideshow/04-front-house.webp": "f557fa61b73d51afd6a8adc5ab1de83cf3a05a9ee9ea83ac263c13b1771ba4b9",
+    "assets/tv-slideshow/05-front-yard.webp": "0fa735db054a4a90a7ff4a91804c833952606394d5c53cbedb20af29f9b6d796",
+    "assets/tv-slideshow/06-house-side.webp": "98e1095d60c966b7ebdccb1c64a06c29c232ea92021271eed7db991ffac5f89c",
+    "assets/tv-slideshow/07-driveway-garage.webp": "2d163b04998ccea94527e3ad789594cec4642b3e51e59cef1cfb4ff3593d9162",
+    "assets/tv-slideshow/08-street-east.webp": "bbcdec410199c4977221e5b2100b9c09936b06dd27b666cf59b64dbe79595d28",
+    "assets/tv-slideshow/09-street-west.webp": "64f869397514f19b1376a7500a3776653634d4f797d7882dbe6c55fbf6cbccbb",
+    "assets/tv-slideshow/10-red-bicycle.webp": "2c966ded1534e9eb3e96bd01f29e0116169e20786c9519cee614811d76cee7f3",
+    "assets/tv-slideshow/11-layout-original.webp": "e123633cc7b9bf6810425717dad555f6b8ee6e7ef4a42490cf90058ea814152c",
+    "assets/tv-slideshow/12-layout-detail.webp": "df94392ce668655144ec596b6e6aa205b9ec76c330ad82b0125f333fd7f2678d",
+    "assets/tv-slideshow/13-backyard-gathering.webp": "76b0070f97e4c265721efcab9d7223198903a2addc4fb39a295fb7718bfc6204",
+    "assets/tv-slideshow/14-spring-horse.webp": "b43bd5a31ec2e4d3860cd66ea9a8bfda08da3676c874b4e35d4bcc865e444e81",
+    "assets/tv-slideshow/15-hammock-carriage.webp": "f28cd85128c12388fb30e6b9802ddbb368d7f866defc3a8fc72100293297cc0a",
+    "assets/tv-slideshow/16-hammock-family.webp": "fc3ebd5f9e5cc95c13503e7009a95246b0297723d47ddd69173b4e8fefbaf35f",
+    "assets/tv-slideshow/17-inflatable-pool.webp": "9aa61ce6c15681de6051de5064cba68ebdf8593bd108c75a86906726ce442324",
+    "assets/tv-slideshow/18-bedroom-wide.webp": "ae47ec640b50852e681138d1ee11e0af2bf3ba3ce5d6fc0851e06a1c22db1c9b",
+    "assets/tv-slideshow/19-bedroom-headboard.webp": "3fec13aad78e5217a8bbbacb5c08ff2fef8b1ec18ae4b944562858a3310f2a5a",
+    "assets/tv-slideshow/20-bedroom-stuffed-animals.webp": "e22c97afaa740acbde2206abe4a11460270c87439774af3f7aea097cede3c47a",
+    "assets/tv-slideshow/21-bedroom-lamp.webp": "dee7c4dd5d06077dfeea6e79651a3debd9b2d2b009ee85d881fb31bc27827bc8",
+    "assets/tv-slideshow/22-bedroom-airplanes.webp": "558fed6e1bf270ebc0f7f59dce9d1006518234559e641b1be26d4c383b4f3909",
+    "assets/tv-slideshow/23-bathroom-white-tiles.webp": "252a5f44000cfe558647b0c82d20fb3d12c70daf9fb14f43815bb2bf70d387ef",
+    "assets/tv-slideshow/24-tv-room-table.webp": "7af94c5bd4d6f1d2d51b306f2974585e3b0d24d7f45f2d7b8ef90688a2dcd51d",
+    "assets/tv-slideshow/25-tv-room-striped-chair.webp": "2e78f57b9b7e5c33534f19cb63d8b8d091e30de64034a95df8dec5f74889ba99",
+    "assets/tv-slideshow/26-tv-room-panda.webp": "218246ebbe5965004ddb50364db5e5faeb30e2b22de4d22b3f986f0366882287",
+    "assets/tv-slideshow/27-tv-room-fish-pillow.webp": "dc69a6404e3d0c5042b09ac3d0ae204d0974e8714d4ee89c5ea713c1c91aa33a",
+    "assets/tv-slideshow/28-tv-room-drawings.webp": "fb9b277f614ac2506bfa5cd32ea7def4c869f776c1cb9cc6cb57232802e73e62",
+    "assets/tv-slideshow/29-mothers-bicycle.webp": "78fbe9df3e7a2770585f34c3aa04765a0625596a43d81439cd1950cbbddd9276",
+    "assets/tv-slideshow/30-backyard-playset.webp": "ade4842d03e15b9cbc29f57f982ac63922f19d0cc65f3f6844b4962a07f30204",
+    "assets/tv-slideshow/31-childs-outdoor-table.webp": "ffc8ce0754ead8b0497c84611031388502ba2422d0e121fc2525b88d947438fc",
+    "assets/tv-slideshow/32-front-room-curtains.webp": "d7240e62bf821c0137294dbb9e39d1ea1f1c8c3bc7f9c16a8d63e14f61cc8748",
+    "assets/tv-slideshow/33-tv-room-cabinet-rug.webp": "f2563a92a501c15ad2c4937b904e79152a31d478815528eaeec59b850a0a64a7",
+    "assets/tv-slideshow/34-tandem-wooden-swing.webp": "b05ea92b22b83b15bb6be9234eee2459e49438b3f9a2a0979e5117c9a53be62b",
+    "assets/tv-slideshow/35-historical-front-house.webp": "8678445d7405d8ce666ffab182cfa1391ec6ccd2aa4c53d589542287472acf3d",
+    "assets/tv-slideshow/36-historical-front-street.webp": "4d8b969718f0f7e037021c1bc8cbe41f391f2a602f29513d307fb27985e071a4",
+    "assets/tv-slideshow/37-historical-rear-courtyard.webp": "3b78cab23b8f0b78b36e1cbc5958bdf7b761a1fb1818cc87da2f4cc8d055b4d9",
+    "assets/tv-slideshow/38-ceramic-cookie-jar.webp": "4427b76da92927c1b178b9748455e4d1bafdd947c4ec797fb85b7b9c5e5ca4c8",
+    "assets/tv-slideshow/39-colored-table-bins.webp": "bd1e55884d22d549f2b086a42c10cd4d23ae21c4726faef0561ab033425356dd",
+    "assets/tv-slideshow/40-childhood-toy-collection.webp": "cf152892c0acc4c934a3b4ca4c95c339f310d5e71cbd7bae9e3437242977ce76",
+    "assets/tv-slideshow/41-rancor-toy.webp": "ffa8260e766f35f1ba1d8a9054ed5e174221560eabfca0f5202ff4037bcf0f3a",
+    "assets/tv-slideshow/42-wicket-toy.webp": "2bf344b10bf861468bf36478fb6a74d99d397c91be0a9859e323adb51c9b9215",
+    "assets/tv-slideshow/43-tie-pilot-toy.webp": "f5eb033305ddc589df0ec9023cd4e3df7dca2c9fffb75b2b6fce296086fa353a",
+    "assets/tv-slideshow/44-tv-room-green-chair-family.webp": "2bd82e20b7a9ee3646770eb9c8f401c310aedc2ccecda2ebe7029b29d5114173",
+    "assets/tv-slideshow/45-tv-room-chair-telephone.webp": "afc7e2bf5721240deb4f056bdd6aeaf43ea13bc355e5f7693fd9ff2fde2c70ec",
+    "assets/tv-slideshow/46-baby-wicker-bassinet.webp": "2e1b5a97d620d05e09bd83b225ee407dbe3511c7c2828942117530f1da363558",
+    "assets/tv-slideshow/47-baby-changing-table-mobile.webp": "a80f030169d527c8d88711b8282ce947f3239fce4667e5c0076c6da8365a3a83",
+    "assets/tv-slideshow/48-baby-super-coupe-walker.webp": "0d25217d6bbf77596de87189a44cbf30979f213de5ba067e37521e69dc4d23dc",
+    "assets/tv-slideshow/49-front-house-curb-garage.webp": "bebaebea31ca14a82c0c25d0a6e5fe51f9ae1d3800ef0ca6344214a67d1ef500",
+    "assets/tv-slideshow/50-family-front-door.webp": "b74f3e3c56b01300cff59dad89dc2806634840480d4220c68a2bd8c3a193a05c",
+    "assets/tv-slideshow/51-bedroom-headboard-1987.webp": "f208e110171ed613833940b0d4663ce3f4e9c208e0549f46a8656c4d0b720f82",
+    "assets/tv-slideshow/52-wooden-rocking-horse.webp": "4ee4d9308c157eb7182c7b6e87811b6b25edd99a623c6eefde094afa26efede0",
+    "assets/tv-slideshow/53-red-plastic-bat.webp": "070963477061027c695c1aefc52499ab390d7a55ab6398f8ad3b9675d30533ca",
+    "assets/tv-slideshow/54-radio-flyer-wagon.webp": "369cbb326abbcffa6e47985c129588200c7a830a20bfbb961871eb0dff26d032",
+    "assets/tv-slideshow/55-patio-table-umbrella.webp": "3d733e0b768b267c696b3c7878b3e369346553a117493305c62733c8a863e30e",
+    "assets/tv-slideshow/56-stacking-rings.webp": "ad73bb990337314c9e7e034680472cb103acfb653b2e15eb9dce5652721e1be0",
+    "assets/closet-toys/rancor.jpeg": "b66e726a7e120803c242d720e22bcc83109508dd876ec0e1ea92d761b72dbc2c",
+    "assets/closet-toys/wicket.jpeg": "10e8de39532b019170ad296fb8ebaf1e073170fd702813fdbbc94808b7173572",
+    "assets/closet-toys/tie-pilot.png": "4cf4e453ea5a6b553f21e206b3b94df015a1c72b86d0876eafcaa18a7dd06bf2",
+    "assets/closet-toys/collection-shelf.jpeg": "bd5554d0598667cacc6dd29d743ee5c989a71d3faa4c23ab02bcd64b519ebe64",
+    "assets/closet-toys/buzz-off.jpg": "265d45b69dde7ab7624a6a2d706448d9d233d551c56138150c6f0faf8651beae",
+    "assets/closet-toys/hordak.jpg": "50a8bdbbebbb22aeb932cb5a3964b3e7abcad29e461921d56843a9033b863fd3",
+    "assets/closet-toys/he-man.jpg": "a01f9c3f03c7de31c3b76ca91d625560fc91a68a1209904a8fef7f6a7790dc10",
+    "assets/closet-toys/battle-armor-skeletor.jpg": "c7ad214d2e2a2d0df0781d4cbc4f2e92d9f250daec99700b69b5ccb1d0858cf9",
+    "assets/closet-toys/granite.jpg": "4cd3717758d3cd5ba7441db33478cbcaaf62ca474ae50b68da4b3eeea1e8cedb",
+    "assets/closet-toys/batman.jpg": "c68a1e30734547834b7e288319bb0318ff66310688b6466443911d7a7f2e507b",
+    "assets/closet-toys/superman.jpg": "284f8bd84878d89a3453fc205bd625a335170a12d55830e35549db9aa5c7b8c3",
+    "assets/closet-toys/cy-kill.jpg": "c04ffc3a5fa1b36b1b750e4f266f68bb69f93dadebcf70918f7a0d81e119d188",
+    "assets/closet-toys/recondo.jpg": "0d59f7764af8ceea398646623cbf5975e096f456c3d8e883557854465c03d274",
+    "assets/closet-toys/copperhead.jpg": "696c53d70daa48740337740f75c6f47fb5c09c031d2fb5d849388f45a84a76a1",
+    "assets/closet-toys/twin-twist.jpg": "084fcd154a18a43c63de395737d28cf64f5b2c902f2083fd9246574d666a326c",
+    "assets/closet-toys/pretender-bumblebee.jpg": "8f2a1417548a7280f22c49259b71149ba1ce13691feb76fad61e2266653c5b40",
+    "assets/closet-toys/toy-collection-white.png": "523e9cab699c72e145e7232ae76a4bfa78e99e64bea46d69a003620511dca45a"
+  },
+  "renderFiles": {
+    "blue-patio-1987-v32.webp": "620f15e1a034ee5786bc05be515a8e51398a9b60d53526e5448e1676f47836fc",
+    "radio-flyer-1987-v32.webp": "99b0852eaf2226a493aba6ecdaaca67d5809e2ca19a0ef14b4ad986a98a1a3c0",
+    "red-bat-white-ball-1987-v32.webp": "d6d2c4f0f49325b65248faa667a700d0052053844c745d95f8a79aa446e2435c",
+    "rocking-horse-rings-1981-v32.webp": "a51f5eaedd4c73f1bd3e392cd3ec26e59226d9898a570a9ac8b13c09d3e5ffc8",
+    "patio-cushion-detail-1987-v32.webp": "b15875a6eccf71197b9b7e4966ea961a1b24756a337318b60a1590d898bc318d"
+  },
+  "renders": [
+    {
+      "view": "blue-patio-1987-v32",
+      "path": "dist/previews/blue-patio-1987-v32.webp",
+      "seconds": 84.88,
+      "bytes": 365458,
+      "camera": {
+        "position": [
+          -3,
+          2.2,
+          -17.6
+        ],
+        "target": [
+          -0.8,
+          1.34,
+          -13.65
+        ],
+        "lens": 31
+      },
+      "year": 1987,
+      "sceneMode": "property-details",
+      "isolatedDetail": false
+    },
+    {
+      "view": "radio-flyer-1987-v32",
+      "path": "dist/previews/radio-flyer-1987-v32.webp",
+      "seconds": 67.75,
+      "bytes": 312978,
+      "camera": {
+        "position": [
+          -0.95,
+          1.23,
+          7.1
+        ],
+        "target": [
+          -2.62,
+          0.65,
+          4.65
+        ],
+        "lens": 48
+      },
+      "year": 1987,
+      "sceneMode": "property-details",
+      "isolatedDetail": false
+    },
+    {
+      "view": "red-bat-white-ball-1987-v32",
+      "path": "dist/previews/red-bat-white-ball-1987-v32.webp",
+      "seconds": 71.02,
+      "bytes": 368000,
+      "camera": {
+        "position": [
+          0.1,
+          1.12,
+          -18.5
+        ],
+        "target": [
+          -0.91,
+          0.24,
+          -16.8
+        ],
+        "lens": 43
+      },
+      "year": 1987,
+      "sceneMode": "property-details",
+      "isolatedDetail": false
+    },
+    {
+      "view": "rocking-horse-rings-1981-v32",
+      "path": "dist/previews/rocking-horse-rings-1981-v32.webp",
+      "seconds": 70.39,
+      "bytes": 366222,
+      "camera": {
+        "position": [
+          -0.95,
+          1.64,
+          -9.55
+        ],
+        "target": [
+          -2.6,
+          0.88,
+          -10.22
+        ],
+        "lens": 28
+      },
+      "year": 1981,
+      "sceneMode": "room-photo-review",
+      "isolatedDetail": false
+    },
+    {
+      "view": "patio-cushion-detail-1987-v32",
+      "path": "dist/previews/patio-cushion-detail-1987-v32.webp",
+      "seconds": 30.19,
+      "bytes": 128396,
+      "camera": {
+        "position": [
+          -1.25,
+          1.2,
+          -13.14
+        ],
+        "target": [
+          -0.8,
+          0.89,
+          -12.35
+        ],
+        "lens": 37
+      },
+      "year": 1987,
+      "sceneMode": "property-details",
+      "isolatedDetail": true
+    }
+  ],
+  "sourceAssetHashes": {
+    "assets/source/yard-toys/radio-flyer-official-logo.svg": "b846e6a0f992d1a62a58bdb3493087b0634585e242f9e942c36f0c500004d119"
+  }
+}

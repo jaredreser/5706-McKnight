@@ -39,9 +39,16 @@ export function buildChildhoodKeepsakes(THREE,site,plan,anchors={}){
     clothYellow:kit.material('yellow cloth animal printed cotton',0xcfa43a,{roughness:1}),
     clothYellowPlain:kit.material('yellow cloth animal plain folds',0xd9ae47,{roughness:1}),
     brown:kit.material('small brown plush toy',0x90623c,{roughness:1}),
-    cat:kit.material('gray cat figure mottled coat',0x837e70,{roughness:.87}),
-    catDark:kit.material('gray cat figure darker markings',0x5c5b52,{roughness:.90}),
+    cat:kit.material('gray long eared figure mottled coat',0x837e70,{roughness:.87}),
+    catDark:kit.material('gray long eared figure darker grooves',0x5c5b52,{roughness:.90}),
+    animalPale:kit.material('gray long eared figure pale fur ridges',0xb8b4aa,{roughness:.90}),
     globe:kit.material('blue globe toy enamel',0x4e8fa8,{roughness:.32}),
+    lateYellow:kit.material('1987 drummer photographed golden yellow coat',0xe2b044,{roughness:.46}),
+    lateShade:kit.material('1987 drummer photographed yellow shade',0xe9c468,{roughness:.87,side:THREE.DoubleSide,emissive:0x6c481d,emissiveIntensity:.025}),
+    caseDark:kit.material('photographed handled case dark brown finish',0x4e3226,{roughness:.56}),
+    caseTrim:kit.material('photographed handled case pale edge binding',0xc8b99c,{roughness:.62}),
+    caseFace:kit.material('photographed handled case worn figured face',0x78624f,{roughness:.90,wood:false}),
+    radioCase:kit.material('photographed radio deep red brown casing',0x71372a,{roughness:.40}),
     toyCream:kit.material('photographed upright toy cream tan finish',0xd6bd94,{roughness:.68}),
     toyKnob:kit.material('photographed upright toy red top knob',0xba4d35,{roughness:.42}),
   };
@@ -93,7 +100,7 @@ export function buildChildhoodKeepsakes(THREE,site,plan,anchors={}){
   }
   function item(id,name,x,z,width,depth,height,bottom,reference,notes,extra={}){
     return kit.item({id,name,roomId:'child',x,z,width,depth,height,bottom,yaw:Math.PI,
-      category:'detail',symbol:'keepsake',collide:false,photoReference:reference,eras:[1986],
+      category:'detail',symbol:'keepsake',collide:false,photoReference:reference,eras:[1987],
       support:'bedroom furniture surface',notes,...extra});
   }
   function fitSupportedItem(object,{scale=1,facing='north',surfaceY,support,supportId,eastEdge,northEdge,southEdge}){
@@ -117,41 +124,66 @@ export function buildChildhoodKeepsakes(THREE,site,plan,anchors={}){
       footprint:[[-width/2,-depth/2],[width/2,-depth/2],[width/2,depth/2],[-width/2,depth/2]].map(([x,z])=>[center.x+x*co+z*si,center.z-x*si+z*co]),
       geometryBounds:{min:bounds.min.toArray(),max:bounds.max.toArray()}});
   }
-  function pleatedShade(p,label,bottom=.49,top=.70){
-    const positions=[],uvs=[],indices=[],n=80;
+  function fitHeadboardItem(p,surfaceY){
+    fitSupportedItem(p,{surfaceY,support:surfaceY===shelf.upperY?'south headboard upper shelf':'south headboard lower shelf',supportId:'child-headboard-shelves'});
+  }
+  function pleatedShade(p,label,bottom=.49,top=.70,shadeMaterial=m.shade,profile=null){
+    const positions=[],uvs=[],indices=[],n=80,lowerRadius=profile?.lowerRadius??.148,upperRadius=profile?.upperRadius??.086;
     for(let ring=0;ring<2;ring++)for(let i=0;i<=n;i++){
-      const a=i/n*Math.PI*2,r=(ring?.086:.148)+(i%2?.0035:-.0020);
-      positions.push(Math.sin(a)*r,ring?top:bottom,Math.cos(a)*r);uvs.push(i/n,ring);
+      const a=i/n*Math.PI*2,r=(ring?upperRadius:lowerRadius)+(i%2?.0035:-.0020);
+      positions.push(Math.sin(a)*r,ring?top:bottom+(profile?(i%2?-.002:.002):0),Math.cos(a)*r);uvs.push(i/n,ring);
     }
     for(let i=0;i<n;i++){const a=i,b=i+1,c=n+2+i,d=n+1+i;indices.push(a,b,d,b,c,d);}
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));g.setIndex(indices);g.computeVertexNormals();
-    kit.mesh(p,label+' folded fabric shade',g,m.shade);
-    torus(p,label+' lower bound shade rim',0,bottom,0,.148,.0028,m.shade,'y',80);
-    torus(p,label+' upper bound shade rim',0,top,0,.086,.0023,m.shade,'y',80);
+    if(profile){
+      const folds=g.toNonIndexed();folds.computeVertexNormals();g.dispose();kit.mesh(p,label+' folded fabric shade',folds,shadeMaterial);
+      const edge=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2,r=lowerRadius+(i%2?.0035:-.0020);edge.push(new THREE.Vector3(Math.sin(a)*r,bottom+(i%2?-.002:.002),Math.cos(a)*r));}
+      kit.mesh(p,label+' scalloped bound lower shade edge',new THREE.TubeGeometry(new THREE.CatmullRomCurve3(edge,true),160,.0028,6,true),shadeMaterial);
+    }else{
+      kit.mesh(p,label+' folded fabric shade',g,shadeMaterial);
+      torus(p,label+' lower bound shade rim',0,bottom,0,lowerRadius,.0028,shadeMaterial,'y',80);
+    }
+    torus(p,label+' upper bound shade rim',0,top,0,upperRadius,.0023,shadeMaterial,'y',80);
     for(let i=0;i<3;i++){
-      const a=i*Math.PI*2/3;rod(p,label+' fine shade support',[0,.493,0],[Math.sin(a)*.136,.493,Math.cos(a)*.136],.0018,m.steel,6);
+      const a=i*Math.PI*2/3,supportY=profile?bottom+.003:.493,supportRadius=profile?lowerRadius-.012:.136;
+      rod(p,label+' fine shade support',[0,supportY,0],[Math.sin(a)*supportRadius,supportY,Math.cos(a)*supportRadius],.0018,m.steel,6);
     }
   }
-  function soldierLamp({id,name,x,z,bottom,blue=false,eras=[1986],support,supportId,eraBasis,facing='north',reference,notes}){
+  function soldierLamp({id,name,x,z,bottom,blue=false,eras=[1987],support,supportId,eraBasis,facing='north',reference,notes,portraitDetail=false}){
     const p=item(id,name,x,z,.312,.312,.706,bottom,reference??(blue?'IMG_9948.jpeg':'IMG_9956.jpeg'),
       notes??(blue?'Blue uniform, red cap, white band and yellow pleated shade follow the close photograph. Position on west shelf is inferred.':'Yellow drummer, green hat and base, front drum and pleated yellow shade follow the headboard photograph.'),{eras,eraBasis});
-    const base=kit.cylinder(p,'round dark soldier lamp base',.092,.103,.022,0,.011,0,m.dark,32);base.scale.z=.86;
+    const yellowPaint=portraitDetail?m.lateYellow:m.yellow;
+    if(portraitDetail){
+      kit.box(p,'1987 drummer broad dark rectangular base',.188,.014,.129,0,.007,0,m.dark);
+      kit.box(p,'1987 drummer inset upper base step',.162,.010,.108,0,.019,0,m.dark);
+    }else{
+      const base=kit.cylinder(p,'round dark soldier lamp base',.092,.103,.022,0,.011,0,m.dark,32);base.scale.z=.86;
+    }
     kit.box(p,'green rectangular soldier plinth',.132,.025,.086,0,.034,0,m.green);
+    const baseParts=[...p.children],figureStart=p.children.length,headParts=[];
     for(const side of [-1,1]){
       kit.cylinder(p,'toy soldier high black boot',.020,.023,.128,side*.029,.112,0,m.dark,14);
       blob(p,'toy soldier rounded boot toe',side*.029,.056,.018,.024,.020,.036,m.dark);
-      kit.cylinder(p,'toy soldier golden trouser leg',.019,.019,.055,side*.029,.203,0,m.yellow,12);
+      kit.cylinder(p,portraitDetail?'1987 drummer white upper trouser leg':'toy soldier golden trouser leg',.019,.019,.055,side*.029,.203,0,portraitDetail?m.white:m.yellow,12);
     }
-    kit.cylinder(p,'painted soldier jacket',.053,.049,.142,0,.298,0,blue?m.blue:m.yellow,20);
+    kit.cylinder(p,'painted soldier jacket',.053,.049,.142,0,.298,0,blue?m.blue:yellowPaint,20);
     kit.cylinder(p,'toy soldier neck',.018,.018,.024,0,.380,0,m.skin,12);
+    const headStart=p.children.length;
     blob(p,'round painted toy soldier face',0,.415,.002,.048,.048,.043,m.skin);
     for(const side of [-1,1]){
       blob(p,'painted toy soldier eye',side*.015,.424,.041,.0039,.0046,.0028,m.dark,12);
       blob(p,'painted toy soldier ear',side*.046,.413,.001,.008,.012,.010,m.skin,12);
     }
     blob(p,'round red painted nose',0,.412,.046,.006,.006,.005,m.red,12);
-    tube(p,'toy soldier painted smile',[[-.013,.399,.042],[0,.396,.045],[.013,.399,.042]],.0018,m.dark,10);
+    if(portraitDetail){
+      kit.box(p,'1987 drummer straight dark mouth',.023,.003,.002,0,.397,.045,m.dark);
+      kit.box(p,'1987 drummer carved pale chin',.032,.023,.014,0,.383,.032,m.skin);
+      for(const side of [-1,1])for(let i=0;i<5;i++){
+        blob(p,'1987 drummer white side hair curl',side*(.043+(i%2)*.002),.438-i*.008,-.001,.008,.008,.011,m.white,8);
+      }
+    }else tube(p,'toy soldier painted smile',[[-.013,.399,.042],[0,.396,.045],[.013,.399,.042]],.0018,m.dark,10);
     kit.cylinder(p,'white toy soldier hair and hat band',.047,.047,.018,0,.453,0,m.white,24);
+    if(portraitDetail)headParts.push(...p.children.slice(headStart));
     if(blue){
       kit.cylinder(p,'red soldier cap',.025,.043,.041,0,.483,0,m.red,24);
       for(const side of [-1,1]){
@@ -163,11 +195,13 @@ export function buildChildhoodKeepsakes(THREE,site,plan,anchors={}){
       kit.box(p,'soldier black belt',.101,.022,.014,0,.241,.042,m.dark);
       kit.box(p,'soldier brass belt buckle',.017,.016,.006,0,.241,.052,m.brass);
     }else{
+      const hatStart=p.children.length;
       kit.cylinder(p,'green drummer hat brim',.056,.056,.009,0,.470,0,m.green,24);
       kit.cylinder(p,'tapered green drummer hat',.020,.039,.065,0,.501,0,m.green,24);
+      if(portraitDetail)headParts.push(...p.children.slice(hatStart));
       for(const side of [-1,1]){
-        rod(p,'drummer yellow upper sleeve',[side*.058,.346,0],[side*.073,.303,.043],.017,m.yellow);
-        rod(p,'drummer yellow bent forearm',[side*.073,.303,.043],[side*.040,.300,.088],.016,m.yellow);
+        rod(p,'drummer yellow upper sleeve',[side*.058,.346,0],[side*.073,.303,.043],.017,yellowPaint);
+        rod(p,'drummer yellow bent forearm',[side*.073,.303,.043],[side*.040,.300,.088],.016,yellowPaint);
         blob(p,'drummer cream hand',side*.033,.302,.091,.015,.013,.013,m.skin,12);
         rod(p,'wood drum stick',[side*.033,.305,.100],[-side*.010,.293,.133],.003,m.wood,6);
       }
@@ -175,92 +209,165 @@ export function buildChildhoodKeepsakes(THREE,site,plan,anchors={}){
       kit.cylinder(p,'drum upper dark hoop',.049,.049,.006,0,.296,.092,m.dark,24);
       kit.cylinder(p,'drum lower dark hoop',.049,.049,.006,0,.235,.092,m.dark,24);
       for(let i=0;i<5;i++)patch(p,'drum red triangular decoration',[[i*.018-.045,.289],[i*.018-.036,.247],[i*.018-.027,.289]],m.red,.136);
-      for(const y of [.305,.330,.354])blob(p,'drummer black coat button',0,y,.052,.0038,.0038,.002,m.dark,10);
+      for(const y of portraitDetail?[.288,.307,.326,.345,.361]:[.305,.330,.354])blob(p,'drummer black coat button',0,y,.052,.0038,.0038,.002,m.dark,10);
+      if(portraitDetail){
+        kit.box(p,'1987 drummer dark waist belt',.101,.015,.011,0,.235,.044,m.dark);
+        for(const side of [-1,1])kit.box(p,'1987 drummer white shoulder accent',.018,.029,.018,side*.048,.352,.017,m.white);
+      }
     }
-    rod(p,'lamp central stem',[0,.46,0],[0,.563,0],.005,m.brass);
-    pleatedShade(p,blue?'blue soldier lamp':'yellow drummer lamp');
+    if(portraitDetail){
+      const body=new THREE.Group();body.name='1987 drummer compressed lower figure';
+      const head=new THREE.Group();head.name='1987 drummer full proportion head';
+      for(const part of p.children.slice(figureStart))(headParts.includes(part)?head:body).add(part);
+      body.scale.y=.70;body.position.y=.0465*(1-.70);head.position.y=-.100;p.add(body,head);
+    }
+    rod(p,'lamp central stem',[0,portraitDetail?.365:.46,0],[0,portraitDetail?.535:.563,0],.005,m.brass);
+    const shadeStart=p.children.length;
+    pleatedShade(p,blue?'blue soldier lamp':'yellow drummer lamp',portraitDetail?.37:.49,.70,portraitDetail?m.lateShade:m.shade,portraitDetail?{lowerRadius:.2175,upperRadius:.110}:null);
+    const shadeParts=p.children.slice(shadeStart);
     tube(p,'short lamp cord resting on shelf',[[.024,.016,-.040],[.045,.004,-.083],[.067,.003,-.114]],.0025,m.dark,12);
     fitSupportedItem(p,{scale:.82,facing,surfaceY:bottom,
       support:support??(blue?'west shelf top':'south headboard upper shelf'),supportId:supportId??(blue?'child-shelf':'child-headboard-shelves')});
+    if(portraitDetail){
+      const measure=parts=>{const bounds=new THREE.Box3();for(const part of parts)bounds.union(new THREE.Box3().setFromObject(part,true));return {min:bounds.min.toArray(),max:bounds.max.toArray()};};
+      const baseGeometryBounds=measure(baseParts),shadeGeometryBounds=measure(shadeParts);
+      Object.assign(fittedItems.at(-1),{baseGeometryBounds,shadeGeometryBounds,
+        lampSilhouette:{figureVerticalScale:.70,headProportionsPreserved:true,shadeBottom:.37,shadeTop:.70,
+          shadeWidth:shadeGeometryBounds.max[0]-shadeGeometryBounds.min[0],shadeHeight:shadeGeometryBounds.max[1]-shadeGeometryBounds.min[1],centerShiftX:.03}});
+    }
   }
-  soldierLamp({id:'child-yellow-drummer-lamp',name:'Yellow drummer soldier lamp',x:7.51+sx,z:shelf.z,bottom:shelf.upperY});
-  soldierLamp({id:'child-blue-soldier-lamp',name:'Blue soldier lamp',x:west.x,z:west.z,bottom:west.topY,blue:true,eras:[1986]});
-  soldierLamp({id:'child-blue-soldier-lamp-1982',name:'Blue soldier lamp beside the changing dresser in 1982',x:nurseryStand.x,z:nurseryStand.z,bottom:nurseryStand.topY,blue:true,eras:[1982],facing:'east',reference:'IMG_0043.jpeg',
+  soldierLamp({id:'child-yellow-drummer-lamp',name:'Yellow drummer soldier lamp',x:7.54+sx,z:shelf.z,bottom:shelf.upperY,portraitDetail:true,reference:'IMG_0055.jpeg',
+    notes:'The 1987 portrait resolves a broad tall pleated yellow shade above a compact green-capped drummer. The body is shortened vertically while the face remains round; white side hair, coat buttons, white upper trousers, black boots, red-triangle drum and stepped base remain modeled. Overall height and 82% scale are preserved. The base shifts 0.03 m east along the same shelf; the shade overhangs north while clearing both walls and the painting.'});
+  soldierLamp({id:'child-blue-soldier-lamp',name:'Blue soldier lamp',x:west.x,z:west.z,bottom:west.topY,blue:true,eras:[1987]});
+  soldierLamp({id:'child-blue-soldier-lamp-1982',name:'Blue soldier lamp beside the changing dresser in 1981',x:nurseryStand.x,z:nurseryStand.z,bottom:nurseryStand.topY,blue:true,eras:[1981],facing:'east',reference:'IMG_0043.jpeg',
     support:'small pale cabinet beside the changing dresser',supportId:nurseryStand.id,eraBasis:'The supplied infant-era photograph shows the blue soldier lamp on the separate pale support beside the changing surface.',
     notes:'The existing blue soldier lamp faces into the room from the pale cabinet beside the photographed changing dresser. Its earlier close-up supplies the finer paint and shade details.'});
-  soldierLamp({id:'child-yellow-drummer-lamp-1982',name:'Yellow drummer lamp on the drawer chest in 1982',x:5.98,z:-4.45,bottom:.82,eras:[1982],
-    support:'north drawer chest top, inferred 1982 placement',supportId:'child-drawers',eraBasis:'The retained lamp uses an inferred supported position on the existing drawer chest; the new photograph establishes the west-wall changing furniture and blue lamp.'});
+  soldierLamp({id:'child-yellow-drummer-lamp-1982',name:'Yellow drummer lamp on the drawer chest in 1981',x:5.98,z:-4.45,bottom:.82,eras:[1981],facing:'south',
+    support:'north drawer chest top, inferred 1981 placement',supportId:'child-drawers',eraBasis:'The retained lamp uses an inferred supported position on the existing drawer chest; the new photograph establishes the west-wall changing furniture and blue lamp.'});
 
-  function boat(id,name,x,{sailing=false}={}){
-    const p=item(id,name,x+sx,shelf.z,.244,.104,.280,shelf.upperY,'IMG_9956.jpeg','Small painted model boat on the upper headboard shelf. Fine rigging and hull proportions are inferred.');
-    const points=[[-.113,0],[-.098,-.038],[.060,-.038],[.116,0],[.060,.038],[-.098,.038]];
-    const hull=new THREE.Shape();points.forEach(([x,z],i)=>i?hull.lineTo(x,z):hull.moveTo(x,z));hull.closePath();
-    const g=new THREE.ExtrudeGeometry(hull,{depth:.038,bevelEnabled:true,bevelSize:.004,bevelThickness:.003,bevelSegments:1,steps:1});g.rotateX(Math.PI/2);g.translate(0,.045,0);
-    kit.mesh(p,'painted white model boat hull',g,m.white);
-    rod(p,'red boat sheer line',[-.097,.045,.039],[.067,.045,.039],.003,m.red,6);
-    rod(p,'dark blue lower hull line',[-.099,.014,.032],[.072,.014,.032],.003,m.navy,6);
-    kit.box(p,'brown model boat deck',.174,.008,.057,-.014,.049,0,m.wood);
-    if(sailing){
-      rod(p,'little sailboat mast',[.020,.050,0],[.020,.240,0],.003,m.wood,6);
-      patch(p,'red triangular model sail',[[.018,.228],[.018,.067],[-.073,.067]],m.red,.002);
-      patch(p,'small cream jib',[[.028,.202],[.028,.067],[.095,.067]],m.white,.004);
-      tube(p,'little boat rigging',[[-.098,.053,0],[.020,.238,0],[.100,.054,0]],.0011,m.dark,10);
-      for(const x of [-.060,-.022,.022,.061])blob(p,'tiny painted hull motif',x,.032,.043,.006,.004,.0018,x<0?m.blue:m.red,10);
+  function boat(id,name,x,{tallProw=false}={}){
+    const length=tallProw?.202:.244,depth=tallProw?.085:.104;
+    const p=item(id,name,x+sx,shelf.z,length,depth,tallProw?.152:.280,shelf.upperY,'IMG_0055.jpeg',
+      tallProw?'White open hull with red gunwale, small painted side marks and a tall swept red prow. The clearer portrait shows no sail or jib. The tiny dark deck detail and hidden side are not fully resolved.':'White cabin boat with dark vertical windows, red roof and hull line, brown mast and fine rigging. The partly occluded deck and hidden side remain estimates.');
+    const L=length/2-.005,D=depth*.37,points=[[-L,0],[-L+.015,-D],[L-.046,-D],[L,0],[L-.046,D],[-L+.015,D]];
+    const bottom=points.map(([x,z])=>[x*.90,.003,z*.52]),outer=points.map(([x,z])=>[x,.042,z]);
+    const inner=points.map(([x,z])=>[x*.88,.042,z*.78]),floor=points.map(([x,z])=>[x*.83,.018,z*.67]);
+    const vertices=[],uvs=[];
+    function quad(a,b,c,d){for(const point of [a,b,c,a,c,d]){vertices.push(...point);uvs.push(point[0]/length+.5,point[1]/.045);}}
+    for(let i=0;i<points.length;i++){
+      const j=(i+1)%points.length;quad(bottom[i],outer[i],outer[j],bottom[j]);quad(outer[i],inner[i],inner[j],outer[j]);quad(floor[i],floor[j],inner[j],inner[i]);
+    }
+    const hull=new THREE.BufferGeometry();hull.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));hull.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));hull.computeVertexNormals();
+    kit.mesh(p,'photographed open white model boat hull',hull,m.white);
+    const deckVertices=[];for(let i=0;i<floor.length;i++)deckVertices.push(0,.018,0,...floor[(i+1)%floor.length],...floor[i]);
+    const deck=new THREE.BufferGeometry();deck.setAttribute('position',new THREE.Float32BufferAttribute(deckVertices,3));deck.computeVertexNormals();kit.mesh(p,'recessed brown boat interior',deck,m.wood);
+    tube(p,'red boat gunwale',outer.concat([outer[0]]),.0026,m.red,30);
+    tube(p,'red lower hull waterline',points.concat([points[0]]).map(([x,z])=>[x*.95,.013,z*.68]),.0020,m.red,30);
+    if(tallProw){
+      const prow=new THREE.Shape();prow.moveTo(L-.036,.035);prow.quadraticCurveTo(L-.010,.063,L-.005,.143);prow.lineTo(L+.005,.150);prow.quadraticCurveTo(L+.008,.100,L-.001,.037);prow.closePath();
+      kit.mesh(p,'tall swept red model boat prow',new THREE.ExtrudeGeometry(prow,{depth:.013,bevelEnabled:true,bevelSize:.001,bevelThickness:.001,bevelSegments:1,steps:1,curveSegments:6}),m.red,0,0,-.0065);
+      for(const xx of [-.058,-.014,.030]){
+        rod(p,'little painted hull stem mark',[xx,.018,D*.89],[xx,.028,D*.94],.0018,xx<0?m.blue:m.red,5);
+        for(const side of [-1,1])blob(p,'little colored boat side mark',xx+side*.004,.027,D*.94,.003,.0025,.0014,m.red,8);
+      }
+      kit.box(p,'low red cross seat inside prow boat',.030,.006,.054,.022,.042,0,m.red);
+      blob(p,'small dark photographed deck detail',.017,.058,0,.008,.012,.008,m.dark,10);
+      blob(p,'small tan photographed deck detail top',.017,.072,.003,.006,.006,.006,m.wood,10);
     }else{
-      kit.box(p,'model tug white cabin',.070,.064,.052,-.035,.084,0,m.white);
-      kit.box(p,'model tug red cabin roof',.082,.008,.061,-.035,.120,0,m.red);
-      for(const x of [-.057,-.031])kit.box(p,'model tug dark cabin window',.012,.022,.002,x,.090,.027,m.dark);
-      kit.cylinder(p,'model tug little stack',.008,.008,.048,-.021,.144,0,m.dark,10);
-      rod(p,'model boat brown mast',[.045,.056,0],[.045,.269,0],.0035,m.wood,8);
-      for(const y of [.146,.196,.238])rod(p,'little mast cross bar',[.006,y,0],[.073,y,0],.0025,m.wood,6);
-      tube(p,'fine model boat side rigging',[[-.100,.055,0],[.045,.265,0],[.100,.055,0]],.0011,m.dark,10);
-      blob(p,'red buoy on boat deck',.073,.061,.014,.017,.016,.014,m.red,12);
+      kit.box(p,'model cabin white cabin',.076,.062,.053,-.043,.078,0,m.white);
+      kit.box(p,'model cabin red flat roof',.089,.008,.064,-.043,.113,0,m.red);
+      for(const xx of [-.067,-.045,-.023])kit.box(p,'model cabin tall dark window',.009,.028,.002,xx,.083,.0275,m.dark);
+      kit.box(p,'model cabin narrow end window',.002,.025,.017,-.082,.083,.007,m.dark);
+      rod(p,'model boat brown mast',[.033,.019,0],[.033,.267,0],.0035,m.wood,8);
+      for(const [yy,span]of [[.139,.075],[.189,.061],[.233,.044]])rod(p,'photographed mast cross spar',[.033-span/2,yy,0],[.033+span/2,yy,0],.0023,m.wood,6);
+      rod(p,'pale mast top cap',[.024,.266,0],[.042,.266,0],.0017,m.white,6);
+      for(const zz of [-.023,.023]){
+        tube(p,'fine model boat side rigging',[[-.099,.043,zz],[.033,.263,0],[.105,.044,zz]],.0008,m.dark,16);
+        rod(p,'fine mast inner stay',[.033,.233,0],[-.048,.117,zz],.0007,m.steel,5);
+      }
+      blob(p,'small red shape beside cabin boat',.049,.046,.024,.023,.013,.014,m.red,12);
+      tube(p,'red deck shape folded ridge',[[.029,.046,.032],[.046,.062,.026],[.064,.047,.028]],.0025,m.yellow,10);
     }
+    fitHeadboardItem(p,shelf.upperY);
   }
-  boat('child-model-tug','Small red and white model boat',7.245);
-  boat('child-model-sailboat','Little painted sailboat',6.795,{sailing:true});
+  boat('child-model-tug','Red and white cabin boat with rigging',7.245);
+  boat('child-model-sailboat','Red and white tall-prowed boat',6.795,{tallProw:true});
   {
-    const p=item('child-small-wood-case','Small handled shelf case',6.995+sx,shelf.z,.160,.100,.145,shelf.upperY,'IMG_9956.jpeg','Small brown case between the model boats; finish and latch details are inferred.');
-    kit.box(p,'brown shelf case body',.155,.113,.088,0,.0565,0,m.wood);
-    kit.box(p,'shelf case raised lid',.158,.014,.092,0,.120,0,m.wood);
-    for(const y of [.018,.101])kit.box(p,'thin brass case band',.160,.003,.003,0,y,.046,m.brass);
-    for(const x of [-.059,.059])kit.box(p,'vertical brass case strap',.003,.105,.003,x,.059,.046,m.brass);
-    kit.box(p,'tiny shelf case latch',.013,.017,.004,0,.098,.049,m.brass);
-    const handle=torus(p,'small case carrying handle',0,.133,0,.018,.0028,m.brass);handle.scale.y=.55;
-  }
-  {
-    const p=item('child-gray-cat-figure','Gray cat figure',6.595+sx,shelf.z,.144,.132,.302,shelf.upperY,'IMG_9956.jpeg','A seated gray cat figure is visible at the right end of the photographed headboard.');
-    blob(p,'seated gray cat body',0,.114,0,.046,.105,.050,m.cat);
-    blob(p,'gray cat haunches',0,.063,-.009,.057,.057,.049,m.cat);
-    for(const s of [-1,1])blob(p,'cat front paw',s*.020,.015,.034,.017,.014,.034,m.cat);
-    blob(p,'gray cat alert head',0,.229,.012,.045,.045,.039,m.cat);
-    for(const s of [-1,1]){
-      const ear=kit.cylinder(p,'gray cat pointed ear',0,.017,.050,s*.029,.274,.003,m.cat,4);ear.rotation.z=-s*.18;
-      blob(p,'cat gold eye',s*.017,.234,.046,.007,.0045,.0025,m.brass,10);
-      blob(p,'cat eye pupil',s*.017,.234,.048,.0017,.0038,.001,m.dark,10);
+    const p=item('child-small-wood-case','Dark brown handled shelf case',6.995+sx,shelf.z,.160,.100,.153,shelf.upperY,'IMG_0055.jpeg',
+      'The portrait resolves a dark rectangular case, pale edge binding, a loop handle, an upper lid band and a mottled lower front panel. The worn panel motif and hidden surfaces remain unspecified.');
+    kit.box(p,'dark brown handled shelf case body',.155,.112,.088,0,.056,0,m.caseDark);
+    kit.box(p,'handled case raised dark lid',.158,.022,.092,0,.123,0,m.caseDark);
+    kit.box(p,'handled case worn lower front',.143,.084,.002,0,.054,.046,m.caseFace);
+    for(const yy of [.009,.101,.111,.132])kit.box(p,'pale horizontal case binding',.157,.0027,.003,0,yy,.048,m.caseTrim);
+    for(const xx of [-.077,.077])kit.box(p,'pale vertical case edge binding',.0027,.126,.003,xx,.070,.048,m.caseTrim);
+    for(let i=0;i<15;i++){
+      const xx=-.067+i*.0095,yy=.017+(i%4)*.006;
+      tube(p,'restrained irregular worn case-face streak',[[xx,yy,.0475],[xx-.002,.044+(i%3)*.009,.0475],[xx+.003,.073+(i%2)*.014,.0475]],.00065,i%3?m.caseTrim:m.caseDark,5);
     }
-    blob(p,'cat pale muzzle',0,.217,.048,.019,.013,.009,m.plushCream,12);
-    blob(p,'cat dark nose',0,.222,.056,.004,.003,.002,m.dark,10);
-    tube(p,'cat curled tail',[[-.038,.033,-.023],[-.067,.023,.008],[-.061,.019,.048],[-.032,.016,.057]],.010,m.cat,24);
-    for(const y of [.090,.123,.155])tube(p,'cat subtle tabby marking',[[-.040,y,.019],[-.025,y+.010,.045],[0,y+.012,.050]],.0027,m.catDark,12);
+    kit.box(p,'tiny dark case latch',.011,.009,.005,0,.110,.050,m.brass);
+    tube(p,'dark loop case carrying handle',[[-.017,.133,0],[-.016,.145,0],[0,.150,0],[.016,.145,0],[.017,.133,0]],.0024,m.caseDark,16);
+    fitHeadboardItem(p,shelf.upperY);
   }
   {
-    const p=item('child-blue-globe-toy','Blue globe toy on a stand',7.51+sx,shelf.z-.015,.166,.142,.298,shelf.lowerY,'IMG_9956.jpeg','Blue orb and little suspended details on a round colorful stand, interpreted from the small object at the shelf’s left.');
-    kit.cylinder(p,'blue globe toy round base',.069,.073,.018,0,.009,0,m.blue,28);
-    kit.cylinder(p,'globe toy red base band',.069,.070,.009,0,.024,0,m.red,28);
-    for(let i=0;i<12;i++){
-      const a=i*Math.PI/6;blob(p,'globe stand painted cream fleck',Math.sin(a)*.062,.026,Math.cos(a)*.062,.004,.003,.003,m.white,8);
+    const p=item('child-gray-cat-figure','Gray long-eared animal figure',6.620+sx,shelf.z,.174,.132,.302,shelf.upperY,'IMG_0055.jpeg',
+      'A seated gray figure has long upright ears, a narrow chest, short bent forepaws, broad haunches and an extended tail toward photo-right. These visible features replace the former cat interpretation; species, material and hidden side remain uncertain.',
+      {identity:'unidentified gray long-eared animal figure',legacyId:'child-gray-cat-figure',tailDirection:'photo-right, world west',shelfOriginShiftX:.025});
+    const cx=-.022;
+    blob(p,'gray figure broad seated haunches',cx,.060,-.008,.041,.055,.044,m.cat);
+    blob(p,'gray figure tall narrow chest',cx-.004,.132,.001,.030,.084,.031,m.cat);
+    blob(p,'gray figure narrow neck',cx-.009,.190,.006,.021,.039,.026,m.cat);
+    blob(p,'gray figure long alert head',cx-.014,.225,.012,.026,.032,.030,m.cat);
+    blob(p,'gray figure projecting pale muzzle',cx-.014,.215,.037,.017,.015,.022,m.animalPale,12);
+    blob(p,'gray figure small dark muzzle tip',cx-.014,.218,.056,.005,.004,.003,m.dark,10);
+    for(const side of [-1,1]){
+      const ex=cx-.014+side*.015,top=side<0?.297:.289;
+      patch(p,'gray figure long upright outer ear',[[ex-.008,.242],[ex-.010,.270],[ex+side*.007,top],[ex+.007,.272],[ex+.006,.241]],m.cat,.005);
+      patch(p,'gray figure pale inner ear',[[ex-.004,.251],[ex-.005,.270],[ex+side*.005,top-.008],[ex+.003,.268]],m.animalPale,.007);
+      blob(p,'gray figure small dark eye',cx-.014+side*.010,.231,.037,.0037,.0036,.0022,m.dark,10);
+      rod(p,'gray figure short bent forearm',[cx+side*.022,.165,.019],[cx+side*.026,.131,.041],.007,m.cat,8);
+      rod(p,'gray figure tucked forepaw',[cx+side*.026,.131,.041],[cx+side*.016,.140,.051],.006,m.cat,8);
+      blob(p,'gray figure long resting hind foot',cx+side*.023,.012,.025,.015,.012,.034,m.cat,12);
     }
-    for(const s of [-1,1])rod(p,'brown globe stand upright',[s*.056,.029,0],[s*.056,.228,0],.0045,m.wood,8);
-    rod(p,'blue globe toy crossbar',[-.065,.224,0],[.065,.224,0],.0035,m.brass,8);
+    const tail=[[-.003,.048,-.016],[.036,.025,-.009],[.071,.011,.003],[.095,.006,.010]],radii=[.014,.011,.006,.002];
+    for(let i=0;i<tail.length-1;i++){
+      const start=v(tail[i]),end=v(tail[i+1]),delta=end.clone().sub(start),mid=start.clone().add(end).multiplyScalar(.5);
+      const part=kit.cylinder(p,'gray figure long tapered tail',radii[i+1],radii[i],delta.length(),...mid.toArray(),m.cat,8);part.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());
+    }
+    for(let i=0;i<13;i++){
+      const xx=cx-.025+(i%5)*.012,yy=.075+Math.floor(i/5)*.042;
+      tube(p,'gray figure narrow pale fur ridge',[[xx,yy+.035,.025],[xx+.003,yy+.017,.034],[xx-.002,yy,.027]],.0016,i%3?m.animalPale:m.catDark,7);
+    }
+    for(const side of [-1,1])for(let i=0;i<4;i++){
+      const tuft=kit.cylinder(p,'gray figure pointed shaggy side tuft',.008,0,.030,cx+side*(.026+i%2*.005),.087+i*.030,.014,m.cat,5);tuft.rotation.z=-side*.30;
+    }
+    fitHeadboardItem(p,shelf.upperY);
+  }
+  {
+    const p=item('child-blue-globe-toy','Blue globe and suspended-boat toy',7.51+sx,shelf.z-.015,.166,.142,.298,shelf.lowerY,'IMG_0055.jpeg',
+      'A glossy blue orb stands above a reddish central support and two suspended boatlike cradles, on a flared blue-red base with pale markings. Its exact identity and operating mechanism are not established.');
+    const profile=[[.073,0],[.073,.014],[.065,.026],[.054,.034]].map(([x,y])=>new THREE.Vector2(x,y));
+    kit.mesh(p,'globe toy flared blue base',new THREE.LatheGeometry(profile,24),m.blue);
+    torus(p,'globe toy red curved base band',0,.026,0,.061,.004,m.red,'y',28);
+    for(let i=0;i<14;i++){
+      const a=i*Math.PI/7;blob(p,'globe base irregular pale painted fleck',Math.sin(a)*.065,.017+(i%3)*.003,Math.cos(a)*.065,.004,.003,.003,m.white,8);
+    }
+    kit.cylinder(p,'globe toy central tapered red pedestal',.007,.017,.179,0,.122,0,m.red,12);
+    rod(p,'globe toy brown cross support',[-.064,.228,0],[.064,.228,0],.004,m.wood,8);
+    for(const side of [-1,1])tube(p,'globe toy short curved side arm',[[side*.047,.228,0],[side*.061,.237,0],[side*.068,.229,0]],.003,m.red,10);
     blob(p,'glossy blue globe',0,.247,0,.041,.041,.041,m.globe,18);
     kit.cylinder(p,'globe top finial',.003,.004,.012,0,.292,0,m.brass,8);
-    for(const s of [-1,1]){
-      for(const offset of [-.012,.012])rod(p,'globe toy fine hanging string',[s*.056,.221,offset],[s*.054,.083,offset],.0012,m.white,5);
-      const disk=kit.cylinder(p,'small suspended globe toy cradle',.022,.019,.008,s*.054,.079,0,m.yellow,12);disk.scale.z=.70;
-      blob(p,'little blue suspended toy shape',s*.054,.091,0,.009,.011,.009,m.blue,10);
+    for(const side of [-1,1]){
+      const xx=side*.052;
+      for(const zz of [-.012,.012])rod(p,'globe toy fine hanging string',[side*.063,.229,zz],[xx,.087,zz],.0010,m.steel,5);
+      const shape=new THREE.Shape();shape.moveTo(-.026,0);shape.lineTo(-.016,-.013);shape.lineTo(.017,-.013);shape.lineTo(.027,0);shape.lineTo(.017,.013);shape.lineTo(-.016,.013);shape.closePath();
+      const hull=new THREE.ExtrudeGeometry(shape,{depth:.011,bevelEnabled:false,steps:1});hull.rotateX(Math.PI/2);hull.translate(xx,.084,0);
+      kit.mesh(p,'small white suspended boat cradle',hull,m.white);
+      kit.box(p,'suspended boat small brown seat',.027,.004,.019,xx,.087,0,m.wood);
+      for(const offset of [-.010,.010])rod(p,'suspended cradle fine upright',[xx+offset,.084,-.008],[xx+offset,.103,-.008],.0012,m.brass,5);
+      rod(p,'suspended cradle tiny top rail',[xx-.012,.102,-.008],[xx+.012,.102,-.008],.0013,m.white,5);
+      blob(p,'small unresolved dark cradle occupant',xx,.094,.003,.004,.006,.004,m.blue,8);
     }
-    rod(p,'globe toy angled support',[-.052,.030,0],[0,.181,0],.003,m.red,6);
+    fitHeadboardItem(p,shelf.lowerY);
   }
   {
     const p=item('child-headboard-books','Books behind the pillow',7.255+sx,shelf.z-.015,.244,.164,.055,shelf.lowerY,'IMG_9956.jpeg','Small stack of books on the lower headboard shelf; no invented publication titles.');
@@ -270,29 +377,35 @@ export function buildChildhoodKeepsakes(THREE,site,plan,anchors={}){
       for(const yy of [y-.007,y+.007])kit.box(p,'cloth book cover',w,.002,d+.006,0,yy,0,[m.navy,m.red,m.wood][i]);
       kit.box(p,'book cloth spine',w,.016,.005,0,y,.075-i*.004,[m.navy,m.red,m.wood][i]);
     }
+    fitHeadboardItem(p,shelf.lowerY);
   }
   {
-    const p=item('child-pale-owl','Pale owl keepsake',6.985+sx,shelf.z-.015,.170,.130,.232,shelf.lowerY,'IMG_9956.jpeg','Small pale owl-like figure on the lower headboard shelf, beside the radio.');
+    const p=item('child-pale-owl','Pale owl keepsake',6.985+sx,shelf.z-.015,.170,.130,.232,shelf.lowerY,'IMG_0055.jpeg','The pale broad-headed owl beside the radio has small dark eyes, soft side wings and low rounded ear tufts. Its exact fabric or ceramic surface is unresolved.');
     blob(p,'pale owl pear-shaped body',0,.104,0,.061,.100,.047,m.plushCream);
     blob(p,'pale owl rounded head',0,.177,.012,.061,.046,.044,m.plushCream);
     for(const side of [-1,1]){
       const wing=blob(p,'folded owl wing',side*.052,.103,0,.018,.071,.037,m.white);wing.rotation.z=-side*.18;
       blob(p,'owl pale facial disk',side*.025,.181,.045,.025,.029,.009,m.white,14);
       blob(p,'owl small dark eye',side*.022,.183,.053,.0055,.006,.002,m.wood,10);
-      const ear=kit.cylinder(p,'owl little ear tuft',0,.012,.030,side*.040,.211,.006,m.plushCream,4);ear.rotation.z=-side*.18;
+      const ear=blob(p,'owl soft rounded ear tuft',side*.040,.211,.006,.010,.014,.012,m.plushCream,10);ear.rotation.z=-side*.18;
     }
     const beak=kit.cylinder(p,'owl small beak',0,.006,.018,0,.167,.058,m.wood,4);beak.rotation.x=Math.PI/2;
     for(const side of [-1,1])blob(p,'owl little foot',side*.022,.006,.019,.015,.006,.019,m.wood,10);
+    for(const side of [-1,1])tube(p,'owl shallow face and chest seam',[[side*.036,.195,.048],[side*.030,.158,.045],[side*.014,.137,.042]],.0010,m.white,9);
+    fitHeadboardItem(p,shelf.lowerY);
   }
   {
-    const p=item('child-bedside-radio','Reddish bedside radio clock',6.720+sx,shelf.z-.015,.227,.102,.105,shelf.lowerY,'IMG_9956.jpeg','Low red-brown radio or alarm-clock case with a dark front and cream square control, as visible beside the owl.');
-    kit.box(p,'red brown clock radio case',.221,.075,.088,0,.042,0,m.red);
-    blob(p,'gently rounded radio top',0,.081,0,.111,.019,.044,m.red);
-    kit.box(p,'radio long dark front inset',.191,.043,.005,0,.049,.046,m.dark);
-    kit.box(p,'radio small cream control panel',.037,.027,.006,-.068,.048,.051,m.white);
-    for(let i=0;i<12;i++)kit.box(p,'fine clock radio speaker grille',.002,.027,.002,.005+i*.005,.048,.051,m.steel);
-    kit.box(p,'radio tuning scale',.057,.004,.003,.014,.063,.053,m.brass);
-    kit.box(p,'radio top switch',.025,.006,.016,-.061,.101,-.006,m.dark);
+    const p=item('child-bedside-radio','Low red-brown bedside radio',6.720+sx,shelf.z-.015,.227,.102,.105,shelf.lowerY,'IMG_0055.jpeg',
+      'Low red-brown rounded case with a long dark front and a pale rectangle at photo-right. Fine grille, tuning marks and unseen controls remain restrained interpretations; no brand or display text is invented.');
+    const outline=new THREE.Shape();outline.moveTo(-.108,.006);outline.lineTo(.108,.006);outline.lineTo(.108,.076);outline.quadraticCurveTo(.106,.096,.088,.096);outline.lineTo(-.088,.096);outline.quadraticCurveTo(-.106,.096,-.108,.076);outline.closePath();
+    kit.mesh(p,'photographed low red brown radio case',new THREE.ExtrudeGeometry(outline,{depth:.086,bevelEnabled:true,bevelSize:.002,bevelThickness:.002,bevelSegments:1,steps:1,curveSegments:5}),m.radioCase,0,0,-.043);
+    kit.box(p,'radio long recessed dark front',.191,.039,.003,0,.045,.047,m.dark);
+    kit.box(p,'radio small cream rectangle at photo right',.031,.022,.004,.071,.047,.051,m.white);
+    for(let i=0;i<12;i++)kit.box(p,'radio fine dark speaker grille',.0012,.023,.001,-.080+i*.005,.044,.049,m.steel);
+    kit.box(p,'radio narrow muted tuning line',.047,.002,.002,.011,.058,.050,m.brass);
+    for(let i=0;i<6;i++)kit.box(p,'radio tiny unlabeled tuning tick',.0009,.003,.001,-.007+i*.007,.056,.051,m.paper);
+    kit.box(p,'radio shallow red front lower lip',.198,.006,.007,0,.021,.049,m.radioCase);
+    fitHeadboardItem(p,shelf.lowerY);
   }
 
   function ellipsoidStripe(p,label,c,rx,ry,rz,points,r,mat=m.furDark){
@@ -388,7 +501,7 @@ export function buildChildhoodKeepsakes(THREE,site,plan,anchors={}){
     fitSupportedItem(p,{facing:'west',surfaceY:quilt.topY,support:'folded quilt',supportId:'child-patchwork-quilt',eastEdge:bedEastEdge,northEdge:quilt.z-quilt.depth/2+.014});
   }
   {
-    const p=item('child-small-brown-plush','Small brown plush toy',6.820+bx,bed.z-bed.depth/2-.24,.236,.184,.280,.006,'IMG_9955.jpeg','Small brown plush companion based on the partially visible soft toy. It sits on the carpet against the east wall beyond the bed foot, facing west, so the quilt and pillow remain clear.',{eras:[1982,1986],eraBasis:'Floor-supported toy outside either sleeping surface; exact ownership date is unknown.'});
+    const p=item('child-small-brown-plush','Small brown plush toy',6.820+bx,bed.z-bed.depth/2-.24,.236,.184,.280,.006,'IMG_9955.jpeg','Small brown plush companion based on the partially visible soft toy. It sits on the carpet against the east wall beyond the bed foot, facing west, so the quilt and pillow remain clear.',{eras:[1981,1987],eraBasis:'Floor-supported toy outside either sleeping surface; exact ownership date is unknown.'});
     blob(p,'small brown plush rounded body',0,.105,0,.072,.087,.053,m.brown);
     blob(p,'small brown plush round head',0,.207,.010,.073,.064,.052,m.brown);
     for(const s of [-1,1]){
@@ -406,7 +519,7 @@ export function buildChildhoodKeepsakes(THREE,site,plan,anchors={}){
   {
     const p=item('child-cream-upright-toy','Cream upright toy with red top and yellow curved piece',6.28+bx,-2.55+bz,.25,.18,.33,.006,'IMG_9962.jpeg',
       'The small object beside the bed has a cream/tan upright, a red rounded top and a yellow curved piece. Its hidden faces, dimensions and placement are estimated. No brand or operating mechanism is assigned.',
-      {eras:[1986],support:'bedroom carpet beside bed',supportId:'child-photo-carpet',identity:'unidentified photographed upright toy',eraBasis:'Visible with the later-childhood racing layout; assigned to 1986.'});
+      {eras:[1987],support:'bedroom carpet beside bed',supportId:'child-photo-carpet',identity:'unidentified photographed upright toy',eraBasis:'Visible with the later-childhood racing layout; assigned to 1987.'});
     kit.box(p,'upright toy broad cream base',.205,.029,.145,0,.0145,0,m.toyCream);
     kit.box(p,'upright toy thin dark base seam',.183,.003,.126,0,.030,0,m.wood);
     kit.box(p,'upright toy tall cream post',.042,.250,.040,-.062,.155,-.019,m.toyCream);
@@ -429,17 +542,23 @@ export function buildChildhoodKeepsakes(THREE,site,plan,anchors={}){
   // The shared kit records nominal dimensions before batching. Replace just the
   // resized/reoriented records with the matching visible geometry measurements.
   for(const fitted of fittedItems)Object.assign(result.items.find(item=>item.id===fitted.id),fitted);
-  result.group.userData={...result.group.userData,photoReferences:['IMG_9956.jpeg','IMG_9955.jpeg','IMG_9948.jpeg','IMG_9962.jpeg'],
+  result.group.userData={...result.group.userData,photoReferences:['IMG_9956.jpeg','IMG_9955.jpeg','IMG_9948.jpeg','IMG_9962.jpeg','IMG_0043.jpeg','IMG_0055.jpeg'],
     northFacing:true,headboardSide:'south',lampScale:.82,plushFacing:'west',supportAnchors:{headboard:shelf,bed,westShelf:west,carpetTopY:.006,eastWall},
+    latestHeadboardRefinement:{sourcePhoto:'IMG_0055.jpeg',era:1987,shelfAnchorsChanged:false,lampScale:.82,
+      upperShelfEastToWest:['child-yellow-drummer-lamp','child-model-tug','child-small-wood-case','child-model-sailboat','child-gray-cat-figure'],
+      lowerShelfEastToWest:['child-blue-globe-toy','child-headboard-books','child-pale-owl','child-bedside-radio'],
+      identifiedFeatures:['yellow drummer with white trousers and green cap','windowed white cabin boat and mast rigging','dark handled case with pale binding','low painted boat with tall red prow','gray long-eared figure with bent forepaws and long tail','blue globe over suspended boatlike cradles','pale owl','red-brown radio with pale rectangle at photo-right'],
+      uncertainty:'Animal species, globe-toy mechanism, worn case-front motif, tiny boat deck detail, exact materials, dimensions and hidden surfaces are not resolved.'},
     note:'Photographed keepsakes and toys; dimensions and unobserved surfaces are modeled estimates. No family portraits are used as textures.'};
   return {...result,notes:[
     'Jared faces north while sitting on the bed, so the photographed headboard and its keepsakes stand on the south side. Photograph-left maps to world east.',
-    'Yellow drummer and blue soldier lamps, four plush toys, two boats, handled case, gray cat, pale owl, globe toy, books and radio follow the supplied photographs.',
+    'Yellow drummer and blue soldier lamps, four plush toys, two boats, handled case, gray long-eared animal figure, pale owl, globe toy, books and radio follow the supplied photographs.',
+    'IMG_0055 refines the 1987 shelf: the second boat has a tall red prow without the previously inferred sail, and the gray figure has long ears, bent forepaws and an extended tail without assigning a species. The radio pale rectangle is on photo-right.',
     'Both soldier lamps are 82% of their previous size, scaled about their supported shelf bases.',
     'All four plush faces look west from the east side of the room. Tiger and rag doll sit on the mattress, yellow cloth animal on the quilt, and small brown companion on the carpet beyond the bed foot.',
-    'A small cream/tan upright toy with a red top and yellow curved piece rests on the carpet beside the bed in 1986. Its identity and hidden construction remain unspecified.',
-    'Visible transformed vertex bounds determine the resized lamps and relocated plush footprints and heights. They add no separate walking collision volumes.',
-    'In 1982 the later headboard keepsakes and mattress/quilt-supported toys are hidden. The blue soldier lamp rests on the pale cabinet beside the changing dresser shown in IMG_0043. The yellow drummer lamp uses an inferred position on the existing north drawer chest. The floor-supported brown toy remains.',
+    'A small cream/tan upright toy with a red top and yellow curved piece rests on the carpet beside the bed in 1987. Its identity and hidden construction remain unspecified.',
+    'Visible transformed vertex bounds determine all nine headboard keepsake footprints and support heights, as well as the resized lamps and relocated plush toys. They add no separate walking collision volumes.',
+    'In 1981 the later headboard keepsakes and mattress/quilt-supported toys are hidden. The blue soldier lamp rests on the pale cabinet beside the changing dresser shown in IMG_0043. The yellow drummer lamp uses an inferred position on the existing north drawer chest. The floor-supported brown toy remains.',
     'Toy identities, exact dimensions, reverse sides and the blue lamp’s resting location remain inferred.',
   ]};
 }

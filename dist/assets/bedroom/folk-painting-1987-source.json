@@ -1,0 +1,31 @@
+{
+  "reference": "IMG_0055.jpeg",
+  "confirmedYear": 1987,
+  "sourceArchive": "assets/source/family-photos/IMG_0055.jpeg",
+  "sourceSha256": "b9133ae01b82704fdc94c7af67bce359654d5a4782ac5d84d4d5582db24ee246",
+  "sourceDimensions": [
+    1536,
+    1152
+  ],
+  "generatedArchive": "assets/source/bedroom-artwork/folk-painting-1987-reconstruction.png",
+  "generatedSha256": "9d127a5b305d585845767cfc106da26a593547e0ebca06ae73ac631572106eae",
+  "runtimeAsset": "assets/bedroom/folk-painting-1987.webp",
+  "runtimeSha256": "05e999205da6cdaa5b1158392751a8011423fd91cea5b7c598554f8beab56845",
+  "dimensions": [
+    1616,
+    973
+  ],
+  "generationTool": "image_gen.imagegen, built-in reference edit",
+  "method": "Reference-guided recreation of the single painting, isolated and rectified, with conservative reconstruction of occluded or cropped areas. Runtime WebP encoding at original generated dimensions.",
+  "visibleComposition": "Navy sky, pale clouds, orange sun, dark ground, pale green/teal/ochre trees, cream and red figures, two groups of village houses, green leaves with ochre motifs, gray and brown animals.",
+  "limitations": [
+    "This is a close recreation, not an exact original-pixel recovery.",
+    "The small lower area behind the child, the clipped top edge and flash-obscured patch cannot be confirmed from this photo.",
+    "The artist, origin, medium and story depicted are unconfirmed.",
+    "Model size and location are estimated relative to the existing shelf."
+  ],
+  "peopleIncluded": false,
+  "roomIncluded": false,
+  "addedFrame": false,
+  "mirrored": false
+}

@@ -139,7 +139,7 @@ export const toyFigureCatalog=[
     "transparent": false,
     "source": "User photograph IMG_0038.jpeg",
     "eras": [
-      1986
+      1987
     ],
     "releaseYear": null
   },
@@ -165,7 +165,7 @@ export const toyFigureCatalog=[
     "transparent": false,
     "source": "User photograph IMG_0037.jpeg",
     "eras": [
-      1986
+      1987
     ],
     "releaseYear": null
   },
@@ -191,7 +191,7 @@ export const toyFigureCatalog=[
     "transparent": false,
     "source": "User photograph IMG_0039.png",
     "eras": [
-      1986
+      1987
     ],
     "releaseYear": null
   },
@@ -217,7 +217,7 @@ export const toyFigureCatalog=[
     "transparent": false,
     "source": "User photograph IMG_0034.jpeg",
     "eras": [
-      1986
+      1987
     ],
     "releaseYear": 1985
   },
@@ -243,7 +243,7 @@ export const toyFigureCatalog=[
     "transparent": false,
     "source": "https://battleramblog.com/buzz-off-heroic-spy-in-the-sky-1984/",
     "eras": [
-      1986
+      1987
     ],
     "releaseYear": 1984
   },
@@ -269,7 +269,7 @@ export const toyFigureCatalog=[
     "transparent": false,
     "source": "https://battleramblog.com/hordak-ruthless-leader-of-the-evil-horde-1985/",
     "eras": [
-      1986
+      1987
     ],
     "releaseYear": 1985
   },
@@ -295,7 +295,7 @@ export const toyFigureCatalog=[
     "transparent": false,
     "source": "https://motuvintagevariants.com/products/taiwan-he-man",
     "eras": [
-      1986
+      1987
     ],
     "releaseYear": 1982
   },
@@ -321,7 +321,7 @@ export const toyFigureCatalog=[
     "transparent": false,
     "source": "https://motuvintagevariants.com/products/usa-battle-armor-skeletor",
     "eras": [
-      1986
+      1987
     ],
     "releaseYear": 1984
   },
@@ -347,7 +347,7 @@ export const toyFigureCatalog=[
     "transparent": false,
     "source": "https://twistedtoys.co.uk/products/vintage-1986-80s-rock-lords-granite-good-rock-warrior-transforming-action-figure",
     "eras": [
-      1986
+      1987
     ],
     "releaseYear": 1986
   },
@@ -373,7 +373,7 @@ export const toyFigureCatalog=[
     "transparent": false,
     "source": "https://thetoycollectorsguide.com/super-powers-collection-1984/",
     "eras": [
-      1986
+      1987
     ],
     "releaseYear": 1984
   },
@@ -399,7 +399,7 @@ export const toyFigureCatalog=[
     "transparent": false,
     "source": "https://thetoycollectorsguide.com/super-powers-collection-1984/",
     "eras": [
-      1986
+      1987
     ],
     "releaseYear": 1984
   },
@@ -425,7 +425,7 @@ export const toyFigureCatalog=[
     "transparent": false,
     "source": "https://www.tfu.info/Gobots/Renegades/Cy-Kill/cy-kill.htm",
     "eras": [
-      1986
+      1987
     ],
     "releaseYear": 1983
   },
@@ -451,7 +451,7 @@ export const toyFigureCatalog=[
     "transparent": false,
     "source": "User photograph IMG_0034.jpeg",
     "eras": [
-      1986
+      1987
     ],
     "releaseYear": 1986
   },
@@ -477,7 +477,7 @@ export const toyFigureCatalog=[
     "transparent": false,
     "source": "https://www.3djoes.com/recondo.html",
     "eras": [
-      1986
+      1987
     ],
     "releaseYear": 1984
   },
@@ -503,7 +503,7 @@ export const toyFigureCatalog=[
     "transparent": false,
     "source": "https://www.3djoes.com/copperhead.html",
     "eras": [
-      1986
+      1987
     ],
     "releaseYear": 1984
   },
@@ -529,7 +529,7 @@ export const toyFigureCatalog=[
     "transparent": false,
     "source": "https://collections.vam.ac.uk/item/O36382/twin-twist-transformer-takara/",
     "eras": [
-      1986
+      1987
     ],
     "releaseYear": 1985
   },
@@ -555,7 +555,7 @@ export const toyFigureCatalog=[
     "transparent": false,
     "source": "https://www.tfu.info/1989/Autobot/Bumblebee/bumblebee.htm",
     "eras": [
-      1986
+      1987
     ],
     "releaseYear": 1989
   }
@@ -565,5 +565,5 @@ export const toyFigureCatalog=[
 export const toySceneArtwork={
   id:'unified-toy-scene',filename:'toy-collection-white.png',
   width:3640,height:870,canvasWidth:2184,canvasHeight:522,
-  background:'#ffffff',uniqueToyCount:17,eras:[1986],
+  background:'#ffffff',uniqueToyCount:17,eras:[1987],
 };

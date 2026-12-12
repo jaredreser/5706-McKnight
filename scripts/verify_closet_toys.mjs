@@ -54,7 +54,7 @@ check('all 17 original catalog IDs remain metadata for the one scene',()=>{
   assert.equal(model.group.userData.collectionMembers,model.collectionMembers);
   for(const member of model.collectionMembers){
     assert.equal(member.sceneId,display.id);assert.equal(member.individualGeometry,false);
-    assert.deepEqual(member.eras,[1986]);
+    assert.deepEqual(member.eras,[1987]);
     assert(!model.items.some(item=>item.id===member.id));
   }
   const bumblebee=model.collectionMembers.find(member=>member.toyId==='pretender-bumblebee');
@@ -107,7 +107,7 @@ check('the full-white canvas contains wide and tall source scenes without changi
   assert.equal(toySceneContain({...toySceneArtwork,width:0,height:0}),null);
 });
 
-check('1982 shows the empty white backing and 1986 shows one stable unlit scene texture',()=>{
+check('1981 shows the empty white backing and 1987 shows one stable unlit scene texture',()=>{
   const texture=new THREE.Texture();
   const textured=buildClosetToyShelf(THREE,site,floorPlan,{toySceneTexture:texture});
   const image=textured.group.children.find(mesh=>mesh.material?.userData?.role==='closet-toy-scene');
@@ -115,17 +115,17 @@ check('1982 shows the empty white backing and 1986 shows one stable unlit scene 
   assert.equal(image.material.transparent,false);assert.equal(image.material.depthWrite,true);
   assert.equal(image.material.color.getHex(),0xffffff);
   assert.equal(image.castShadow,false);assert.equal(image.receiveShadow,false);
-  for(const year of [1982,1986,1982,1986]){
+  for(const year of [1981,1987,1981,1987]){
     textured.setEra(year);
-    assert.equal(textured.items.filter(item=>item.active).length,year===1982?1:2);
-    assert.equal(image.visible,year===1986);
-    assert(textured.collectionMembers.every(member=>member.active===(year===1986)));
+    assert.equal(textured.items.filter(item=>item.active).length,year===1981?1:2);
+    assert.equal(image.visible,year===1987);
+    assert(textured.collectionMembers.every(member=>member.active===(year===1987)));
     assert.equal(image.material.map,texture);assert.equal(textured.colliders[0].enabled,true);
   }
   textured.setVisible(false);assert(textured.group.children.every(mesh=>!mesh.visible));
-  textured.setEra(1982);textured.setVisible(true);assert.equal(image.visible,false);
+  textured.setEra(1981);textured.setVisible(true);assert.equal(image.visible,false);
   assert(textured.group.children.filter(mesh=>mesh!==image).every(mesh=>mesh.visible));
-  textured.setEra(1986);assert.equal(image.visible,true);
+  textured.setEra(1987);assert.equal(image.visible,true);
   texture.dispose();
 });
 

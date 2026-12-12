@@ -32,62 +32,62 @@ function horizontalOverlap(a,b){return a.minX<b.maxX&&a.maxX>b.minX&&a.minZ<b.ma
 check('same-material meshes separate by era and neighbor ownership before batching',()=>{
   const kit=createFurnishingKit(THREE,{floorY:0},'Era batching fixture');
   const shared=kit.material('Era verification shared paint',0xaa7744);
-  for(const [id,eras,spatialScope,x] of [['both',undefined,'lot',0],['baby',[1982],'lot',2],['child',[1986],'lot',4],['neighbor',undefined,'east-neighbor',6]]){
+  for(const [id,eras,spatialScope,x] of [['both',undefined,'lot',0],['baby',[1981],'lot',2],['child',[1987],'lot',4],['neighbor',undefined,'east-neighbor',6]]){
     const object=kit.item({id,roomId:'fixture',x,z:0,width:1,depth:1,height:1,eras,spatialScope});
     kit.box(object,`${id} solid`,1,1,1,0,.5,0,shared);
   }
   const model=kit.finish();assert.equal(model.group.children.length,4);
-  for(const year of [1986,1982,1986]){
+  for(const year of [1987,1981,1987]){
     model.setEra(year);eraState(model,year);
     for(const record of model.items)visible(model,record.id,record.eras.includes(year));
   }
   assert.equal(batchesFor(model,'neighbor')[0].userData.monochrome,true);
   for(const id of ['both','baby','child'])assert.equal(batchesFor(model,id)[0].userData.monochrome,false);
-  model.setVisible(false);model.setEra(1982);eraState(model,1982,false);
-  model.setVisible(true);eraState(model,1982);
-  for(const bad of [1984,'1982',null])assert.throws(()=>model.setEra(bad),/1982 or 1986/);
-  assert.equal(model.getEra(),1982);
+  model.setVisible(false);model.setEra(1981);eraState(model,1981,false);
+  model.setVisible(true);eraState(model,1981);
+  for(const bad of [1982,1984,1986,'1981',null])assert.throws(()=>model.setEra(bad),/1981 or 1987/);
+  assert.equal(model.getEra(),1981);
 });
 
 check('playset alternates toddler and horse seats without hidden collision or extra slots',()=>{
   const backyard=buildBackyardMemories(THREE,site),originalColliders=[...backyard.colliders];
-  for(const year of [1986,1982,1986,1982]){
+  for(const year of [1987,1981,1987,1981]){
     backyard.setEra(year);eraState(backyard,year);
     visible(backyard,'backyard-fort-swings',true);
-    visible(backyard,'backyard-toddler-swing',year===1982);
-    visible(backyard,'backyard-horse-swing',year===1986);
+    visible(backyard,'backyard-toddler-swing',year===1981);
+    visible(backyard,'backyard-horse-swing',year===1987);
     visible(backyard,'backyard-child-picnic-table',true);
-    for(const [id,expected] of [['backyard-toddler-swing',year===1982],['backyard-horse-swing',year===1986]]){
+    for(const [id,expected] of [['backyard-toddler-swing',year===1981],['backyard-horse-swing',year===1987]]){
       const solids=backyard.colliders.filter(c=>c.itemId===id);assert(solids.length>0);
       assert(solids.every(c=>c.enabled===expected),`${id}: invisible seat must not obstruct the visitor`);
     }
     assert.equal(backyard.colliders.length,originalColliders.length);
     backyard.colliders.forEach((c,i)=>assert.equal(c,originalColliders[i]));
   }
-  backyard.setVisible(false);backyard.setEra(1986);eraState(backyard,1986,false);
-  backyard.setVisible(true);eraState(backyard,1986);
-  assert.throws(()=>backyard.setEra(1984),/1982 or 1986/);
-  assert.equal(backyard.getEra(),1986);
+  backyard.setVisible(false);backyard.setEra(1987);eraState(backyard,1987,false);
+  backyard.setVisible(true);eraState(backyard,1987);
+  assert.throws(()=>backyard.setEra(1984),/1981 or 1987/);
+  assert.equal(backyard.getEra(),1987);
 });
 
 const tvTexture=new THREE.Texture(),powerCalls=[];
 const furnishings=buildFurnishings(THREE,site,floorPlan,{tvSlideshow:{texture:tvTexture},onTVPowerChange:on=>powerCalls.push(on)});
 const props=buildPhotoProps(THREE,site);
-const laterIds=['child-bed','child-patchwork-quilt','child-headboard-shelves','child-yellow-drummer-lamp','child-shelf','child-blue-soldier-lamp','child-stuffed-tiger','child-red-yarn-rag-doll','child-yellow-cloth-animal','child-reser-shirt','child-red-striped-polo','child-taekwondo-uniform','child-comic-stack','child-table-comic','child-slot-car-racing-set','child-racing-controller','child-racing-controller-cord','child-cream-upright-toy'];
-const babyIds=['child-crib-1982','child-yellow-drummer-lamp-1982','child-blue-soldier-lamp-1982','child-changing-dresser-1982','child-changing-top-cloth-1982','child-changing-pad-1982','child-baby-powder-1982','child-nursery-lamp-stand-1982','child-rainbow-mobile-1982','baby-woven-bassinet-1982','baby-walker-1982'];
-const sharedIds=['family-green-padded-chair','family-corner-hex-table','family-telephone-table','family-corner-brass-urn-lamp','child-photo-carpet','child-small-brown-plush','child-table','hall-bath-orange-cup','hall-bath-turquoise-container','family-sofa-panda','family-table-white-bowl','kitchen-counter-stool-west','kitchen-counter-stool-east','kitchen-counter-brown-crock','kitchen-counter-small-lidded-jar','kitchen-counter-dark-lidded-dish'];
+const laterIds=['family-green-padded-chair','family-chair-chevron-afghan','family-telephone-table','family-cream-corded-telephone','family-telephone-coiled-cord','family-glass-reading-lamp','family-telephone-table-stemmed-glass','family-drawing-portrait','family-drawing-landscape','family-drawing-abstract','child-bed','child-patchwork-quilt','child-headboard-shelves','child-yellow-drummer-lamp','child-shelf','child-blue-soldier-lamp','child-stuffed-tiger','child-red-yarn-rag-doll','child-yellow-cloth-animal','child-reser-shirt','child-red-striped-polo','child-taekwondo-uniform','child-comic-stack','child-table-comic','child-slot-car-racing-set','child-racing-controller','child-racing-controller-cord','child-cream-upright-toy'];
+const babyIds=['family-wooden-crib-1981','family-crib-star-cloud-mobile-1981','child-crib-1982','child-yellow-drummer-lamp-1982','child-blue-soldier-lamp-1982','child-changing-dresser-1982','child-changing-top-cloth-1982','child-changing-pad-1982','child-baby-powder-1982','child-nursery-lamp-stand-1982','child-rainbow-mobile-1982','baby-woven-bassinet-1982','baby-walker-1982'];
+const sharedIds=['family-corner-hex-table','family-corner-brass-urn-lamp','child-photo-carpet','child-small-brown-plush','child-table','hall-bath-orange-cup','hall-bath-turquoise-container','family-sofa-panda','family-table-white-bowl','kitchen-counter-stool-west','kitchen-counter-stool-east','kitchen-counter-brown-crock','kitchen-counter-small-lidded-jar','kitchen-counter-dark-lidded-dish'];
 
-check('1986 defaults and 1982 substitutions show exactly the intended sleeping furniture and outfits',()=>{
-  assert.equal(furnishings.getEra(),1986);assert.equal(props.getEra(),1986);
-  for(const year of [1986,1982,1986]){
+check('1987 defaults and 1981 substitutions show exactly the intended bedroom and family-room furniture, drawings and outfits',()=>{
+  assert.equal(furnishings.getEra(),1987);assert.equal(props.getEra(),1987);
+  for(const year of [1987,1981,1987]){
     furnishings.setEra(year);eraState(furnishings,year);
-    for(const id of laterIds)visible(furnishings,id,year===1986);
-    for(const id of babyIds)visible(furnishings,id,year===1982);
+    for(const id of laterIds)visible(furnishings,id,year===1987);
+    for(const id of babyIds)visible(furnishings,id,year===1981);
     for(const id of sharedIds)visible(furnishings,id,true);
-    assert.match(furnishings.getRoomSummary('child'),year===1982?/crib/:/Yellow bed/);
-    if(year===1982)assert.doesNotMatch(furnishings.getRoomSummary('child-closet'),/shirt|uniform|comic/i);
+    assert.match(furnishings.getRoomSummary('child'),year===1981?/crib/:/Yellow bed/);
+    if(year===1981)assert.doesNotMatch(furnishings.getRoomSummary('child-closet'),/shirt|uniform|comic/i);
   }
-  for(const record of furnishings.items.filter(record=>record.supportId==='child-bed'||record.supportId==='child-patchwork-quilt'||record.supportId==='child-headboard-shelves'))assert.deepEqual(record.eras,[1986],`${record.id}: hidden support cannot leave floating details`);
+  for(const record of furnishings.items.filter(record=>record.supportId==='child-bed'||record.supportId==='child-patchwork-quilt'||record.supportId==='child-headboard-shelves'))assert.deepEqual(record.eras,[1987],`${record.id}: hidden support cannot leave floating details`);
 });
 
 check('crib remains inside the existing bed footprint with a flat low mattress and clear floor toy',()=>{
@@ -101,12 +101,12 @@ check('crib remains inside the existing bed footprint with a flat low mattress a
   const batch=batchesFor(furnishings,crib.id),parts=batch.flatMap(mesh=>mesh.userData.parts);
   assert(parts.some(name=>name==='low flat yellow crib mattress'));
   assert(!parts.some(name=>/pillow|bolster|quilt|bumper|plush/i.test(name)));
-  const mattress=batch.find(mesh=>mesh.material.name==='1982 crib flat yellow mattress cover');
+  const mattress=batch.find(mesh=>mesh.material.name==='1981 crib flat yellow mattress cover');
   const bounds=new THREE.Box3().setFromObject(mattress);close(bounds.max.y,floorPlan.floorY+.37);
   assert(!horizontalOverlap(a,footprintBounds(item(furnishings,'child-small-brown-plush'))));
 });
 
-check('1982 lamps rest on the photographed pale cabinet and the northern drawer chest',()=>{
+check('1981 lamps rest on the photographed pale cabinet and the northern drawer chest',()=>{
   const lamps=[];
   for(const [lampId,supportId] of [['child-blue-soldier-lamp-1982','child-nursery-lamp-stand-1982'],['child-yellow-drummer-lamp-1982','child-drawers']]){
     const lamp=item(furnishings,lampId),shelf=item(furnishings,supportId),support=footprintBounds(shelf),bounds=footprintBounds(lamp);lamps.push(lamp);
@@ -114,32 +114,32 @@ check('1982 lamps rest on the photographed pale cabinet and the northern drawer 
     assert(bounds.minX>=support.minX&&bounds.maxX<=support.maxX&&bounds.minZ>=support.minZ&&bounds.maxZ<=support.maxZ);
     close(lamp.geometryBounds.min[1],floorPlan.floorY+shelf.height);
     close(lamp.uniformScale,.82);
-    assert.deepEqual(lamp.eras,[1982]);assert(shelf.eras.includes(1982));
+    assert.deepEqual(lamp.eras,[1981]);assert(shelf.eras.includes(1981));
   }
   assert(!horizontalOverlap(...lamps.map(footprintBounds)));
 });
 
 check('comparison and cutaway remain independent of era without re-enabling hidden collisions',()=>{
   furnishings.setCutaway(true);
-  for(const year of [1982,1986]){
+  for(const year of [1981,1987]){
     furnishings.setVisible(false);furnishings.setEra(year);eraState(furnishings,year,false);
     furnishings.setVisible(true);eraState(furnishings,year);
     visible(furnishings,'child-photo-wall-finish',false);
     visible(furnishings,'family-drawing-portrait',false);
-    visible(furnishings,year===1982?'child-crib-1982':'child-bed',true);
+    visible(furnishings,year===1981?'child-crib-1982':'child-bed',true);
   }
   furnishings.setCutaway(false);visible(furnishings,'child-photo-wall-finish',true);visible(furnishings,'family-drawing-portrait',true);
 });
 
-check('carriage, spring horse and Mom’s child-seat bicycle appear only in 1982 while the red bicycle appears only in 1986',()=>{
+check('carriage, spring horse and Mom’s child-seat bicycle appear only in 1981 while the red bicycle appears only in 1987',()=>{
   const colliders=props.colliders,saved=[...colliders];
-  for(const year of [1986,1982,1986]){
+  for(const year of [1987,1981,1987]){
     props.setEra(year);eraState(props,year);
-    visible(props,'photo-red-bicycle',year===1986);
-    visible(props,'photo-baby-carriage',year===1982);
-    visible(props,'photo-spring-horse',year===1982);
-    visible(props,'photo-mothers-bicycle',year===1982);
-    props.setVisible(false);props.setEra(year===1982?1986:1982);eraState(props,props.getEra(),false);
+    visible(props,'photo-red-bicycle',year===1987);
+    visible(props,'photo-baby-carriage',year===1981);
+    visible(props,'photo-spring-horse',year===1981);
+    visible(props,'photo-mothers-bicycle',year===1981);
+    props.setVisible(false);props.setEra(year===1981?1987:1981);eraState(props,props.getEra(),false);
     props.setEra(year);props.setVisible(true);eraState(props,year);
   }
   assert.equal(props.colliders,colliders);assert.deepEqual(props.colliders,saved);
@@ -151,10 +151,10 @@ check('era switching preserves renderer resources, stable collider objects and t
   const tv=furnishings.interactives.find(interactive=>interactive.id==='family-tv-power');assert(tv);
   assert.equal(tv.getState().on,true);assert(resources.some(resource=>resource.map===tvTexture));
   const firstCalls=powerCalls.length;
-  for(const year of [1982,1986,1982,1986])furnishings.setEra(year);
+  for(const year of [1981,1987,1981,1987])furnishings.setEra(year);
   assert.equal(tv.getState().on,true);assert.equal(powerCalls.length,firstCalls);
   tv.activate();assert.equal(tv.getState().on,false);const offCalls=powerCalls.length;
-  furnishings.setEra(1982);furnishings.setEra(1986);
+  furnishings.setEra(1981);furnishings.setEra(1987);
   assert.equal(tv.getState().on,false);assert.equal(powerCalls.length,offCalls);
   tv.activate();assert.equal(tv.getState().on,true);
   assert.equal(furnishings.colliders,array);assert.equal(furnishings.items,records);
@@ -162,7 +162,7 @@ check('era switching preserves renderer resources, stable collider objects and t
   recordRefs.forEach((record,index)=>assert.equal(furnishings.items[index],record));
   assert.deepEqual(meshes(furnishings.group),objects);
   for(const resource of resources){assert.equal(resource.mesh.geometry,resource.geometry);assert.equal(resource.mesh.material,resource.material);assert.equal(resource.mesh.material.map,resource.map);}
-  assert.throws(()=>furnishings.setEra(1983),/1982 or 1986/);assert.equal(furnishings.getEra(),1986);
+  assert.throws(()=>furnishings.setEra(1983),/1981 or 1987/);assert.equal(furnishings.getEra(),1987);
 });
 
 check('the actual east-neighbor cable tree has separate forced-monochrome batches',()=>{
@@ -188,7 +188,7 @@ check('both eras retain clear furnished kitchen and utility entrances with stabl
     return colliders.filter(c=>c.enabled!==false&&(c.maxY??Infinity)>floor+.06&&(c.minY??-Infinity)<floor+1.85&&x>c.minX-.22&&x<c.maxX+.22&&z>c.minZ-.22&&z<c.maxZ+.22);
   };
   const doors=[['kitchenDoor',[1,0,0]],['utilityDoor',[0,0,-1]]];
-  for(const year of [1986,1982,1986]){
+  for(const year of [1987,1981,1987]){
     furnishings.setEra(year);props.setEra(year);backyard.setEra(year);
     for(const open of [false,true]){
       house.setDoorsOpen(open);

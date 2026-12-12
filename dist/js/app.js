@@ -12,6 +12,7 @@ import {buildVehicles} from './vehicles.js';
 import {buildFurnishings,findRoomWalkPoint,furnishingRoomSummaries} from './furnishings.js';
 import {buildBackyardMemories} from './backyard-memories.js';
 import {buildPhotoProps} from './photo-props.js';
+import {utilityPosterArtwork} from './kitchen-utility.js';
 import {createBedroomPhotoAssets} from './bedroom-photo-assets.js';
 import {createTVRoomPhotoAssets} from './tv-room-photo-assets.js';
 import {createClosetToyAssets} from './closet-toy-assets.js';
@@ -21,6 +22,7 @@ import {createDrivingController} from './driving.js';
 import {createGameInput} from './game-input.js';
 import {createCompass} from './compass.js';
 import {walkView,walkingFov} from './walk-view.js';
+import {daylightSky,buildDaylightSky} from './sky.js';
 
 const $=s=>document.querySelector(s);
 const compass=createCompass({element:$('#compass'),direction:$('#compass-direction'),bearing:$('#compass-bearing')});
@@ -47,8 +49,8 @@ renderer.domElement.tabIndex=0;
 renderer.domElement.setAttribute('aria-label','3D view. In Walk, use Up or W to move, Left and Right to turn, and Space to interact. Tap then hold forward for double speed.');
 
 const scene=new THREE.Scene();
-scene.background=new THREE.Color(0xc6c6c6);
-scene.fog=new THREE.Fog(0xc6c6c6,135,340);
+scene.background=new THREE.Color(daylightSky.horizon);
+scene.fog=new THREE.Fog(daylightSky.horizon,135,340);
 const perspective=new THREE.PerspectiveCamera(walkView.orbitFov,innerWidth/innerHeight,.08,500);
 const ortho=new THREE.OrthographicCamera(-30,30,30,-30,.1,250);
 let camera=perspective;
@@ -63,12 +65,10 @@ const fill=new THREE.DirectionalLight(0xd7e9f4,.48);fill.position.set(24,12,-14)
 // Sky and environment are original gradients, keeping the walkthrough self-contained.
 const skyCanvas=document.createElement('canvas');skyCanvas.width=1024;skyCanvas.height=512;
 const skyCtx=skyCanvas.getContext('2d');const skyGrad=skyCtx.createLinearGradient(0,0,0,512);
-skyGrad.addColorStop(0,'#6faccb');skyGrad.addColorStop(.43,'#c2d9dd');skyGrad.addColorStop(.51,'#e1e5d4');skyGrad.addColorStop(.53,'#a3ac7f');skyGrad.addColorStop(1,'#667c4f');skyCtx.fillStyle=skyGrad;skyCtx.fillRect(0,0,1024,512);
+skyGrad.addColorStop(0,'#'+daylightSky.zenith.toString(16));skyGrad.addColorStop(.50,'#'+daylightSky.horizon.toString(16));skyGrad.addColorStop(.53,'#a3ac7f');skyGrad.addColorStop(1,'#667c4f');skyCtx.fillStyle=skyGrad;skyCtx.fillRect(0,0,1024,512);
 const envTexture=new THREE.CanvasTexture(skyCanvas);envTexture.mapping=THREE.EquirectangularReflectionMapping;envTexture.colorSpace=THREE.SRGBColorSpace;
 const pmrem=new THREE.PMREMGenerator(renderer);const env=pmrem.fromEquirectangular(envTexture);scene.environment=env.texture;pmrem.dispose();envTexture.dispose();
-const skyMat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:{top:{value:new THREE.Color(0x9f9f9f)},bottom:{value:new THREE.Color(0xe1e1e1)}},vertexShader:'varying vec3 vWorld; void main(){vec4 p=modelMatrix*vec4(position,1.0);vWorld=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',fragmentShader:'uniform vec3 top;uniform vec3 bottom;varying vec3 vWorld;void main(){float h=normalize(vWorld).y;gl_FragColor=vec4(mix(bottom,top,pow(max(h,0.0),0.55)),1.0);}' });
-skyMat.userData.keepColor=true; // Already neutral; no property shader is needed.
-scene.add(new THREE.Mesh(new THREE.SphereGeometry(350,24,16),skyMat));
+scene.add(buildDaylightSky(THREE));
 
 const mats=makeMaterials(THREE,renderer);
 const house=buildHouse(THREE,site,mats);
@@ -76,7 +76,7 @@ const grounds=buildGrounds(THREE,site,mats);
 const neighborhood=buildNeighborhood(THREE,site,mats);
 const interior=buildInterior(THREE,site,floorPlan);
 const vehicles=buildVehicles(THREE,site);
-const bedroomPhotoAssets=createBedroomPhotoAssets(THREE);
+const bedroomPhotoAssets=createBedroomPhotoAssets(THREE, [utilityPosterArtwork]);
 const tvRoomPhotoAssets=createTVRoomPhotoAssets(THREE);
 const closetToyAssets=createClosetToyAssets(THREE);
 const tvSlideshow=createTVPhotoSlideshow(THREE,{slides:tvPhotoSlides});
@@ -115,12 +115,12 @@ dim([10.5,site.lot.z0],[10.5,site.lot.z1],'Rear fence to walk · 39 m',[4.1,0],7
 dim([site.garage.x0,-20],[site.garage.x1,-20],'Garage · 7.5 × 7.1 m',[0,1],6);
 dim([13.5,site.street.z0],[13.5,site.street.z1],'Street · 7.6 m',[3.9,0],5.6);
 function updateMeasures(year){
-  const oakHeight=year===1982?.762:site.sapling.height;
+  const oakHeight=year===1981?.762:site.sapling.height;
   const values=[['Roof span','16.5 m · 54.3 ft'],['Garage roof','7.5 × 7.1 m'],['Sidewalk','1.1 m · 3.5 ft'],['Grass berm','2.3 m · 7.7 ft'],['Street width','7.6 m · 24.9 ft'],['Young oak',`${oakHeight.toFixed(2)} m · ${(oakHeight/0.3048).toFixed(1)} ft`]];
   $('#measure-values').innerHTML=values.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
 }
 
-let view='aerial',yaw=.40,pitch=.63,distance=55,target=new THREE.Vector3(-1,0,-8),panTarget=target.clone();
+let view='walk',yaw=.40,pitch=.63,distance=55,target=new THREE.Vector3(-1,0,-8),panTarget=target.clone();
 let walkYaw=0,walkPitch=0,walkPos=new THREE.Vector3(1.35,surfaceHeight(1.35,8.8)+walkView.eyeHeight,8.8);
 let selectedRoom=null,showRoomNames=false,hasWalked=false;
 const keys=input.keys;const touches=new Map();let drag=null,pinchDistance=0;
@@ -369,21 +369,25 @@ function applyYear(year,{announce=true}={}){
   const disabled=new Set(colliders.filter(c=>c.enabled===false));
   resetControls();driving.pause();
   house.setEra(year);furnishings.setEra(year);photoProps.setEra(year);grounds.setEra(year);backyard.setEra(year);
-  $('#room-drawing').setAttribute('href',year===1982?'./previews/furnished-plan-1982.svg':'./previews/furnished-plan.svg');
+  $('#room-drawing').setAttribute('href',year===1981?'./previews/furnished-plan-1981.svg':'./previews/furnished-plan.svg');
   // A newly visible crib or outdoor toy must not trap a visitor or parked car.
   driving.clearNewObstacles(colliders.filter(c=>disabled.has(c)&&c.enabled!==false));
   clearWalkingPosition();
   updateMeasures(year);if(selectedRoom)selectRoom(selectedRoom);updatePlayHUD();
   if(announce){
-    notifyPlayer(year===1982?'1982 · Baby years':'1986 · Little-boy years');
+    notifyPlayer(String(year));
     renderer.domElement.focus({preventScroll:true});
   }
 }
 const requestedYear=Number(new URL(location.href).searchParams.get('year'));
-const eraControls=createEraControls({document,initialYear:requestedYear===1982?1982:1986,onChange:year=>applyYear(year),onActivate:()=>renderer.domElement.focus({preventScroll:true})});
+// Older saved links keep their early/later scene assignment at the URL boundary.
+// Runtime year controls and model setters accept only the corrected years.
+const legacyYearAliases={1982:1981,1986:1987};
+const initialYear=legacyYearAliases[requestedYear]??requestedYear;
+const eraControls=createEraControls({document,initialYear,onChange:year=>applyYear(year),onActivate:()=>renderer.domElement.focus({preventScroll:true})});
 applyYear(eraControls.getYear(),{announce:false});
 const initialView=new URL(location.href).searchParams.get('view');
-chooseView(['rooms','cutaway','front','yard','walk','plan'].includes(initialView)?initialView:'aerial');requestAnimationFrame(animate);
+chooseView(['aerial','rooms','cutaway','front','yard','walk','plan'].includes(initialView)?initialView:'walk');requestAnimationFrame(animate);
 
 // Small read-only inspection surface for verifying the geometry and running view checks.
 window.mcknight={site,calibration,floorPlan,scene,renderer,house,grounds,neighborhood,propertyColor,interior,vehicles,furnishings,backyard,photoProps,driving,tvSlideshow,get year(){return eraControls.getYear();},setYear:eraControls.setYear,get camera(){return camera;},get view(){return view;},get player(){return {x:walkPos.x,z:walkPos.z,yaw:walkYaw};},chooseView,get statistics(){return{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries};}};

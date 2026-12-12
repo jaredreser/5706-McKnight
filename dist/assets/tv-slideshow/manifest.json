@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "slideCount": 49,
+  "slideCount": 57,
   "secondsPerSlide": 5,
-  "loopDurationSeconds": 245,
+  "loopDurationSeconds": 285,
   "settings": {
     "format": "image/webp",
     "maxEdge": 960,
@@ -19,9 +19,16 @@
       "IMG_0042.jpeg",
       "IMG_0043.jpeg",
       "IMG_0044.jpeg",
-      "IMG_0045.jpeg"
+      "IMG_0045.jpeg",
+      "IMG_0046.jpeg",
+      "IMG_0055.jpeg",
+      "IMG_0051.jpeg",
+      "IMG_0056.jpeg",
+      "IMG_0053.jpeg",
+      "IMG_0048(1).jpeg",
+      "IMG_0049.jpeg"
     ],
-    "retainedFrames": "The first 48 slides retain their existing frames, encoded bytes and per-slide records. The first 43 preserve full source frames; IMG_0040.jpeg through IMG_0044.jpeg retain their earlier print crops. Only the new IMG_0045.jpeg front-house print is prepared in this extension."
+    "retainedFrames": "The first 56 slides retain their existing frames, encoded bytes and per-slide records. The first 43 and the already close-cropped IMG_0062.jpeg wagon preserve their complete supplied frames; the twelve existing print crops remain unchanged. Only the new IMG_0049.jpeg family/crib print is rectified in this extension. The byte-identical IMG_0053(1).jpeg patio reupload is recorded as a duplicate alias without another slide."
   },
   "display": "Existing in-scene television only; slideshow timing and framing are handled by the television runtime.",
   "duplicates": [
@@ -36,11 +43,17 @@
       "duplicateOf": "IMG_9959.jpeg",
       "sourceSha256": "8cfcef56c780d23d0db1707b5b50a709d418d9442cd7ff062ed57c1ece2c3baf",
       "reason": "Byte-identical reupload; the original already appears once in the slideshow."
+    },
+    {
+      "sourceFilename": "IMG_0053(1).jpeg",
+      "duplicateOf": "IMG_0053.jpeg",
+      "sourceSha256": "64d7352cc39b02598ca04ae1f907d7750d8f080e1c6be2527faa2089ebe96e2e",
+      "reason": "Byte-identical reupload; the original already appears once in the slideshow."
     }
   ],
-  "uniqueSourceHashes": 49,
-  "sourceTotalBytes": 18430260,
-  "outputTotalBytes": 3686058,
+  "uniqueSourceHashes": 57,
+  "sourceTotalBytes": 21561170,
+  "outputTotalBytes": 4140626,
   "slides": [
     {
       "id": "aerial-block",
@@ -1064,6 +1077,366 @@
         "rectifiedHeight": 640,
         "interpolation": "Pillow bicubic projective transform, followed by the existing Canvas WebP encoder.",
         "scope": "Surrounding display margins removed; original photographed people and room content retained. No invented pixels, recoloring or retouching.",
+        "sourceOriginalModified": false
+      }
+    },
+    {
+      "id": "family-front-door",
+      "index": 49,
+      "section": "exterior-aerial",
+      "title": "Early family photograph at the 5706 front door",
+      "sourceFilename": "IMG_0046.jpeg",
+      "sourceSha256": "df60d81531c974814967e1c9c07c30c06008e264fe08047da3641f0a127fa12f",
+      "sourceBytes": 374683,
+      "sourceWidth": 1152,
+      "sourceHeight": 1536,
+      "filename": "50-family-front-door.webp",
+      "url": "assets/tv-slideshow/50-family-front-door.webp",
+      "width": 640,
+      "height": 960,
+      "bytes": 37302,
+      "outputSha256": "b74f3e3c56b01300cff59dad89dc2806634840480d4220c68a2bd8c3a193a05c",
+      "sourceTreatment": {
+        "method": "manual-photo-quadrilateral",
+        "quadrilateral": [
+          [
+            100,
+            385
+          ],
+          [
+            877,
+            376
+          ],
+          [
+            839,
+            1332
+          ],
+          [
+            196,
+            1360
+          ]
+        ],
+        "pointOrder": "top-left, top-right, bottom-right, bottom-left; source pixels",
+        "outputAspectRatio": [
+          2,
+          3
+        ],
+        "aspectBasis": "Visual estimate of the portrait print, not a measured original size.",
+        "rectifiedWidth": 640,
+        "rectifiedHeight": 960,
+        "interpolation": "Pillow bicubic projective transform, followed by the existing Canvas WebP encoder.",
+        "scope": "Surrounding modern display, speaker and desktop removed at the print boundaries. Original photographed adult, baby, blue front doors and 5706 address retained. No invented pixels, recoloring or retouching.",
+        "sourceOriginalModified": false
+      }
+    },
+    {
+      "id": "bedroom-headboard-1987",
+      "index": 50,
+      "section": "bedroom-bath",
+      "title": "1987 bedroom, painting and headboard keepsakes",
+      "sourceFilename": "IMG_0055.jpeg",
+      "sourceSha256": "b9133ae01b82704fdc94c7af67bce359654d5a4782ac5d84d4d5582db24ee246",
+      "sourceBytes": 446448,
+      "sourceWidth": 1536,
+      "sourceHeight": 1152,
+      "filename": "51-bedroom-headboard-1987.webp",
+      "url": "assets/tv-slideshow/51-bedroom-headboard-1987.webp",
+      "width": 960,
+      "height": 640,
+      "bytes": 66544,
+      "outputSha256": "f208e110171ed613833940b0d4663ce3f4e9c208e0549f46a8656c4d0b720f82",
+      "sourceTreatment": {
+        "method": "manual-photo-quadrilateral",
+        "quadrilateral": [
+          [
+            2,
+            46
+          ],
+          [
+            1533,
+            3
+          ],
+          [
+            1533,
+            1036
+          ],
+          [
+            155,
+            1083
+          ]
+        ],
+        "pointOrder": "top-left, top-right, bottom-right, bottom-left; source pixels",
+        "outputAspectRatio": [
+          3,
+          2
+        ],
+        "aspectBasis": "Visual estimate of the landscape print, not a measured original size.",
+        "rectifiedWidth": 960,
+        "rectifiedHeight": 640,
+        "interpolation": "Pillow bicubic projective transform, followed by the existing Canvas WebP encoder.",
+        "scope": "Surrounding modern speaker, desktop and dark margin removed at the visible print boundaries. Jared, the 1987 bedroom painting, headboard shelves, lamp and keepsakes retain their photographed appearance. Some print edges were already outside the uploaded frame and are not reconstructed. No invented pixels, recoloring or retouching.",
+        "sourceOriginalModified": false
+      }
+    },
+    {
+      "id": "wooden-rocking-horse",
+      "index": 51,
+      "section": "baby-memories",
+      "title": "Wooden rocking horse (1981 scene reference)",
+      "sourceFilename": "IMG_0051.jpeg",
+      "sourceSha256": "685461ed336d1810d0dc763a8fd47ebdf4a640824dd7958b467263aca3c758c8",
+      "sourceBytes": 342896,
+      "sourceWidth": 1536,
+      "sourceHeight": 1152,
+      "filename": "52-wooden-rocking-horse.webp",
+      "url": "assets/tv-slideshow/52-wooden-rocking-horse.webp",
+      "width": 960,
+      "height": 640,
+      "bytes": 39466,
+      "outputSha256": "4ee4d9308c157eb7182c7b6e87811b6b25edd99a623c6eefde094afa26efede0",
+      "sourceTreatment": {
+        "method": "manual-photo-quadrilateral",
+        "quadrilateral": [
+          [
+            2,
+            138
+          ],
+          [
+            1409,
+            104
+          ],
+          [
+            1332,
+            973
+          ],
+          [
+            94,
+            1071
+          ]
+        ],
+        "pointOrder": "top-left, top-right, bottom-right, bottom-left; source pixels",
+        "outputAspectRatio": [
+          3,
+          2
+        ],
+        "aspectBasis": "Visual estimate of the landscape print, not a measured original size.",
+        "rectifiedWidth": 960,
+        "rectifiedHeight": 640,
+        "interpolation": "Pillow bicubic projective transform, followed by the existing Canvas WebP encoder.",
+        "scope": "Surrounding modern display, speaker and desktop removed at the visible print boundaries. The photographed child, wooden rocking horse and room retain their appearance. The print already reaches beyond the uploaded left edge; missing content is not reconstructed. No invented pixels, recoloring or retouching.",
+        "sourceOriginalModified": false
+      }
+    },
+    {
+      "id": "red-plastic-bat",
+      "index": 52,
+      "section": "backyard",
+      "title": "Family with the red plastic bat (1987 scene reference)",
+      "sourceFilename": "IMG_0056.jpeg",
+      "sourceSha256": "f41a85af8f38103027feb642b53f1ec123dc1aab38ebfc92572dbebb077d311e",
+      "sourceBytes": 559025,
+      "sourceWidth": 1536,
+      "sourceHeight": 1152,
+      "filename": "53-red-plastic-bat.webp",
+      "url": "assets/tv-slideshow/53-red-plastic-bat.webp",
+      "width": 480,
+      "height": 960,
+      "bytes": 90632,
+      "outputSha256": "070963477061027c695c1aefc52499ab390d7a55ab6398f8ad3b9675d30533ca",
+      "sourceTreatment": {
+        "method": "manual-photo-quadrilateral",
+        "quadrilateral": [
+          [
+            255,
+            59
+          ],
+          [
+            833,
+            54
+          ],
+          [
+            805,
+            1135
+          ],
+          [
+            334,
+            1150
+          ]
+        ],
+        "pointOrder": "top-left, top-right, bottom-right, bottom-left; source pixels",
+        "outputAspectRatio": [
+          1,
+          2
+        ],
+        "aspectBasis": "Visual estimate of the unusually narrow portrait print, not a measured original size.",
+        "rectifiedWidth": 480,
+        "rectifiedHeight": 960,
+        "interpolation": "Pillow bicubic projective transform, followed by the existing Canvas WebP encoder.",
+        "scope": "Surrounding modern display, speaker and desktop removed at the visible print boundaries. Both photographed people, the red plastic bat, yard and fence retain their appearance. The narrow print shape is retained; its lower-left edge already meets the uploaded frame. No invented pixels, recoloring or retouching.",
+        "sourceOriginalModified": false
+      }
+    },
+    {
+      "id": "radio-flyer-wagon",
+      "index": 53,
+      "section": "backyard",
+      "title": "Red Radio Flyer wagon (1987 scene reference)",
+      "sourceFilename": "IMG_0062.jpeg",
+      "sourceSha256": "2b9df58b2c66051c9eb4b34800966bd72dfdd5cd327661a1e7a56b094dc5407e",
+      "sourceBytes": 151385,
+      "sourceWidth": 1320,
+      "sourceHeight": 1464,
+      "filename": "54-radio-flyer-wagon.webp",
+      "url": "assets/tv-slideshow/54-radio-flyer-wagon.webp",
+      "width": 866,
+      "height": 960,
+      "bytes": 32598,
+      "outputSha256": "369cbb326abbcffa6e47985c129588200c7a830a20bfbb961871eb0dff26d032"
+    },
+    {
+      "id": "patio-table-umbrella",
+      "index": 54,
+      "section": "backyard",
+      "title": "Patio table, umbrella and padded chairs (1987 scene reference)",
+      "sourceFilename": "IMG_0053.jpeg",
+      "sourceSha256": "64d7352cc39b02598ca04ae1f907d7750d8f080e1c6be2527faa2089ebe96e2e",
+      "sourceBytes": 477828,
+      "sourceWidth": 1536,
+      "sourceHeight": 1152,
+      "filename": "55-patio-table-umbrella.webp",
+      "url": "assets/tv-slideshow/55-patio-table-umbrella.webp",
+      "width": 960,
+      "height": 640,
+      "bytes": 82616,
+      "outputSha256": "3d733e0b768b267c696b3c7878b3e369346553a117493305c62733c8a863e30e",
+      "sourceTreatment": {
+        "method": "manual-photo-quadrilateral",
+        "quadrilateral": [
+          [
+            34,
+            152
+          ],
+          [
+            1484,
+            128
+          ],
+          [
+            1394,
+            996
+          ],
+          [
+            131,
+            1070
+          ]
+        ],
+        "pointOrder": "top-left, top-right, bottom-right, bottom-left; source pixels",
+        "outputAspectRatio": [
+          3,
+          2
+        ],
+        "aspectBasis": "Visual estimate of the landscape print, not a measured original size.",
+        "rectifiedWidth": 960,
+        "rectifiedHeight": 640,
+        "interpolation": "Pillow bicubic projective transform, followed by the existing Canvas WebP encoder.",
+        "scope": "Surrounding modern display, speaker and desktop removed at the visible print boundaries. The glass patio table, blue umbrella, padded chairs, flowers and house background retain their photographed appearance. No invented pixels, recoloring or retouching.",
+        "sourceOriginalModified": false
+      }
+    },
+    {
+      "id": "stacking-rings",
+      "index": 55,
+      "section": "baby-memories",
+      "title": "Colorful stacking rings beside the striped chair (1981 scene reference)",
+      "sourceFilename": "IMG_0048(1).jpeg",
+      "sourceSha256": "bbd0bb8782de4a43c3d89ba8be3b2b5b43d23bff2a7eb91f901d462edd1d9554",
+      "sourceBytes": 346346,
+      "sourceWidth": 1152,
+      "sourceHeight": 1536,
+      "filename": "56-stacking-rings.webp",
+      "url": "assets/tv-slideshow/56-stacking-rings.webp",
+      "width": 640,
+      "height": 960,
+      "bytes": 38612,
+      "outputSha256": "ad73bb990337314c9e7e034680472cb103acfb653b2e15eb9dce5652721e1be0",
+      "sourceTreatment": {
+        "method": "manual-photo-quadrilateral",
+        "quadrilateral": [
+          [
+            2,
+            124
+          ],
+          [
+            1075,
+            108
+          ],
+          [
+            902,
+            1345
+          ],
+          [
+            160,
+            1366
+          ]
+        ],
+        "pointOrder": "top-left, top-right, bottom-right, bottom-left; source pixels",
+        "outputAspectRatio": [
+          2,
+          3
+        ],
+        "aspectBasis": "Visual estimate of the portrait print, not a measured original size.",
+        "rectifiedWidth": 640,
+        "rectifiedHeight": 960,
+        "interpolation": "Pillow bicubic projective transform, followed by the existing Canvas WebP encoder.",
+        "scope": "Surrounding modern display, speaker and desktop removed at the visible print boundaries. The photographed child, stacking rings, striped chair and surrounding room retain their appearance. The print already reaches beyond the uploaded left edge; missing content is not reconstructed. No invented pixels, recoloring or retouching.",
+        "sourceOriginalModified": false
+      }
+    },
+    {
+      "id": "family-crib-1981",
+      "index": 56,
+      "section": "baby-memories",
+      "title": "Family beside the wooden crib in 1981",
+      "sourceFilename": "IMG_0049.jpeg",
+      "sourceSha256": "8cf78683b967ab47d22ca836866efc5276a494ae934fa888fc88f3331a641209",
+      "sourceBytes": 432299,
+      "sourceWidth": 1536,
+      "sourceHeight": 1152,
+      "filename": "57-family-crib-1981.webp",
+      "url": "assets/tv-slideshow/57-family-crib-1981.webp",
+      "width": 960,
+      "height": 640,
+      "bytes": 66798,
+      "outputSha256": "3a52e5c3e9bd8043714983d14d38b2cab7ee1c902af4ea127b23a7e114a3de8f",
+      "sourceTreatment": {
+        "method": "manual-photo-quadrilateral",
+        "quadrilateral": [
+          [
+            2,
+            128
+          ],
+          [
+            1477,
+            134
+          ],
+          [
+            1395,
+            1014
+          ],
+          [
+            104,
+            1091
+          ]
+        ],
+        "pointOrder": "top-left, top-right, bottom-right, bottom-left; source pixels",
+        "outputAspectRatio": [
+          3,
+          2
+        ],
+        "aspectBasis": "Visual estimate of the landscape print, not a measured original size.",
+        "rectifiedWidth": 960,
+        "rectifiedHeight": 640,
+        "interpolation": "Pillow bicubic projective transform, followed by the existing Canvas WebP encoder.",
+        "scope": "Surrounding modern display, speaker and desktop removed at the visible print boundaries. Both photographed people, wooden crib, mobile, striped chair and room retain their appearance. The print already reaches beyond the uploaded left edge; missing content is not reconstructed. No invented pixels, recoloring or retouching.",
         "sourceOriginalModified": false
       }
     }

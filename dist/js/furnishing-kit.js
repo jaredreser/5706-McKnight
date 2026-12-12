@@ -3,9 +3,9 @@
  * details are batched by material after its real bounds have been recorded.
  */
 const materialCaches=new WeakMap();
-const supportedEras=[1982,1986];
+const supportedEras=[1981,1987];
 function eraList(value=supportedEras){
-  if(!Array.isArray(value)||!value.length||value.some(year=>!supportedEras.includes(year)))throw new Error('Furnishing eras must contain 1982 and/or 1986.');
+  if(!Array.isArray(value)||!value.length||value.some(year=>!supportedEras.includes(year)))throw new Error('Furnishing eras must contain 1981 and/or 1987.');
   return [...new Set(value)].sort();
 }
 
@@ -25,7 +25,7 @@ function woodTexture(THREE){
 export function createFurnishingKit(THREE,plan,name='Interior furnishings'){
   const group=new THREE.Group();group.name=name;
   const floorY=plan.floorY, pending=[],items=[],colliders=[];
-  let currentYear=1986,visible=true;
+  let currentYear=1987,visible=true;
   if(!materialCaches.has(THREE))materialCaches.set(THREE,new Map());
   const cache=materialCaches.get(THREE);
   function material(label,color,options={}){
@@ -98,7 +98,7 @@ export function createFurnishingKit(THREE,plan,name='Interior furnishings'){
       group.userData.currentYear=currentYear;
     }
     function setEra(year){
-      if(!supportedEras.includes(year))throw new Error('Choose the 1982 or 1986 furnishing era.');
+      if(!supportedEras.includes(year))throw new Error('Choose the 1981 or 1987 furnishing era.');
       currentYear=year;applyEra();return currentYear;
     }
     function setVisible(on){visible=Boolean(on);group.visible=visible;applyEra();}

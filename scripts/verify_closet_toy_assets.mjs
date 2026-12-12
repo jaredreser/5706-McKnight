@@ -61,7 +61,7 @@ await check('The actual closet uses one unlit image mesh and keeps its texture t
  assert.equal(photos.length,1);assert.equal(shelf.items.length,2);
  const mesh=photos[0];assert.equal(mesh.material.map,assets.toySceneTexture);assert.equal(mesh.material.transparent,false);assert.equal(mesh.material.toneMapped,false);
  assert.equal(mesh.geometry.index?.count??mesh.geometry.attributes.position.count,6);
- for(const year of [1982,1986,1982,1986]){shelf.setEra(year);assert.equal(mesh.visible,year===1986);assert(shelf.collectionMembers.every(m=>m.active===(year===1986)));}
+ for(const year of [1981,1987,1981,1987]){shelf.setEra(year);assert.equal(mesh.visible,year===1987);assert(shelf.collectionMembers.every(m=>m.active===(year===1987)));}
  assert.deepEqual(assets.textures.map(t=>t.uuid),identities);assert.equal(loads,1);
 });
 await check('Missing or malformed artwork settles on white without retries; unsupported mode makes no requests',async()=>{

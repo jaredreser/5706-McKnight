@@ -195,7 +195,7 @@ export function buildGarageDoors(THREE,site,garageInfo){
   group.userData.photoReference={source:'IMG_0045.jpeg',windowsPerDoor,windowSection:windowRow+1,
     description:'Four dark rectangular lights in an upper section of the pale garage door; paired doors use the same photographed treatment.',
     uncertain:'The photo resolves one leaf from the driveway. The matching second leaf and operating hardware are interpreted within the existing detached two-bay garage.',
-    initialState:'open',eraAssignment:[1982,1986],footprintChanged:false};
+    initialState:'open',eraAssignment:[1981,1987],footprintChanged:false};
   applyPose();
   return {group,colliders,interactives,openingZones,leaves,setOpen,toggle,update,isOpen:()=>openness>=1-epsilon,getState};
 }

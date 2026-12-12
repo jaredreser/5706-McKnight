@@ -3,6 +3,7 @@
  * Only the three separate childhood drawings use supplied photo textures.
  */
 import {createFurnishingKit} from './furnishing-kit.js';
+import {tvRoomLayout} from './tv-room-layout.js';
 
 function oakGrain(THREE,variant){
   if(typeof document==='undefined')return null;
@@ -110,6 +111,8 @@ export function buildTVRoomShell(THREE,site,plan,assets={}){
   const h=site.house,window=h.exteriorOpenings.familyWindow;
   const windowX=h.westWing&&h.eastWing?(h.westWing.x1+h.eastWing.x0)/2:cx;
   const windowBottom=h.wallY+.035+window.sillAboveFloor-plan.floorY;
+  // The short new north return has its room-facing surface on the same N
+  // plane as the courtyard wall. One continuous finish closes that join.
   wallFinish('North courtyard window wall','x',N+.010,L+t/2+.002,R-t/2-.002,1,[{
     a:windowX-window.width/2,b:windowX+window.width/2,bottom:windowBottom,top:windowBottom+window.height,kind:'window',id:'family-picture-window'
   }]);
@@ -161,10 +164,12 @@ export function buildTVRoomShell(THREE,site,plan,assets={}){
   const gap=.18;
   for(const art of artworks){art.aspect=assets[`drawing${art.key}Aspect`]??art.aspect;art.width=assets[`drawing${art.key}Width`]??art.referenceHeight*art.aspect;art.height=art.width/art.aspect;}
   const total=artworks.reduce((n,a)=>n+a.width,0)+gap*2;
-  let right=(assets.drawingsCenterX??cx)+total/2;
+  // Keep the drawings with the sofa when the west side of the room grows;
+  // recentering them on the room would move them only half as far as the sofa.
+  let right=(assets.drawingsCenterX??tvRoomLayout.drawingsCenterX)+total/2;
   for(const art of artworks){
     const x=right-art.width/2,z=southFace-.012,bottom=art.top-art.height;
-    const item=kit.item({id:`family-drawing-${art.id}`,name:art.name,roomId:'family',x,z,width:art.width,depth:.003,height:art.height,bottom,collide:false,category:'wall-art',symbol:'picture',sourcePhoto:'IMG_9961.jpeg',textureKey:`drawing${art.key}Texture`,
+    const item=kit.item({id:`family-drawing-${art.id}`,name:art.name,roomId:'family',x,z,width:art.width,depth:.003,height:art.height,bottom,collide:false,eras:[1987],category:'wall-art',symbol:'picture',sourcePhoto:'IMG_9961.jpeg',textureKey:`drawing${art.key}Texture`,
       notes:'Exact individually cropped childhood artwork supplied as a texture. Unframed sheets keep the photographed order and relative proportions. Physical size and this south-wall placement above the couch are inferred.'});
     kit.box(item,'Unframed thin drawing paper',art.width,art.height,.0007,0,art.height/2,0,paper).castShadow=false;
     const surface=kit.material(`Photographed childhood drawing ${art.id}`,0xffffff,{wood:false,roughness:1,side:THREE.DoubleSide});
@@ -176,10 +181,10 @@ export function buildTVRoomShell(THREE,site,plan,assets={}){
     right-=art.width+gap;
   }
   const result=kit.finish();
-  result.group.userData={...result.group.userData,referencePhotos:['IMG_9946.jpeg','IMG_9947.jpeg','IMG_9960.jpeg','IMG_9961.jpeg','IMG_0032.jpeg'],panelSkinThickness:skin,panelCount:placedPanels.length,panels:placedPanels,apertures,doorsUnchanged:true,windowUnchanged:true,artOrderFromRoom:['portrait','landscape','abstract'],rearCurtains:{sourcePhoto:'IMG_0032.jpeg',x0:curtainLeft,x1:curtainRight,z:curtainZ,bottom:curtainLow,top:curtainHigh,centralGlazingClear:true}};
+  result.group.userData={...result.group.userData,referencePhotos:['IMG_9946.jpeg','IMG_9947.jpeg','IMG_9960.jpeg','IMG_9961.jpeg','IMG_0032.jpeg'],panelSkinThickness:skin,panelCount:placedPanels.length,panels:placedPanels,apertures,doorsUnchanged:true,windowUnchanged:true,artOrderFromRoom:['portrait','landscape','abstract'],drawingEras:[1987],rearCurtains:{sourcePhoto:'IMG_0032.jpeg',x0:curtainLeft,x1:curtainRight,z:curtainZ,bottom:curtainLow,top:curtainHigh,centralGlazingClear:true}};
   return {...result,setCutaway(on){result.group.visible=!on;},notes:[
     'The TV room is the existing family room. Honey oak vertical paneling, fine grain and narrow dark grooves follow IMG_9946, IMG_9947, IMG_9960 and IMG_9961. Panel widths and unseen wall coverage are estimates.',
     'Four-millimetre inside skins and wood trim preserve the existing doorways and large north window. IMG_0032 adds pale gathered curtains at the window sides; the central glazing stays clear. No family-room exterior door or new collision volume is added.',
-    'The three unframed childhood drawings use exact separate crop textures in the photographed left-to-right order. Their physical sizes and south-wall placement above the sofa are inferred.'
+    'The three unframed childhood drawings use exact separate crop textures in the photographed left-to-right order and appear only in 1987 at Jared’s request. Their physical sizes and south-wall placement above the sofa are inferred.'
   ]};
 }

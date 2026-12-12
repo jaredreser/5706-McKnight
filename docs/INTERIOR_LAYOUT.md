@@ -6,7 +6,7 @@ This pass divides the existing measured exterior into rooms, closets, halls, and
 
 The room polygons, partition lines, and clear doorway intervals live in `dist/js/floorplan.js`. Both the interactive interior and `dist/previews/interior-plan.svg` use this source. The drawing also imports `dist/js/site.js` for the measured exterior. Run `node scripts/create_floorplan.mjs` to regenerate the diagram and this document after editing the layout.
 
-The front entrance and utility exterior door use shared dimensions from `site.house.exteriorOpenings`: 1.38 m and 0.90 m wide respectively. The family room has a 2.60 m wide by 1.40 m high window in the former inferred courtyard-door position. Jared confirmed the family window and utility outside access; the utility door is provisionally placed on its driveway-facing west wall.
+The front, kitchen and utility entrances use the same coordinates, orientations and widths as the modeled house. Their clear widths from `site.house.exteriorOpenings` are **1.38 m**, **0.82 m** and **0.90 m**, respectively. The kitchen door faces east into the courtyard; the utility door faces north into the backyard. The family room retains its **2.60 × 1.40 m** courtyard-facing window. The former inferred utility opening on the west driveway wall is closed.
 
 ## Confidence and dimensional approach
 
@@ -22,9 +22,9 @@ The front porch is at the bottom of the drawing, the backyard at the top. Coordi
 |---|---:|---:|---|
 | Dining | 4.31 × 4.95 | 14.1 × 16.2 | Open to living |
 | Living | 3.89 × 4.95 | 12.8 × 16.2 | Open to dining |
-| Kitchen | 4.31 × 5.80 | 14.1 × 19.0 | Bounding extents of an irregular zone |
+| Kitchen | 4.21 × 5.80 | 13.8 × 19.0 | Bounding extents; main body 3.66 m wide |
 | Utility | 4.21 × 1.71 | 13.8 × 5.6 |  |
-| Family room | 3.89 × 4.55 | 12.8 × 14.9 |  |
+| Family room | 4.54 × 4.55 | 14.9 × 14.9 |  |
 | Entrance hall | 1.86 × 5.30 | 6.1 × 17.4 | Separate from private corridor |
 | Private hall | 4.46 × 7.45 | 14.6 × 24.4 | Bounding extents of an irregular zone |
 | Child’s room | 5.41 × 3.05 | 17.7 × 10.0 |  |
@@ -45,7 +45,7 @@ These widths are the actual clear intervals cut out of the modeled partition wal
 | Connection | Clear width | Treatment |
 |---|---:|---|
 | Kitchen ↔ Utility | 0.90 m / 3.0 ft | Doorway, swing not assigned |
-| Kitchen ↔ Family room | 1.75 m / 5.7 ft | Open passage |
+| Kitchen ↔ Family room | 2.25 m / 7.4 ft | Open passage |
 | Dining ↔ Kitchen | 1.10 m / 3.6 ft | Doorway, swing not assigned |
 | Entrance hall ↔ Living | 1.50 m / 4.9 ft | Open passage |
 | Family room ↔ Private hall | 1.02 m / 3.3 ft | Doorway, swing not assigned |
@@ -60,13 +60,14 @@ These widths are the actual clear intervals cut out of the modeled partition wal
 | Private hall ↔ Hall bath | 0.80 m / 2.6 ft | Doorway, swing not assigned |
 | Private hall ↔ Linen closet | 0.90 m / 3.0 ft | Doorway, swing not assigned |
 | Outside ↔ Entrance hall | 1.38 m / 4.5 ft | Paired front entrance |
-| Outside ↔ Utility | 0.90 m / 3.0 ft | Exterior door confirmed; driveway-facing placement provisional |
+| Outside ↔ Kitchen | 0.82 m / 2.7 ft | East-facing glazed door into the courtyard |
+| Outside ↔ Utility | 0.90 m / 3.0 ft | North-facing screen door into the backyard |
 | Living ↔ Dining | Broad open zone | No full dividing wall |
 | Entrance hall ↔ Private hall | Open junction | No door leaf |
 
 ## Confirmed exterior correction
 
-Jared clarified that the family room had no outside door. Its courtyard wall now contains a large window instead. Outside access is through the utility room; the model places that door toward the driveway with a small landing and step. The exact utility wall and window/door sizes remain adjustable pending a photograph or a more specific recollection.
+Jared identified the glass-paneled opening in `IMG_0032.jpeg` as the kitchen door and the screened opening as the utility door. The kitchen exits east through the courtyard return, and the utility exits north through the projecting west wing. Their landings and lower steps follow the same positions and outward normals used by the 3D house. The family room has a large courtyard-facing window rather than an exterior door. Door and window dimensions remain reconstruction estimates; the room assignments follow Jared’s corrections.
 
 ## Interpretation of the sketch
 
@@ -78,12 +79,14 @@ Jared clarified that the family room had no outside door. Its courtyard wall now
 - The two closets between office and child’s room are interpreted as opening into opposite rooms.
 - The doorway into the closet above the office is inferred from circulation needs.
 - Jared confirmed a large family-room window facing the courtyard, with no outside door there.
-- The utility room has an exterior door. Its driveway-facing wall and precise position are provisional.
+- Jared identified the left glass-paneled door in IMG_0032 as the kitchen door and the right screened door as the utility door. The kitchen now opens through the west courtyard return and the utility through the projecting wing north wall. The former inferred west driveway opening is closed. Exact positions and dimensions remain estimates.
 - The first furnishings follow IMG_9940.jpeg. Exact fixture sizes, bathroom arrangements, and finishes are provisional.
+- Jared remembers seeing the blue kitchen counter and cookie jar from the middle of the TV room. The 2.25 m kitchen-family opening retains its north and south jamb positions along the wall while the wall and its cookie counter move west together.
+- Jared identifies the kitchen as too large and the family room as too small. Moving their shared wall 0.65 m west transfers about 2.96 square metres to the family room without changing the calibrated exterior or other rooms. The east kitchen appliance bank and west family seating follow that wall. A short north return closes the corner under the west wing, and the 1.10 m dining doorway shifts west by the same amount.
 
 The entrance hall and private hall are adjacent spaces separated by a wall near the front rooms. The narrower private corridor reaches the child’s room through a doorway at its south end, the office through a west-facing door, and the rear rooms through a wider junction. The rear corridor shifts east to fit between the two bathroom zones inside the fixed rear wing. That shift regularizes the sketch’s proportions and is a first-pass assumption.
 
-The front living and dining rooms share an open area. Kitchen and dining have a conventional doorway. Kitchen and family connect through a 1.75 m opening. The family/living dividing wall is retained because the sketch depicts a continuous line behind the family-room sofa, while both rooms also have hall access.
+The front living and dining rooms share an open area. Kitchen and dining have a conventional doorway. Kitchen and family connect through a 2.25 m opening. The family/living dividing wall is retained because the sketch depicts a continuous line behind the family-room sofa, while both rooms also have hall access.
 
 The west rear bathroom is read as the shared hall bathroom. The eastern bathroom below the master is read as the en suite because the sketch shows an apparent opening in its north wall into the master. The master’s northwest closet opens into the master. The small closet south of the hall bath opens into the circulation junction.
 

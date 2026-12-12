@@ -1,75 +1,95 @@
 # Television-room scale and photograph review
 
-## V25: the missing green chair and a more open middle
+## Current v33 family-room arrangement
 
-Jared remembers a large couch, three chairs, two side tables, the television and the bookcase, with open floor for playing. `IMG_0040.jpeg` and `IMG_0041.jpeg` identify the missing green upholstered chair, its chevron afghan, the dark six-sided lamp table and brass lamp, and the smaller stand with a cream corded telephone. In the photographs the green chair is flanked by the two tables. Their relationship is clearer than their exact position within the whole room.
+The room dimensions and v29 kitchen-family wall remain unchanged. In **1981**, the green chair, its cushion and afghan, and the telephone table with its objects are replaced by the light natural wooden crib shown in IMG_0049. The three wall drawings are absent. The hexagonal table and large brass urn lamp remain in both years. There are two solid striped armchairs and two walk-through small tables in 1981, and three chairs and three walk-through tables in 1987.
 
-The reconstruction previously contained only the two striped wooden chairs. The new arrangement adds the green chair and both side tables while keeping the small honey-colored snack table already established by `IMG_9960.jpeg`. Thus there are two side tables plus the existing table in front of the couch. The bookcase stays on the east wall and the television stays under the north courtyard window, following the sketch.
+The new crib and the v32 rocking horse leave a conservative **2.71 × 2.13 m** clear inset just south of the horse in 1981. The 1987 inset remains **2.75 × 1.79 m**. Both years retain the actual 44 cm avatar route and the 70 cm probe route between hall and kitchen, plus the blue-counter and cookie-jar sightlines. These are clear collider rectangles, which may contain intentionally walk-through table geometry.
 
-## What the current dimensions establish
+The focused current layout audit passes 15 groups. The earlier comparison below records the v29 revision; its historical furniture counts describe that earlier state. See [the current crib model](FAMILY_ROOM_CRIB.md) and [v33 verification](FAMILY_HOME_V33.md).
 
-The family-room polygon measures **3.89 × 4.549 m**, or **17.694 m²**. The thin finished wall skins leave approximately **3.76 × 4.47 m** of interior floor. The ceiling is **2.355 m above the floor**. These are measurements of the model, not recovered dimensions of the original room. The exterior calibration carries an estimated five-percent uncertainty, and interior partition positions remain interpretations of the hand-drawn plan.
 
-The existing **2.08 × 0.86 m sofa**, **0.696 × 0.744 m striped chairs** and **0.70 × 0.55 m snack table** do not provide evidence for shrinking every object. The striped chairs had already been reduced in the earlier scale correction. The new photographs support a broader padded green chair rather than another large striped chair. Its modeled **0.79 × 0.86 × 1.04 m** envelope, the **0.88 × 0.76 × 0.59 m** six-sided table and the small **0.43 × 0.40 m** phone-table footprint are photo-informed estimates.
+## Current: v29 kitchen and family-room proportions
 
-The important change is how the furniture uses the perimeter. Squaring the east striped chair to its wall replaces its roughly one-metre diagonal collision envelope with its much shallower side-facing footprint. Moving the snack table toward the sofa creates a more useful continuous area in the middle.
+Jared's latest recollection identifies the kitchen as too large and the television room as too small. The shared partition now moves **0.65 m west**, from model X **−3.40 m to −4.05 m**. This transfers space between the two rooms while preserving the exterior footprint, room depth, ceiling height and furniture sizes. The amount is a reconstruction choice guided by his recollection, not a recovered historical measurement.
 
-## Implemented arrangement
+The [kitchen and family-room proportion notes](KITCHEN_FAMILY_PROPORTIONS.md) record the area transfer, existing roof-overhang deductions, short north return, doorway adjustment and dependent kitchen placements. This current review supersedes the earlier v25 decision to retain the west partition.
 
-Positions are model X/Z coordinates in metres. North is negative Z.
+## Current model dimensions
 
-| Object | Center X, Z | Placement |
+| Measure | V28 before the partition move | V29 current model |
 | --- | --- | --- |
-| Blue sofa | −1.35, −7.32 | Same size, still against the south wall and facing north |
-| Six-sided lamp table | −2.87, −7.25 | Southwest corner beside the sofa and green chair |
-| Green chair | −2.87, −8.25 | Against the west wall, facing east |
-| Small telephone table | −3.05, −8.95 | Immediately north of the green chair |
-| East striped chair | 0.00, −9.00 | Squared to the east wall, facing west |
-| Honey-colored snack table | −1.50, −8.30 | Closer to the sofa; its size and tabletop details retained |
-| Northwest striped chair | −2.78, −10.8686 | Existing position retained |
-| Oak book cabinet | 0.20, −10.05 | Existing east-wall position retained |
-| Console television | −1.45, −10.92 | Existing position retained |
+| Family-room zone width | 3.890 m | 4.540 m |
+| Family-room zone depth | 4.549 m | 4.549 m |
+| Family-room zone area | 17.694 m² | 20.650 m² |
+| Finished interior width | 3.758 m | 4.408 m |
+| Finished interior depth | 4.471 m | 4.471 m |
+| Ceiling above the floor | 2.355 m | 2.355 m |
 
-The sofa's accessories and the snack-table objects move with their supports. Neither room boundaries nor the kitchen opening, hall doorway or courtyard window move.
+The zone polygon follows the modeled partition boundaries. Its area is not a measured historical floor area and is not identical to unobstructed finished floor. Interior partition positions remain interpretations of Jared's plan, photographs and recollections. The exterior image calibration retains its estimated five-percent scale uncertainty; that estimate does not encompass every interior placement uncertainty.
 
-## Open floor and circulation
+The **2.08 × 0.86 m sofa**, **0.696 × 0.744 m striped-chair footprints**, **0.79 × 0.86 m green-chair footprint**, **0.70 × 0.55 m snack table**, **0.88 × 0.76 m hexagonal table** and **0.43 × 0.40 m telephone table** keep their previous dimensions. The room becomes wider through an actual partition move.
 
-The comparison uses the actual assembled furniture collision envelopes before and after v25, in both 1982 and 1986. It measures continuous empty rectangles inside the finished room, rather than treating all unoccupied floor as one useful area.
+## Implemented furniture arrangement
 
-| Measure | Previous arrangement | Verified v25 arrangement |
+Positions are model X/Z coordinates in metres. North is negative Z. The west seating group, sofa and snack table translate together, retaining their relative gaps and supported details. The east chair, bookcase and television retain their anchors.
+
+| Object | V28 center X, Z | V29 center X, Z |
 | --- | --- | --- |
-| Largest empty rectangle with each side at least 1.2 m | 2.742 × 1.582 m, 4.34 m² | 2.463 × 1.852 m, 4.56 m² |
-| Largest empty rectangle at least 1.7 m wide and 1.6 m deep | 1.841 × 1.720 m, 3.17 m² | 2.463 × 1.852 m, 4.56 m² |
-| Combined solid furnishing collision footprints | 4.75 m² | 5.80 m² |
-| Hall-to-kitchen path for the 0.44 m visitor diameter | Clear | Clear |
-| Hall-to-kitchen path for a 0.70 m clearance probe | Clear | Clear |
+| Blue sofa | −1.35, −7.32 | −2.00, −7.32 |
+| Six-sided lamp table | −2.87, −7.25 | −3.52, −7.25 |
+| Green padded chair | −2.87, −8.25 | −3.52, −8.25 |
+| Small telephone table | −3.05, −8.95 | −3.70, −8.95 |
+| Northwest striped chair | −2.78, −10.8686 | −3.43, −10.8686 |
+| Honey-colored snack table | −1.50, −8.30 | −2.15, −8.30 |
+| East striped chair | 0.00, −9.00 | 0.00, −9.00 |
+| Oak book cabinet | 0.20, −10.05 | 0.20, −10.05 |
+| Console television | −1.45, −10.92 | −1.45, −10.92 |
 
-Adding furniture reduces raw empty floor, but the more balanced central rectangle gains approximately **44 percent** in area under the stated 1.7 × 1.6 m criterion. The unrestricted comparison is a smaller gain of about **5 percent**. These are different comparisons of the same layout, not separate additions to its area.
+The rug shifts halfway toward the expanded room center, and the sofa-wall drawings follow the seating group. Wall paneling and opening trim derive from the revised room and partition coordinates. The three small tables retain their v28 walk-through behavior in both years. Their visible geometry and tabletop objects remain present; their furniture colliders remain absent.
 
-The v25 maximum rectangle spans **X −2.835 to −0.372** and **Z −10.496565 to −8.645**. A conservative inset rectangle of **2.10 × 1.79 m** spans **X −2.55 to −0.45** and **Z −10.45 to −8.66**. The old angled chair and snack table intruded into that inset rectangle; the verified layout leaves it clear.
+## Walkable floor comparison
 
-The sofa leaves approximately **0.74 m** to the east finished wall, and the snack table leaves **0.778 m** to the squared east chair. The **0.275 m** gap between the sofa and snack table is a seating reach space, not a walking route. Visitors approach from the table's sides. The open central floor also carries circulation; it is not an isolated play area with a separate corridor around every edge.
+The actual-model audit compares the current assembly with the preserved [v28 baseline](reference/tv-room-layout-v28.json). These rectangles are **free of solid walking colliders**. They may include the visible, intentionally nonblocking tables, so they should not be described as empty of furniture. Both versions use the same table collision policy.
 
-## Why the walls stay in place for this pass
+| Measure | V28 | V29 |
+| --- | --- | --- |
+| Largest qualifying walkable rectangle, 1982 | 2.0602 × 2.8000 m, 5.7686 m² | 2.7102 × 2.8000 m, 7.5886 m² |
+| Largest qualifying walkable rectangle, 1986 | 2.0602 × 2.8850 m, 5.9437 m² | 2.7102 × 2.8850 m, 7.8189 m² |
+| Conservative central inset, both years | 2.10 × 1.79 m | 2.75 × 1.79 m |
+| Solid furnishing footprint area, 1982 | 5.1185 m² | 5.1185 m² |
+| Solid furnishing footprint area, 1986 | 4.5725 m² | 4.5725 m² |
+| Hall-to-kitchen route, 0.44 m visitor | Clear | Clear |
+| Hall-to-kitchen route, 0.70 m probe | Clear | Clear |
 
-The room boundaries are provisional, so a wall change would be legitimate if the evidence or clearances required it. Here, the remembered furniture can fit at plausible sizes while preserving a broad central floor and a 0.70 m circulation probe. The new pictures do not establish a room boundary or a measured wall distance that calls for enlargement.
+The qualifying rectangle is at least 1.7 m wide and 1.6 m deep. In the current model it extends from X **−3.0822 to −0.3720 m**. Its north edge is Z **−10.55 m in 1982** and **−10.635 m in 1986**, with the south edge at Z **−7.75 m**. The baby-era furnishings account for the different northern extent. The central inset spans X **−3.20 to −0.45 m** and Z **−10.45 to −8.66 m**, with no solid furnishing intersections.
 
-Moving the south partition by 0.50 m would add about **1.95 m²** to the family room, taken from the front living room, and introduce a different relationship to the adjacent dining partition. Moving the west partition would take space from the kitchen and affect its fitted furnishings. Neither change is needed to obtain the verified clearances. This decision does not turn the existing room dimensions into historical fact; a future known measurement or wider view can still justify revising them.
+The 1 cm route grid runs from the hall at **(0.90, −7.60)** to the kitchen at **(−4.55, −10.25)**. The destination moved west with the partition so that the test still crosses into the kitchen. Both the 0.22 m avatar radius and 0.35 m clearance radius reach it in both years.
 
-## Camera and verification limits
+## Kitchen visibility and additional circulation
 
-The earlier camera correction remains: walking eye height is **1.50 m**, with a preferred **60-degree vertical field of view**. Narrow screens use a horizontal target with an 82-degree vertical cap. Orbit and vehicle views retain their separate lens. V25 does not use another lens change or a global scale change to make the room appear larger.
+The 2.25 m kitchen opening retains its north and south jamb coordinates. From the revised TV-room review point at **X −1.78 m, Z −9.30 m**, at the normal **1.50 m eye height above the floor**, the first surfaces along the two review rays are the cookie jar's ceramic glaze and the navy counter tiles. This checks the assembled wall finishes and furnishings in both years.
 
-The integrated audit passes **13 focused checks**, using actual assembled interior and furniture colliders in both years. Each year has **35 family-room item records and nine solid furnishings**, including exactly three chairs and three tables. The solid furnishing envelopes do not overlap. The real models reproduce the clear rectangles above, retain the room polygon and ceiling height, preserve the established furniture sizes, and move the panda and existing tabletop details with their supports.
+The east kitchen appliance bank follows the divider west by 0.65 m. A separate 0.25 m westward move of the kids table, child stool and their feeding pieces preserves the turn toward the rear kitchen extension. Focused collision checks confirm routes for the actual 0.44 m visitor to the dining room, utility room, both rear entrances and all eight appliance fronts. A 0.70 m probe also reaches the dining room, courtyard kitchen door and utility-room threshold.
 
-The route search uses a **1 cm grid** from the hall at **(0.90, −7.60)** to the kitchen at **(−3.90, −10.25)**. Both the **0.22 m avatar radius** and a **0.35 m clearance radius** reach the destination in each year. This audit establishes model space, support placement and collision clearance. It does not establish measured historical accuracy, live GPU performance or a subjective impression of spaciousness; the application controller and rendered views provide separate checks.
+The larger probe cannot cross the existing dryer/sewing-table corner to the utility room's exterior door. The same limitation exists in the v28 layout, while the actual visitor passes. This update preserves that utility arrangement and does not claim a 0.70 m route through every part of the house.
 
-## Reproduce the clearance comparison
+## Verification and limits
+
+The current TV-room audit passes **15 focused groups**. There are **36 family-room records and seven solid furnishings in 1982**, and **35 records and six solid furnishings in 1986**. Both years retain three chairs and three visible walk-through tables. The solid furnishing envelopes do not overlap, support-relative accessory positions are retained, the intended westward translations occur without scaling, and the kitchen sightlines pass.
+
+The complete v29 checks also pass **37 geometry groups**, **10 era groups**, and **39 application groups for each of desktop and touch inputs**. These dimensional and collision results establish properties of the model. They do not establish historical survey accuracy, live WebGL performance or the visitor's subjective impression of room size. The existing walking camera keeps its 1.50 m eye height and preferred 60-degree vertical field of view, with its existing narrow-screen adjustment. The cloud browser previously reported disabled WebGL, so actual-scene offline renders provide the available visual review.
+
+## Reproduce the current comparison
 
 Run from the repository root:
 
 ```sh
-node scripts/verify_tv_room_layout.mjs --baseline docs/reference/tv-room-layout-v24.json --verify
+node scripts/verify_tv_room_layout.mjs --baseline docs/reference/tv-room-layout-v28.json --verify --output /tmp/mcknight-tv-room-layout.json
 ```
 
-The [captured v24 baseline](reference/tv-room-layout-v24.json) is preserved byte-for-byte from the original actual-model audit. The script builds the current model and checks both eras against it. Add `--output /tmp/mcknight-tv-room-layout.json` to save the report, or `--repo PATH` to target another checkout. The comparison does not mutate model sources.
+The baseline records the model immediately before the v29 partition correction. The script builds the current model and checks both eras against the explicitly authorized boundary and furniture translations. Add `--repo PATH` to target another checkout. The comparison does not modify model sources.
+
+## Historical v25 arrangement
+
+V25 added the photographed green chair, chevron afghan, six-sided lamp table and separate telephone table. It also squared the east striped chair and moved the snack table toward the sofa. At that stage the room remained 3.89 × 4.549 m and all three tables were solid. Its qualifying empty rectangle increased from approximately 3.17 m² to 4.56 m². Those results belong to the earlier furniture and collision policy, before the v28 walk-through tables and v29 wall correction. The [v24 audit](reference/tv-room-layout-v24.json) remains preserved as historical evidence.

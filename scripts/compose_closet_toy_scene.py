@@ -108,8 +108,8 @@ def main():
         'runtimeCanvas': {'width': 2184, 'height': 522, 'textures': 1},
         'layout': {'pixelsPerRelativeUnit': scale, 'commonBaseline': baseline, 'gapPixels': gap,
                    'sizeStatus': 'Visual estimates of remembered toy proportions, not exact measurements.'},
-        'eras': [1986],
-        'eraException': 'The requested 1989 Pretender Bumblebee remains in the remembered 1986 collection.',
+        'eras': [1987],
+        'eraException': 'The requested 1989 Pretender Bumblebee remains in the remembered 1987 collection.',
         'televisionSlideshowChanged': False,
         'toys': records,
     }

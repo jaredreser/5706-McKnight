@@ -239,7 +239,7 @@ export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,ti
     notes:'A low inferred wooden shelf beneath the short shirts supports the requested comic stack and keeps the closet entry clear.'});
   kit.box(comicShelf,'low wooden comic shelf top',.62,.028,.40,0,.266,0,wood);
   for(const x of [-.277,.277])kit.box(comicShelf,'low wooden comic shelf side',.036,.252,.38,x,.126,0,wood);
-  comicStack({id:'child-comic-stack',name:'Comics topped by Off on a Comet',roomId:'child-closet',eras:[1986],x:4.14,z:-5.17,width:.23,depth:.325,height:.037,bottom:.28,yaw:0,
+  comicStack({id:'child-comic-stack',name:'Comics topped by Off on a Comet',roomId:'child-closet',eras:[1987],x:4.14,z:-5.17,width:.23,depth:.325,height:.037,bottom:.28,yaw:0,
     notes:'Six thin comics in the child closet, topped by the full-bleed Classics Illustrated Off on a Comet cover. The exact owned printing is not established.'},6,comicArtwork.offOnAComet,cometCover);
   const childEntryWall=plan.walls.find(wall=>wall.openings?.some(opening=>opening.id==='child-entry'));
   const childEntry=childEntryWall.openings.find(opening=>opening.id==='child-entry');
@@ -251,9 +251,9 @@ export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,ti
   // rotation in comicStack. Its v=0 bottom edge must therefore point toward
   // the reader standing at the actual room door, rather than toward the bed.
   const comicYaw=Math.atan2(childDoor[0]-tableComic.x,childDoor[1]-tableComic.z);
-  comicStack({id:'child-table-comic',name:'The Time Machine on child’s desk table',roomId:'child',eras:[1986],...tableComic,width:.23,depth:.325,height:.007,bottom:childTableHeight,yaw:comicYaw,
+  comicStack({id:'child-table-comic',name:'The Time Machine on child’s desk table',roomId:'child',eras:[1987],...tableComic,width:.23,depth:.325,height:.007,bottom:childTableHeight,yaw:comicYaw,
     facingOpeningId:'child-entry',coverReaderPosition:childDoor,
-    notes:'The unchanged Classics Illustrated cover faces the actual bedroom doorway. The comic moves .14 m west and .04 m north into the clear front-center table area so the rotated corners remain supported and clear of the racing circuit. Original size, cover proportions, support height and 1986 visibility are retained.'},1,comicArtwork.timeMachine,timeCover);
+    notes:'The unchanged Classics Illustrated cover faces the actual bedroom doorway. The comic moves .14 m west and .04 m north into the clear front-center table area so the rotated corners remain supported and clear of the racing circuit. Original size, cover proportions, support height and 1987 visibility are retained.'},1,comicArtwork.timeMachine,timeCover);
 
   // The photographed wardrobe is built in childhood-wardrobe.js.
 

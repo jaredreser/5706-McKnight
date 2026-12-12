@@ -1,4 +1,4 @@
-/* The 1982 west-wall changing arrangement from IMG_0043.jpeg.
+/* The 1981 west-wall changing arrangement from IMG_0043.jpeg.
  * Only the furniture, cloth, pad, powder and hanging ornaments are rebuilt.
  * Existing soldier-lamp geometry is supplied by the keepsakes builder.
  */
@@ -10,16 +10,16 @@ export const childChangingTableDefaults=Object.freeze({
 });
 
 export function buildChildhoodChangingTable(THREE,site,plan,{layout={}}={}){
-  const kit=createFurnishingKit(THREE,plan,'1982 photographed changing dresser and mobile');
-  const sourcePhoto='IMG_0043.jpeg',eras=[1982],roomId='child';
+  const kit=createFurnishingKit(THREE,plan,'1981 photographed changing dresser and mobile');
+  const sourcePhoto='IMG_0043.jpeg',eras=[1981],roomId='child';
   const dresser={...childChangingTableDefaults.dresser,...layout.dresser,id:'child-changing-dresser-1982'};
   const stand={...childChangingTableDefaults.lampStand,...layout.lampStand,id:'child-nursery-lamp-stand-1982'};
   for(const [name,p] of [['dresser',dresser],['lampStand',stand]])if(!['x','z','yaw','width','depth','height'].every(k=>Number.isFinite(p[k]))||Math.min(p.width,p.depth,p.height)<=0)throw new Error(`Invalid changing-room ${name} layout`);
-  const wood=kit.material('1982 changing dresser dark warm walnut wood',0x4b2e22,{roughness:.46});
-  const woodEdge=kit.material('1982 changing dresser polished dark wood edges',0x352116,{roughness:.39});
-  const drawerWood=kit.material('1982 changing dresser dark brown drawer veneer wood',0x54372a,{roughness:.47});
-  const shadow=kit.material('1982 changing dresser dark narrow drawer reveals',0x211a16,{roughness:.90,wood:false});
-  const bronze=kit.material('1982 changing dresser aged metal drop handles',0x827153,{metalness:.58,roughness:.48,wood:false});
+  const wood=kit.material('1981 changing dresser dark warm walnut wood',0x4b2e22,{roughness:.46});
+  const woodEdge=kit.material('1981 changing dresser polished dark wood edges',0x352116,{roughness:.39});
+  const drawerWood=kit.material('1981 changing dresser dark brown drawer veneer wood',0x54372a,{roughness:.47});
+  const shadow=kit.material('1981 changing dresser dark narrow drawer reveals',0x211a16,{roughness:.90,wood:false});
+  const bronze=kit.material('1981 changing dresser aged metal drop handles',0x827153,{metalness:.58,roughness:.48,wood:false});
   const cloth=kit.material('Photographed pale gray-lilac changing dresser cloth',0xd9d4ce,{roughness:1,side:THREE.DoubleSide,wood:false});
   const clothHem=kit.material('Changing cloth fine darker hem',0xbcb6ad,{roughness:1,wood:false});
   const padWhite=kit.material('Photographed warm white contoured changing pad',0xeeeade,{roughness:.79,wood:false});
@@ -67,7 +67,7 @@ export function buildChildhoodChangingTable(THREE,site,plan,{layout={}}={}){
     const p=kit.item({roomId,eras,category:'detail',collide:false,sourcePhoto,symbol:'object',...def,...at(surface,localX,localZ),yaw:surface.yaw,bottom:surface.height,supportId:surface.id,supportTopAboveFloor:surface.height});build(p);return p;
   }
 
-  const d=kit.item({roomId,eras,...dresser,name:'1982 photographed dark wooden changing dresser',symbol:'dresser',sourcePhoto,
+  const d=kit.item({roomId,eras,...dresser,name:'1981 photographed dark wooden changing dresser',symbol:'dresser',sourcePhoto,
     notes:'Dark brown dresser top, front edge and small metal handles follow IMG_0043. The lower cabinet is cropped in the photo; the six recessed drawers, feet and exact 1.40×.56×.86 m construction are estimates. The front faces east from the west wall.'});
   for(const x of [-1,1])for(const z of [-1,1])rounded(d,'Changing dresser short dark wood foot',.071,.069,.072,x*(dresser.width/2-.091),.0345,z*(dresser.depth/2-.078),woodEdge,.009);
   rounded(d,'Changing dresser enclosed dark wood body',dresser.width-.042,dresser.height-.104,dresser.depth-.080,0,(dresser.height+.034)/2,0,wood,.009);
@@ -218,8 +218,8 @@ export function buildChildhoodChangingTable(THREE,site,plan,{layout={}}={}){
     evidence:'Dark dresser, pale cloth, white contoured pad, white/pink powder tub, small pale lamp cabinet, hanging rainbows and tiny figures are visible in the supplied photograph.',
     uncertainty:'Exact dimensions, lower drawers, feet, cabinet internals, small label wording, mobile identities and overhead support construction are inferred. Mobile elements are intentionally enlarged for readability.'};
   return {...result,anchors,notes:[
-    'IMG_0043 supplies the 1982 west-wall changing dresser, pale cloth, white pad, pink-lidded powder container, adjacent pale cabinet and suspended rainbows with small figures. The existing blue soldier lamp is supported by the cabinet through returned anchors; no second lamp is built here.',
-    'All six records and both furniture colliders belong only to 1982. The dresser front faces east, its pad and powder share the cloth-covered top, and the mobile remains above the pad and below the ceiling. Exact measurements and cropped lower construction remain estimates.',
+    'IMG_0043 supplies the 1981 west-wall changing dresser, pale cloth, white pad, pink-lidded powder container, adjacent pale cabinet and suspended rainbows with small figures. The existing blue soldier lamp is supported by the cabinet through returned anchors; no second lamp is built here.',
+    'All six records and both furniture colliders belong only to 1981. The dresser front faces east, its pad and powder share the cloth-covered top, and the mobile remains above the pad and below the ceiling. Exact measurements and cropped lower construction remain estimates.',
     'The mobile rainbows are .16–.20 m wide and its simple toy figures are .145–.160 m high, deliberately somewhat larger for viewing. Their identities are unresolved, and the powder label avoids invented manufacturer names or text.',
   ]};
 }

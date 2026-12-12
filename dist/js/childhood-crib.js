@@ -1,16 +1,16 @@
-/* The 1982 crib is an explicitly inferred substitute for the later yellow bed.
+/* The 1981 crib is an explicitly inferred substitute for the later yellow bed.
  * The family photographs do not establish the original crib's exact design.
  */
 import {createFurnishingKit} from './furnishing-kit.js';
 
 export function buildChildhoodCrib(THREE,site,plan,anchors={}){
-  const kit=createFurnishingKit(THREE,plan,'1982 childhood crib');
+  const kit=createFurnishingKit(THREE,plan,'1981 childhood crib');
   const bed={x:7.10,z:-3.18,width:1.02,depth:1.98,...anchors.bed};
-  const cream=kit.material('1982 crib warm cream painted slats',0xe8dfc9,{roughness:.70});
-  const wood=kit.material('1982 crib simple pale wood frame',0xb38e62,{roughness:.67});
-  const yellow=kit.material('1982 crib flat yellow mattress cover',0xd8bd5a,{roughness:1});
-  const crib=kit.item({id:'child-crib-1982',name:'1982 baby crib',roomId:'child',x:bed.x,z:bed.z,
-    width:.82,depth:1.46,height:1.04,eras:[1982],symbol:'crib',category:'furniture',
+  const cream=kit.material('1981 crib warm cream painted slats',0xe8dfc9,{roughness:.70});
+  const wood=kit.material('1981 crib simple pale wood frame',0xb38e62,{roughness:.67});
+  const yellow=kit.material('1981 crib flat yellow mattress cover',0xd8bd5a,{roughness:1});
+  const crib=kit.item({id:'child-crib-1982',name:'1981 baby crib',roomId:'child',x:bed.x,z:bed.z,
+    width:.82,depth:1.46,height:1.04,eras:[1981],symbol:'crib',category:'furniture',
     eraBasis:'Crib substitution requested by Jared; the cream/wood design and dimensions are inferred.',
     notes:'A modest slatted crib within the later bed footprint, with a low flat yellow mattress. No pillow, bolster, quilt, bumper or bulky toy is placed inside.'});
 
@@ -35,7 +35,7 @@ export function buildChildhoodCrib(THREE,site,plan,anchors={}){
   const result=kit.finish();
   result.group.userData={...result.group.userData,inferredAppearance:true,mattressTopY:.37,insideLaterBedFootprint:true};
   return {...result,notes:[
-    'The 1982 crib replaces the 1986 yellow bed in the same bedroom area. The original crib is not visible in the supplied photographs, so its restrained cream/wood appearance is inferred.',
+    'The 1981 crib replaces the 1987 yellow bed in the same bedroom area. The original crib is not visible in the supplied photographs, so its restrained cream/wood appearance is inferred.',
     'The crib has a low flat yellow mattress and no pillows, bolster, quilt or bulky plush toys. Its model and collision volume are built once and toggled by era.'
   ]};
 }

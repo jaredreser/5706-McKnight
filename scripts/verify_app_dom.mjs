@@ -84,8 +84,8 @@ for(const match of html.matchAll(/<([a-z-]+)[^>]*?\bid="([^"]+)"[^>]*>/g)){
 const views=[...html.matchAll(/<button[^>]+data-view="([^"]+)"[^>]*>/g)].map(match=>{
   const element=new ElementMock('button');element.dataset.view=match[1];return element;
 });
-const years=[...html.matchAll(/<button[^>]+data-year="([^"]+)"[^>]*>/g)].map(match=>{
-  const element=new ElementMock('button');element.dataset.year=match[1];return element;
+const years=[...html.matchAll(/<button[^>]+data-year="([^"]+)"[^>]*>([\s\S]*?)<\/button>/g)].map(match=>{
+  const element=new ElementMock('button');element.dataset.year=match[1];element.textContent=match[2].replace(/<[^>]+>/g,'').trim();return element;
 });
 elements.set('#scale-bar div',new ElementMock('div'));
 globalThis.Element=ElementMock;
@@ -106,7 +106,8 @@ window.addEventListener=(type,fn)=>(window.events[type]??=[]).push(fn);
 const touchMode=process.argv.includes('--touch');
 globalThis.matchMedia=()=>({matches:!touchMode});
 globalThis.innerWidth=1280;globalThis.innerHeight=800;globalThis.devicePixelRatio=1;
-globalThis.location={href:'http://localhost/?view=walk'};
+const explicitAerial=process.argv.includes('--aerial');
+globalThis.location={href:explicitAerial?'http://localhost/?view=aerial':'http://localhost/'};
 globalThis.requestAnimationFrame=fn=>frameQueue.push(fn);
 const fixturePhoto=canvasModule.createCanvas(80,50),fixtureContext=fixturePhoto.getContext('2d');
 fixtureContext.fillStyle='#8f7054';fixtureContext.fillRect(0,0,80,50);
@@ -142,11 +143,23 @@ try{
   app=app.replaceAll(/from '\.\/([^']+)'/g,(_,name)=>`from ${JSON.stringify(pathToFileURL(path.join(dist,'js',name)).href)}`);
   const entry=path.join(temp,'app-mocked.mjs');await fs.writeFile(entry,app);await import(pathToFileURL(entry).href);
   const model=window.mcknight;
-  assert(model&&model.view==='walk','Actual app initializes in Walk');
+  assert(model&&model.view===(explicitAerial?'aerial':'walk'),'Actual app defaults to Walk and honors an explicit aerial link');
+  assert.equal(document.body.dataset.mode,explicitAerial?'aerial':'walk');
+  assert.deepEqual(views.filter(button=>button.getAttribute('aria-pressed')==='true').map(button=>button.dataset.view),[explicitAerial?'aerial':'walk']);
+  assert(/data-view="walk" class="selected" aria-pressed="true"/.test(html),'The initial HTML also selects Walk');
+  assert.deepEqual(years.map(button=>button.textContent),['1981','1987'],'Year buttons show the year alone');
+  const sky=model.scene.getObjectByName('blue-sky-dome');
+  assert(sky?.isMesh&&sky.material.isMeshBasicMaterial,'Actual app uses the blue all-direction sky dome');
+  assert.equal(sky.material.userData.propertyColor,undefined,'Sky is exempt from neighborhood grayscale');
+  assert.equal(sky.material.toneMapped,false);assert.equal(sky.material.fog,false);
+  assert.equal(model.scene.background.getHex(),0xb2dcf3);assert.equal(model.scene.fog.color.getHex(),0xb2dcf3);
+  const skyColors=sky.geometry.attributes.color;
+  for(let i=0;i<skyColors.count;i++)assert(skyColors.getZ(i)>skyColors.getY(i)&&skyColors.getY(i)>skyColors.getX(i),'Every direction on the sky dome is blue');
+  if(explicitAerial)model.chooseView('walk');
   assert(tvProbe.controller&&model.tvSlideshow,'The app creates and exposes its real slideshow controller');
   assert.equal(await tvProbe.controller.ready,true,'The actual app supplies a nonempty photo catalog');
   for(let i=0;i<16;i++)await Promise.resolve();
-  assert.equal(model.tvSlideshow.getState().total,49,'All 49 unique photos reach the actual app controller');
+  assert.equal(model.tvSlideshow.getState().total,57,'All 57 unique photos reach the actual app controller');
   assert.equal(model.furnishings.interactives.length,3,'TV, computer and toy racing set retain independent interactions');
   const television=model.furnishings.interactives.find(target=>target.id==='family-tv-power');
   const computer=model.furnishings.interactives.find(target=>target.id==='office-computer-power');
@@ -175,14 +188,17 @@ try{
   };
   const blocked=(x,z)=>solid.some(c=>c.enabled!==false&&occupiesAvatar(c,x,z));
   const clickYear=year=>{
+    const changed=model.year!==year;
     const button=years.find(candidate=>Number(candidate.dataset.year)===year);
     assert(button,`The actual HTML exposes the ${year} button`);button.focus();button.fire('click');
     assert(document.activeElement===model.renderer.domElement,'A year-button click returns keyboard focus to the 3D canvas');
+    if(changed)assert.equal(document.querySelector('#interaction-message').textContent,String(year),'Year-change announcement contains only the year');
   };
   function assertYearUI(year){
+    assert.deepEqual(years.map(button=>Number(button.dataset.year)),[1981,1987],'Only the two newly requested years appear in the switcher');
     assert.equal(model.year,year);assert.equal(document.body.dataset.year,String(year));
     assert.equal(document.querySelector('#identity-era').textContent,String(year));
-    assert.equal(document.querySelector('#room-drawing').getAttribute('href'),year===1982?'./previews/furnished-plan-1982.svg':'./previews/furnished-plan.svg');
+    assert.equal(document.querySelector('#room-drawing').getAttribute('href'),year===1981?'./previews/furnished-plan-1981.svg':'./previews/furnished-plan.svg');
     if(model.view==='walk')assert.equal(document.querySelector('#location-eyebrow').textContent.split(' · ').at(-1),String(year));
     assert.equal(years.length,2);
     assert.equal(years.filter(button=>button.getAttribute('aria-pressed')==='true').length,1,'Exactly one year is pressed');
@@ -203,12 +219,15 @@ try{
   }
   function assertEraItems(year){
     assertYearUI(year);assert.equal(model.furnishings.getEra(),year);assert.equal(model.photoProps.getEra(),year);assert.equal(Number(model.grounds.getEra()),year);
-    for(const id of ['child-crib-1982','child-yellow-drummer-lamp-1982','child-blue-soldier-lamp-1982','child-changing-dresser-1982','child-changing-top-cloth-1982','child-changing-pad-1982','child-baby-powder-1982','child-nursery-lamp-stand-1982','child-rainbow-mobile-1982','baby-woven-bassinet-1982','baby-walker-1982'])assertItemEra(model.furnishings,id,year===1982);
-    for(const id of ['child-bed','child-patchwork-quilt','child-headboard-shelves','child-yellow-drummer-lamp','child-shelf','child-blue-soldier-lamp','child-reser-shirt','child-red-striped-polo','child-taekwondo-uniform','child-comic-stack','child-table-comic','child-slot-car-racing-set','child-racing-controller','child-racing-controller-cord','child-cream-upright-toy'])assertItemEra(model.furnishings,id,year===1986);
+    for(const id of ['child-crib-1982','child-yellow-drummer-lamp-1982','child-blue-soldier-lamp-1982','child-changing-dresser-1982','child-changing-top-cloth-1982','child-changing-pad-1982','child-baby-powder-1982','child-nursery-lamp-stand-1982','child-rainbow-mobile-1982','baby-woven-bassinet-1982','baby-walker-1982'])assertItemEra(model.furnishings,id,year===1981);
+    for(const id of ['child-bed','child-patchwork-quilt','child-headboard-shelves','child-yellow-drummer-lamp','child-shelf','child-blue-soldier-lamp','child-reser-shirt','child-red-striped-polo','child-taekwondo-uniform','child-comic-stack','child-table-comic','child-slot-car-racing-set','child-racing-controller','child-racing-controller-cord','child-cream-upright-toy'])assertItemEra(model.furnishings,id,year===1987);
     for(const id of ['child-small-brown-plush','hall-bath-orange-cup','hall-bath-turquoise-container'])assertItemEra(model.furnishings,id,true);
-    for(const id of ['photo-baby-carriage','photo-spring-horse','photo-mothers-bicycle'])assertItemEra(model.photoProps,id,year===1982);
-    assertItemEra(model.photoProps,'photo-red-bicycle',year===1986);
-    assert(model.furnishings.getRoomSummary('child').includes(year===1982?'crib':'bed'),'Room description follows the visible bed/crib era');
+    for(const id of ['family-green-padded-chair','family-chair-chevron-afghan','family-telephone-table','family-cream-corded-telephone','family-telephone-coiled-cord','family-glass-reading-lamp','family-telephone-table-stemmed-glass','family-drawing-portrait','family-drawing-landscape','family-drawing-abstract'])assertItemEra(model.furnishings,id,year===1987);
+    for(const id of ['family-wooden-crib-1981','family-crib-star-cloud-mobile-1981'])assertItemEra(model.furnishings,id,year===1981);
+    for(const id of ['family-corner-hex-table','family-corner-brass-urn-lamp'])assertItemEra(model.furnishings,id,true);
+    for(const id of ['photo-baby-carriage','photo-spring-horse','photo-mothers-bicycle'])assertItemEra(model.photoProps,id,year===1981);
+    assertItemEra(model.photoProps,'photo-red-bicycle',year===1987);
+    assert(model.furnishings.getRoomSummary('child').includes(year===1981?'crib':'bed'),'Room description follows the visible bed/crib era');
   }
   function switchPreservingState(year){
     const before={view:model.view,camera:model.camera,position:model.camera.position.clone(),quaternion:model.camera.quaternion.clone(),zoom:model.camera.zoom,
@@ -235,7 +254,7 @@ try{
   assert.equal(document.querySelector('#hint').hidden,true,'Walking does not show the arrow-key tutorial');
   assert.equal(document.querySelector('#joystick').hidden,!touchMode,'The plain movement pad remains available on touch screens only');
   assert.equal(document.querySelector('#location-name').textContent,'House and yard','The larger location plaque updates from actual player position');
-  assertEraItems(1986);
+  assertEraItems(1987);
   assert.equal(tvMaterial.userData.propertyColor,undefined,'TV material stays exempt from the exterior color treatment');
   const coloredGround=[],boundaryGround=[],roadJointBatches=[],neighborMeshes=[],neighborTree=[];
   model.grounds.group.traverse(object=>{
@@ -310,10 +329,10 @@ try{
   const car=model.driving.active.vehicle,startYaw=car.group.rotation.y;
   const activeDrive=model.driving.active;
   key('ArrowUp');tick(4);assert(model.driving.active.speed>0);
-  switchPreservingState(1982);assert.equal(model.driving.active,activeDrive);assert.equal(model.driving.active.speed,0,'Changing years pauses active driving');
+  switchPreservingState(1981);assert.equal(model.driving.active,activeDrive);assert.equal(model.driving.active.speed,0,'Changing years pauses active driving');
   const pausedYearPose=car.group.position.clone();tick(8);
   assert(car.group.position.equals(pausedYearPose),'A held throttle is cleared by year switching');assert.equal(model.driving.active.speed,0);
-  key('ArrowUp',false);switchPreservingState(1986);assert.equal(model.driving.active,activeDrive);
+  key('ArrowUp',false);switchPreservingState(1987);assert.equal(model.driving.active,activeDrive);
   key('ArrowUp');key('ArrowRight');tick(45);key('ArrowRight',false);key('ArrowUp',false);
   assert(model.driving.active.speed>0&&car.group.rotation.y<startYaw,'Car accelerates and steers right');
   model.chooseView('aerial');assert.equal(model.driving.active.speed,0,'Changing view parks motion');
@@ -352,27 +371,29 @@ try{
 
   // Use the HTML button handlers, with the same built scene and live TV. A
   // year change preserves clear visitor/car poses and the selected camera view.
-  spawn();tick(2);switchPreservingState(1982);assertEraItems(1982);
-  switchPreservingState(1986);assertEraItems(1986);
+  spawn();tick(2);switchPreservingState(1981);assertEraItems(1981);
+  switchPreservingState(1987);assertEraItems(1987);
   for(const view of ['rooms','front','walk']){
-    model.chooseView(view);tick(2);switchPreservingState(1982);switchPreservingState(1986);
+    model.chooseView(view);tick(2);switchPreservingState(1981);switchPreservingState(1987);
   }
-  spawn();key('ArrowUp');tick(4);clickYear(1982);const stoppedByYear=player();tick(12);
-  assert.deepEqual(player(),stoppedByYear,'Changing years clears a held walking key');key('ArrowUp',false);clickYear(1986);
-  joystick.fire('pointerdown',{pointerId:20,...touchForward});tick(4);clickYear(1982);const stoppedTouchByYear=player();tick(12);
-  assert.deepEqual(player(),stoppedTouchByYear,'Changing years clears held touch movement');joystick.fire('pointerup',{pointerId:20});clickYear(1986);
+  spawn();key('ArrowUp');tick(4);clickYear(1981);const stoppedByYear=player();tick(12);
+  assert.deepEqual(player(),stoppedByYear,'Changing years clears a held walking key');key('ArrowUp',false);clickYear(1987);
+  joystick.fire('pointerdown',{pointerId:20,...touchForward});tick(4);clickYear(1981);const stoppedTouchByYear=player();tick(12);
+  assert.deepEqual(player(),stoppedTouchByYear,'Changing years clears held touch movement');joystick.fire('pointerup',{pointerId:20});clickYear(1987);
 
   // Stand in currently free space that will become occupied. These points are
   // found from the actual colliders, rather than inventing a synthetic obstacle.
   const recoveredWalkers=[];
   for(const {from,to,id,collection} of [
-    {from:1982,to:1986,id:'child-bed',collection:model.furnishings},
-    {from:1986,to:1982,id:'photo-baby-carriage',collection:model.photoProps},
+    {from:1981,to:1987,id:'child-bed',collection:model.furnishings},
+    {from:1987,to:1981,id:'photo-baby-carriage',collection:model.photoProps},
+    {from:1987,to:1981,id:'family-wooden-crib-1981',collection:model.furnishings},
+    {from:1981,to:1987,id:'family-green-padded-chair',collection:model.furnishings},
   ]){
     clickYear(from);
     const future=collection.colliders.filter(c=>(c.furnishingId||c.itemId)===id);
     assert(future.length&&future.every(c=>c.enabled===false),`${id} is absent before its year`);
-    const room=id==='child-bed'?model.floorPlan.rooms.find(room=>room.id==='child'):null;
+    const room=id==='child-bed'?model.floorPlan.rooms.find(room=>room.id==='child'):id.startsWith('family-')?model.floorPlan.rooms.find(room=>room.id==='family'):null;
     let freePoint=null;
     for(const obstacle of future){
       for(let x=obstacle.minX-.20;!freePoint&&x<=obstacle.maxX+.20;x+=.06){
@@ -388,13 +409,13 @@ try{
     const beforeRecovery=player();clickYear(to);
     assert.equal(blocked(model.player.x,model.player.z),false,`${id} cannot trap the avatar when it appears`);
     assert(Math.hypot(model.player.x-beforeRecovery.x,model.player.z-beforeRecovery.z)>.001,'The overlapping visitor is moved to clear space');
-    if(room)assert(pointInPolygon(model.player.x,model.player.z,room.polygon),'Bedroom recovery stays in the same room');
+    if(room)assert(pointInPolygon(model.player.x,model.player.z,room.polygon),'Furniture recovery stays in the same room');
     recoveredWalkers.push(id);
   }
 
   // Park the existing Jeep over the later bicycle's currently empty street
   // position, then make the bicycle appear through the real year button.
-  spawn();clickYear(1982);
+  spawn();clickYear(1981);
   const jeep=model.vehicles.instances.find(vehicle=>vehicle.id==='jeep'),bike=model.photoProps.items.find(item=>item.id==='photo-red-bicycle');
   const savedJeep={x:jeep.group.position.x,y:jeep.group.position.y,z:jeep.group.position.z,yaw:jeep.group.rotation.y};
   const unchangedCars=model.vehicles.instances.filter(vehicle=>vehicle!==jeep).map(vehicle=>({vehicle,position:vehicle.group.position.clone(),yaw:vehicle.group.rotation.y}));
@@ -406,11 +427,11 @@ try{
     return(box.maxY??Infinity)>p.y+.18&&(box.minY??-Infinity)<p.y+jeep.localBounds.max.y&&c.maxX>box.minX&&c.minX<box.maxX&&c.maxZ>box.minZ&&c.minZ<box.maxZ;
   };
   assert(bikeColliders.some(carOverlaps),'Recovery setup overlaps the actual future bicycle collision parts');
-  clickYear(1986);
+  clickYear(1987);
   assert(!jeep.group.position.equals(overlappingCarPose),'A newly appearing bicycle relocates an overlapping parked car');
   assert(bikeColliders.every(box=>!carOverlaps(box)),'The recovered Jeep clears every active bicycle part');
   for(const pose of unchangedCars){assert(pose.vehicle.group.position.equals(pose.position));near(pose.vehicle.group.rotation.y,pose.yaw);}
-  model.vehicles.updatePose(jeep,savedJeep);spawn();tick(2);assertEraItems(1986);
+  model.vehicles.updatePose(jeep,savedJeep);spawn();tick(2);assertEraItems(1987);
 
   // Exercise the app's view transition against the actual batched meshes. A
   // hidden ancestor also counts, so hiding the whole bedroom cannot pass.
@@ -431,7 +452,10 @@ try{
     {view:'walk',walls:Array(wallFinish.length).fill(true),propsVisible:true},
   ],'Bedroom walls hide in Rooms and Cutaway, restore in Walk, and leave every bedroom prop visible');
 
-  assert.equal(model.photoProps.items.length,4,'Both photo-based bicycles, horse and pram are integrated into the actual app');
+  assert.deepEqual(model.photoProps.items.map(item=>item.id).sort(),[
+    'photo-red-bicycle','photo-spring-horse','photo-baby-carriage','photo-mothers-bicycle',
+    'photo-red-plastic-bat','photo-large-white-softball','photo-radio-flyer-wagon'
+  ].sort(),'The photographed bicycles, horse, pram, red bat, white ball and Radio Flyer wagon are integrated into the actual app');
   const reachablePrompts=[];
   for(const target of model.furnishings.interactives.filter(item=>item.id!=='child-racing-control')){
     let point=null;
@@ -454,7 +478,7 @@ try{
       assert.equal(model.tvSlideshow.getState().index,paused.index);
       setHidden(true);setHidden(false);
       assert.equal(model.tvSlideshow.getState().playing,false,'Visibility cannot restart a TV that is switched off');
-      switchPreservingState(1982);switchPreservingState(1986);
+      switchPreservingState(1981);switchPreservingState(1987);
       assert.equal(television.getState().on,false);assert.equal(tvMaterial.map,null,'Changing years keeps a switched-off TV off');
     }else{
       assert(computerMaterial.map,'Space retains the computer’s separate terminal texture');
@@ -474,7 +498,7 @@ try{
   }
   assert(reachablePrompts.includes('family-tv-power')&&reachablePrompts.includes('office-computer-power'));
   const racing=model.furnishings.interactives.find(target=>target.id==='child-racing-control');
-  assert(racing&&racing.isAvailable(),'1986 racing controller is enabled');
+  assert(racing&&racing.isAvailable(),'1987 racing controller is enabled');
   let racingPoint=null;
   for(let x=racing.x-racing.range;!racingPoint&&x<=racing.x+racing.range;x+=.20){
     for(let z=racing.z-racing.range;z<=racing.z+racing.range;z+=.20){
@@ -493,9 +517,9 @@ try{
   assert.equal(racing.getState().running,false,'The existing touch Interact button stops the toy cars');
   const stoppedRacers=racing.getState().carPositions;tick(20);assert.deepEqual(racing.getState().carPositions,stoppedRacers);
   document.querySelector('#interact').fire('click');assert.equal(racing.getState().running,true);
-  clickYear(1982);tick(2);assert.equal(racing.isAvailable(),false);assert.equal(racing.getState().running,false);
-  assert.notEqual(document.querySelector('#interact-label').textContent,racing.getPrompt(),'No unavailable racing prompt in 1982');
-  clickYear(1986);model.chooseView('walk',racingPoint);tick(2);assert.equal(racing.getState().running,false);assert.equal(document.querySelector('#interact-label').textContent,'Start toy cars');
+  clickYear(1981);tick(2);assert.equal(racing.isAvailable(),false);assert.equal(racing.getState().running,false);
+  assert.notEqual(document.querySelector('#interact-label').textContent,racing.getPrompt(),'No unavailable racing prompt in 1981');
+  clickYear(1987);model.chooseView('walk',racingPoint);tick(2);assert.equal(racing.getState().running,false);assert.equal(document.querySelector('#interact-label').textContent,'Start toy cars');
   const furnishingsSwitch=document.querySelector('#show-furnishings');furnishingsSwitch.onchange({target:{checked:false}});assert.equal(racing.isAvailable(),false);assert.equal(document.querySelector('#interact').disabled,true);furnishingsSwitch.onchange({target:{checked:true}});
   reachablePrompts.push(racing.id);
   model.chooseView('walk',[-1.58,-12.15]);assert.equal(document.querySelector('#interact').disabled,true,'Cannot operate the TV through the rear window');
@@ -510,7 +534,7 @@ try{
 
   // Exercise the clear central route past the seating and side tables with
   // the real walking controller and unchanged avatar radius in both years.
-  for(const year of [1982,1986]){
+  for(const year of [1981,1987]){
     clickYear(year);model.chooseView('walk',[-.80,-8.15]);
     assert.equal(blocked(model.player.x,model.player.z),false);
     key('ArrowUp');tick(55);key('ArrowUp',false);
@@ -531,7 +555,7 @@ try{
     const desired=Math.atan2(-dx,-dz),frames=Math.round(Math.abs(desired)/(1.85*.016));
     if(frames){const code=desired>0?'ArrowLeft':'ArrowRight';key(code);tick(frames);key(code,false);}
   };
-  for(const year of [1982,1986]){
+  for(const year of [1981,1987]){
     clickYear(year);
     for(const view of ['front','rooms','yard','cutaway','walk']){
       model.chooseView(view);tick(1);
@@ -569,9 +593,14 @@ try{
   const garageSolids=[...garageControls.colliders];
   const shutterMaterial=[...screenMaterials].find(material=>material.name==='Front window era shutter paint');
   assert(shutterMaterial,'Actual app retains the era-controlled shutter material');
-  for(const year of [1982,1986]){
+  const entranceMaterial=[...screenMaterials].find(material=>material.name==='Front entrance era leaf paint');
+  const entranceCasing=[...screenMaterials].find(material=>material.name==='Front entrance fixed pale cream casing');
+  assert(entranceMaterial&&entranceCasing,'Actual app retains separately controlled door leaves and fixed casing');
+  for(const year of [1981,1987]){
     clickYear(year);assert.equal(model.house.getEra(),year);
-    assert.equal(shutterMaterial.color.getHex(),year===1982?0x293e40:0xf1eee5,'Year button changes the live shutter paint');
+    assert.equal(shutterMaterial.color.getHex(),year===1981?0x293e40:0xf1eee5,'Year button changes the live shutter paint');
+    assert.equal(entranceMaterial.color.getHex(),year===1981?0x414654:0xf1eee5,'Year button changes the live entrance leaves');
+    assert.equal(entranceCasing.color.getHex(),0xe9e3d2,'Door frame remains pale in both years');
     garageControls.setOpen(true,{immediate:true});
     model.chooseView('walk',[outsideButton.x,garage.frontZ+.85]);tick(10);
     assert.equal(document.querySelector('#interact-label').textContent,'Close garage doors','Outside button is reachable');
@@ -631,17 +660,18 @@ try{
 
   assert.equal(tvProbe.updateTimes.at(-1),clock,'The slideshow stays wired to the app RAF through all view transitions');
   const checks=[
-    'startup with simplified HUD and live location title',
-    '1986 default and real year-button handlers with exclusive aria/header/drawing states and canvas focus',
+    'default Walk startup, explicit aerial link, simplified HUD and live location title',
+    'year-only button text and switch announcement, with blue sky and haze in every direction',
+    '1987 default and real year-button handlers with exclusive aria/header/drawing states and canvas focus',
     'crib, bed, lamps, wardrobe, comics, horse, pram, and bicycle era visibility/colliders',
     'year switching preserves camera/view, TV timer/live material, and clear vehicle poses',
     'year switching pauses active driving and clears held keyboard/touch movement',
-    'new bed and pram recover an overlapping visitor into clear space',
+    'new bed, pram, family crib and green chair recover an overlapping visitor into clear space',
     'new bicycle recovers an overlapping parked Jeep without moving other cars',
     'grass/road and family-car color exceptions, world-masked paving, and grayscale neighboring trees',
     'TV on and computer off at startup',
-    'racing set reachable with Space and touch, real car movement, repeat protection, hidden-page pause and 1982 suppression',
-    '49-photo slideshow on the TV screen only',
+    'racing set reachable with Space and touch, real car movement, repeat protection, hidden-page pause and 1981 suppression',
+    '57-photo slideshow on the TV screen only',
     'slideshow updates from the actual app RAF',
     'hidden-page pause and visible-page resume respect TV power',
     'year switching preserves an off TV and its paused slideshow',
@@ -657,7 +687,7 @@ try{
     'both eras walk through the real kitchen and relocated utility doors with full avatar collision',
     'all three exterior door leaves and colliders follow Walk, orbit and cutaway transitions',
     'the old west utility opening and family-room window remain impassable in both eras',
-    'live exterior shutter paint follows both era buttons',
+    'live exterior shutter and double-door paint follow both corrected era buttons',
     'garage wall controls operate with Space and touch and retain state across views',
     'closed garage doors block walking and raised doors allow entry in both eras',
     'garage motion pauses with a hidden page and reverses for a visitor in the opening',

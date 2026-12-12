@@ -13,17 +13,19 @@
 
 ## Model placement and dimensions
 
-Coordinates are metres in the existing house model: positive X is east and negative Z is north. Heights below are measured from the room floor. The positions are a reconstruction that preserves the room boundaries and the kitchen/hall routes.
+Coordinates are metres in the existing house model: positive X is east and negative Z is north. Heights below are measured from the room floor. In v29 the shared kitchen/family divider moves **0.65 m west**, following Jared's room-proportion correction. This whole sofa-side corner follows that move, preserving its furniture dimensions, the relationship between its objects and the kitchen/hall routes. The exterior footprint remains fixed.
 
 | Furniture ID | Center X, Z | Facing / yaw | Width × depth × height |
 | --- | --- | --- | --- |
-| `family-corner-hex-table` | −2.87, −7.25 | 0 | 0.88 × 0.76 × 0.59 m |
-| `family-green-padded-chair` | −2.87, −8.25 | East / π⁄2 | 0.79 × 0.86 × 1.04 m |
-| `family-telephone-table` | −3.05, −8.95 | 0 | 0.43 × 0.40 × 0.55 m |
+| `family-corner-hex-table` | −3.52, −7.25 | 0 | 0.88 × 0.76 × 0.59 m |
+| `family-green-padded-chair` | −3.52, −8.25 | East / π⁄2 | 0.79 × 0.86 × 1.04 m |
+| `family-telephone-table` | −3.70, −8.95 | 0 | 0.43 × 0.40 × 0.55 m |
 
-The chair seat is approximately 0.43 m above the floor. The brass urn lamp is about 0.565 m tall above its supporting table, with a roughly 0.43 m lower shade diameter. The smaller glass lamp is about 0.453 m tall, with a 0.224 m maximum glass diameter. The compact telephone is about 0.245 m wide and 0.11 m tall. These are plausible model dimensions, not measurements recovered from the original house.
+The chair seat is approximately 0.43 m above the floor. The brass urn lamp is about 0.565 m tall above its supporting table, with a roughly 0.43 m lower shade diameter. The smaller glass lamp is about 0.453 m tall, with a 0.224 m maximum glass diameter. The current telephone has a **0.266 × 0.146 × 0.127 m** declared envelope and a smooth, continuous **0.260 m** receiver. Its connected **64-turn coiled cord** runs over the room-facing east edge of the table, hangs about **0.33 m below the top**, and returns to the cradle. These are plausible model dimensions, not measurements recovered from the original house.
 
-`buildTVRoomCorner(THREE, site, plan, {layout})` accepts independent `hexTable`, `chair` and `phoneTable` objects with `x`, `z`, `yaw`, `width`, `depth` and `height`. The exported `tvRoomCornerDefaults` holds the positions above. The shared room layout can override them. Tabletop objects follow their table's position, rotation and surface height. The chair geometry and draped cloth follow its configured dimensions. No walls, openings or room scale are changed by this module.
+`buildTVRoomCorner(THREE, site, plan, {layout})` accepts independent `hexTable`, `chair` and `phoneTable` objects with `x`, `z`, `yaw`, `width`, `depth` and `height`. The exported `tvRoomCornerDefaults` derives from `tvRoomLayout.corner`, which uses the shared `kitchenFamilyLayout.shiftX` from `floorplan.js`. Standalone and assembled builds therefore use the same current anchors, while explicit layout overrides remain possible. Tabletop objects follow their table's position, rotation and surface height. The chair geometry and draped cloth follow its configured dimensions. This module moves the furnishings; the actual partition change and openings are built separately from `floorplan.js`.
+
+The sofa and its snack table also move west by 0.65 m, keeping the **0.040 m** sofa-to-hex-table gap and the established seated reach to the snack table. The paintings follow the sofa. The rug recenters by half that shift without resizing. The north-window television, rear curtains, east chair and bookcase retain their positions. See [TV-room furniture](TV_ROOM_FURNITURE.md) and [Kitchen and family-room proportions](KITCHEN_FAMILY_PROPORTIONS.md).
 
 ## Object IDs and support
 
@@ -38,7 +40,7 @@ The hexagonal table supports:
 
 `family-chair-chevron-afghan` is a separate draped detail on `family-green-padded-chair`; the small blue cushion belongs to the chair geometry. `family-telephone-table` supports `family-cream-corded-telephone`, `family-glass-reading-lamp` and `family-telephone-table-stemmed-glass`. `family-telephone-coiled-cord` has its own below-table bounds and a suspended support relationship to the phone.
 
-Only the two tables and chair create colliders. Lamps, tabletop decorations, the blanket and the suspended cord add no walking obstacles. All are built with the common furnishing kit, which records real bounds before batching their geometry by material.
+Only the green chair creates a collider within this corner. Both small tables are walk-through at Jared's request, matching the separately built snack table. Lamps, tabletop decorations, the blanket and the suspended cord add no walking obstacles. All are built with the common furnishing kit, which records real bounds before batching their geometry by material. The v29 full-room audit confirms nonoverlapping solid furnishings, supported-detail offsets and hall-to-kitchen navigation in both years; the room has seven solid furnishings in 1982 and six in 1986 because of the year-specific baby walker.
 
 ## Interpretation and performance
 

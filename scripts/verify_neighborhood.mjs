@@ -34,7 +34,7 @@ for(const [x,z]of[[39.3,-40],[39.3,-10],[39.3,45],[39.3,70],[-150,16.45],[0,16.4
   assert.ok(hit(x,z).point.y<.04,'Road is covered by a higher surface');
   assert.ok(!neighborhood.colliders.some(c=>x>c.minX-.25&&x<c.maxX+.25&&z>c.minZ-.25&&z<c.maxZ+.25),'Phantom obstacle in street');
 }
-for(const [era,height,crown]of[['1982',.762,.52],['1986',1.3716,.90]]){
+for(const [era,height,crown]of[['1981',.762,.52],['1987',1.9812,1.30]]){
   grounds.setEra(era);grounds.group.updateMatrixWorld(true);const bounds=new THREE.Box3(),matrix=new THREE.Matrix4(),world=new THREE.Matrix4(),v=new THREE.Vector3();
   grounds.group.getObjectByName('front-oak-sapling').traverse(mesh=>{
     if(!mesh.isMesh)return;
@@ -56,4 +56,4 @@ for(const mesh of grounds.group.children.filter(m=>m.userData.keepColor)){
   }
   assert.ok(/lawn|grass|McKnight-Street|Landsdowne-junction|pavement-joints/.test(mesh.name),'Non-road paving was exempted from monochrome');
 }
-console.log(JSON.stringify({passed:true,houses:neighborhood.metadata.houseCount,buildings:neighborhood.metadata.buildings.length,trees:neighborhood.metadata.treeCount,drawMeshes:neighborhood.group.children.length,triangles,colliders:neighborhood.colliders.length,newDrivewayRamps:site.neighborhood.lots.length,eras:['1982','1986']}));
+console.log(JSON.stringify({passed:true,houses:neighborhood.metadata.houseCount,buildings:neighborhood.metadata.buildings.length,trees:neighborhood.metadata.treeCount,drawMeshes:neighborhood.group.children.length,triangles,colliders:neighborhood.colliders.length,newDrivewayRamps:site.neighborhood.lots.length,eras:['1981','1987']}));

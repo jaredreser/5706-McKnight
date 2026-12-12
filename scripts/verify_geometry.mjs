@@ -40,7 +40,7 @@ const backyard = buildBackyardMemories(THREE,site);
 const photoProps = buildPhotoProps(THREE,site);
 const scene = new THREE.Group(); scene.add(house.group, grounds.group, interior.group,vehicles.group,furnishings.group,backyard.group,photoProps.group); scene.updateMatrixWorld(true);
 const colliders = [...house.colliders, ...grounds.colliders, ...interior.colliders,...vehicles.colliders,...furnishings.colliders,...backyard.colliders,...photoProps.colliders];
-const defaultYear=1986,eraYears=[1986,1982];
+const defaultYear=1987,eraYears=[1987,1981];
 const activeItems=model=>model.items.filter(item=>item.active!==false);
 function setSceneEra(year){furnishings.setEra(year);photoProps.setEra(year);backyard.setEra(year);}
 assert.equal(furnishings.getEra(),defaultYear);assert.equal(photoProps.getEra(),defaultYear);
@@ -120,11 +120,13 @@ check('constructed mesh coordinates, indices, transforms, and bounds are finite'
 });
 
 check('actual roof occupies the traced wings and leaves the rear recess open',()=>{
+  // Test the architectural roof itself. The courtyard now intentionally
+  // contains the tall 1987 patio umbrella, which is separate outdoor furniture.
   for(const [x,z] of [[0,-0.12],[-5.61,-14.65],[4.82,-16.25],[8.15,-15.3]]) {
-    assert.ok(heightAt(x,z)>site.house.eaveY-0.15,`Missing roof at (${x},${z})`);
+    assert.ok(heightAt(x,z,house.roofGroup)>site.house.eaveY-0.15,`Missing roof at (${x},${z})`);
   }
   for(const [x,z] of [[6,0.35],[8.6,-15.3],[4.82,-16.75],[-0.8,-13]]) {
-    assert.ok(heightAt(x,z)<2.2,`Roof incorrectly extends beyond traced outline at (${x},${z})`);
+    assert.equal(hitsAt(x,z,house.roofGroup).length,0,`Roof incorrectly extends beyond traced outline at (${x},${z})`);
   }
 });
 
@@ -146,9 +148,9 @@ check('garage is an independent northwest structure with an open approach',()=>{
   assert.ok(heightAt(gx,(g.z1+h.westWing.z0)/2)<1,'Garage and house were accidentally connected');
 });
 
-check('young oak is two feet taller and fuller period shrubs preserve the porch view',()=>{
+check('four-year oak growth and fuller period shrubs preserve the porch view',()=>{
   const tree=grounds.group.getObjectByName('front-oak-sapling');assert.ok(tree,'Missing oak sapling');
-  const expectedHeight=.762+2*.3048;
+  const expectedHeight=site.sapling.height;
   const b=bounds(tree);close(b.max.y-b.min.y,expectedHeight,0.04,'conservative oak bounding-box height');
   close(b.min.y,site.yardHeight,0.001,'conservative sapling ground bound');
   const visibleTree=vertexBounds(tree);
@@ -278,6 +280,67 @@ check('actual room slabs meet the walking floor without missing or inverted surf
     assert.ok(hit,`${room.id} has no upward-facing floor beneath its label`);
     close(hit.point.y,floorPlan.floorY,1e-5,`${room.id} floor height`);
     close(surfaceHeight(x,z),floorPlan.floorY,1e-8,`${room.id} navigation floor height`);
+  }
+});
+
+check('the kitchen-family correction transfers floor area without changing the front rooms or exterior shell',()=>{
+  const family=floorPlan.rooms.find(room=>room.id==='family');
+  const kitchen=floorPlan.rooms.find(room=>room.id==='kitchen');
+  const dining=floorPlan.rooms.find(room=>room.id==='dining');
+  const living=floorPlan.rooms.find(room=>room.id==='living');
+  const layout=floorPlan.kitchenFamilyLayout;
+  close(layout.shiftX,-.65,1e-9,'requested westward divider correction');
+  close(roomArea(family),20.65048520179372,1e-7,'enlarged family-room area');
+  close(roomArea(kitchen),21.92324042510434,1e-7,'remaining kitchen area');
+  close(roomArea(family)+roomArea(kitchen),42.57372562689806,1e-7,'combined kitchen-family floor area');
+  close(roomArea(dining),21.34004932735425,1e-7,'unchanged dining-room area');
+  close(roomArea(living),19.2555,1e-7,'unchanged front living-room area');
+  // Inspect the actual floor triangles in the transferred strip. Metadata
+  // changes alone must not leave kitchen tiles or a gap in the larger room.
+  const x=(layout.previousWallX+layout.wallX)/2,z=(layout.northZ+layout.southZ)/2;
+  const transferred=new THREE.Raycaster(new THREE.Vector3(x,floorPlan.floorY+.04,z),new THREE.Vector3(0,-1,0),0,.10);
+  const familyFloor=floorMeshes.find(mesh=>mesh.userData.roomId==='family');
+  const kitchenFloor=floorMeshes.find(mesh=>mesh.userData.roomId==='kitchen');
+  assert.ok(transferred.intersectObject(familyFloor,false).length,'Transferred strip lacks the actual family-room floor');
+  assert.equal(transferred.intersectObject(kitchenFloor,false).length,0,'Old kitchen floor overlaps the enlarged family room');
+  const courtyard=house.group.userData.familyWindow;
+  close(courtyard.x,-.8071748878923768,1e-9,'unchanged courtyard window center');
+  close(courtyard.z,-11.498565022421525,1e-9,'unchanged exterior courtyard wall');
+  close(courtyard.width,2.6,1e-9,'unchanged courtyard window width');
+  close(house.group.userData.kitchenDoor.x,-3.299641255605381,1e-9,'unchanged kitchen exterior doorway');
+  close(house.group.userData.kitchenDoor.z,-12,1e-9,'unchanged kitchen exterior doorway center');
+});
+
+check('the widened family-room north return has continuous visible and solid joins below the fixed courtyard face',()=>{
+  const layout=floorPlan.kitchenFamilyLayout;
+  const returned=interior.colliders.find(c=>c.wallId==='family-kitchen-north-return');
+  assert.ok(returned,'The shifted divider needs a real northern return, not only a decorative skin');
+  close(returned.maxZ,layout.northZ,1e-9,'Return south face aligns with courtyard interior face');
+  close(returned.minY,floorPlan.floorY,1e-9,'Return starts at the walking floor');
+  close(returned.maxY,floorPlan.wallTop,1e-9,'Return reaches the interior ceiling');
+  const structural=[...house.colliders,...interior.colliders];
+  // The short return crosses the old west-wing interior corner. Sampling
+  // both joins detects a walk-through crack at either end of that new wall.
+  for(let x=layout.wallX+.015;x<=layout.northReturnEndX+.10;x+=.015){
+    const z=layout.northZ-.025,y=floorPlan.floorY+1.2;
+    assert.ok(structural.some(c=>c.enabled!==false&&x>=c.minX-1e-7&&x<=c.maxX+1e-7&&z>=c.minZ-1e-7&&z<=c.maxZ+1e-7&&y>c.minY&&y<c.maxY),`Unclosed structural seam at the north return (${x}, ${z})`);
+  }
+  const xs=[layout.wallX+.09,(layout.wallX+layout.northReturnEndX)/2,layout.northReturnEndX-.025];
+  for(const x of xs)for(const y of [.25,1.2,2.1]){
+    const cast=new THREE.Raycaster(new THREE.Vector3(x,floorPlan.floorY+y,layout.northZ+.25),new THREE.Vector3(0,0,-1),0,.6);
+    const hit=cast.intersectObject(interior.group,true).filter(h=>h.object.isMesh&&isVisible(h.object))[0];
+    assert.ok(hit,'North return collision has no corresponding rendered wall');
+    close(hit.point.z,layout.northZ,1e-5,'North return rendered face stays flush with the courtyard wall');
+  }
+  const skinRay=new THREE.Raycaster(new THREE.Vector3(xs[1],floorPlan.floorY+1.2,layout.northZ+.25),new THREE.Vector3(0,0,-1),0,.3);
+  const skin=skinRay.intersectObject(furnishings.group,true).filter(h=>h.object.isMesh&&isVisible(h.object)&&/TV-room/.test(h.object.material.name))[0];
+  assert.ok(skin&&skin.point.z>=layout.northZ&&skin.point.z<layout.northZ+.035,'North return oak finish must cover the actual wall at the existing interior face');
+  const door=house.group.userData.kitchenDoor;
+  assert.ok(returned.minZ>door.z+door.width/2+.048,'North return intrudes into the kitchen exterior door or its casing');
+  // The broad connection keeps the same real aperture after moving west.
+  for(const z of [-11.05,-10,-8.95]){
+    const cast=new THREE.Raycaster(new THREE.Vector3(layout.wallX+.2,floorPlan.floorY+1.2,z),new THREE.Vector3(-1,0,0),0,.4);
+    assert.equal(cast.intersectObject(interior.group,true).filter(h=>h.object.isMesh&&isVisible(h.object)).length,0,'Shifted kitchen-family doorway has a visible obstruction');
   }
 });
 
@@ -421,19 +484,77 @@ check('exterior shutter paint changes by era without rebuilding openings or chan
   const shutterMeshes=[];house.group.traverse(object=>{if(object.isMesh&&/Front window era shutter paint|Front shutter shallow louver recess/.test(object.material.name))shutterMeshes.push(object);});
   assert(shutterMeshes.length>=2);
   const geometry=shutterMeshes.map(mesh=>mesh.geometry),solids=[...house.colliders];
-  for(const year of [1982,1986,1982,1986]){
+  for(const year of [1981,1987,1981,1987]){
     house.setEra(year);assert.equal(house.getEra(),year);
     assert.equal(house.group.userData.shutterYear,year);
     for(const mesh of shutterMeshes){
       assert.equal(mesh.material.userData.keepColor,true);
       const c=mesh.material.color;
-      if(year===1982){assert(Math.max(c.r,c.g,c.b)<.12);assert(c.g>c.r&&c.b>c.r,'1982 paint must retain its blue-green hue');}
-      else assert(Math.min(c.r,c.g,c.b)>.56,'1986 exterior shutters must be white');
+      if(year===1981){assert(Math.max(c.r,c.g,c.b)<.12);assert(c.g>c.r&&c.b>c.r,'1981 paint must retain its blue-green hue');}
+      else assert(Math.min(c.r,c.g,c.b)>.56,'1987 exterior shutters must be white');
     }
     assert.deepEqual(shutterMeshes.map(mesh=>mesh.geometry),geometry);
     house.colliders.forEach((collider,index)=>assert.equal(collider,solids[index]));
   }
-  assert.throws(()=>house.setEra(1984),/1982 or 1986/);
+  assert.throws(()=>house.setEra(1984),/1981 or 1987/);
+});
+
+check('photographed double entry has four upper panes, eight molded panels and centered 5706 above the fixed frame',()=>{
+  const detail=house.group.userData.frontPhotoDetails.door,number=detail.houseNumber;
+  assert.equal(detail.sourcePhoto,'IMG_0046.jpeg');
+  assert.equal(detail.leaves,2);assert.equal(detail.upperLights,4);
+  assert.equal(detail.middlePanels,4);assert.equal(detail.lowerPanels,4);
+  close(detail.width,site.house.exteriorOpenings.frontDoor.width,1e-12,'same entrance width');
+  close(detail.height,site.house.exteriorOpenings.frontDoor.height,1e-12,'same entrance height');
+  const meshes=[];house.group.traverse(object=>{if(object.isMesh)meshes.push(object);});
+  const parts=meshes.flatMap(mesh=>mesh.userData.parts||[]);
+  assert.equal(parts.filter(name=>/^front (left|right) entrance leaf body$/.test(name)).length,2);
+  assert.equal(parts.filter(name=>/^front (left|right) upper glass [12]$/.test(name)).length,4);
+  assert.equal(parts.filter(name=>/^front (left|right) (middle|lower) panel [12] recessed field$/.test(name)).length,8);
+  assert.equal(parts.filter(name=>/^front (left|right) curved brass pull$/.test(name)).length,2);
+  assert(parts.includes('front left leaf brass mail-slot surround'));
+  assert(parts.includes('front right leaf brass deadbolt'));
+  assert.equal(number.text,'5706');assert.equal(number.category,'shell');
+  assert.deepEqual(number.digits.map(digit=>digit.character),['5','7','0','6']);
+  close(number.center.x,site.house.frontDoorX,1e-12,'number centered over both leaves');
+  const numerals=meshes.filter(mesh=>mesh.material.name==='Front entry 5706 bronze numerals');
+  assert(numerals.length,'House number is real geometry without needing a canvas');
+  const actualNumber=new THREE.Box3();for(const mesh of numerals)actualNumber.union(bounds(mesh));
+  assert(actualNumber.min.y>detail.y+detail.height,'All numeral strokes sit above the door leaves');
+  assert(actualNumber.max.y<detail.casing.headTop,'Numerals fit on the cream head casing');
+  close(actualNumber.getCenter(new THREE.Vector3()).x,detail.x,.01,'rendered numeral group centered');
+  house.setDoorsOpen(false);house.group.updateMatrixWorld(true);
+  for(const pane of detail.lights){
+    const hit=new THREE.Raycaster(new THREE.Vector3(pane.x,pane.y,detail.z+.6),new THREE.Vector3(0,0,-1),0,.9)
+      .intersectObject(house.group,true).find(hit=>hit.object.isMesh&&isVisible(hit.object));
+    assert.equal(hit?.object.material.name,'Historical front door four dark upper lights','Each real upper aperture reaches glass');
+  }
+});
+
+check('front door paint follows 1981 and 1987 while its cream frame, number and open-state collision stay consistent',()=>{
+  const meshes=[];house.group.traverse(object=>{if(object.isMesh)meshes.push(object);});
+  const named=name=>meshes.filter(mesh=>mesh.material.name===name);
+  const leaves=named('Front entrance era leaf paint'),panels=named('Front entrance era recessed panel paint');
+  const casing=named('Front entrance fixed pale cream casing'),numerals=named('Front entry 5706 bronze numerals');
+  assert(leaves.length&&panels.length&&casing.length&&numerals.length);
+  const selected=[...leaves,...panels,...casing,...numerals],geometry=selected.map(mesh=>mesh.geometry),materials=selected.map(mesh=>mesh.material);
+  const solids=[...house.colliders],doorSolid=solids.find(c=>c.name==='closed front entrance');
+  for(const year of [1981,1987,1981,1987]){
+    house.setEra(year);assert.equal(house.group.userData.frontDoorYear,year);
+    for(const mesh of leaves)assert.equal(mesh.material.color.getHex(),year===1981?0x414654:0xf1eee5);
+    for(const mesh of panels)assert.equal(mesh.material.color.getHex(),year===1981?0x373d49:0xe3ded3);
+    for(const mesh of casing)assert.equal(mesh.material.color.getHex(),0xe9e3d2);
+    for(const open of [false,true]){
+      house.setDoorsOpen(open);assert.equal(doorSolid.enabled,!open);
+      assert(leaves.every(mesh=>isVisible(mesh)===!open));
+      assert([...casing,...numerals].every(isVisible),'Fixed frame and number remain when the entrance is open');
+    }
+    assert.deepEqual(selected.map(mesh=>mesh.geometry),geometry);
+    assert.deepEqual(selected.map(mesh=>mesh.material),materials);
+    house.colliders.forEach((collider,index)=>assert.equal(collider,solids[index]));
+  }
+  for(const old of [1982,1986])assert.throws(()=>house.setEra(old),/1981 or 1987/);
+  house.setEra(defaultYear);house.setDoorsOpen(false);
 });
 
 check('front-door sightline reaches a white interior corner while courtyard faces remain brick',()=>{
@@ -626,15 +747,27 @@ check('photographed pool and hammock fit their real ground and wall attachments'
 });
 
 check('each era’s photo props stand on the ground clear of cars and building walls',()=>{
-  assert.equal(photoProps.items.length,4);
+  assert.equal(photoProps.items.length,7);
   for(const year of eraYears){
     setSceneEra(year);
-    assert.equal(activeItems(photoProps).length,year===1982?3:1);
+    assert.equal(activeItems(photoProps).length,year===1981?3:4);
     for(const item of activeItems(photoProps)){
       const {min,max}=item.geometryBounds,floor=item.spatialScope==='street'?site.roadY:site.yardHeight;
       close(min[1],floor,.035,`${item.name} ground contact`);
-      if(item.spatialScope==='street')assert.ok(min[2]>site.street.z0&&max[2]<site.street.z1,'Bicycle must be parked on the street');
-      else assert.ok(min[0]>site.lot.x0&&max[0]<site.lot.x1&&min[2]>site.lot.z0&&max[2]<site.house.main.z0,'Backyard photo prop left its intended area');
+      if(item.id==='photo-red-bicycle'||item.id==='photo-radio-flyer-wagon'){
+        assert.equal(item.roomId,'front-yard');
+        assert.deepEqual(item.eras,[1987]);
+        assert.ok(min[0]>site.lot.x0&&max[0]<site.lot.x1&&min[2]>site.house.main.z1&&max[2]<site.lot.z1,`${item.name} must stand entirely on the front lawn`);
+        const adjacentPath=site.walkway.points.filter((p,i,a)=>p[1]>=min[2]&&p[1]<=max[2]||(i<a.length-1&&p[1]<min[2]&&a[i+1][1]>min[2])||(i>0&&p[1]>max[2]&&a[i-1][1]<max[2]));
+        assert.ok(adjacentPath.length>0);
+        if(item.id==='photo-red-bicycle'){
+          assert.ok(min[0]>Math.max(...adjacentPath.map(p=>p[0]))+site.walkway.width/2+.22,'Red bicycle must leave walking clearance east of the path');
+          const bikeColliders=photoProps.colliders.filter(c=>c.itemId===item.id);
+          close(Math.min(...bikeColliders.map(c=>c.minY)),site.yardHeight,.001,'Red bicycle wheel colliders must touch the lawn');
+        }else{
+          assert.ok(max[0]<Math.min(...adjacentPath.map(p=>p[0]))-site.walkway.width/2-.22,'Radio Flyer wagon must leave walking clearance west of the path');
+        }
+      }else assert.ok(min[0]>site.lot.x0&&max[0]<site.lot.x1&&min[2]>site.lot.z0&&max[2]<site.house.main.z0,'Backyard photo prop left its intended area');
       for(const vehicle of vehicles.instances){
         const b=vehicle.collider;
         assert.ok(max[0]<b.minX||min[0]>b.maxX||max[2]<b.minZ||min[2]>b.maxZ,`${item.name} overlaps a family car`);

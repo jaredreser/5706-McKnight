@@ -24,8 +24,8 @@ export function buildGarageContents(THREE,site){
     light:kit.material('Garage small clear lamp lens',0xcdd7cf,{roughness:.25,metalness:.12}),
   };
   const items=[];
-  function item(id,name,x,z,width,depth,height,yaw=0,notes=''){
-    const o=kit.item({id,name,roomId:'garage',category:'garage',x,z,width,depth,height,yaw,notes});items.push(o);return o;
+  function item(id,name,x,z,width,depth,height,yaw=0,notes='',eras){
+    const o=kit.item({id,name,roomId:'garage',category:'garage',x,z,width,depth,height,yaw,notes,eras});items.push(o);return o;
   }
   function box(p,name,x,y,z,w,h,d,m){return kit.box(p,name,w,h,d,x,y,z,m);}
   function mesh(p,name,geometry,m,x=0,y=0,z=0){return kit.mesh(p,name,geometry,m,x,y,z);}
@@ -95,9 +95,9 @@ export function buildGarageContents(THREE,site){
   rod(saw,'table saw handwheel screw',[.10,.56,.21],[.10,.56,.284],.012,mat.steel);
   box(saw,'table saw motor housing',0,.42,-.19,.26,.22,.25,mat.dark);
 
-  function bicycle(id,name,x,z,scale,paint){
+  function bicycle(id,name,x,z,scale,paint,eras){
     const p=item(id,name,x,z,.66*scale,1.89*scale,1.15*scale,0,
-      'Bicycle stored lengthwise against the garage east wall. Style and color are interpreted.');
+      'Bicycle stored lengthwise against the garage east wall. Style and color are interpreted. The small green bicycle is absent in 1981 at Jared’s request.',eras);
     const model=new THREE.Group();model.scale.setScalar(scale);p.add(model);
     const radius=.334,rear=[0,radius,.57],frontWheel=[0,radius,-.57];
     for(const w of [rear,frontWheel]){
@@ -142,7 +142,7 @@ export function buildGarageContents(THREE,site){
     return p;
   }
   bicycle('garage-adult-bicycle','Blue bicycle',right-.34,back+2.09,1,mat.blue);
-  bicycle('garage-child-bicycle','Small green bicycle',right-.36,back+4.12,.82,mat.green);
+  bicycle('garage-child-bicycle','Small green bicycle',right-.36,back+4.12,.82,mat.green,[1987]);
 
   // A low three-wheeled toy stands at the opposite rear corner.
   const trike=item('garage-tricycle','Blue tricycle',left+.68,back+.68,.79,1.14,.82,Math.PI,

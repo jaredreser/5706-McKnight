@@ -1,14 +1,17 @@
 /* The photographed corner to the right of the TV-room sofa.
  * IMG_0040 and IMG_0041 establish objects, colors and their relationship.
- * Dimensions, hidden construction and continued use in 1986 are estimates.
+ * Jared assigns the green chair and telephone table to 1987 only; IMG_0049
+ * retains the separate hex table and large brass lamp in the 1981 view.
+ * Dimensions and hidden construction remain estimates.
  * This builder owns no walls and accepts independent furniture placements.
  */
 import {createFurnishingKit} from './furnishing-kit.js';
+import {tvRoomLayout} from './tv-room-layout.js';
 
 export const tvRoomCornerDefaults=Object.freeze({
-  hexTable:Object.freeze({x:-2.87,z:-7.25,yaw:0,width:.88,depth:.76,height:.59}),
-  chair:Object.freeze({x:-2.87,z:-8.25,yaw:Math.PI/2,width:.79,depth:.86,height:1.04}),
-  phoneTable:Object.freeze({x:-3.05,z:-8.95,yaw:0,width:.43,depth:.40,height:.55}),
+  hexTable:Object.freeze({...tvRoomLayout.corner.hexTable}),
+  chair:Object.freeze({...tvRoomLayout.corner.chair}),
+  phoneTable:Object.freeze({...tvRoomLayout.corner.phoneTable}),
 });
 
 const textureCaches=new WeakMap();
@@ -55,7 +58,7 @@ export function buildTVRoomCorner(THREE,site,plan,{layout={}}={}){
   for(const [key,p] of Object.entries(placements))if(!['x','z','yaw','width','depth','height'].every(k=>Number.isFinite(p[k]))||Math.min(p.width,p.depth,p.height)<=0)throw new Error(`Invalid TV-room corner placement: ${key}`);
   const kit=createFurnishingKit(THREE,plan,'Photographed sofa-side corner');
   const sourcePhotos=['IMG_0040.jpeg','IMG_0041.jpeg'];
-  const eras=[1982,1986],roomId='family';
+  const eras=[1981,1987],laterEras=[1987],roomId='family';
   const darkWood=kit.material('Photographed hex table dark brown walnut wood',0x4b2c20,{roughness:.38});
   const darkEdge=kit.material('Photographed hex table dark polished edge wood',0x352017,{roughness:.34});
   const phoneWood=kit.material('Photographed telephone table medium brown wood',0x986b45,{roughness:.51});
@@ -72,7 +75,7 @@ export function buildTVRoomCorner(THREE,site,plan,{layout={}}={}){
   const blueEdge=kit.material('Photographed blue cushion sewn seam',0x6fa2ad,{roughness:.96,wood:false});
   const phoneCream=kit.material('Photographed compact telephone warm cream plastic',0xe0d6be,{roughness:.36,wood:false});
   const phoneInset=kit.material('Telephone concealed receiver recess',0x847b67,{roughness:.59,wood:false});
-  const cordMaterial=kit.material('Photographed telephone ivory coiled cord',0xcfc5ab,{roughness:.64,wood:false});
+  const cordMaterial=kit.material('Photographed telephone ivory coiled cord',0xe4d6b6,{roughness:.49,wood:false});
   const milkGlass=kit.material('Photographed reading lamp white milk glass',0xece7d8,{roughness:.24,wood:false});
   const clearGlass=kit.material('Photographed small clear faceted stemmed glass',0xdad4be,{roughness:.12,transparent:true,opacity:.36,depthWrite:false,side:THREE.DoubleSide,wood:false});
   const ceramicBrown=kit.material('Photographed small dark brown ceramic vessel',0x6c3e2b,{roughness:.26,wood:false});
@@ -120,12 +123,12 @@ export function buildTVRoomCorner(THREE,site,plan,{layout={}}={}){
   }
   function supportPoint(s,x,z){const co=Math.cos(s.yaw),si=Math.sin(s.yaw);return {x:s.x+x*co+z*si,z:s.z-x*si+z*co};}
   function supported(def,support,offset,geometry){
-    const {x,z}=supportPoint(support,...offset),p=kit.item({roomId,eras,category:'detail',collide:false,symbol:'object',...def,x,z,yaw:support.yaw+(def.yaw||0),bottom:support.height,supportId:support.id,supportTopAboveFloor:support.height,sourcePhotos});
+    const {x,z}=supportPoint(support,...offset),p=kit.item({roomId,eras:support.eras??eras,category:'detail',collide:false,symbol:'object',...def,x,z,yaw:support.yaw+(def.yaw||0),bottom:support.height,supportId:support.id,supportTopAboveFloor:support.height,sourcePhotos});
     geometry(p);return p;
   }
 
   const ht={...placements.hexTable,id:'family-corner-hex-table'};
-  const hex=kit.item({roomId,eras,...ht,name:'Photographed six-sided dark brown wood end table',symbol:'table',sourcePhotos,
+  const hex=kit.item({roomId,eras,...ht,name:'Photographed six-sided dark brown wood end table',symbol:'table',sourcePhotos,collide:false,
     notes:'Six-sided beveled dark brown top and thick apron are visible in IMG_0040. Four tapered supports and the estimated .88×.76×.59 m size are inferred; placement is configurable.'});
   hexSlab(hex,'Hexagonal polished walnut tabletop',ht.width,ht.depth,ht.height-.044,.044,darkWood,.007);
   hexSlab(hex,'Six-sided dark wood table apron',ht.width*.91,ht.depth*.88,ht.height-.142,.100,darkEdge,.003);
@@ -209,7 +212,7 @@ export function buildTVRoomCorner(THREE,site,plan,{layout={}}={}){
     rounded(p,'Plain small square tan coaster',.071,.004,.071,0,.002,0,ceramicCream,.004);
   });
 
-  const ch={...placements.chair,id:'family-green-padded-chair'},sx=ch.width/.79,sy=ch.height/1.04,sz=ch.depth/.86;
+  const ch={...placements.chair,id:'family-green-padded-chair',eras:laterEras},sx=ch.width/.79,sy=ch.height/1.04,sz=ch.depth/.86;
   const chair=kit.item({roomId,eras,...ch,name:'Photographed low bulky green padded chair',symbol:'chair',sourcePhotos,
     notes:'Low broad muted green vinyl chair, round padded arms, narrow piping and a slightly reclined back follow IMG_0040/0041. Estimated .79×.86×1.04 m envelope with a .43 m seat; concealed base construction is inferred.'});
   chair.scale.set(sx,sy,sz);
@@ -235,7 +238,7 @@ export function buildTVRoomCorner(THREE,site,plan,{layout={}}={}){
   if(maps.bump){afghanMat.bumpMap=maps.bump;afghanMat.bumpScale=.00065;}
   const afghanEdge=kit.material('Photographed afghan soft cream crocheted edge',0xded2b5,{roughness:1,wood:false});
   const blanketCenterZ=-.2375,blanketAnchor=supportPoint(ch,0,blanketCenterZ*sz);
-  const blanket=kit.item({id:'family-chair-chevron-afghan',name:'Photographed chevron afghan draped over the green chair',roomId,eras,...blanketAnchor,yaw:ch.yaw,width:.644*sx,depth:.318*sz,height:ch.height*.57,bottom:ch.height*.47,category:'detail',symbol:'textile',collide:false,supportId:ch.id,supportMode:'draped',sourcePhotos,
+  const blanket=kit.item({id:'family-chair-chevron-afghan',name:'Photographed chevron afghan draped over the green chair',roomId,eras:ch.eras,...blanketAnchor,yaw:ch.yaw,width:.644*sx,depth:.318*sz,height:ch.height*.57,bottom:ch.height*.47,category:'detail',symbol:'textile',collide:false,supportId:ch.id,supportMode:'draped',sourcePhotos,
     notes:'Cream, pale pink, faded rust and sage/olive broad chevrons follow the clear repeat in IMG_0041. The knit texture is procedural and follows the chair surface. Hidden reverse and exact physical measurements remain estimates.'});
   // Absolute local chair coordinates, shifted by the furnishing bottom so its
   // metadata still describes the actual supported cloth rather than floor.
@@ -251,8 +254,8 @@ export function buildTVRoomCorner(THREE,site,plan,{layout={}}={}){
   const cloth=new THREE.BufferGeometry();cloth.setAttribute('position',new THREE.Float32BufferAttribute(p,3));cloth.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));cloth.setIndex(idx);cloth.computeVertexNormals();kit.mesh(blanket,'Soft chevron crochet cloth following the chair back',cloth,afghanMat);
   for(const col of [0,nx]){const edge=[];for(let j=0;j<=ny;j++){const k=(j*(nx+1)+col)*3;edge.push(p.slice(k,k+3));}rail(blanket,'Afghan narrow crocheted side edge',edge,.0020,afghanEdge,{segments:44,radial:4});}
 
-  const pt={...placements.phoneTable,id:'family-telephone-table'};
-  const table=kit.item({roomId,eras,...pt,name:'Photographed small wooden telephone table',symbol:'table',sourcePhotos,
+  const pt={...placements.phoneTable,id:'family-telephone-table',eras:laterEras};
+  const table=kit.item({roomId,eras,...pt,name:'Photographed small wooden telephone table',symbol:'table',sourcePhotos,collide:false,
     notes:'The smaller separate medium-brown table beside the green chair holds the cream telephone and milk-glass reading lamp in IMG_0041. Its rounded top is visible; .43×.40×.55 m dimensions, legs and lower shelf are inferred.'});
   rounded(table,'Telephone table softly rounded wood top',pt.width,.031,pt.depth,0,pt.height-.0155,0,phoneWood,.036);
   for(const x of [-1,1])for(const z of [-1,1]){
@@ -266,32 +269,50 @@ export function buildTVRoomCorner(THREE,site,plan,{layout={}}={}){
   }
   rounded(table,'Telephone table small low shelf',pt.width-.064,.020,pt.depth-.068,0,.148,0,phoneWood,.020);
   const poff=(x,z)=>[x*pt.width/.43,z*pt.depth/.40];
-  supported({id:'family-cream-corded-telephone',name:'Photographed compact cream corded telephone',width:.254,depth:.146,height:.112,symbol:'telephone',
-    notes:'Compact rounded cream cradle and broad matching handset follow IMG_0041. The dial is concealed by the handset in the photograph, so no dial layout, make or model is asserted. The separate visible coiled cord hangs from the side.'},pt,poff(-.041,-.061),p=>{
-    rounded(p,'Cream telephone low rounded cradle base',.213,.041,.135,0,.0205,0,phoneCream,.034);
-    rounded(p,'Telephone dark concealed receiver seating recess',.155,.008,.073,0,.046,0,phoneInset,.022);
-    for(const side of [-1,1])rounded(p,'Telephone small receiver cradle support',.036,.027,.063,side*.077,.048,0,phoneCream,.012);
-    const handset=new THREE.Group();p.add(handset);handset.rotation.z=-.025;
-    rounded(handset,'Telephone handset curved central grip',.160,.041,.046,0,.087,0,phoneCream,.017);
-    for(const side of [-1,1]){
-      const cap=rounded(handset,'Telephone rounded receiver end',.064,.061,.096,side*.087,.073,.002,phoneCream,.025);cap.rotation.z=-side*.13;
-      rounded(handset,'Telephone underside receiver dark inset',.040,.003,.060,side*.090,.043,.002,phoneInset,.012);
+  supported({id:'family-cream-corded-telephone',name:'Photographed compact cream corded telephone',width:.266,depth:.146,height:.127,symbol:'telephone',
+    notes:'One continuous rounded cream handset arches over a low matching cradle, following IMG_0041. Its enlarged ends and narrow grip replace the earlier blocky separate pieces. The photograph conceals the dialing controls; no specific make, model or dial layout is claimed. The connected cord hangs over the room-facing table edge.'},pt,poff(-.041,-.061),p=>{
+    rounded(p,'Cream telephone low rounded cradle base',.235,.036,.132,0,.018,0,phoneCream,.045);
+    rounded(p,'Telephone shaded receiver seating recess',.190,.004,.080,0,.038,0,phoneInset,.022);
+    for(const side of [-1,1])rounded(p,'Telephone small receiver cradle support',.033,.014,.064,side*.094,.043,0,phoneCream,.012);
+    // A continuous oval-section shell makes a smooth telephone receiver:
+    // a raised, narrow handgrip flowing into broad earpiece and mouthpiece.
+    const points=[],uvs=[],indices=[],longitudinal=64,around=24;
+    for(let i=0;i<=longitudinal;i++){
+      const x=(i/longitudinal-.5)*.260,bulge=Math.exp(-(((Math.abs(x)-.096)/.029)**2));
+      const taper=Math.sqrt(Math.max(0,1-(Math.abs(x)/.130)**12));
+      const centerY=.102-.028*bulge,ry=(.020+.010*bulge)*taper,rz=(.022+.025*bulge)*taper;
+      for(let j=0;j<=around;j++){
+        const a=j/around*Math.PI*2;points.push(x,centerY+Math.sin(a)*ry,Math.cos(a)*rz);uvs.push(i/longitudinal,j/around);
+        if(i<longitudinal&&j<around){const a=i*(around+1)+j,b=a+around+1;indices.push(a,b,a+1,b,b+1,a+1);}
+      }
     }
+    const shell=new THREE.BufferGeometry();shell.setAttribute('position',new THREE.Float32BufferAttribute(points,3));shell.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));shell.setIndex(indices);shell.computeVertexNormals();
+    kit.mesh(p,'Continuous smooth cream telephone receiver',shell,phoneCream);
+    // Small underside disks remain mostly hidden while the receiver is down.
+    for(const side of [-1,1]){
+      const inset=kit.cylinder(p,'Telephone receiver underside speaker inset',.024,.024,.002,side*.096,.045,0,phoneInset,20);inset.scale.z=1.45;
+    }
+    rod(p,'Telephone handset cord strain relief',[.118,.073,.020],[.141,.066,.022],.0046,.0035,phoneCream,10);
+    rod(p,'Telephone base cord connector',[.108,.024,.050],[.122,.026,.056],.0037,.0032,phoneCream,10);
   });
-  // A separate suspended detail gives the cord a truthful below-table bound
-  // instead of pretending it is another freestanding tabletop obstacle.
-  const phoneOffset=poff(-.041,-.061),cordAnchor=supportPoint(pt,phoneOffset[0]-.155,phoneOffset[1]+.080),cordBottom=Math.max(.12,pt.height-.245);
-  const cord=kit.item({id:'family-telephone-coiled-cord',name:'Visible ivory telephone cord hanging beside its table',roomId,eras,x:cordAnchor.x,z:cordAnchor.z,yaw:pt.yaw,width:.120,depth:.155,height:pt.height+.08-cordBottom,bottom:cordBottom,category:'detail',symbol:'cord',collide:false,supportId:'family-cream-corded-telephone',supportMode:'suspended',sourcePhotos,
-    notes:'The ivory spring cord visible in IMG_0041 runs from the handset over the near table edge and hangs in a small loop. Loop route is an unobtrusive reconstruction and adds no collision volume.'});
-  const dy=pt.height-cordBottom,cordLocal=p=>[p[0]+.155,p[1],p[2]-.080];
-  rail(cord,'Telephone short straight cord from receiver',[[-.106,dy+.073,.014],[-.130,dy+.061,.018],[-.141,dy+.033,.052]].map(cordLocal),.0023,cordMaterial,{segments:18,radial:5});
-  const cordPath=new THREE.CatmullRomCurve3([[-.141,dy+.033,.052],[-.180,dy-.010,.078],[-.185,.020,.100],[-.151,.015,.125],[-.140,.100,.112]].map(p=>new THREE.Vector3(...cordLocal(p))),false,'catmullrom',.25),coil=[];
-  for(let i=0;i<=300;i++){
-    const t=i/300,center=cordPath.getPoint(t),tan=cordPath.getTangent(t).normalize(),axis=new THREE.Vector3(1,0,0);
-    const u=axis.addScaledVector(tan,-axis.dot(tan)).normalize(),v=new THREE.Vector3().crossVectors(tan,u).normalize(),angle=t*Math.PI*2*30;
-    center.addScaledVector(u,Math.cos(angle)*.0046).addScaledVector(v,Math.sin(angle)*.0046);coil.push(center.toArray());
+  // Route the whole connected loop over the east, room-facing edge. The
+  // earlier cord hung behind the phone toward the wall and ended in midair.
+  const phoneOffset=poff(-.041,-.061),cordCenter=[.210,.046],cordAnchor=supportPoint(pt,phoneOffset[0]+cordCenter[0],phoneOffset[1]+cordCenter[1]);
+  const cordBottom=Math.max(.10,pt.height-.350),dy=pt.height-cordBottom;
+  const cord=kit.item({id:'family-telephone-coiled-cord',name:'Visible ivory telephone cord loop over the room-facing table edge',roomId,eras:pt.eras,x:cordAnchor.x,z:cordAnchor.z,yaw:pt.yaw,width:.206,depth:.130,height:pt.height+.085-cordBottom,bottom:cordBottom,category:'detail',symbol:'cord',collide:false,supportId:'family-cream-corded-telephone',supportMode:'suspended',sourcePhotos,
+    notes:'A connected ivory spring cord runs from the handset, over the east table edge, down in a visible U-shaped loop, and back to the cradle connector. The loop direction and dimensions are reconstructed for visibility from the middle of the TV room. It adds no walking obstacle.'});
+  const cordLocal=p=>[p[0]-cordCenter[0],p[1]+dy,p[2]-cordCenter[1]];
+  const coilStart=[.163,.054,.024],coilEnd=[.145,.031,.061];
+  rail(cord,'Telephone straight handset lead',[[.139,.067,.022],[.153,.060,.023],coilStart].map(cordLocal),.0027,cordMaterial,{segments:12,radial:6});
+  const cordPath=new THREE.CatmullRomCurve3([coilStart,[.245,.018,.018],[.280,-.020,.014],[.285,-.245,.012],[.279,-.327,.044],[.263,-.300,.086],[.256,-.022,.091],[.210,.016,.080],coilEnd].map(p=>new THREE.Vector3(...cordLocal(p))),false,'catmullrom',.20),coil=[];
+  for(let i=0;i<=640;i++){
+    const t=i/640,center=cordPath.getPointAt(t),tan=cordPath.getTangentAt(t).normalize(),axis=new THREE.Vector3(0,0,1);
+    const u=axis.addScaledVector(tan,-axis.dot(tan)).normalize(),v=new THREE.Vector3().crossVectors(tan,u).normalize(),angle=t*Math.PI*2*64;
+    const radius=.0068*Math.min(1,t*28,(1-t)*28);
+    center.addScaledVector(u,Math.cos(angle)*radius).addScaledVector(v,Math.sin(angle)*radius);coil.push(center.toArray());
   }
-  rail(cord,'Telephone continuous visibly coiled spring cord',coil,.0016,cordMaterial,{segments:360,radial:5});
+  rail(cord,'Telephone continuous visibly coiled spring cord',coil,.0025,cordMaterial,{segments:720,radial:6});
+  rail(cord,'Telephone straight return lead connected to cradle',[coilEnd,[.133,.029,.059],[.120,.026,.056]].map(cordLocal),.0027,cordMaterial,{segments:12,radial:6});
 
   supported({id:'family-glass-reading-lamp',name:'Photographed small white glass reading lamp',width:.227,depth:.227,height:.453,symbol:'lamp',supportFootprint:[.118,.118],
     notes:'Short wide white milk-glass shade with a little upper neck, dark/brass support and compact base follow IMG_0041. The concealed electrical fittings and support joints are inferred, without asserting a specific lamp model.'},pt,poff(.081,.079),p=>{
@@ -314,13 +335,13 @@ export function buildTVRoomCorner(THREE,site,plan,{layout={}}={}){
   });
 
   const result=kit.finish();
-  result.group.userData.photoDetails={sourcePhotos,eras,layout:placements,chairSeatAboveFloor:.43*sy,
+  result.group.userData.photoDetails={sourcePhotos,eraReference:'IMG_0049.jpeg',eras,laterOnlyIds:[ch.id,'family-chair-chevron-afghan',pt.id,'family-cream-corded-telephone','family-telephone-coiled-cord','family-glass-reading-lamp','family-telephone-table-stemmed-glass'],layout:placements,chairSeatAboveFloor:.43*sy,
     supports:{hexTable:{id:ht.id,topAboveFloor:ht.height},phoneTable:{id:pt.id,topAboveFloor:pt.height},greenChair:ch.id},
     sourceFacts:['six-sided dark wood table','brass urn and cream fabric lamp shade','low padded green chair','cream/pink/rust/sage zigzag afghan','small blue cushion','brown lidded vessel and patterned shallow dish','branching ornament and dried bouquet','separate telephone table','compact cream corded telephone','small white glass reading lamp'],
-    uncertainty:'Both photographs show the infant-era arrangement. Retaining these household furnishings in 1986 is an inference. Measurements, hidden bases, exact props and telephone/lamp make are unverified. No wall, opening or room dimension changes here.'};
+    uncertainty:'Jared assigns the green chair, blue cushion, afghan and complete telephone-table group to 1987 only. IMG_0049 retains the large brass lamp in 1981, so the separate hex table and its supported objects stay shared. Measurements, hidden bases, exact props and telephone/lamp make remain unverified. No wall, opening or room dimension changes here.'};
   return {...result,anchors:{hexTable:{...ht,topAboveFloor:ht.height},chair:{...ch,seatAboveFloor:.43*sy},phoneTable:{...pt,topAboveFloor:pt.height}},notes:[
     'IMG_0040 and IMG_0041 supply the sofa-side dark hexagonal end table, brass urn lamp, green padded chair, chevron afghan, blue cushion, photographed small tabletop objects, and separate telephone table with a cream corded phone and white glass reading lamp.',
-    'All three furniture anchors, yaws and dimensions can be configured independently. Tabletop props follow their supporting table. The chair and two tables have colliders; lamps, decorations, cloth and suspended phone cord do not add obstacles.',
-    'The cream, pale pink, faded rust and sage/olive crochet repeats are reconstructed procedurally from the visible pattern. Exact yarn, measurements, hidden table supports and ornament identities remain estimates. The infant-era photos establish 1982 evidence; continued use in 1986 is inferred.',
+    'All three furniture anchors, yaws and dimensions can be configured independently. Tabletop props follow their supporting table. The chair remains solid; both small tables are walk-through at Jared’s request, as are their lamps, decorations, cloth and suspended phone cord.',
+    'The cream, pale pink, faded rust and sage/olive crochet repeats are reconstructed procedurally from the visible pattern. Exact yarn, measurements, hidden table supports and ornament identities remain estimates. The green chair and complete telephone-table group belong only to 1987; the separate large brass lamp and hex table remain in both years.',
   ]};
 }

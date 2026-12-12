@@ -1,8 +1,8 @@
 /** Two remembered years, switched without rebuilding the scene. */
-export const rememberedYears=Object.freeze([1982,1986]);
+export const rememberedYears=Object.freeze([1981,1987]);
 
-export function createEraControls({document,initialYear=1986,onChange=()=>{},onActivate=()=>{}}){
-  let year=rememberedYears.includes(Number(initialYear))?Number(initialYear):1986;
+export function createEraControls({document,initialYear=1987,onChange=()=>{},onActivate=()=>{}}){
+  let year=rememberedYears.includes(Number(initialYear))?Number(initialYear):1987;
   const buttons=[...document.querySelectorAll('button[data-year]')];
   function paint(){
     document.body.dataset.year=String(year);

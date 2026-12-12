@@ -152,7 +152,7 @@ export function buildChildhoodWardrobe(THREE,site,plan){
     ],.0045,metal,26);
   }
   const hangerYaw=50*Math.PI/180;
-  function garment(def){return kit.item({roomId:'child-closet',z:-5.19,yaw:hangerYaw,depth:.13,category:'detail',symbol:'clothes',collide:false,eras:[1986],eraBasis:'Child-sized photographed outfits assigned to the later childhood era as an inference.',...def});}
+  function garment(def){return kit.item({roomId:'child-closet',z:-5.19,yaw:hangerYaw,depth:.13,category:'detail',symbol:'clothes',collide:false,eras:[1987],eraBasis:'Child-sized photographed outfits assigned to the later childhood era as an inference.',...def});}
   const rail=kit.item({id:'child-closet-clothes-rail',name:'Child closet clothes rail',roomId:'child-closet',x:4.60,z:-5.35,width:1.88,depth:.31,height:.14,bottom:1.70,category:'detail',symbol:'clothes',collide:false,
     notes:'Three evenly spaced angled hangers share the existing rail. The rail position and hanging height are retained; exact spacing remains a practical estimate.'});
   rod(rail,'shared horizontal closet clothes rail',[-.93,.055,.150],[.93,.055,.150],.013,metal,16);
@@ -216,7 +216,7 @@ export function buildChildhoodWardrobe(THREE,site,plan){
     'The child closet contains only the photographed mirrored RESER ringer shirt, red striped bicycle polo and remembered white taekwondo uniform with basic yin-yang patches, following Jared’s simplified selection.',
     'The clothes are original 3D geometry with procedural cloth and patch textures; the reference portraits are not used as garment artwork.',
     'Three angled hangers sit .46 m apart inside the existing closet footprint. The original shirt sizes, RESER lettering, polo stripe artwork and uniform patches are preserved. Soft, thin cloth is non-blocking so the doorway and walk point stay accessible.',
-    'The three child-sized outfits and their hangers appear in 1986 only as a later-childhood inference. The shared closet rail and the separate unified toy display remain unchanged.'
+    'The three child-sized outfits and their hangers appear in 1987 only as a later-childhood inference. The shared closet rail and the separate unified toy display remain unchanged.'
   ];
   return result;
 }

@@ -4,6 +4,7 @@
  * Front planting is configured separately in site.js; no palm is introduced.
  */
 import {createFurnishingKit} from './furnishing-kit.js';
+import {buildPhotographedPatio} from './patio-photo-set.js';
 
 export function buildBackyardMemories(THREE,site){
   const floorY=site.yardHeight??.15;
@@ -57,6 +58,18 @@ export function buildBackyardMemories(THREE,site){
   // Its exemption survives geometry batching and overrides the cable assembly's
   // cross-property scope, without keeping the neighboring tree in color.
   materials.yellow.userData.keepColor=true;
+  // The timber grows darker between the two remembered years. Keep these
+  // property-owned materials live so year changes update the rendered color
+  // without rebuilding the playset or losing references in the color filter.
+  const playsetFinishes=[
+    [materials.fortWood[0],0xb9946a,0x98744f],
+    [materials.fortWood[1],0xc3a078,0xa27e57],
+    [materials.fortWood[2],0xad835d,0x8d6746],
+    [materials.fortWood[3],0xcaae88,0xac8d66],
+    [materials.fortFrame,0xb59168,0x92704d],
+    [materials.fortKnot,0x79593c,0x6f5037],
+  ];
+  for(const [material] of playsetFinishes)material.userData.keepColor=true;
   let seed=57061984;
   const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
   const v=p=>new THREE.Vector3(...p);
@@ -216,7 +229,7 @@ export function buildBackyardMemories(THREE,site){
   // A low horizontal limb gives the tire a believable attachment.
   rod(tireTree,'Tire-swing support limb',[0,2.6,0],[1.65,2.85,.12],.085,materials.bark,.04,9);
   {
-    const p=makeItem('backyard-tire-swing','Rope and tire swing',.76,-19.53,.67,.30,2.85,{symbol:'swing',notes:'Static tire swing attached to the middle backyard tree.'});
+    const p=makeItem('backyard-tire-swing','Rope and tire swing',.76,-19.53,.67,.30,2.85,{symbol:'swing',eras:[1987],notes:'Static tire swing attached to the middle backyard tree, present only in 1987 as Jared confirms.'});
     const tire=torus(p,'Old vertical tire',.245,.079,0,.83,0,materials.rubber,false,36);tire.scale.z=.85;
     torus(p,'Outer tire sidewall bead',.255,.016,0,.83,.064,materials.rubber,false,36);
     torus(p,'Inner tire sidewall bead',.194,.009,0,.83,-.064,materials.rubber,false,36);
@@ -287,8 +300,8 @@ export function buildBackyardMemories(THREE,site){
     rod(tireTree,'Child-swing supporting branch',[0,2.56,0],[.8,2.72,-1.25],.066,materials.bark,.029,8);
     for(const xx of [.625,.975])rod(tireTree,'Child-swing forked attachment limb',[.60,2.65,-1.0],[xx,2.72,-1.25],.033,materials.bark,.020,7);
     const p=makeItem('backyard-child-swing','Small wooden child swing',0,-20.90,.43,.42,2.72,{
-      symbol:'swing',confirmedPlacement:true,sourcePhotos:['IMG_9952.jpeg','IMG_0023.jpeg'],
-      notes:'The March 1982 photo establishes this separate swing beside the hammock tree. Slatted wood, arms, back and pale suspension ropes are refined using the new backyard seat photograph. This original attachment is retained; seat dimensions and height remain inferred.'
+      symbol:'swing',eras:[1981],confirmedPlacement:true,sourcePhotos:['IMG_9952.jpeg','IMG_0023.jpeg'],
+      notes:'The March 1982 photo establishes this separate swing beside the hammock tree. Jared confirms that the chair swing is present only in 1981 and is replaced by the tire swing in 1987. Slatted wood, arms, back and pale suspension ropes follow the backyard seat photograph. Seat dimensions and height remain inferred.'
     });
     woodenToddlerSeat(p);
     collision('backyard-child-swing','Small suspended child seat',0,-20.90,.43,.42,.55,.97);
@@ -365,7 +378,7 @@ export function buildBackyardMemories(THREE,site){
   {
     const p=makeItem('backyard-fort-swings','Two-place playset frame and black belt swing',6.0,-20.7,4.70,1.82,2.47,{
       yaw:.55,symbol:'swing',confirmedPlacement:true,sourcePhotos:['IMG_0023.jpeg'],
-      notes:'The regular seat is a deeply curved black belt on silver chains, as photographed. The existing two-place beam and footprint are preserved. Its other slot has the photographed wood toddler seat in 1982 and the remembered brown horse glider in 1986; this age-based assignment is provisional because the new image is undated.'
+      notes:'The regular seat is a deeply curved black belt on silver chains, as photographed. The existing two-place beam and footprint are preserved. Its other slot has the photographed wood toddler seat in 1981 and the remembered brown horse glider in 1987; this age-based assignment is provisional because the new image is undated.'
     });
     box(p,'Swing beam',3.56,.14,.14,-2.65,2.36,.1,materials.fortFrame);
     for(const z of [-.70,.90]){
@@ -396,8 +409,8 @@ export function buildBackyardMemories(THREE,site){
   const secondSwingZ=-20.7+3.32*Math.sin(.55)+.10*Math.cos(.55);
   {
     const p=makeItem('backyard-toddler-swing','Wooden slatted playset toddler swing',secondSwingX,secondSwingZ,.45,.44,2.34,{
-      yaw:.55,symbol:'swing',sourcePhotos:['IMG_0023.jpeg'],eras:[1982],
-      notes:'Wooden seat with broad back slats, side arms, pale ropes and a light front strap follows IMG_0023. Shares the second playset position with the 1986 horse glider so the original two-seat beam is retained. The 1982 assignment is a provisional age-based interpretation of an undated photo; the separate tree swing remains at its earlier photographed anchor.'
+      yaw:.55,symbol:'swing',sourcePhotos:['IMG_0023.jpeg'],eras:[1981],
+      notes:'Wooden seat with broad back slats, side arms, pale ropes and a light front strap follows IMG_0023. Shares the second playset position with the 1987 horse glider so the original two-seat beam is retained. The 1981 assignment is a provisional age-based interpretation of an undated photo; the separate tree swing remains at its earlier photographed anchor.'
     });
     woodenToddlerSeat(p,{seatY:.49,topY:2.31,prefix:'Playset toddler swing'});
     for(const xx of [-.175,.175])torus(p,'Toddler swing beam eye bolt',.024,.007,xx,2.31,0,materials.darkmetal,false,12);
@@ -406,9 +419,11 @@ export function buildBackyardMemories(THREE,site){
   {
     // IMG_9945 shows a board-built tandem swing. Its long shared seat and
     // simple flat upright replace the earlier, unsupported molded animal body.
-    const horse=makeItem('backyard-horse-swing','Photographed wooden tandem horse swing',secondSwingX,secondSwingZ,.94,1.18,2.34,{
-      yaw:.55+Math.PI,symbol:'swing',eras:[1986],confirmedPlacement:true,sourcePhotos:['IMG_9945.jpeg'],
-      notes:'IMG_9945 shows two children sharing a brown timber swing: a flat front horse-head/upright board, long plank seat, transverse wooden handle with circular discs, and four silver chains. The earlier rounded body, face, mane, legs and tail are removed. Overall woodwork about 0.92 m wide by 1.15 m long, seat 0.61 m high and upright 1.17 m high are visual estimates. It keeps the existing second-slot position and provisional 1986 assignment, rotated half a turn in place to face the direction Jared confirmed. The 1982 toddler seat keeps its original facing in that slot.'
+    const horseScale=.78,seatY=.61;
+    const horsePoint=([x,y,z])=>[x*horseScale,seatY+(y-seatY)*horseScale,z*horseScale];
+    const horse=makeItem('backyard-horse-swing','Photographed wooden tandem horse swing',secondSwingX,secondSwingZ,.94*horseScale,1.18*horseScale,2.34,{
+      yaw:.55+Math.PI,symbol:'swing',eras:[1987],confirmedPlacement:true,sourcePhotos:['IMG_9945.jpeg'],
+      notes:'IMG_9945 shows two children sharing a brown timber swing: a flat front horse-head/upright board, long plank seat, transverse wooden handle with circular discs, and four silver chains. Jared requests a smaller horse in 1987: its timber body is 78 percent of the previous size, about 0.73 m wide and 0.92 m long, with the seat still 0.61 m above the lawn and the upright about 1.05 m high. Chains reconnect the smaller body to the unchanged beam. The second-slot position and confirmed facing remain; dimensions are reconstruction estimates.'
     });
     // Two adjacent long planks make one simple shared straddle seat. End-grain
     // edges, a broad rear cross seat and low rails follow the visible timberwork.
@@ -430,6 +445,12 @@ export function buildBackyardMemories(THREE,site){
       const cap=cylinder(horse,'Wooden handle rounded outer end',.030,.030,.018,side*.458,1.015,.325,materials.horseBrown,16);cap.rotation.z=Math.PI/2;
     }
     box(horse,'Low plain wooden foot crossbar',.57,.045,.14,0,.255,.31,materials.horseDark);
+    // Shrink only the wooden body about its seat height. The suspension still
+    // reaches the existing overhead beam rather than floating below it.
+    for(const part of horse.children){
+      part.position.fromArray(horsePoint(part.position.toArray()));
+      part.scale.multiplyScalar(horseScale);
+    }
     // Four separate silver chains hang from the retained two-place beam. The
     // front pair ends on the hand-grip tips; the rear pair supports the back seat.
     function linkedChain(a,b,label){
@@ -443,17 +464,20 @@ export function buildBackyardMemories(THREE,site){
       }
     }
     for(const side of [-1,1]){
-      linkedChain([side*.448,1.015,.325],[side*.205,2.30,.04],'Front silver tandem-swing chain link');
-      linkedChain([side*.245,.805,-.505],[side*.205,2.30,-.04],'Rear silver tandem-swing chain link');
+      linkedChain(horsePoint([side*.448,1.015,.325]),[side*.205,2.30,.04],'Front silver tandem-swing chain link');
+      linkedChain(horsePoint([side*.245,.805,-.505]),[side*.205,2.30,-.04],'Rear silver tandem-swing chain link');
       for(const z of [-.04,.04])torus(horse,'Tandem chain upper beam eye',.025,.006,side*.205,2.30,z,materials.darkmetal,false,12);
-      for(const [x,y,z] of [[side*.445,1.015,.325],[side*.245,.805,-.505]])torus(horse,'Tandem chain lower attachment ring',.022,.005,x,y,z,materials.metal,false,14);
+      for(const anchor of [[side*.445,1.015,.325],[side*.245,.805,-.505]]){
+        const [x,y,z]=horsePoint(anchor);torus(horse,'Tandem chain lower attachment ring',.022,.005,x,y,z,materials.metal,false,14);
+      }
       for(const z of [-.46,.37]){
-        const bolt=cylinder(horse,'Tandem seat small flush bolt',.008,.008,.006,side*.09,.644,z,materials.metal,8);bolt.castShadow=false;
+        const [bx,by,bz]=horsePoint([side*.09,.644,z]);
+        const bolt=cylinder(horse,'Tandem seat small flush bolt',.008*horseScale,.008*horseScale,.006*horseScale,bx,by,bz,materials.metal,8);bolt.castShadow=false;
       }
     }
     // Only the physical timber body blocks movement, never the chain envelope.
-    localCollision('backyard-horse-swing','Wooden tandem shared seat and rear back',horse,0,-.04,.56,1.14,.50,.87);
-    localCollision('backyard-horse-swing','Wooden tandem front upright and hand grip',horse,0,.345,.94,.34,.19,1.19);
+    localCollision('backyard-horse-swing','Wooden tandem shared seat and rear back',horse,0,-.04*horseScale,.56*horseScale,1.14*horseScale,horsePoint([0,.50,0])[1],horsePoint([0,.87,0])[1]);
+    localCollision('backyard-horse-swing','Wooden tandem front upright and hand grip',horse,0,.345*horseScale,.94*horseScale,.34*horseScale,horsePoint([0,.19,0])[1],horsePoint([0,1.19,0])[1]);
   }
 
   // IMG_0024 clearly shows a chunky yellow tabletop and rounded orange-red
@@ -537,10 +561,10 @@ export function buildBackyardMemories(THREE,site){
     // Low edging is visible but stepping into the garden is left unrestricted.
   }
 
-  // The table location comes from the sketch. Photographs support pale blue
-  // web lawn chairs, but their exact count and arrangement remain interpreted.
+  // Retain the earlier remembered set in 1981. IMG_0053 supplies the separate
+  // blue metal, glass and cushioned set used at this same anchor in 1987.
   {
-    const p=makeItem('backyard-patio-table','Round patio table',-.8,-13.65,1.25,1.25,.76,{symbol:'table',notes:'Round patio table is drawn here. Cream metal frame and slatted tabletop are provisional.'});
+    const p=makeItem('backyard-patio-table','Round patio table in 1981',-.8,-13.65,1.25,1.25,.76,{eras:[1981],symbol:'table',notes:'Round patio table is drawn here. The earlier cream metal frame and slatted tabletop remain provisional; the photo-supported blue glass set replaces it in 1987.'});
     cylinder(p,'Patio tabletop rim',.61,.61,.045,0,.73,0,materials.cream,48);
     for(let i=0;i<9;i++){
       const z=(i-4)*.128,length=2*Math.sqrt(Math.max(0,.575*.575-z*z));
@@ -552,7 +576,7 @@ export function buildBackyardMemories(THREE,site){
     collision('backyard-patio-table','Round patio table',-.8,-13.65,1.20,1.20,0,.79);
     for(let i=0;i<4;i++){
       const a=i*Math.PI/2,x=-.8+Math.sin(a)*1.05,z=-13.65+Math.cos(a)*1.05;
-      const chair=makeItem(`backyard-patio-chair-${i+1}`,'Pale blue and cream patio web chair',x,z,.52,.56,.85,{yaw:a,symbol:'chair',sourcePhotos:['IMG_9958.jpeg'],notes:'Pale turquoise/blue and cream webbing follows the visible backyard lawn chair. The four-chair arrangement around the remembered round table is still inferred.'});
+      const chair=makeItem(`backyard-patio-chair-${i+1}`,'Pale blue and cream patio web chair in 1981',x,z,.52,.56,.85,{eras:[1981],yaw:a,symbol:'chair',sourcePhotos:['IMG_9958.jpeg'],notes:'Pale turquoise/blue and cream webbing follows the visible backyard lawn chair. Retained in 1981; the four-chair arrangement around the remembered round table remains inferred.'});
       for(const xx of [-.23,.23]){
         for(const zz of [-.22,.22])rod(chair,'Patio chair tubular leg',[xx,.03,zz],[xx,.43,zz],.014,materials.cream,.014,7);
         rod(chair,'Patio chair back upright',[xx,.40,.23],[xx,.85,.29],.014,materials.cream,.014,7);
@@ -568,6 +592,8 @@ export function buildBackyardMemories(THREE,site){
       collision(`backyard-patio-chair-${i+1}`,'Patio chair',x,z,.5,.55,0,.87,a);
     }
   }
+  const patioPhotoSet=buildPhotographedPatio(THREE,{kit,makeItem,collision,localCollision,
+    helpers:{box,cylinder,rod,sphere,torus,curveRod,roundedBlock}});
 
   // These two modest patio accents are visible behind the pool in IMG_9949.
   // Their placements fit the established walls and leave the table approaches.
@@ -622,8 +648,8 @@ export function buildBackyardMemories(THREE,site){
   }
 
   // IMG_0032 shows one light folding web chair on the lawn. Its tubular frame,
-  // crossed folding members and narrow green/cream straps differ from the four
-  // blue chairs around the remembered table, which retain their established places.
+  // crossed folding members and narrow green/cream straps remain separate from
+  // both era-specific sets around the remembered table.
   {
     const id='backyard-green-folding-chair';
     const p=makeItem(id,'Green and cream woven folding lawn chair',.70,-15.30,.64,.66,.91,{
@@ -787,20 +813,25 @@ export function buildBackyardMemories(THREE,site){
     item.nominalFootprint=item.footprint;
     item.footprint=actualFootprint;
   }
-  result.group.userData={...result.group.userData,source:'Jared’s childhood layout and family photographs',frontYardUnchanged:true};
+  result.group.userData={...result.group.userData,source:'Jared’s childhood layout and family photographs',frontYardUnchanged:true,patioPhotoSet};
   let outdoorVisible=true;
   for(const collider of colliders)collider.eras=[...result.items.find(item=>item.id===collider.itemId).eras];
   const applyColliderEra=()=>{for(const collider of colliders)collider.enabled=outdoorVisible&&collider.eras.includes(result.getEra());};
-  const setEra=year=>{const activeYear=result.setEra(year);applyColliderEra();return activeYear;};
+  const setEra=year=>{
+    const activeYear=result.setEra(year);
+    for(const [material,fresh,weathered] of playsetFinishes)material.color.setHex(activeYear===1981?fresh:weathered);
+    result.group.userData.playsetFinish=activeYear===1981?'Fresh light natural wood':'Darker weathered wood in the later view';
+    applyColliderEra();return activeYear;
+  };
   const setVisible=on=>{outdoorVisible=Boolean(on);result.setVisible(on);applyColliderEra();};
-  applyColliderEra();
+  setEra(result.getEra());
   return {...result,colliders,setEra,setVisible,notes:[
     'Outdoor objects follow the hand-drawn layout, later recollections and family photographs. Dimensions and concealed placement details remain provisional.',
     'The white inflatable pool follows IMG_9949, with an estimated 1.80 m outside diameter, 0.20 m rim height and about 0.10 m of shallow water. Original little blue fish and boat marks evoke its printed vinyl.',
     'The photographed hammock is an open cotton rope net with wooden spreaders, anchored directly to the garage east wall and nearby tree. Jared requested that its bed allow walking through; the garage wall and tree trunk remain solid. A small slatted child swing hangs nearby as in the March 1982 image.',
-    'Pale turquoise and cream web chairs, a sage-green planter on thin folding legs, and a terracotta pot with red flowers follow visible backyard photo details. Their exact positions and arrangement are inferred within the established courtyard.',
-    'IMG_0032 adds a distinct pale-green and cream woven folding lawn chair on an aluminum frame. Its lawn position, dimensions and presence in both years are inferred. It leaves existing patio furniture, wall planting and the 1982 spring horse clear.',
-    'The fort keeps its established 2.0 m footprint and 1.30 m deck, with light natural vertical-board sides and an open lower entrance from IMG_0023. Its regular swing is a black curved belt on silver chains. The other slot has a wooden toddler seat in 1982 and the flat wooden tandem horse swing from IMG_9945 in 1986; that age-based allocation is provisional. Elevated climbing is not enabled.',
+    'The 1981 patio retains the earlier pale turquoise/cream web chairs and slatted table. In 1987, IMG_0053 replaces that set with blue metal armchairs, thick gray cushions with exactly four tuft buttons in a square on each backrest, a circular glass table, a large blue umbrella with white trim, and a flower planter surrounding its pole. The remembered table center stays fixed; exact dimensions, open canopy profile and concealed bracing remain estimates.',
+    'IMG_0032 adds a distinct pale-green and cream woven folding lawn chair on an aluminum frame. Its lawn position, dimensions and presence in both years are inferred. It leaves existing patio furniture, wall planting and the 1981 spring horse clear.',
+    'The fort keeps its established 2.0 m footprint and 1.30 m deck, with light natural vertical-board sides and an open lower entrance from IMG_0023. Its regular swing is a black curved belt on silver chains. The other slot has a wooden toddler seat in 1981 and the flat wooden tandem horse swing from IMG_9945 in 1987; that age-based allocation is provisional. Elevated climbing is not enabled.',
     'The orange-and-yellow child table and low benches from IMG_0024 sit on the backyard lawn in both years. The tabletop color, thick rounded edge and orange ends are photo-supported; dimensions, hidden bench structure and placement are inferred. The matching food bowl and cup belong in the kitchen.',
     'Both basketball hoops face the street. The large hoop is mounted at the center of the garage; the other is a low plastic toy.',
     'The yellow cable car is a triangular hanging handhold with two handles, without a seat. Yellow handhold and trolley pieces keep their original color even across the boundary; the east support tree in the neighboring yard stays monochrome.',

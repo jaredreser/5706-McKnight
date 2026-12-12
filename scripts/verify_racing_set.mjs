@@ -26,7 +26,7 @@ check('racing set, controller, lead and comic remain supported by the original t
     assert(b.min[0]>=support.x0-.0001&&b.max[0]<=support.x1+.0001,`${id} overhangs the table east/west`);
     assert(b.min[2]>=support.z0-.0001&&b.max[2]<=support.z1+.0001,`${id} overhangs the table north/south`);
     assert(b.min[1]>=floorPlan.floorY+table.height-.001,`${id} sinks into the tabletop`);
-    assert.deepEqual(item.eras,[1986]);
+    assert.deepEqual(item.eras,[1987]);
     assert(!model.colliders.some(c=>c.furnishingId===id),`${id} must use the table's existing collision only`);
   }
   // A door-facing diagonal comic can overlap the circuit's bounding box
@@ -97,15 +97,15 @@ check('start and stop move two real cars without rebuilding their resources',()=
   resources.forEach(([mesh,g,m])=>{assert.equal(mesh.geometry,g);assert.equal(mesh.material,m);});
 });
 
-check('1982 hides and disables the whole racing set and cannot leave a running toy behind',()=>{
-  control.activate();model.setEra(1982);
+check('1981 hides and disables the whole racing set and cannot leave a running toy behind',()=>{
+  control.activate();model.setEra(1981);
   assert.equal(control.isAvailable(),false);assert.equal(control.getState().running,false);assert.equal(control.activate(),null);
   assert(raceMeshes.length&&raceMeshes.every(mesh=>!visible(mesh)));
   const old=control.getState().carPositions;model.update(.1);assert.deepEqual(control.getState().carPositions,old);
-  model.setEra(1986);assert.equal(control.isAvailable(),true);assert.equal(control.getState().running,false);assert(raceMeshes.every(visible));
+  model.setEra(1987);assert.equal(control.isAvailable(),true);assert.equal(control.getState().running,false);assert(raceMeshes.every(visible));
   control.activate();model.setVisible(false);assert.equal(control.isAvailable(),false);assert.equal(control.getState().running,false);assert(raceMeshes.every(mesh=>!visible(mesh)));
-  model.setEra(1982);model.setVisible(true);assert(raceMeshes.every(mesh=>!visible(mesh)));
-  model.setEra(1986);assert(raceMeshes.every(visible));
+  model.setEra(1981);model.setVisible(true);assert(raceMeshes.every(mesh=>!visible(mesh)));
+  model.setEra(1987);assert(raceMeshes.every(visible));
 });
 
 console.log(`\n${results.length} racing-set checks passed.`);

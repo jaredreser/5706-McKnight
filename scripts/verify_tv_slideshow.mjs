@@ -77,9 +77,9 @@ function harness(options={}){
 }
 async function ready(h){assert.equal(await settled(h.controller.ready,'First photo did not settle'),true);await flush();return h.state();}
 
-await check('49 unique photo entries, documented print crops and duplicate reuploads match their on-disk hashes and provenance',async()=>{
+await check('57 unique photo entries, documented print crops and duplicate reuploads match their on-disk hashes and provenance',async()=>{
   const manifest=JSON.parse(await fs.readFile(path.join(root,'dist/assets/tv-slideshow/manifest.json'),'utf8'));
-  assert.equal(tvPhotoSlides.length,49);assert.equal(manifest.slides.length,tvPhotoSlides.length);
+  assert.equal(tvPhotoSlides.length,57);assert.equal(manifest.slides.length,tvPhotoSlides.length);
   assert.equal(manifest.slideCount,tvPhotoSlides.length);assert.equal(manifest.secondsPerSlide,5);assert.equal(manifest.loopDurationSeconds,tvPhotoSlides.length*5);
   assert.equal(new Set(tvPhotoSlides.map(slide=>slide.id)).size,tvPhotoSlides.length);
   assert.equal(new Set(tvPhotoSlides.map(slide=>slide.url)).size,tvPhotoSlides.length);
@@ -101,11 +101,34 @@ await check('49 unique photo entries, documented print crops and duplicate reupl
     ['tv-room-green-chair-family','IMG_0040.jpeg'],['tv-room-chair-telephone','IMG_0041.jpeg'],
     ['baby-wicker-bassinet','IMG_0042.jpeg'],['baby-changing-table-mobile','IMG_0043.jpeg'],['baby-super-coupe-walker','IMG_0044.jpeg'],
     ['front-house-curb-garage','IMG_0045.jpeg'],
+    ['family-front-door','IMG_0046.jpeg'],['bedroom-headboard-1987','IMG_0055.jpeg'],
+    ['wooden-rocking-horse','IMG_0051.jpeg'],['red-plastic-bat','IMG_0056.jpeg'],
+    ['radio-flyer-wagon','IMG_0062.jpeg'],['patio-table-umbrella','IMG_0053.jpeg'],
+    ['stacking-rings','IMG_0048(1).jpeg'],
+    ['family-crib-1981','IMG_0049.jpeg'],
   ])assert(tvPhotoSlides.some(slide=>slide.id===id&&slide.sourceFilename===sourceFilename));
-  const croppedSources=['IMG_0040.jpeg','IMG_0041.jpeg','IMG_0042.jpeg','IMG_0043.jpeg','IMG_0044.jpeg','IMG_0045.jpeg'];
+  const landscapeCrop={sourceDimensions:[1536,1152],outputDimensions:[960,640],ratio:[3,2]};
+  const portraitCrop={sourceDimensions:[1152,1536],outputDimensions:[640,960],ratio:[2,3]};
+  const narrowPortraitCrop={sourceDimensions:[1536,1152],outputDimensions:[480,960],ratio:[1,2]};
+  const expectedCrops=new Map([
+    ['IMG_0040.jpeg',landscapeCrop],['IMG_0041.jpeg',landscapeCrop],
+    ['IMG_0042.jpeg',landscapeCrop],['IMG_0043.jpeg',landscapeCrop],
+    ['IMG_0044.jpeg',landscapeCrop],['IMG_0045.jpeg',landscapeCrop],
+    ['IMG_0046.jpeg',portraitCrop],['IMG_0055.jpeg',landscapeCrop],
+    ['IMG_0051.jpeg',landscapeCrop],['IMG_0056.jpeg',narrowPortraitCrop],
+    ['IMG_0053.jpeg',landscapeCrop],['IMG_0048(1).jpeg',portraitCrop],
+    ['IMG_0049.jpeg',landscapeCrop],
+  ]);
+  const croppedSources=[...expectedCrops.keys()];
   assert.deepEqual(manifest.settings.croppedSources,croppedSources);
   assert.equal(manifest.settings.sourceOriginalsModified,false);
-  assert.deepEqual(manifest.slides.filter(slide=>slide.sourceTreatment).map(slide=>slide.sourceFilename),croppedSources,'Only the six explicitly documented prints are cropped');
+  assert.deepEqual(manifest.slides.filter(slide=>slide.sourceTreatment).map(slide=>slide.sourceFilename),croppedSources,'Only the thirteen explicitly documented prints are cropped');
+  const wagon=manifest.slides.find(slide=>slide.sourceFilename==='IMG_0062.jpeg');
+  assert.equal(wagon.sourceTreatment,undefined,'The already close-cropped wagon retains its complete supplied frame');
+  assert.deepEqual([wagon.sourceWidth,wagon.sourceHeight],[1320,1464]);
+  assert.deepEqual([wagon.width,wagon.height],[866,960]);
+  assert.equal(manifest.duplicates.length,3);
+  assert(manifest.duplicates.some(alias=>alias.sourceFilename==='IMG_0053(1).jpeg'&&alias.duplicateOf==='IMG_0053.jpeg'),'The identical patio reupload is recorded once as an alias');
   for(const alias of manifest.duplicates){
     const original=manifest.slides.find(slide=>slide.sourceFilename===alias.duplicateOf);
     assert(original);assert.equal(alias.sourceSha256,original.sourceSha256,'An omitted reupload is an exact copy of a displayed photo');
@@ -119,14 +142,17 @@ await check('49 unique photo entries, documented print crops and duplicate reupl
     assert(slide.width>0&&slide.height>0&&Math.max(slide.width,slide.height)<=960);
     assert(record.sourceWidth>0&&record.sourceHeight>0&&record.sourceBytes>0);
     if(record.sourceTreatment){
-      const treatment=record.sourceTreatment;
+      const treatment=record.sourceTreatment,expected=expectedCrops.get(record.sourceFilename);
+      assert(expected,`${slide.id} has an explicitly accepted source crop`);
       assert.equal(treatment.method,'manual-photo-quadrilateral');
       assert.equal(treatment.sourceOriginalModified,false);
-      assert.deepEqual(treatment.outputAspectRatio,[3,2]);
-      assert.deepEqual([slide.width,slide.height],[960,640]);
+      assert.deepEqual([record.sourceWidth,record.sourceHeight],expected.sourceDimensions);
+      assert.deepEqual(treatment.outputAspectRatio,expected.ratio);
+      assert.deepEqual([slide.width,slide.height],expected.outputDimensions);
+      assert.deepEqual([treatment.rectifiedWidth,treatment.rectifiedHeight],expected.outputDimensions);
       assert.equal(treatment.quadrilateral.length,4);
       for(const [x,y] of treatment.quadrilateral)assert(Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&x<record.sourceWidth&&y>=0&&y<record.sourceHeight,'Crop corner lies inside the original photograph');
-      close(slide.width/slide.height,3/2,1e-7,`${slide.id} uses its documented rectified print ratio`);
+      close(slide.width/slide.height,expected.ratio[0]/expected.ratio[1],1e-7,`${slide.id} uses its documented rectified print ratio`);
     }else close(slide.height,record.sourceHeight*slide.width/record.sourceWidth,1.1,`${slide.id} preserves the full source aspect ratio`);
     const target=fileURLToPath(slide.url);
     assert.equal(path.basename(target),slide.filename);

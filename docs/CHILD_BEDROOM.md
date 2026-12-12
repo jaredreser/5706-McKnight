@@ -1,5 +1,15 @@
 # Childhood bedroom, closet and bath from family photographs
 
+## Current 1987 photograph refinement
+
+The closer `IMG_0055.jpeg`, dated **1987 by Jared**, replaces the earlier generic wall-art interpretation with a recreation of the specific photographed painting. Its size and position now follow the visible shelf relationship: 0.81 m wide, approximately 0.488 m high, center X 6.94 m and bottom 1.33 m above the floor. The image is unmirrored, faces north and has no added decorative frame. The existing painting item remains shared between 1981 and 1987, with its 1981 presence still an interpretation. [The new painting record](BEDROOM_PAINTING_1987.md) describes the source, restored areas, texture and validation.
+
+The 1987 keepsakes also follow this closer photograph, including the boats, drummer lamp, handled case, blue globe, pale owl, radio and gray long-eared animal figure. See [current keepsake details](CHILD_KEEPSAKES.md). The shelf, bed, room shell and nursery support layout retain their established anchors.
+
+The earlier implementation notes below retain their original 1982/1986 era labels where present. Current application eras are **1981/1987**.
+
+## Earlier room reconstruction
+
 The v9 interior photo pass adds the bedroom furniture and keepsakes, remembered closet garments, and the hall bathtub's photographed white tile and ceramic soap holder. Existing room boundaries and exterior openings remain unchanged.
 
 The v10 refinement makes both lamps 18% smaller, places the toys along the east wall side facing west into the room, and improves the two photographed shirts. The Time Machine is on the low wooden table; Off on a Comet tops a closet comic stack on a small low shelf. See [keepsake placement](CHILD_KEEPSAKES.md), [shirt details](CHILD_CLOTHES_AND_BATH.md), and [comic sources](COMIC_COVERS.md) for the current dimensions and treatment.
@@ -73,7 +83,7 @@ The red frame displays an **original-pixel crop containing the upper four unobst
 
 `assets.airplaneTexture` supplies this crop to the module, and `assets.airplaneAspect` supplies its width-to-height ratio. The red frame preserves the crop's ratio while fitting a maximum visible area **0.43 m wide by 1.56 m high**. Its proportions therefore describe the visible crop, not a recovered measurement of the entire original framed panel.
 
-The small folk textile above the headboard is an original procedural interpretation of the visible dark background, village shapes, figures, muted greens and warm reds. It is not represented as an exact copy of the photographed needlework.
+The earlier procedural folk-textile interpretation has been superseded by the **IMG_0055 painting recreation** described above and in [BEDROOM_PAINTING_1987.md](BEDROOM_PAINTING_1987.md). The old procedural module is retained only as historical source and is no longer used by the bedroom renderer.
 
 ## Closet garments
 

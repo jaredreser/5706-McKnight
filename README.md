@@ -1,8 +1,88 @@
 # 5706 McKnight
 
-A browser walkthrough reconstructing Jared Reser's childhood home in **1982 and 1986**.
+A browser walkthrough reconstructing the Reser family home at 5706 McKnight in **1981 and 1987**.
 
-## Latest: front-window proportions, era shutters, curb address and operating garage doors
+## Dining room and utility room
+
+In both 1981 and 1987, the dining room has a rectangular mahogany table and six carved chairs. A framed 24 × 32 inch *Big City Four* poster hangs above the washer and dryer on the utility room’s south wall, facing north.
+
+[See the poster above the washer and dryer](dist/previews/utility-laundry-poster.webp)
+
+## The family home in 1981 and 1987
+
+A fresh visit now starts in **Walk** at the front approach. The two year buttons and switch announcements show only **1981** and **1987**. The visible sky, background and distant haze are blue in every direction, including outside the family parcel. Explicit links such as `?view=aerial` retain their requested view.
+
+The **1981 family room** now has the photographed light natural wood crib with blue bedding, low casters, open vertical slats and a curved pale star-and-cloud mobile. The green padded chair, its cushion and afghan, the little phone table, telephone, cord, small reading lamp and glass appear only in **1987**. The separate hexagonal table and large brass urn lamp stay in both years. The three child drawings also appear only in 1987. The yellow drummer lamp on the 1981 bedroom dresser faces south into the room; its scale and support position are unchanged.
+
+The **1987 patio cushions** are thicker and plumper. Each backrest now has exactly **four actual tuft buttons in one square**, with depressed cloth and small fabric pulls around them. This supersedes v32's repeated dot pattern and single central button. Back padding increases from 67 to 120 mm and seat padding from 72 to 112 mm within the same chair footprint. The blue frames, glass table, umbrella and flower planter retain their positions.
+
+The new family photograph joins the TV sequence as slide 57. The duplicate patio upload is archived without a second slide. The **57-picture loop lasts 4:45** at five seconds per picture; all earlier prepared photos and records remain unchanged.
+
+The current model passes the year, geometry, furniture and application checks, including startup on desktop and touch, explicit aerial links, year-only notifications, and safe recovery when furniture appears around a visitor during a year change. Both eras retain all 17 room routes and a 70 cm hall-to-kitchen passage. Previews are rendered from the actual model using offline lighting; the environment's disabled WebGL prevents a live GPU playthrough.
+
+[1981 family-room crib](dist/previews/family-crib-1981-v33.webp) · [1987 four-button cushions](dist/previews/patio-cushions-1987-v33.webp) · [1981 dresser lamp](dist/previews/dresser-lamp-1981-v33.webp)
+
+[Family-room photo and model](docs/FAMILY_ROOM_CRIB.md) · [Patio cushions](docs/PATIO_PHOTO_SET.md) · [Current year assignments](docs/ERAS.md) · [v33 verification and render provenance](docs/FAMILY_HOME_V33.md)
+
+## Previous update: photographed patio furniture and childhood toys
+
+The **1987 patio** now has the photographed blue metal armchairs with gray cushions, a circular glass table, a large blue umbrella with white edging, and a flower planter surrounding the pole. Every cushion square contains **four dots**, modeled on the front-facing fabric. The earlier table and web chairs remain in 1981. The table retains its existing location, and the complete blue set leaves both rear entrances accessible.
+
+The **1981 family room** gains the polished reddish wooden rocking horse with deep curved side rockers and white painted face/mane details, plus the white-based red stacking cone with pink, orange, red, blue and green donut rings and a separate yellow ring. The objects follow the new family photographs; their precise dimensions, placement on the family-room rug, and the upright ring-stack orientation remain estimates.
+
+The big red plastic bat and requested large white plastic softball lie together on the **1987 backyard grass**. A classic red **Radio Flyer pull wagon** stands on the front grass west of the walkway, with pale wheel discs, black tires, an upright loop handle, and readable white logos on both sides. The bat and wagon's 1987 assignment follows the surrounding request and remains a disclosed interpretation. Radio Flyer's archived official vector mark clarifies the blurred photograph; it does not establish the exact historical decal revision.
+
+All five new originals are preserved, and their prepared photographs join the TV slideshow as slides 52–56. The **56-picture sequence** runs at five seconds per photo, for a nominal **4:40 loop**. All 51 previous prepared images and records remain unchanged.
+
+The actual geometry, year changes, walking routes and app state pass their checks. Focused checks verify the cushion pattern, tabletop pole opening and planter support, toy construction, wagon logos, ground contact, and stable resources when switching years. Five views rendered from the actual model document the result; offline lighting approximates the browser renderer. The isolated cushion close-up preserves the actual geometry and removes unrelated surroundings to make the four-dot squares easy to inspect.
+
+[1987 blue patio](dist/previews/blue-patio-1987-v32.webp) · [1981 rocking horse and rings](dist/previews/rocking-horse-rings-1981-v32.webp) · [Radio Flyer wagon](dist/previews/radio-flyer-1987-v32.webp) · [Red bat and white ball](dist/previews/red-bat-white-ball-1987-v32.webp)
+
+[Four-dot cushion close-up](dist/previews/patio-cushion-detail-1987-v32.webp) · [Render provenance](dist/previews/v32-review-provenance.json)
+
+[Patio reference and dimensions](docs/PATIO_PHOTO_SET.md) · [1981 toy reconstruction](docs/BABY_PLAYROOM_TOYS.md) · [Wagon, bat and ball](docs/YARD_TOYS_V32.md) · [Slideshow](docs/TV_PHOTO_SLIDESHOW.md)
+
+## Previous update: 1987 bedroom painting and headboard keepsakes
+
+`IMG_0055.jpeg`, identified by Jared as his **1987 bedroom**, provides a closer reference for the painting and shelves. The former procedural wall picture is replaced by a dedicated recreation of the photographed composition: the navy sky, pale clouds, orange sun, dark ground, village buildings, trees, figures and animals. The image is mounted without an added frame, approximately **0.81 m wide × 0.488 m high**, lower on the wall and slightly farther west to match its relationship to the shelf. The small part hidden by Jared, the clipped top edge and the flash-obscured patch remain reconstructed rather than recovered original pixels. The earlier shared-era assignment of the wall art is retained; this photograph confirms 1987 only.
+
+The **1987 shelf models** follow the clearer silhouettes and details of the yellow drummer lamp, cabin boat and rigging, low red-white boat with a high prow, handled brown case, gray long-eared animal figure with an extended tail, blue globe with suspended cradles, pale owl and low red-brown radio. The room and furniture support anchors retain their established positions. The photograph is also appended to the TV, bringing the sequence to **51 unique images**, five seconds each, for a nominal **4:15 loop**.
+
+[Updated 1987 headboard](dist/previews/child-headboard-1987-v31.webp) · [Painting detail](dist/previews/child-painting-1987-v31.webp) · [Painting evidence and reconstruction](docs/BEDROOM_PAINTING_1987.md) · [Keepsake models](docs/CHILD_KEEPSAKES.md)
+
+## Previous update: photographed double entrance and corrected years
+
+The two selectable years are now **1981** and **1987**, following Jared's correction of the early period and the year the family moved away. The later view remains the default. Existing baby-era and later-childhood furnishings, bicycles, swings, tree sizes and playset finishes retain their corresponding assignments under the new dates. The interface, room descriptions, floor plans and model controls use the corrected years. Old saved links with `year=1982` or `year=1986` still open the corresponding early or later view.
+
+`IMG_0046.jpeg` resolves the **double front doors**, with two small upper windows and four molded lower panels on each leaf, paired brass pulls, a left mail slot and right deadbolt. The leaves are **dark charcoal blue in 1981** and **warm white in 1987**. Bronze-colored **5706** is centered above both doors on fixed pale cream casing. The number uses actual mesh geometry and remains visible when the entrance opens for walking. The existing doorway dimensions and v29 kitchen/family-room correction are retained.
+
+The new portrait photograph is also appended to the television. Its **50 unique images** show for **five seconds each**, giving a nominal **4:10 loop**. The earlier 49 prepared images and their records are unchanged. The original upload is preserved, while the TV copy is cropped to the photographic print and straightened using the established image-preparation workflow.
+
+[1981 dark double doors](dist/previews/front-entry-1981-v30.webp) · [1987 light double doors](dist/previews/front-entry-1987-v30.webp) · [Door reference and verification](docs/FRONT_ENTRY_PHOTO.md) · [Current year assignments](docs/ERAS.md)
+
+Older version notes below retain their original year labels. The current early/later mapping is **1981 / 1987**; actual photograph dates, vehicle model years and toy release years retain their historical values.
+
+## Previous update: corrected kitchen and family-room proportions
+
+Following Jared's remembered proportions, the shared kitchen-family wall moves **0.65 m west**. The family room grows from **3.89 to 4.54 m wide**, with its 4.55 m depth unchanged. This transfers approximately **2.96 m² (31.8 sq ft)** from the kitchen to the family room. The roof overhang was already subtracted from the exterior calibration; this revision corrects the estimated interior partition position. The exterior footprint, courtyard window and rear doors retain their established positions.
+
+The kitchen's east appliance bank, blue cookie counter and jar follow the wall. The kitchen-dining doorway moves west, and a short north return closes the corner created by the larger family room. The west seating, side tables, telephone and sofa details move with their supports, the rug is recentered, and the child-sized kitchen table moves **0.25 m west** to keep the rear passage clear. Furniture sizes remain unchanged. The three small TV-room tables remain walk-through, and the blue tiles and ceramic cookie jar remain visible from the middle of the TV room in both years.
+
+Verification passes **37 geometry groups**, **10 era groups**, **15 room-layout groups**, and **39 application checks for each of desktop and touch input**. Both years retain routes to all 17 rooms, both rear entrances and the kitchen appliances. A 0.70 m clearance probe passes the family-kitchen route and courtyard kitchen entrance. The original narrower utility-room furniture passage remains passable for the actual 0.44 m visitor. These are actual-model and application-state checks; the preview browser's disabled WebGL still prevents a live GPU playthrough in this environment.
+
+[Wider family room](dist/previews/family-room-v29.webp) · [Kitchen view from the room center](dist/previews/tv-kitchen-view-v29.webp) · [Both rooms from above](dist/previews/kitchen-family-overhead-v29.webp) · [Proportions and dependent changes](docs/KITCHEN_FAMILY_PROPORTIONS.md) · [Current room dimensions and clearances](docs/ROOM_SCALE_REVIEW.md)
+
+## Previous update: remembered year differences, kitchen sightline and everyday details
+
+The **1982** front oak keeps its approved small size. In **1986** it is taller and fuller, representing four more years of growth. The red childhood bicycle now stands on the **front grass east of the walkway in 1986 only**. The extra small green garage bicycle is hidden in 1982, while Mom's green bicycle and yellow child carrier remain in that year. The backyard tree carries the **little chair swing in 1982** and the **tire swing in 1986**. The later wooden horse is **22% smaller**, with its chains still reaching the playset beam. The playset retains fresh pale wood in 1982 and has darker weathered timber in 1986.
+
+The rear electrical cabinet and meter are centered on the brick pier **east of the utility window**, to the left when looking at that wall from the backyard. Indoors, the kitchen opening extends **0.50 m toward the cookie counter**, restoring the remembered view of its blue tiles and ceramic jar from the center of the TV room. All three little TV-room tables are walk-through. Nilla Wafers has larger, darker lettering and its broad face turns toward the approach; the child's water cup is silver. The cream telephone has a continuous rounded handset and a connected coiled cord hanging over the room-facing side of its table.
+
+The year, movement and geometry checks pass, including actual mesh sightlines from the TV-room center and visibility/collision consistency after repeated year changes. Actual-model renders check the small visual details. The cloud preview browser has graphics acceleration disabled, so live WebGL and device GPU performance remain unverified in this environment.
+
+[Kitchen view from the TV room](dist/previews/tv-kitchen-view-v28.webp) · [1986 front lawn](dist/previews/front-lawn-v28.webp) · [Telephone and cord](dist/previews/telephone-cord-v28.webp) · [Details and verification](docs/ERA_AND_HOUSE_REFINEMENTS.md) · [Year assignments](docs/ERAS.md)
+
+## Previous update: front-window proportions, era shutters, curb address and operating garage doors
 
 The new original street photograph, `IMG_0045.jpeg`, corrects the oversized front openings. Their estimated widths are now **1.40 m west, 1.90 m middle and 1.70 m east**, preserving the established centers and the house footprint. The western shutter pairs have about **0.96 m of clear brick between them**. The right bedroom window retains **six panes**. Interior curtains and louvers follow the same smaller openings.
 

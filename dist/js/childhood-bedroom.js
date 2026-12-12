@@ -3,7 +3,7 @@
  * the headboard and the photographed shelves belong behind him to the south.
  */
 import {createFurnishingKit} from './furnishing-kit.js';
-import {paintBedroomFolkTextile,bedroomFolkTextileEvidence} from './bedroom-folk-textile.js';
+import {bedroomFolkPainting} from './bedroom-photo-assets.js';
 
 export function buildChildhoodBedroom(THREE,site,plan,assets={}){
   const kit=createFurnishingKit(THREE,plan,'Photographed childhood bedroom');
@@ -138,7 +138,7 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
   const floor=kit.item({id:'child-photo-carpet',name:'Warm brown bedroom carpet',roomId:'child',x:(L+R)/2,z:(N+S)/2,width:R-L-.13,depth:S-N-.07,height:.004,bottom:.002,collide:false,category:'floor',symbol:'floor'});
   kit.box(floor,'close pile carpet surface',R-L-.13,.004,S-N-.07,0,.002,0,carpet);
 
-  const a=anchors.bed,bedItem=kit.item({id:'child-bed',name:'Child’s yellow bed',roomId:'child',x:a.x,z:a.z,width:a.width,depth:a.depth,height:.86,yaw:Math.PI,headDirection:'south',symbol:'bed',eras:[1986],
+  const a=anchors.bed,bedItem=kit.item({id:'child-bed',name:'Child’s yellow bed',roomId:'child',x:a.x,z:a.z,width:a.width,depth:a.depth,height:.86,yaw:Math.PI,headDirection:'south',symbol:'bed',eras:[1987],
     notes:'Head and pillow face south. Yellow cover, navy skirt, ivory pillow and dark yellow-tied bolster follow the photographs; size remains twin-scale.'});
   // Use the established bed-symbol convention (local head at -Z, yaw PI)
   // while the construction coordinates below remain in room-facing axes.
@@ -158,7 +158,7 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
     tube(bed,'bolster ribbon lower bow loop',[[sx*.405,.733,.862],[sx*.47,.705,.887],[sx*.465,.677,.872],[sx*.40,.725,.862]],.006,ribbon,20);
     const tail=kit.box(bed,'yellow bolster ribbon tail',.018,.11,.005,sx*.418,.665,.945,ribbon);tail.rotation.z=sx*.18;
   }
-  const folded=kit.item({id:'child-patchwork-quilt',name:'Folded rust and yellow patchwork quilt',roomId:'child',x:a.x,z:a.quilt.z,width:.99,depth:.34,height:.055,bottom:.605,collide:false,category:'detail',symbol:'textile',eras:[1986],
+  const folded=kit.item({id:'child-patchwork-quilt',name:'Folded rust and yellow patchwork quilt',roomId:'child',x:a.x,z:a.quilt.z,width:.99,depth:.34,height:.055,bottom:.605,collide:false,category:'detail',symbol:'textile',eras:[1987],
     notes:'The dark, rust-red and yellow geometric patchwork is based on IMG_9948.jpeg. Its resting position at the foot is inferred.'});
   cushion(folded,'folded quilt soft body',.99,.045,.34,0,.023,0,quiltEdge,.02);
   const qg=new THREE.PlaneGeometry(.985,.335,20,10),qp=qg.attributes.position;
@@ -166,7 +166,7 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
   qg.computeVertexNormals();const qt=kit.mesh(folded,'visible stitched patchwork quilt face',qg,quilt,0,.048,0);qt.rotation.x=-Math.PI/2;
   for(const x of [-.484,.484])tube(folded,'folded quilt bound edge',[[x,.045,-.15],[x,.052,0],[x,.045,.15]],.005,quiltEdge,14);
 
-  const shelf=anchors.headboard,headboard=kit.item({id:'child-headboard-shelves',name:'South headboard bookshelf',roomId:'child',x:shelf.x,z:shelf.z,width:shelf.width,depth:shelf.depth,height:shelf.upperY,symbol:'shelf',eras:[1986],
+  const shelf=anchors.headboard,headboard=kit.item({id:'child-headboard-shelves',name:'South headboard bookshelf',roomId:'child',x:shelf.x,z:shelf.z,width:shelf.width,depth:shelf.depth,height:shelf.upperY,symbol:'shelf',eras:[1987],
     notes:'Two open shelves behind the north-facing child, with original lamps and keepsakes on their separate support levels.'});
   for(const x of [-shelf.width/2+.018,shelf.width/2-.018])kit.box(headboard,'headboard shelf side',.036,shelf.upperY,shelf.depth,x,shelf.upperY/2,0,oak);
   for(const top of [.16,shelf.lowerY,shelf.upperY])kit.box(headboard,'headboard level board',shelf.width,.034,shelf.depth,0,top-.017,0,oak);
@@ -320,23 +320,25 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
   const image=kit.mesh(art,'photographed airplane needlepoint',new THREE.PlaneGeometry(imageW,imageH),picture,0,frameH/2,-.015);image.rotation.y=Math.PI;
   image.castShadow=false;
 
-  // Only the separate airplane artwork uses photograph pixels. This textile
-  // reconstructs exposed stitched motifs without the photographed occluders.
+  // The closer 1987 photograph supplies this specific artwork's composition.
+  // Its single image texture is created before async loading and remains stable.
+  // Keep the prior shared-era assignment; only its 1987 presence is confirmed.
   const folk=kit.material('child headboard folk textile',0xffffff,{roughness:1});
-  if(!folk.map){
-    const map=canvasMap(768,384,paintBedroomFolkTextile);if(map){folk.map=map;folk.needsUpdate=true;}
-  }
-  const hanging=kit.item({id:'child-headboard-wall-textile',name:'Small folk textile above headboard',roomId:'child',x:7.08,z:S-.016,width:1.08,depth:.020,height:.54,bottom:1.59,collide:false,category:'wall-art',symbol:'picture',
-    photoReferences:bedroomFolkTextileEvidence.sources,artworkEvidence:bedroomFolkTextileEvidence,
-    notes:'Authored stitched-scene interpretation follows the exposed red/ochre/blue roofs, cream walls, dotted dress and carrying-bar figures, olive branching forms and gold patches. Family members and other occluders are excluded; hidden portions and the complete narrative are not established.'});
-  kit.box(hanging,'dark textile hanging border',1.08,.54,.016,0,.27,0,quiltEdge);
-  const folkFace=kit.mesh(hanging,'village folk textile face',new THREE.PlaneGeometry(1.045,.505),folk,0,.27,-.010);folkFace.rotation.y=Math.PI;folkFace.castShadow=false;
+  folk.map=assets.folkPaintingTexture||null;folk.needsUpdate=true;
+  const paintingAspect=Number.isFinite(assets.folkPaintingAspect)&&assets.folkPaintingAspect>0?assets.folkPaintingAspect:bedroomFolkPainting.width/bedroomFolkPainting.height;
+  const paintingWidth=.81,paintingHeight=paintingWidth/paintingAspect;
+  const hanging=kit.item({id:'child-headboard-wall-textile',name:'Photographed village painting above the bed',roomId:'child',x:6.94,z:S-.016,width:paintingWidth,depth:.012,height:paintingHeight,bottom:1.33,collide:false,category:'wall-art',symbol:'picture',
+    photoReferences:bedroomFolkPainting.evidence.sources,artworkEvidence:bedroomFolkPainting.evidence,
+    artworkTexture:'assets/bedroom/'+bedroomFolkPainting.filename,artworkAspect:paintingAspect,
+    notes:'The 1987 close photograph establishes the navy sky, orange sun, clouds, village, trees, small figures and animals. The supplied recreation preserves their visible arrangement. A small obscured area and cropped top edge are conservatively reconstructed. Width, height and wall placement are estimated relative to the fixed headboard shelf. No added decorative frame.'});
+  kit.box(hanging,'thin dark backing of photographed wall painting',paintingWidth,paintingHeight,.008,0,paintingHeight/2,0,quiltEdge);
+  const folkFace=kit.mesh(hanging,'village folk textile face',new THREE.PlaneGeometry(paintingWidth,paintingHeight),folk,0,paintingHeight/2,-.0045);folkFace.rotation.y=Math.PI;folkFace.castShadow=false;
 
   const result=kit.finish();
   const wallBatches=result.group.children.filter(mesh=>mesh.material===wallPaint);
   let cutaway=false;
   const applyCutaway=()=>{for(const mesh of wallBatches)mesh.visible=result.group.visible&&!cutaway&&mesh.userData.eras.includes(result.getEra());};
-  result.group.userData={...result.group.userData,referencePhotos:['IMG_9962.jpeg','IMG_9956.jpeg','IMG_9955.jpeg','IMG_9948.jpeg','IMG_9963(1).jpeg','IMG_0036.jpeg'],bedHeadDirection:'south',southWindowPreserved:true,folkTextileEvidence:bedroomFolkTextileEvidence,tableBinSupports};
+  result.group.userData={...result.group.userData,referencePhotos:['IMG_9962.jpeg','IMG_9956.jpeg','IMG_9955.jpeg','IMG_9948.jpeg','IMG_9963(1).jpeg','IMG_0036.jpeg','IMG_0055.jpeg'],bedHeadDirection:'south',southWindowPreserved:true,folkTextileEvidence:bedroomFolkPainting.evidence,tableBinSupports};
   return {...result,anchors,
     setEra(year){result.setEra(year);applyCutaway();return result.getEra();},
     setVisible(on){result.setVisible(on);applyCutaway();},
@@ -345,8 +347,8 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
     'Yellow mattress cover, dark bolster tied yellow, red gathered curtains and white louvers follow the family photographs.',
     'The low wooden table remains .36 m high at its established footprint and location. Four corner stacks replace its former wooden supports: each contains a red bottom, yellow middle and blue top open-front bin, with empty recessed interiors and molded stacking ribs, following IMG_0036 and Jared’s correction. Bin dimensions are scaled to the existing low table; its racing set, comic surface and conservative collider are unchanged.',
     'The rocker retains its open rolled scroll ends. The fan-shaped object near the white window louvers is omitted at Jared’s request.',
-    'The folk textile retains its wall position but has more specific stitched figures, roof shapes and olive/gold motifs, with obscured portions explicitly interpreted.',
+    'The painting follows the specific composition in IMG_0055. Its .81 m width, photographed aspect and lower, slightly western position follow its relationship to the fixed shelf. Small hidden portions are reconstructed, and its earlier shared-era assignment is retained.',
     'Pale blue inner finish panels preserve every existing entry, closet and window opening. They hide in cutaway views.',
-    'The yellow bed, its pillow/bolster, folded quilt and headboard shelves belong to the 1986 view. Walls, curtains, rocking chair, table, wall art and carpet remain available in both eras.',
+    'The yellow bed, its pillow/bolster, folded quilt and headboard shelves belong to the 1987 view. Walls, curtains, rocking chair, table, wall art and carpet remain available in both eras.',
   ]};
 }

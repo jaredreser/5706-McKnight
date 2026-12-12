@@ -1,0 +1,2260 @@
+{
+  "kind": "Actual assembled family-room audit",
+  "roomPolygon": [
+    [
+      -3.4,
+      -11.298565022421526
+    ],
+    [
+      0.49,
+      -11.298565022421526
+    ],
+    [
+      0.49,
+      -6.75
+    ],
+    [
+      -3.4,
+      -6.75
+    ]
+  ],
+  "finishedBounds": {
+    "minX": -3.334,
+    "maxX": 0.424,
+    "minZ": -11.286565022421525,
+    "maxZ": -6.816
+  },
+  "ceilingAboveFloor": 2.355,
+  "sourceSha256": {
+    "dist/js/site.js": "492e4b7ba966dae6b41b67267b2719bdc795601f291e53439889475eb63244a5",
+    "dist/js/floorplan.js": "6edcecc059c25a6c19b76907461f82840a726d799cbf2b8a1b2d2c49b883438b",
+    "dist/js/furnishings.js": "a29748810530674cad05f017c268719ac4b1b84ffc3f5ca544288483ce210f2f",
+    "dist/js/tv-room-furniture.js": "1b18efb8def3be2be75080cf62ceebc2cc7926e2df75de2612cedd521ad3aa48",
+    "dist/js/tv-room-corner.js": "f897030ec6d6bae177c937abff6e994f80773040ceeac129979f1e9ef619fa68",
+    "dist/js/tv-room-layout.js": "1a4a421eba10f8da1930b5028f7a74cf3666e43fa74fbe667674068b0c289c83",
+    "dist/js/tables-storage.js": "d97f168df675ebf06c2560009946310d601ac3c6cd839b6b9d07cd8c4d443fa1",
+    "dist/js/remembered-interior.js": "ca3a133c5a1d8115dd9a72d2a0fbd7b50c986160c7b9552987f3e12f788e557d",
+    "dist/js/furnishing-kit.js": "615727d193ca7f1aa375c81ed73fdd3d3a49bc986364082d2ba4d6840c3df640"
+  },
+  "years": {
+    "1982": {
+      "items": [
+        {
+          "id": "family-bookshelf",
+          "name": "Photographed oak book cabinet with two lower doors",
+          "x": 0.2,
+          "z": -10.05,
+          "width": 1.02,
+          "depth": 0.4,
+          "height": 1.57,
+          "yaw": -1.5707963267948966,
+          "symbol": "shelf",
+          "collide": true,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -2.9802323386896035e-9,
+              0.4650000016391277,
+              -10.559999990463258
+            ],
+            "max": [
+              0.40000000298023236,
+              2.0349999994933605,
+              -9.540000009536744
+            ]
+          }
+        },
+        {
+          "id": "family-console-tv",
+          "name": "Wood console television",
+          "x": -1.45,
+          "z": -10.92,
+          "width": 1.16,
+          "depth": 0.57,
+          "height": 0.89,
+          "yaw": 0,
+          "symbol": "television",
+          "collide": true,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -2.019999992847443,
+              0.46500000029802324,
+              -11.189999995231629
+            ],
+            "max": [
+              -0.8800000071525573,
+              1.3150000095367431,
+              -10.634999999895692
+            ]
+          }
+        },
+        {
+          "id": "baby-walker-1982",
+          "name": "Photographed cream and red wheeled baby walker",
+          "x": -0.43,
+          "z": -10.9,
+          "width": 0.78,
+          "depth": 0.7,
+          "height": 0.68,
+          "yaw": 0,
+          "symbol": "walker",
+          "collide": true,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -0.8119999992847442,
+              0.464999998152256,
+              -11.240999990701676
+            ],
+            "max": [
+              -0.04800000071525573,
+              1.139,
+              -10.559000009298325
+            ]
+          }
+        },
+        {
+          "id": "family-sofa",
+          "name": "Photographed blue family-room sofa",
+          "x": -1.35,
+          "z": -7.32,
+          "width": 2.08,
+          "depth": 0.86,
+          "height": 0.98,
+          "yaw": 3.141592653589793,
+          "symbol": "sofa",
+          "collide": true,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -2.3770861553549767,
+              0.4724999985098839,
+              -7.7299973738193515
+            ],
+            "max": [
+              -0.32291384464502343,
+              1.416662201230983,
+              -6.9150000017881394
+            ]
+          }
+        },
+        {
+          "id": "family-sofa-panda",
+          "name": "Photographed black and white plush panda on the blue sofa",
+          "x": -0.8,
+          "z": -7.37,
+          "width": 0.34,
+          "depth": 0.29,
+          "height": 0.425,
+          "yaw": 3.141592653589793,
+          "symbol": "toy",
+          "collide": false,
+          "supportId": "family-sofa",
+          "bottom": 0.497,
+          "geometryBounds": {
+            "min": [
+              -0.9697325483034952,
+              0.9619999999999999,
+              -7.495370313644409
+            ],
+            "max": [
+              -0.6302674516965049,
+              1.38,
+              -7.245
+            ]
+          }
+        },
+        {
+          "id": "family-armchair-west",
+          "name": "North-wall striped wooden armchair",
+          "x": -2.78,
+          "z": -10.868565022421526,
+          "width": 0.6956,
+          "depth": 0.7440000000000001,
+          "height": 1.071,
+          "yaw": 0,
+          "symbol": "chair",
+          "collide": true,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -3.1179764670133587,
+              0.4744822232611477,
+              -11.234172933173824
+            ],
+            "max": [
+              -2.442023532986641,
+              1.5287951016426087,
+              -10.539348956120657
+            ]
+          }
+        },
+        {
+          "id": "family-armchair-east",
+          "name": "East-wall striped wooden armchair",
+          "x": 0,
+          "z": -9,
+          "width": 0.6956,
+          "depth": 0.7440000000000001,
+          "height": 1.071,
+          "yaw": -1.5707963267948966,
+          "symbol": "chair",
+          "collide": true,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -0.3292160663008691,
+              0.4744822232611477,
+              -9.337976467013359
+            ],
+            "max": [
+              0.36560791075229654,
+              1.5287951016426087,
+              -8.662023532986641
+            ]
+          }
+        },
+        {
+          "id": "family-end-table",
+          "name": "Photographed small rectangular TV-room table",
+          "x": -1.5,
+          "z": -8.3,
+          "width": 0.7,
+          "depth": 0.55,
+          "height": 0.51,
+          "yaw": 0,
+          "symbol": "table",
+          "collide": false,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -1.850039392709732,
+              0.46499999654293056,
+              -8.575000005960465
+            ],
+            "max": [
+              -1.149960607290268,
+              0.9750000007599592,
+              -8.024999964237214
+            ]
+          }
+        },
+        {
+          "id": "family-table-glass-bowl",
+          "name": "Clear glass bowl filled with popcorn on the small table",
+          "x": -1.6,
+          "z": -8.335,
+          "width": 0.225,
+          "depth": 0.225,
+          "height": 0.165,
+          "yaw": 0,
+          "symbol": "bowl",
+          "collide": false,
+          "supportId": "family-end-table",
+          "bottom": 0.51,
+          "geometryBounds": {
+            "min": [
+              -1.7089999973773957,
+              0.975,
+              -8.443999997377396
+            ],
+            "max": [
+              -1.4910000026226045,
+              1.12457375,
+              -8.226000002622605
+            ]
+          }
+        },
+        {
+          "id": "family-table-white-bowl",
+          "name": "Small white bowl with colored decoration",
+          "x": -1.37,
+          "z": -8.445,
+          "width": 0.167,
+          "depth": 0.167,
+          "height": 0.08,
+          "yaw": 0,
+          "symbol": "bowl",
+          "collide": false,
+          "supportId": "family-end-table",
+          "bottom": 0.51,
+          "geometryBounds": {
+            "min": [
+              -1.4510000002384187,
+              0.975,
+              -8.526000000238419
+            ],
+            "max": [
+              -1.2889999997615815,
+              1.0540000036358834,
+              -8.363999999761582
+            ]
+          }
+        },
+        {
+          "id": "family-table-toy-horse-brown",
+          "name": "Tiny toy horse on the small table",
+          "x": -1.31,
+          "z": -8.17,
+          "width": 0.108,
+          "depth": 0.052,
+          "height": 0.075,
+          "yaw": 0.1,
+          "symbol": "toy",
+          "collide": false,
+          "supportId": "family-end-table",
+          "bottom": 0.51,
+          "geometryBounds": {
+            "min": [
+              -1.3593542045985043,
+              0.9797123216417547,
+              -8.184935052482741
+            ],
+            "max": [
+              -1.2612168286375869,
+              1.0480000001899898,
+              -8.155064947517259
+            ]
+          }
+        },
+        {
+          "id": "family-table-toy-horse-ivory",
+          "name": "Tiny toy horse on the small table",
+          "x": -1.25,
+          "z": -8.315000000000001,
+          "width": 0.108,
+          "depth": 0.052,
+          "height": 0.075,
+          "yaw": -0.45,
+          "symbol": "toy",
+          "collide": false,
+          "supportId": "family-end-table",
+          "bottom": 0.51,
+          "geometryBounds": {
+            "min": [
+              -1.2967317012199484,
+              0.9797123216417547,
+              -8.341715993785566
+            ],
+            "max": [
+              -1.2052773759095454,
+              1.0480000001899898,
+              -8.291145668748433
+            ]
+          }
+        },
+        {
+          "id": "family-table-toy-horse-black",
+          "name": "Tiny toy horse on the small table",
+          "x": -1.6,
+          "z": -8.13,
+          "width": 0.108,
+          "depth": 0.052,
+          "height": 0.075,
+          "yaw": 0.18,
+          "symbol": "toy",
+          "collide": false,
+          "supportId": "family-end-table",
+          "bottom": 0.51,
+          "geometryBounds": {
+            "min": [
+              -1.649282518387173,
+              0.9797123216417547,
+              -8.147177011516233
+            ],
+            "max": [
+              -1.5515873104195181,
+              1.0480000001899898,
+              -8.112822988483769
+            ]
+          }
+        },
+        {
+          "id": "family-table-toy-figure-red",
+          "name": "Tiny painted figure on the photographed table",
+          "x": -1.2349999999999999,
+          "z": -8.095,
+          "width": 0.039,
+          "depth": 0.034,
+          "height": 0.078,
+          "yaw": -0.32,
+          "symbol": "toy",
+          "collide": false,
+          "supportId": "family-end-table",
+          "bottom": 0.51,
+          "geometryBounds": {
+            "min": [
+              -1.2543579251430996,
+              0.9749999999869614,
+              -8.112188652141414
+            ],
+            "max": [
+              -1.2156420748569001,
+              1.0499999998882412,
+              -8.077811347858587
+            ]
+          }
+        },
+        {
+          "id": "family-table-toy-figure-blue",
+          "name": "Tiny painted figure on the photographed table",
+          "x": -1.465,
+          "z": -8.155000000000001,
+          "width": 0.039,
+          "depth": 0.034,
+          "height": 0.078,
+          "yaw": 0.4,
+          "symbol": "toy",
+          "collide": false,
+          "supportId": "family-end-table",
+          "bottom": 0.51,
+          "geometryBounds": {
+            "min": [
+              -1.4848567624201103,
+              0.9749999999869614,
+              -8.173039628906631
+            ],
+            "max": [
+              -1.4451432375798898,
+              1.0499999998882412,
+              -8.136960371093371
+            ]
+          }
+        },
+        {
+          "id": "family-table-toy-figure-ivory",
+          "name": "Tiny painted figure on the photographed table",
+          "x": -1.475,
+          "z": -8.515,
+          "width": 0.039,
+          "depth": 0.034,
+          "height": 0.078,
+          "yaw": 0.1,
+          "symbol": "toy",
+          "collide": false,
+          "supportId": "family-end-table",
+          "bottom": 0.51,
+          "geometryBounds": {
+            "min": [
+              -1.4930968502672646,
+              0.9749999999869614,
+              -8.52930040658967
+            ],
+            "max": [
+              -1.457218620606738,
+              1.0499999998882412,
+              -8.500699593410332
+            ]
+          }
+        },
+        {
+          "id": "family-geometric-rug",
+          "name": "Photographed cream and brown geometric TV-room rug",
+          "x": -1.46,
+          "z": -9.02,
+          "width": 3.12,
+          "depth": 3.5,
+          "height": 0.009,
+          "yaw": 0,
+          "symbol": "rug",
+          "collide": false,
+          "bottom": 0.001,
+          "geometryBounds": {
+            "min": [
+              -3.020007333755493,
+              0.46599999997392294,
+              -10.77
+            ],
+            "max": [
+              0.1000073337554932,
+              0.47280000000000033,
+              -7.27
+            ]
+          }
+        },
+        {
+          "id": "family-corner-hex-table",
+          "name": "Photographed six-sided dark brown wood end table",
+          "x": -2.87,
+          "z": -7.25,
+          "width": 0.88,
+          "depth": 0.76,
+          "height": 0.59,
+          "yaw": 0,
+          "symbol": "table",
+          "collide": false,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -3.3099999976158143,
+              0.46500000038743017,
+              -7.629999995231628
+            ],
+            "max": [
+              -2.430000002384186,
+              1.0549999737739562,
+              -6.870000004768372
+            ]
+          }
+        },
+        {
+          "id": "family-corner-brass-urn-lamp",
+          "name": "Photographed brass urn lamp with ivory shade",
+          "x": -2.9250000000000003,
+          "z": -7.125,
+          "width": 0.434,
+          "depth": 0.434,
+          "height": 0.565,
+          "yaw": 0,
+          "symbol": "lamp",
+          "collide": false,
+          "supportId": "family-corner-hex-table",
+          "bottom": 0.59,
+          "geometryBounds": {
+            "min": [
+              -3.141000005602837,
+              1.055,
+              -7.341000005602837
+            ],
+            "max": [
+              -2.7089999943971637,
+              1.6199999999999999,
+              -6.908999994397163
+            ]
+          }
+        },
+        {
+          "id": "family-corner-ceramic-jar",
+          "name": "Photographed small brown lidded vessel",
+          "x": -2.948,
+          "z": -7.333,
+          "width": 0.116,
+          "depth": 0.116,
+          "height": 0.158,
+          "yaw": 0,
+          "symbol": "jar",
+          "collide": false,
+          "supportId": "family-corner-hex-table",
+          "bottom": 0.59,
+          "geometryBounds": {
+            "min": [
+              -3.0040000017285347,
+              1.055,
+              -7.389000001728535
+            ],
+            "max": [
+              -2.8909249465465545,
+              1.2129999999999999,
+              -7.2769999982714655
+            ]
+          }
+        },
+        {
+          "id": "family-corner-patterned-dish",
+          "name": "Photographed small white and dark patterned dish",
+          "x": -2.8000000000000003,
+          "z": -7.485,
+          "width": 0.133,
+          "depth": 0.133,
+          "height": 0.043,
+          "yaw": 0,
+          "symbol": "bowl",
+          "collide": false,
+          "supportId": "family-corner-hex-table",
+          "bottom": 0.59,
+          "geometryBounds": {
+            "min": [
+              -2.8659999996423724,
+              1.055,
+              -7.5509999996423725
+            ],
+            "max": [
+              -2.734000000357628,
+              1.0949999991059303,
+              -7.419000000357628
+            ]
+          }
+        },
+        {
+          "id": "family-corner-branching-ornament",
+          "name": "Photographed small bronze-colored branching ornament",
+          "x": -3.122,
+          "z": -7.238,
+          "width": 0.2,
+          "depth": 0.105,
+          "height": 0.24,
+          "yaw": 0,
+          "symbol": "ornament",
+          "collide": false,
+          "supportId": "family-corner-hex-table",
+          "bottom": 0.59,
+          "geometryBounds": {
+            "min": [
+              -3.2211099796121103,
+              1.0549999999478459,
+              -7.27075999955833
+            ],
+            "max": [
+              -3.035333606714558,
+              1.2913157888922477,
+              -7.201012275885572
+            ]
+          }
+        },
+        {
+          "id": "family-corner-dried-bouquet",
+          "name": "Photographed dried bouquet with blue ribbon",
+          "x": -2.6670000000000003,
+          "z": -7.23,
+          "width": 0.29,
+          "depth": 0.25,
+          "height": 0.386,
+          "yaw": 0,
+          "symbol": "flowers",
+          "collide": false,
+          "supportId": "family-corner-hex-table",
+          "bottom": 0.59,
+          "geometryBounds": {
+            "min": [
+              -2.7820312462706536,
+              1.055,
+              -7.3344262676970615
+            ],
+            "max": [
+              -2.5776331992740733,
+              1.4312776961917988,
+              -7.1402913766200475
+            ]
+          }
+        },
+        {
+          "id": "family-corner-small-coaster",
+          "name": "Small plain square coaster on the hexagonal table",
+          "x": -3.115,
+          "z": -7.42,
+          "width": 0.073,
+          "depth": 0.073,
+          "height": 0.004,
+          "yaw": 0,
+          "symbol": "coaster",
+          "collide": false,
+          "supportId": "family-corner-hex-table",
+          "bottom": 0.59,
+          "geometryBounds": {
+            "min": [
+              -3.150503298044205,
+              1.054999999905005,
+              -7.4555000011622905
+            ],
+            "max": [
+              -3.0794967019557955,
+              1.0590000000949948,
+              -7.384499995112419
+            ]
+          }
+        },
+        {
+          "id": "family-green-padded-chair",
+          "name": "Photographed low bulky green padded chair",
+          "x": -2.87,
+          "z": -8.25,
+          "width": 0.79,
+          "depth": 0.86,
+          "height": 1.04,
+          "yaw": 1.5707963267948966,
+          "symbol": "chair",
+          "collide": true,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -3.2720804263785723,
+              0.46499999848008156,
+              -8.644018471240997
+            ],
+            "max": [
+              -2.485500002682209,
+              1.4986097478866576,
+              -7.856481909751892
+            ]
+          }
+        },
+        {
+          "id": "family-chair-chevron-afghan",
+          "name": "Photographed chevron afghan draped over the green chair",
+          "x": -3.1075,
+          "z": -8.25,
+          "width": 0.644,
+          "depth": 0.318,
+          "height": 0.5928,
+          "yaw": 1.5707963267948966,
+          "symbol": "textile",
+          "collide": false,
+          "supportId": "family-green-padded-chair",
+          "bottom": 0.4888,
+          "geometryBounds": {
+            "min": [
+              -3.262997044324875,
+              0.9727906023442745,
+              -8.569499999284744
+            ],
+            "max": [
+              -2.9520109874010085,
+              1.5138583553314209,
+              -7.930500000715256
+            ]
+          }
+        },
+        {
+          "id": "family-telephone-table",
+          "name": "Photographed small wooden telephone table",
+          "x": -3.05,
+          "z": -8.95,
+          "width": 0.43,
+          "depth": 0.4,
+          "height": 0.55,
+          "yaw": 0,
+          "symbol": "table",
+          "collide": false,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -3.265025573968887,
+              0.46499999978393314,
+              -9.150000002980232
+            ],
+            "max": [
+              -2.8349744260311125,
+              1.0149999997466803,
+              -8.750000011920928
+            ]
+          }
+        },
+        {
+          "id": "family-cream-corded-telephone",
+          "name": "Photographed compact cream corded telephone",
+          "x": -3.0909999999999997,
+          "z": -9.011,
+          "width": 0.266,
+          "depth": 0.146,
+          "height": 0.127,
+          "yaw": 0,
+          "symbol": "telephone",
+          "collide": false,
+          "supportId": "family-telephone-table",
+          "bottom": 0.55,
+          "geometryBounds": {
+            "min": [
+              -3.220999995231628,
+              1.0150000007748605,
+              -9.076999999642371
+            ],
+            "max": [
+              -2.9482607611023908,
+              1.1369996884465219,
+              -8.945000000357627
+            ]
+          }
+        },
+        {
+          "id": "family-telephone-coiled-cord",
+          "name": "Visible ivory telephone cord loop over the room-facing table edge",
+          "x": -2.881,
+          "z": -8.965,
+          "width": 0.206,
+          "depth": 0.13,
+          "height": 0.43499999999999994,
+          "yaw": 0,
+          "symbol": "cord",
+          "collide": false,
+          "supportId": "family-cream-corded-telephone",
+          "bottom": 0.20000000000000007,
+          "geometryBounds": {
+            "min": [
+              -2.971812012553215,
+              0.6793115492537618,
+              -9.008660048395395
+            ],
+            "max": [
+              -2.7968914536237715,
+              1.0841299080848694,
+              -8.910854492485523
+            ]
+          }
+        },
+        {
+          "id": "family-glass-reading-lamp",
+          "name": "Photographed small white glass reading lamp",
+          "x": -2.969,
+          "z": -8.870999999999999,
+          "width": 0.227,
+          "depth": 0.227,
+          "height": 0.453,
+          "yaw": 0,
+          "symbol": "lamp",
+          "collide": false,
+          "supportId": "family-telephone-table",
+          "bottom": 0.55,
+          "geometryBounds": {
+            "min": [
+              -3.0810000034570693,
+              1.0150000000000001,
+              -8.983000003457068
+            ],
+            "max": [
+              -2.8569999965429305,
+              1.4680000090599061,
+              -8.75899999654293
+            ]
+          }
+        },
+        {
+          "id": "family-telephone-table-stemmed-glass",
+          "name": "Small clear stemmed glass beside the telephone",
+          "x": -2.9179999999999997,
+          "z": -9.078,
+          "width": 0.069,
+          "depth": 0.069,
+          "height": 0.153,
+          "yaw": 0,
+          "symbol": "glass",
+          "collide": false,
+          "supportId": "family-telephone-table",
+          "bottom": 0.55,
+          "geometryBounds": {
+            "min": [
+              -2.9509999998211858,
+              1.0150000000000001,
+              -9.110999999821185
+            ],
+            "max": [
+              -2.8850000001788136,
+              1.1671258330196144,
+              -9.045000000178813
+            ]
+          }
+        },
+        {
+          "id": "family-photo-wall-finish",
+          "name": "Honey oak TV-room paneling",
+          "x": -1.455,
+          "z": -9.024282511210764,
+          "width": 3.8819999999999997,
+          "depth": 4.540565022421526,
+          "height": 2.355,
+          "yaw": 0,
+          "symbol": "wall",
+          "collide": false,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -3.3400000000474974,
+              0.4699999570846556,
+              -11.288565022469024
+            ],
+            "max": [
+              0.4300000000474975,
+              2.815000014305115,
+              -6.8099999999525025
+            ]
+          }
+        },
+        {
+          "id": "family-rear-window-curtains",
+          "name": "Pale gathered courtyard-window curtains",
+          "x": -0.8550874439461885,
+          "z": -11.233565022421526,
+          "width": 2.554174887892377,
+          "depth": 0.11,
+          "height": 2.17,
+          "yaw": 0,
+          "symbol": "window",
+          "collide": false,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -2.135174891587865,
+              1.0899999999999999,
+              -11.233565022525834
+            ],
+            "max": [
+              0.42500000369548807,
+              2.6252169046923517,
+              -11.189565021661567
+            ]
+          }
+        },
+        {
+          "id": "family-drawing-portrait",
+          "name": "Smiling figure childhood drawing",
+          "x": -0.7121764705882354,
+          "z": -6.821999999999999,
+          "width": 0.3388235294117647,
+          "depth": 0.003,
+          "height": 0.4799999999999999,
+          "yaw": 0,
+          "symbol": "picture",
+          "collide": false,
+          "bottom": 1.51,
+          "geometryBounds": {
+            "min": [
+              -0.8815882341370864,
+              1.9750000053644179,
+              -6.822549999999999
+            ],
+            "max": [
+              -0.5427647070393844,
+              2.454999994635582,
+              -6.821650000012479
+            ]
+          }
+        },
+        {
+          "id": "family-drawing-landscape",
+          "name": "Large childhood painting",
+          "x": -1.4004117647058825,
+          "z": -6.821999999999999,
+          "width": 0.6776470588235294,
+          "depth": 0.003,
+          "height": 0.4799999999999999,
+          "yaw": 0,
+          "symbol": "picture",
+          "collide": false,
+          "bottom": 1.51,
+          "geometryBounds": {
+            "min": [
+              -1.7392352918035845,
+              1.9750000053644179,
+              -6.822549999999999
+            ],
+            "max": [
+              -1.0615882376081804,
+              2.454999994635582,
+              -6.821650000012479
+            ]
+          }
+        },
+        {
+          "id": "family-drawing-abstract",
+          "name": "Small colorful childhood painting",
+          "x": -2.1432352941176473,
+          "z": -6.821999999999999,
+          "width": 0.44799999999999995,
+          "depth": 0.003,
+          "height": 0.35,
+          "yaw": 0,
+          "symbol": "picture",
+          "collide": false,
+          "bottom": 1.5699999999999998,
+          "geometryBounds": {
+            "min": [
+              -2.367235301031786,
+              2.0350000029802318,
+              -6.822549999999999
+            ],
+            "max": [
+              -1.9192352872035086,
+              2.3849999970197673,
+              -6.821650000012479
+            ]
+          }
+        }
+      ],
+      "solids": [
+        {
+          "name": "Photographed oak book cabinet with two lower doors",
+          "type": "furnishing",
+          "furnishingId": "family-bookshelf",
+          "roomId": "family",
+          "minX": -2.7755575615628914e-17,
+          "maxX": 0.4,
+          "minZ": -10.56,
+          "maxZ": -9.540000000000001,
+          "minY": 0.46499999999999997,
+          "maxY": 2.035,
+          "eras": [
+            1982,
+            1986
+          ],
+          "enabled": true
+        },
+        {
+          "name": "Wood console television",
+          "type": "furnishing",
+          "furnishingId": "family-console-tv",
+          "roomId": "family",
+          "minX": -2.03,
+          "maxX": -0.87,
+          "minZ": -11.205,
+          "maxZ": -10.635,
+          "minY": 0.46499999999999997,
+          "maxY": 1.355,
+          "eras": [
+            1982,
+            1986
+          ],
+          "enabled": true
+        },
+        {
+          "name": "Photographed cream and red wheeled baby walker",
+          "type": "furnishing",
+          "furnishingId": "baby-walker-1982",
+          "roomId": "family",
+          "minX": -0.8200000000000001,
+          "maxX": -0.03999999999999998,
+          "minZ": -11.25,
+          "maxZ": -10.55,
+          "minY": 0.46499999999999997,
+          "maxY": 1.145,
+          "eras": [
+            1982
+          ],
+          "enabled": false
+        },
+        {
+          "name": "Photographed blue family-room sofa",
+          "type": "furnishing",
+          "furnishingId": "family-sofa",
+          "roomId": "family",
+          "minX": -2.39,
+          "maxX": -0.31,
+          "minZ": -7.75,
+          "maxZ": -6.890000000000001,
+          "minY": 0.46499999999999997,
+          "maxY": 1.4449999999999998,
+          "eras": [
+            1982,
+            1986
+          ],
+          "enabled": true
+        },
+        {
+          "name": "North-wall striped wooden armchair",
+          "type": "furnishing",
+          "furnishingId": "family-armchair-west",
+          "roomId": "family",
+          "minX": -3.1277999999999997,
+          "maxX": -2.4322,
+          "minZ": -11.240565022421526,
+          "maxZ": -10.496565022421526,
+          "minY": 0.46499999999999997,
+          "maxY": 1.536,
+          "eras": [
+            1982,
+            1986
+          ],
+          "enabled": true
+        },
+        {
+          "name": "East-wall striped wooden armchair",
+          "type": "furnishing",
+          "furnishingId": "family-armchair-east",
+          "roomId": "family",
+          "minX": -0.37200000000000005,
+          "maxX": 0.37200000000000005,
+          "minZ": -9.3478,
+          "maxZ": -8.6522,
+          "minY": 0.46499999999999997,
+          "maxY": 1.536,
+          "eras": [
+            1982,
+            1986
+          ],
+          "enabled": true
+        },
+        {
+          "name": "Photographed low bulky green padded chair",
+          "type": "furnishing",
+          "furnishingId": "family-green-padded-chair",
+          "roomId": "family",
+          "minX": -3.3000000000000003,
+          "maxX": -2.44,
+          "minZ": -8.645,
+          "maxZ": -7.855,
+          "minY": 0.46499999999999997,
+          "maxY": 1.505,
+          "eras": [
+            1982,
+            1986
+          ],
+          "enabled": true
+        }
+      ],
+      "colliderFootprintArea": 5.1184527999999965,
+      "overlaps": [],
+      "largestRectangle": {
+        "minX": -2.4322,
+        "maxX": -0.37200000000000005,
+        "minZ": -10.55,
+        "maxZ": -7.75,
+        "width": 2.0602,
+        "depth": 2.8000000000000007,
+        "area": 5.768560000000002
+      },
+      "minimumRequestedRectangle": {
+        "minX": -2.4322,
+        "maxX": -0.37200000000000005,
+        "minZ": -10.55,
+        "maxZ": -7.75,
+        "width": 2.0602,
+        "depth": 2.8000000000000007,
+        "area": 5.768560000000002
+      },
+      "insetPlayRectangle": {
+        "minX": -2.55,
+        "maxX": -0.45,
+        "minZ": -10.45,
+        "maxZ": -8.66,
+        "width": 2.0999999999999996,
+        "depth": 1.7899999999999991,
+        "hits": []
+      },
+      "routes": [
+        {
+          "radius": 0.22,
+          "diameter": 0.44,
+          "step": 0.01,
+          "start": [
+            0.9,
+            -7.6
+          ],
+          "end": [
+            -3.9,
+            -10.25
+          ],
+          "reached": true,
+          "startBlocked": false,
+          "endBlocked": false
+        },
+        {
+          "radius": 0.35,
+          "diameter": 0.7,
+          "step": 0.01,
+          "start": [
+            0.9,
+            -7.6
+          ],
+          "end": [
+            -3.9,
+            -10.25
+          ],
+          "reached": true,
+          "startBlocked": false,
+          "endBlocked": false
+        }
+      ],
+      "kitchenSightlines": [
+        {
+          "target": "cookie jar",
+          "origin": [
+            -1.5,
+            1.9649999999999999,
+            -9.3
+          ],
+          "firstSurface": "Photographed cookie jar warm tan ceramic glaze",
+          "distance": 2.2600589007016993
+        },
+        {
+          "target": "blue counter",
+          "origin": [
+            -1.5,
+            1.9649999999999999,
+            -9.3
+          ],
+          "firstSurface": "Photographed deep navy glazed counter tile 2",
+          "distance": 2.2840683583508317
+        }
+      ]
+    },
+    "1986": {
+      "items": [
+        {
+          "id": "family-bookshelf",
+          "name": "Photographed oak book cabinet with two lower doors",
+          "x": 0.2,
+          "z": -10.05,
+          "width": 1.02,
+          "depth": 0.4,
+          "height": 1.57,
+          "yaw": -1.5707963267948966,
+          "symbol": "shelf",
+          "collide": true,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -2.9802323386896035e-9,
+              0.4650000016391277,
+              -10.559999990463258
+            ],
+            "max": [
+              0.40000000298023236,
+              2.0349999994933605,
+              -9.540000009536744
+            ]
+          }
+        },
+        {
+          "id": "family-console-tv",
+          "name": "Wood console television",
+          "x": -1.45,
+          "z": -10.92,
+          "width": 1.16,
+          "depth": 0.57,
+          "height": 0.89,
+          "yaw": 0,
+          "symbol": "television",
+          "collide": true,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -2.019999992847443,
+              0.46500000029802324,
+              -11.189999995231629
+            ],
+            "max": [
+              -0.8800000071525573,
+              1.3150000095367431,
+              -10.634999999895692
+            ]
+          }
+        },
+        {
+          "id": "family-sofa",
+          "name": "Photographed blue family-room sofa",
+          "x": -1.35,
+          "z": -7.32,
+          "width": 2.08,
+          "depth": 0.86,
+          "height": 0.98,
+          "yaw": 3.141592653589793,
+          "symbol": "sofa",
+          "collide": true,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -2.3770861553549767,
+              0.4724999985098839,
+              -7.7299973738193515
+            ],
+            "max": [
+              -0.32291384464502343,
+              1.416662201230983,
+              -6.9150000017881394
+            ]
+          }
+        },
+        {
+          "id": "family-sofa-panda",
+          "name": "Photographed black and white plush panda on the blue sofa",
+          "x": -0.8,
+          "z": -7.37,
+          "width": 0.34,
+          "depth": 0.29,
+          "height": 0.425,
+          "yaw": 3.141592653589793,
+          "symbol": "toy",
+          "collide": false,
+          "supportId": "family-sofa",
+          "bottom": 0.497,
+          "geometryBounds": {
+            "min": [
+              -0.9697325483034952,
+              0.9619999999999999,
+              -7.495370313644409
+            ],
+            "max": [
+              -0.6302674516965049,
+              1.38,
+              -7.245
+            ]
+          }
+        },
+        {
+          "id": "family-armchair-west",
+          "name": "North-wall striped wooden armchair",
+          "x": -2.78,
+          "z": -10.868565022421526,
+          "width": 0.6956,
+          "depth": 0.7440000000000001,
+          "height": 1.071,
+          "yaw": 0,
+          "symbol": "chair",
+          "collide": true,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -3.1179764670133587,
+              0.4744822232611477,
+              -11.234172933173824
+            ],
+            "max": [
+              -2.442023532986641,
+              1.5287951016426087,
+              -10.539348956120657
+            ]
+          }
+        },
+        {
+          "id": "family-armchair-east",
+          "name": "East-wall striped wooden armchair",
+          "x": 0,
+          "z": -9,
+          "width": 0.6956,
+          "depth": 0.7440000000000001,
+          "height": 1.071,
+          "yaw": -1.5707963267948966,
+          "symbol": "chair",
+          "collide": true,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -0.3292160663008691,
+              0.4744822232611477,
+              -9.337976467013359
+            ],
+            "max": [
+              0.36560791075229654,
+              1.5287951016426087,
+              -8.662023532986641
+            ]
+          }
+        },
+        {
+          "id": "family-end-table",
+          "name": "Photographed small rectangular TV-room table",
+          "x": -1.5,
+          "z": -8.3,
+          "width": 0.7,
+          "depth": 0.55,
+          "height": 0.51,
+          "yaw": 0,
+          "symbol": "table",
+          "collide": false,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -1.850039392709732,
+              0.46499999654293056,
+              -8.575000005960465
+            ],
+            "max": [
+              -1.149960607290268,
+              0.9750000007599592,
+              -8.024999964237214
+            ]
+          }
+        },
+        {
+          "id": "family-table-glass-bowl",
+          "name": "Clear glass bowl filled with popcorn on the small table",
+          "x": -1.6,
+          "z": -8.335,
+          "width": 0.225,
+          "depth": 0.225,
+          "height": 0.165,
+          "yaw": 0,
+          "symbol": "bowl",
+          "collide": false,
+          "supportId": "family-end-table",
+          "bottom": 0.51,
+          "geometryBounds": {
+            "min": [
+              -1.7089999973773957,
+              0.975,
+              -8.443999997377396
+            ],
+            "max": [
+              -1.4910000026226045,
+              1.12457375,
+              -8.226000002622605
+            ]
+          }
+        },
+        {
+          "id": "family-table-white-bowl",
+          "name": "Small white bowl with colored decoration",
+          "x": -1.37,
+          "z": -8.445,
+          "width": 0.167,
+          "depth": 0.167,
+          "height": 0.08,
+          "yaw": 0,
+          "symbol": "bowl",
+          "collide": false,
+          "supportId": "family-end-table",
+          "bottom": 0.51,
+          "geometryBounds": {
+            "min": [
+              -1.4510000002384187,
+              0.975,
+              -8.526000000238419
+            ],
+            "max": [
+              -1.2889999997615815,
+              1.0540000036358834,
+              -8.363999999761582
+            ]
+          }
+        },
+        {
+          "id": "family-table-toy-horse-brown",
+          "name": "Tiny toy horse on the small table",
+          "x": -1.31,
+          "z": -8.17,
+          "width": 0.108,
+          "depth": 0.052,
+          "height": 0.075,
+          "yaw": 0.1,
+          "symbol": "toy",
+          "collide": false,
+          "supportId": "family-end-table",
+          "bottom": 0.51,
+          "geometryBounds": {
+            "min": [
+              -1.3593542045985043,
+              0.9797123216417547,
+              -8.184935052482741
+            ],
+            "max": [
+              -1.2612168286375869,
+              1.0480000001899898,
+              -8.155064947517259
+            ]
+          }
+        },
+        {
+          "id": "family-table-toy-horse-ivory",
+          "name": "Tiny toy horse on the small table",
+          "x": -1.25,
+          "z": -8.315000000000001,
+          "width": 0.108,
+          "depth": 0.052,
+          "height": 0.075,
+          "yaw": -0.45,
+          "symbol": "toy",
+          "collide": false,
+          "supportId": "family-end-table",
+          "bottom": 0.51,
+          "geometryBounds": {
+            "min": [
+              -1.2967317012199484,
+              0.9797123216417547,
+              -8.341715993785566
+            ],
+            "max": [
+              -1.2052773759095454,
+              1.0480000001899898,
+              -8.291145668748433
+            ]
+          }
+        },
+        {
+          "id": "family-table-toy-horse-black",
+          "name": "Tiny toy horse on the small table",
+          "x": -1.6,
+          "z": -8.13,
+          "width": 0.108,
+          "depth": 0.052,
+          "height": 0.075,
+          "yaw": 0.18,
+          "symbol": "toy",
+          "collide": false,
+          "supportId": "family-end-table",
+          "bottom": 0.51,
+          "geometryBounds": {
+            "min": [
+              -1.649282518387173,
+              0.9797123216417547,
+              -8.147177011516233
+            ],
+            "max": [
+              -1.5515873104195181,
+              1.0480000001899898,
+              -8.112822988483769
+            ]
+          }
+        },
+        {
+          "id": "family-table-toy-figure-red",
+          "name": "Tiny painted figure on the photographed table",
+          "x": -1.2349999999999999,
+          "z": -8.095,
+          "width": 0.039,
+          "depth": 0.034,
+          "height": 0.078,
+          "yaw": -0.32,
+          "symbol": "toy",
+          "collide": false,
+          "supportId": "family-end-table",
+          "bottom": 0.51,
+          "geometryBounds": {
+            "min": [
+              -1.2543579251430996,
+              0.9749999999869614,
+              -8.112188652141414
+            ],
+            "max": [
+              -1.2156420748569001,
+              1.0499999998882412,
+              -8.077811347858587
+            ]
+          }
+        },
+        {
+          "id": "family-table-toy-figure-blue",
+          "name": "Tiny painted figure on the photographed table",
+          "x": -1.465,
+          "z": -8.155000000000001,
+          "width": 0.039,
+          "depth": 0.034,
+          "height": 0.078,
+          "yaw": 0.4,
+          "symbol": "toy",
+          "collide": false,
+          "supportId": "family-end-table",
+          "bottom": 0.51,
+          "geometryBounds": {
+            "min": [
+              -1.4848567624201103,
+              0.9749999999869614,
+              -8.173039628906631
+            ],
+            "max": [
+              -1.4451432375798898,
+              1.0499999998882412,
+              -8.136960371093371
+            ]
+          }
+        },
+        {
+          "id": "family-table-toy-figure-ivory",
+          "name": "Tiny painted figure on the photographed table",
+          "x": -1.475,
+          "z": -8.515,
+          "width": 0.039,
+          "depth": 0.034,
+          "height": 0.078,
+          "yaw": 0.1,
+          "symbol": "toy",
+          "collide": false,
+          "supportId": "family-end-table",
+          "bottom": 0.51,
+          "geometryBounds": {
+            "min": [
+              -1.4930968502672646,
+              0.9749999999869614,
+              -8.52930040658967
+            ],
+            "max": [
+              -1.457218620606738,
+              1.0499999998882412,
+              -8.500699593410332
+            ]
+          }
+        },
+        {
+          "id": "family-geometric-rug",
+          "name": "Photographed cream and brown geometric TV-room rug",
+          "x": -1.46,
+          "z": -9.02,
+          "width": 3.12,
+          "depth": 3.5,
+          "height": 0.009,
+          "yaw": 0,
+          "symbol": "rug",
+          "collide": false,
+          "bottom": 0.001,
+          "geometryBounds": {
+            "min": [
+              -3.020007333755493,
+              0.46599999997392294,
+              -10.77
+            ],
+            "max": [
+              0.1000073337554932,
+              0.47280000000000033,
+              -7.27
+            ]
+          }
+        },
+        {
+          "id": "family-corner-hex-table",
+          "name": "Photographed six-sided dark brown wood end table",
+          "x": -2.87,
+          "z": -7.25,
+          "width": 0.88,
+          "depth": 0.76,
+          "height": 0.59,
+          "yaw": 0,
+          "symbol": "table",
+          "collide": false,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -3.3099999976158143,
+              0.46500000038743017,
+              -7.629999995231628
+            ],
+            "max": [
+              -2.430000002384186,
+              1.0549999737739562,
+              -6.870000004768372
+            ]
+          }
+        },
+        {
+          "id": "family-corner-brass-urn-lamp",
+          "name": "Photographed brass urn lamp with ivory shade",
+          "x": -2.9250000000000003,
+          "z": -7.125,
+          "width": 0.434,
+          "depth": 0.434,
+          "height": 0.565,
+          "yaw": 0,
+          "symbol": "lamp",
+          "collide": false,
+          "supportId": "family-corner-hex-table",
+          "bottom": 0.59,
+          "geometryBounds": {
+            "min": [
+              -3.141000005602837,
+              1.055,
+              -7.341000005602837
+            ],
+            "max": [
+              -2.7089999943971637,
+              1.6199999999999999,
+              -6.908999994397163
+            ]
+          }
+        },
+        {
+          "id": "family-corner-ceramic-jar",
+          "name": "Photographed small brown lidded vessel",
+          "x": -2.948,
+          "z": -7.333,
+          "width": 0.116,
+          "depth": 0.116,
+          "height": 0.158,
+          "yaw": 0,
+          "symbol": "jar",
+          "collide": false,
+          "supportId": "family-corner-hex-table",
+          "bottom": 0.59,
+          "geometryBounds": {
+            "min": [
+              -3.0040000017285347,
+              1.055,
+              -7.389000001728535
+            ],
+            "max": [
+              -2.8909249465465545,
+              1.2129999999999999,
+              -7.2769999982714655
+            ]
+          }
+        },
+        {
+          "id": "family-corner-patterned-dish",
+          "name": "Photographed small white and dark patterned dish",
+          "x": -2.8000000000000003,
+          "z": -7.485,
+          "width": 0.133,
+          "depth": 0.133,
+          "height": 0.043,
+          "yaw": 0,
+          "symbol": "bowl",
+          "collide": false,
+          "supportId": "family-corner-hex-table",
+          "bottom": 0.59,
+          "geometryBounds": {
+            "min": [
+              -2.8659999996423724,
+              1.055,
+              -7.5509999996423725
+            ],
+            "max": [
+              -2.734000000357628,
+              1.0949999991059303,
+              -7.419000000357628
+            ]
+          }
+        },
+        {
+          "id": "family-corner-branching-ornament",
+          "name": "Photographed small bronze-colored branching ornament",
+          "x": -3.122,
+          "z": -7.238,
+          "width": 0.2,
+          "depth": 0.105,
+          "height": 0.24,
+          "yaw": 0,
+          "symbol": "ornament",
+          "collide": false,
+          "supportId": "family-corner-hex-table",
+          "bottom": 0.59,
+          "geometryBounds": {
+            "min": [
+              -3.2211099796121103,
+              1.0549999999478459,
+              -7.27075999955833
+            ],
+            "max": [
+              -3.035333606714558,
+              1.2913157888922477,
+              -7.201012275885572
+            ]
+          }
+        },
+        {
+          "id": "family-corner-dried-bouquet",
+          "name": "Photographed dried bouquet with blue ribbon",
+          "x": -2.6670000000000003,
+          "z": -7.23,
+          "width": 0.29,
+          "depth": 0.25,
+          "height": 0.386,
+          "yaw": 0,
+          "symbol": "flowers",
+          "collide": false,
+          "supportId": "family-corner-hex-table",
+          "bottom": 0.59,
+          "geometryBounds": {
+            "min": [
+              -2.7820312462706536,
+              1.055,
+              -7.3344262676970615
+            ],
+            "max": [
+              -2.5776331992740733,
+              1.4312776961917988,
+              -7.1402913766200475
+            ]
+          }
+        },
+        {
+          "id": "family-corner-small-coaster",
+          "name": "Small plain square coaster on the hexagonal table",
+          "x": -3.115,
+          "z": -7.42,
+          "width": 0.073,
+          "depth": 0.073,
+          "height": 0.004,
+          "yaw": 0,
+          "symbol": "coaster",
+          "collide": false,
+          "supportId": "family-corner-hex-table",
+          "bottom": 0.59,
+          "geometryBounds": {
+            "min": [
+              -3.150503298044205,
+              1.054999999905005,
+              -7.4555000011622905
+            ],
+            "max": [
+              -3.0794967019557955,
+              1.0590000000949948,
+              -7.384499995112419
+            ]
+          }
+        },
+        {
+          "id": "family-green-padded-chair",
+          "name": "Photographed low bulky green padded chair",
+          "x": -2.87,
+          "z": -8.25,
+          "width": 0.79,
+          "depth": 0.86,
+          "height": 1.04,
+          "yaw": 1.5707963267948966,
+          "symbol": "chair",
+          "collide": true,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -3.2720804263785723,
+              0.46499999848008156,
+              -8.644018471240997
+            ],
+            "max": [
+              -2.485500002682209,
+              1.4986097478866576,
+              -7.856481909751892
+            ]
+          }
+        },
+        {
+          "id": "family-chair-chevron-afghan",
+          "name": "Photographed chevron afghan draped over the green chair",
+          "x": -3.1075,
+          "z": -8.25,
+          "width": 0.644,
+          "depth": 0.318,
+          "height": 0.5928,
+          "yaw": 1.5707963267948966,
+          "symbol": "textile",
+          "collide": false,
+          "supportId": "family-green-padded-chair",
+          "bottom": 0.4888,
+          "geometryBounds": {
+            "min": [
+              -3.262997044324875,
+              0.9727906023442745,
+              -8.569499999284744
+            ],
+            "max": [
+              -2.9520109874010085,
+              1.5138583553314209,
+              -7.930500000715256
+            ]
+          }
+        },
+        {
+          "id": "family-telephone-table",
+          "name": "Photographed small wooden telephone table",
+          "x": -3.05,
+          "z": -8.95,
+          "width": 0.43,
+          "depth": 0.4,
+          "height": 0.55,
+          "yaw": 0,
+          "symbol": "table",
+          "collide": false,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -3.265025573968887,
+              0.46499999978393314,
+              -9.150000002980232
+            ],
+            "max": [
+              -2.8349744260311125,
+              1.0149999997466803,
+              -8.750000011920928
+            ]
+          }
+        },
+        {
+          "id": "family-cream-corded-telephone",
+          "name": "Photographed compact cream corded telephone",
+          "x": -3.0909999999999997,
+          "z": -9.011,
+          "width": 0.266,
+          "depth": 0.146,
+          "height": 0.127,
+          "yaw": 0,
+          "symbol": "telephone",
+          "collide": false,
+          "supportId": "family-telephone-table",
+          "bottom": 0.55,
+          "geometryBounds": {
+            "min": [
+              -3.220999995231628,
+              1.0150000007748605,
+              -9.076999999642371
+            ],
+            "max": [
+              -2.9482607611023908,
+              1.1369996884465219,
+              -8.945000000357627
+            ]
+          }
+        },
+        {
+          "id": "family-telephone-coiled-cord",
+          "name": "Visible ivory telephone cord loop over the room-facing table edge",
+          "x": -2.881,
+          "z": -8.965,
+          "width": 0.206,
+          "depth": 0.13,
+          "height": 0.43499999999999994,
+          "yaw": 0,
+          "symbol": "cord",
+          "collide": false,
+          "supportId": "family-cream-corded-telephone",
+          "bottom": 0.20000000000000007,
+          "geometryBounds": {
+            "min": [
+              -2.971812012553215,
+              0.6793115492537618,
+              -9.008660048395395
+            ],
+            "max": [
+              -2.7968914536237715,
+              1.0841299080848694,
+              -8.910854492485523
+            ]
+          }
+        },
+        {
+          "id": "family-glass-reading-lamp",
+          "name": "Photographed small white glass reading lamp",
+          "x": -2.969,
+          "z": -8.870999999999999,
+          "width": 0.227,
+          "depth": 0.227,
+          "height": 0.453,
+          "yaw": 0,
+          "symbol": "lamp",
+          "collide": false,
+          "supportId": "family-telephone-table",
+          "bottom": 0.55,
+          "geometryBounds": {
+            "min": [
+              -3.0810000034570693,
+              1.0150000000000001,
+              -8.983000003457068
+            ],
+            "max": [
+              -2.8569999965429305,
+              1.4680000090599061,
+              -8.75899999654293
+            ]
+          }
+        },
+        {
+          "id": "family-telephone-table-stemmed-glass",
+          "name": "Small clear stemmed glass beside the telephone",
+          "x": -2.9179999999999997,
+          "z": -9.078,
+          "width": 0.069,
+          "depth": 0.069,
+          "height": 0.153,
+          "yaw": 0,
+          "symbol": "glass",
+          "collide": false,
+          "supportId": "family-telephone-table",
+          "bottom": 0.55,
+          "geometryBounds": {
+            "min": [
+              -2.9509999998211858,
+              1.0150000000000001,
+              -9.110999999821185
+            ],
+            "max": [
+              -2.8850000001788136,
+              1.1671258330196144,
+              -9.045000000178813
+            ]
+          }
+        },
+        {
+          "id": "family-photo-wall-finish",
+          "name": "Honey oak TV-room paneling",
+          "x": -1.455,
+          "z": -9.024282511210764,
+          "width": 3.8819999999999997,
+          "depth": 4.540565022421526,
+          "height": 2.355,
+          "yaw": 0,
+          "symbol": "wall",
+          "collide": false,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -3.3400000000474974,
+              0.4699999570846556,
+              -11.288565022469024
+            ],
+            "max": [
+              0.4300000000474975,
+              2.815000014305115,
+              -6.8099999999525025
+            ]
+          }
+        },
+        {
+          "id": "family-rear-window-curtains",
+          "name": "Pale gathered courtyard-window curtains",
+          "x": -0.8550874439461885,
+          "z": -11.233565022421526,
+          "width": 2.554174887892377,
+          "depth": 0.11,
+          "height": 2.17,
+          "yaw": 0,
+          "symbol": "window",
+          "collide": false,
+          "bottom": 0,
+          "geometryBounds": {
+            "min": [
+              -2.135174891587865,
+              1.0899999999999999,
+              -11.233565022525834
+            ],
+            "max": [
+              0.42500000369548807,
+              2.6252169046923517,
+              -11.189565021661567
+            ]
+          }
+        },
+        {
+          "id": "family-drawing-portrait",
+          "name": "Smiling figure childhood drawing",
+          "x": -0.7121764705882354,
+          "z": -6.821999999999999,
+          "width": 0.3388235294117647,
+          "depth": 0.003,
+          "height": 0.4799999999999999,
+          "yaw": 0,
+          "symbol": "picture",
+          "collide": false,
+          "bottom": 1.51,
+          "geometryBounds": {
+            "min": [
+              -0.8815882341370864,
+              1.9750000053644179,
+              -6.822549999999999
+            ],
+            "max": [
+              -0.5427647070393844,
+              2.454999994635582,
+              -6.821650000012479
+            ]
+          }
+        },
+        {
+          "id": "family-drawing-landscape",
+          "name": "Large childhood painting",
+          "x": -1.4004117647058825,
+          "z": -6.821999999999999,
+          "width": 0.6776470588235294,
+          "depth": 0.003,
+          "height": 0.4799999999999999,
+          "yaw": 0,
+          "symbol": "picture",
+          "collide": false,
+          "bottom": 1.51,
+          "geometryBounds": {
+            "min": [
+              -1.7392352918035845,
+              1.9750000053644179,
+              -6.822549999999999
+            ],
+            "max": [
+              -1.0615882376081804,
+              2.454999994635582,
+              -6.821650000012479
+            ]
+          }
+        },
+        {
+          "id": "family-drawing-abstract",
+          "name": "Small colorful childhood painting",
+          "x": -2.1432352941176473,
+          "z": -6.821999999999999,
+          "width": 0.44799999999999995,
+          "depth": 0.003,
+          "height": 0.35,
+          "yaw": 0,
+          "symbol": "picture",
+          "collide": false,
+          "bottom": 1.5699999999999998,
+          "geometryBounds": {
+            "min": [
+              -2.367235301031786,
+              2.0350000029802318,
+              -6.822549999999999
+            ],
+            "max": [
+              -1.9192352872035086,
+              2.3849999970197673,
+              -6.821650000012479
+            ]
+          }
+        }
+      ],
+      "solids": [
+        {
+          "name": "Photographed oak book cabinet with two lower doors",
+          "type": "furnishing",
+          "furnishingId": "family-bookshelf",
+          "roomId": "family",
+          "minX": -2.7755575615628914e-17,
+          "maxX": 0.4,
+          "minZ": -10.56,
+          "maxZ": -9.540000000000001,
+          "minY": 0.46499999999999997,
+          "maxY": 2.035,
+          "eras": [
+            1982,
+            1986
+          ],
+          "enabled": true
+        },
+        {
+          "name": "Wood console television",
+          "type": "furnishing",
+          "furnishingId": "family-console-tv",
+          "roomId": "family",
+          "minX": -2.03,
+          "maxX": -0.87,
+          "minZ": -11.205,
+          "maxZ": -10.635,
+          "minY": 0.46499999999999997,
+          "maxY": 1.355,
+          "eras": [
+            1982,
+            1986
+          ],
+          "enabled": true
+        },
+        {
+          "name": "Photographed blue family-room sofa",
+          "type": "furnishing",
+          "furnishingId": "family-sofa",
+          "roomId": "family",
+          "minX": -2.39,
+          "maxX": -0.31,
+          "minZ": -7.75,
+          "maxZ": -6.890000000000001,
+          "minY": 0.46499999999999997,
+          "maxY": 1.4449999999999998,
+          "eras": [
+            1982,
+            1986
+          ],
+          "enabled": true
+        },
+        {
+          "name": "North-wall striped wooden armchair",
+          "type": "furnishing",
+          "furnishingId": "family-armchair-west",
+          "roomId": "family",
+          "minX": -3.1277999999999997,
+          "maxX": -2.4322,
+          "minZ": -11.240565022421526,
+          "maxZ": -10.496565022421526,
+          "minY": 0.46499999999999997,
+          "maxY": 1.536,
+          "eras": [
+            1982,
+            1986
+          ],
+          "enabled": true
+        },
+        {
+          "name": "East-wall striped wooden armchair",
+          "type": "furnishing",
+          "furnishingId": "family-armchair-east",
+          "roomId": "family",
+          "minX": -0.37200000000000005,
+          "maxX": 0.37200000000000005,
+          "minZ": -9.3478,
+          "maxZ": -8.6522,
+          "minY": 0.46499999999999997,
+          "maxY": 1.536,
+          "eras": [
+            1982,
+            1986
+          ],
+          "enabled": true
+        },
+        {
+          "name": "Photographed low bulky green padded chair",
+          "type": "furnishing",
+          "furnishingId": "family-green-padded-chair",
+          "roomId": "family",
+          "minX": -3.3000000000000003,
+          "maxX": -2.44,
+          "minZ": -8.645,
+          "maxZ": -7.855,
+          "minY": 0.46499999999999997,
+          "maxY": 1.505,
+          "eras": [
+            1982,
+            1986
+          ],
+          "enabled": true
+        }
+      ],
+      "colliderFootprintArea": 4.572452799999997,
+      "overlaps": [],
+      "largestRectangle": {
+        "minX": -2.4322,
+        "maxX": -0.37200000000000005,
+        "minZ": -10.635,
+        "maxZ": -7.75,
+        "width": 2.0602,
+        "depth": 2.885,
+        "area": 5.943676999999999
+      },
+      "minimumRequestedRectangle": {
+        "minX": -2.4322,
+        "maxX": -0.37200000000000005,
+        "minZ": -10.635,
+        "maxZ": -7.75,
+        "width": 2.0602,
+        "depth": 2.885,
+        "area": 5.943676999999999
+      },
+      "insetPlayRectangle": {
+        "minX": -2.55,
+        "maxX": -0.45,
+        "minZ": -10.45,
+        "maxZ": -8.66,
+        "width": 2.0999999999999996,
+        "depth": 1.7899999999999991,
+        "hits": []
+      },
+      "routes": [
+        {
+          "radius": 0.22,
+          "diameter": 0.44,
+          "step": 0.01,
+          "start": [
+            0.9,
+            -7.6
+          ],
+          "end": [
+            -3.9,
+            -10.25
+          ],
+          "reached": true,
+          "startBlocked": false,
+          "endBlocked": false
+        },
+        {
+          "radius": 0.35,
+          "diameter": 0.7,
+          "step": 0.01,
+          "start": [
+            0.9,
+            -7.6
+          ],
+          "end": [
+            -3.9,
+            -10.25
+          ],
+          "reached": true,
+          "startBlocked": false,
+          "endBlocked": false
+        }
+      ],
+      "kitchenSightlines": [
+        {
+          "target": "cookie jar",
+          "origin": [
+            -1.5,
+            1.9649999999999999,
+            -9.3
+          ],
+          "firstSurface": "Photographed cookie jar warm tan ceramic glaze",
+          "distance": 2.2600589007016993
+        },
+        {
+          "target": "blue counter",
+          "origin": [
+            -1.5,
+            1.9649999999999999,
+            -9.3
+          ],
+          "firstSurface": "Photographed deep navy glazed counter tile 2",
+          "distance": 2.2840683583508317
+        }
+      ]
+    }
+  },
+  "checks": [],
+  "passed": true
+}

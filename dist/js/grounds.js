@@ -617,15 +617,17 @@ export function buildGrounds(THREE, site, mats = {}) {
   group.userData.rearCourtyardPaving=rearCourtyardPaving;
   group.userData.periodPlanting={saplingHeight:site.sapling?.height??1.3716,saplingCrownWidth:site.sapling?.crownWidth??0.90,shrubHeight:maxShrubHeight,shrubStyle:'Restored fuller rounded leafy bushes from the earlier approved front',shrubSourcePhotos:['IMG_0031.jpeg','IMG_0033.jpeg'],shrubHeightBasis:'Earlier 0.98 m nominal crown scale restored at Jared’s request; the smaller crowns beside the entrance preserve the walking route. The photographed species and exact height remain unmeasured.',palm:false};
   group.userData.periodFence={rear:'Red-brown horizontal woven boards from IMG_9952.jpeg',sides:'Weathered vertical boards; full historical treatment not resolved',boundaryChanged:false};
-  let era='1986';
+  let era='1987';
   function setEra(value){
-    era=String(value)==='1982'?'1982':'1986';
+    const next=Number(value);
+    if(![1981,1987].includes(next))throw new Error('Choose the 1981 or 1987 planting era.');
+    era=String(next);
     if(saplingEraModel){
-      const m=saplingEraModel,height=era==='1982'?.762:m.height,width=era==='1982'?.52:m.width;
+      const m=saplingEraModel,height=era==='1981'?.762:m.height,width=era==='1981'?.52:m.width;
       m.group.scale.set(m.baseScale.x*width/m.width,m.baseScale.y*height/m.height,m.baseScale.z*width/m.width);
       m.group.position.y=Y-m.localMinY*m.group.scale.y;
       m.group.userData.heightMetres=height;m.group.userData.crownWidthMetres=width;
-      group.userData.periodPlanting={...group.userData.periodPlanting,era,saplingHeight:height,saplingCrownWidth:width,growth:'1982 size is an inferred younger form; 1986 preserves the corrected reference size.'};
+      group.userData.periodPlanting={...group.userData.periodPlanting,era,saplingHeight:height,saplingCrownWidth:width,growth:'The approved 0.762 m tree and 0.52 m crown remain in the 1981 early view. The approved 1.9812 m tree and 1.30 m crown remain in the 1987 later view. The corrected year labels do not change these estimated sizes.'};
     }
     return era;
   }

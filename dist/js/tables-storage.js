@@ -162,15 +162,18 @@ export function buildTablesStorage(THREE,site,plan){
   table({id:'kitchen-breakfast-table',name:'Kitchen breakfast table',roomId:'kitchen',x:-5.85,z:-10.60,width:1.05,depth:.85,height:.75},{top:laminate,legs:oak});
   chair({id:'breakfast-chair-north',name:'Kitchen chair',roomId:'kitchen',x:-5.85,z:-11.32,yaw:0},{mat:oak});
   chair({id:'breakfast-chair-south',name:'Kitchen chair',roomId:'kitchen',x:-5.85,z:-9.88,yaw:Math.PI},{mat:oak});
-  table({id:'kitchen-kids-table',name:'Small kitchen kids table',roomId:'kitchen',x:-5.00,z:-12.05,width:.80,depth:.48,height:.52},{top:lightWood,legs:oak});
-  const stool=kit.item({id:'kitchen-child-stool',name:'Small kitchen stool',roomId:'kitchen',x:-5.00,z:-11.48,width:.33,depth:.33,height:.335,category:'furniture',symbol:'chair'});
+  // A small westward move keeps the turn to both rear entrances open after
+  // the shared kitchen/TV-room divider moves. The table and stool keep size.
+  const kidsTableShiftX=plan.kitchenFamilyLayout?.kidsTableShiftX??0;
+  table({id:'kitchen-kids-table',name:'Small kitchen kids table',roomId:'kitchen',x:-5.00+kidsTableShiftX,z:-12.05,width:.80,depth:.48,height:.52},{top:lightWood,legs:oak});
+  const stool=kit.item({id:'kitchen-child-stool',name:'Small kitchen stool',roomId:'kitchen',x:-5.00+kidsTableShiftX,z:-11.48,width:.33,depth:.33,height:.335,category:'furniture',symbol:'chair'});
   board(stool,'small stool seat',.33,.33,.035,.30,oak,{radius:.035});
   for(const sx of [-1,1])for(const sz of [-1,1])kit.box(stool,'small stool leg',.028,.30,.028,sx*.115,.15,sz*.115,oak);
   for(const sx of [-1,1])kit.box(stool,'stool side stretcher',.022,.022,.23,sx*.115,.125,0,oak);
 
   // The low photographed play table and rocking chair are built in childhood-bedroom.js.
   cabinet({id:'child-drawers',name:'Child’s drawer chest',roomId:'child',x:5.98,z:-4.45,width:1.40,depth:.46,height:.82,notes:'Drawer chest stays beneath the paired closets; shifted 0.72 m west to keep drawers approachable beside the east-wall bed.'},{drawers:3,mat:oak,drawerOnly:true});
-  bookshelf({id:'child-shelf',name:'Child’s low shelf',roomId:'child',x:2.65,z:-2.92,width:1.35,depth:.30,height:1.08,yaw:Math.PI/2,eras:[1986],notes:'The later-childhood west shelf remains in 1986. The photographed changing dresser occupies this west-wall area in 1982.'},{mat:oak,levels:3});
+  bookshelf({id:'child-shelf',name:'Child’s low shelf',roomId:'child',x:2.65,z:-2.92,width:1.35,depth:.30,height:1.08,yaw:Math.PI/2,eras:[1987],notes:'The later-childhood west shelf remains in 1987. The photographed changing dresser occupies this west-wall area in 1981.'},{mat:oak,levels:3});
 
   // Two touching desk segments form the L without reserving the empty inside
   // of the L as a solid collision box. Closet access stays clear to the east.

@@ -102,7 +102,7 @@ export const site = {
       // openings, with brick visibly separating their paired shutters.
       // Fixed widths are photo estimates; centers and room bounds stay put.
       // Jared confirms six panes at the right, dark blue-green shutters in
-      // 1982 and white shutters by 1986.
+      // 1981 and white shutters by 1987.
       frontWindows: {
         west:{centerFraction:.135,width:1.40,height:1.48,sillAboveBase:.53,columns:2,rows:3,shutterWidth:.38},
         middle:{centerFraction:.355,width:1.90,height:1.48,sillAboveBase:.53,columns:2,rows:3,shutterWidth:.38},
@@ -138,7 +138,9 @@ export const site = {
     width: 1.02,
     points: [[1.35, -0.75], [1.35, 0.55], [0.95, 2.2], [0.1, 4.2], [0.15, 6.4], [0.8, 8.2], [0.8, 10.31], [0.8, 12.65]],
   },
-  sapling: { x: -5.65, z: 4.75, height: 1.3716, crownWidth: 0.90 },
+  // Preserve the approved early and later tree sizes under the corrected
+  // 1981/1987 labels. The taller trunk and wider crown are visual estimates.
+  sapling: { x: -5.65, z: 4.75, height: 1.9812, crownWidth: 1.30 },
   // Restore the fuller leafy bushes Jared preferred before the pointed sprays.
   shrubs: { height: 0.98, width: 0.98, depth: 0.86 },
   bounds: { x0: -180, x1: 78, z0: -49, z1: 72 },

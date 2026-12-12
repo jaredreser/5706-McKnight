@@ -4,6 +4,7 @@
  */
 import {buildGarageContents} from './garage-contents.js';
 import {buildGarageDoors} from './garage-doors.js';
+import {buildFrontEntry} from './front-entry.js';
 
 export function buildHouse(THREE, site, mats) {
   const work = new THREE.Group();
@@ -36,8 +37,12 @@ export function buildHouse(THREE, site, mats) {
   const gablePaint=new THREE.MeshStandardMaterial({color:0xe9e5d9,roughness:.88});
   gablePaint.name='Historical pale plain main-gable finish';
   const entryPaint=new THREE.MeshStandardMaterial({color:0xf1eee5,roughness:.60});
-  entryPaint.name='Historical front entrance soft white paint';
-  const entryGlass=new THREE.MeshStandardMaterial({color:0x282b29,roughness:.34});
+  entryPaint.name='Front entrance era leaf paint';entryPaint.userData.keepColor=true;
+  const entryPanelPaint=new THREE.MeshStandardMaterial({color:0xe3ded3,roughness:.64});
+  entryPanelPaint.name='Front entrance era recessed panel paint';entryPanelPaint.userData.keepColor=true;
+  const entryCasing=new THREE.MeshStandardMaterial({color:0xe9e3d2,roughness:.74});
+  entryCasing.name='Front entrance fixed pale cream casing';entryCasing.userData.keepColor=true;
+  const entryGlass=new THREE.MeshStandardMaterial({color:0x202b32,roughness:.26,metalness:.20});
   entryGlass.name='Historical front door four dark upper lights';
   const foundation = m.concrete.clone();
   foundation.color.multiplyScalar(0.84);
@@ -74,7 +79,7 @@ export function buildHouse(THREE, site, mats) {
   const windowDetails=[];
   const roofPhotoDetails={downspouts:[],pairedLight:null};
   const rearPhotoDetails={sourcePhotos:['IMG_0032.jpeg'],roofFittings:[],electricalService:null,
-    eraAssignment:[1982,1986],openingChanges:true,
+    eraAssignment:[1981,1987],openingChanges:true,
     doorMapping:'Jared identifies the narrow white multi-light door as the kitchen exit and the separate screen door as the utility exit. Their placement within the fixed room footprint follows those confirmed room assignments.',
     uncertainty:'Fitting sizes and positions are photo-informed estimates. The utility-wing mapping of the service assembly is provisional, and hidden construction is interpreted.'};
 
@@ -624,30 +629,11 @@ export function buildHouse(THREE, site, mats) {
     frontShuttersAt(window.name,window.x,window.bottom,front+.015,window.width,window.height,window.shutterWidth);
   }
 
-  // IMG_0031 resolves plain white paired entrance leaves and four dark upper
-  // lights. Keep the existing opening, knobs and mail slot, but remove the
-  // earlier unconfirmed decorative lower-panel mouldings.
-  const door=new THREE.Group(); door.name='front entrance'; door.position.set(doorX,porchY,front+0.027); work.add(door);
-  const doorLeaves=new THREE.Group();doorLeaves.name='front door leaves';doorLeaves.userData.category='frontDoor';door.add(doorLeaves);
-  box('entry shadow reveal',0,dh/2,0.006,dw,dh,0.04,recess,doorLeaves,false);
-  for(const side of [-1,1]){
-    const cx=side*dw/4;
-    box('white entrance leaf',cx,dh/2,0.045,dw/2-0.018,dh,0.07,entryPaint,doorLeaves);
-    for(const sx of [-1,1]){
-      const xx=cx+sx*0.145;
-      box('small upper door glass',xx,1.88,0.089,0.205,0.19,0.012,entryGlass,doorLeaves,false);
-      for(const sy of [-1,1]) box('upper door glass rail',xx,1.88+sy*0.107,0.104,0.234,0.024,0.020,entryPaint,doorLeaves,false);
-      for(const edge of [-1,1])box('upper door glass slim side bead',xx+edge*.111,1.88,0.103,.017,.190,.018,entryPaint,doorLeaves,false);
-    }
-    const knob=addMesh('brass door knob',new THREE.SphereGeometry(0.032,10,7),warmMetal,doorLeaves);
-    knob.position.set(side*0.08,1.01,0.145);
-    box('brass door backplate',side*0.08,1.01,0.108,0.045,0.15,0.020,warmMetal,doorLeaves);
-  }
-  for(const xx of [-dw/2-0.055,dw/2+0.055]) box('door jamb',xx,dh/2,0.10,0.085,dh+0.16,0.13,entryPaint,door);
-  box('door head casing',0,dh+0.055,0.10,dw+0.19,0.10,0.13,entryPaint,door);
-  box('door central astragal',0,dh/2,0.105,0.027,dh,0.035,entryPaint,doorLeaves);
-  box('door sill',0,0.012,0.12,dw+0.15,0.035,0.25,m.metal,door);
-  box('dark letter slot',-dw/4,0.99,0.107,0.26,0.055,0.016,m.dark,doorLeaves,false);
+  // IMG_0046 resolves both paneled leaves and the centered house number.
+  // The fixed casing stays visible while the batched leaves open for walking.
+  const frontEntry=buildFrontEntry(THREE,{x:doorX,y:porchY,z:front,width:dw,height:dh,
+    paint:entryPaint,panelPaint:entryPanelPaint,casing:entryCasing,glass:entryGlass,threshold:m.metal});
+  work.add(frontEntry.group);
   const frontDoorCollider={name:'closed front entrance',minX:doorX-dw/2,maxX:doorX+dw/2,minZ:front-.20,maxZ:front+.14,minY:porchY,maxY:porchY+dh,enabled:true};
   colliders.push(frontDoorCollider);
   for(const side of [-1,1]){
@@ -655,14 +641,6 @@ export function buildHouse(THREE, site, mats) {
     box('porch lantern wall plate',lampX,lampY,front+0.04,0.12,0.29,0.055,warmMetal);
     box('porch lantern glass',lampX,lampY,front+0.14,0.13,0.21,0.11,m.glass);
     for(const yy of [lampY-0.13,lampY+0.13]) box('porch lantern cap',lampX,yy,front+0.14,0.18,0.035,0.16,warmMetal);
-  }
-  if(typeof document!=='undefined'){
-    const canvas=document.createElement('canvas'); canvas.width=256;canvas.height=80;
-    const c=canvas.getContext('2d');c.clearRect(0,0,256,80);c.fillStyle='#494c40';c.font='500 58px Georgia';c.textAlign='center';c.fillText('5706',128,60);
-    const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;
-    const mat=new THREE.MeshStandardMaterial({map:tex,transparent:true,roughness:0.7,depthWrite:false});
-    const number=addMesh('house number 5706',new THREE.PlaneGeometry(0.35,0.11),mat,work,false);
-    number.position.set(doorX-1.03,base+2.17,front+0.066);
   }
 
   // West-side window and shutters are clearly visible in the driveway views.
@@ -766,11 +744,11 @@ export function buildHouse(THREE, site, mats) {
       reference:'IMG_9959(1).jpeg',location:'North eave near the east/master wing northwest corner',
       separateCourtyardGlobe:true,positionStatus:'Photo relationship, exact wall position inferred'};
   }
-  // The new photograph resolves the utility-wing meter and weathered service
-  // enclosure. The room assignment is confirmed; this narrow mounting area
-  // between door and window remains a practical interpretation of the photo.
+  // Jared places this assembly on the brick pier east of the utility window,
+  // which is the left side when looking at this north wall from the backyard.
   if(west){
-    const sx=-6.45,wallZ=west.z0;
+    const windowEast=(h.westWing.x0+h.westWing.x1)/2+.60;
+    const sx=(windowEast+west.x1)/2,wallZ=west.z0;
     const service=new THREE.Group();service.name='photographed rear electrical service';
     service.position.set(sx,0,wallZ);service.rotation.y=Math.PI;service.userData.category='shell';work.add(service);
     const serviceMetal=new THREE.MeshStandardMaterial({color:0x969a91,roughness:.78,metalness:.38});
@@ -814,7 +792,7 @@ export function buildHouse(THREE, site, mats) {
     rearPhotoDetails.electricalService={id:'rear-utility-electrical-service',wall:'west wing north wall',normal:[0,0,-1],
       x:sx,z:wallZ,cabinetCenterY:1.22,cabinetDimensions:[.30,.62,.14],meterCenterY:1.93,meterDiameter:.218,
       cabinetFaceBounds:{minX:sx-.159,maxX:sx+.159},serviceHeadY:3.32,category:'shell',
-      collisionAdded:false,positionStatus:'Provisional placement between the user-confirmed utility doorway and existing north window; no wiring or product identity is asserted'};
+      collisionAdded:false,positionStatus:'Jared confirms the brick area east of the utility window, to the left when viewed from the backyard. The assembly is centered between the window aperture and the east corner; exact dimensions remain estimates.'};
   }
 
   // Jared identifies the narrow multi-light doorway as the kitchen exit and
@@ -979,16 +957,16 @@ export function buildHouse(THREE, site, mats) {
     categories[batch.category].add(mesh);
   }
   work.traverse(o=>{if(o.isMesh)o.geometry.dispose();});
-  group.userData.frontDoor={x:doorX,z:front,y:porchY};
+  group.userData.frontDoor={...frontEntry.details};
   group.userData.porch={x0:left,x1:right,z0:front,z1:main.z1-0.20,y:porchY};
-  group.userData.referenceNote='Approved footprint and rooms retained. Jared confirmed two north-facing master windows and a white wall at the front-hall sightline. Family photographs guide muted reddish brick, dark reddish-brown roof, cream garage lap siding, pale metal window frames, sash tracks at the rear, smaller six-pane front grids with era-specific flanking shutters, folded gutters, offset downspouts and a paired eave light. IMG_0031/0033 refine the front with plain slim cream-white posts, a pale gable, continuous plain porch header and white paired doors with four dark upper lights. IMG_0045 narrows the west, middle and right/front openings to 1.40, 1.90 and 1.70 m while retaining their centers; the right window has six panes. Exterior shutters are dark blue-green in 1982 and white in 1986. Window dimensions, hidden details, fixture locations and exact colors remain estimates.';
-  group.userData.photoExterior={references:['IMG_9958.jpeg','IMG_9959.jpeg','IMG_9949.jpeg','IMG_9952.jpeg','IMG_9951.jpeg','IMG_9964(1).jpeg','IMG_9949(1).jpeg','IMG_9950.jpeg','IMG_9959(1).jpeg','IMG_0031.jpeg','IMG_0033.jpeg','IMG_0045.jpeg'],brickModule:[.23,.075],garageLapExposure:.25,colors:'Photo-informed muted reddish brick and darker reddish-brown roof; aged print color remains uncertain',footprintChanged:false,openingsChanged:true,openingCorrection:'Two master windows face north; the inferred east-facing opening is closed.',latestRefinement:{openingBoundsChanged:true,windowConstruction:'Six rectangular panes and paired shutters at each front opening; widths are 1.40, 1.90 and 1.70 m with matching interior window dressings. The west/middle shutter envelopes have approximately 0.96 m of clear brick between them. Rear courtyard sash construction is unchanged.',roofFittings:'Open folded gutter channels, rectangular offset downspouts, and a separate two-direction lamp under the north eave.',frontReferences:['IMG_0031.jpeg','IMG_0033.jpeg','IMG_0045.jpeg'],frontFinish:'Exterior shutters are dark blue-green for 1982 and warm white for 1986. Pale frames, plain cream-white porch posts and header, pale main gable, and soft white paired entry leaves with four dark upper lights remain.',preserved:'Calibrated roof and wall footprint, room boundaries, porch-post positions, doors and rear aperture bounds. All three smaller front openings retain their centers and restore brick at both sides.'}};
+  group.userData.referenceNote='Approved footprint and rooms retained. Jared confirmed two north-facing master windows and a white wall at the front-hall sightline. Family photographs guide muted reddish brick, dark reddish-brown roof, cream garage lap siding, pale metal window frames, sash tracks at the rear, smaller six-pane front grids with era-specific flanking shutters, folded gutters, offset downspouts and a paired eave light. IMG_0031/0033 refine the front with plain slim cream-white posts, a pale gable and continuous plain porch header. IMG_0046 resolves paired paneled entry leaves with four upper glass lights, brass pull handles and 5706 centered above on the pale cream casing. Entry leaves are dark charcoal blue in 1981 and warm white in 1987. IMG_0045 narrows the west, middle and right/front openings to 1.40, 1.90 and 1.70 m while retaining their centers; the right window has six panes. Exterior shutters are dark blue-green in 1981 and white in 1987. Window dimensions, hidden details, fixture locations and exact colors remain estimates.';
+  group.userData.photoExterior={references:['IMG_9958.jpeg','IMG_9959.jpeg','IMG_9949.jpeg','IMG_9952.jpeg','IMG_9951.jpeg','IMG_9964(1).jpeg','IMG_9949(1).jpeg','IMG_9950.jpeg','IMG_9959(1).jpeg','IMG_0031.jpeg','IMG_0033.jpeg','IMG_0045.jpeg','IMG_0046.jpeg'],brickModule:[.23,.075],garageLapExposure:.25,colors:'Photo-informed muted reddish brick and darker reddish-brown roof; aged print color remains uncertain',footprintChanged:false,openingsChanged:true,openingCorrection:'Two master windows face north; the inferred east-facing opening is closed.',latestRefinement:{openingBoundsChanged:true,windowConstruction:'Six rectangular panes and paired shutters at each front opening; widths are 1.40, 1.90 and 1.70 m with matching interior window dressings. The west/middle shutter envelopes have approximately 0.96 m of clear brick between them. Rear courtyard sash construction is unchanged.',roofFittings:'Open folded gutter channels, rectangular offset downspouts, and a separate two-direction lamp under the north eave.',frontReferences:['IMG_0031.jpeg','IMG_0033.jpeg','IMG_0045.jpeg','IMG_0046.jpeg'],frontFinish:'Exterior shutters are dark blue-green for 1981 and warm white for 1987. Pale frames, plain cream-white porch posts and header, and the pale main gable remain. The IMG_0046 entry has dark charcoal-blue leaves in 1981 and warm-white leaves in 1987, with four upper lights, eight molded panels, paired brass pulls and 5706 centered on fixed cream casing.',preserved:'Calibrated roof and wall footprint, room boundaries, porch-post positions, doors and rear aperture bounds. All three smaller front openings retain their centers and restore brick at both sides.'}};
   group.userData.photoExterior.references.push('IMG_0032.jpeg');
   group.userData.photoExterior.latestRearRefinement={sourcePhoto:'IMG_0032.jpeg',roomAssignments:'Kitchen glazed door and utility screen door confirmed by Jared',
     openingsChanged:['Kitchen doorway added on west courtyard return','Utility doorway moved to north wall of west wing','Former west driveway-facing utility aperture closed'],
     preserved:'Family picture window, all other window apertures, interior room boundaries, front entrance and facade, roof planes and footprint',
     roofFittings:rearPhotoDetails.roofFittings.map(({id})=>id),electricalService:'Round meter, narrow weathered cabinet, conduits and short drip loop'};
-  group.userData.frontPhotoDetails={sourcePhotos:['IMG_0031.jpeg','IMG_0033.jpeg','IMG_0045.jpeg'],door:{x:doorX,z:front,width:dw,height:dh,leaves:2,upperLights:4,decorativeLowerPanels:false},porchPosts:{centers:postPositions,width:.09,decorativeCapitals:false},header:{height:.13,depth:.13},mainGable:'Plain pale painted interpretation; the photos do not resolve a board joint pattern',roofGeometryChanged:false,footprintChanged:false,frontWallApertureChanged:true,windowConstructionChanged:true,collidersChanged:true,windows:frontWindows.map(({id,x,width,height,columns,rows,shutterWidth})=>({id,x,width,height,columns,rows,panes:columns*rows,whiteShutters:true,shutterWidth})),rightWindowWidthBasis:'1.70 m estimate from IMG_0045, with six panes explicitly confirmed by Jared; room footprint unchanged',shutterPaintByYear:{1982:'dark blue-green',1986:'warm white'},frontWidthEstimates:[1.40,1.90,1.70],eraAssignment:[1982,1986],uncertainty:'Photo colors are affected by age and exposure. Exact paint/roof product, porch connection details and hidden door construction remain estimates.'};
+  group.userData.frontPhotoDetails={sourcePhotos:['IMG_0031.jpeg','IMG_0033.jpeg','IMG_0045.jpeg','IMG_0046.jpeg'],door:{...frontEntry.details},number:frontEntry.details.houseNumber,porchPosts:{centers:postPositions,width:.09,decorativeCapitals:false},header:{height:.13,depth:.13},mainGable:'Plain pale painted interpretation; the photos do not resolve a board joint pattern',roofGeometryChanged:false,footprintChanged:false,frontWallApertureChanged:true,windowConstructionChanged:true,collidersChanged:true,windows:frontWindows.map(({id,x,width,height,columns,rows,shutterWidth})=>({id,x,width,height,columns,rows,panes:columns*rows,whiteShutters:true,shutterWidth})),rightWindowWidthBasis:'1.70 m estimate from IMG_0045, with six panes explicitly confirmed by Jared; room footprint unchanged',shutterPaintByYear:{1981:'dark blue-green',1987:'warm white'},frontWidthEstimates:[1.40,1.90,1.70],eraAssignment:[1981,1987],uncertainty:'Photo colors are affected by age and exposure. Exact paint/roof product, porch connection details and hidden door construction remain estimates.'};
   group.userData.windowDetails=windowDetails;
   group.userData.roofPhotoDetails=roofPhotoDetails;
   group.userData.rearPhotoDetails=rearPhotoDetails;
@@ -1020,19 +998,27 @@ export function buildHouse(THREE, site, mats) {
     group.userData.doorsOpen=!!open;
   }
   setDoorsOpen(false);
-  let currentEra=1986;
+  let currentEra=1987;
   function setEra(year){
-    if(year!==1982&&year!==1986)throw new RangeError('House era must be 1982 or 1986.');
+    if(year!==1981&&year!==1987)throw new RangeError('House era must be 1981 or 1987.');
     currentEra=year;
-    frontShutterPaint.color.setHex(year===1982?0x293e40:0xf1eee5);
-    frontShutterRecess.color.setHex(year===1982?0x1d2d2f:0xdad5c8);
+    garage?.setEra(year);
+    entryPaint.color.setHex(year===1981?0x414654:0xf1eee5);
+    entryPanelPaint.color.setHex(year===1981?0x373d49:0xe3ded3);
+    group.userData.frontDoorYear=year;
+    group.userData.frontDoorColor=year===1981?'dark charcoal blue':'warm white';
+    for(const detail of [group.userData.frontDoor,group.userData.frontPhotoDetails.door]){
+      detail.year=year;detail.paint=group.userData.frontDoorColor;
+    }
+    frontShutterPaint.color.setHex(year===1981?0x293e40:0xf1eee5);
+    frontShutterRecess.color.setHex(year===1981?0x1d2d2f:0xdad5c8);
     group.userData.shutterYear=year;
-    group.userData.shutterColor=year===1982?'dark blue-green':'warm white';
+    group.userData.shutterColor=year===1981?'dark blue-green':'warm white';
     for(const window of group.userData.frontPhotoDetails.windows){
-      window.whiteShutters=year===1986;window.shutterColor=group.userData.shutterColor;
+      window.whiteShutters=year===1987;window.shutterColor=group.userData.shutterColor;
     }
     return year;
   }
-  setEra(1986);
+  setEra(1987);
   return {group,colliders,roofGroup:categories.roof,ceilingGroup:categories.ceiling,garage,setDoorsOpen,setEra,getEra:()=>currentEra};
 }

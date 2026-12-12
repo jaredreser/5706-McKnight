@@ -7,8 +7,8 @@ export function addMothersBicycle(THREE,kit,site,localCollider){
   const id='photo-mothers-bicycle',floor=(site.yardHeight??.15)+.018;
   const p=kit.item({id,name:'Mom’s green bicycle with yellow child carrier',roomId:'driveway',
     x:-11.39,z:-19.80,width:.50,depth:1.84,height:1.25,bottom:floor,yaw:0,
-    eras:[1982],category:'photo-prop',symbol:'bicycle',collide:false,spatialScope:'lot',
-    photoReference:'IMG_9950.jpeg',eraBasis:'The photographed baby-equipped adult bicycle belongs to the 1982 view requested by Jared.',
+    eras:[1981],category:'photo-prop',symbol:'bicycle',collide:false,spatialScope:'lot',
+    photoReference:'IMG_9950.jpeg',eraBasis:'The photographed baby-equipped adult bicycle belongs to the 1981 view requested by Jared.',
     support:'West edge of the paved garage approach',supportY:floor,
     wheelDiameter:.69,wheelbase:1.11,frameStyle:'adult diamond road frame',handlebarStyle:'drop',
     carrier:{color:'yellow',position:'rear rack',construction:'molded high back with curved sides and deep leg guards',empty:true},
@@ -216,5 +216,5 @@ export function addMothersBicycle(THREE,kit,site,localCollider){
     placementOrigin:{x:p.position.x,y:p.position.y,z:p.position.z},
     footprint:[[bounds.min.x,bounds.min.z],[bounds.max.x,bounds.min.z],[bounds.max.x,bounds.max.z],[bounds.min.x,bounds.max.z]],
     geometryBounds:{min:bounds.min.toArray(),max:bounds.max.toArray()}},
-    notes:'Mom’s adult green road bicycle is visible only in 1982. Its yellow rear child carrier has a high curved back, real openings, rounded sides, deep leg/spoke guards, foot wells and black restraints, supported by a silver rack. The parked position along the west garage apron is inferred.'};
+    notes:'Mom’s adult green road bicycle is visible only in 1981. Its yellow rear child carrier has a high curved back, real openings, rounded sides, deep leg/spoke guards, foot wells and black restraints, supported by a silver rack. The parked position along the west garage apron is inferred.'};
 }

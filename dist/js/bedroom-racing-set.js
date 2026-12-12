@@ -42,7 +42,7 @@ export function buildBedroomRacingSet(THREE,site,plan,anchors){
   const cordMat=kit.material('slot set dark flexible controller cord',0x454236,{roughness:.85,wood:false});
   const red=kit.material('slot set muted red details',0x9e433a,{roughness:.58,wood:false});
   const trackId='child-slot-car-racing-set',center={x:table.x,z:table.z-.145};
-  const track=kit.item({id:trackId,name:'Two-lane toy racing circuit',roomId:'child',x:center.x,z:center.z,width:.94,depth:.43,height:.086,bottom:table.topY,eras:[1986],collide:false,category:'detail',symbol:'toy',supportId:'child-table',
+  const track=kit.item({id:trackId,name:'Two-lane toy racing circuit',roomId:'child',x:center.x,z:center.z,width:.94,depth:.43,height:.086,bottom:table.topY,eras:[1987],collide:false,category:'detail',symbol:'toy',supportId:'child-table',
     notes:'Two loops, small white cars, white barriers and crossing supports follow IMG_9962. The compact bridge circuit is an interpretation fitted to the established low table.'});
   function pipe(parent,name,points,r,mat,closed=false){
     const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)),closed,'centripetal');
@@ -92,20 +92,20 @@ export function buildBedroomRacingSet(THREE,site,plan,anchors){
     const t=2.7,p=racingLanePoint(t),dx=.405*Math.cos(t),dz=.304*Math.cos(2*t),len=Math.hypot(dx,dz),off=(i-3.5)*.009;
     const mark=kit.box(track,'Chequered toy start line',.008,.0005,.006,p[0]-dz/len*off,p[1]+.001,p[2]+dx/len*off,i%2?ivory:groove);mark.rotation.y=Math.atan2(dx,dz);
   }
-  const controller=kit.item({id:'child-racing-controller',name:'Yellow wired toy-car controller',roomId:'child',x:table.x-.405,z:table.z+.245,width:.078,depth:.101,height:.031,bottom:table.topY,eras:[1986],collide:false,category:'detail',symbol:'toy',supportId:'child-table',
+  const controller=kit.item({id:'child-racing-controller',name:'Yellow wired toy-car controller',roomId:'child',x:table.x-.405,z:table.z+.245,width:.078,depth:.101,height:.031,bottom:table.topY,eras:[1987],collide:false,category:'detail',symbol:'toy',supportId:'child-table',
     notes:'Yellow wired controller visible near the front edge in the bedroom photo. Shape and control mechanism are interpreted.'});
   kit.box(controller,'Yellow palm-sized controller body',.063,.022,.077,0,.012,0,yellow);
   const rounded=kit.cylinder(controller,'Rounded yellow control end',.0315,.0315,.022,0,.012,-.0385,yellow,16);rounded.scale.z=.55;
   for(const x of [-.024,-.012,0,.012,.024])kit.box(controller,'Controller molded grip ridge',.005,.004,.041,x,.025,.013,yellow);
   kit.box(controller,'Raised dark thumb switch',.021,.006,.019,0,.027,-.027,red);
   // Cord is a separate noncolliding detail because it spans controller and track.
-  const cord=kit.item({id:'child-racing-controller-cord',name:'Toy controller lead',roomId:'child',x:table.x-.407,z:table.z+.083,width:.09,depth:.25,height:.01,bottom:table.topY,eras:[1986],collide:false,category:'detail',symbol:'wire',supportId:'child-table'});
+  const cord=kit.item({id:'child-racing-controller-cord',name:'Toy controller lead',roomId:'child',x:table.x-.407,z:table.z+.083,width:.09,depth:.25,height:.01,bottom:table.topY,eras:[1987],collide:false,category:'detail',symbol:'wire',supportId:'child-table'});
   pipe(cord,'Loose dark lead across play table',[[.002,.006,.114],[.026,.003,.071],[-.025,.003,.031],[-.030,.003,-.040],[.010,.003,-.086],[.023,.006,-.116]],.0017,cordMat);
   const model=kit.finish();
 
   function makeCar(stripeColor,index){
     const carKit=createFurnishingKit(THREE,{floorY:0},`White slot car ${index+1}`);
-    const car=carKit.item({id:trackId,roomId:'child',x:0,z:0,width:.034,depth:.062,height:.028,eras:[1986],collide:false});
+    const car=carKit.item({id:trackId,roomId:'child',x:0,z:0,width:.034,depth:.062,height:.028,eras:[1987],collide:false});
     const body=carKit.material('slot car warm ivory plastic',0xe8e6d9,{roughness:.46,wood:false});
     const tire=carKit.material('slot car black tires and base',0x262827,{roughness:.83,wood:false});
     const glass=carKit.material('slot car blue-gray window band',0x465c62,{roughness:.33,wood:false});
@@ -121,12 +121,12 @@ export function buildBedroomRacingSet(THREE,site,plan,anchors){
     }
     for(const x of [-.008,.008])carKit.box(car,'Small white racing headlight',.006,.003,.001,x,.014,.030,ivory);
     const built=carKit.finish();built.group.name=`Moving white toy car ${index+1}`;
-    built.group.traverse(object=>{if(object.isMesh){object.userData.eras=[1986];object.userData.furnishingIds=[trackId];}});
+    built.group.traverse(object=>{if(object.isMesh){object.userData.eras=[1987];object.userData.furnishingIds=[trackId];}});
     return built.group;
   }
   const cars=[{lane:-1,speed:.23,distance:.28,mesh:makeCar(0x9d493d,0)},{lane:1,speed:.215,distance:1.30,mesh:makeCar(0x516e8b,1)}];
   for(const car of cars){car.path=laneLookup(car.lane);model.group.add(car.mesh);}
-  let year=1986,shown=true,running=false;
+  let year=1987,shown=true,running=false;
   const forward=new THREE.Vector3(),right=new THREE.Vector3(),up=new THREE.Vector3(),basis=new THREE.Matrix4();
   function placeCars(){
     for(const car of cars){
@@ -136,7 +136,7 @@ export function buildBedroomRacingSet(THREE,site,plan,anchors){
       basis.makeBasis(right,up,forward);car.mesh.quaternion.setFromRotationMatrix(basis);
     }
   }
-  function isAvailable(){return shown&&year===1986;}
+  function isAvailable(){return shown&&year===1987;}
   function applyVisibility(){for(const car of cars)car.mesh.visible=isAvailable();}
   function getState(){return {running,available:isAvailable(),year,carPositions:cars.map(car=>car.mesh.position.toArray()),lapCounts:cars.map(car=>Math.floor(car.distance/car.path.total))};}
   function update(dt){
@@ -147,6 +147,6 @@ export function buildBedroomRacingSet(THREE,site,plan,anchors){
   const interactive={id:'child-racing-control',name:'Bedroom racing set',roomId:'child',x:controller.position.x,z:controller.position.z,y:plan.floorY+table.topY+.025,range:1.35,furnishingIds:['child-table',trackId,'child-racing-controller','child-racing-controller-cord'],
     isAvailable,getState,getPrompt:()=>running?'Stop toy cars':'Start toy cars',activate(){if(!isAvailable())return null;running=!running;return running?'The toy cars are racing.':'The toy cars have stopped.';}};
   placeCars();applyVisibility();
-  return {...model,interactives:[interactive],update,getState,setEra(next){model.setEra(next);year=next;if(year!==1986)running=false;applyVisibility();return year;},setVisible(on){shown=Boolean(on);model.setVisible(shown);if(!shown)running=false;applyVisibility();},
-    notes:['Racing set follows the loops, pale cars, barriers and yellow controller in IMG_9962. Circuit routing and dimensions are interpreted; the bridge gives the crossing real clearance. Space or the existing Interact button starts/stops the cars in 1986.']};
+  return {...model,interactives:[interactive],update,getState,setEra(next){model.setEra(next);year=next;if(year!==1987)running=false;applyVisibility();return year;},setVisible(on){shown=Boolean(on);model.setVisible(shown);if(!shown)running=false;applyVisibility();},
+    notes:['Racing set follows the loops, pale cars, barriers and yellow controller in IMG_9962. Circuit routing and dimensions are interpreted; the bridge gives the crossing real clearance. Space or the existing Interact button starts/stops the cars in 1987.']};
 }

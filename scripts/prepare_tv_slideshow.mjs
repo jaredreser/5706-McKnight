@@ -30,7 +30,7 @@ const maxEdge=960,quality=86;
 // Jared authorized manual border cropping. Only these explicitly listed
 // prints are rectified. Append mode preserves every previously recorded asset.
 // Points are observed source-pixel print corners, inset a few pixels to exclude
-// the surrounding desk/speaker. The 3:2 print aspect is a visual estimate.
+// the surrounding desk/speaker. Print aspect ratios are visual estimates.
 const photoCrops=new Map([
   ['IMG_0040.jpeg',[[13,137],[1458,155],[1318,984],[140,999]]],
   ['IMG_0041.jpeg',[[40,187],[1511,134],[1433,1032],[150,1098]]],
@@ -38,6 +38,38 @@ const photoCrops=new Map([
   ['IMG_0043.jpeg',[[2,177],[1486,160],[1431,1079],[75,1149]]],
   ['IMG_0044.jpeg',[[2,139],[1432,146],[1339,1016],[93,1036]]],
   ['IMG_0045.jpeg',[[2,264],[1468,252],[1348,950],[59,964]]],
+  ['IMG_0046.jpeg',[[100,385],[877,376],[839,1332],[196,1360]]],
+  ['IMG_0055.jpeg',[[2,46],[1533,3],[1533,1036],[155,1083]]],
+  ['IMG_0051.jpeg',[[2,138],[1409,104],[1332,973],[94,1071]]],
+  ['IMG_0056.jpeg',[[255,59],[833,54],[805,1135],[334,1150]]],
+  ['IMG_0053.jpeg',[[34,152],[1484,128],[1394,996],[131,1070]]],
+  ['IMG_0048(1).jpeg',[[2,124],[1075,108],[902,1345],[160,1366]]],
+  ['IMG_0049.jpeg',[[2,128],[1477,134],[1395,1014],[104,1091]]],
+]);
+// Keep every earlier print preparation byte-for-byte reproducible. Source-specific
+// dimensions and scope distinguish portrait prints and already-clipped edges.
+const photoCropFormats=new Map([
+  ['IMG_0046.jpeg',{sourceWidth:1152,sourceHeight:1536,width:640,height:960,
+    outputAspectRatio:[2,3],aspectBasis:'Visual estimate of the portrait print, not a measured original size.',
+    scope:'Surrounding modern display, speaker and desktop removed at the print boundaries. Original photographed adult, baby, blue front doors and 5706 address retained. No invented pixels, recoloring or retouching.'}],
+  ['IMG_0055.jpeg',{sourceWidth:1536,sourceHeight:1152,width:960,height:640,
+    outputAspectRatio:[3,2],aspectBasis:'Visual estimate of the landscape print, not a measured original size.',
+    scope:'Surrounding modern speaker, desktop and dark margin removed at the visible print boundaries. Jared, the 1987 bedroom painting, headboard shelves, lamp and keepsakes retain their photographed appearance. Some print edges were already outside the uploaded frame and are not reconstructed. No invented pixels, recoloring or retouching.'}],
+  ['IMG_0051.jpeg',{sourceWidth:1536,sourceHeight:1152,width:960,height:640,
+    outputAspectRatio:[3,2],aspectBasis:'Visual estimate of the landscape print, not a measured original size.',
+    scope:'Surrounding modern display, speaker and desktop removed at the visible print boundaries. The photographed child, wooden rocking horse and room retain their appearance. The print already reaches beyond the uploaded left edge; missing content is not reconstructed. No invented pixels, recoloring or retouching.'}],
+  ['IMG_0056.jpeg',{sourceWidth:1536,sourceHeight:1152,width:480,height:960,
+    outputAspectRatio:[1,2],aspectBasis:'Visual estimate of the unusually narrow portrait print, not a measured original size.',
+    scope:'Surrounding modern display, speaker and desktop removed at the visible print boundaries. Both photographed people, the red plastic bat, yard and fence retain their appearance. The narrow print shape is retained; its lower-left edge already meets the uploaded frame. No invented pixels, recoloring or retouching.'}],
+  ['IMG_0053.jpeg',{sourceWidth:1536,sourceHeight:1152,width:960,height:640,
+    outputAspectRatio:[3,2],aspectBasis:'Visual estimate of the landscape print, not a measured original size.',
+    scope:'Surrounding modern display, speaker and desktop removed at the visible print boundaries. The glass patio table, blue umbrella, padded chairs, flowers and house background retain their photographed appearance. No invented pixels, recoloring or retouching.'}],
+  ['IMG_0048(1).jpeg',{sourceWidth:1152,sourceHeight:1536,width:640,height:960,
+    outputAspectRatio:[2,3],aspectBasis:'Visual estimate of the portrait print, not a measured original size.',
+    scope:'Surrounding modern display, speaker and desktop removed at the visible print boundaries. The photographed child, stacking rings, striped chair and surrounding room retain their appearance. The print already reaches beyond the uploaded left edge; missing content is not reconstructed. No invented pixels, recoloring or retouching.'}],
+  ['IMG_0049.jpeg',{sourceWidth:1536,sourceHeight:1152,width:960,height:640,
+    outputAspectRatio:[3,2],aspectBasis:'Visual estimate of the landscape print, not a measured original size.',
+    scope:'Surrounding modern display, speaker and desktop removed at the visible print boundaries. Both photographed people, wooden crib, mobile, striped chair and room retain their appearance. The print already reaches beyond the uploaded left edge; missing content is not reconstructed. No invented pixels, recoloring or retouching.'}],
 ]);
 const rectifyPhotoPython=String.raw`
 import io,json,sys
@@ -68,19 +100,22 @@ async function prepareImage(sourceBytes,sourceFilename){
   const source=await canvas.loadImage(sourceBytes),quadrilateral=photoCrops.get(sourceFilename);
   let image=source,treatment=null;
   if(quadrilateral){
-    assert.equal(source.width,1536);assert.equal(source.height,1152);
+    const format=photoCropFormats.get(sourceFilename)??{sourceWidth:1536,sourceHeight:1152,width:960,height:640,
+      outputAspectRatio:[3,2],aspectBasis:'Visual estimate of the landscape print, not a measured original size.',
+      scope:'Surrounding display margins removed; original photographed people and room content retained. No invented pixels, recoloring or retouching.'};
+    assert.equal(source.width,format.sourceWidth);assert.equal(source.height,format.sourceHeight);
     for(const [x,y] of quadrilateral)assert(x>=0&&x<source.width&&y>=0&&y<source.height);
-    const spec={quadrilateral,width:960,height:640};
+    const spec={quadrilateral,width:format.width,height:format.height};
     const python=process.env.CODEX_PRIMARY_RUNTIME_PYTHON||'python3';
     const converted=spawnSync(python,['-c',rectifyPhotoPython,JSON.stringify(spec)],{input:sourceBytes,maxBuffer:16*1024*1024});
     assert.equal(converted.status,0,'Photo rectification failed: '+(converted.stderr?.toString()||converted.error||sourceFilename));
     image=await canvas.loadImage(converted.stdout);
     treatment={method:'manual-photo-quadrilateral',quadrilateral,
       pointOrder:'top-left, top-right, bottom-right, bottom-left; source pixels',
-      outputAspectRatio:[3,2],aspectBasis:'Visual estimate of the landscape print, not a measured original size.',
-      rectifiedWidth:960,rectifiedHeight:640,
+      outputAspectRatio:format.outputAspectRatio,aspectBasis:format.aspectBasis,
+      rectifiedWidth:format.width,rectifiedHeight:format.height,
       interpolation:'Pillow bicubic projective transform, followed by the existing Canvas WebP encoder.',
-      scope:'Surrounding display margins removed; original photographed people and room content retained. No invented pixels, recoloring or retouching.',
+      scope:format.scope,
       sourceOriginalModified:false};
   }
   const scale=Math.min(1,maxEdge/Math.max(image.width,image.height));
@@ -144,10 +179,18 @@ const sourcePlan=[
   ['baby-changing-table-mobile','IMG_0043.jpeg','baby-memories','Baby on the changing table below the hanging mobile'],
   ['baby-super-coupe-walker','IMG_0044.jpeg','baby-memories','Baby in the white Super Coupe walker'],
   ['front-house-curb-garage','IMG_0045.jpeg','exterior-aerial','1982 front of the house, 5706 curb number and garage door windows'],
+  ['family-front-door','IMG_0046.jpeg','exterior-aerial','Early family photograph at the 5706 front door'],
+  ['bedroom-headboard-1987','IMG_0055.jpeg','bedroom-bath','1987 bedroom, painting and headboard keepsakes'],
+  ['wooden-rocking-horse','IMG_0051.jpeg','baby-memories','Wooden rocking horse (1981 scene reference)'],
+  ['red-plastic-bat','IMG_0056.jpeg','backyard','Family with the red plastic bat (1987 scene reference)'],
+  ['radio-flyer-wagon','IMG_0062.jpeg','backyard','Red Radio Flyer wagon (1987 scene reference)'],
+  ['patio-table-umbrella','IMG_0053.jpeg','backyard','Patio table, umbrella and padded chairs (1987 scene reference)'],
+  ['stacking-rings','IMG_0048(1).jpeg','baby-memories','Colorful stacking rings beside the striped chair (1981 scene reference)'],
+  ['family-crib-1981','IMG_0049.jpeg','baby-memories','Family beside the wooden crib in 1981'],
 ];
 
-const duplicateAliases=new Map([['IMG_9949(1).jpeg','IMG_9949.jpeg'],['IMG_9959(1).jpeg','IMG_9959.jpeg']]);
-assert.equal(sourcePlan.length,49,'Expected all 49 unique supplied photographs.');
+const duplicateAliases=new Map([['IMG_9949(1).jpeg','IMG_9949.jpeg'],['IMG_9959(1).jpeg','IMG_9959.jpeg'],['IMG_0053(1).jpeg','IMG_0053.jpeg']]);
+assert.equal(sourcePlan.length,57,'Expected all 57 unique supplied photographs.');
 assert.equal(new Set(sourcePlan.map(item=>item[0])).size,sourcePlan.length,'Slide IDs must be unique.');
 assert.equal(new Set(sourcePlan.map(item=>item[1])).size,sourcePlan.length,'Source filenames must appear once.');
 const found=(await fs.readdir(sourceDirectory)).filter(name=>/\.(?:jpe?g|png|webp)$/i.test(name)).sort();
@@ -220,7 +263,7 @@ const manifest={version:1,slideCount:slides.length,secondsPerSlide:5,loopDuratio
   settings:{format:'image/webp',maxEdge,quality,resize:'Complete source frame fitted to the maximum edge unless sourceTreatment records an authorized print-boundary crop and perspective correction.',
     colorTreatment:'Original image colors retained through normal image decoding and WebP encoding; no color enhancements or creative edits.',
     cropping:true,perspectiveCorrection:true,albumFramesPreserved:false,sourceOriginalsModified:false,
-    croppedSources:[...photoCrops.keys()],retainedFrames:'The first 48 slides retain their existing frames, encoded bytes and per-slide records. The first 43 preserve full source frames; IMG_0040.jpeg through IMG_0044.jpeg retain their earlier print crops. Only the new IMG_0045.jpeg front-house print is prepared in this extension.'},
+    croppedSources:[...photoCrops.keys()],retainedFrames:'The first 56 slides retain their existing frames, encoded bytes and per-slide records. The first 43 and the already close-cropped IMG_0062.jpeg wagon preserve their complete supplied frames; the twelve existing print crops remain unchanged. Only the new IMG_0049.jpeg family/crib print is rectified in this extension. The byte-identical IMG_0053(1).jpeg patio reupload is recorded as a duplicate alias without another slide.'},
   display:'Existing in-scene television only; slideshow timing and framing are handled by the television runtime.',
   duplicates,uniqueSourceHashes:sourceHashes.size,sourceTotalBytes:slides.reduce((sum,slide)=>sum+slide.sourceBytes,0),
   outputTotalBytes:slides.reduce((sum,slide)=>sum+slide.bytes,0),slides};

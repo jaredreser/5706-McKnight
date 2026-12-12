@@ -44,7 +44,7 @@ export function buildCurbAddress(THREE,{x,streetZ,yardY,roadY=0}){
   }
   const mesh=new THREE.Mesh(geometry,paint);mesh.name='5706 painted on rolled curb';mesh.receiveShadow=true;group.add(mesh);
   group.userData.curbAddress={sourcePhoto:'IMG_0045.jpeg',number:'5706',x,streetZ,width,
-    profile,paintOffsetMetres:.0015,faces:'south toward the street',eraAssignment:[1982,1986],
+    profile,paintOffsetMetres:.0015,faces:'south toward the street',eraAssignment:[1981,1987],
     walkingCollision:false,note:'Black stenciled digits on a white painted rectangle just east of the driveway. Patch size, exact lettering and position are estimates from the photograph.'};
   return group;
 }

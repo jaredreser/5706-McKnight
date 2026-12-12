@@ -1,6 +1,10 @@
 # Exterior refinement from family photographs
 
-## Current v27 refinement from IMG_0045
+## Current v30 front entrance and year labels
+
+`IMG_0046.jpeg` resolves two paneled front doors with four upper lights, brass pull handles and **5706 centered above both leaves** on pale cream casing. The doors are dark charcoal blue in **1981** and warm white in **1987**. The dated views are now 1981/1987; earlier version descriptions below preserve their old period labels and are historical implementation notes. [Current entrance geometry and photographic evidence](FRONT_ENTRY_PHOTO.md) records the new details. The existing front opening, corrected window widths, porch, curb number and v29 room proportions remain.
+
+## Earlier v27 refinement from IMG_0045
 
 The original street photograph shows a narrow west opening, a broader middle opening and a moderate right bedroom opening. It also shows brick separating adjacent shutter pairs, the painted curb number and a partly visible pale garage door. The previous western shutter envelopes overlapped by approximately 7 mm. The corrected front aperture widths are **1.40 / 1.90 / 1.70 m** west to east, with the existing centers, sill height and 1.48 m window height retained. These dimensions are photo-informed estimates. The right grid remains exactly two columns by three rows. The front living/dining curtains now read the same configuration as the wall openings; the child's interior dressing already does so.
 

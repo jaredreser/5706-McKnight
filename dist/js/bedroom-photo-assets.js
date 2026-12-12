@@ -1,5 +1,5 @@
-// Only the isolated wall artwork is shipped. The family portraits remain
-// reference material, outside the public site's source and asset bundle.
+// Isolated wall artwork and printed covers are loaded once for the room.
+// Complete family photographs have a separate television-only slideshow.
 export const airplaneArtwork={
   url:new URL('../assets/bedroom/airplane-needlepoint.webp',import.meta.url),
   width:256,
@@ -8,19 +8,37 @@ export const airplaneArtwork={
   description:'Four unobstructed upper airplanes extracted from the supplied family photograph',
 };
 
+export const bedroomFolkPainting={
+  url:new URL('../assets/bedroom/folk-painting-1987.webp',import.meta.url),
+  filename:'folk-painting-1987.webp',
+  width:1616,
+  height:973,
+  reference:'IMG_0055.jpeg',
+  textureKey:'folkPaintingTexture',
+  name:'1987 bedroom village painting reconstructed from the family photograph',
+  placeholder:'#302824',
+  evidence:{
+    sources:['IMG_0055.jpeg','IMG_9955.jpeg','IMG_9956.jpeg'],
+    confirmedYear:1987,
+    treatment:'Reference-guided image reconstruction of the specific photographed artwork, with a straight-on view and no room, child, glare or added frame.',
+    observed:['navy sky strip','uneven pale clouds','orange sun','dark brown ground','pale green, teal and mustard trees','cream figures with red and patterned clothing','left and right village buildings','large green leaves and yellow motifs','gray and brown animals'],
+    uncertain:'The small lower area hidden by the child, the cropped top edge and the flash-obscured patch are reconstructed. This is a close visual recreation, not an exact recovery of hidden original pixels. The artwork\'s 1981 presence follows the existing shared-era interpretation; this photograph confirms 1987 only.',
+  },
+};
+
 export const comicArtwork={
   timeMachine:{url:new URL('../assets/comics/the-time-machine.webp',import.meta.url),width:384,height:562,title:'The Time Machine',textureKey:'timeMachineTexture'},
   offOnAComet:{url:new URL('../assets/comics/off-on-a-comet.webp',import.meta.url),width:384,height:564,title:'Off on a Comet',textureKey:'offOnACometTexture'},
 };
 
-export function createBedroomPhotoAssets(THREE){
-  const assets={airplaneTexture:null,airplaneAspect:airplaneArtwork.width/airplaneArtwork.height,timeMachineTexture:null,offOnACometTexture:null,ready:Promise.resolve(false)};
+export function createBedroomPhotoAssets(THREE, additionalArtwork = []){
+  const assets={airplaneTexture:null,airplaneAspect:airplaneArtwork.width/airplaneArtwork.height,folkPaintingTexture:null,folkPaintingAspect:bedroomFolkPainting.width/bedroomFolkPainting.height,timeMachineTexture:null,offOnACometTexture:null,ready:Promise.resolve(false)};
   if(typeof document==='undefined'||typeof Image==='undefined')return assets;
   const pending=[];
   function loadTexture(info,key,name){
     const canvas=document.createElement('canvas');canvas.width=info.width;canvas.height=info.height;
     const ctx=canvas.getContext('2d');if(!ctx)return;
-    ctx.fillStyle='#d9cbb0';ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle=info.placeholder||'#d9cbb0';ctx.fillRect(0,0,canvas.width,canvas.height);
     const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
     texture.name=name;texture.userData={reference:info.reference||info.url.pathname};
     assets[key]=texture;
@@ -36,7 +54,9 @@ export function createBedroomPhotoAssets(THREE){
     }));
   }
   loadTexture(airplaneArtwork,'airplaneTexture','Photographed airplane needlepoint');
+  loadTexture(bedroomFolkPainting,bedroomFolkPainting.textureKey,bedroomFolkPainting.name);
   for(const info of Object.values(comicArtwork))loadTexture(info,info.textureKey,`Printed cover: ${info.title}`);
+  for (const art of additionalArtwork) loadTexture(art, art.textureKey, art.name);
   assets.ready=Promise.all(pending).then(results=>results.every(Boolean));
   return assets;
 }

@@ -132,6 +132,11 @@ for data in source['meshes']:
     faces=[indices[i:i+3] for i in range(0,len(indices),3)]
     mesh=bpy.data.meshes.new(data['name']); mesh.from_pydata(vertices,[],faces);mesh.update()
     obj=bpy.data.objects.new(data['name'],mesh);bpy.context.collection.objects.link(obj)
+    if data['name']=='blue-sky-dome':
+        # The browser's unlit background does not block the sun or illuminate
+        # nearby meshes. Preserve that behavior with the actual colored dome.
+        obj.visible_shadow=False;obj.visible_diffuse=False;obj.visible_glossy=False
+        obj.visible_transmission=False;obj.visible_volume_scatter=False
     obj.data.materials.append(materials[data['material']])
     mesh.uv_layers.new(name='UVMap')
     mesh.color_attributes.new(name='Color',type='FLOAT_COLOR',domain='CORNER')
@@ -203,12 +208,30 @@ fill=bpy.data.objects.new('Soft sky fill',fill_data);bpy.context.collection.obje
 camera_data=bpy.data.cameras.new('Preview camera');camera=bpy.data.objects.new('Preview camera',camera_data);bpy.context.collection.objects.link(camera);scene.camera=camera
 camera_data.clip_start=0.05;camera_data.clip_end=500;camera_data.lens=40;camera_data.sensor_width=36
 detail_fill=None
-if source.get('sceneMode') in ('room-photo-review','wardrobe-details','closet-toy-display-details','tv-room-photo-review','property-details'):
+if source.get('sceneMode') in ('room-photo-review','wardrobe-details','closet-toy-display-details','tv-room-photo-review','property-details','front-entry-details'):
     # Soft photographic fill exposes the small interior details. This belongs
     # only to the offline review setup, not to the interactive scene geometry.
     detail_data=bpy.data.lights.new('Interior review soft fill','AREA');detail_data.energy=125;detail_data.shape='DISK';detail_data.size=2.4;detail_data.color=(1.0,.97,.91)
     detail_fill=bpy.data.objects.new('Interior review soft fill',detail_data);bpy.context.collection.objects.link(detail_fill)
 views={
+    'family-crib-1981-v33':{'position':(-.95,1.68,-9.43),'target':(-3.27,1.05,-8.35),'lens':31},
+    'dresser-lamp-1981-v33':{'position':(5.60,1.56,-2.93),'target':(5.98,1.44,-4.45),'lens':48},
+    'patio-cushions-1987-v33':{'position':(-1.25,1.20,-13.14),'target':(-.80,.89,-12.35),'lens':37},
+    'blue-patio-1987-v33':{'position':(-3.0,2.20,-17.6),'target':(-.80,1.34,-13.65),'lens':31},
+    'blue-sky-walk-v33':{'position':(1.35,1.62,8.8),'target':(1.35,2.4,-1.0),'lens':28},
+    'blue-patio-1987-v32':{'position':(-3.0,2.20,-17.6),'target':(-.80,1.34,-13.65),'lens':31},
+    'patio-cushion-detail-1987-v32':{'position':(-1.25,1.20,-13.14),'target':(-.80,.89,-12.35),'lens':37},
+    'radio-flyer-1987-v32':{'position':(-.95,1.23,7.1),'target':(-2.62,.65,4.65),'lens':48},
+    'red-bat-white-ball-1987-v32':{'position':(.10,1.12,-18.5),'target':(-.91,.24,-16.80),'lens':43},
+    'rocking-horse-rings-1981-v32':{'position':(-.95,1.64,-9.55),'target':(-2.60,.88,-10.22),'lens':28},
+    'front-entry-1981-v30':{'position':(1.35,1.70,2.05),'target':(1.35,1.58,-1.52),'lens':35},
+    'front-entry-1987-v30':{'position':(1.35,1.70,2.05),'target':(1.35,1.58,-1.52),'lens':35},
+    'family-room-v29':{'position':(-.55,1.965,-10.10),'target':(-2.10,1.12,-8.10),'lens':22},
+    'tv-kitchen-view-v29':{'position':(-1.78,1.965,-9.30),'target':(-4.80,1.49,-9.34),'lens':25},
+    'kitchen-family-overhead-v29':{'position':(-3.70,11.0,-9.20),'target':(-3.70,.50,-9.20),'lens':32},
+    'tv-kitchen-view-v28':{'position':(-1.50,1.965,-9.30),'target':(-4.15,1.49,-9.34),'lens':25},
+    'kitchen-snacks-v28':{'position':(-5.70,1.95,-10.65),'target':(-6.56,1.53,-12.25),'lens':45},
+    'kitchen-cup-v28':{'position':(-4.55,1.53,-11.42),'target':(-5.06,1.04,-12.03),'lens':48},
     'front-1982-v27':{'position':(-3.2,2.10,13.6),'target':(0,1.92,-1.5),'lens':27},
     'front-1986-v27':{'position':(-3.2,2.10,13.6),'target':(0,1.92,-1.5),'lens':27},
     'garage-closed-v27':{'position':(-9.2,1.90,-16.25),'target':(-7.85,1.42,-21.6),'lens':25},
@@ -275,6 +298,8 @@ views={
     'roof-paired-light':{'position':(2.2,2.8,-17.9),'target':(2.415,2.55,-16.1),'lens':58},
     'childhood-room':{'position':(2.90,2.10,-4.52),'target':(5.65,1.31,-2.16),'lens':23},
     'child-headboard':{'position':(6.85,1.95,-4.60),'target':(7.05,1.48,-2.03),'lens':33},
+    'child-headboard-1987-v31':{'position':(7.10,1.98,-4.10),'target':(7.10,1.76,-1.97),'lens':39},
+    'child-painting-1987-v31':{'position':(6.94,2.04,-3.00),'target':(6.94,2.04,-1.82),'lens':45},
     'child-window-details':{'position':(5.8,1.95,-4.45),'target':(3.45,1.55,-2.00),'lens':27},
     'child-wardrobe':{'position':(4.60,1.55,-2.95),'target':(4.60,1.52,-5.30),'lens':36},
     'closet-toy-display':{'position':(4.60,2.64,-2.80),'target':(4.60,2.57,-5.18),'lens':38},
@@ -354,7 +379,7 @@ for name in args.views.split(','):
     webp=out/(name+'.webp')
     subprocess.run([python,'-c','from PIL import Image;import sys;Image.open(sys.argv[1]).save(sys.argv[2],"WEBP",quality=94,method=6)',str(png),str(webp)],check=True)
     item={'view':name,'path':str(webp),'seconds':round(time.time()-start,2),'bytes':webp.stat().st_size,'camera':v,
-          'sceneMode':source.get('sceneMode','exterior'),'year':source.get('year',1986),'garageDoors':source.get('garageDoors'),'propertyColor':source.get('propertyColor'),'neighborhood':source.get('neighborhood'),'includeLabels':source.get('includeLabels',False),'televisionSlideshow':source.get('televisionSlideshow'),'sourceHashes':source['sourceHashes'],'assetHashes':source.get('assetHashes',{})}
+          'sceneMode':source.get('sceneMode','exterior'),'year':source.get('year',1987),'garageDoors':source.get('garageDoors'),'propertyColor':source.get('propertyColor'),'neighborhood':source.get('neighborhood'),'includeLabels':source.get('includeLabels',False),'televisionSlideshow':source.get('televisionSlideshow'),'sourceHashes':source['sourceHashes'],'assetHashes':source.get('assetHashes',{})}
     prior[name]=item;save_provenance()
     results.append(item);print('PREVIEW_READY '+json.dumps(item),flush=True)
 print('PREVIEWS_COMPLETE '+json.dumps(results),flush=True)

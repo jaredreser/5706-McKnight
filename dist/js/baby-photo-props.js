@@ -27,7 +27,7 @@ function labelTexture(THREE){
 export function buildBabyPhotoProps(THREE,site,plan,{layout={}}={}){
   const placements=Object.fromEntries(Object.keys(babyPhotoPropDefaults).map(key=>[key,{...babyPhotoPropDefaults[key],...layout[key]}]));
   for(const [key,p]of Object.entries(placements))if(!p.roomId||!['x','z','yaw','width','depth','height'].every(k=>Number.isFinite(p[k]))||Math.min(p.width,p.depth,p.height)<=0)throw new Error(`Invalid baby photograph prop placement: ${key}`);
-  const kit=createFurnishingKit(THREE,plan,'1982 baby photograph objects'),eras=[1982];
+  const kit=createFurnishingKit(THREE,plan,'1981 baby photograph objects'),eras=[1981];
   const m={
     wicker:kit.material('Photographed carrier warm white woven reeds',0xe9e5d9,{roughness:.83,wood:false}),
     wickerShade:kit.material('Photographed carrier shaded ivory weave',0xd0cdbf,{roughness:.93,wood:false}),
@@ -133,10 +133,10 @@ export function buildBabyPhotoProps(THREE,site,plan,{layout={}}={}){
   result.group.userData.photoDetails={sourcePhotos:['IMG_0042.jpeg','IMG_0044.jpeg'],eras,layout:placements,
     bassinet:{id:'baby-woven-bassinet-1982',empty:true,portableBaseInferred:true,hoodOpenToward:'+Z',bodyRimAboveFloor:.281*placements.bassinet.height/.65},
     walker:{id:'baby-walker-1982',empty:true,parked:true,trayTopAboveFloor:.550*placements.walker.height/.68,seatTopAboveFloor:.326*placements.walker.height/.68,casters:4,approximateVisibleLabel:'SuperCoupe'},
-    note:'Photographed object silhouettes without people. Dimensions and concealed construction are interpretations; both objects appear only in 1982.'};
+    note:'Photographed object silhouettes without people. Dimensions and concealed construction are interpretations; both objects appear only in 1981.'};
   return {...result,placements,notes:[
     'IMG_0042 establishes the white woven hooded carrier, colorful lining, lace and pale yellow cloth. Its hidden lower support is interpreted as a low floor-resting portable base.',
     'IMG_0044 establishes the cream and red walker, open tray, folding supports and pale lower frame. Four small casters and the partially obscured seat construction are conservative estimates.',
-    'Only the 1982 view shows either object. One conservative solid footprint per prop keeps the parked objects and their collisions synchronized; era changes allocate no new geometry.'
+    'Only the 1981 view shows either object. One conservative solid footprint per prop keeps the parked objects and their collisions synchronized; era changes allocate no new geometry.'
   ]};
 }

@@ -1,5 +1,7 @@
 # Further details from the bedroom photographs
 
+**Current painting:** the v31 `IMG_0055.jpeg` refinement supersedes the earlier procedural textile treatment below. The room now loads the dedicated recreation of the specific 1987 artwork, with its photographed composition, corrected aspect and shelf-relative placement. See [painting evidence and implementation](BEDROOM_PAINTING_1987.md). The older notes below describe the earlier pass, including its original era labels.
+
 The photographed rocking-chair arms, wall textile and small upright toy remain part of the bedroom. Jared's latest simplification removes the cream fan-shaped hanging near the blinds. The racing layout, closet outfits and bath toys are integrated separately.
 
 ## Evidence and limits

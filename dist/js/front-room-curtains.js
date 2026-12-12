@@ -142,6 +142,6 @@ export function buildFrontRoomCurtains(THREE,site,plan){
   return {...result,setVisible(on){visible=Boolean(on);result.setVisible(visible);apply();},setCutaway(on){cutaway=Boolean(on);apply();},notes:[
     'IMG_0026 is the large front living/dining room, explicitly identified by Jared. Its brown/taupe looping patterned side panels, cream pleated sheers and dark curtain pole dress the existing street-facing west and middle windows only.',
     'The curtains use an authored small repeating fabric motif, not a photograph of people. Colors, concealed hem details, physical scale and extension of the treatment to both windows remain estimates. The TV-room walls and curtains are unaffected.',
-    'Both 1982 and 1986 retain this shared room treatment. The thin dressing adds no walking collision and is hidden in room-plan/cutaway mode. Existing walls, window apertures, room boundaries and furniture positions are unchanged.',
+    'Both 1981 and 1987 retain this shared room treatment. The thin dressing adds no walking collision and is hidden in room-plan/cutaway mode. Existing walls, window apertures, room boundaries and furniture positions are unchanged.',
   ]};
 }
