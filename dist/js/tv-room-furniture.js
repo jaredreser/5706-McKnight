@@ -2,7 +2,7 @@
  * IMG_9947: dusty blue, fine vertical upholstery channels and a plush panda.
  * IMG_9946: sofa cushions, skirt and printed fish pillow.
  * IMG_9944 / IMG_9960: striped wooden armchairs, rug and little honey-wood table.
- * IMG_0027: cream rug field, brown angular borders and elongated woven motifs.
+ * IMG_0105 / IMG_0027: east-facing views of the geometric rug and chair upholstery.
  * Metre dimensions and incomplete views remain calibrated interpretations.
  */
 import {createFurnishingKit} from './furnishing-kit.js';
@@ -40,10 +40,12 @@ function upholsteryMaps(THREE){
       image.data[i]=image.data[i+1]=image.data[i+2]=n;image.data[i+3]=255;
     }ctx.putImageData(image,0,0);
   },{linear:true});
-  // One repeat is 128 mm, giving four to five quiet stripe groups across a back.
-  const stripes=canvasMap(THREE,'TV-room ivory blue-gray rose striped weave, 128 mm tile',512,512,(ctx,w,h)=>{
-    ctx.fillStyle='#d5cab3';ctx.fillRect(0,0,w,h);
-    for(const [x,width,color] of [[.115,.31,'#86979a'],[.095,.014,'#b4b6a7'],[.432,.017,'#f0e6ce'],[.462,.022,'#a7aaa0'],[.688,.044,'#ad8980'],[.744,.012,'#c4a49a'],[.820,.016,'#a3a79d']]){
+  // IMG_0105: the center of each broad band runs down the back, across
+  // the cushion and down the boxing. Two narrow cream welts flank a pinstripe.
+  const stripes=canvasMap(THREE,'TV-room broad sage taupe and ivory ticking, 125 mm repeat',512,512,(ctx,w,h)=>{
+    ctx.fillStyle='#877f6e';ctx.fillRect(0,0,w,h);
+    for(const [x,width,color] of [[.230,.540,'#b79b7d'],[.258,.484,'#ecdabe'],[.275,.450,'#e8d5b6'],
+      [.432,.136,'#cfad8d'],[.468,.064,'#a16856'],[.513,.014,'#895944'],[.229,.014,'#836c56'],[.755,.014,'#836c56']]){
       ctx.fillStyle=color;ctx.fillRect(x*w,0,width*w,h);
     }
     for(let x=0;x<w;x+=3){ctx.fillStyle=x%2?'rgba(44,49,44,.033)':'rgba(255,252,236,.065)';ctx.fillRect(x,0,1,h);}
@@ -66,10 +68,10 @@ export function buildTVRoomFurniture(THREE,site,plan,assets={}){
     return mat;
   }
   const blue=fabric('TV-room dusty teal blue woven sofa',0x547b84,maps.blue,maps.blueBump);
-  const stripe=fabric('TV-room ivory muted blue-gray and rose stripes',0xc6c1b0,maps.stripes);
+  const stripe=fabric('TV-room broad sage taupe stripes with ivory and thin russet pinstripes',0xc1ae90,maps.stripes);
   const plainBlue=fabric('TV-room plain dusty blue cushion',0x5d7980,maps.plain);
   const bluePiping=kit.material('TV-room blue upholstery welting',0x597b83,{roughness:.92,wood:false});
-  const stripePiping=kit.material('TV-room warm ivory upholstery welting',0xbcb29b,{roughness:.93,wood:false});
+  const stripePiping=kit.material('TV-room dark corded cushion welting',0x805645,{roughness:.93,wood:false});
   const darkFabric=kit.material('TV-room fish-pillow dark textile sides',0x343a37,{roughness:.97,wood:false});
   const fishMat=kit.material('TV-room photographed fish-pillow front',assets.fishPillowTexture?0xffffff:0x383c36,{roughness:.94,wood:false});
   if(assets.fishPillowTexture){fishMat.map=assets.fishPillowTexture;fishMat.color.setHex(0xffffff);fishMat.needsUpdate=true;}
@@ -241,7 +243,7 @@ export function buildTVRoomFurniture(THREE,site,plan,assets={}){
       const u=col/nx,v=row/ny,x=(u-.5)*(.487+.092*v);
       const crest=.059*Math.exp(-(((u-.5)/.26)**2)),y=.438+v*(.662+crest);
       const z=-.249-v*.103+.027*Math.sin(Math.PI*u)*Math.sin(Math.PI*v);
-      positions.push(x,y,z);uv.push(x/.128,y/.128);
+      positions.push(x,y,z);uv.push(x/.125,y/.125);
       if(row<ny&&col<nx){const a=row*(nx+1)+col,b=a+1,c=a+nx+2,d=a+nx+1;indices.push(a,b,c,a,c,d);}
     }
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(indices);g.computeVertexNormals();kit.mesh(p,'Chair high curved striped upholstered back',g,stripe);
@@ -251,8 +253,14 @@ export function buildTVRoomFurniture(THREE,site,plan,assets={}){
     for(let row=1;row<=ny;row++){const i=(row*(nx+1)+nx)*3;contour.push(positions.slice(i,i+3));}
     for(let col=nx-1;col>=0;col--){const i=(ny*(nx+1)+col)*3;contour.push(positions.slice(i,i+3));}
     for(let row=ny-1;row>0;row--){const i=row*(nx+1)*3;contour.push(positions.slice(i,i+3));}
-    rail(p,'Chair ivory piping against wooden back frame',contour,.0030,stripePiping,{closed:true,segments:80,radial:5});
-    const seat=cushion(p,'Chair piped striped seat cushion',.538,.569,.116,stripe,{period:.128,piping:stripePiping,segments:14});seat.position.set(0,.431,.030);seat.rotation.x=-Math.PI/2;
+    rail(p,'Chair piping against wooden back frame',contour,.0030,stripePiping,{closed:true,segments:80,radial:5});
+    // The squared cushion in the east view has two piped edges and a
+    // deep striped front. Preserve the seat height and chair footprint.
+    roundedBox(p,'Chair striped boxed cushion',.562,.111,.574,0,.436,.031,stripe,.026,{period:.125});
+    roundedBox(p,'Striped apron under chair cushion',.535,.077,.086,0,.344,.265,stripe,.012,{period:.125});
+    const welt=[[-.255,.317],[0,.320],[.255,.317],[.278,.298],[.281,.03],[.275,-.232],
+      [.248,-.253],[0,-.256],[-.248,-.253],[-.275,-.232],[-.281,.03],[-.278,.298]];
+    for(const y of [.391,.481])rail(p,'Chair cushion rolled welt',welt.map(([x,z])=>[x,y,z]),.0039,stripePiping,{closed:true,segments:64,radial:6});
     if(bluePillow){const pillow=cushion(p,'Chair plain blue throw cushion',.440,.307,.091,plainBlue,{piping:bluePiping,segments:12});pillow.position.set(0,.650,-.173);pillow.rotation.set(-.20,0,-.035);}
     return p;
   }
@@ -346,49 +354,83 @@ export function buildTVRoomFurniture(THREE,site,plan,assets={}){
   tinyFigure('family-table-toy-figure-blue',tableX+.035,tableZ+.145,toyBlue,.40);
   tinyFigure('family-table-toy-figure-ivory',tableX+.025,tableZ-.215,toyIvory,.10);
 
-  const rugMap=canvasMap(THREE,'TV-room IMG_0027 cream brown angular woven rug',1024,1152,(ctx,w,h)=>{
-    // The new photograph resolves the earlier blue-gray interpretation: a
-    // generous cream/tan field with thin brown angular outlines and sparse,
-    // elongated dark arrow/diamond clusters. Hidden parts repeat those forms.
-    ctx.fillStyle='#d7c7aa';ctx.fillRect(0,0,w,h);
-    function path(points){ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x*w,y*h):ctx.moveTo(x*w,y*h));ctx.closePath();}
-    ctx.strokeStyle='#80644b';ctx.lineWidth=4;
-    path([[.012,.012],[.988,.012],[.988,.988],[.012,.988]]);ctx.stroke();
-    ctx.strokeStyle='#694632';ctx.lineWidth=7;ctx.lineJoin='miter';
-    path([[.065,.205],[.205,.205],[.300,.115],[.700,.115],[.795,.205],[.935,.205],[.935,.385],[.865,.500],[.935,.615],[.935,.795],[.795,.795],[.700,.885],[.300,.885],[.205,.795],[.065,.795],[.065,.615],[.135,.500],[.065,.385]]);ctx.stroke();
-    function diamond(x,y,wide,high,fill){
-      path([[x-wide/2,y],[x,y-high/2],[x+wide/2,y],[x,y+high/2]]);ctx.fillStyle=fill;ctx.fill();
+  const rugMap=canvasMap(THREE,'TV-room IMG_0105 stepped madder outlines and lozenges',1024,1152,(ctx,w,h)=>{
+    // Image coordinates follow the floor: canvas right is east, down is
+    // south. The long axes of the motifs run parallel to the book cabinet.
+    ctx.fillStyle='#e3d3b7';ctx.fillRect(0,0,w,h);
+    const path=points=>{
+      ctx.beginPath();
+      points.forEach(([x,y],i)=>i?ctx.lineTo(x*w,y*h):ctx.moveTo(x*w,y*h));
+    };
+    const patch=(points,fill)=>{path(points);ctx.closePath();ctx.fillStyle=fill;ctx.fill();};
+    const diamond=(x,y,a,b,color)=>patch([[x-a,y],[x,y-b],[x+a,y],[x,y+b]],color);
+    const madder='#743e31',slate='#635951',oat='#bdab91';
+    // An angular outline rises and falls between the individual motifs,
+    // leaving a patch of plain wool between adjacent red-brown lines.
+    ctx.lineJoin='miter';
+    for(const x of [.025,.975]){
+      path([[x,.009],[x,.991]]);ctx.lineWidth=6;ctx.strokeStyle='#9c7557';ctx.stroke();
     }
-    function arrowCluster(x,y,scale=1){
-      const dx=.092*scale,dy=.021*scale;
-      // Long, pointed parallelograms flank a softer brown center diamond.
-      for(const side of [-1,1])for(let row=-1;row<=1;row++){
-        const yy=y+row*.026*scale;
-        path([[x+side*.028*scale,yy],[x+side*(.028*scale+dx),yy-dy],[x+side*(.083*scale+dx),yy-dy],[x+side*.083*scale,yy]]);
-        ctx.fillStyle=row===0?'#624332':'#71513b';ctx.fill();
+    for(const sign of [-1,1]){
+      const line=[];
+      for(let k=0;k<3;k++){
+        const c=(k+.5)/3;
+        for(const [off,d]of [[-1/6,.14],[-.128,.14],[-.057,.231],[.057,.231],[.128,.14],[1/6,.14]]){
+          line.push([.5+sign*d,c+off]);
+        }
       }
-      diamond(x,y,.108*scale,.106*scale,'#a98d6e');
-      diamond(x,y,.048*scale,.044*scale,'#79583e');
-      diamond(x,y,.020*scale,.019*scale,'#d9c8a8');
+      path(line);ctx.strokeStyle=madder;ctx.lineWidth=9;ctx.stroke();
     }
-    arrowCluster(.50,.062,.84);arrowCluster(.50,.938,.84);
-    arrowCluster(.177,.340,.65);arrowCluster(.823,.340,.65);
-    arrowCluster(.177,.660,.65);arrowCluster(.823,.660,.65);
-    for(const [x,y]of [[.34,.28],[.66,.28],[.34,.72],[.66,.72],[.29,.50],[.71,.50]]){
-      diamond(x,y,.043,.028,'#a58b6c');diamond(x,y,.014,.012,'#cdb89a');
+    function motif(x,y,size){
+      const local=(pts,color)=>patch(pts.map(([u,v])=>[x+size*u,y+size*v]),color);
+      diamond(x,y,.085*size,.094*size,oat);
+      for(const s of [-1,1]){
+        // Three tapered, staggered shuttle marks either side of the diamond.
+        for(let j=0;j<3;j++){
+          const u=.017+j*.026,a=.025+j*.020;
+          local([[u-.009,s*a],[u-.009,s*(a+.060)],[u+.012,s*(a+.085)],[u+.012,s*(a+.022)]],j===1?'#564a43':slate);
+        }
+        local([[-.055,s*.02],[-.068,s*.077],[-.061,s*.101],[-.046,s*.042]],madder);
+      }
+      diamond(x,y,.025*size,.018*size,'#806451');
+      diamond(x,y,.012*size,.010*size,'#eadabd');
     }
-    // Quiet warp/weft detail keeps the large pale field from looking flat.
-    for(let y=0;y<h;y+=3){ctx.fillStyle=y%2?'rgba(75,53,33,.028)':'rgba(255,247,222,.09)';ctx.fillRect(0,y,w,1);}
-    for(let x=0;x<w;x+=4){ctx.fillStyle=x%3?'rgba(255,244,216,.04)':'rgba(96,67,39,.025)';ctx.fillRect(x,0,1,h);}
+    function cross(x,y){
+      patch([[-1,-.36],[-.4,-.36],[-.4,-1],[.4,-1],[.4,-.36],[1,-.36],[1,.36],[.4,.36],[.4,1],[-.4,1],[-.4,.36],[-1,.36]].map(([u,v])=>[x+u*.022,y+v*.018]),'#a09481');
+      diamond(x,y,.008,.007,'#cfbea6');
+    }
+    for(let k=0;k<3;k++){
+      const y=(k+.5)/3;
+      motif(.5,y,.9);
+      for(const x of [.122,.878])motif(x,y,.67);
+      for(const x of [.193,.807])cross(x,y);
+      for(const x of [.447,.553])diamond(x,y-.139,.019,.014,'#ac9a83');
+    }
+    for(const y of [1/3,2/3])for(const x of [.174,.5,.826])cross(x,y);
+    // Short heathered flecks soften the color breaks in the pile.
+    let seed=105;
+    const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+    for(let i=0;i<49000;i++){
+      ctx.fillStyle=i%2?'rgba(85,49,33,.055)':'rgba(255,248,225,.14)';
+      ctx.fillRect(rand()*w,rand()*h,1+rand()*4,.7+rand()*1.5);
+    }
+    for(let x=0;x<w;x+=3){ctx.fillStyle=x%2?'rgba(255,244,216,.08)':'rgba(96,67,39,.041)';ctx.fillRect(x,0,1,h);}
   },{repeat:false});
   const rugMat=fabric('TV-room cream tan brown geometric rug textile',0xd7c7aa,rugMap),rugEdge=kit.material('TV-room warm tan rug bound edge',0xa48b6d,{roughness:1,wood:false});
   const rug=kit.item({id:'family-geometric-rug',name:'Photographed cream and brown geometric TV-room rug',roomId:'family',...tvRoomLayout.rug,width:3.12,depth:3.50,height:.009,bottom:.001,category:'detail',symbol:'rug',collide:false,
-    notes:'IMG_0027 resolves a cream/tan field, thin dark brown angular outline and elongated arrow/diamond motifs. The estimated 3.12×3.50 m rug retains its physical size and recenters 0.325 m west in the enlarged room. Hidden design is a restrained repeat of visible forms, not an exact photo crop.'});
-  roundedBox(rug,'Low rug bound backing',3.12,.006,3.50,0,.003,0,rugEdge,.008);
-  const top=kit.mesh(rug,'Woven geometric rug top',new THREE.PlaneGeometry(3.108,3.488),rugMat,0,.0068,0);top.rotation.x=-Math.PI/2;top.castShadow=false;
+    notes:'IMG_0105 and IMG_0027 show a cream rug with repeated angular red-brown bands, gray crosses and clusters of elongated marks around light diamonds. The fringed ends face east and west. The estimated 3.12×3.50 m rug retains its physical size and recenters 0.325 m west in the enlarged room. Hidden design is a restrained repeat of visible forms, not an exact photo crop.'});
+  roundedBox(rug,'Low rug bound backing',3.004,.006,3.50,0,.003,0,rugEdge,.008);
+  const top=kit.mesh(rug,'Woven geometric rug top',new THREE.PlaneGeometry(3.00,3.488),rugMat,0,.0068,0);top.rotation.x=-Math.PI/2;top.castShadow=false;
 
+  const wool=kit.material('TV room knotted ivory rug fringe',0xd9c7a6,{roughness:1,wood:false});
+  for(const s of [-1,1])for(let i=0;i<146;i++){
+    const z=-1.722+i*.0237;
+    const len=.045+.008*Math.cos(i*3.71);
+    const tuft=kit.box(rug,'Knotted rug fringe',len,.004,.017,s*(1.496+len/2),.003,z,wool);
+    tuft.rotation.y=.19*Math.sin(i*.79);tuft.castShadow=false;
+  }
   const result=kit.finish();result.group.userData.note='TV-room seating and table from family photographs; estimated dimensions and documented source crops.';
-  result.group.userData.photoDetails={sourcePhotos:['IMG_9947.jpeg','IMG_9960.jpeg'],eras:[1981,1987],pandaId:'family-sofa-panda',tableSupportId:'family-end-table',tableTopAboveFloor:tableHeight,
+  result.group.userData.photoDetails={sourcePhotos:['IMG_9947.jpeg','IMG_9960.jpeg','IMG_0105.jpeg','IMG_0027.jpeg'],eras:[1981,1987],pandaId:'family-sofa-panda',tableSupportId:'family-end-table',tableTopAboveFloor:tableHeight,
     tableDetailIds:['family-table-glass-bowl','family-table-white-bowl','family-table-toy-horse-brown','family-table-toy-horse-ivory','family-table-toy-horse-black','family-table-toy-figure-red','family-table-toy-figure-blue','family-table-toy-figure-ivory'],collisions:'The small table and its photographed tabletop details are walk-through. The sofa keeps its normal collider, with nonblocking details supported on its cushions.'};
   result.group.userData.scaleRefinement={sourcePhotos:['IMG_0027.jpeg','IMG_0040.jpeg','IMG_0041.jpeg'],globalScaleChanged:false,roomWallsChanged:true,existingFurnitureSizesRetained:true,
     sofa:tvRoomLayout.sofa,eastChair:tvRoomLayout.eastChair,snackTable:tvRoomLayout.snackTable,

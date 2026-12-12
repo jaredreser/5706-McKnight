@@ -197,15 +197,71 @@ export function buildBackyardMemories(THREE,site,travelTo){
   function backyardTree(id,name,x,z,height,spread,extra={}){
     const tree=makeItem(id,name,x,z,spread*2.15,spread*2.15,height,{symbol:'tree',notes:'Backyard tree location follows the memory drawing; species, age and crown shape are provisional. Only its trunk blocks movement.',...extra});
     const trunkHeight=height*.58;
-    cylinder(tree,'Tapered backyard trunk',.095,.18,trunkHeight,0,trunkHeight/2,0,materials.bark,11);
-    for(let i=0;i<7;i++){
-      const a=i*Math.PI*2/7;
-      rod(tree,'Exposed root',[0,.23,0],[Math.cos(a)*(.39+random()*.17),.025,Math.sin(a)*(.39+random()*.17)],.07,materials.bark,.017,7);
-      rod(tree,'Bark ridge',[Math.cos(a)*.167,.12,Math.sin(a)*.167],[Math.cos(a)*.103,trunkHeight-.15,Math.sin(a)*.103],.012,materials.barkLight,.006,5);
+    const hammockTree=id==='backyard-tire-tree';
+    if(hammockTree){
+      // Wide, uneven buttresses give way to a much straighter grey trunk
+      // in IMG_0103. The lashing goes around the straight section.
+      const trunk=kit.material('Hammock tree ridged silver brown bark',0x796f63,{roughness:1,wood:false});
+      const barkShade=kit.material('Hammock tree dark fissures',0x51483e,{roughness:1});
+      const barkSilver=kit.material('Hammock tree silvery bark ridges',0x9b9080,{roughness:1});
+      const ring=(y,a)=>{
+        const r=.198-.0155*y+.012*Math.sin(a*9+y*1.6)+.005*Math.sin(a*22+y*5)
+          +(.097+.048*Math.sin(5*a)+.027*Math.sin(3*a))*Math.exp(-y*6);
+        return [.012*Math.sin(y*3)+r*Math.cos(a),y,.014*Math.cos(y*2.5)+r*Math.sin(a)];
+      };
+      const pos=[],idx=[],uv=[],ns=64,nr=36;
+      for(let j=0;j<=nr;j++)for(let i=0;i<=ns;i++){
+        pos.push(...ring(j*trunkHeight/nr,i*Math.PI*2/ns));
+        uv.push(i/ns,j/nr);
+        if(j<nr&&i<ns){const a=j*(ns+1)+i,b=a+1;idx.push(a,a+ns+1,b,b,a+ns+1,b+ns+1);}
+      }
+      const bark=new THREE.BufferGeometry();
+      bark.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));bark.setIndex(idx);bark.computeVertexNormals();
+      bark.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+      if(typeof document!=='undefined'&&!trunk.map){
+        const canvas=document.createElement('canvas');canvas.width=512;canvas.height=1024;
+        const ctx=canvas.getContext('2d');
+        if(ctx){
+          let state=103;
+          const noise=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296;};
+          ctx.fillStyle='#a89f95';ctx.fillRect(0,0,512,1024);
+          for(let j=0;j<16000;j++){
+            const x=noise()*512,y=noise()*1090-66,len=3+noise()**3*69;
+            ctx.strokeStyle=j%3?'rgba(44,36,33,.31)':'rgba(254,243,217,.48)';
+            ctx.lineWidth=.6+noise()**2*3;
+            ctx.beginPath();ctx.moveTo(x,y);
+            for(let k=1;k<=5;k++)ctx.lineTo(x+Math.sin(y*.014+x*.037)*k+noise()*4-2,y+k*len/5);
+            ctx.stroke();
+          }
+          const map=new THREE.CanvasTexture(canvas);map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=4;
+          trunk.map=map;trunk.color.setHex(0xd1cfd0);trunk.bumpMap=map;trunk.bumpScale=.008;
+        }
+      }
+      kit.mesh(tree,'Flared bark and root collar',bark,trunk);
+      // Broken vertical ridges follow the irregular surface instead of
+      // running the full length of the trunk as straight poles.
+      for(let i=0;i<205;i++){
+        const a=i*2.399963,lo=.015+((i*i*19+31*i)%211)/211*2.66,hi=Math.min(2.98,lo+.06+.40*(i*19%37)/37);
+        const points=Array.from({length:7},(_,j)=>ring(lo+(hi-lo)*j/6,a+.034*Math.sin(i+j*.79)));
+        curveRod(tree,'Bark furrow',points,i%3?.004:.006,i%3?barkShade:barkSilver,7);
+      }
+      const branch=[[0,2.45,0],[-.32,2.58,.05],[-.63,2.57,-.01],[-1.14,2.81,-.03],[-1.51,3.20,.08]];
+      for(let i=0;i<branch.length-1;i++){
+        rod(tree,'Crooked west limb',branch[i],branch[i+1],.078-.017*i,trunk,.061-.017*i,10);
+        const [x,y,z]=branch[i+1];
+        rod(tree,'Fork above hammock',[x,y,z],[x-.18,y+.38,z+.20],.021,trunk,.005,7);
+      }
+    }else{
+      cylinder(tree,'Tapered backyard trunk',.095,.18,trunkHeight,0,trunkHeight/2,0,materials.bark,11);
+      for(let i=0;i<7;i++){
+        const a=i*Math.PI*2/7;
+        rod(tree,'Exposed root',[0,.23,0],[Math.cos(a)*(.39+random()*.17),.025,Math.sin(a)*(.39+random()*.17)],.07,materials.bark,.017,7);
+        rod(tree,'Bark ridge',[Math.cos(a)*.167,.12,Math.sin(a)*.167],[Math.cos(a)*.103,trunkHeight-.15,Math.sin(a)*.103],.012,materials.barkLight,.006,5);
+      }
     }
     for(let i=0;i<9;i++){
       const a=i*2.39996,r=spread*(.48+random()*.19),endY=height*(.62+random()*.22);
-      const start=[0,trunkHeight*(.66+random()*.32),0],end=[Math.cos(a)*r,endY,Math.sin(a)*r];
+      const start=[0,trunkHeight*((hammockTree?.82:.66)+random()*(hammockTree?.16:.32)),0],end=[Math.cos(a)*r,endY,Math.sin(a)*r];
       rod(tree,'Spreading tree limb',start,end,.075,materials.bark,.019,8);
       for(let k=0;k<3;k++){
         const aa=a+(k-1)*.53;
@@ -221,16 +277,18 @@ export function buildBackyardMemories(THREE,site,travelTo){
     collision(id,`${name} trunk`,x,z,.42,.42,0,trunkHeight);
     return tree;
   }
-  const tireTree=backyardTree('backyard-tire-tree','Tree beside the tire swing',-.8,-19.65,5.2,1.9);
+  const treeX=-.8,treeZ=site.garage.sideDoor.z+.79;
+  const tireTree=backyardTree('backyard-tire-tree','Hammock and swing tree',treeX,treeZ,5.2,1.9,{
+    sourcePhotos:['IMG_0103.jpeg'],notes:'The flared trunk stands across from the garage entrance. Foreground perspective leaves the exact distance and species uncertain.'});
   const cableTreeX=site.lot.x1+1.31,cableTreeZ=-25.35;
   backyardTree('backyard-cable-tree','Cable support tree in the east neighbor’s yard',cableTreeX,cableTreeZ,5.7,1.65,{
     spatialScope:'east-neighbor',confirmedPlacement:true,
     notes:'Jared confirmed that the east cable-support tree stood in the neighbor’s yard. Its trunk is now 1.31 m beyond the east fence; species, crown and exact offset are provisional.'
   });
   // A low horizontal limb gives the tire a believable attachment.
-  rod(tireTree,'Tire-swing support limb',[0,2.6,0],[1.65,2.85,.12],.085,materials.bark,.04,9);
+  rod(tireTree,'Tire-swing support limb',[0,2.6,0],[1.16,2.85,.12],.085,materials.bark,.04,9);
   {
-    const p=makeItem('backyard-tire-swing','Rope and tire swing',.76,-19.53,.67,.30,2.85,{symbol:'swing',eras:[1987],notes:'Static tire swing attached to the middle backyard tree, present only in 1987 as Jared confirms.'});
+    const p=makeItem('backyard-tire-swing','Rope and tire swing',treeX+1.05,treeZ+.12,.67,.30,2.85,{symbol:'swing',eras:[1987],notes:'Static tire swing attached to the middle backyard tree, present only in 1987 as Jared confirms.'});
     const tire=torus(p,'Old vertical tire',.245,.079,0,.83,0,materials.rubber,false,36);tire.scale.z=.85;
     torus(p,'Outer tire sidewall bead',.255,.016,0,.83,.064,materials.rubber,false,36);
     torus(p,'Inner tire sidewall bead',.194,.009,0,.83,-.064,materials.rubber,false,36);
@@ -240,22 +298,22 @@ export function buildBackyardMemories(THREE,site,travelTo){
     }
     rod(p,'Tire swing rope',[0,1.16,0],[0,2.82,0],.012,materials.rope,.012,6);
     for(let i=0;i<4;i++)torus(p,'Rope binding around tire',.022,.006,0,1.14+i*.014,0,materials.rope,true,12);
-    collision('backyard-tire-swing','Hanging tire',.76,-19.53,.66,.22,.5,1.18);
+    collision('backyard-tire-swing','Hanging tire',treeX+1.05,treeZ+.12,.66,.22,.5,1.18);
   }
 
   // The family photographs show an open rope-net hammock fixed to the garage,
   // not a cloth hammock on a separate post. This span reaches both real anchors.
   {
-    // Anchor to the solid strip between the pedestrian door and bay corner.
-    const wallX=site.garage.x1-site.garage.wallInset,wallAnchor=[wallX+.031,site.garage.z1-site.garage.wallInset-.20];
-    const treeCenter=[-.80,-19.65],dx=treeCenter[0]-wallAnchor[0],dz=treeCenter[1]-wallAnchor[1],distance=Math.hypot(dx,dz);
-    const treeAnchor=[treeCenter[0]-dx/distance*.14,treeCenter[1]-dz/distance*.14];
-    const span=distance-.14,halfSpan=span/2,yaw=-Math.atan2(dz,dx);
+    // The short chain starts just north of the door, past its latch jamb.
+    const wallX=site.garage.x1-site.garage.wallInset,wallAnchor=[wallX+.031,site.garage.sideDoor.z-site.garage.sideDoor.width/2-.23];
+    const treeCenter=[treeX,treeZ],dx=treeCenter[0]-wallAnchor[0],dz=treeCenter[1]-wallAnchor[1],distance=Math.hypot(dx,dz);
+    const treeAnchor=[treeCenter[0]-dx/distance*.18,treeCenter[1]-dz/distance*.18];
+    const span=distance-.18,halfSpan=span/2,yaw=-Math.atan2(dz,dx);
     const x=(wallAnchor[0]+treeAnchor[0])/2,z=(wallAnchor[1]+treeAnchor[1])/2;
-    const p=makeItem('backyard-hammock','Rope-net hammock attached to the garage',x,z,span+.20,1.12,1.92,{
-      yaw,symbol:'hammock',confirmedPlacement:true,spatialScope:'garage-wall-mounted',sourcePhotos:['IMG_9952.jpeg','IMG_9951.jpeg'],
-      attachments:{garage:[wallAnchor[0],floorY+1.85,wallAnchor[1]],tree:[treeCenter[0],floorY+1.82,treeCenter[1]]},
-      notes:'The photos confirm cream cotton diamond net, wood spreaders and a garage-to-tree attachment. The separate support post is removed. The 2.28 by 1.04 m net bed, anchor heights and diagonal offset are provisional, retaining the established tree and garage locations.'
+    const p=makeItem('backyard-hammock','Rope-net hammock attached to the garage',x,z,span+.20,1.12,2.10,{
+      yaw,symbol:'hammock',confirmedPlacement:true,spatialScope:'garage-wall-mounted',sourcePhotos:['IMG_0103.jpeg','IMG_9952.jpeg','IMG_9951.jpeg'],
+      attachments:{garage:[wallAnchor[0],floorY+2.02,wallAnchor[1]],tree:[treeCenter[0],floorY+1.84,treeCenter[1]]},
+      notes:'The photos confirm cream cotton diamond net, wood spreaders and a garage-to-tree attachment. A short chain starts north of the garage side door and the other end wraps around the tree. The offset, heights and 2.28 by 1.04 m bed are estimates.'
     });
     const halfLength=1.14,halfWidth=.52;
     const bedY=(xx,zz)=>.56+.74*Math.pow(Math.abs(xx)/halfLength,1.75)+.10*Math.pow(zz/halfWidth,2)*(1-Math.pow(xx/halfLength,2));
@@ -273,11 +331,12 @@ export function buildBackyardMemories(THREE,site,travelTo){
       curveRod(p,'Open diamond hammock net cord',points,.0048,materials.hammockRope,22);
     }
     for(const side of [-1,1]){
-      const anchorY=side<0?1.85:1.82;
+      const cordX=side<0?-halfSpan+.229:halfSpan-.072;
+      const anchorY=side<0?1.746:1.789;
       box(p,'Photographed wooden hammock spreader',.050,.044,1.12,side*halfLength,1.30,0,materials.endgrain);
       for(let j=0;j<13;j++){
         const zz=-halfWidth+j*(2*halfWidth/12);
-        rod(p,'Fan of hammock suspension cords',[side*halfLength,1.30,zz],[side*halfSpan,anchorY,0],.005,materials.hammockRope,.005,6);
+        rod(p,'Fan of hammock suspension cords',[side*halfLength,1.30,zz],[cordX,anchorY,0],.005,materials.hammockRope,.005,6);
         const knot=torus(p,'Spreader rope binding',.025,.005,side*halfLength,1.30,zz,materials.hammockRope,false,10);knot.rotation.y=Math.PI/2;
       }
       const edge=[];for(let j=0;j<=24;j++){const xx=-halfLength+j*halfLength/12;edge.push([xx,bedY(xx,side*halfWidth)+.004,side*halfWidth]);}
@@ -285,13 +344,24 @@ export function buildBackyardMemories(THREE,site,travelTo){
     }
     // Mounting plate lies against the real east-facing garage wall. The eye
     // projects outside the siding, and the far suspension reaches trunk wraps.
-    const plate=box(p,'Garage hammock anchor plate',.012,.17,.10,-halfSpan-.024*Math.cos(yaw),1.85,-.024*Math.sin(yaw),materials.darkmetal);plate.rotation.y=-yaw;
-    const eye=torus(p,'Garage wall hammock eye bolt',.031,.008,-halfSpan,1.85,0,materials.metal,false,16);eye.rotation.y=Math.PI/2-yaw;
-    for(const yy of [1.79,1.91]){
-      const bolt=cylinder(p,'Hammock plate bolt',.009,.009,.017,-halfSpan-.015*Math.cos(yaw),yy,-.015*Math.sin(yaw),materials.metal,8);bolt.rotation.z=Math.PI/2;bolt.rotation.y=-yaw;
+    const plate=box(p,'Garage hammock anchor plate',.012,.13,.078,-halfSpan-.024*Math.cos(yaw),2.02,-.024*Math.sin(yaw),materials.darkmetal);plate.rotation.y=-yaw;
+    torus(p,'Garage wall hammock eye bolt',.024,.006,-halfSpan,2.02,0,materials.metal,false,16);
+    for(const yy of [1.971,2.069]){
+      const bolt=cylinder(p,'Hammock plate bolt',.008,.008,.017,-halfSpan-.015*Math.cos(yaw),yy,-.015*Math.sin(yaw),materials.metal,8);
+      bolt.rotation.order='YXZ';bolt.rotation.y=-yaw;bolt.rotation.z=Math.PI/2;
     }
-    for(let j=0;j<3;j++)torus(p,'Hammock rope binding around tree',.137,.009,halfSpan+.14,1.80+j*.018,0,materials.hammockRope,true,30);
-    const treeLoop=torus(p,'Tree-side hammock loop',.026,.007,halfSpan,1.82,0,materials.hammockRope,false,14);treeLoop.rotation.y=Math.PI/2;
+    const chainStart=v([-halfSpan,2.02,0]),chainEnd=v([-halfSpan+.229,1.746,0]);
+    const axis=chainEnd.clone().sub(chainStart).normalize();
+    for(let i=1;i<=13;i++){
+      const link=torus(p,'Garage hammock chain link',.009,.0031,0,0,0,materials.darkmetal,false,12);
+      link.position.copy(chainStart).lerp(chainEnd,i/13);link.scale.y=1.93;
+      link.quaternion.setFromUnitVectors(v([0,1,0]),axis);
+      if(i%2)link.rotateY(Math.PI/2);
+    }
+    torus(p,'Garage suspension ring',.022,.005,-halfSpan+.229,1.746,0,materials.darkmetal,false,20);
+    for(let j=0;j<3;j++)torus(p,'Dark hammock binding around tree',.182,.010,halfSpan+.18,1.819+j*.021,0,materials.darkmetal,true,36);
+    rod(p,'Tree strap end',[halfSpan+.012,1.84,0],[halfSpan-.072,1.789,0],.018,materials.darkmetal);
+    torus(p,'Tree-side hammock loop',.026,.007,halfSpan-.072,1.789,0,materials.darkmetal,false,16);
     // Jared requested a walk-through hammock. Its visible rope bed and anchors
     // stay intact, while the separate garage-wall and tree-trunk colliders stay solid.
   }
@@ -301,12 +371,12 @@ export function buildBackyardMemories(THREE,site,travelTo){
   {
     rod(tireTree,'Child-swing supporting branch',[0,2.56,0],[.8,2.72,-1.25],.066,materials.bark,.029,8);
     for(const xx of [.625,.975])rod(tireTree,'Child-swing forked attachment limb',[.60,2.65,-1.0],[xx,2.72,-1.25],.033,materials.bark,.020,7);
-    const p=makeItem('backyard-child-swing','Small wooden child swing',0,-20.90,.43,.42,2.72,{
+    const p=makeItem('backyard-child-swing','Small wooden child swing',treeX+.8,treeZ-1.25,.43,.42,2.72,{
       symbol:'swing',eras:[1981],confirmedPlacement:true,sourcePhotos:['IMG_9952.jpeg','IMG_0023.jpeg'],
       notes:'The March 1982 photo establishes this separate swing beside the hammock tree. Jared confirms that the chair swing is present only in 1981 and is replaced by the tire swing in 1987. Slatted wood, arms, back and pale suspension ropes follow the backyard seat photograph. Seat dimensions and height remain inferred.'
     });
     woodenToddlerSeat(p);
-    collision('backyard-child-swing','Small suspended child seat',0,-20.90,.43,.42,.55,.97);
+    collision('backyard-child-swing','Small suspended child seat',treeX+.8,treeZ-1.25,.43,.42,.55,.97);
   }
 
   // The raised timber fort is a visible memory prop. Elevated movement is not
@@ -450,7 +520,7 @@ export function buildBackyardMemories(THREE,site,travelTo){
   // Jared's cable car was a yellow triangle with two hand grips. The trolley
   // hangs directly from the cable, and there is no seat underneath the rider.
   {
-    const x0=-.8,z0=-19.65,x1=cableTreeX,z1=cableTreeZ;
+    const x0=treeX,z0=treeZ,x1=cableTreeX,z1=cableTreeZ;
     const p=makeItem('backyard-cable-car','Yellow triangular cable car and two handles',(x0+x1)/2,(z0+z1)/2,x1-x0+.1,5.9,3.12,{
       symbol:'cable',spatialScope:'cable-to-east-neighbor',confirmedPlacement:true,
       notes:'Jared confirmed a yellow triangular hanging handhold with two handles and no seat. Its dedicated yellow material retains its original color across the property boundary; the support tree beyond the east fence stays monochrome. Cable height, trolley details and handle dimensions are provisional; the prop is static.'

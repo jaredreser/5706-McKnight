@@ -108,9 +108,10 @@ globalThis.matchMedia=()=>({matches:!touchMode});
 globalThis.innerWidth=1280;globalThis.innerHeight=800;globalThis.devicePixelRatio=1;
 const explicitAerial=process.argv.includes('--aerial');
 const entryLink=process.argv.includes('--entry');
+const photoView=['tv-east','front-brass','hammock'].find(id=>process.argv.includes('--'+id));
 const furnitureLink=['dining','lawn-chair','kitchen','breakfast'].find(id=>process.argv.includes('--'+id));
 const yardLink=['courtyard','garage-side'].find(id=>process.argv.includes('--'+id));
-globalThis.location={href:furnitureLink?'http://localhost/?view='+furnitureLink:yardLink?'http://localhost/?view='+yardLink:entryLink?'http://localhost/?view=entry':explicitAerial?'http://localhost/?view=aerial':'http://localhost/'};
+globalThis.location={href:photoView?'http://localhost/?view='+photoView:furnitureLink?'http://localhost/?view='+furnitureLink:yardLink?'http://localhost/?view='+yardLink:entryLink?'http://localhost/?view=entry':explicitAerial?'http://localhost/?view=aerial':'http://localhost/'};
 globalThis.requestAnimationFrame=fn=>frameQueue.push(fn);
 const fixturePhoto=canvasModule.createCanvas(80,50),fixtureContext=fixturePhoto.getContext('2d');
 fixtureContext.fillStyle='#8f7054';fixtureContext.fillRect(0,0,80,50);
@@ -160,7 +161,7 @@ try{
   for(let i=0;i<skyColors.count;i++)assert(skyColors.getZ(i)>skyColors.getY(i)&&skyColors.getY(i)>skyColors.getX(i),'Every direction on the sky dome is blue');
   if(explicitAerial)model.chooseView('walk');
   const sidewalkZ=(model.site.sidewalk.z0+model.site.sidewalk.z1)/2;
-  if(!entryLink&&!yardLink&&!furnitureLink){
+  if(!entryLink&&!yardLink&&!furnitureLink&&!photoView){
     assert.equal(model.player.z,sidewalkZ,'Walk starts on the front sidewalk');
     assert.equal(model.player.x,model.site.house.frontDoorX);
     assert.equal(model.player.yaw,0);
@@ -203,6 +204,19 @@ try{
     return(c.maxY??Infinity)>floor+.06&&(c.minY??-Infinity)<floor+1.85&&x>c.minX-.22&&x<c.maxX+.22&&z>c.minZ-.22&&z<c.maxZ+.22;
   };
   const blocked=(x,z)=>solid.some(c=>c.enabled!==false&&occupiesAvatar(c,x,z));
+  if(photoView){
+    const {x,z,yaw}=player();
+    for(const year of [1981,1987]){
+      model.setYear(year);tick(12);
+      assert(!blocked(x,z),'Clear photo viewpoint '+photoView+' in '+year);
+      near(model.player.x,x);near(model.player.z,z);
+      if(photoView==='front-brass')near(model.house.group.getObjectByName('frontLeft').rotation.y,0);
+      if(photoView==='hammock')near(model.house.group.getObjectByName('house-garageSideDoor').rotation.y,0);
+    }
+    const [cx,cz]=photoView==='front-brass'?[1.35,-2.22]:photoView==='hammock'?[-2.20,-22.55]:[.05,-9.545];
+    near(yaw,Math.atan2(x-cx,z-cz));
+    spawn();
+  }
   if(furnitureLink){
     const id={dining:'dining-table','lawn-chair':'backyard-green-folding-chair',kitchen:'kitchen-sink',breakfast:'kitchen-breakfast-table'}[furnitureLink];
     const item=(furnitureLink==='lawn-chair'?model.backyard:model.furnishings).items.find(o=>o.id===id);
@@ -278,11 +292,11 @@ try{
     for(const pose of before.cars){assert(pose.vehicle.group.position.equals(pose.position),'A clear parked/active car retains its pose');near(pose.vehicle.group.rotation.y,pose.yaw);}
   }
 
-  const firstUpdateCount=tvProbe.updateTimes.length;
+  const firstUpdateCount=tvProbe.updateTimes.length,initialElapsed=model.tvSlideshow.getState().elapsedMs;
   tick(2);const start=player();
   assert.equal(tvProbe.updateTimes.length,firstUpdateCount+2,'Every actual app frame updates the slideshow');
   assert.equal(tvProbe.updateTimes.at(-1),clock,'The RAF clock reaches the slideshow unchanged');
-  near(model.tvSlideshow.getState().elapsedMs,32);
+  near(model.tvSlideshow.getState().elapsedMs,initialElapsed+32);
   assert.equal(document.querySelector('#boost'),undefined,'Removed speed button has no remaining DOM or event dependency');
   assert.equal(document.querySelector('#hint').hidden,true,'Walking does not show the arrow-key tutorial');
   assert.equal(document.querySelector('#joystick').hidden,!touchMode,'The plain movement pad remains available on touch screens only');

@@ -414,7 +414,7 @@ check('yard doors open independently from either direction and close after passi
   }
   const garage=house.group.userData.garageSideDoor;
   const hook=backyard.items.find(item=>item.id==='backyard-hammock').attachments.garage;
-  assert(hook[2]>garage.z+garage.width/2+.12,'hammock attaches to fixed siding');
+  assert(hook[2]<garage.z-garage.width/2-.12,'hammock attaches to fixed siding north of the latch jamb');
   close(surfaceHeight(garage.x+.30,garage.z),site.garage.wallY,.001,'garage side stoop');
   house.setDoorsOpen(true);
 });
@@ -650,7 +650,10 @@ check('photographed double entry has four upper panes, eight molded panels and c
   assert.equal(parts.filter(name=>/^front (left|right) (middle|lower) panel [12] recessed field$/.test(name)).length,8);
   assert.equal(parts.filter(name=>/^front (left|right) curved brass pull$/.test(name)).length,2);
   assert(parts.includes('front left leaf brass mail-slot surround'));
-  assert(parts.includes('front right leaf brass deadbolt'));
+  assert.deepEqual(parts.filter(name=>/leaf brass deadbolt$/.test(name)),['front right leaf brass deadbolt']);
+  assert(parts.includes('front right brass peephole'));
+  assert(!parts.some(name=>name.includes('front right oval')));
+  assert.equal(parts.filter(name=>name==='front mail flap horizontal rib').length,9);
   assert(parts.includes('front ivory bell push'));
   assert.equal(parts.filter(n=>n==='front return vertical tongue and groove').length,12);
   assert(!parts.some(n=>/front.*kick ?(plate|board)/i.test(n)));
@@ -953,6 +956,31 @@ check('backyard placement respects the confirmed neighbor tree and garage hoop a
   assert.ok(eastTrunk&&eastTrunk.minX>site.lot.x1,'Cable support tree trunk must stand in the east neighbor yard');
   const glass=backyard.items.find(i=>i.id==='backyard-red-glass');
   assert.ok(glass&&glass.geometryBounds.max[2]<g.z0&&glass.geometryBounds.min[2]>site.lot.z0,'Red glass belongs behind the garage, within the rear fence');
+});
+
+check('the oxide-red woven north boundary and vertical east boundary stay distinct',()=>{
+  const north=grounds.group.getObjectByName('backyard-rear-woven-fence');
+  assert(north.isInstancedMesh&&north.material.userData.keepColor);
+  assert.equal(north.userData.weave.courses,15);
+  assert.equal(north.count,north.userData.weave.bays*15);
+  assert(grounds.group.getObjectByName('woven-fence-top-rail'));
+  assert(grounds.group.getObjectByName('east-fence-clipped-vertical-boards'));
+  const parts=backyard.group.children.flatMap(obj=>obj.userData.parts||[]);
+  assert.equal(parts.filter(s=>s==='Garage hammock chain link').length,13);
+  assert(parts.includes('Flared bark and root collar'));
+});
+
+check('the oak cupboard and first shelf sit left of the striped chair looking east',()=>{
+  const get=id=>furnishings.items.find(i=>i.id===id);
+  const unit=get('family-bookshelf'),chair=get('family-armchair-east');
+  assert(unit.z+unit.width/2<chair.z-chair.width/2);
+  close(unit.yaw,-Math.PI/2,1e-8,'faces west');
+  const parts=[];furnishings.group.traverse(o=>{if(o.userData.parts)parts.push(...o.userData.parts);});
+  const count=name=>parts.filter(s=>s===name).length;
+  assert.equal(count('Cupboard round brass knob'),2);
+  assert.equal(count('Matching slim volume'),16);
+  assert.equal(count('Chair striped boxed cushion'),2);
+  assert.equal(count('Knotted rug fringe'),292);
 });
 
 check('photographed pool and hammock fit their real ground and wall attachments',()=>{

@@ -9,14 +9,17 @@ export function buildFrontEntry(THREE,{x,y,wallZ,width,height,recess,jamb,head,p
   const fixed=new THREE.Group();fixed.name='fixed front entrance frame';fixed.userData.category='shell';group.add(fixed);
   const hinges=[],panels=[],lights=[],handles=[];
   let leaf;
-  const brass=new THREE.MeshStandardMaterial({color:0xc19b69,roughness:.41,metalness:.34});
+  const brass=new THREE.MeshStandardMaterial({color:0xc19046,roughness:.33,metalness:.42});
   brass.name='Front entry satin brass hardware';
   const numberMetal=new THREE.MeshStandardMaterial({color:0xa8855f,roughness:.46,metalness:.32});
   numberMetal.name='Front entry 5706 bronze numerals';
   const seam=new THREE.MeshStandardMaterial({color:0x685644,roughness:.68});
   seam.name='Front entry fine dark join and hardware recess';
-  const bronze=new THREE.MeshStandardMaterial({color:0x987550,roughness:.47,metalness:.32});
+  const bronze=new THREE.MeshStandardMaterial({color:0x7d522f,roughness:.37,metalness:.37});
   bronze.name='Front entrance muted brass backplates';
+  const glint=new THREE.MeshStandardMaterial({color:0xf5cf85,roughness:.24,metalness:.41});
+  glint.name='Polished edges of the front brass';
+  glint.userData.keepColor=true;
   const groove=new THREE.MeshStandardMaterial({color:0xa3947e,roughness:.97});
   groove.name='Fine shadow in painted wood joints';
   const wood=new THREE.MeshStandardMaterial({color:0xd7c8af,roughness:.83});
@@ -44,15 +47,43 @@ export function buildFrontEntry(THREE,{x,y,wallZ,width,height,recess,jamb,head,p
     const item=mesh(name,new THREE.CylinderGeometry(radius,radius,depth,segments),material,parent);
     item.rotation.x=Math.PI/2;item.position.set(cx,cy,cz);return item;
   }
-  function tube(name,points,radius,material){
-    return mesh(name,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p))),20,radius,8,false),material);
+  // IMG_0104. The backplates have clipped corners, straight sides and a
+  // second rolled rim. Sweep the changing grip profile around its curved axis.
+  function plate(name,x,y,w,h,cut,depth,z,mat){
+    const shape=new THREE.Shape(),a=w/2,b=h/2;
+    shape.moveTo(-a+cut,-b);
+    for(const [u,v] of [[a-cut,-b],[a,-b+cut],[a,b-cut],[a-cut,b],[-a+cut,b],[-a,b-cut],[-a,-b+cut]])shape.lineTo(u,v);
+    shape.closePath();
+    const g=new THREE.ExtrudeGeometry(shape,{depth,bevelSize:.0014,bevelThickness:.0014,bevelSegments:2});
+    mesh(name,g,mat).position.set(x,y,z);
+  }
+  function pull(name,x,top,bottom){
+    const at=t=>top+(bottom-top)*t;
+    const profile=[[.09,.020,.009],[.115,.043,.010],[.160,.063,.013],[.21,.072,.013],
+      [.26,.075,.010],[.32,.077,.0125],[.45,.078,.011],[.68,.075,.008],[.84,.068,.007],
+      [.93,.055,.008],[.97,.032,.010],[.985,.016,.010]];
+    const path=new THREE.CatmullRomCurve3(profile.map(([t,z])=>new THREE.Vector3(x,at(t),z)));
+    const pos=[],idx=[],n=44,sides=16;
+    for(let i=0;i<=n;i++){
+      const p=path.getPoint(i/n),v=path.getTangent(i/n);
+      const u=i/n*(profile.length-1),k=Math.min(profile.length-2,Math.floor(u));
+      const r=THREE.MathUtils.lerp(profile[k][2],profile[k+1][2],u-k);
+      for(let j=0;j<sides;j++){
+        const theta=j*2*Math.PI/sides,s=Math.sin(theta)*r;
+        pos.push(x+r*Math.cos(theta),p.y+s*v.z,p.z-s*v.y);
+        const a=i*sides+j,b=i*sides+(j+1)%sides;
+        if(i<n)idx.push(a,b,a+sides,b,b+sides,a+sides);
+      }
+    }
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
+    mesh(name,g,brass);
   }
 
   // The proportions follow the centers of the four small panes, the two
   // rows of panels and the wide lock rail in IMG_0076.
   const lightWidth=half*.303,lightHeight=height*.102,lightY=height*.898,columnOffset=half*.219;
   const lightBottom=lightY-lightHeight/2,lightTop=lightY+lightHeight/2;
-  const mailX=-width*.25,mailY=height*.416,deadboltY=height*.514,pullOffset=.066;
+  const mailX=-width*.25,mailY=height*.418,deadboltY=height*.508,pullOffset=width*.046;
   for(const side of [-1,1]){
     const sideName=side<0?'left':'right',cx=side*(half/2-.0005),label='front '+sideName;
     const hinge=new THREE.Group();
@@ -87,17 +118,28 @@ export function buildFrontEntry(THREE,{x,y,wallZ,width,height,recess,jamb,head,p
         panels.push({leaf:sideName,row,column:column+1,x:x+xx,y:y+cy,z:z+.006,width:pw,height:ph});
       }
     }
-    const hx=side*pullOffset,top=height*.44,bottom=height*.302;
-    disk(label+' lock escutcheon',hx,deadboltY,.006,.040,.012,bronze,8);
-    disk(label+' leaf brass deadbolt',hx,deadboltY,.017,.027,.014,brass,20);
-    disk(label+' key recess',hx,deadboltY,.025,.006,.003,seam);
-    box(label+' leaf deadbolt keyhole',hx,deadboltY-.007,.026,.004,.014,.003,seam,leaf,false);
-    for(const [end,cy,r,stretch] of [['upper',top,.036,1.92],['lower',bottom,.025,1.56]]){
-      disk(label+' brass pull '+end+' plate',hx,cy,.010,r,.018,bronze,8).scale.z=stretch;
-      disk(label+' pull '+end+' bevel',hx,cy,.021,r*.78,.008,brass,8).scale.z=stretch;
+    const hx=side*pullOffset,top=height*.424,bottom=height*.323;
+    if(side>0){
+      plate(label+' lock escutcheon',hx,deadboltY,.053,.062,.012,.008,.002,bronze);
+      plate(label+' lock bevel',hx,deadboltY,.049,.057,.011,.004,.010,glint);
+      disk(label+' lock spindle rim',hx,deadboltY,.017,.023,.006,bronze,32);
+      disk(label+' leaf brass deadbolt',hx,deadboltY,.021,.020,.007,brass,32);
+      disk(label+' tumbler lip',hx,deadboltY,.026,.013,.004,glint,24);
+      disk(label+' tumbler',hx,deadboltY,.028,.011,.003,brass,24);
+      disk(label+' key recess',hx,deadboltY+.002,.030,.0027,.002,seam);
+      box(label+' leaf deadbolt keyhole',hx,deadboltY-.002,.031,.0027,.008,.002,seam,leaf,false);
+      disk('front right brass peephole',hx-.009,height*.788,.003,.008,.006,brass,20);
+      disk('front right peephole glass',hx-.009,height*.788,.007,.004,.003,seam,16);
     }
-    tube(label+' curved brass pull',[[hx,top,.021],[hx,top-.025,.064],[hx,top-.093,.072],[hx,bottom+.036,.064],[hx,bottom,.021]],.0125,brass);
-    box(label+' brass thumb latch',hx,top+.020,.046,.029,.014,.053,brass);
+    for(const [end,cy,w,h] of [['upper',top,.059,.086],['lower',bottom,.035,.038]]){
+      plate(label+' brass pull '+end+' plate',hx,cy,w,h,w*.24,.008,.002,bronze);
+      plate(label+' pull '+end+' bevel',hx,cy,w-.005,h-.006,w*.23,.004,.010,glint);
+      plate(label+' pull '+end+' field',hx,cy,w-.012,h-.014,w*.19,.003,.014,brass);
+      disk(label+' pull '+end+' base',hx,end==='upper'?cy-.020:cy,.021,.011,.011,bronze,16);
+    }
+    pull(label+' curved brass pull',hx,top,bottom);
+    box(label+' brass thumb latch',hx,top+.001,.038,.026,.009,.043,brass).rotation.x=.14;
+    for(let j=0;j<4;j++)box(label+' thumb grooves',hx,top+.006-j*.0007,.040+j*.005,.025,.0016,.0015,glint);
     disk(label+' interior rose',hx,top,-.053,.037,.015,bronze,16);
     disk(label+' interior knob stem',hx,top,-.073,.014,.03,brass);
     const knob=mesh(label+' round interior knob',new THREE.SphereGeometry(.026,16,10),brass);
@@ -107,29 +149,23 @@ export function buildFrontEntry(THREE,{x,y,wallZ,width,height,recess,jamb,head,p
       box('front door central meeting stile',-.011,height/2,.004,.022,height-.006,.009,paint);
       box('front door fine visible central join',-.002,height/2,.009,.004,height-.006,.002,seam,leaf,false);
       box('front left leaf brass mail-slot surround',mailX,mailY,.006,.31,.084,.012,bronze);
-      box('front left leaf dark mail-slot opening',mailX,mailY,.014,.277,.058,.005,seam,leaf,false);
-      box('front left leaf brass mail-slot flap',mailX,mailY+.005,.017,.270,.044,.007,brass);
-    }else{
-      disk('front right oval plate',-mailX,mailY,.006,.064,.012,bronze,28).scale.z=.55;
-      disk('front right oval inset',-mailX,mailY,.013,.054,.005,brass,28).scale.z=.52;
+      box('front left leaf dark mail-slot opening',mailX,mailY,.014,.291,.067,.005,seam,leaf,false);
+      box('front left leaf brass mail-slot flap',mailX,mailY,.018,.286,.060,.007,brass);
+      for(let k=-4;k<=4;k++){
+        box('front mail flap horizontal rib',mailX,mailY+.0063*k,.022,.285,.003,.002,glint);
+        box('front mail flap shadow',mailX,mailY+.0063*k-.002,.022,.285,.0011,.001,bronze);
+      }
+      for(const s of [-1,1])box('front mail slot polished rim',mailX,mailY+s*.037,.014,.31,.005,.006,brass);
     }
   }
 
   const headHeight=head,headY=height+head/2,portal=width+2*jamb,fullHeight=height+head;
   box('front pale cream numbered head casing',0,headY,-.016,portal,head,.08,casing,fixed);
-  for(let i=0;i<8;i++){
-    box('front reeded header',0,height+.012+(head-.024)*i/7,.028,width,.012,.009,casing,fixed);
-  }
+  // The family photo shows a flat cream head and jamb face around the number.
   for(const side of [-1,1]){
     const jx=side*(half+jamb/2);
     box('front pale cream door jamb',jx,height/2,-.016,jamb,height,.08,casing,fixed);
-    for(let i=-2;i<=2;i++)box('front fluted casing',jx+.015*i,height/2,.028,.008,height,.009,casing,fixed);
-    for(const cy of [height+head*.25,height+head*.75]){
-      box('front header corner block',jx,cy,.035,jamb,head/2-.004,.022,casing,fixed);
-      disk('front header rosette border',jx,cy,.048,.034,.008,wood,24,fixed);
-      disk('front header rosette',jx,cy,.054,.026,.009,casing,24,fixed);
-      disk('front header rosette center',jx,cy,.059,.013,.006,wood,20,fixed);
-    }
+    box('front jamb inner bead',jx-side*(jamb/2-.006),height/2,.025,.011,height,.009,casing,fixed);
     for(const cy of [.24,height/2,height-.24]){
       const pin=mesh('front door hinge barrel',new THREE.CylinderGeometry(.007,.007,.095,12),brass,fixed);
       pin.position.set(side*(half-.004),cy,-thick);
@@ -141,10 +177,11 @@ export function buildFrontEntry(THREE,{x,y,wallZ,width,height,recess,jamb,head,p
     box('front reveal crown',returnX-side*.014,fullHeight-.055,recess/2,.029,.11,recess,casing,fixed);
     box('front reveal edge trim',returnX-side*.009,fullHeight/2,recess-.012,.021,fullHeight,.028,casing,fixed);
   }
-  const bellX=half+jamb/2,bellY=height*.49;
-  disk('front doorbell oval backplate',bellX,bellY,.04,.022,.015,bronze,20,fixed).scale.z=3;
-  disk('front bell bezel',bellX,bellY,.051,.015,.009,brass,20,fixed);
-  disk('front ivory bell push',bellX,bellY,.058,.010,.009,casing,16,fixed);
+  const bellX=half+jamb/2,bellY=height*.476;
+  disk('front doorbell backplate',bellX,bellY,.030,.014,.013,seam,16,fixed).scale.z=2.55;
+  for(const side of [-1,1])disk('front bell pointed tip',bellX,bellY+side*.031,.030,.010,.012,seam,4,fixed).scale.z=1.65;
+  disk('front bell bezel',bellX,bellY,.040,.009,.009,bronze,20,fixed);
+  disk('front ivory bell push',bellX,bellY,.046,.006,.009,casing,16,fixed);
   box('front recessed porch ceiling',0,fullHeight+.015,recess/2-.01,portal,.031,recess-.02,casing,fixed).userData.category='ceiling';
   box('front reveal lintel trim',0,fullHeight-.009,recess-.02,portal,.039,.055,casing,fixed).userData.category='ceiling';
   box('front porch recessed paving',0,-.037,recess/2,portal,.088,recess,paving,fixed);
@@ -193,12 +230,12 @@ export function buildFrontEntry(THREE,{x,y,wallZ,width,height,recess,jamb,head,p
   const timing={openSeconds:.76,closeSeconds:1.04};
   const {setOpen,update}=proximityDoor(x,z,pose,timing);
   return {group,hinges,colliders:[closed,...swing,...returns],setOpen,update,
-    details:{sourcePhoto:'IMG_0046.jpeg',references:['IMG_0100.webp','IMG_0095.webp','IMG_0094.webp','IMG_0076.webp'],
+    details:{sourcePhoto:'IMG_0046.jpeg',hardwareReference:'IMG_0104.jpeg',references:['IMG_0104.jpeg','IMG_0100.webp','IMG_0095.webp','IMG_0094.webp','IMG_0076.webp'],
     x,y,z,wallZ,recess,width,height,leaves:2,leafWidth,trigger,release,...timing,
     upperLights:lights.length,upperLightsPerLeaf:2,lights,decorativeLowerPanels:true,
     middlePanels:4,lowerPanels:4,panelsPerLeaf:{middle:2,lower:2},panels,centralJoinWidth:.004,
     handles,mailSlot:{leaf:'left',x:x+mailX,y:y+mailY,width:.31},deadbolt:{leaf:'right',x:x+pullOffset,y:y+deadboltY},
-    bell:{x:x+bellX,y:y+bellY,z:z+.058},
+    bell:{x:x+bellX,y:y+bellY,z:z+.046},
     casing:{finish:'pale cream',headWidth:portal,headHeight,headCenter:{x,y:y+headY,z:z+.024},headTop:y+height+headHeight},
     houseNumber:{text:'5706',construction:'three-dimensional stroke geometry',mountedOn:'fixed pale cream head casing',category:'shell',
       center:{x,y:y+headY,z:z+numberZ},width:numberWidth+strokeRadius*2,height:digitHeight+strokeRadius*2,digits:digitCenters},

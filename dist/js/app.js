@@ -396,7 +396,13 @@ const eraControls=createEraControls({document,initialYear,onChange:year=>applyYe
 applyYear(eraControls.getYear(),{announce:false});
 const initialView=new URL(location.href).searchParams.get('view');
 if(initialView==='entry')chooseView('walk',[floorPlan.entrance.axis,house.group.userData.frontDoor.z-.28]);
-else if(initialView==='courtyard'){
+else if(initialView==='front-brass'){
+  chooseView('walk',[site.house.frontDoorX,house.group.userData.frontDoor.z+3.25]);walkYaw=0;walkPitch=-.04;
+}else if(initialView==='hammock'){
+  chooseView('walk',[-.56,-17.76]);walkYaw=Math.atan2(1.64,4.79);walkPitch=-.060;
+}else if(initialView==='tv-east'){
+  chooseView('walk',[-2.70,-9.17]);walkYaw=Math.atan2(-2.75,.375);walkPitch=-.34;
+}else if(initialView==='courtyard'){
   chooseView('walk',[-.31,-16.45]);walkYaw=Math.PI-.12;walkPitch=-.035;
 }else if(initialView==='closet'){
   chooseView('walk',[4.53,-4.105]);walkYaw=-.065;walkPitch=-.168;

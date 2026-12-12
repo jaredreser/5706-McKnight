@@ -2,6 +2,20 @@
 
 A browser walkthrough reconstructing the Reser family home at 5706 McKnight in **1981 and 1987**.
 
+## Family photographs of the front entrance, hammock and TV room
+
+[Stand outside the 1981 front doors](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=front-brass&year=1981) just beyond their opening distance. IMG_0104 shows matching brass thumb latches and tapered pulls on clipped-corner plates. The single deadbolt and peephole are on the right. The ribbed letter flap is on the left. The same hardware follows the doors when they swing open and when the paint changes in 1987.
+
+[Look toward the garage from the yard](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=hammock&year=1981). IMG_0103 places the chain on the siding just north of the pedestrian door, opposite a flared tree trunk with a dark wrap. The north fence has thin red boards woven between battens. The east fence retains its upright weathered boards. The trunk position, hook height and carriage clearance are estimated from the photograph. Both years retain the walk-through hammock, with the early child seat and later tire swing on the same tree.
+
+[Look east across the TV room](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=tv-east&year=1981). IMG_0105 and IMG_0027 show the striped chair beside a low oak cupboard with books above. The new rug repeats the visible angular border, dark tapered shapes, light diamonds and small crosses. The upper shelf and the hidden portions of the weave are inferred.
+
+| Room view | Detail |
+| --- | --- |
+| ![Double doors](dist/previews/family-entrance.webp) | ![Brass pulls and letter flap](dist/previews/brass-pulls.webp) |
+| ![Carriage and hammock by the garage](dist/previews/garage-hammock.webp) | ![Red basket-weave fence](dist/previews/woven-cedar.webp) |
+| ![Cupboard and chair](dist/previews/east-cupboard.webp) | ![Rug and upholstery](dist/previews/tv-room-weave.webp) |
+
 ## The painted shirt and summer playset
 
 In the [1987 closet](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=closet&year=1987), press **Space** or tap **Next outfit**. Three hangers are visible at a time. The first group centers the hand-painted shirt between the RESER shirt and the taekwondo uniform. Advance the rail to see the bicycle polo and the patterned sweater from the backyard pictures.

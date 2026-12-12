@@ -250,9 +250,9 @@ export function buildPhotoProps(THREE,site){
   {
     const id='photo-baby-carriage';
     const scale=.87;
-    const p=item(id,'Navy and cream baby carriage',-3.65,-24.0,.84*scale,1.68*scale,1.39*scale,yardY,{
+    const p=item(id,'Navy and cream baby carriage',-3.48,-20.62,.84*scale,1.68*scale,1.39*scale,yardY,{
       symbol:'pram',photoReference:'IMG_9952.jpeg',modelScale:scale,eras:[1981],eraBasis:'1981-only placement requested by Jared; the source album photograph is labeled March 1982.',
-      notes:'Dark navy/cream body, curved side decoration, high hood, large pale spokes and thin tires follow the March 1982 photograph. Approximately 1.19 m tall, 1.29 m long including handle and 0.69 m wide. Position beside the garage and dimensions are inferred.'
+      notes:'Dark navy/cream body, curved side decoration, high hood, large pale spokes and thin tires follow the March 1982 photograph. Approximately 1.19 m tall, 1.29 m long including handle and 0.69 m wide. IMG_0103 places it by the garage corner on the near side of the pedestrian door. The exact clearance is inferred.'
     });
     p.scale.setScalar(scale);
     const radius=.248;

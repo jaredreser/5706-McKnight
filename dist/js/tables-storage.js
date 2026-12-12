@@ -192,40 +192,80 @@ export function buildTablesStorage(THREE,site,plan,assets={}){
   // than crowding the room with an additional cabinet. The northward shift
   // gives the photo-scaled armchair space beside the sofa and clear of entry.
   {
-    const cabinetWood=kit.material('Photographed family book cabinet warm oak wood',0xaf793f,{roughness:.51});
-    const doorWood=kit.material('Photographed book cabinet flat oak veneer doors',0xbb854e,{roughness:.50});
-    const cabinetEdge=kit.material('Photographed book cabinet darker oak edge wood',0x936032,{roughness:.56});
-    const cabinet=kit.item({id:'family-bookshelf',name:'Photographed oak book cabinet with two lower doors',roomId:'family',x:.20,z:-10.05,width:1.02,depth:.40,height:1.57,yaw:-Math.PI/2,category:'storage',symbol:'shelf',sourcePhoto:'IMG_0027.jpeg',
-      notes:'Replaces the earlier generic open bookcase at the same east wall with the photographed warm oak two-door base and books above. Estimated 1.02×0.40×1.57 m envelope; lower top 0.93 m. Moved north from (0.25,-9.25) to (0.20,-10.05) to retain a clear central route around the right armchair. Exact upper extent, dimensions and hidden construction are inferred.'});
-    for(const side of [-1,1])for(const front of [-1,1])kit.box(cabinet,'Book cabinet short square oak foot',.070,.105,.070,side*.438,.0525,front*.145,cabinetEdge);
-    kit.box(cabinet,'Book cabinet lower enclosed case',.982,.790,.364,0,.500,-.012,cabinetWood);
-    kit.box(cabinet,'Book cabinet dark narrow door reveal',.941,.716,.008,0,.511,.174,inset);
-    for(const side of [-1,1]){
-      const x=side*.239;
-      kit.box(cabinet,'Book cabinet plain flat oak door',.466,.699,.017,x,.512,.181,doorWood);
-      kit.box(cabinet,'Book cabinet fine door edge stile',.012,.697,.006,x+side*.224,.512,.192,cabinetWood);
-      const knob=kit.cylinder(cabinet,'Book cabinet small round brass door knob',.010,.010,.010,side*.065,.711,.195,brass,14);knob.rotation.x=Math.PI/2;
-      for(const y of [.285,.740])kit.box(cabinet,'Book cabinet small brass door hinge',.010,.032,.004,side*.478,y,.184,brass);
+    // IMG_0105 looks east. The deep two-door base stands to the left of
+    // the striped chair. Books rest just behind its projecting oak lip.
+    const cabinetWood=kit.material('Photographed family book cabinet warm oak wood',0xbf874f,{roughness:.51});
+    const doorWood=kit.material('Photographed book cabinet flat oak veneer doors',0xca925a,{roughness:.47,wood:false});
+    const cabinetEdge=kit.material('Photographed book cabinet darker oak edge wood',0xa06b3f,{roughness:.56});
+    const pulls=kit.material('Book cupboard rounded brass knobs',0xe1b872,{roughness:.29,metalness:.42});
+    if(typeof document!=='undefined'&&!doorWood.map){
+      // Trace the nested V-shaped growth rings across both cupboard doors.
+      const canvas=document.createElement('canvas');canvas.width=768;canvas.height=480;
+      const ctx=canvas.getContext('2d');
+      if(ctx){
+        const pixels=ctx.createImageData(768,480);
+        let seed=5706;
+        for(let y=0;y<480;y++)for(let x=0;x<768;x++){
+          const dx=(x%384)-185,dy=y+65;
+          const bend=dx+7*Math.sin(.021*y+.009*x)+2*Math.sin(y*.056+x*.034);
+          const phase=Math.hypot(bend,dy*.32)*.52+.8*Math.sin(.018*x+.04*y)+.12*Math.sin(x*.25+y*.057);
+          const ring=Math.sin(phase);
+          seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+          const n=5*ring-20*Math.max(0,ring)**10+4*Math.sin(.185*phase)+10*(seed/4294967296-.5);
+          const k=(y*768+x)*4;
+          pixels.data.set([192+n,135+n,82+.75*n,255],k);
+        }
+        ctx.putImageData(pixels,0,0);
+        doorWood.map=new THREE.CanvasTexture(canvas);doorWood.map.colorSpace=THREE.SRGBColorSpace;
+        doorWood.map.anisotropy=4;doorWood.color.setHex(0xffffff);
+      }
     }
-    board(cabinet,'Book cabinet wide lower top ledge',1.02,.40,.041,.889,cabinetWood,{radius:.010});
-    kit.box(cabinet,'Book cabinet lower horizontal oak trim',1.008,.052,.026,0,.112,.171,cabinetEdge);
-    kit.box(cabinet,'Book cabinet narrow front plinth moulding',1.012,.014,.024,0,.145,.178,cabinetWood);
-    // A restrained scalloped apron echoes the visible foot-level outline.
-    const apron=new THREE.Shape();apron.moveTo(-.484,0);apron.lineTo(.484,0);apron.lineTo(.484,-.046);apron.lineTo(.315,-.046);apron.quadraticCurveTo(.280,-.008,.245,-.046);apron.lineTo(-.245,-.046);apron.quadraticCurveTo(-.280,-.008,-.315,-.046);apron.lineTo(-.484,-.046);apron.closePath();
-    kit.mesh(cabinet,'Book cabinet modest shaped lower apron',new THREE.ExtrudeGeometry(apron,{depth:.018,bevelEnabled:false,curveSegments:6}),cabinetEdge,0,.091,.151);
-    kit.box(cabinet,'Bookcase upper oak back',.980,.617,.016,0,1.247,-.184,cabinetEdge);
-    for(const side of [-1,1])kit.box(cabinet,'Bookcase upper oak side',.026,.640,.360,side*.484,1.250,-.009,cabinetWood);
-    board(cabinet,'Bookcase upper oak cap',1.02,.40,.035,1.535,cabinetWood,{radius:.008});
-    const bookColors=[0x4a3329,0x343b3a,0x775849,0x5b392c,0x9c7e54,0x433e3c,0x596062];
-    const bookMaterials=bookColors.map((color,index)=>kit.material(`Photographed family cabinet dark cloth book ${index+1}`,color,{roughness:.94,wood:false}));
-    const bookWidths=[.055,.058,.041,.070,.050,.064,.046,.052,.066,.044,.059,.049,.055,.047];
-    let bookX=-.421;
-    for(let index=0;index<bookWidths.length;index++){
-      const width=bookWidths[index],height=.275+(index%5)*.032,depth=.217+(index%3)*.012,x=bookX+width/2;
-      kit.box(cabinet,'Photographed cabinet upright cloth book',width,height,depth,x,.934+height/2,.015,bookMaterials[index%bookMaterials.length]);
-      kit.box(cabinet,'Photographed cabinet book cream top page edge',width-.009,.003,depth-.014,x,.934+height-.004,.016,paper);
-      for(const y of [.934+height*.14,.934+height*.86])kit.box(cabinet,'Photographed book restrained spine band',width-.014,.005,.002,x,y,.016+depth/2,lightWood);
-      bookX+=width+.006;
+    const cabinet=kit.item({id:'family-bookshelf',name:'East-wall oak cupboard with recessed bookshelves',roomId:'family',x:.20,z:-10.05,width:1.02,depth:.40,height:1.57,yaw:-Math.PI/2,category:'storage',symbol:'shelf',sourcePhoto:'IMG_0105.jpeg',sourcePhotos:['IMG_0105.jpeg','IMG_0027.jpeg'],
+      notes:'Flat paired oak doors with high brass knobs, a raised plinth and a thick ledge beneath the book row. IMG_0105 shows a matching set of slender volumes on the left. Upper shelf contents and dimensions beyond the print are inferred. The east-wall footprint remains clear of the hall.'});
+    const ledge=.772;
+    kit.box(cabinet,'Cupboard shadow plinth',.934,.061,.335,0,.0305,-.022,inset);
+    kit.box(cabinet,'Cupboard oak toe rail',.995,.054,.373,0,.078,-.008,cabinetWood);
+    kit.box(cabinet,'Cupboard base molding',1.004,.015,.014,0,.062,.18,cabinetEdge);
+    kit.box(cabinet,'Cupboard carcass',.996,.62,.341,0,.410,-.019,cabinetWood);
+    kit.box(cabinet,'Cupboard door reveal',.949,.606,.01,0,.407,.154,inset);
+    for(const side of [-1,1]){
+      const face=kit.box(cabinet,'Book cabinet plain flat oak door',.466,.597,.020,side*.235,.407,.168,doorWood);
+      const uv=face.geometry.attributes.uv;
+      for(let i=0;i<uv.count;i++)uv.setX(i,uv.getX(i)/2+(side>0?.5:0));
+      for(const y of [.210,.633])kit.box(cabinet,'Brass cupboard hinge',.009,.040,.009,side*.474,y,.17,pulls);
+      const spindle=kit.cylinder(cabinet,'Cupboard knob backplate',.017,.017,.007,side*.070,.562,.180,cabinetEdge,24);
+      spindle.rotation.x=Math.PI/2;
+      kit.mesh(cabinet,'Cupboard round brass knob',new THREE.SphereGeometry(.014,20,12),pulls,side*.070,.562,.193);
+    }
+    board(cabinet,'Cupboard thick oak ledge',1.02,.40,.062,ledge-.062,cabinetWood,{radius:.007});
+    kit.box(cabinet,'Bookshelf recessed oak back',.980,.763,.016,0,1.153,-.184,cabinetEdge);
+    for(const side of [-1,1])kit.box(cabinet,'Bookshelf upright',.026,.763,.317,side*.478,1.153,-.032,cabinetWood);
+    board(cabinet,'Shelf above collected volumes',.966,.324,.029,1.134,cabinetWood,{radius:.005,z:-.029});
+    board(cabinet,'Bookcase upper oak cap',1.02,.365,.035,1.535,cabinetWood,{radius:.008,z:-.01});
+    const books=[0x503128,0x2e373a,0x77463b,0x564134,0xc2a47c,0x403d42,0x59605d].map((color,i)=>kit.material('Family room book cloth '+i,color,{roughness:.84,wood:false}));
+    const gilt=kit.material('Worn gilt on cloth bindings',0xc29f64,{roughness:.58,metalness:.17});
+    function volume(x,y,w,h,d,index,series=false){
+      const center=x+w/2,z=.113+.008*Math.sin(x*120);
+      kit.box(cabinet,series?'Matching slim volume':'Clothbound family book',w-.0016,h,d,center,y+h/2,z-d/2,books[index]);
+      kit.box(cabinet,'Top page edges',w-.005,.002,d-.017,center,y+h-.003,z-d/2,paper);
+      for(const v of series?[.11,.77,.82,.91]:[.12,.70,.75]){
+        kit.box(cabinet,'Gilt spine rule',w*(series?.47:.72),.002,.0015,center,y+h*v,z+.001,gilt);
+      }
+      if(series)kit.box(cabinet,'Slim vertical gilt stamp',.0024,.085,.001,center,y+h*.55,z+.001,gilt);
+      else for(let i=0;i<3;i++)kit.box(cabinet,'Stamped title line',w*(i===2?.32:.58),.0025,.001,center,y+h*.65-i*.007,z+.001,gilt);
+      return x+w;
+    }
+    let x=-.445;
+    for(let i=0;i<16;i++)x=volume(x,ledge,.0185,.331,.225,0,true);
+    for(const [w,h,col] of [[34,340,4],[34,338,4],[65,335,3],[44,299,2],[43,304,2],[46,276,0],[30,262,4],[48,267,1],[48,264,6],[55,279,5],[22,268,4],[25,243,0],[28,218,3],[23,259,2],[19,297,5],[15,210,6]]){
+      x=volume(x,ledge,w/1000,h/1000,.195+w/2000,col);
+    }
+    let upper=-.444;
+    for(let j=0;j<8;j++)upper=volume(upper,1.163,.041+.005*(j%3),.237+.017*((j*3)%5),.19,(j+2)%7);
+    for(let j=0;j<3;j++){
+      const w=.293-.013*j,y=1.163+j*.047,xc=.264-j*.013;
+      kit.box(cabinet,'Stacked linen cover',w,.046,.194,xc,y+.023,-.002,books[5-j]);
+      kit.box(cabinet,'Stacked page edge',w-.009,.035,.009,xc,y+.023,.095,paper);
     }
   }
 
