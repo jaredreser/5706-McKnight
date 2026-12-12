@@ -171,8 +171,8 @@ export function buildGarageContents(THREE,site){
   box(trike,'tricycle blue rear standing plate',0,.215,.34,.53,.025,.20,mat.trikeBlue);
   for(let k=-3;k<=3;k++)box(trike,'tricycle tread plate rib',k*.067,.231,.34,.012,.008,.17,mat.cream);
 
-  // The east-wall row is near the front, clear of the raised right door.
-  const tools=item('garage-yard-tools','Broom, rake and mop',right-.19,front-.55,.29,.94,1.80,0,
+  // Hang the tools by the workbench at the far end of the same wall.
+  const tools=item('garage-yard-tools','Broom, rake and mop',right-.139,back+.55,.29,.94,1.80,0,
     'Broom, rake and mop along the east wall, as labeled in the drawing.');
   box(tools,'garden tool wall rack',.10,1.43,0,.045,.12,.85,mat.woodEdge);
   for(const z of [-.29,0,.29]){

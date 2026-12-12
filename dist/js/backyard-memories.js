@@ -245,7 +245,8 @@ export function buildBackyardMemories(THREE,site){
   // The family photographs show an open rope-net hammock fixed to the garage,
   // not a cloth hammock on a separate post. This span reaches both real anchors.
   {
-    const wallX=site.garage.x1-site.garage.wallInset,wallAnchor=[wallX+.031,-22.30];
+    // Anchor to the solid strip between the pedestrian door and bay corner.
+    const wallX=site.garage.x1-site.garage.wallInset,wallAnchor=[wallX+.031,site.garage.z1-site.garage.wallInset-.20];
     const treeCenter=[-.80,-19.65],dx=treeCenter[0]-wallAnchor[0],dz=treeCenter[1]-wallAnchor[1],distance=Math.hypot(dx,dz);
     const treeAnchor=[treeCenter[0]-dx/distance*.14,treeCenter[1]-dz/distance*.14];
     const span=distance-.14,halfSpan=span/2,yaw=-Math.atan2(dz,dx);

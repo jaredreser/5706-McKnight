@@ -114,7 +114,10 @@ export const site = {
         east:{centerFraction:.80,width:1.70,height:1.48,sillAboveBase:.53,columns:2,rows:3,shutterWidth:.42},
       },
       // Jared confirmed the family room had a large window here, not a door.
-      familyWindow: {width:2.60,height:1.40,sillAboveFloor:.65},
+      // Both heads line up under the eave in IMG_0080. IMG_0032 shows
+      // three equal bays reaching nearly to the floor of the family room.
+      familyWindow: {x:-1.12,width:2.70,height:1.88,sillAboveFloor:.24},
+      hallWindow: {x:1.12,width:.48,height:.76,sillAboveFloor:1.36},
       // IMG_0082 looks up the driveway. The high single light lines up with
       // the sink, and the deeper two-light opening fits beyond the wall cabinets.
       westWindows: [
@@ -149,6 +152,9 @@ export const site = {
     ...boxFromPixels(110, 331, 278, 490),
     wallY: 0.22, wallHeight: 2.45, eaveY: 2.85, ridgeY: 4.28,
     wallInset: 0.25,
+    // East-facing pedestrian entrance near the south corner, IMG_0096.
+    sideDoor:{x:fromPixel(278,490)[0]-.25,z:fromPixel(278,490)[1]-.25-.94,
+      width:.86,height:2.04,axis:'z',normal:[1,0,0],landingDepth:.92,stepDepth:.60},
   },
   driveway: {
     points: [
@@ -178,6 +184,11 @@ const insidePolygon=(x,z,points)=>{
 export function surfaceHeight(x, z) {
   const g = site.garage;
   if (x > g.x0 + .25 && x < g.x1 - .25 && z > g.z0 + .25 && z < g.z1 - .25) return g.wallY;
+  const side=g.sideDoor;
+  if(Math.abs(z-side.z)<side.width/2+.10 && x>=side.x){
+    if(x<=side.x+side.landingDepth)return g.wallY;
+    if(x<=side.x+side.landingDepth+side.stepDepth)return (g.wallY+site.yardHeight+.018)/2;
+  }
   const h = site.house;
   const inMain=x>h.main.x0+h.wallInset&&x<h.main.x1-h.wallInset&&z>h.main.z0+h.wallInset&&z<=h.main.z1-h.porchDepth;
   const inWing=[h.westWing,h.eastWing].some(b=>x>b.x0+h.wallInset&&x<b.x1-h.wallInset&&z>b.z0+h.wallInset&&z<h.main.z0+h.wallInset+.15);

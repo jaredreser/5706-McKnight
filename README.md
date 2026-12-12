@@ -2,6 +2,14 @@
 
 A browser walkthrough reconstructing the Reser family home at 5706 McKnight in **1981 and 1987**.
 
+## From the backyard
+
+[Face the courtyard in 1981](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=courtyard&year=1981) or [walk to the east garage door](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=garage-side). In both years, the kitchen door, utility screen and garage side door swing open within 10 feet from either side. Walk beyond 11 feet and they swing shut again. The overhead garage doors still use the buttons on the center pier.
+
+The family photograph shows three equal sections, a low sill, fine glazing bars and gathered curtains. The wider backyard photo places the small, high sash over the end of the private hall in this layout. The exact sizes, hinge directions and distance from the garage corner are estimates. The hammock attaches to the narrow wall strip beside the side door. The tool rack moved along the same wall to clear the opening.
+
+[Courtyard window detail](dist/previews/courtyard-glazing.webp) · [Both house doors](dist/previews/backyard-north.webp) · [Garage side entrance](dist/previews/garage-side-entry.webp)
+
 ## The view through the front doors
 
 [Start just inside the entrance](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=entry) in either year. From there you can walk left into the living room, continue to the family room on the left, or turn right through the framed opening to the bedrooms. The former open junction now ends at a six-panel closet door on the front door centerline. Walk up to the knob and press Space or tap Interact to open it.

@@ -88,13 +88,18 @@
 <polygon points="221.5,292.424 285.3,292.424 285.3,273.864 221.5,273.864" fill="#ebe8dc" stroke="#aeb8a3" stroke-width="1"/>
 <line x1="227.3" y1="322.584" x2="279.5" y2="322.584" stroke="#9aac92" stroke-width="1.4" />
 </g>
-<rect x="432.784" y="492.793" width="150.8" height="12.18" fill="#e1eeea" stroke="none" stroke-width="0"/>
-<line x1="432.784" y1="496.563" x2="583.584" y2="496.563" stroke="#6b9287" stroke-width="1.4" />
-<line x1="432.784" y1="501.203" x2="583.584" y2="501.203" stroke="#6b9287" stroke-width="1.4" />
-<line x1="432.784" y1="493.083" x2="432.784" y2="504.683" stroke="#6b9287" stroke-width="1.2" />
-<line x1="483.051" y1="493.083" x2="483.051" y2="504.683" stroke="#6b9287" stroke-width="1.2" />
-<line x1="533.317" y1="493.083" x2="533.317" y2="504.683" stroke="#6b9287" stroke-width="1.2" />
-<line x1="583.584" y1="493.083" x2="583.584" y2="504.683" stroke="#6b9287" stroke-width="1.2" />
+<rect x="411.74" y="492.793" width="156.6" height="12.18" fill="#e1eeea" stroke="none" stroke-width="0"/>
+<line x1="411.74" y1="496.563" x2="568.34" y2="496.563" stroke="#6b9287" stroke-width="1.4" />
+<line x1="411.74" y1="501.203" x2="568.34" y2="501.203" stroke="#6b9287" stroke-width="1.4" />
+<line x1="411.74" y1="493.083" x2="411.74" y2="504.683" stroke="#6b9287" stroke-width="1.2" />
+<line x1="463.94" y1="493.083" x2="463.94" y2="504.683" stroke="#6b9287" stroke-width="1.2" />
+<line x1="516.14" y1="493.083" x2="516.14" y2="504.683" stroke="#6b9287" stroke-width="1.2" />
+<line x1="568.34" y1="493.083" x2="568.34" y2="504.683" stroke="#6b9287" stroke-width="1.2" />
+<rect x="606.04" y="492.793" width="27.84" height="12.18" fill="#e1eeea" stroke="none" stroke-width="0"/>
+<line x1="606.04" y1="496.563" x2="633.88" y2="496.563" stroke="#6b9287" stroke-width="1.4" />
+<line x1="606.04" y1="501.203" x2="633.88" y2="501.203" stroke="#6b9287" stroke-width="1.4" />
+<line x1="606.04" y1="493.083" x2="606.04" y2="504.683" stroke="#6b9287" stroke-width="1.2" />
+<line x1="633.88" y1="493.083" x2="633.88" y2="504.683" stroke="#6b9287" stroke-width="1.2" />
 <rect x="739.73" y="227.502" width="53.94" height="12.18" fill="#e1eeea" stroke="none" stroke-width="0"/>
 <line x1="739.73" y1="231.272" x2="793.67" y2="231.272" stroke="#6b9287" stroke-width="1.4" />
 <line x1="739.73" y1="235.912" x2="793.67" y2="235.912" stroke="#6b9287" stroke-width="1.4" />

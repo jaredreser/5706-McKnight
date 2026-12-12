@@ -108,7 +108,8 @@ globalThis.matchMedia=()=>({matches:!touchMode});
 globalThis.innerWidth=1280;globalThis.innerHeight=800;globalThis.devicePixelRatio=1;
 const explicitAerial=process.argv.includes('--aerial');
 const entryLink=process.argv.includes('--entry');
-globalThis.location={href:entryLink?'http://localhost/?view=entry':explicitAerial?'http://localhost/?view=aerial':'http://localhost/'};
+const yardLink=['courtyard','garage-side'].find(id=>process.argv.includes('--'+id));
+globalThis.location={href:yardLink?'http://localhost/?view='+yardLink:entryLink?'http://localhost/?view=entry':explicitAerial?'http://localhost/?view=aerial':'http://localhost/'};
 globalThis.requestAnimationFrame=fn=>frameQueue.push(fn);
 const fixturePhoto=canvasModule.createCanvas(80,50),fixtureContext=fixturePhoto.getContext('2d');
 fixtureContext.fillStyle='#8f7054';fixtureContext.fillRect(0,0,80,50);
@@ -195,6 +196,15 @@ try{
     return(c.maxY??Infinity)>floor+.06&&(c.minY??-Infinity)<floor+1.85&&x>c.minX-.22&&x<c.maxX+.22&&z>c.minZ-.22&&z<c.maxZ+.22;
   };
   const blocked=(x,z)=>solid.some(c=>c.enabled!==false&&occupiesAvatar(c,x,z));
+  if(yardLink){
+    const garage=yardLink==='garage-side';
+    const door=model.house.group.userData[garage?'garageSideDoor':'kitchenDoor'];
+    assert.equal(blocked(model.player.x,model.player.z),false);
+    assert(Math.hypot(model.player.x-door.x,model.player.z-door.z)>3.048);
+    assert.equal(Math.abs(model.house.group.getObjectByName(garage?'house-garageSideDoor':'house-kitchenDoor').rotation.y),0);
+    assert(Math.abs(model.player.yaw-(garage?Math.PI/2:Math.PI-.12))<.001);
+    model.chooseView('walk',[1.35,8.8]);
+  }
   const clickYear=year=>{
     const changed=model.year!==year;
     const button=years.find(candidate=>Number(candidate.dataset.year)===year);
@@ -552,11 +562,11 @@ try{
 
   // Exercise the confirmed rear entrances through the actual view handlers,
   // key events, RAF movement and furnished collision set in both eras.
-  const rearDoors=[['kitchenDoor','kitchen',[1,0,0]],['utilityDoor','utility',[0,0,-1]]];
-  const doorCategories=['frontDoor','kitchenDoor','utilityDoor'].map(id=>{
+  const rearDoors=[['kitchenDoor','kitchen',[1,0,0]],['utilityDoor','utility',[0,0,-1]],['garageSideDoor','garage',[1,0,0]]];
+  const doorCategories=['frontDoor','kitchenDoor','utilityDoor','garageSideDoor'].map(id=>{
     const group=model.house.group.getObjectByName('house-'+id);assert(group,`Actual house exposes ${id} visibility`);return group;
   });
-  const closedDoorColliders=['closed front entrance','closed kitchen exterior door','closed utility exterior door'].map(name=>{
+  const closedDoorColliders=['closed front entrance','closed kitchen exterior door','closed utility exterior door','closed garageSide exterior door'].map(name=>{
     const collider=model.house.colliders.find(c=>c.name===name);assert(collider,`Missing ${name}`);return collider;
   });
   const faceDirection=(dx,dz)=>{
@@ -566,9 +576,9 @@ try{
   for(const year of [1981,1987]){
     clickYear(year);
     for(const view of ['front','rooms','yard','cutaway','walk']){
-      model.chooseView(view);tick(1);
-      const open=['rooms','cutaway','walk'].includes(view);
-      for(const group of doorCategories.slice(1))assert.equal(visibleInScene(group),!open,`${year}: ${group.name} follows actual ${view} visibility`);
+      model.chooseView(view,view==='walk'?[1.35,8.8]:undefined);tick(1);
+      const open=['rooms','cutaway'].includes(view);
+      for(const group of doorCategories.slice(1))assert.equal(visibleInScene(group),true,`${year}: ${group.name} follows actual ${view} visibility`);
       for(const collider of closedDoorColliders.slice(1))assert.equal(collider.enabled,!open,`${year}: ${collider.name} follows actual ${view} collision state`);
     }
     const entry=model.house.group.userData.frontDoor;
@@ -616,12 +626,16 @@ try{
     for(const [keyName,roomId,normal]of rearDoors){
       const door=model.house.group.userData[keyName];assert(door,`Missing ${keyName} metadata`);assert.deepEqual(door.normal,normal);
       const room=model.floorPlan.rooms.find(room=>room.id===roomId),start=[door.x+normal[0]*.78,door.z+normal[2]*.78];
+      model.chooseView('walk',start);
       assert.equal(blocked(...start),false,`${year}: outside ${roomId} approach is blocked`);
-      model.chooseView('walk',start);faceDirection(-normal[0],-normal[2]);
+      faceDirection(-normal[0],-normal[2]);
       key('ArrowUp');for(let frame=0;frame<54;frame++){tick();assert.equal(blocked(model.player.x,model.player.z),false,`${year}: full avatar overlaps a solid while entering ${roomId}`);}key('ArrowUp',false);
       const progress=(model.player.x-door.x)*normal[0]+(model.player.z-door.z)*normal[2];
       assert(progress<-.62,`${year}: real walking stops before crossing the ${roomId} threshold`);
-      assert(pointInPolygon(model.player.x,model.player.z,room.polygon),`${year}: ${keyName} enters a room other than ${roomId}`);
+      if(roomId==='garage'){
+        const {x0,x1,z0,z1}=model.house.garage.innerBounds;
+        assert(model.player.x>x0&&model.player.x<x1&&model.player.z>z0&&model.player.z<z1);
+      }else assert(pointInPolygon(model.player.x,model.player.z,room.polygon),`${year}: ${keyName} enters a room other than ${roomId}`);
       key('ArrowDown');for(let frame=0;frame<54;frame++){tick();assert.equal(blocked(model.player.x,model.player.z),false,`${year}: full avatar overlaps a solid while leaving ${roomId}`);}key('ArrowDown',false);
       const outward=(model.player.x-door.x)*normal[0]+(model.player.z-door.z)*normal[2];
       assert(outward>.65,`${year}: real walking cannot leave through ${keyName}`);

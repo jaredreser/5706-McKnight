@@ -187,7 +187,7 @@ check('both eras retain clear furnished kitchen and utility entrances with stabl
     const floor=surfaceHeight(x,z);
     return colliders.filter(c=>c.enabled!==false&&(c.maxY??Infinity)>floor+.06&&(c.minY??-Infinity)<floor+1.85&&x>c.minX-.22&&x<c.maxX+.22&&z>c.minZ-.22&&z<c.maxZ+.22);
   };
-  const doors=[['kitchenDoor',[1,0,0]],['utilityDoor',[0,0,-1]]];
+  const doors=[['kitchenDoor',[1,0,0]],['utilityDoor',[0,0,-1]],['garageSideDoor',[1,0,0]]];
   for(const year of [1987,1981,1987]){
     furnishings.setEra(year);props.setEra(year);backyard.setEra(year);
     for(const open of [false,true]){
@@ -195,7 +195,8 @@ check('both eras retain clear furnished kitchen and utility entrances with stabl
       assert.equal(house.colliders,originalArray);originalReferences.forEach((c,i)=>assert.equal(house.colliders[i],c,'Door toggles must update the originally registered collider objects'));
       for(const [key,normal]of doors){
         const door=house.group.userData[key],leaf=house.group.getObjectByName('house-'+key);assert(door&&leaf,`Missing ${key}`);assert.deepEqual(door.normal,normal);
-        assert.equal(effectiveVisible(leaf),!open);
+        assert(effectiveVisible(leaf));
+        assert.equal(Math.abs(leaf.rotation.y),open?Math.PI/2:0);
         if(!open)assert(blockers(door.x,door.z).some(c=>c.name.startsWith('closed')),`${year}: closed ${key} loses collision`);
         else for(let d=-.70;d<=.80;d+=.05){
           const hits=blockers(door.x+normal[0]*d,door.z+normal[2]*d);

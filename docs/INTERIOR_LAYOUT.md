@@ -6,7 +6,7 @@ The entrance follows the views through the front door panes in IMG_0081 and IMG_
 
 The room polygons, partition lines, and clear doorway intervals live in `dist/js/floorplan.js`. Both the interactive interior and `dist/previews/interior-plan.svg` use this source. The drawing also imports `dist/js/site.js` for the measured exterior. Run `node scripts/create_floorplan.mjs` to regenerate the diagram and this document after editing the layout.
 
-The front, kitchen and utility entrances use the same coordinates, orientations and widths as the modeled house. Their clear widths from `site.house.exteriorOpenings` are **1.52 m**, **0.82 m** and **0.90 m**, respectively. The kitchen door faces east into the courtyard; the utility door faces north into the backyard. The family room retains its **2.60 × 1.40 m** courtyard-facing window. The former inferred utility opening on the west driveway wall is closed.
+The front, kitchen and utility entrances use the same coordinates, orientations and widths as the modeled house. Their clear widths from `site.house.exteriorOpenings` are **1.52 m**, **0.82 m** and **0.90 m**, respectively. The kitchen door faces east into the courtyard; the utility door faces north into the backyard. The family room has a low-sill **2.70 × 1.88 m** courtyard-facing window with three equal sections. The smaller sash to its east appears to line up with the private hall. The former inferred utility opening on the west driveway wall is closed.
 
 ## Confidence and dimensional approach
 

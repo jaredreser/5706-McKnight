@@ -1,3 +1,5 @@
+import {proximityDoor,trigger,release} from './proximity-door.js';
+
 // The two door faces are 62 cm behind the south brickwork. Dimensions are
 // estimates from the family pictures and the straight-on 2022 porch photo.
 export function buildFrontEntry(THREE,{x,y,wallZ,width,height,recess,jamb,head,paint,panelPaint,casing,glass,threshold,paving}){
@@ -170,14 +172,11 @@ export function buildFrontEntry(THREE,{x,y,wallZ,width,height,recess,jamb,head,p
   [...'5706'].forEach(numeral);
   // Keep the same collider objects for the lifetime of the app. The two
   // narrow obstacles follow the hinges even when the leaves are fully open.
-  const trigger=3.048,release=3.42;
   const closed={name:'closed front entrance',minX:x-half,maxX:x+half,minZ:z-thick,maxZ:z,minY:y,maxY:y+height,enabled:true};
   const swing=hinges.map(hinge=>({name:'swinging '+hinge.name,minY:y,maxY:y+height}));
   const returns=[-1,1].map(side=>({name:'front entry return',minX:x+side*(half+.085)-.085,maxX:x+side*(half+.085)+.085,
     minZ:z-.06,maxZ:wallZ,minY:y,maxY:y+fullHeight}));
-  let progress=0,targetOpen=false;
   function pose(t){
-    progress=t;
     const angle=Math.PI/2*t*t*(3-2*t);
     closed.enabled=t===0;
     for(let i=0;i<2;i++){
@@ -190,19 +189,7 @@ export function buildFrontEntry(THREE,{x,y,wallZ,width,height,recess,jamb,head,p
       c.minZ=base.z-leafWidth*Math.sin(angle)-.006;c.maxZ=base.z+thick;
     }
   }
-  function setOpen(open){
-    targetOpen=!!open;
-    pose(targetOpen?1:0);
-  }
-  function update(walker,dt,immediate=false){
-    const distance=Math.hypot(walker.x-x,walker.z-z);
-    if(immediate){setOpen(distance<=trigger);return;}
-    // Separate open and close radii prevent flutter at the ten-foot line.
-    if(distance<=trigger)targetOpen=true;
-    else if(distance>release)targetOpen=false;
-    const t=targetOpen?Math.min(1,progress+dt/.55):Math.max(0,progress-dt/.74);
-    if(t!==progress)pose(t);
-  }
+  const {setOpen,update}=proximityDoor(x,z,pose);
   return {group,hinges,colliders:[closed,...swing,...returns],setOpen,update,
     details:{sourcePhoto:'IMG_0046.jpeg',references:['IMG_0095.webp','IMG_0094.webp','IMG_0076.webp'],
     x,y,z,wallZ,recess,width,height,leaves:2,leafWidth,trigger,release,

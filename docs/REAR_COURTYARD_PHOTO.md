@@ -6,7 +6,19 @@
 
 The kitchen door opens through the east-facing return of the west wing, centered at X −3.299641 m, Z −12.00 m. Its modeled opening is 0.82 m wide and 2.04 m tall. The white leaf has small divided upper lights and a plain lower panel. The utility door opens north from the projecting west wing, centered at X −5.20 m, Z −14.458206 m based on IMG_0080.webp, with a 0.90 m by 2.04 m opening and pale-framed screen leaf. These coordinates are model values, not surveyed historical measurements.
 
-The earlier guessed west/driveway-facing utility opening is filled with continuous wall. The large family-room window remains a window. Neither door creates a route through that room. Both rear entrances share the existing door visibility/collision control used by the front entrance: walking and cutaway modes open the leaves and remove only the corresponding closed-leaf colliders. Wall piers, headers and all other boundaries stay solid.
+The driveway wall is continuous brick. The kitchen and utility doors swing on their own hinges within 10 feet of a walker on either side and close beyond 3.42 m. The glazed kitchen door swings inward and the utility screen swings out. Both stay visible while open. The direction of each swing is inferred from the hardware and clearance.
+
+## The two window openings
+
+The family print shows three equal sections with gathered curtains, fine glazing bars and a thicker rail below the midpoint. The model gives each section nine upper lights and six lower lights, with an overall opening of 2.70 × 1.88 m. The low sill sits 0.24 m above the finished floor. The wall finish inside the family room and both curtains follow the opening.
+
+The wider view in `IMG_0080.webp` shows a second, much smaller window to the left from the lawn. Its two clear panes share a central rail. Its head aligns with the family window. The modeled opening is 0.48 × 0.76 m. Its position at X 1.12 m corresponds to the private hallway on the current plan. Dimensions and the hall assignment are estimates.
+
+## Garage side entrance
+
+The white two-panel door in `IMG_0096.webp` sits on the east wall near the driveway. The modeled doorway is 0.86 × 2.04 m and its center is 0.94 m from the south corner. The knob is on the right from the yard. A short concrete landing and a wall lantern follow the photo. The leaf swings outward to keep the east vehicle bay clear. The same 10-foot approach rule applies. The overhead doors retain their push buttons.
+
+## Utility room clearance
 
 The washer and dryer previously stood directly behind the corrected utility opening. They now face north against the south partition at the west end of the same room, centered at (−7.34, −12.94) and (−6.53, −12.94). The sewing table fits beneath the north window at (−6.99, −13.995), west of the door. Its depth is estimated at 0.48 m. The heater stays in place. The raised green planter moves from the kitchen landing to (−0.87, −11.95), beneath the broad window. These adjustments preserve useful circulation without enlarging the building or rooms.
 

@@ -40,7 +40,6 @@ const h=site.house,inset=h.wallInset,t=floorPlan.exteriorThickness;
 const left=h.main.x0+inset,right=h.main.x1-inset,front=h.main.z1-h.porchDepth,rear=h.main.z0+inset;
 const wx=h.westWing.x1-inset,wz=h.westWing.z0+inset,ex=h.eastWing.x0+inset,ez=h.eastWing.z0+inset;
 const outer=[[left,front],[right,front],[right,ez],[ex,ez],[ex,rear],[wx,rear],[wx,wz],[left,wz]];
-const courtX=(h.westWing.x1+h.eastWing.x0)/2;
 
 add(`<rect width="${width}" height="${height}" fill="${palette.paper}"/>`);
 text('5706 McKnight',70,65,40,palette.ink,'start','font-family="Georgia,serif"');
@@ -234,7 +233,8 @@ function windowVertical(x,z,w,direction=1,panels=2){
   for(const q of [.28,.72])line([x+t*direction*q,z-w/2],[x+t*direction*q,z+w/2],palette.blueLine,1.4);
   for(let i=0;i<=panels;i++){const at=z-w/2+w*i/panels;line([x,at],[x1,at],palette.blueLine,1.1);}
 }
-windowHorizontal(courtX,rear,doors.familyWindow.width,1,3);
+windowHorizontal(doors.familyWindow.x,rear,doors.familyWindow.width,1,3);
+windowHorizontal(doors.hallWindow.x,rear,doors.hallWindow.width,1,1);
 const span=right-left;
 for(const window of Object.values(doors.frontWindows))windowHorizontal(left+span*window.centerFraction,front,window.width??span*window.widthFraction,-1,window.columns);
 windowHorizontal(doors.utilityWindow.x,wz,doors.utilityWindow.width,1,2);

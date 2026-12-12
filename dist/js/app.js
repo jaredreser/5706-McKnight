@@ -341,7 +341,7 @@ function animate(now){
     }else{
       walkYaw-=command.steer*1.85*dt;const speed=1.75*(command.boost?2:1);
       moveWalk(0,command.forward*dt*speed);
-      house.updateFrontDoor(walkPos,dt);
+      house.updateDoors(walkPos,dt);
       interior.closet.update(walkPos,dt);
       walkPos.y=THREE.MathUtils.lerp(walkPos.y,surfaceHeight(walkPos.x,walkPos.z)+walkView.eyeHeight,Math.min(1,dt*12));
       perspective.position.copy(walkPos);perspective.rotation.order='YXZ';perspective.rotation.set(walkPitch,walkYaw,0);
@@ -393,7 +393,11 @@ const eraControls=createEraControls({document,initialYear,onChange:year=>applyYe
 applyYear(eraControls.getYear(),{announce:false});
 const initialView=new URL(location.href).searchParams.get('view');
 if(initialView==='entry')chooseView('walk',[floorPlan.entrance.axis,house.group.userData.frontDoor.z-.28]);
-else chooseView(['aerial','rooms','cutaway','front','yard','walk','plan'].includes(initialView)?initialView:'walk');
+else if(initialView==='courtyard'){
+  chooseView('walk',[-.31,-16.45]);walkYaw=Math.PI-.12;walkPitch=-.035;
+}else if(initialView==='garage-side'){
+  chooseView('walk',[-.60,site.garage.sideDoor.z]);walkYaw=Math.PI/2;walkPitch=-.075;
+}else chooseView(['aerial','rooms','cutaway','front','yard','walk','plan'].includes(initialView)?initialView:'walk');
 requestAnimationFrame(animate);
 
 // Small read-only inspection surface for verifying the geometry and running view checks.

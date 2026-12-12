@@ -230,6 +230,9 @@ if source.get('sceneMode')=='entrance-hall':
     scene.cycles.diffuse_bounces=1
     scene.cycles.sample_clamp_indirect=.85
 views={
+    'courtyard-glazing':{'position':(-.31,1.55,-16.45),'target':(-.89,1.57,-11.5),'lens':28},
+    'backyard-north':{'position':(1.0,1.70,-22),'target':(-1.78,1.63,-13.5),'lens':26},
+    'garage-side-entry':{'position':(.15,1.55,-20.6),'target':(-4.33,1.49,-23.27),'lens':30},
     'entrance-hall':{'position':(1.16,2.275,-2.32),'target':(1.29,2.035,-8.19),'lens':48},
     'hall-left-pane':{'position':(.825,2.27,-2.32),'target':(1.23,2.10,-8.19),'lens':46},
     'hall-right-pane':{'position':(1.88,2.31,-2.32),'target':(1.67,2.26,-8.19),'lens':48},
@@ -393,6 +396,8 @@ for name in args.views.split(','):
     name=name.strip();v=views[name]
     camera.location=xyz(v['position'])
     if detail_fill is not None:
+        # Avoid reflecting the preview light disk over the courtyard glazing.
+        detail_fill.visible_glossy=name not in ('courtyard-glazing','backyard-north')
         light_position=list(v['position']);light_position[1]+=.45
         detail_fill.location=xyz(light_position);aim(detail_fill,xyz(v['target']))
     if name in ('plan','rooms'):

@@ -109,7 +109,7 @@ export function buildTVRoomShell(THREE,site,plan,assets={}){
   wallFinish('East family/hall wall','z',eastFace,N+.012,S-t/2-.002,-1,partitionHoles('family-hall'));
   wallFinish('South sofa wall','x',southFace,L+t/2+.002,R-t/2-.002,-1,partitionHoles('family-living'));
   const h=site.house,window=h.exteriorOpenings.familyWindow;
-  const windowX=h.westWing&&h.eastWing?(h.westWing.x1+h.eastWing.x0)/2:cx;
+  const windowX=window.x;
   const windowBottom=h.wallY+.035+window.sillAboveFloor-plan.floorY;
   // The short new north return has its room-facing surface on the same N
   // plane as the courtyard wall. One continuous finish closes that join.

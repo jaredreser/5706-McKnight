@@ -304,9 +304,9 @@ check('the kitchen-family correction transfers floor area without changing the f
   assert.ok(transferred.intersectObject(familyFloor,false).length,'Transferred strip lacks the actual family-room floor');
   assert.equal(transferred.intersectObject(kitchenFloor,false).length,0,'Old kitchen floor overlaps the enlarged family room');
   const courtyard=house.group.userData.familyWindow;
-  close(courtyard.x,-.8071748878923768,1e-9,'unchanged courtyard window center');
+  close(courtyard.x,-1.12,1e-9,'family window center toward kitchen');
   close(courtyard.z,-11.498565022421525,1e-9,'unchanged exterior courtyard wall');
-  close(courtyard.width,2.6,1e-9,'unchanged courtyard window width');
+  close(courtyard.width,2.70,1e-9,'three equal family window sections');
   close(house.group.userData.kitchenDoor.x,-3.299641255605381,1e-9,'unchanged kitchen exterior doorway');
   close(house.group.userData.kitchenDoor.z,-12,1e-9,'unchanged kitchen exterior doorway center');
 });
@@ -361,7 +361,7 @@ check('roof-off review hides ceilings and door headers while preserving floors, 
 });
 
 check('closed exterior doors block and open apertures admit the full avatar below their headers',()=>{
-  const names=['frontDoor','kitchenDoor','utilityDoor'];
+  const names=['frontDoor','kitchenDoor','utilityDoor','garageSideDoor'];
   const doors=names.map(name=>{const door=house.group.userData[name];assert.ok(door,`Missing ${name}`);return door;});
   house.setDoorsOpen(false);
   for(const [index,door]of doors.entries()){
@@ -381,15 +381,69 @@ check('closed exterior doors block and open apertures admit the full avatar belo
       // Test actual visible triangles from both sides, at three body heights;
       // clear collider metadata alone cannot excuse an uncut brick/render face.
       for(const side of [-1,1])for(const offset of [-.12,0,.12])for(const y of [.35,1.10,1.78]){
-        const origin=new THREE.Vector3(door.x+normal[0]*side*.45+tangent[0]*offset,floorPlan.floorY+y,door.z+normal[2]*side*.45+tangent[2]*offset);
+        const origin=new THREE.Vector3(door.x+normal[0]*side*.45+tangent[0]*offset,(door.y??floorPlan.floorY)+y,door.z+normal[2]*side*.45+tangent[2]*offset);
         const cast=new THREE.Raycaster(origin,new THREE.Vector3(-normal[0]*side,0,-normal[2]*side),0,.90);
         const hits=cast.intersectObject(house.group,true).filter(hit=>hit.object.isMesh&&isVisible(hit.object));
         assert.equal(hits.length,0,`${year} ${names[index]} has a visible obstruction across its opening: ${hits.map(hit=>hit.object.name).join(', ')}`);
       }
     }
   }
-  for(const name of names.slice(1))assert.ok(!isVisible(house.group.getObjectByName('house-'+name)),`Open ${name} still has a solid visual leaf`);
+  for(const name of names.slice(1)){
+    const leaf=house.group.getObjectByName('house-'+name);
+    assert.ok(isVisible(leaf)&&Math.abs(leaf.rotation.y)>1.56,name+' swings clear and stays visible');
+  }
   setSceneEra(defaultYear);
+});
+
+check('yard doors open independently from either direction and close after passing',()=>{
+  for(const id of ['kitchen','utility','garageSide']){
+    const d=house.group.userData[id+'Door'],leaf=house.group.getObjectByName('house-'+id+'Door');
+    const closed=colliders.find(c=>c.name==='closed '+id+' exterior door');
+    const swinging=colliders.find(c=>c.name==='swinging '+id+' exterior door');
+    for(const side of [-1,1]){
+      const approach=(distance,dt)=>house.updateDoors({x:d.x+side*distance*d.normal[0],z:d.z+side*distance*d.normal[2]},dt);
+      house.setDoorsOpen(false);
+      approach(3.05,.8);assert(Math.abs(leaf.rotation.y)===0&&closed.enabled&&!swinging.enabled);
+      approach(3.047,.2);assert(Math.abs(leaf.rotation.y)>.1&&Math.abs(leaf.rotation.y)<1);
+      approach(.5,.45);assert(!closed.enabled&&swinging.enabled);
+      close(Math.abs(leaf.rotation.y),Math.PI/2,1e-6,id+' opens');
+      approach(-3.3,1);assert(!closed.enabled);
+      approach(-3.5,1);assert(closed.enabled&&!swinging.enabled);
+      close(Math.abs(leaf.rotation.y),0,1e-6,id+' closes');
+    }
+  }
+  const garage=house.group.userData.garageSideDoor;
+  const hook=backyard.items.find(item=>item.id==='backyard-hammock').attachments.garage;
+  assert(hook[2]>garage.z+garage.width/2+.12,'hammock attaches to fixed siding');
+  close(surfaceHeight(garage.x+.30,garage.z),site.garage.wallY,.001,'garage side stoop');
+  house.setDoorsOpen(true);
+});
+
+check('large divided courtyard window and small sash are real openings into separate rooms',()=>{
+  const {familyWindow:f,hallWindow:h,windowDetails}=house.group.userData;
+  close(f.bottom-floorPlan.floorY,.24,.01,'low sill');
+  close(f.bottom+f.height,h.bottom+h.height,1e-6,'matching heads');
+  assert(h.x-h.width/2>f.x+f.width/2&&h.height<f.height/2);
+  for(const [w,id,sections,columns,rows,name] of [[f,'family',3,3,5,'family room picture window'],[h,'hall',1,1,2,'small courtyard hall window']]){
+    const unit=windowDetails.find(v=>v.name===name);
+    assert.equal(unit.units.length,sections);
+    assert.equal(unit.divisions.columns,columns);
+    assert.equal(unit.divisions.upperRows+unit.divisions.lowerRows,rows);
+    assert.ok(blockers(w.x,w.z).some(c=>c.name.endsWith('window glazing')));
+    const room=floorPlan.rooms.find(r=>r.id===id);
+    for(const part of unit.units){
+      close(part.width,w.width/sections,1e-6,'equal sash widths');
+      const x=w.x-part.center;
+      assert(pointInPolygon(x,w.z+.35,room.polygon));
+      for(let j=0;j<rows;j++)for(let k=0;k<columns;k++){
+        const y=w.bottom+(j+.5)*w.height/rows,px=x+((k+.5)/columns-.5)*part.width;
+        const ray=new THREE.Raycaster(new THREE.Vector3(px,y,w.z-.43),new THREE.Vector3(0,0,1),0,.72);
+        const hits=ray.intersectObjects([house.group,interior.group,furnishings.group],true).filter(hit=>hit.object.isMesh&&isVisible(hit.object));
+        assert.equal(hits[0]?.object.material.name,'Rear window neutral glazing',name+' clear pane '+[j,k]);
+        assert(!hits.some(hit=>/interior exterior-wall finish|oak paneling/.test(hit.object.material.name)),name+' backing is cut through');
+      }
+    }
+  }
 });
 
 check('photographed kitchen and utility doors enter their named rooms while the family window stays a barrier',()=>{
@@ -705,7 +759,7 @@ check('rear hall faces a white interior corner while courtyard faces remain bric
       .filter(opaque).sort((a,b)=>a.distance-b.distance);
     assert.equal(hits[0]?.object.material.name,'Warm white interior exterior-wall finish','Exposed brick cap remains visible from rear hall');
   }
-  for(const [position,direction] of [[[1.30,1.9,-12.20],[0,0,1]],[[.9,1.9,-12.4],[1,0,0]]]){
+  for(const [position,direction] of [[[1.30,1.5,-12.20],[0,0,1]],[[.9,1.9,-12.4],[1,0,0]]]){
     const outer=new THREE.Raycaster(new THREE.Vector3(...position),new THREE.Vector3(...direction),0,1.2);
     const outside=outer.intersectObject(house.group,true).filter(opaque)[0];
     assert.equal(outside?.object.material.userData.role,'brick','Courtyard exterior must keep its brick finish');
