@@ -19,6 +19,9 @@ export const kitchenFamilyLayout=Object.freeze({
   northReturnZ:B-p/2,northReturnEndX:W,
   kidsTableShiftX:-.25,
 });
+// The photo fixes the window location. This short return is an inferred
+// interior detail that lets the full window face into the bedroom.
+const closetReturnX=3.04, closetReturnZ=-15.49;
 const rect=(x0,z0,x1,z1)=>[[x0,z0],[x1,z0],[x1,z1],[x0,z1]];
 const room=(id,name,polygon,label,kind,labelWidth,dimensionLabel='')=>({id,name,polygon,label,kind,labelWidth,dimensionLabel});
 const horizontal=(id,z,x0,x1,openings=[])=>({id,a:[x0,z],b:[x1,z],openings:openings.map(([id,x,width,kind='door'])=>({id,center:x-x0,width,height:2.04,kind}))});
@@ -51,8 +54,8 @@ export const floorPlan={
     room('office','Office',rect(3.55,-8.85,R,-5.55),[5.67,-7.17],'bedroom',3),
     room('upper-closet','Closet',rect(4.95,-10.15,R,-8.85),[6.38,-9.48],'closet',2.1),
     room('ensuite','Master bath',rect(4.95,-12.3,R,-10.15),[6.38,-11.22],'service',2.25),
-    room('master','Master bedroom',rect(3.9,EB,R,-12.3),[5.83,-14.15],'bedroom',3.2),
-    room('master-closet','Master closet',rect(E,EB,3.9,-13.95),[2.90,-14.92],'closet',1.7),
+    room('master','Master bedroom',[[closetReturnX,EB],[R,EB],[R,-12.3],[3.9,-12.3],[3.9,closetReturnZ],[closetReturnX,closetReturnZ]],[5.83,-14.15],'bedroom',3.2),
+    room('master-closet','Master closet',[[E,EB],[closetReturnX,EB],[closetReturnX,closetReturnZ],[3.9,closetReturnZ],[3.9,-13.95],[E,-13.95]],[2.90,-14.92],'closet',1.7),
     room('hall-bath','Hall bath',rect(E,-13.95,3.9,-11.25),[2.9,-12.65],'service',1.8),
     room('linen','Linen closet',rect(E,-11.25,3.9,-10.55),[2.9,-10.9],'closet',1.65),
   ],
@@ -81,7 +84,9 @@ export const floorPlan={
     vertical('east-bath-and-closet-hall',4.95,-12.3,-8.85,[['upper-closet-entry',-9.48,.80]]),
     horizontal('east-bath-closet',-10.15,4.95,R),
     horizontal('master-south',-12.3,3.9,R,[['master-entry',4.43,.86],['ensuite-entry',7.05,.82]]),
-    vertical('master-service-wall',3.9,EB,-10.55,[['master-closet-entry',-14.95,.82],['hall-bath-entry',-11.85,.80]]),
+    vertical('master-window-recess-side',closetReturnX,EB,closetReturnZ),
+    horizontal('master-window-recess-back',closetReturnZ,closetReturnX,3.9),
+    vertical('master-service-wall',3.9,closetReturnZ,-10.55,[['master-closet-entry',-14.95,.82],['hall-bath-entry',-11.85,.80]]),
     horizontal('master-closet-bath',-13.95,E,3.9),
     horizontal('hall-bath-linen',-11.25,E,3.9),
     horizontal('linen-south',-10.55,E,3.9,[['linen-entry',2.87,.90]]),

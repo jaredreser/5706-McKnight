@@ -41,7 +41,7 @@ The photographs are aged color prints, with differing light and noticeable warm 
 - The house brick has a muted reddish-brown palette, lightly varied faces, pale warm-gray mortar and small surface marks. The new front photographs refine the earlier orange-tan interpretation, and the surface relief is more restrained. The procedural repeat covers 0.92 by 0.90 m, representing four 230 mm brick modules and twelve 75 mm courses. These are practical scale estimates. The courses use a shared world origin across piers, window heads and lower wall sections.
 - House and garage roofs use dark reddish-brown shingles with staggered joints, subtle grain, and darker irregular lower edges. Jared's follow-up correction darkens the earlier tan-brown palette; `IMG_0031.jpeg` and `IMG_0033.jpeg` guide the subdued red-brown cast. The estimated exposure is 130 mm. Roof surfaces, valleys, ridges and eave outlines have not moved.
 - Garage siding uses broad 250 mm cream courses with fine vertical grain. Small modeled lower edges give the laps a shadow, and corner boards finish the wall ends.
-- Rear windows use thin pale aged-metal frames, recessed sash tracks, overlapping meeting rails, small sash latches, a light lower insect-screen layer, and shallow concrete-colored sills. Jared confirmed that the master bedroom has two separate windows on the north wall facing the backyard. Both have real openings through that same wall, and the previously inferred east-facing opening is closed. The existing master room and closet boundaries remain fixed. Side and rear aperture dimensions remain unchanged; the v24 east/front width correction is recorded below.
+- Rear windows use thin pale aged-metal frames, recessed sash tracks, overlapping meeting rails, small sash latches, a light lower insect-screen layer, and shallow concrete-colored sills. Jared confirmed that the master bedroom has two separate windows on the north wall facing the backyard. Both have real openings through that same wall, and the previously inferred east-facing opening is closed. The photo-based spacing and the inferred closet corner are described below.
 - Cream gutters and soffits follow the rear eaves and garage perimeter. Curved downspout offsets connect to the rear walls, and a small globe fitting sits beside the family-room window. The exact downspout and lamp positions are inferred from the photographed relationships.
 - The two concave courtyard wall joints are finished in warm-white plaster. Previously, the perpendicular wall strips stopped at the outer corner and exposed a 200 mm brick end inside the entrance-hall sightline. The corrected joints meet the existing finished interior wall planes while preserving the exterior brick faces and measured outline.
 
@@ -69,11 +69,15 @@ These corrections preserve the building footprint, room dimensions, roof surface
 
 ## Master-window correction
 
-The two north-facing master windows are confirmed by Jared's recollection. Each modeled aperture is provisionally 1.12 m wide and 1.26 m high, with a sill 0.725 m above the interior floor. Their centers are at X = 4.85 m and 6.85 m on the existing north wall, Z = -16.073 m. Both openings lie within the master bedroom, to the east of the closet partition. Their size and spacing are estimates, while their count and shared north-facing orientation are confirmed. The thin metal construction follows the historical backyard photographs. The plan drawings import the same opening configuration as the interactive geometry.
+Viewed from the backyard in `IMG_0079.webp`, the fence is at the left (east) and the courtyard is at the right (west). After allowing for perspective, the two centers sit about 18% and 69% of the way across the brick wall from its east corner. The framed widths are about 16% of the wall span. The heads sit just below the soffit, and a broad brick pier separates the windows. Both years use the same geometry.
+
+On the model’s 6.27 m brick face, the centers are X = 6.83 m and 3.65 m respectively. Each brick opening measures 0.93 × 1.36 m, and each casing is about 1.00 × 1.47 m. The bottom of the opening is 0.865 m above the bedroom floor. These dimensions come from the scaled photograph. The older photos continue to guide the sash details.
+
+The estimated closet partition previously met the brick wall inside the courtyard-side opening. Its last 0.38 m now turns around the window, leaving the full width visible from the bedroom and retaining the original closet doorway. The small recess is a modeling inference. The photograph shows only the exterior.
 
 The open garage bays, stored garage belongings, front entrance, interior room connections, calibrated site dimensions, and car placements are preserved. The later rear-door correction is described below. Roof and ceiling details remain in their existing visibility groups for cutaway views.
 
-These exterior finishes and details use original procedural textures and geometry. The complete reference photographs are also available as compact full-frame images in the television slideshow.
+These exterior finishes and details use original procedural textures and geometry. The television slideshow contains the family photos used for the historical reconstruction. IMG_0079 serves as a separate architectural reference.
 
 ## Window and roof-corner refinement
 

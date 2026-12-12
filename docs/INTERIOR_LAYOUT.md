@@ -33,8 +33,8 @@ The front porch is at the bottom of the drawing, the backyard at the top. Coordi
 | Office | 4.21 × 3.30 | 13.8 × 10.8 |  |
 | Closet | 2.81 × 1.30 | 9.2 × 4.3 | Storage zone |
 | Master bath | 2.81 × 2.15 | 9.2 × 7.1 |  |
-| Master bedroom | 3.86 × 3.57 | 12.7 × 11.7 |  |
-| Master closet | 2.01 × 1.92 | 6.6 × 6.3 | Storage zone |
+| Master bedroom | 4.72 × 3.57 | 15.5 × 11.7 | Bounding extents of an irregular zone |
+| Master closet | 2.01 × 1.92 | 6.6 × 6.3 | Bounding extents of an irregular zone |
 | Hall bath | 2.01 × 2.70 | 6.6 × 8.9 |  |
 | Linen closet | 2.01 × 0.70 | 6.6 × 2.3 | Storage zone |
 

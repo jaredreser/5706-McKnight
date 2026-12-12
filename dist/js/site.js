@@ -110,9 +110,10 @@ export const site = {
       },
       // Jared confirmed the family room had a large window here, not a door.
       familyWindow: {width:2.60,height:1.40,sillAboveFloor:.65},
-      // Jared confirmed two master windows on the north/backyard wall.
-      // Their exact spacing and dimensions are estimates within that room.
-      masterRearWindows: {centers:[4.85,6.85],width:1.12,height:1.26,sillAboveFloor:.725},
+      // IMG_0079, viewed from the yard: east is on the left. Frame centers
+      // fall 18% and 69% across the 6.27 m brick face from the east corner.
+      // These are wall cutouts. The casing adds about 7 cm in width and 11 cm in height.
+      masterRearWindows: {centers:[3.65,6.83],width:.93,height:1.36,sillAboveFloor:.865},
       // IMG_0032 and Jared identify the glass kitchen door on the courtyard
       // return and the screened utility door on the projecting rear wing.
       // Positions and widths are estimated within the calibrated shell.

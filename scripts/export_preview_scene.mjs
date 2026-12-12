@@ -41,6 +41,7 @@ const roomPhotoView=process.argv.includes('--room-photos');
 const tvRoomView=process.argv.includes('--tv-room');
 const propertyDetails=process.argv.includes('--property-details');
 const frontEntryView=process.argv.includes('--front-entry');
+const rearWindowView=process.argv.includes('--rear-windows');
 const tvPhotoIndex=Number(arg('--tv-photo-index','0'));
 const wardrobeOnly=process.argv.includes('--wardrobe-only');
 const closetToysOnly=process.argv.includes('--closet-toys-only');
@@ -127,6 +128,9 @@ if(closetToysOnly){
   // The Volvo's driveway is 171 mm above the street in the real scene.
   const plinth=new THREE.Mesh(new THREE.BoxGeometry(6,.171,8),new THREE.MeshStandardMaterial({color:0xb9b7aa,roughness:.88}));
   plinth.name='Driveway-height vehicle review floor';plinth.position.set(-10.065,.171/2,-6.25);plinth.receiveShadow=true;group.add(plinth);
+}else if(rearWindowView){
+  // Clear the camera's sightline for the window comparison with IMG_0079.
+  group.add(house.group,grounds.group,interior.group,furnishings.group);
 }else if(frontEntryView){
   // Close doorway reviews keep the real porch, shell and interior wall faces.
   // Omit unrelated furnishings and landscaping from this offline export only.
@@ -140,13 +144,13 @@ if(closetToysOnly){
   // distant generic neighbors are omitted to reduce offline render memory.
   group.add(house.group,grounds.group,interior.group,vehicles.group,furnishings.group,backyard.group,photoProps.group);
 }else group.add(house.group,grounds.group,neighborhood.group,interior.group,vehicles.group,furnishings.group,backyard.group,photoProps.group);
-if(!roomPhotoView&&!tvRoomView&&!interiorView&&!vehiclesOnly&&!wardrobeOnly&&!closetToysOnly&&!frontEntryView)group.add(buildDaylightSky(THREE));
+if(!roomPhotoView&&!tvRoomView&&!interiorView&&!vehiclesOnly&&!wardrobeOnly&&!closetToysOnly&&!frontEntryView&&!rearWindowView)group.add(buildDaylightSky(THREE));
 const propertyColor=vehiclesOnly||wardrobeOnly||closetToysOnly?null:applyPropertyColor(THREE,group,site.lot,{keepColorObjects:[house.group,interior.group,furnishings.group]});
 group.updateMatrixWorld(true);
 const payload={
   format:'three-mesh-preview-v1',
   description:'Actual scene geometry, transforms, UVs, instance colors and textures, including isolated original-pixel artwork, the reference-guided 1987 painting recreation and printed comic covers. Three Y-up converted to Blender Z-up at import.',
-  sceneMode:closetToysOnly?'closet-toy-display-details':wardrobeOnly?'wardrobe-details':frontEntryView?'front-entry-details':tvRoomView?'tv-room-photo-review':roomPhotoView?'room-photo-review':vehiclesOnly?'vehicle-details':garageView?'garage-cutaway':interiorView?'interior-cutaway':propertyDetails?'property-details':'exterior',includeLabels,
+  sceneMode:closetToysOnly?'closet-toy-display-details':wardrobeOnly?'wardrobe-details':frontEntryView?'front-entry-details':rearWindowView?'rear-window-review':tvRoomView?'tv-room-photo-review':roomPhotoView?'room-photo-review':vehiclesOnly?'vehicle-details':garageView?'garage-cutaway':interiorView?'interior-cutaway':propertyDetails?'property-details':'exterior',includeLabels,
   year,sky:daylightSky,garageDoors:house.garage?.controls.getState()||null,propertyColor:propertyColor?.getState()||null,neighborhood:neighborhood.metadata,
   calibration,site,floorPlan,furnishings:furnishings.items,backyard:backyard.items,photoProps:photoProps.items,televisionSlideshow:tvSlideshow.getState(),garage:house.garage?.items||[],materials:[],meshes:[],lines:[],sourceHashes:{},
 };

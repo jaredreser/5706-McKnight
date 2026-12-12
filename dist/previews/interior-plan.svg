@@ -23,8 +23,8 @@
 <polygon points="760.9,646.7 1004.846,646.7 1004.846,838.1 760.9,838.1" fill="#e3e9de" stroke="none" stroke-width="0"/>
 <polygon points="842.1,571.3 1004.846,571.3 1004.846,646.7 842.1,646.7" fill="#e8e4d7" stroke="none" stroke-width="0"/>
 <polygon points="842.1,446.6 1004.846,446.6 1004.846,571.3 842.1,571.3" fill="#efe5cd" stroke="none" stroke-width="0"/>
-<polygon points="781.2,239.392 1004.846,239.392 1004.846,446.6 781.2,446.6" fill="#e3e9de" stroke="none" stroke-width="0"/>
-<polygon points="664.347,239.392 781.2,239.392 781.2,350.9 664.347,350.9" fill="#e8e4d7" stroke="none" stroke-width="0"/>
+<polygon points="731.32,239.392 1004.846,239.392 1004.846,446.6 781.2,446.6 781.2,261.58 731.32,261.58" fill="#e3e9de" stroke="none" stroke-width="0"/>
+<polygon points="664.347,239.392 731.32,239.392 731.32,261.58 781.2,261.58 781.2,350.9 664.347,350.9" fill="#e8e4d7" stroke="none" stroke-width="0"/>
 <polygon points="664.347,350.9 781.2,350.9 781.2,507.5 664.347,507.5" fill="#efe5cd" stroke="none" stroke-width="0"/>
 <polygon points="664.347,507.5 781.2,507.5 781.2,548.1 664.347,548.1" fill="#e8e4d7" stroke="none" stroke-width="0"/>
 <line x1="107.755" y1="432.1" x2="289.94" y2="432.1" stroke="#3f5d4b" stroke-width="6.96" stroke-linecap="butt"/>
@@ -56,7 +56,9 @@
 <line x1="781.2" y1="446.6" x2="787" y2="446.6" stroke="#3f5d4b" stroke-width="6.96" stroke-linecap="butt"/>
 <line x1="836.88" y1="446.6" x2="940.12" y2="446.6" stroke="#3f5d4b" stroke-width="6.96" stroke-linecap="butt"/>
 <line x1="987.68" y1="446.6" x2="1004.846" y2="446.6" stroke="#3f5d4b" stroke-width="6.96" stroke-linecap="butt"/>
-<line x1="781.2" y1="239.392" x2="781.2" y2="269.12" stroke="#3f5d4b" stroke-width="6.96" stroke-linecap="butt"/>
+<line x1="731.32" y1="239.392" x2="731.32" y2="261.58" stroke="#3f5d4b" stroke-width="6.96" stroke-linecap="butt"/>
+<line x1="731.32" y1="261.58" x2="781.2" y2="261.58" stroke="#3f5d4b" stroke-width="6.96" stroke-linecap="butt"/>
+<line x1="781.2" y1="261.58" x2="781.2" y2="269.12" stroke="#3f5d4b" stroke-width="6.96" stroke-linecap="butt"/>
 <line x1="781.2" y1="316.68" x2="781.2" y2="449.5" stroke="#3f5d4b" stroke-width="6.96" stroke-linecap="butt"/>
 <line x1="781.2" y1="495.9" x2="781.2" y2="548.1" stroke="#3f5d4b" stroke-width="6.96" stroke-linecap="butt"/>
 <line x1="664.347" y1="350.9" x2="781.2" y2="350.9" stroke="#3f5d4b" stroke-width="6.96" stroke-linecap="butt"/>
@@ -87,18 +89,18 @@
 <line x1="483.051" y1="493.083" x2="483.051" y2="504.683" stroke="#6b9287" stroke-width="1.2" />
 <line x1="533.317" y1="493.083" x2="533.317" y2="504.683" stroke="#6b9287" stroke-width="1.2" />
 <line x1="583.584" y1="493.083" x2="583.584" y2="504.683" stroke="#6b9287" stroke-width="1.2" />
-<rect x="803.82" y="227.502" width="64.96" height="12.18" fill="#e1eeea" stroke="none" stroke-width="0"/>
-<line x1="803.82" y1="231.272" x2="868.78" y2="231.272" stroke="#6b9287" stroke-width="1.4" />
-<line x1="803.82" y1="235.912" x2="868.78" y2="235.912" stroke="#6b9287" stroke-width="1.4" />
-<line x1="803.82" y1="227.792" x2="803.82" y2="239.392" stroke="#6b9287" stroke-width="1.2" />
-<line x1="836.3" y1="227.792" x2="836.3" y2="239.392" stroke="#6b9287" stroke-width="1.2" />
-<line x1="868.78" y1="227.792" x2="868.78" y2="239.392" stroke="#6b9287" stroke-width="1.2" />
-<rect x="919.82" y="227.502" width="64.96" height="12.18" fill="#e1eeea" stroke="none" stroke-width="0"/>
-<line x1="919.82" y1="231.272" x2="984.78" y2="231.272" stroke="#6b9287" stroke-width="1.4" />
-<line x1="919.82" y1="235.912" x2="984.78" y2="235.912" stroke="#6b9287" stroke-width="1.4" />
-<line x1="919.82" y1="227.792" x2="919.82" y2="239.392" stroke="#6b9287" stroke-width="1.2" />
-<line x1="952.3" y1="227.792" x2="952.3" y2="239.392" stroke="#6b9287" stroke-width="1.2" />
-<line x1="984.78" y1="227.792" x2="984.78" y2="239.392" stroke="#6b9287" stroke-width="1.2" />
+<rect x="739.73" y="227.502" width="53.94" height="12.18" fill="#e1eeea" stroke="none" stroke-width="0"/>
+<line x1="739.73" y1="231.272" x2="793.67" y2="231.272" stroke="#6b9287" stroke-width="1.4" />
+<line x1="739.73" y1="235.912" x2="793.67" y2="235.912" stroke="#6b9287" stroke-width="1.4" />
+<line x1="739.73" y1="227.792" x2="739.73" y2="239.392" stroke="#6b9287" stroke-width="1.2" />
+<line x1="766.7" y1="227.792" x2="766.7" y2="239.392" stroke="#6b9287" stroke-width="1.2" />
+<line x1="793.67" y1="227.792" x2="793.67" y2="239.392" stroke="#6b9287" stroke-width="1.2" />
+<rect x="924.17" y="227.502" width="53.94" height="12.18" fill="#e1eeea" stroke="none" stroke-width="0"/>
+<line x1="924.17" y1="231.272" x2="978.11" y2="231.272" stroke="#6b9287" stroke-width="1.4" />
+<line x1="924.17" y1="235.912" x2="978.11" y2="235.912" stroke="#6b9287" stroke-width="1.4" />
+<line x1="924.17" y1="227.792" x2="924.17" y2="239.392" stroke="#6b9287" stroke-width="1.2" />
+<line x1="951.14" y1="227.792" x2="951.14" y2="239.392" stroke="#6b9287" stroke-width="1.2" />
+<line x1="978.11" y1="227.792" x2="978.11" y2="239.392" stroke="#6b9287" stroke-width="1.2" />
 <circle cx="100.795" cy="1143.76" r="4.8" fill="#3f5d4b"/>
 <circle cx="294" cy="1143.76" r="4.8" fill="#3f5d4b"/>
 <circle cx="491.2" cy="1143.76" r="4.8" fill="#3f5d4b"/>
@@ -146,8 +148,8 @@
 <text x="925.04" y="517.24" font-size="13" fill="#677765" text-anchor="middle" >≈ 9.2 × 7.1 ft</text>
 <text x="925.04" y="535.24" font-size="12" fill="#677765" text-anchor="middle" >2.81 × 2.15 m</text>
 <text x="893.14" y="324.3" font-size="18" fill="#264b3a" text-anchor="middle" >Master bedroom</text>
-<text x="893.14" y="347.3" font-size="13" fill="#677765" text-anchor="middle" >≈ 12.7 × 11.7 ft</text>
-<text x="893.14" y="365.3" font-size="12" fill="#677765" text-anchor="middle" >3.86 × 3.57 m</text>
+<text x="893.14" y="347.3" font-size="13" fill="#677765" text-anchor="middle" >≈ 15.5 × 11.7 ft</text>
+<text x="893.14" y="365.3" font-size="12" fill="#677765" text-anchor="middle" >4.72 × 3.57 m</text>
 <text x="723.2" y="285.64" font-size="14" fill="#264b3a" text-anchor="middle" >Master</text>
 <text x="723.2" y="304.64" font-size="14" fill="#264b3a" text-anchor="middle" >closet</text>
 <text x="723.2" y="411.3" font-size="18" fill="#264b3a" text-anchor="middle" >Hall bath</text>

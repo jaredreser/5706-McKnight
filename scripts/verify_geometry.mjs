@@ -432,7 +432,21 @@ check('two master-bedroom openings face north and the former east window is a so
   assert.equal(windows.length,2);
   const sample=(origin,direction)=>new THREE.Raycaster(new THREE.Vector3(...origin),new THREE.Vector3(...direction),0,1.2)
     .intersectObject(house.group,true).filter(hit=>hit.object.isMesh)[0];
-  for(const aperture of windows){
+  const eastCorner=site.house.eastWing.x1-site.house.wallInset;
+  const wingWidth=eastCorner-(site.house.eastWing.x0+site.house.wallInset);
+  const photoOrder=[...windows].sort((a,b)=>b.x-a.x);
+  for(const [index,aperture] of photoOrder.entries()){
+    close((eastCorner-aperture.x)/wingWidth,[.18,.69][index],.01,'center fraction from yard-left brick corner');
+    close((aperture.width+.066)/wingWidth,.16,.007,'framed width relative to brick face');
+    close((aperture.height+.11)/(aperture.width+.066),1.46,.035,'photo frame aspect');
+    const headGap=site.house.eaveY-.225-(aperture.bottom+aperture.height+.055);
+    assert.ok(headGap>=0 && headGap<.025,'Frame head clears the soffit');
+    // Test both jambs at the bedroom face, including the inferred closet return.
+    for(const end of [-1,1]){
+      const x=aperture.x+end*(aperture.width/2+.035);
+      assert.ok(pointInPolygon(x,aperture.z+.26,master.polygon),'Entire framed opening reaches the bedroom');
+      assert.ok(!interior.colliders.some(c=>x>=c.minX&&x<=c.maxX&&c.minZ<=aperture.z+.26&&c.maxZ>=aperture.z+.20&&c.maxY>aperture.bottom),'No partition crosses the frame');
+    }
     assert.deepEqual(aperture.normal,[0,0,-1]);
     assert(pointInPolygon(aperture.x,aperture.z+.40,master.polygon),'North aperture opens into the master bedroom');
     for(const side of [-1,1]){

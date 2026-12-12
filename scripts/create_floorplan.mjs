@@ -161,7 +161,7 @@ await fs.mkdir(path.join(root,'dist/previews'),{recursive:true});
 await fs.writeFile(path.join(root,'dist/previews/interior-plan.svg'),svg);
 
 const roomRows=floorPlan.rooms.map(room=>{
-  const d=size(room),irregular=['kitchen','hall'].includes(room.id),note=room.id==='dining'?'Open to living':room.id==='living'?'Open to dining':room.id==='kitchen'?`Bounding extents; main body ${meters(floorPlan.kitchenFamilyLayout.wallX-bounds(room).x0)} m wide`:irregular?'Bounding extents of an irregular zone':room.kind==='closet'?'Storage zone':room.id==='entry'?'Separate from private corridor':'';
+  const d=size(room),irregular=['kitchen','hall','master','master-closet'].includes(room.id),note=room.id==='dining'?'Open to living':room.id==='living'?'Open to dining':room.id==='kitchen'?`Bounding extents; main body ${meters(floorPlan.kitchenFamilyLayout.wallX-bounds(room).x0)} m wide`:irregular?'Bounding extents of an irregular zone':room.kind==='closet'?'Storage zone':room.id==='entry'?'Separate from private corridor':'';
   return `| ${room.name} | ${meters(d.w)} × ${meters(d.d)} | ${feet(d.w)} × ${feet(d.d)} | ${note} |`;
 }).join('\n');
 const roomById=Object.fromEntries(floorPlan.rooms.map(r=>[r.id,r.name]));

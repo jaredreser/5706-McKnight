@@ -2,6 +2,10 @@
 
 A browser walkthrough reconstructing the Reser family home at 5706 McKnight in **1981 and 1987**.
 
+## Backyard windows
+
+The two north-facing bedroom windows follow the proportions and spacing in the backyard photograph. Their aligned heads sit just beneath the soffit, with a wide brick pier between the frames. [View the north wall from the yard](dist/previews/master-north-windows.webp).
+
 ## Dining room and utility room
 
 In both 1981 and 1987, the dining room has a rectangular mahogany table and six carved chairs. A framed 24 × 32 inch *Big City Four* poster hangs above the washer and dryer on the utility room’s south wall, facing north.

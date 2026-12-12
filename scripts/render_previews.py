@@ -208,7 +208,7 @@ fill=bpy.data.objects.new('Soft sky fill',fill_data);bpy.context.collection.obje
 camera_data=bpy.data.cameras.new('Preview camera');camera=bpy.data.objects.new('Preview camera',camera_data);bpy.context.collection.objects.link(camera);scene.camera=camera
 camera_data.clip_start=0.05;camera_data.clip_end=500;camera_data.lens=40;camera_data.sensor_width=36
 detail_fill=None
-if source.get('sceneMode') in ('room-photo-review','wardrobe-details','closet-toy-display-details','tv-room-photo-review','property-details','front-entry-details'):
+if source.get('sceneMode') in ('room-photo-review','wardrobe-details','closet-toy-display-details','tv-room-photo-review','property-details','front-entry-details','rear-window-review'):
     # Soft photographic fill exposes the small interior details. This belongs
     # only to the offline review setup, not to the interactive scene geometry.
     detail_data=bpy.data.lights.new('Interior review soft fill','AREA');detail_data.energy=125;detail_data.shape='DISK';detail_data.size=2.4;detail_data.color=(1.0,.97,.91)
@@ -289,7 +289,7 @@ views={
     'spring-horse':{'position':(2.0,1.7,-19.5),'target':(-.45,.65,-16.65),'lens':48},
     'horse-swing':{'position':(5.9,1.65,-16.5),'target':(3.16,1.15,-18.91),'lens':45},
     'basketball':{'position':(-11.05,.65,-17.90),'target':(-11.52,.27,-18.65),'lens':60},
-    'master-north-windows':{'position':(5.87,2.3,-19.05),'target':(5.8,1.75,-16.06),'lens':26},
+    'master-north-windows':{'position':(4.97,1.84,-23.15),'target':(4.84,1.62,-16.07),'lens':31},
     'entrance-hall':{'position':(1.35,2.095,-2.35),'target':(1.55,1.8,-11.55),'lens':30},
     'blue-tricycle':{'position':(-9.7,1.2,-25.9),'target':(-10.5,.62,-27.27),'lens':40},
     'red-bicycle':{'position':(-3.4,1.5,18.5),'target':(-.6,.60,15.4),'lens':48},
