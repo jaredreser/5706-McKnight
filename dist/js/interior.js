@@ -1,3 +1,4 @@
+import {buildEntranceHall} from './entrance-hall.js';
 /* First-pass interior shell. Room locations come from floorplan.js, not this
  * builder. Plain finishes and cased, open doorways make the layout reviewable.
  * All dimensions are metres; Y is up and negative Z is toward the backyard.
@@ -122,7 +123,10 @@ export function buildInterior(THREE, site, plan) {
     function solid(a,b) {
       if(b-a<=.0001)return;
       bar(`${wall.id} wall`,point(a),point(b),floorY,wallTop,wallDepth,paint,wallsGroup,wall.id);
-      for(const side of [-1,1])bar(`${wall.id} baseboard`,point(a,side*(wallDepth/2+.009)),point(b,side*(wallDepth/2+.009)),
+      // Terminate the skirting at the casing, clear of the jamb faces.
+      const start=a+(a>0?.048:0),stop=b-(b<length?.048:0);
+      if(stop<=start)return;
+      for(const side of [-1,1])bar(`${wall.id} baseboard`,point(start,side*(wallDepth/2+.009)),point(stop,side*(wallDepth/2+.009)),
         floorY+.006,floorY+.102,.018,trim,wallsGroup);
     }
     for(const opening of openings) {
@@ -183,10 +187,12 @@ export function buildInterior(THREE, site, plan) {
       mesh.castShadow=batch.shadow;mesh.receiveShadow=batch.receive;parent.add(mesh);
     }
   }
+  const closet=buildEntranceHall(THREE,{plan,trim,wallsGroup,headerGroup,ceilingGroup,colliders,addMesh,batchChildren});
+  group.add(closet.door);
   batchChildren(wallsGroup);batchChildren(headerGroup);batchChildren(ceilingGroup);
   group.userData.note='First-pass room divisions interpreted from Jared’s sketch. Dimensions and neutral finishes are provisional.';
   group.userData.floorY=floorY;
-  return {group,colliders,ceilingGroup,labelsGroup,headerGroup,
+  return {group,colliders,ceilingGroup,labelsGroup,headerGroup,closet,
     setCutaway(on){headerGroup.visible=!on;ceilingGroup.visible=!on;labelsGroup.visible=on;}
   };
 }

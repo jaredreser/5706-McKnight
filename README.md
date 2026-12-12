@@ -2,6 +2,14 @@
 
 A browser walkthrough reconstructing the Reser family home at 5706 McKnight in **1981 and 1987**.
 
+## The view through the front doors
+
+[Start just inside the entrance](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=entry) in either year. From there you can walk left into the living room, continue to the family room on the left, or turn right through the framed opening to the bedrooms. The former open junction now ends at a six-panel closet door on the front door centerline. Walk up to the knob and press Space or tap Interact to open it.
+
+The entrance photos show the stepped crown, the small pressed-glass fixture and the relative sizes of the openings. They do not show the inside of the closet. Its estimated dimensions, its inward swing and the continuation of the private hall are reconstruction choices. The wall paint and both exterior door colors are unchanged.
+
+[View into the hall](dist/previews/entrance-hall.webp) · [View from the right pane](dist/previews/hall-right-pane.webp) · [Closet detail](dist/previews/hall-closet.webp) · [Revised floor plan](dist/previews/interior-plan.svg)
+
 ## Recessed front entrance
 
 Walk straight up the path in either year. Both doors swing inward when you come within 10 feet of the threshold. They close once you move more than 11 feet away. The same approach works from the hall. The recess is about two feet deep, estimated from the 2022 photograph. The lamps, centered address and two paint schemes follow the family pictures.
@@ -379,7 +387,7 @@ The dedicated slideshow verification runs with `node scripts/verify_tv_slideshow
 - **Driving:** Up/W accelerates, Down/S brakes then reverses, and Left/Right or A/D steers. A chase camera follows. Cars coast when released and stop against the house, fences, other cars, pool and equipment. A normal 6 m/s speed cap and 12 m/s boost suit the small site; these are arcade controls, not a simulation of each vehicle's real performance.
 - **Compass:** the Galleria-style green readout shows facing direction and degrees clockwise from north. It follows the viewing camera while walking, driving and orbiting; room plans remain north-up.
 - **Changing views:** pauses the car in its current position. Returning to Walk resumes that car. Choosing **Enter this room** parks the car and moves the visitor to clear floor inside the selected room. Losing focus or hiding the browser tab clears held controls and stops the car.
-- **Walk inside:** starts in the entrance hall. The front doors open as you approach. The rear entrances and interior doorways remain open in walking mode.
+- **Walk inside:** starts in the entrance hall. The front doors open as you approach. The rear entrances and room passages stay open. Use Space or Interact to open the hall closet.
 - **Dimensions:** show approximate metric dimensions and selected imperial equivalents.
 - **High detail / Lighter detail:** adjust graphics load.
 

@@ -11,6 +11,7 @@ import math
 import os
 import pathlib
 import subprocess
+import shutil
 import sys
 import time
 
@@ -213,7 +214,27 @@ if source.get('sceneMode') in ('room-photo-review','wardrobe-details','closet-to
     # only to the offline review setup, not to the interactive scene geometry.
     detail_data=bpy.data.lights.new('Interior review soft fill','AREA');detail_data.energy=125;detail_data.shape='DISK';detail_data.size=2.4;detail_data.color=(1.0,.97,.91)
     detail_fill=bpy.data.objects.new('Interior review soft fill',detail_data);bpy.context.collection.objects.link(detail_fill)
+if source.get('sceneMode')=='entrance-hall':
+    # The narrow hall gets diffuse daylight from the porch and two rooms.
+    # Approximate that bounce for the offline camera with broad soft sources.
+    for label,pos,target,size,watts,color in [
+        ('porch',(1.32,1.9,-2.42),(1.4,2.1,-5.5),1.3,42,(.91,.95,1)),
+        ('living',(-.12,1.8,-4.2),(1.85,1.55,-5.4),1.65,34,(.98,.96,.93)),
+        ('family',(-.14,1.82,-7.46),(1.42,1.52,-8.45),.95,39,(1,.76,.54)),
+        ('hall',(1.4,1.96,-5.89),(1.35,1.51,-8.21),1.30,18,(.93,.96,1)),
+        ('interior',(1.31,1.26,-6.15),(1.35,2.6,-6.76),1.20,11,(1,.95,.87))
+    ]:
+        lamp=bpy.data.lights.new(label,'AREA');lamp.energy=watts*.23;lamp.shape='DISK';lamp.size=size;lamp.color=color
+        soft=bpy.data.objects.new(label,lamp);bpy.context.collection.objects.link(soft);soft.location=xyz(pos);aim(soft,xyz(target))
+    scene.cycles.use_light_tree=True
+    scene.cycles.diffuse_bounces=1
+    scene.cycles.sample_clamp_indirect=.85
 views={
+    'entrance-hall':{'position':(1.16,2.275,-2.32),'target':(1.29,2.035,-8.19),'lens':48},
+    'hall-left-pane':{'position':(.825,2.27,-2.32),'target':(1.23,2.10,-8.19),'lens':46},
+    'hall-right-pane':{'position':(1.88,2.31,-2.32),'target':(1.67,2.26,-8.19),'lens':48},
+    'hall-walk':{'position':(1.35,1.965,-3.1),'target':(1.35,1.685,-8.19),'lens':34},
+    'hall-closet':{'position':(1.36,1.68,-5.42),'target':(1.36,1.62,-8.19),'lens':23},
     'front-entry-1981':{'position':(1.35,1.61,1.06),'target':(1.35,1.595,-2.18),'lens':31.5},
     'front-entry-1987':{'position':(1.35,1.61,1.06),'target':(1.35,1.595,-2.18),'lens':31.5},
     'front-entry-recess':{'position':(.46,1.60,-.43),'target':(1.39,1.586,-1.94),'lens':18.5},
@@ -299,7 +320,6 @@ views={
     'north-utility-entry':{'position':(-4.18,1.70,-20.52),'target':(-5.18,1.70,-14.45),'lens':33},
     'east-side-yard':{'position':(8.84,1.96,-5.75),'target':(8.35,1.15,-9.80),'lens':23},
     'master-north-windows':{'position':(4.97,1.84,-23.15),'target':(4.84,1.62,-16.07),'lens':31},
-    'entrance-hall':{'position':(1.35,2.095,-2.35),'target':(1.55,1.8,-11.55),'lens':30},
     'blue-tricycle':{'position':(-9.7,1.2,-25.9),'target':(-10.5,.62,-27.27),'lens':40},
     'red-bicycle':{'position':(-3.4,1.5,18.5),'target':(-.6,.60,15.4),'lens':48},
     'mothers-bicycle':{'position':(-8.8,1.65,-18.5),'target':(-11.39,.90,-19.8),'lens':48},
@@ -386,7 +406,13 @@ for name in args.views.split(','):
     png=temporary/(name+'.png');scene.render.filepath=str(png)
     start=time.time();bpy.ops.render.render(write_still=True)
     webp=out/(name+'.webp')
-    subprocess.run([python,'-c','from PIL import Image;import sys;Image.open(sys.argv[1]).save(sys.argv[2],"WEBP",quality=94,method=6)',str(png),str(webp)],check=True)
+    # Reduce Monte Carlo noise on interior close-ups when OIDN is unavailable.
+    if (source.get('sceneMode')=='entrance-hall' or name=='front-entry-open') and shutil.which('ffmpeg'):
+        subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-filter_threads','3','-i',str(png),
+                        '-vf','format=gbrp,nlmeans=s=5.8:p=3:r=7,format=yuv444p,unsharp=5:5:0.36,format=rgb24','-frames:v','1','-c:v','libwebp',
+                        '-quality','94','-compression_level','6','-y',str(webp)],check=True)
+    else:
+        subprocess.run([python,'-c','from PIL import Image;import sys;Image.open(sys.argv[1]).save(sys.argv[2],"WEBP",quality=94,method=6)',str(png),str(webp)],check=True)
     item={'view':name,'path':str(webp),'seconds':round(time.time()-start,2),'bytes':webp.stat().st_size,'camera':v,
           'sceneMode':source.get('sceneMode','exterior'),'year':source.get('year',1987),'garageDoors':source.get('garageDoors'),'propertyColor':source.get('propertyColor'),'neighborhood':source.get('neighborhood'),'includeLabels':source.get('includeLabels',False),'televisionSlideshow':source.get('televisionSlideshow'),'sourceHashes':source['sourceHashes'],'assetHashes':source.get('assetHashes',{})}
     prior[name]=item;save_provenance()

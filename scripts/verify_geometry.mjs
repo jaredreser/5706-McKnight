@@ -665,15 +665,45 @@ check('paired front doors open at ten feet, reverse smoothly and close beyond th
   }
 });
 
-check('front-door sightline reaches a white interior corner while courtyard faces remain brick',()=>{
-  const origin=new THREE.Vector3(1.35,1.90,house.group.userData.frontDoor.z-.25);
+check('the six-panel hall closet faces the front doors between two cased passages',()=>{
+  const {axis,end,west,east,lightZ}=floorPlan.entrance;
+  const door=interior.closet.door;
+  const eye=new THREE.Vector3(house.group.userData.frontDoor.x,floorPlan.floorY+1.5,house.group.userData.frontDoor.z-.22);
+  const center=new THREE.Raycaster(eye,new THREE.Vector3(0,0,-1)).intersectObject(interior.group,true)[0];
+  assert(center.object.parent===door,'Forward sightline must hit the hall closet');
+  close(center.point.z,end+.03,.01,'Door face');
+  close(axis,eye.x,1e-9,'Hall and exterior door axes');
+  const parts=group=>group.children.flatMap(m=>m.userData.parts||[]);
+  assert.equal(parts(door).filter(p=>p.endsWith('panel field')).length,6);
+  assert(parts(door).includes('closet round brass knob'));
+  assert(parts(interior.ceilingGroup).includes('foyer continuous profiled crown molding'));
+  const above=new THREE.Raycaster(new THREE.Vector3(axis,floorPlan.floorY+1.5,lightZ),new THREE.Vector3(0,1,0)).intersectObject(interior.ceilingGroup,true)[0];
+  assert(above.point.y<floorPlan.wallTop-.2&&above.point.y>floorPlan.floorY+2.05,'Ceiling light at safe head height');
+  for(const [id,x,z] of [['living-entry',west,-4.17],['family-entry',west,-7.6],['hall-junction',east,-7.65]]){
+    const dir=x===west?-1:1;
+    for(const offset of [-.15,0,.15])for(const h of [.25,1.5,1.93]){
+      const ray=new THREE.Raycaster(new THREE.Vector3(x-dir*.32,floorPlan.floorY+h,z+offset),new THREE.Vector3(dir,0,0),0,.64);
+      assert.equal(ray.intersectObject(interior.group,true).length,0,id+' passage has a visible obstruction');
+      assert.equal(blockers(x,z+offset).length,0,id+' passage is blocked');
+    }
+    const header=new THREE.Raycaster(new THREE.Vector3(x-dir*.25,floorPlan.floorY+2.12,z),new THREE.Vector3(dir,0,0),0,.5);
+    assert(header.intersectObject(interior.headerGroup,true).length,id+' is missing the header');
+  }
+  assert(blockers(axis,end).includes(interior.closet.collider),'Closed closet has a physical door');
+  interior.closet.setOpen(true);
+  assert.equal(blockers(axis,end).length,0,'Open closet blocks the walker');
+  interior.closet.setOpen(false);
+});
+
+check('rear hall faces a white interior corner while courtyard faces remain brick',()=>{
+  const origin=new THREE.Vector3(1.35,1.90,floorPlan.entrance.closetBack-.26);
   const opaque=hit=>hit.object.isMesh&&!hit.object.material.transparent;
   for(const x of [1.7053,1.7653,1.8253]){
     const target=new THREE.Vector3(x,1.90,-11.4986);
     const sightline=new THREE.Raycaster(origin,target.sub(origin).normalize());
     const hits=[...sightline.intersectObject(house.group,true),...sightline.intersectObject(interior.group,true)]
       .filter(opaque).sort((a,b)=>a.distance-b.distance);
-    assert.equal(hits[0]?.object.material.name,'Warm white interior exterior-wall finish','Exposed brick cap remains visible from entrance');
+    assert.equal(hits[0]?.object.material.name,'Warm white interior exterior-wall finish','Exposed brick cap remains visible from rear hall');
   }
   for(const [position,direction] of [[[1.30,1.9,-12.20],[0,0,1]],[[.9,1.9,-12.4],[1,0,0]]]){
     const outer=new THREE.Raycaster(new THREE.Vector3(...position),new THREE.Vector3(...direction),0,1.2);
@@ -940,6 +970,7 @@ check('the family bookcase wall closes the unintended northern bypass',()=>{
 
 const eraResults={};
 function verifyIndoorNavigation(year){
+  interior.closet.setOpen(true);
   setSceneEra(year);
   let reachableRoomCount=0,navigationNodeCount=0,reachableFixtureCount=0;
   // Restrict this search to the indoor footprint. Going outside through one
@@ -1030,6 +1061,7 @@ function verifyIndoorNavigation(year){
     meshesAndLines:activeMeshes,vertices:activeVertices,instances:activeInstances};
 }
 for(const year of eraYears)check(`${year}: collision grid reaches every room, closet and active furnishing through the interior doorway network`,()=>verifyIndoorNavigation(year));
+interior.closet.setOpen(false);
 setSceneEra(defaultYear);
 
 console.log(JSON.stringify({result:'passed',checks:results.length,defaultYear,meshesAndLines:eraResults[defaultYear].meshesAndLines,vertices:eraResults[defaultYear].vertices,instances:eraResults[defaultYear].instances,

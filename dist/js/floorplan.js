@@ -24,18 +24,26 @@ export const kitchenFamilyLayout=Object.freeze({
 const closetReturnX=3.04, closetReturnZ=-15.49;
 const rect=(x0,z0,x1,z1)=>[[x0,z0],[x1,z0],[x1,z1],[x0,z1]];
 const room=(id,name,polygon,label,kind,labelWidth,dimensionLabel='')=>({id,name,polygon,label,kind,labelWidth,dimensionLabel});
-const horizontal=(id,z,x0,x1,openings=[])=>({id,a:[x0,z],b:[x1,z],openings:openings.map(([id,x,width,kind='door'])=>({id,center:x-x0,width,height:2.04,kind}))});
+const horizontal=(id,z,x0,x1,openings=[])=>({id,a:[x0,z],b:[x1,z],openings:openings.map(([id,x,width,kind='door'])=>({id,center:x-x0,width,height:kind==='paneled'?entrance.closetHeight:2.04,kind}))});
 const vertical=(id,x,z0,z1,openings=[])=>({id,a:[x,z0],b:[x,z1],openings:openings.map(([id,z,width,kind='door'])=>({id,center:z-z0,width,height:2.04,kind}))});
 
+// Both small side passages finish against the photographed closet wall.
+// The face and light share the front door axis. The closet depth is inferred.
+const entryEnd=-8.25,closetBack=entryEnd-.94;
+const entrance=Object.freeze({
+  west:.49,east:2.35,front:F,end:entryEnd,closetBack,axis:h.frontDoorX,
+  lightZ:-5.13,closetWidth:.61,closetHeight:2.015,
+});
+
 export const floorPlan={
-  version:8,
-  source:'Jared’s hand-drawn plan, IMG_3787.jpeg and IMG_9940.jpeg',
-  status:'First interpretation: room connections follow the sketch; dimensions remain provisional.',
+  version:9,
+  source:'Floor sketch, furnishing plan and entrance views IMG_0081 and IMG_0097 through IMG_0099',
+  status:'The hall openings follow the view through the front doors. Dimensions are estimates.',
   floorY:h.wallY+.035,
   wallTop:h.eaveY-.16,
   wallThickness:p,
   exteriorThickness:t,
-  kitchenFamilyLayout,
+  kitchenFamilyLayout,entrance,
   footprint:[[L,F],[R,F],[R,EB],[E,EB],[E,B],[W,B],[W,WB],[L,WB]],
   rooms:[
     room('dining','Dining',rect(L,-6.75,-3.4,F),[-5.63,-4.05],'living',2.7,'Open to living'),
@@ -43,11 +51,11 @@ export const floorPlan={
     room('kitchen','Kitchen',[[L,-12.55],[W,-12.55],[W,B],[sharedWallX,B],[sharedWallX,-6.75],[L,-6.75]],[(L+sharedWallX)/2,-9.3],'service',2.7),
     room('utility','Utility',rect(L,WB,W,-12.55),[-5.60,-13.40],'service',2.7),
     room('family','Family room',rect(sharedWallX,B,.49,-6.75),[kitchenFamilyLayout.centerX,-9.3],'living',3),
-    room('entry','Entrance hall',rect(.49,-7.10,2.35,F),[1.42,-3.6],'hall',1.65),
+    room('entry','Entrance hall',rect(.49,entryEnd,2.35,F),[entrance.axis,-4.93],'hall',1.65),
     room('hall','Private hall',[
-      [.49,-7.10],[2.35,-7.10],[2.35,-4.85],[3.55,-4.85],[3.55,-8.85],
-      [4.95,-8.85],[4.95,-12.3],[3.9,-12.3],[3.9,-10.55],[E,-10.55],[E,B],[.49,B]
-    ],[2.55,-9.55],'hall',2.15),
+      [.49,closetBack],[2.35,closetBack],[2.35,-4.85],[3.55,-4.85],[3.55,-8.85],
+      [4.95,-8.85],[4.95,-12.3],[3.9,-12.3],[3.9,-11.25],[E,-11.25],[E,B],[.49,B]
+    ],[2.95,-10.12],'hall',2.15),
     room('child','Child’s room',rect(2.35,-4.85,R,F),[5.10,-3.22],'bedroom',3.3),
     room('child-closet','Child closet',rect(3.55,-5.55,5.65,-4.85),[4.60,-5.20],'closet',1.65),
     room('office-closet','Office closet',rect(5.65,-5.55,R,-4.85),[6.73,-5.20],'closet',1.65),
@@ -57,7 +65,7 @@ export const floorPlan={
     room('master','Master bedroom',[[closetReturnX,EB],[R,EB],[R,-12.3],[3.9,-12.3],[3.9,closetReturnZ],[closetReturnX,closetReturnZ]],[5.83,-14.15],'bedroom',3.2),
     room('master-closet','Master closet',[[E,EB],[closetReturnX,EB],[closetReturnX,closetReturnZ],[3.9,closetReturnZ],[3.9,-13.95],[E,-13.95]],[2.90,-14.92],'closet',1.7),
     room('hall-bath','Hall bath',rect(E,-13.95,3.9,-11.25),[2.9,-12.65],'service',1.8),
-    room('linen','Linen closet',rect(E,-11.25,3.9,-10.55),[2.9,-10.9],'closet',1.65),
+    room('linen','Hall closet',rect(.49,closetBack,2.35,entryEnd),[entrance.axis,(entryEnd+closetBack)/2],'closet',1.54),
   ],
   walls:[
     horizontal('utility-kitchen',-12.55,L,W,[['utility-entry',-4.12,.90]]),
@@ -70,12 +78,12 @@ export const floorPlan={
     horizontal('kitchen-dining',-6.75,L,sharedWallX,[['kitchen-dining-entry',-4.31+kitchenFamilyLayout.shiftX,1.10]]),
     vertical('dining-return',-3.4,-6.75,-6.30),
     horizontal('family-living',-6.75,sharedWallX,.49),
-    vertical('living-entry-hall',.49,-6.75,F,[['living-entry',-3.55,1.50,'opening']]),
-    // Jared confirmed that the space north of the bookcase, beside the TV and
-    // linen closet, is a solid wall. Continue to the courtyard's inner face;
-    // the lower family-room doorway remains the intentional hall connection.
-    vertical('family-hall',.49,B,-6.75,[['family-entry',-7.6,1.02]]),
-    vertical('entry-private-divider',2.35,-7.10,F),
+    vertical('living-entry-hall',.49,-6.75,F,[['living-entry',-4.17,1.94,'opening']]),
+    // Preserve the confirmed full-height wall north of the bookcase.
+    vertical('family-hall',.49,B,-6.75,[['family-entry',-7.545,1.16]]),
+    vertical('entry-private-divider',2.35,closetBack,F,[['hall-junction',-7.615,1.02]]),
+    horizontal('closet-end-wall',entryEnd,.49,2.35,[['linen-entry',entrance.axis,entrance.closetWidth,'paneled']]),
+    horizontal('closet-back',closetBack,.49,2.35),
     vertical('office-hall',3.55,-8.85,-4.85,[['office-entry',-8.15,.90]]),
     horizontal('child-north',-4.85,2.35,R,[['child-entry',2.95,.90],['child-closet-entry',4.60,1.20]]),
     horizontal('office-south',-5.55,3.55,R,[['office-closet-entry',6.70,1.20]]),
@@ -88,27 +96,26 @@ export const floorPlan={
     horizontal('master-window-recess-back',closetReturnZ,closetReturnX,3.9),
     vertical('master-service-wall',3.9,closetReturnZ,-10.55,[['master-closet-entry',-14.95,.82],['hall-bath-entry',-11.85,.80]]),
     horizontal('master-closet-bath',-13.95,E,3.9),
-    horizontal('hall-bath-linen',-11.25,E,3.9),
-    horizontal('linen-south',-10.55,E,3.9,[['linen-entry',2.87,.90]]),
-    vertical('linen-west',E,h.main.z0+h.wallInset,-10.55),
+    horizontal('hall-bath-south',-11.25,E,3.9),
+    vertical('hall-bath-return',E,h.main.z0+h.wallInset,-11.25),
   ],
   connections:[
     ['outside','entry','front-entrance'],['outside','kitchen','kitchen-exterior-entry'],['outside','utility','utility-exterior-entry'],
     ['entry','living','living-entry'],['entry','hall','hall-junction'],
     ['living','dining','open-living-dining'],['dining','kitchen','kitchen-dining-entry'],
     ['kitchen','utility','utility-entry'],['kitchen','family','kitchen-family-opening'],
-    ['family','hall','family-entry'],['hall','child','child-entry'],
+    ['entry','family','family-entry'],['hall','child','child-entry'],
     ['hall','office','office-entry'],['child','child-closet','child-closet-entry'],
     ['office','office-closet','office-closet-entry'],['hall','upper-closet','upper-closet-entry'],
     ['hall','master','master-entry'],['master','ensuite','ensuite-entry'],
     ['master','master-closet','master-closet-entry'],['hall','hall-bath','hall-bath-entry'],
-    ['hall','linen','linen-entry'],
+    ['entry','linen','linen-entry'],
   ],
   reviewNotes:[
     'Room positions and connections follow the sketch; wall lines have been squared inside the existing exterior.',
     'The front living and dining spaces are open to each other; the family room has a dividing wall and a separate hall entry.',
-    'Jared confirmed a solid wall beside the television and linen closet, north of the family-room bookcase. The family/hall partition now meets the courtyard wall, closing the extra 1.40 m northern bypass while retaining the 1.02 m hall doorway and the kitchen opening.',
-    'The entry hall and private corridor remain distinct. A wider junction accommodates the fixed rear wing.',
+    'Jared confirmed a solid wall beside the television, north of the family-room bookcase. The family/hall partition now meets the courtyard wall, closing the extra 1.40 m northern bypass while retaining the hall doorway and the kitchen opening.',
+    'The entrance ends at the six-panel closet door. A broad cased opening leads left to the living room. The far openings lead left to the family room and right to the bedrooms. The hidden closet depth and interior wall lengths are inferred.',
     'The west rear bathroom is interpreted as the hall bath; the east bathroom is entered from the master bedroom.',
     'The two closets between office and child’s room are interpreted as opening into opposite rooms.',
     'The doorway into the closet above the office is inferred from circulation needs.',

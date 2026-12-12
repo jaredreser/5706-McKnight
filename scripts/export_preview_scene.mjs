@@ -41,7 +41,8 @@ const roomPhotoView=process.argv.includes('--room-photos');
 const tvRoomView=process.argv.includes('--tv-room');
 const propertyDetails=process.argv.includes('--property-details');
 const eastElevation=process.argv.includes('--east-elevation');
-const frontEntryView=process.argv.includes('--front-entry');
+const hallView=process.argv.includes('--entrance-hall');
+const frontEntryView=process.argv.includes('--front-entry')||hallView;
 const rearWindowView=process.argv.includes('--rear-windows');
 const tvPhotoIndex=Number(arg('--tv-photo-index','0'));
 const wardrobeOnly=process.argv.includes('--wardrobe-only');
@@ -97,7 +98,7 @@ const photoProps=buildPhotoProps(THREE,site);
 house.setEra(year);furnishings.setEra(year);photoProps.setEra(year);grounds.setEra(year);backyard.setEra(year);
 house.garage?.controls.setOpen(garageDoorState==='open',{immediate:true});
 if(garageView&&house.garage?.roofGroup)house.garage.roofGroup.visible=false;
-if(frontEntryView&&process.argv.includes('--front-entry-open'))house.setDoorsOpen(true);
+if(hallView||(frontEntryView&&process.argv.includes('--front-entry-open')))house.setDoorsOpen(true);
 if(roomPhotoView||tvRoomView){house.roofGroup.visible=false;house.ceilingGroup.visible=false;interior.ceilingGroup.visible=false;house.setDoorsOpen(true);}
 if(interiorView){
   house.roofGroup.visible=false;house.ceilingGroup.visible=false;
@@ -133,6 +134,8 @@ if(closetToysOnly){
 }else if(rearWindowView){
   // Clear the camera's sightline for the window comparison with IMG_0079.
   group.add(house.group,grounds.group,interior.group,furnishings.group);
+}else if(hallView){
+  group.add(house.group,interior.group,furnishings.group);
 }else if(frontEntryView||eastElevation){
   // Close doorway reviews keep the real porch, shell and interior wall faces.
   // Omit unrelated furnishings and landscaping from this offline export only.
@@ -152,7 +155,7 @@ group.updateMatrixWorld(true);
 const payload={
   format:'three-mesh-preview-v1',
   description:'Actual scene geometry, transforms, UVs, instance colors and textures, including isolated original-pixel artwork, the reference-guided 1987 painting recreation and printed comic covers. Three Y-up converted to Blender Z-up at import.',
-  sceneMode:closetToysOnly?'closet-toy-display-details':wardrobeOnly?'wardrobe-details':frontEntryView?'front-entry-details':eastElevation?'east-elevation':rearWindowView?'rear-window-review':tvRoomView?'tv-room-photo-review':roomPhotoView?'room-photo-review':vehiclesOnly?'vehicle-details':garageView?'garage-cutaway':interiorView?'interior-cutaway':propertyDetails?'property-details':'exterior',includeLabels,
+  sceneMode:closetToysOnly?'closet-toy-display-details':wardrobeOnly?'wardrobe-details':hallView?'entrance-hall':frontEntryView?'front-entry-details':eastElevation?'east-elevation':rearWindowView?'rear-window-review':tvRoomView?'tv-room-photo-review':roomPhotoView?'room-photo-review':vehiclesOnly?'vehicle-details':garageView?'garage-cutaway':interiorView?'interior-cutaway':propertyDetails?'property-details':'exterior',includeLabels,
   year,sky:daylightSky,garageDoors:house.garage?.controls.getState()||null,propertyColor:propertyColor?.getState()||null,neighborhood:neighborhood.metadata,
   calibration,site,floorPlan,furnishings:furnishings.items,backyard:backyard.items,photoProps:photoProps.items,televisionSlideshow:tvSlideshow.getState(),garage:house.garage?.items||[],materials:[],meshes:[],lines:[],sourceHashes:{},
 };

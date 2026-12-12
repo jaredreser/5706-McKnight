@@ -161,6 +161,7 @@ function chooseView(next,spawn=null){
     else if(next==='cutaway'){target.set(0,.7,-8.5);yaw=.36;pitch=.98;distance=29;orbitCamera();}
     else{target.set(-1,.2,-8);yaw=.40;pitch=.63;distance=55;orbitCamera();}
   }
+  if(next==='walk'&&interior.closet.occupied(walkPos))interior.closet.setOpen(true);
   house.setDoorsOpen(cutaway||next==='walk',next==='walk'?walkPos:null);
   renderer.domElement.focus({preventScroll:true});
 }
@@ -182,6 +183,7 @@ function selectRoom(room){
 }
 $('#enter-room').onclick=()=>{
   house.setDoorsOpen(true);
+  if(selectedRoom?.id==='linen')interior.closet.setOpen(true);
   const p=findRoomWalkPoint(selectedRoom,colliders,floorPlan.floorY)||[1.35,-2.5];
   if(!blocked(p[0],p[1]))chooseView('walk',p);
   else chooseView('walk',[1.35,-2.5]);
@@ -268,7 +270,7 @@ function interactionTarget(){
   const car=driving.nearestVehicle(walkPos);
   if(car)return {kind:'car',car,label:`Drive ${car.id==='mustang'?'Mustang':car.id==='volvo'?'Volvo':'Jeep'}`};
   let nearest=null,distance=Infinity;
-  const targets=[...(furnishings.group.visible?furnishings.interactives:[]),...(house.garage?.interactives||[])];
+  const targets=[...(furnishings.group.visible?furnishings.interactives:[]),...interior.closet.interactives,...(house.garage?.interactives||[])];
   for(const target of targets){
     if(target.isAvailable&&!target.isAvailable())continue;
     const d=Math.hypot(target.x-walkPos.x,target.z-walkPos.z);
@@ -286,7 +288,7 @@ function interact(){
   }else if(choice.kind==='car'){
     if(driving.enter(choice.car,walkPos)){resetControls();notifyPlayer('Up to drive · Left / right to steer · Down to brake');}
   }else{
-    const result=choice.target.activate();
+    const result=choice.target.activate(walkPos);
     if(typeof result==='string')notifyPlayer(result);
   }
   updatePlayHUD();
@@ -340,6 +342,7 @@ function animate(now){
       walkYaw-=command.steer*1.85*dt;const speed=1.75*(command.boost?2:1);
       moveWalk(0,command.forward*dt*speed);
       house.updateFrontDoor(walkPos,dt);
+      interior.closet.update(walkPos,dt);
       walkPos.y=THREE.MathUtils.lerp(walkPos.y,surfaceHeight(walkPos.x,walkPos.z)+walkView.eyeHeight,Math.min(1,dt*12));
       perspective.position.copy(walkPos);perspective.rotation.order='YXZ';perspective.rotation.set(walkPitch,walkYaw,0);
     }
@@ -389,7 +392,9 @@ const initialYear=legacyYearAliases[requestedYear]??requestedYear;
 const eraControls=createEraControls({document,initialYear,onChange:year=>applyYear(year),onActivate:()=>renderer.domElement.focus({preventScroll:true})});
 applyYear(eraControls.getYear(),{announce:false});
 const initialView=new URL(location.href).searchParams.get('view');
-chooseView(['aerial','rooms','cutaway','front','yard','walk','plan'].includes(initialView)?initialView:'walk');requestAnimationFrame(animate);
+if(initialView==='entry')chooseView('walk',[floorPlan.entrance.axis,house.group.userData.frontDoor.z-.28]);
+else chooseView(['aerial','rooms','cutaway','front','yard','walk','plan'].includes(initialView)?initialView:'walk');
+requestAnimationFrame(animate);
 
 // Small read-only inspection surface for verifying the geometry and running view checks.
 window.mcknight={site,calibration,floorPlan,scene,renderer,house,grounds,neighborhood,propertyColor,interior,vehicles,furnishings,backyard,photoProps,driving,tvSlideshow,get year(){return eraControls.getYear();},setYear:eraControls.setYear,get camera(){return camera;},get view(){return view;},get player(){return {x:walkPos.x,z:walkPos.z,yaw:walkYaw};},chooseView,get statistics(){return{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries};}};

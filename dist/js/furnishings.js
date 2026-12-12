@@ -21,6 +21,8 @@ import {airplaneArtwork} from './bedroom-photo-assets.js';
 import {pointInPolygon} from './floorplan.js';
 
 export const furnishingRoomSummaries={
+  entry:'The wide opening on the left leads to the living room. Near the closet, turn left for the family room or right for the bedrooms.',
+  linen:'Six-panel hall closet opposite the front doors. Use Space or Interact at the knob to open it.',
   'hall-bath':'White tiled tub and shower with the photographed ceramic soap holder, orange bath cup and turquoise pouring cup, toilet, and sink vanity.',
   ensuite:'Shower, toilet, and sink vanity.',
   kitchen:'Navy tiled counters, appliances, the rounded ceramic cookie jar, two wooden counter stools, brown pottery, breakfast and children’s tables, and Goldfish crackers, animal crackers and Nilla Wafers in period packaging.',

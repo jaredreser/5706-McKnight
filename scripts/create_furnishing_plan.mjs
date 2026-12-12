@@ -182,7 +182,9 @@ for(const wall of floorPlan.walls){
   for(const opening of [...wall.openings].sort((a,b)=>a.center-b.center)){
     const a=opening.center-opening.width/2,b=opening.center+opening.width/2;
     if(a<cursor-.0001||b>len+.0001)throw new Error(`Invalid door interval ${opening.id}`);
-    if(a>cursor)line(point(cursor),point(a),palette.wall,(wall.thickness||floorPlan.wallThickness)*scale,'stroke-linecap="butt"');cursor=b;
+    if(a>cursor)line(point(cursor),point(a),palette.wall,(wall.thickness||floorPlan.wallThickness)*scale,'stroke-linecap="butt"');
+    if(opening.kind==='paneled')line(point(a),point(b),'#937446',2.3);
+    cursor=b;
   }
   if(cursor<len)line(point(cursor),point(len),palette.wall,(wall.thickness||floorPlan.wallThickness)*scale,'stroke-linecap="butt"');
 }
@@ -248,7 +250,7 @@ for(const x of h.porchPostXs||[left+.08,left+span*.22,left+span*.43,h.frontDoorX
 // the generated inventory, rather than covering the furnishing symbols.
 const labelPositions={
   dining:[-4.42,-4.1],living:[-1.45,-5.52],kitchen:[-5.30,-8.38],utility:[-5.59,-12.91],
-  family:[floorPlan.kitchenFamilyLayout.centerX,-9.70],entry:[1.42,-4.05],hall:[2.95,-6.65],child:[4.53,-2.20],
+  family:[floorPlan.kitchenFamilyLayout.centerX,-9.70],entry:[1.42,-5.16],hall:[2.95,-6.65],child:[4.53,-2.20],
   office:[6.53,-7.08],ensuite:[6.45,-11.48],'hall-bath':[3.17,-12.45],master:[5.83,-12.80],
 };
 const roomLabels={entry:['Entrance','hall'],hall:['Private hall'],ensuite:['Master bath'],'master-closet':['Master','closet']};

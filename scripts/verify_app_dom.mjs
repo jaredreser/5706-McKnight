@@ -107,7 +107,8 @@ const touchMode=process.argv.includes('--touch');
 globalThis.matchMedia=()=>({matches:!touchMode});
 globalThis.innerWidth=1280;globalThis.innerHeight=800;globalThis.devicePixelRatio=1;
 const explicitAerial=process.argv.includes('--aerial');
-globalThis.location={href:explicitAerial?'http://localhost/?view=aerial':'http://localhost/'};
+const entryLink=process.argv.includes('--entry');
+globalThis.location={href:entryLink?'http://localhost/?view=entry':explicitAerial?'http://localhost/?view=aerial':'http://localhost/'};
 globalThis.requestAnimationFrame=fn=>frameQueue.push(fn);
 const fixturePhoto=canvasModule.createCanvas(80,50),fixtureContext=fixturePhoto.getContext('2d');
 fixtureContext.fillStyle='#8f7054';fixtureContext.fillRect(0,0,80,50);
@@ -156,6 +157,13 @@ try{
   const skyColors=sky.geometry.attributes.color;
   for(let i=0;i<skyColors.count;i++)assert(skyColors.getZ(i)>skyColors.getY(i)&&skyColors.getY(i)>skyColors.getX(i),'Every direction on the sky dome is blue');
   if(explicitAerial)model.chooseView('walk');
+  if(entryLink){
+    assert.equal(model.player.x,model.site.house.frontDoorX);
+    assert.equal(model.player.z,model.house.group.userData.frontDoor.z-.28);
+    assert.equal(model.interior.closet.door.rotation.y,0);
+    assert(model.house.group.getObjectByName('frontLeft').rotation.y>1.5);
+    model.chooseView('walk',[1.35,8.8]);
+  }
   assert(tvProbe.controller&&model.tvSlideshow,'The app creates and exposes its real slideshow controller');
   assert.equal(await tvProbe.controller.ready,true,'The actual app supplies a nonempty photo catalog');
   for(let i=0;i<16;i++)await Promise.resolve();
@@ -585,6 +593,26 @@ try{
     tick(50);key('ArrowUp',false);key('ShiftLeft',false);
     near(model.player.z,8.8-215*.016*3.5);
     assert(model.player.z<entry.z-.9,'The front leaves clear the boosted walker without a pause');
+    const hall=model.floorPlan.entrance,closet=model.interior.closet;
+    for(const [z,dx,room] of [[-4.17,-1,'living'],[-7.6,-1,'family'],[-7.65,1,'hall']]){
+      model.chooseView('walk',[hall.axis,z]);faceDirection(dx,0);
+      key('ArrowUp');tick(48);key('ArrowUp',false);
+      assert(pointInPolygon(model.player.x,model.player.z,model.floorPlan.rooms.find(r=>r.id===room).polygon),year+' walk through '+room);
+    }
+    model.chooseView('walk',[hall.axis,hall.end+1]);
+    key('ArrowUp');tick(42);key('ArrowUp',false);tick(8);
+    near(closet.door.rotation.y,0);
+    assert(model.player.z>hall.end+.21,'Closed hall closet blocks entry');
+    assert.equal(document.querySelector('#interact-label').textContent,'Open closet');
+    key('Space');key('Space',false);tick(36);
+    near(closet.door.rotation.y,Math.PI/2);
+    key('ArrowUp');tick(25);key('ArrowUp',false);tick(8);
+    assert(model.player.z<hall.end-.32,'Can reach inside the hall closet');
+    document.querySelector('#interact').fire('click');tick(38);
+    near(closet.door.rotation.y,Math.PI/2);
+    key('ArrowDown');tick(43);key('ArrowDown',false);tick(8);
+    document.querySelector('#interact').fire('click');tick(36);
+    near(closet.door.rotation.y,0);
     for(const [keyName,roomId,normal]of rearDoors){
       const door=model.house.group.userData[keyName];assert(door,`Missing ${keyName} metadata`);assert.deepEqual(door.normal,normal);
       const room=model.floorPlan.rooms.find(room=>room.id===roomId),start=[door.x+normal[0]*.78,door.z+normal[2]*.78];
@@ -708,6 +736,7 @@ try{
     'both eras allow actual walking through the TV-room central floor beside all three chairs and tables',
     'both eras walk through the real kitchen and relocated utility doors with full avatar collision',
     'the paired front doors open from either side, close after passage and clear a boosted approach from the street',
+    'the three cased hall passages enter the correct rooms and the closet can be opened and closed from the hall',
     'rear exterior doors and colliders follow Walk, orbit and cutaway transitions',
     'the old west utility opening and family-room window remain impassable in both eras',
     'live exterior shutter and double-door paint follow both corrected era buttons',

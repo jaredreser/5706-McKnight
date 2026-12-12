@@ -1,6 +1,6 @@
-# 5706 McKnight: first interior layout
+# 5706 McKnight interior layout
 
-This pass divides the existing measured exterior into rooms, closets, halls, and usable openings. It interprets Jared’s hand-drawn plan, `IMG_3787.jpeg`, while keeping the exterior footprint, front porch, yard, and detached garage in their existing positions. Bathroom fixtures, kitchen/utility equipment, tables and storage are now modeled in separate furnishing modules. Their inventory and the furnished drawing are documented in `docs/INTERIOR_FURNISHINGS.md`; exact styles and finishes remain provisional.
+The entrance follows the views through the front door panes in IMG_0081 and IMG_0097 through IMG_0099. It interprets Jared’s hand-drawn plan, `IMG_3787.jpeg`, while keeping the exterior footprint, front porch, yard, and detached garage in their existing positions. Bathroom fixtures, kitchen/utility equipment, tables and storage are now modeled in separate furnishing modules. Their inventory and the furnished drawing are documented in `docs/INTERIOR_FURNISHINGS.md`; exact styles and finishes remain provisional.
 
 ## Shared source and regeneration
 
@@ -25,7 +25,7 @@ The front porch is at the bottom of the drawing, the backyard at the top. Coordi
 | Kitchen | 4.21 × 5.80 | 13.8 × 19.0 | Bounding extents; main body 3.66 m wide |
 | Utility | 4.21 × 1.71 | 13.8 × 5.6 |  |
 | Family room | 4.54 × 4.55 | 14.9 × 14.9 |  |
-| Entrance hall | 1.86 × 5.30 | 6.1 × 17.4 | Separate from private corridor |
+| Entrance hall | 1.86 × 6.45 | 6.1 × 21.2 | Separate from private corridor |
 | Private hall | 4.46 × 7.45 | 14.6 × 24.4 | Bounding extents of an irregular zone |
 | Child’s room | 5.41 × 3.05 | 17.7 × 10.0 |  |
 | Child closet | 2.10 × 0.70 | 6.9 × 2.3 | Storage zone |
@@ -36,19 +36,21 @@ The front porch is at the bottom of the drawing, the backyard at the top. Coordi
 | Master bedroom | 4.72 × 3.57 | 15.5 × 11.7 | Bounding extents of an irregular zone |
 | Master closet | 2.01 × 1.92 | 6.6 × 6.3 | Bounding extents of an irregular zone |
 | Hall bath | 2.01 × 2.70 | 6.6 × 8.9 |  |
-| Linen closet | 2.01 × 0.70 | 6.6 × 2.3 | Storage zone |
+| Hall closet | 1.86 × 0.94 | 6.1 × 3.1 | Storage zone |
 
 ## Openings
 
-These widths are the actual clear intervals cut out of the modeled partition walls. Door casings sit outside the clear openings. The double front doors swing inward from a threshold set 0.62 m back from the brick. The interior door swings remain unassigned.
+These widths are the actual clear intervals cut out of the modeled partition walls. Door casings sit outside the clear openings. The double front doors swing inward from a threshold set 0.62 m back from the brick. The hall closet opens inward on left hinges. The other interior passages remain open.
 
 | Connection | Clear width | Treatment |
 |---|---:|---|
 | Kitchen ↔ Utility | 0.90 m / 3.0 ft | Doorway, swing not assigned |
 | Kitchen ↔ Family room | 2.25 m / 7.4 ft | Open passage |
 | Dining ↔ Kitchen | 1.10 m / 3.6 ft | Doorway, swing not assigned |
-| Entrance hall ↔ Living | 1.50 m / 4.9 ft | Open passage |
-| Family room ↔ Private hall | 1.02 m / 3.3 ft | Doorway, swing not assigned |
+| Entrance hall ↔ Living | 1.94 m / 6.4 ft | Open passage |
+| Entrance hall ↔ Family room | 1.16 m / 3.8 ft | Cased passage |
+| Entrance hall ↔ Private hall | 1.02 m / 3.3 ft | Cased passage |
+| Entrance hall ↔ Hall closet | 0.61 m / 2.0 ft | Left-hinged six-panel door |
 | Private hall ↔ Office | 0.90 m / 3.0 ft | Doorway, swing not assigned |
 | Private hall ↔ Child’s room | 0.90 m / 3.0 ft | Doorway, swing not assigned |
 | Child’s room ↔ Child closet | 1.20 m / 3.9 ft | Doorway, swing not assigned |
@@ -58,12 +60,10 @@ These widths are the actual clear intervals cut out of the modeled partition wal
 | Master bedroom ↔ Master bath | 0.82 m / 2.7 ft | Doorway, swing not assigned |
 | Master bedroom ↔ Master closet | 0.82 m / 2.7 ft | Doorway, swing not assigned |
 | Private hall ↔ Hall bath | 0.80 m / 2.6 ft | Doorway, swing not assigned |
-| Private hall ↔ Linen closet | 0.90 m / 3.0 ft | Doorway, swing not assigned |
 | Outside ↔ Entrance hall | 1.52 m / 5.0 ft | Recessed double doors, opening inward |
 | Outside ↔ Kitchen | 0.82 m / 2.7 ft | East-facing glazed door into the courtyard |
 | Outside ↔ Utility | 0.90 m / 3.0 ft | North-facing screen door into the backyard |
 | Living ↔ Dining | Broad open zone | No full dividing wall |
-| Entrance hall ↔ Private hall | Open junction | No door leaf |
 
 ## Confirmed exterior correction
 
@@ -73,8 +73,8 @@ Jared identified the glass-paneled opening in `IMG_0032.jpeg` as the kitchen doo
 
 - Room positions and connections follow the sketch; wall lines have been squared inside the existing exterior.
 - The front living and dining spaces are open to each other; the family room has a dividing wall and a separate hall entry.
-- Jared confirmed a solid wall beside the television and linen closet, north of the family-room bookcase. The family/hall partition now meets the courtyard wall, closing the extra 1.40 m northern bypass while retaining the 1.02 m hall doorway and the kitchen opening.
-- The entry hall and private corridor remain distinct. A wider junction accommodates the fixed rear wing.
+- Jared confirmed a solid wall beside the television, north of the family-room bookcase. The family/hall partition now meets the courtyard wall, closing the extra 1.40 m northern bypass while retaining the hall doorway and the kitchen opening.
+- The entrance ends at the six-panel closet door. A broad cased opening leads left to the living room. The far openings lead left to the family room and right to the bedrooms. The hidden closet depth and interior wall lengths are inferred.
 - The west rear bathroom is interpreted as the hall bath; the east bathroom is entered from the master bedroom.
 - The two closets between office and child’s room are interpreted as opening into opposite rooms.
 - The doorway into the closet above the office is inferred from circulation needs.
@@ -84,7 +84,7 @@ Jared identified the glass-paneled opening in `IMG_0032.jpeg` as the kitchen doo
 - Jared remembers seeing the blue kitchen counter and cookie jar from the middle of the TV room. The 2.25 m kitchen-family opening retains its north and south jamb positions along the wall while the wall and its cookie counter move west together.
 - Jared identifies the kitchen as too large and the family room as too small. Moving their shared wall 0.65 m west transfers about 2.96 square metres to the family room without changing the calibrated exterior or other rooms. The east kitchen appliance bank and west family seating follow that wall. A short north return closes the corner under the west wing, and the 1.10 m dining doorway shifts west by the same amount.
 
-The entrance hall and private hall are adjacent spaces separated by a wall near the front rooms. The narrower private corridor reaches the child’s room through a doorway at its south end, the office through a west-facing door, and the rear rooms through a wider junction. The rear corridor shifts east to fit between the two bathroom zones inside the fixed rear wing. That shift regularizes the sketch’s proportions and is a first-pass assumption.
+A cased doorway in the right wall of the entrance hall leads to the private hall. The closet is now directly across from the double doors, with the family-room opening close to the left corner. The narrower private corridor reaches the child’s room through a doorway at its south end, the office through a west-facing door, and the rear rooms through a wider junction. The rear corridor shifts east to fit between the two bathroom zones inside the fixed rear wing. That shift regularizes the sketch’s proportions and is a first-pass assumption.
 
 The front living and dining rooms share an open area. Kitchen and dining have a conventional doorway. Kitchen and family connect through a 2.25 m opening. The family/living dividing wall is retained because the sketch depicts a continuous line behind the family-room sofa, while both rooms also have hall access.
 
