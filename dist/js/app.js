@@ -121,7 +121,9 @@ function updateMeasures(year){
 }
 
 let view='walk',yaw=.40,pitch=.63,distance=55,target=new THREE.Vector3(-1,0,-8),panTarget=target.clone();
-let walkYaw=0,walkPitch=0,walkPos=new THREE.Vector3(1.35,surfaceHeight(1.35,8.8)+walkView.eyeHeight,8.8);
+// Start aligned with the double doors on the public sidewalk.
+const startX=site.house.frontDoorX,startZ=(site.sidewalk.z0+site.sidewalk.z1)/2;
+let walkYaw=0,walkPitch=0,walkPos=new THREE.Vector3(startX,surfaceHeight(startX,startZ)+walkView.eyeHeight,startZ);
 let selectedRoom=null,showRoomNames=false,hasWalked=false;
 const keys=input.keys;const touches=new Map();let drag=null,pinchDistance=0;
 function orbitCamera(){const horizontal=distance*Math.cos(pitch);perspective.position.set(target.x+Math.sin(yaw)*horizontal,target.y+distance*Math.sin(pitch),target.z+Math.cos(yaw)*horizontal);perspective.lookAt(target);}
@@ -153,7 +155,7 @@ function chooseView(next,spawn=null){
   } else {
     camera=perspective;perspective.up.set(0,1,0);
     if(next==='walk'){
-      if(spawn||!hasWalked){const [x,z]=spawn||[1.35,8.8];walkPos.set(x,surfaceHeight(x,z)+walkView.eyeHeight,z);walkYaw=0;walkPitch=0;}
+      if(spawn||!hasWalked){const [x,z]=spawn||[startX,startZ];walkPos.set(x,surfaceHeight(x,z)+walkView.eyeHeight,z);walkYaw=0;walkPitch=0;}
       hasWalked=true;updatePlayHUD();
     }
     else if(next==='front'){target.set(0,1.85,-1.3);yaw=0;pitch=.015;distance=25.5;orbitCamera();}
@@ -300,8 +302,9 @@ function updatePlayHUD(){
   document.body.dataset.mode=active?'drive':'walk';
   $('#interact').disabled=!choice;$('#interact-label').textContent=choice?.label||'Interact';
   const onOurLot=walkPos.x>=site.lot.x0&&walkPos.x<=site.lot.x1&&walkPos.z>=site.lot.z0&&walkPos.z<=site.lot.z1;
+  const onFrontWalk=walkPos.x>=site.lot.x0&&walkPos.x<=site.lot.x1&&walkPos.z>=site.sidewalk.z0&&walkPos.z<=site.sidewalk.z1;
   const onStreet=walkPos.z>=site.street.z0&&walkPos.z<=site.street.z1;
-  $('#location-name').textContent=active?active.vehicle.name:roomAt(walkPos.x,walkPos.z)?.name||(onOurLot?'House and yard':onStreet?'McKnight Street':'The neighborhood');
+  $('#location-name').textContent=active?active.vehicle.name:roomAt(walkPos.x,walkPos.z)?.name||(onFrontWalk?'Front sidewalk':onOurLot?'House and yard':onStreet?'McKnight Street':'The neighborhood');
   $('#location-eyebrow').textContent=`${active?'Out for a drive':'Coming home'} · ${eraControls.getYear()}`;
   $('#location-detail').hidden=!active;
   if(active)$('#location-detail').textContent=`${Math.round(Math.abs(active.speed)*2.23694)} mph`;
@@ -395,6 +398,10 @@ const initialView=new URL(location.href).searchParams.get('view');
 if(initialView==='entry')chooseView('walk',[floorPlan.entrance.axis,house.group.userData.frontDoor.z-.28]);
 else if(initialView==='courtyard'){
   chooseView('walk',[-.31,-16.45]);walkYaw=Math.PI-.12;walkPitch=-.035;
+}else if(initialView==='dining'){
+  chooseView('walk',[-3.52,-2.25]);walkYaw=Math.atan2(2.73,2);walkPitch=-.27;
+}else if(initialView==='lawn-chair'){
+  chooseView('walk',[1.20,-16.78]);walkYaw=Math.atan2(.50,-1.48);walkPitch=-.59;
 }else if(initialView==='garage-side'){
   chooseView('walk',[-.60,site.garage.sideDoor.z]);walkYaw=Math.PI/2;walkPitch=-.075;
 }else chooseView(['aerial','rooms','cutaway','front','yard','walk','plan'].includes(initialView)?initialView:'walk');

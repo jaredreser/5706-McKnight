@@ -2,6 +2,14 @@
 
 A browser walkthrough reconstructing the Reser family home at 5706 McKnight in **1981 and 1987**.
 
+## Front walk and furniture details
+
+[Start on the front sidewalk](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/). The double doors begin to swing at 10 feet. They open in 0.76 seconds and close in 1.04 seconds. The family photo shows a softer panel profile and subtler hardware. The satin brass color is an estimate.
+
+[See the folding chair on the lawn](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=lawn-chair) or [visit the dining room](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=dining). Both pieces are present in both years. The five vertical bands on the chair follow IMG_0101, with the partially hidden seat repeating the back pattern. The oval table keeps the mahogany finish and six carved chairs.
+
+[Folding chair detail](dist/previews/lawn-chair.webp) · [Oval table and chairs](dist/previews/oval-dining.webp)
+
 ## From the backyard
 
 [Face the courtyard in 1981](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=courtyard&year=1981) or [walk to the east garage door](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=garage-side). In both years, the kitchen door, utility screen and garage side door swing open within 10 feet from either side. Walk beyond 11 feet and they swing shut again. The overhead garage doors still use the buttons on the center pier.
@@ -42,7 +50,7 @@ The two north-facing bedroom windows follow the proportions and spacing in the b
 
 ## Dining room and utility room
 
-In both 1981 and 1987, the dining room has a rectangular mahogany table and six carved chairs. A framed 24 × 32 inch *Big City Four* poster hangs above the washer and dryer on the utility room’s south wall, facing north.
+In both 1981 and 1987, the dining room has an oval mahogany table and six carved chairs. A framed 24 × 32 inch *Big City Four* poster hangs above the washer and dryer on the utility room’s south wall, facing north.
 
 [See the poster above the washer and dryer](dist/previews/utility-laundry-poster.webp)
 
@@ -186,7 +194,7 @@ That update brought the television to 39 photographs. Four later toy references 
 
 ## Previous details: rear courtyard and confirmed kitchen/utility doors
 
-The backyard photograph, `IMG_0032.jpeg`, adds a green-and-cream woven folding lawn chair, pale gathered side curtains behind the large family-room window, and a narrow concrete margin along the rear walls. The roof has a ribbed silver turbine ventilator, a weathered capped vent and a short dark pipe. A round electricity meter, gray cabinet, conduits and service loop follow the photographed utility fittings. Sizes and exact positions remain interpretations. The tall plant initially modeled from this photograph was removed at Jared's request in v24.
+The backyard photograph, `IMG_0032.jpeg`, adds a striped woven folding lawn chair, pale gathered side curtains behind the large family-room window, and a narrow concrete margin along the rear walls. The roof has a ribbed silver turbine ventilator, a weathered capped vent and a short dark pipe. A round electricity meter, gray cabinet, conduits and service loop follow the photographed utility fittings. Sizes and exact positions remain interpretations. The tall plant initially modeled from this photograph was removed at Jared's request in v24.
 
 Jared identifies the photo's left glass-paneled door as the **kitchen door** and the farther-right screened door as the **utility door**. The kitchen opens through the west courtyard return, and the utility opens through the north wall of the projecting west wing. The old inferred driveway-facing utility aperture is closed. The family room retains its broad window. Washer and dryer remain at the west end of the utility room but now face north from the opposite partition, and the sewing table sits beneath the north window west of the entrance. The raised planter moves beneath the broad window to clear the kitchen landing.
 

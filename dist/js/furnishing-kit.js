@@ -61,13 +61,24 @@ export function createFurnishingKit(THREE,plan,name='Interior furnishings'){
       const bounds=new THREE.Box3().setFromObject(object);
       if(bounds.isEmpty())throw new Error(`No geometry for furnishing ${d.id}`);
       const co=Math.cos(d.yaw),si=Math.sin(d.yaw);
-      const footprint=[[-d.width/2,-d.depth/2],[d.width/2,-d.depth/2],[d.width/2,d.depth/2],[-d.width/2,d.depth/2]].map(([x,z])=>[d.x+x*co+z*si,d.z-x*si+z*co]);
+      const ellipse=d.footprintShape==='ellipse';
+      const outline=ellipse?Array.from({length:48},(_,i)=>[d.width/2*Math.cos(i*Math.PI/24),d.depth/2*Math.sin(i*Math.PI/24)]):
+        [[-d.width/2,-d.depth/2],[d.width/2,-d.depth/2],[d.width/2,d.depth/2],[-d.width/2,d.depth/2]];
+      const footprint=outline.map(([x,z])=>[d.x+x*co+z*si,d.z-x*si+z*co]);
       const xs=footprint.map(p=>p[0]),zs=footprint.map(p=>p[1]);
       const record={...d,active:d.eras.includes(currentYear),footprint,geometryBounds:{min:bounds.min.toArray(),max:bounds.max.toArray()}};
       items.push(record);
-      if(d.collide)colliders.push({name:d.name||d.id,type:'furnishing',furnishingId:d.id,roomId:d.roomId,
-        minX:Math.min(...xs),maxX:Math.max(...xs),minZ:Math.min(...zs),maxZ:Math.max(...zs),
-        minY:floorY+d.bottom,maxY:floorY+d.bottom+d.height,eras:d.eras,enabled:d.eras.includes(currentYear)});
+      if(!d.collide)continue;
+      const addSolid=(minX,maxX,minZ,maxZ)=>colliders.push({name:d.name||d.id,type:'furnishing',furnishingId:d.id,roomId:d.roomId,
+        minX,maxX,minZ,maxZ,minY:floorY+d.bottom,maxY:floorY+d.bottom+d.height,eras:d.eras,enabled:d.eras.includes(currentYear)});
+      if(ellipse&&d.yaw===0){
+        // Overlapping centered rectangles follow the oval without blocking
+        // the air at its four corners. Sample by angle for finer end caps.
+        for(let i=0;i<12;i++){
+          const rx=d.width/2*Math.cos(i*Math.PI/24),rz=d.depth/2*Math.sin((i+1)*Math.PI/24);
+          addSolid(d.x-rx,d.x+rx,d.z-rz,d.z+rz);
+        }
+      }else addSolid(Math.min(...xs),Math.max(...xs),Math.min(...zs),Math.max(...zs));
     }
     const batches=new Map(),source=[];
     group.traverse(object=>{

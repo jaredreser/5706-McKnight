@@ -45,7 +45,7 @@ export function buildHouse(THREE, site, mats) {
   gableJoint.name='Recessed V groove between gable boards';
   const entryPaint=new THREE.MeshStandardMaterial({color:0xf1eee5,roughness:.60});
   entryPaint.name='Front entrance era leaf paint';entryPaint.userData.keepColor=true;
-  const entryPanelPaint=new THREE.MeshStandardMaterial({color:0xe3ded3,roughness:.64});
+  const entryPanelPaint=new THREE.MeshStandardMaterial({color:0xede9df,roughness:.64});
   entryPanelPaint.name='Front entrance era recessed panel paint';entryPanelPaint.userData.keepColor=true;
   const entryCasing=new THREE.MeshStandardMaterial({color:0xe9e3d2,roughness:.74});
   entryCasing.name='Front entrance fixed pale cream casing';entryCasing.userData.keepColor=true;
@@ -1164,7 +1164,7 @@ export function buildHouse(THREE, site, mats) {
     currentEra=year;
     garage?.setEra(year);
     entryPaint.color.setHex(year===1981?0x414654:0xf1eee5);
-    entryPanelPaint.color.setHex(year===1981?0x373d49:0xe3ded3);
+    entryPanelPaint.color.setHex(year===1981?0x3e4350:0xede9df);
     group.userData.frontDoorYear=year;
     group.userData.frontDoorColor=year===1981?'dark charcoal blue':'warm white';
     for(const detail of [group.userData.frontDoor,group.userData.frontPhotoDetails.door]){

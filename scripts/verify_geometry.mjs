@@ -684,7 +684,7 @@ check('front door paint follows 1981 and 1987 while its cream frame, number and 
   for(const year of [1981,1987,1981,1987]){
     house.setEra(year);assert.equal(house.group.userData.frontDoorYear,year);
     for(const mesh of leaves)assert.equal(mesh.material.color.getHex(),year===1981?0x414654:0xf1eee5);
-    for(const mesh of panels)assert.equal(mesh.material.color.getHex(),year===1981?0x373d49:0xe3ded3);
+    for(const mesh of panels)assert.equal(mesh.material.color.getHex(),year===1981?0x3e4350:0xede9df);
     for(const mesh of casing)assert.equal(mesh.material.color.getHex(),0xe9e3d2);
     for(const open of [false,true]){
       house.setDoorsOpen(open);assert.equal(doorSolid.enabled,!open);
@@ -711,9 +711,10 @@ check('paired front doors open at ten feet, reverse smoothly and close beyond th
     move(3.05,1);assert.equal(Math.abs(left.rotation.y),0);
     move(3.047,.24);assert(left.rotation.y>0&&left.rotation.y<Math.PI/2);
     close(left.rotation.y,-right.rotation.y,1e-9,'Symmetric swing');
-    move(3.1,.4);close(left.rotation.y,Math.PI/2,1e-9,'No flutter at the opening radius');
+    move(3.1,.14);close(left.rotation.y,Math.PI/4,1e-9,'Half-open after 380 ms');
+    move(3.1,.38);close(left.rotation.y,Math.PI/2,1e-9,'No flutter at the opening radius');
     assert.equal(blockers(x,z).length,0);
-    move(3.6,.28);const mid=left.rotation.y;assert(mid>0&&mid<Math.PI/2);
+    move(3.6,.52);const mid=left.rotation.y;close(mid,Math.PI/4,1e-9,'Half-shut after 520 ms');
     move(2.9,.03);assert(left.rotation.y>mid&&left.rotation.y<Math.PI/2);
     move(3.6,1);assert(blockers(x,z).some(c=>c.name==='closed front entrance'));
   }
@@ -797,6 +798,42 @@ check('private corridor clear widths include actual partition thickness',()=>{
   }
   close(clearWidth(2.95,-6.30),1.08,.001,'lower private hall clear width');
   close(clearWidth(4.425,-11.00),.93,.001,'upper private hall clear width');
+});
+
+check('the mahogany top, edge and clear walking space follow an oval in both years',()=>{
+  const table=furnishings.items.find(i=>i.id==='dining-table');
+  assert.equal(table.footprintShape,'ellipse');
+  const rx=table.width/2,rz=table.depth/2;
+  for(const year of eraYears){
+    setSceneEra(year);
+    assert.equal(activeItems(furnishings).filter(i=>i.id.startsWith('dining-chair-')).length,6);
+    const solids=furnishings.colliders.filter(c=>c.furnishingId===table.id&&c.enabled);
+    for(const [a,b,inside]of [[0,0,true],[.95,0,true],[0,.95,true],[.6,.7,true],[.88,.83,false],[.72,.9,false]]){
+      for(const sign of [-1,1]){
+        const x=table.x+sign*a*rx,z=table.z+b*rz;
+        const ray=new THREE.Raycaster(new THREE.Vector3(x,floorPlan.floorY+1,z),new THREE.Vector3(0,-1,0),0,.295);
+        const hits=ray.intersectObject(furnishings.group,true).filter(h=>isVisible(h.object));
+        assert.equal(hits.length>0,inside,'oval top silhouette at '+[a,b]);
+        assert.equal(solids.some(c=>x>=c.minX&&x<=c.maxX&&z>=c.minZ&&z<=c.maxZ),inside,'oval walking boundary');
+      }
+    }
+  }
+  setSceneEra(defaultYear);
+});
+
+check('the separate folding chair has five lengthwise bands and alternating cross straps',()=>{
+  const chair=backyard.items.find(i=>i.id==='backyard-green-folding-chair');
+  assert.deepEqual(chair.eras,[1981,1987]);
+  assert(chair.sourcePhotos.includes('IMG_0101.jpeg'));
+  const colors=new Map();
+  backyard.group.traverse(o=>{
+    if(!o.userData.furnishingIds?.includes(chair.id))return;
+    const parts=o.userData.parts.filter(s=>s.endsWith('lengthwise webbing'));
+    if(parts.length)colors.set(o.material.name,parts.length);
+  });
+  for(const [key,count]of [['sage',4],['butter yellow',4],['faded coral',2]]){
+    assert.equal(colors.get('Lawn chair '+key+' webbing'),count);
+  }
 });
 
 check('each era’s active furnishings remain in their assigned rooms at floor scale',()=>{

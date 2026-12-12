@@ -38,6 +38,7 @@ const garageView=process.argv.includes('--garage');
 const garageDoorState=arg('--garage-doors','open');
 if(!['open','closed'].includes(garageDoorState))throw new Error('Preview --garage-doors must be open or closed.');
 const roomPhotoView=process.argv.includes('--room-photos');
+const furnitureDetails=process.argv.includes('--with-patio');
 const tvRoomView=process.argv.includes('--tv-room');
 const propertyDetails=process.argv.includes('--property-details');
 const eastElevation=process.argv.includes('--east-elevation');
@@ -144,6 +145,7 @@ if(closetToysOnly){
   // Actual house, room shell and furnishings; unrelated street and garden
   // objects are omitted from the interior review export to reduce render work.
   group.add(house.group,interior.group,furnishings.group);
+  if(furnitureDetails)group.add(grounds.group,backyard.group);
 }else if(propertyDetails){
   // Close property reviews retain the actual lot, exterior and photo props;
   // distant generic neighbors are omitted to reduce offline render memory.

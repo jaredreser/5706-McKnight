@@ -1,5 +1,5 @@
 /* Photograph-guided dark mahogany dining suite for the front dining room.
- * Six ornate splat-back chairs surround a beveled rectangular table.
+ * Six ornate splat-back chairs surround a beveled oval table.
  * Geometry stays inside the established navigation footprints.
  */
 export function buildFormalDiningSet(THREE,kit){
@@ -37,28 +37,39 @@ export function buildFormalDiningSet(THREE,kit){
     kit.box(parent,'small rectangular dining leg capital',.123,.031,.123,x,.684,z,trim);
   }
   const table=kit.item({
-    id:'dining-table',name:'Photographed rectangular carved mahogany dining table',
+    id:'dining-table',name:'Oval carved mahogany dining table',
     category:'furniture',symbol:'table',roomId:'dining',x:-6.25,z:-4.25,
-    width:1.08,depth:2.08,height:.78,
+    width:1.08,depth:2.08,height:.78,footprintShape:'ellipse',
     sourcePhoto:'IMG_0050.jpeg',
-    notes:'Replaces the provisional oval dining table with a glossy, beveled rectangular dark-wood table, carved aprons and substantial turned legs. Positions and walking clearances are preserved; precise dimensions are estimated.'
+    notes:'Jared remembers an oval top. The polished mahogany, carved apron and turned legs follow the dining suite photograph. Both axes are estimated from the original seating layout.'
   });
-  top(table,'rectangular beveled mahogany tabletop',1.075,2.075,.052,.711,mahogany,.036);
-  top(table,'raised polished perimeter detail',1.028,2.026,.013,.756,trim,.029);
-  for(const x of [-.432,.432]){
-    kit.box(table,'long dining table apron',.035,.100,1.835,x,.652,0,mahogany);
-    kit.box(table,'long lower carved apron molding',.046,.016,1.72,x,.595,0,trim);
+  // Keep the same seating axes. The edge, inset top and skirt follow
+  // concentric ellipses. Leave the center of the apron open for legroom.
+  function ovalLayer(name,rx,rz,low,high,mat,bevel,wall=0){
+    const shape=new THREE.Shape();
+    shape.absellipse(0,0,rx-bevel,rz-bevel,0,2*Math.PI,false);
+    if(wall){
+      const cutout=new THREE.Path();
+      cutout.absellipse(0,0,rx-wall+bevel,rz-wall+bevel,0,2*Math.PI,true);
+      shape.holes.push(cutout);
+    }
+    const geo=new THREE.ExtrudeGeometry(shape,{curveSegments:48,depth:high-low-2*bevel,
+      bevelEnabled:true,bevelSegments:3,bevelSize:bevel,bevelThickness:bevel});
+    geo.rotateX(-Math.PI/2);
+    kit.mesh(table,name,geo,mat,0,low+bevel,0);
   }
-  for(const z of [-.908,.908]){
-    kit.box(table,'end dining table apron',.835,.100,.035,0,.652,z,mahogany);
-    kit.box(table,'end lower carved apron molding',.762,.016,.042,0,.595,z,trim);
+  ovalLayer('oval beveled mahogany tabletop',.54,1.04,.711,.768,mahogany,.010);
+  ovalLayer('polished oval edge bead',.539,1.039,.727,.737,trim,.003,.018);
+  ovalLayer('raised oval polished field',.516,1.016,.767,.777,trim,.004);
+  ovalLayer('oval mahogany center',.506,1.006,.776,.780,mahogany,.0015);
+  ovalLayer('curved dining apron',.465,.915,.601,.713,mahogany,.004,.034);
+  ovalLayer('oval lower carved apron molding',.470,.920,.587,.608,trim,.004,.044);
+  const legX=.276,legZ=.664;
+  for(const z of [-legZ,legZ]){
+    for(const x of [-legX,legX])leg(table,x,z);
+    kit.box(table,'short end foot stretcher',legX*2,.040,.047,0,.145,z,mahogany);
   }
-  for(const x of [-.382,.382])for(const z of [-.858,.858])leg(table,x,z);
-  kit.box(table,'recessed lengthwise stretcher',.040,.041,1.685,0,.170,0,mahogany);
-  for(const z of [-.858,.858])kit.box(table,'short end foot stretcher',.754,.040,.047,0,.145,z,mahogany);
-  for(const x of [-.30,.30])for(const z of [-.72,.72]){
-    kit.mesh(table,'subtle aproned corner carving',new THREE.SphereGeometry(.018,8,6),shadow,x,.620,z);
-  }
+  kit.box(table,'recessed lengthwise stretcher',.040,.041,legZ*2,0,.170,0,mahogany);
 
   const chairs=[
     ['west-north',-7.05,-4.77,Math.PI/2],['west-south',-7.05,-3.73,Math.PI/2],

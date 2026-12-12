@@ -108,8 +108,9 @@ globalThis.matchMedia=()=>({matches:!touchMode});
 globalThis.innerWidth=1280;globalThis.innerHeight=800;globalThis.devicePixelRatio=1;
 const explicitAerial=process.argv.includes('--aerial');
 const entryLink=process.argv.includes('--entry');
+const furnitureLink=['dining','lawn-chair'].find(id=>process.argv.includes('--'+id));
 const yardLink=['courtyard','garage-side'].find(id=>process.argv.includes('--'+id));
-globalThis.location={href:yardLink?'http://localhost/?view='+yardLink:entryLink?'http://localhost/?view=entry':explicitAerial?'http://localhost/?view=aerial':'http://localhost/'};
+globalThis.location={href:furnitureLink?'http://localhost/?view='+furnitureLink:yardLink?'http://localhost/?view='+yardLink:entryLink?'http://localhost/?view=entry':explicitAerial?'http://localhost/?view=aerial':'http://localhost/'};
 globalThis.requestAnimationFrame=fn=>frameQueue.push(fn);
 const fixturePhoto=canvasModule.createCanvas(80,50),fixtureContext=fixturePhoto.getContext('2d');
 fixtureContext.fillStyle='#8f7054';fixtureContext.fillRect(0,0,80,50);
@@ -158,12 +159,18 @@ try{
   const skyColors=sky.geometry.attributes.color;
   for(let i=0;i<skyColors.count;i++)assert(skyColors.getZ(i)>skyColors.getY(i)&&skyColors.getY(i)>skyColors.getX(i),'Every direction on the sky dome is blue');
   if(explicitAerial)model.chooseView('walk');
+  const sidewalkZ=(model.site.sidewalk.z0+model.site.sidewalk.z1)/2;
+  if(!entryLink&&!yardLink&&!furnitureLink){
+    assert.equal(model.player.z,sidewalkZ,'Walk starts on the front sidewalk');
+    assert.equal(model.player.x,model.site.house.frontDoorX);
+    assert.equal(model.player.yaw,0);
+  }
   if(entryLink){
     assert.equal(model.player.x,model.site.house.frontDoorX);
     assert.equal(model.player.z,model.house.group.userData.frontDoor.z-.28);
     assert.equal(model.interior.closet.door.rotation.y,0);
     assert(model.house.group.getObjectByName('frontLeft').rotation.y>1.5);
-    model.chooseView('walk',[1.35,8.8]);
+    model.chooseView('walk',[1.35,sidewalkZ]);
   }
   assert(tvProbe.controller&&model.tvSlideshow,'The app creates and exposes its real slideshow controller');
   assert.equal(await tvProbe.controller.ready,true,'The actual app supplies a nonempty photo catalog');
@@ -186,7 +193,7 @@ try{
   const key=(code,down=true,repeat=false)=>document.activeElement.fire(down?'keydown':'keyup',{code,repeat});
   const player=()=>({...model.player});
   const near=(a,b,tolerance=1e-6)=>assert(Math.abs(a-b)<tolerance,`${a} approximately equals ${b}`);
-  const spawn=()=>model.chooseView('walk',[1.35,8.8]);
+  const spawn=()=>model.chooseView('walk',[1.35,sidewalkZ]);
   const visibleInScene=mesh=>{for(let object=mesh;object;object=object.parent)if(!object.visible)return false;return true;};
   const {surfaceHeight}=await import(pathToFileURL(path.join(dist,'js/site.js')).href);
   const {pointInPolygon}=await import(pathToFileURL(path.join(dist,'js/floorplan.js')).href);
@@ -196,6 +203,14 @@ try{
     return(c.maxY??Infinity)>floor+.06&&(c.minY??-Infinity)<floor+1.85&&x>c.minX-.22&&x<c.maxX+.22&&z>c.minZ-.22&&z<c.maxZ+.22;
   };
   const blocked=(x,z)=>solid.some(c=>c.enabled!==false&&occupiesAvatar(c,x,z));
+  if(furnitureLink){
+    const dining=furnitureLink==='dining';
+    const item=(dining?model.furnishings:model.backyard).items.find(o=>o.id===(dining?'dining-table':'backyard-green-folding-chair'));
+    assert(!blocked(model.player.x,model.player.z),'clear initial view of '+item.name);
+    near(model.player.yaw,Math.atan2(model.player.x-item.x,model.player.z-item.z));
+    assert(item.active);
+    model.chooseView('walk',[1.35,sidewalkZ]);
+  }
   if(yardLink){
     const garage=yardLink==='garage-side';
     const door=model.house.group.userData[garage?'garageSideDoor':'kitchenDoor'];
@@ -203,7 +218,7 @@ try{
     assert(Math.hypot(model.player.x-door.x,model.player.z-door.z)>3.048);
     assert.equal(Math.abs(model.house.group.getObjectByName(garage?'house-garageSideDoor':'house-kitchenDoor').rotation.y),0);
     assert(Math.abs(model.player.yaw-(garage?Math.PI/2:Math.PI-.12))<.001);
-    model.chooseView('walk',[1.35,8.8]);
+    model.chooseView('walk',[1.35,sidewalkZ]);
   }
   const clickYear=year=>{
     const changed=model.year!==year;
@@ -271,7 +286,7 @@ try{
   assert.equal(document.querySelector('#boost'),undefined,'Removed speed button has no remaining DOM or event dependency');
   assert.equal(document.querySelector('#hint').hidden,true,'Walking does not show the arrow-key tutorial');
   assert.equal(document.querySelector('#joystick').hidden,!touchMode,'The plain movement pad remains available on touch screens only');
-  assert.equal(document.querySelector('#location-name').textContent,'House and yard','The larger location plaque updates from actual player position');
+  assert.equal(document.querySelector('#location-name').textContent,'Front sidewalk','The larger location plaque updates from actual player position');
   assertEraItems(1987);
   assert.equal(tvMaterial.userData.propertyColor,undefined,'TV material stays exempt from the exterior color treatment');
   const coloredGround=[],boundaryGround=[],roadJointBatches=[],neighborMeshes=[],neighborTree=[];
@@ -327,7 +342,7 @@ try{
   key('ArrowUp');tick(10);key('ArrowUp',false);
   assert(model.player.x>start.x&&model.player.z<start.z,'Forward follows the turned heading');
 
-  spawn();key('ArrowUp');tick(20);key('ArrowUp',false);const normalDistance=8.8-model.player.z;
+  spawn();key('ArrowUp');tick(20);key('ArrowUp',false);const normalDistance=sidewalkZ-model.player.z;
   spawn();key('ArrowUp');tick(3);key('ArrowUp',false);tick(4);const beforeSecond=player();
   key('ArrowUp');tick(20);key('ArrowUp',false);
   near(beforeSecond.z-model.player.z,normalDistance*2);
@@ -359,13 +374,13 @@ try{
 
   // Removing the speed button must leave the keyboard boost shortcuts usable.
   spawn();key('ShiftLeft');key('ArrowUp');tick(20);
-  near(8.8-model.player.z,normalDistance*2);
+  near(sidewalkZ-model.player.z,normalDistance*2);
   key('ArrowUp',false);key('ShiftLeft',false);
   const afterBoost=player();key('ArrowUp');tick(20);key('ArrowUp',false);near(afterBoost.z-model.player.z,normalDistance);
 
   spawn();const joystick=document.querySelector('#joystick'),rect=joystick.getBoundingClientRect();
   joystick.fire('pointerdown',{pointerId:7,clientX:rect.left+rect.width/2,clientY:rect.top+10});tick(20);
-  near(8.8-model.player.z,normalDistance);joystick.fire('pointercancel',{pointerId:7});
+  near(sidewalkZ-model.player.z,normalDistance);joystick.fire('pointercancel',{pointerId:7});
   const cancelled=player();tick(20);near(cancelled.z,model.player.z);
 
   // The same quick forward tap, release, then hold gesture supplies touch boost
@@ -576,7 +591,7 @@ try{
   for(const year of [1981,1987]){
     clickYear(year);
     for(const view of ['front','rooms','yard','cutaway','walk']){
-      model.chooseView(view,view==='walk'?[1.35,8.8]:undefined);tick(1);
+      model.chooseView(view,view==='walk'?[1.35,sidewalkZ]:undefined);tick(1);
       const open=['rooms','cutaway'].includes(view);
       for(const group of doorCategories.slice(1))assert.equal(visibleInScene(group),true,`${year}: ${group.name} follows actual ${view} visibility`);
       for(const collider of closedDoorColliders.slice(1))assert.equal(collider.enabled,!open,`${year}: ${collider.name} follows actual ${view} collision state`);
@@ -590,18 +605,18 @@ try{
     tick(10);assert(leftDoor.rotation.y>0&&leftDoor.rotation.y<Math.PI/2);
     near(leftDoor.rotation.y,-rightDoor.rotation.y);
     tick(45);near(leftDoor.rotation.y,Math.PI/2);
-    tick(197);key('ArrowUp',false);tick(50);
+    tick(197);key('ArrowUp',false);tick(70);
     assert(model.player.z<entry.z-3.42,'Walked through the recessed front entrance into the hall');
     assert(closedDoorColliders[0].enabled,'Doors closed behind the walker');
     key('ArrowDown');tick(80);near(leftDoor.rotation.y,Math.PI/2);
-    tick(185);key('ArrowDown',false);tick(50);
+    tick(185);key('ArrowDown',false);tick(70);
     assert(model.player.z>entry.z+3.42,'Walked back through both front leaves onto the porch');
     assert(closedDoorColliders[0].enabled,'Doors closed again on the way out');
     spawn();key('ShiftLeft');key('ArrowUp');tick(140);
     assert(closedDoorColliders[0].enabled,'The entry stays closed on the front path');
     tick(25);assert(leftDoor.rotation.y>0&&leftDoor.rotation.y<Math.PI/2);
-    tick(50);key('ArrowUp',false);key('ShiftLeft',false);
-    near(model.player.z,8.8-215*.016*3.5);
+    tick(68);key('ArrowUp',false);key('ShiftLeft',false);
+    near(model.player.z,sidewalkZ-233*.016*3.5);
     assert(model.player.z<entry.z-.9,'The front leaves clear the boosted walker without a pause');
     const hall=model.floorPlan.entrance,closet=model.interior.closet;
     for(const [z,dx,room] of [[-4.17,-1,'living'],[-7.6,-1,'family'],[-7.65,1,'hall']]){

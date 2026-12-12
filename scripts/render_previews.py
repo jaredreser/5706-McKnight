@@ -230,6 +230,9 @@ if source.get('sceneMode')=='entrance-hall':
     scene.cycles.diffuse_bounces=1
     scene.cycles.sample_clamp_indirect=.85
 views={
+    'lawn-chair':{'position':(1.28,1.10,-16.82),'target':(.70,.61,-15.30),'lens':31},
+    'oval-dining':{'position':(-3.52,2.68,-2.25),'target':(-6.25,1.04,-4.25),'lens':27},
+    'dining-detail':{'position':(-3.68,2.25,-5.65),'target':(-6.25,1.04,-4.25),'lens':26},
     'courtyard-glazing':{'position':(-.31,1.55,-16.45),'target':(-.89,1.57,-11.5),'lens':28},
     'backyard-north':{'position':(1.0,1.70,-22),'target':(-1.78,1.63,-13.5),'lens':26},
     'garage-side-entry':{'position':(.15,1.55,-20.6),'target':(-4.33,1.49,-23.27),'lens':30},

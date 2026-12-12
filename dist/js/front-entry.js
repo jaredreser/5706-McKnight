@@ -9,14 +9,14 @@ export function buildFrontEntry(THREE,{x,y,wallZ,width,height,recess,jamb,head,p
   const fixed=new THREE.Group();fixed.name='fixed front entrance frame';fixed.userData.category='shell';group.add(fixed);
   const hinges=[],panels=[],lights=[],handles=[];
   let leaf;
-  const brass=new THREE.MeshStandardMaterial({color:0x614630,roughness:.42,metalness:.54});
-  brass.name='Front entry aged bronze hardware';
-  const numberMetal=new THREE.MeshStandardMaterial({color:0x79593a,roughness:.46,metalness:.36});
+  const brass=new THREE.MeshStandardMaterial({color:0xc19b69,roughness:.41,metalness:.34});
+  brass.name='Front entry satin brass hardware';
+  const numberMetal=new THREE.MeshStandardMaterial({color:0xa8855f,roughness:.46,metalness:.32});
   numberMetal.name='Front entry 5706 bronze numerals';
-  const seam=new THREE.MeshStandardMaterial({color:0x211c1b,roughness:.68});
+  const seam=new THREE.MeshStandardMaterial({color:0x685644,roughness:.68});
   seam.name='Front entry fine dark join and hardware recess';
-  const bronze=new THREE.MeshStandardMaterial({color:0x342a24,roughness:.44,metalness:.5});
-  bronze.name='Front entrance dark patinated plates';
+  const bronze=new THREE.MeshStandardMaterial({color:0x987550,roughness:.47,metalness:.32});
+  bronze.name='Front entrance muted brass backplates';
   const groove=new THREE.MeshStandardMaterial({color:0xa3947e,roughness:.97});
   groove.name='Fine shadow in painted wood joints';
   const wood=new THREE.MeshStandardMaterial({color:0xd7c8af,roughness:.83});
@@ -76,10 +76,11 @@ export function buildFrontEntry(THREE,{x,y,wallZ,width,height,recess,jamb,head,p
     for(const [row,cy,ph] of [['middle',height*.622,height*.353],['lower',height*.225,height*.281]]){
       for(const [column,offset]of [-columnOffset,columnOffset].entries()){
         const xx=cx+offset,pw=half*.337,name=label+' '+row+' panel '+(column+1);
-        // Mitred outer bevel, shadow line and a shallow raised center.
-        ring(name+' raised beveled molding',xx,cy,pw,ph,.010,.0004,.015,paint);
-        ring(name+' inside bevel',xx,cy,pw-.020,ph-.020,.010,.015,.002,panelPaint);
-        ring(name+' molded shadow',xx,cy,pw-.040,ph-.040,.003,.002,.001,bronze);
+        // IMG_0100 shows a faint painted profile. Let shallow facets cast
+        // their own shadow, keeping the metal finish off the woodwork.
+        ring(name+' raised beveled molding',xx,cy,pw,ph,.010,.0004,.009,paint);
+        ring(name+' inside bevel',xx,cy,pw-.020,ph-.020,.010,.009,.002,panelPaint);
+        ring(name+' molded shadow',xx,cy,pw-.040,ph-.040,.003,.002,.001,panelPaint);
         ring(name+' inner field bevel',xx,cy,pw-.046,ph-.046,.009,.001,.006,paint);
         box(name+' recessed field',xx,cy,.003,pw-.064,ph-.064,.006,panelPaint);
         box(name+' inside wood field',xx,cy,-.048,pw-.03,ph-.03,.008,panelPaint);
@@ -95,7 +96,7 @@ export function buildFrontEntry(THREE,{x,y,wallZ,width,height,recess,jamb,head,p
       disk(label+' brass pull '+end+' plate',hx,cy,.010,r,.018,bronze,8).scale.z=stretch;
       disk(label+' pull '+end+' bevel',hx,cy,.021,r*.78,.008,brass,8).scale.z=stretch;
     }
-    tube(label+' curved brass pull',[[hx,top,.021],[hx,top-.025,.064],[hx,top-.093,.072],[hx,bottom+.036,.064],[hx,bottom,.021]],.0125,bronze);
+    tube(label+' curved brass pull',[[hx,top,.021],[hx,top-.025,.064],[hx,top-.093,.072],[hx,bottom+.036,.064],[hx,bottom,.021]],.0125,brass);
     box(label+' brass thumb latch',hx,top+.020,.046,.029,.014,.053,brass);
     disk(label+' interior rose',hx,top,-.053,.037,.015,bronze,16);
     disk(label+' interior knob stem',hx,top,-.073,.014,.03,brass);
@@ -189,10 +190,11 @@ export function buildFrontEntry(THREE,{x,y,wallZ,width,height,recess,jamb,head,p
       c.minZ=base.z-leafWidth*Math.sin(angle)-.006;c.maxZ=base.z+thick;
     }
   }
-  const {setOpen,update}=proximityDoor(x,z,pose);
+  const timing={openSeconds:.76,closeSeconds:1.04};
+  const {setOpen,update}=proximityDoor(x,z,pose,timing);
   return {group,hinges,colliders:[closed,...swing,...returns],setOpen,update,
-    details:{sourcePhoto:'IMG_0046.jpeg',references:['IMG_0095.webp','IMG_0094.webp','IMG_0076.webp'],
-    x,y,z,wallZ,recess,width,height,leaves:2,leafWidth,trigger,release,
+    details:{sourcePhoto:'IMG_0046.jpeg',references:['IMG_0100.webp','IMG_0095.webp','IMG_0094.webp','IMG_0076.webp'],
+    x,y,z,wallZ,recess,width,height,leaves:2,leafWidth,trigger,release,...timing,
     upperLights:lights.length,upperLightsPerLeaf:2,lights,decorativeLowerPanels:true,
     middlePanels:4,lowerPanels:4,panelsPerLeaf:{middle:2,lower:2},panels,centralJoinWidth:.004,
     handles,mailSlot:{leaf:'left',x:x+mailX,y:y+mailY,width:.31},deadbolt:{leaf:'right',x:x+pullOffset,y:y+deadboltY},

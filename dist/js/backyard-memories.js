@@ -28,8 +28,7 @@ export function buildBackyardMemories(THREE,site){
     hammockRope:kit.material('Photographed hammock cream cotton rope',0xd6c4a1,{roughness:1}),
     chairCream:kit.material('Patio chair ivory webbing',0xe4dfcc,{roughness:.86,side:THREE.DoubleSide}),
     chairBlue:kit.material('Photographed patio chair pale turquoise webbing',0x6fa9b3,{roughness:.84,side:THREE.DoubleSide}),
-    chairGreen:kit.material('Photographed folding chair pale green woven straps',0x9ba875,{roughness:.83,side:THREE.DoubleSide}),
-    chairArm:kit.material('Photographed folding chair pale molded armrests',0xe3ddc6,{roughness:.58}),
+    chairArm:kit.material('Photographed folding chair pale molded armrests',0xbcd4c4,{roughness:.58}),
     planterGreen:kit.material('Photographed sage green metal planter',0x85976d,{roughness:.73,metalness:.08}),
     terracotta:kit.material('Photographed terracotta flower pot',0xad7052,{roughness:.97}),
     flowerRed:kit.material('Patio red flower petals',0xb64032,{roughness:.9}),
@@ -648,56 +647,90 @@ export function buildBackyardMemories(THREE,site){
     collision('backyard-flower-pot','Terracotta flower pot',.55,-12.05,.33,.33,0,.32);
   }
 
-  // IMG_0032 shows one light folding web chair on the lawn. Its tubular frame,
-  // crossed folding members and narrow green/cream straps remain separate from
-  // both era-specific sets around the remembered table.
+  // IMG_0101 is sideways. Upright, five colored bands run over the top
+  // rail and the lighter cross straps alternate in front of and behind them.
   {
     const id='backyard-green-folding-chair';
-    const p=makeItem(id,'Green and cream woven folding lawn chair',.70,-15.30,.64,.66,.91,{
-      yaw:.12,symbol:'chair',sourcePhotos:['IMG_0032.jpeg'],
-      notes:'The photograph supports a light aluminum folding frame, pale armrests and narrow green/cream woven straps. Estimated 0.61 m overall width, 0.90 m height and this clear lawn position north of the patio group are provisional. Present in both years because the photo does not establish an era. Only the seat, arms and narrow solid frame parts collide.'
+    const p=makeItem(id,'Striped aluminum folding lawn chair',.70,-15.30,.64,.66,.91,{
+      yaw:.12,symbol:'chair',sourcePhotos:['IMG_0032.jpeg','IMG_0101.jpeg'],
+      notes:'Rounded aluminum frame, mint armrests and woven straps from the close photograph. The partly hidden seat repeats the back pattern. Position and presence in both years follow the earlier courtyard reconstruction.'
     });
+    const alloy=kit.material('Lawn chair brushed aluminum',0xc6cfcc,{roughness:.37,metalness:.44});
+    const web=(name,color)=>kit.material('Lawn chair '+name,color,{roughness:.91,wood:false,side:THREE.DoubleSide});
+    const green=[web('sage webbing',0x8faf91),web('pine edging',0x467963)];
+    const yellow=[web('butter yellow webbing',0xe5d49a),web('gold edging',0xc29b45)];
+    const coral=[web('faded coral webbing',0xd9907b),web('red edging',0xb45142)];
+    const cross=[web('ivory cross straps',0xe9e6cf),web('seafoam woven stripe',0x94b6a6)];
+    const bands=[green,yellow,coral,yellow,green];
     for(const x of [-.267,.267]){
       // Opposing diagonal legs are the recognizable folding X when seen sideways.
-      rod(p,'Folding chair aluminum front diagonal leg',[x,.025,-.284],[x,.465,.210],.0125,materials.metal,.0125,8);
-      rod(p,'Folding chair aluminum rear diagonal leg',[x,.025,.295],[x,.455,-.215],.0125,materials.metal,.0125,8);
-      rod(p,'Folding chair short arm upright',[x,.445,-.205],[x,.610,-.205],.0115,materials.metal,.0115,8);
-      rod(p,'Folding chair arm to back brace',[x,.605,.170],[x,.475,.218],.0105,materials.metal,.0105,8);
-      roundedBlock(p,'Pale rounded folding chair armrest',.070,.031,.445,.012,x,.622,-.018,materials.chairArm);
+      rod(p,'Folding chair aluminum front diagonal leg',[x,.025,-.284],[x,.465,.210],.0125,alloy,.0125,8);
+      rod(p,'Folding chair aluminum rear diagonal leg',[x,.025,.295],[x,.455,-.215],.0125,alloy,.0125,8);
+      rod(p,'Folding chair short arm upright',[x,.445,-.205],[x,.610,-.205],.0115,alloy,.0115,8);
+      rod(p,'Folding chair arm to back brace',[x,.605,.170],[x,.475,.218],.0105,alloy,.0105,8);
+      roundedBlock(p,'Pale rounded folding chair armrest',.062,.029,.468,.012,x,.618,-.008,materials.chairArm);
       for(const z of [-.284,.295]){
         cylinder(p,'Folding chair small dark foot',.0165,.018,.026,x,.019,z,materials.darkmetal,8);
         localCollision(id,'Folding lawn chair narrow leg',p,x,z,.045,.045,0,.46);
       }
-      const pivot=cylinder(p,'Folding chair round hinge cap',.021,.021,.009,x+(x<0?-.009:.009),.246,.013,materials.metal,12);pivot.rotation.z=Math.PI/2;
+      const pivot=cylinder(p,'Folding chair round hinge cap',.021,.021,.009,x+(x<0?-.009:.009),.246,.013,alloy,12);pivot.rotation.z=Math.PI/2;
       localCollision(id,'Folding lawn chair narrow armrest',p,x,-.018,.072,.445,.59,.64);
     }
     curveRod(p,'Folding chair rounded U back tube',[
-      [-.25,.448,.205],[-.25,.795,.284],[-.242,.861,.298],[-.205,.887,.304],
-      [.205,.887,.304],[.242,.861,.298],[.25,.795,.284],[.25,.448,.205]
-    ],.0125,materials.metal,38);
+      [-.25,.448,.205],[-.25,.795,.284],[-.242,.861,.298],[-.194,.887,.304],[-.11,.889,.304],
+      [.11,.889,.304],[.194,.887,.304],[.242,.861,.298],[.25,.795,.284],[.25,.448,.205]
+    ],.0125,alloy,38);
     curveRod(p,'Folding chair rounded U seat tube',[
       [-.25,.443,.213],[-.25,.443,-.200],[-.230,.443,-.245],[-.190,.443,-.258],
       [.190,.443,-.258],[.230,.443,-.245],[.25,.443,-.200],[.25,.443,.213]
-    ],.0125,materials.metal,32);
-    rod(p,'Folding chair lower rear rail',[-.267,.095,.235],[.267,.095,.235],.0105,materials.metal,.0105,8);
-    // Alternating raised crossings make the narrow straps read as woven webbing,
-    // with small real gaps rather than a single striped upholstered cushion.
-    for(let i=0;i<8;i++){
-      const x=-.211+i*.0603,mat=i%3===1?materials.chairGreen:materials.chairCream;
-      for(let j=0;j<8;j++){
-        box(p,'Woven lawn chair lengthwise seat strap',.041,.004,.057,x,.450+((i+j)%2?.003:-.003),-.225+j*.059,mat);
+    ],.0125,alloy,32);
+    rod(p,'Folding chair lower rear rail',[-.267,.095,.235],[.267,.095,.235],.0105,alloy,.0105,8);
+    rod(p,'Lawn chair webbing support rail',[-.25,.449,.208],[.25,.449,.208],.0125,alloy);
+    // Build a continuous strip from paired edge points. The hems and
+    // pinstripes share boundaries, so both faces read clearly at close range.
+    function strip(name,path,lo,hi,material){
+      const vertices=[],index=[];
+      for(const [i,point]of path.entries()){
+        vertices.push(...point(lo),...point(hi));
+        if(i){const k=i*2;index.push(k-2,k-1,k,k,k-1,k+1);}
       }
-      box(p,'Woven lawn chair crosswise seat strap',.466,.004,.035,0,.450,-.218+i*.059,i%2?materials.chairCream:materials.chairGreen);
+      const geo=new THREE.BufferGeometry();
+      geo.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+      geo.setIndex(index);geo.computeVertexNormals();
+      kit.mesh(p,name,geo,material);
     }
-    const backAngle=Math.atan2(.093,.382);
-    for(let i=0;i<8;i++){
-      const x=-.211+i*.0603,mat=i%3===1?materials.chairGreen:materials.chairCream;
-      for(let j=0;j<8;j++){
-        const t=(j+.5)/8,y=.480+t*.382,z=.209+t*.093+((i+j)%2?.003:-.003);
-        const strap=box(p,'Woven lawn chair vertical back strap',.041,Math.hypot(.382,.093)/8+.001,.004,x,y,z,mat);strap.rotation.x=backAngle;
+    for(const back of [true,false]){
+      const label='Lawn chair '+(back?'back':'seat');
+      // Positive lift points toward the sitter. In the gap between two
+      // cross straps each long ribbon changes from over to under.
+      const point=(x,t,lift)=>back?[x,.449+.44*t+lift*.21,.208+.096*t-lift]:
+        [x,.444+lift+.005*t,-.258+.466*t];
+      for(const [column,pair]of bands.entries()){
+        const center=(column-2)*.082;
+        const path=[];
+        const add=(t,lift)=>path.push(offset=>point(center+offset,t,lift));
+        add(0,.013);
+        for(let row=0;row<4;row++){
+          const t=(row+1)/5,lift=(row+column)%2?-.005:.005;
+          add(t-.077,lift);add(t+.077,lift);
+        }
+        add(1,.013);
+        // Wrap the free ends over the top tube and front seat tube.
+        for(let i=1;i<=8;i++){
+          const a=i*Math.PI/8,reach=.013*Math.sin(a),rise=.013*Math.cos(a);
+          const t=back?1+reach/.44:-reach/.466;
+          const edge=offset=>point(center+offset,t,rise);
+          if(back)path.push(edge);else path.unshift(edge);
+        }
+        for(const [a,b,m] of [[-.032,-.026,pair[1]],[-.026,.026,pair[0]],[.026,.032,pair[1]]])
+          strip(label+' lengthwise webbing',path,a,b,m);
       }
-      const y=.493+i*.050,z=.209+(y-.480)*.093/.382;
-      const strap=box(p,'Woven lawn chair horizontal back strap',.466,.031,.004,0,y,z,i%2?materials.chairCream:materials.chairGreen);strap.rotation.x=backAngle;
+      for(let row=0;row<4;row++){
+        const t=(row+1)/5,span=back?.44:.466;
+        const path=[-.25,-.208,.208,.25].map(x=>offset=>point(x,t+offset/span,0));
+        for(const [lo,hi,mat]of [[-.033,-.027,1],[-.027,-.005,0],[-.005,.005,1],[.005,.027,0],[.027,.033,1]])
+          strip(label+' horizontal striped webbing',path,lo,hi,cross[mat]);
+      }
     }
     localCollision(id,'Folding lawn chair seat',p,0,-.017,.49,.49,.425,.465);
     localCollision(id,'Folding lawn chair back frame',p,0,.263,.51,.105,.46,.90);
@@ -831,7 +864,7 @@ export function buildBackyardMemories(THREE,site){
     'The white inflatable pool follows IMG_9949, with an estimated 1.80 m outside diameter, 0.20 m rim height and about 0.10 m of shallow water. Original little blue fish and boat marks evoke its printed vinyl.',
     'The photographed hammock is an open cotton rope net with wooden spreaders, anchored directly to the garage east wall and nearby tree. Jared requested that its bed allow walking through; the garage wall and tree trunk remain solid. A small slatted child swing hangs nearby as in the March 1982 image.',
     'The 1981 patio retains the earlier pale turquoise/cream web chairs and slatted table. In 1987, IMG_0053 replaces that set with blue metal armchairs, thick gray cushions with exactly four tuft buttons in a square on each backrest, a circular glass table, a large blue umbrella with white trim, and a flower planter surrounding its pole. The remembered table center stays fixed; exact dimensions, open canopy profile and concealed bracing remain estimates.',
-    'IMG_0032 adds a distinct pale-green and cream woven folding lawn chair on an aluminum frame. Its lawn position, dimensions and presence in both years are inferred. It leaves existing patio furniture, wall planting and the 1981 spring horse clear.',
+    'IMG_0032 and IMG_0101 show a striped woven lawn chair with a tubular aluminum frame. Its lawn position, dimensions and presence in both years are inferred. It leaves existing patio furniture, wall planting and the 1981 spring horse clear.',
     'The fort keeps its established 2.0 m footprint and 1.30 m deck, with light natural vertical-board sides and an open lower entrance from IMG_0023. Its regular swing is a black curved belt on silver chains. The other slot has a wooden toddler seat in 1981 and the flat wooden tandem horse swing from IMG_9945 in 1987; that age-based allocation is provisional. Elevated climbing is not enabled.',
     'The orange-and-yellow child table and low benches from IMG_0024 sit on the backyard lawn in both years. The tabletop color, thick rounded edge and orange ends are photo-supported; dimensions, hidden bench structure and placement are inferred. The matching food bowl and cup belong in the kitchen.',
     'Both basketball hoops face the street. The large hoop is mounted at the center of the garage; the other is a low plastic toy.',

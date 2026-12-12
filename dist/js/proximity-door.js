@@ -1,7 +1,7 @@
 // Plan distance from the middle of each threshold, in metres. The wider
 // closing radius keeps doors steady when someone pauses on the boundary.
 export const trigger=3.048,release=3.42;
-export function proximityDoor(x,z,pose){
+export function proximityDoor(x,z,pose,{openSeconds=.55,closeSeconds=.74}={}){
   let progress=0,targetOpen=false;
   function setProgress(value){
     progress=value;
@@ -17,7 +17,7 @@ export function proximityDoor(x,z,pose){
     // Separate open and close radii prevent flutter at the ten-foot line.
     if(distance<=trigger)targetOpen=true;
     else if(distance>release)targetOpen=false;
-    const t=targetOpen?Math.min(1,progress+dt/.55):Math.max(0,progress-dt/.74);
+    const t=targetOpen?Math.min(1,progress+dt/openSeconds):Math.max(0,progress-dt/closeSeconds);
     if(t!==progress)setProgress(t);
   }
   return {setOpen,update};

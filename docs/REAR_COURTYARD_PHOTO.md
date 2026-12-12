@@ -1,6 +1,6 @@
 # Rear courtyard photograph
 
-`IMG_0032.jpeg` shows the rear brick walls, large divided window, glazed kitchen door, screened utility door, low concrete margin, green woven lawn chair, electrical fittings and roof vents. Jared explicitly identified the left glazed door as the kitchen and the farther-right screen door as the utility entrance. The photo supplies appearance and these room assignments; precise sizes and coordinates remain inferred within the calibrated house.
+`IMG_0032.jpeg` shows the rear brick walls, large divided window, glazed kitchen door, screened utility door, low concrete margin, striped woven lawn chair, electrical fittings and roof vents. Jared explicitly identified the left glazed door as the kitchen and the farther-right screen door as the utility entrance. The photo supplies appearance and these room assignments; precise sizes and coordinates remain inferred within the calibrated house.
 
 ## Confirmed entrances
 
@@ -26,7 +26,7 @@ The washer and dryer previously stood directly behind the corrected utility open
 
 | Detail | Modeled interpretation |
 | --- | --- |
-| Green folding chair | Pale aluminum tubing, crossed folding supports, hinge caps, pale armrests and interwoven narrow green/cream straps, with real gaps. Anchor X 0.70, Z −15.30. |
+| Striped folding chair | The upright view of IMG_0101 shows a coral center band flanked by yellow and sage green. Ivory and mint crossbands weave between them. The seat repeats this pattern by inference. The rounded tubing, folding supports, hinge caps and pale molded arms remain. Anchor X 0.70, Z −15.30. |
 | Window curtains | Two pale warm gathered side panels with narrow ties, small rings and a slim rod, placed inside the existing broad window. The middle glazing remains exposed. The fine pattern is not legible enough to claim an exact reproduction. |
 | Concrete margin | A nearly flush 0.86 m strip follows the courtyard wall and west-wing return, joining the two rear door landings. The extent, expansion joints and width are estimates. The strip adds no collision barrier. |
 

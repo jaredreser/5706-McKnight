@@ -4,11 +4,13 @@ The family pictures IMG_0095 and IMG_0094 show the charcoal and white paint peri
 
 ## Geometry and movement
 
+The default walk begins at the center of the front sidewalk at X 1.35 m, Z 9.775 m. This puts the visitor about 3.2 feet farther back along the same sightline.
+
 The two doors sit about 0.62 m (24 inches) behind the brick. Their combined opening is 1.524 m (60 inches) wide and 2.06 m (81 inches) tall. These estimates fit the entrance hall and the proportions in the photographs. The porch floor and ceiling continue back to the threshold. Fluted trim, corner rosettes, a cream header and the right-hand bell stay fixed when the doors move.
 
-Each door has two glazed openings, two tall panels, two shorter panels, a lock and a bowed pull. The left carries a mail flap and the right has a small oval plate. The dark hardware finish and the inward direction of the swing are interpretations. The earlier and later paint colors remain unchanged.
+Each door has two glazed openings, two tall panels, two shorter panels, a lock and a bowed pull. The left carries a mail flap and the right has a small oval plate. The white-door family photo, IMG_0100, shows little contrast between the molding and the surrounding paint. The revised panels use a shallower profile and a painted inner edge. The warm satin brass pulls, muted brass backplates and inward swing are estimates. The four panes retain their dark glazing.
 
-In Walk mode both leaves start to swing at a horizontal distance of 3.048 m (10 feet) from the closed door center. The approach works from both directions. They turn 90 degrees in 0.55 seconds and begin closing beyond 3.42 m (about 11 feet). The extra distance keeps a visitor standing near the approach point from repeatedly triggering the doors. Moving obstacles follow the hinges. The floor plans use the same recess and opening measurements as the house.
+In Walk mode both leaves start to swing at a horizontal distance of 3.048 m (10 feet) from the closed door center. The approach works from both directions. They turn 90 degrees in 0.76 seconds and take 1.04 seconds to close once the walker moves beyond 3.42 m (about 11 feet). The extra distance keeps a visitor standing near the approach point from repeatedly triggering the doors. Moving obstacles follow the hinges. The floor plans use the same recess and opening measurements as the house.
 
 ## Colors and dates
 

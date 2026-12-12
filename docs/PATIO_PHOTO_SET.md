@@ -2,7 +2,7 @@
 
 The 1987 courtyard uses the blue patio furniture shown in `IMG_0053.jpeg`. Jared's clarification with `IMG_0053(1).jpeg` establishes **four tuft buttons on each backrest, arranged as one square**, and thicker, plumper gray cushions. The set retains its large blue umbrella with white trim, matching blue metal chairs, circular glass table with a blue frame, and flower planter around the umbrella pole.
 
-The remembered table center stays at **X = −0.80 m, Z = −13.65 m**. The earlier cream-framed slatted table and four blue/cream web chairs remain in **1981 only**. The new set appears in **1987 only**. The separate green-and-cream folding lawn chair remains in both years at its established lawn position.
+The remembered table center stays at **X = −0.80 m, Z = −13.65 m**. The earlier cream-framed slatted table and four blue/cream web chairs remain in **1981 only**. The new set appears in **1987 only**. The separate striped folding lawn chair remains in both years at its established lawn position.
 
 ## Photo evidence and interpretation
 
@@ -36,7 +36,7 @@ The yard surface is world Y = 0.15 m. Dimensions are reconstruction estimates fr
 | North chair | X = −0.80 m, Z = −14.73 m |
 | West chair | X = −1.88 m, Z = −13.65 m |
 
-The umbrella's full bounds are approximately X = −2.106 to 0.506 m and Z = −14.956 to −12.344 m. The complete set stays clear of the house and garage roof bounds, the existing green folding chair and the two rear-wall planters. The table anchor and surrounding building, paving and room geometry remain unchanged.
+The umbrella's full bounds are approximately X = −2.106 to 0.506 m and Z = −14.956 to −12.344 m. The complete set stays clear of the house and garage roof bounds, the existing striped folding chair and the two rear-wall planters. The table anchor and surrounding building, paving and room geometry remain unchanged.
 
 The thicker back padding moves 0.013 m inward within its existing frame. The seat cushion center adjusts slightly to settle the fuller padding onto the seat rails. The measured whole-chair bounds remain exactly the same as the preceding version: approximately **0.5990 m wide, 0.6206 m deep and 1.0313 m high**. The blue frames, chair anchors, solid collision footprints and walking routes retain their established dimensions and positions.
 
