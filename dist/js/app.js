@@ -398,6 +398,10 @@ const initialView=new URL(location.href).searchParams.get('view');
 if(initialView==='entry')chooseView('walk',[floorPlan.entrance.axis,house.group.userData.frontDoor.z-.28]);
 else if(initialView==='courtyard'){
   chooseView('walk',[-.31,-16.45]);walkYaw=Math.PI-.12;walkPitch=-.035;
+}else if(initialView==='kitchen'){
+  chooseView('walk',[-5.25,-8.51]);walkYaw=Math.atan2(2.09,-.23);walkPitch=-.235;
+}else if(initialView==='breakfast'){
+  chooseView('walk',[-4.44,-10.13]);walkYaw=Math.atan2(1.41,.47);walkPitch=-.43;
 }else if(initialView==='dining'){
   chooseView('walk',[-3.52,-2.25]);walkYaw=Math.atan2(2.73,2);walkPitch=-.27;
 }else if(initialView==='lawn-chair'){

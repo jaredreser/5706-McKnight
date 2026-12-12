@@ -97,6 +97,13 @@ function itemSymbol(item){
     e(0,-d*.32,.026,.026,stroke);l(0,-d*.32,0,-d*.12);e(0,d*.035,.018,.018,stroke);
   }else if(s==='water-heater'){
     e(0,0,w/2-.015,d/2-.025,fill);e(0,0,w*.12,w*.12,'#f8faf6');l(-w*.18,-d*.24,-w*.18,-d/2+.02);l(w*.18,-d*.24,w*.18,-d/2+.02);
+  }else if(item.id==='kitchen-breakfast-table'){
+    r(-w/2,-d/2,w,d,'#b87851',.045);
+    for(const side of [-1,1]){
+      r(-.2,side*.27-.115,.40,.23,'#88b2c9');
+      r(side*.37-.11,-.175,.22,.35,'#88b2c9');
+    }
+    e(0,0,.14,.14,'#c4995e');
   }else if(s==='table'){
     if(item.footprintShape==='ellipse'){e(0,0,w/2,d/2,fill);e(0,0,w/2-.035,d/2-.035,'none','stroke-width=".008"');}
     else{r(-w/2,-d/2,w,d,fill,.045);r(-w/2+.035,-d/2+.035,w-.07,d-.07,'none',.025,'stroke-width=".008"');}
@@ -167,6 +174,10 @@ function itemSymbol(item){
     else if(s==='pantry')label('P',.14);
     else if(['cabinet','buffet'].includes(s)){for(let k=1;k<3;k++)l(-w/2+w*k/3,-d/2+.025,-w/2+w*k/3,d/2-.025);}
     else if(s==='desk'){r(w*.29,-d/2+.035,w*.17,d-.07,'none',.005,'stroke-width=".007"');}
+    else if(item.id==='kitchen-microwave-counter'){
+      r(-.39,-.257,.595,.425,'#534a43',.012);
+      for(const x of [.29,.416])e(x,-.12,.051,.051,'#bb8d61');
+    }
     else if(s==='counter'&&item.id==='kitchen-cookie-counter')e(0,0,.075,.075,'#eee4c9');
   }
   add('</g>');
@@ -289,7 +300,7 @@ text('2 m / 6.6 ft',71+scale,1576,12,palette.muted);
 text(`${activeItems.length} active ${year} assemblies · same coordinates as the 3D scene`,1380,1580,12,palette.muted,'end');
 text('Source: family layout and photographs + approved room geometry. Reconstruction study, not an architectural survey.',1380,1607,11,palette.muted,'end');
 
-const sourceFiles=['site.js','floorplan.js','furnishing-kit.js','furnishings.js','bathroom-fixtures.js','kitchen-utility.js','kitchen-snacks.js','tables-storage.js','formal-dining-set.js','remembered-interior.js','childhood-bedroom.js','bedroom-folk-textile.js','bedroom-racing-set.js','childhood-crib.js','childhood-changing-table.js','baby-photo-props.js','baby-playroom-toys.js','family-room-crib.js','childhood-keepsakes.js','childhood-wardrobe.js','closet-toy-shelf.js','closet-toy-assets.js','closet-toy-catalog.js','bedroom-photo-assets.js','tv-room-layout.js','tv-room-furniture.js','tv-room-corner.js','tv-room-shell.js','tv-room-photo-assets.js','front-room-curtains.js'];
+const sourceFiles=['site.js','floorplan.js','furnishing-kit.js','furnishings.js','bathroom-fixtures.js','kitchen-utility.js','kitchen-photo-details.js','kitchen-snacks.js','tables-storage.js','formal-dining-set.js','remembered-interior.js','childhood-bedroom.js','bedroom-folk-textile.js','bedroom-racing-set.js','childhood-crib.js','childhood-changing-table.js','baby-photo-props.js','baby-playroom-toys.js','family-room-crib.js','childhood-keepsakes.js','childhood-wardrobe.js','closet-toy-shelf.js','closet-toy-assets.js','closet-toy-catalog.js','bedroom-photo-assets.js','tv-room-layout.js','tv-room-furniture.js','tv-room-corner.js','tv-room-shell.js','tv-room-photo-assets.js','front-room-curtains.js'];
 const sourceHashes={};for(const file of sourceFiles)sourceHashes[file]=createHash('sha256').update(await fs.readFile(path.join(root,'dist/js',file))).digest('hex');
 const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title description"><title id="title">5706 McKnight furnished interior plan, ${year}</title><desc id="description">Scaled ${year} plan showing only this era's active furnishings: ${year===1981?'an inferred bedroom crib and the photographed natural wooden family-room crib':'the photographed yellow child bed'}, seating, television, office equipment, bathroom fixtures, kitchen appliances, utility equipment, tables and storage. Furniture footprints and door gaps match the 3D model. Separate exits connect the kitchen east to the courtyard and the utility north to the backyard; the former west utility opening is closed. The family-room opening remains a large window. Backyard is up and front porch down. Exact fixture choices and finishes are provisional.</desc><metadata>${esc(JSON.stringify({source:'IMG_9940.jpeg',year,floorPlanVersion:floorPlan.version,rearExteriorDoors:rearDoorDiagrams,scalePixelsPerMeter:scale,assemblies:activeItems.length,activeItemIds:activeItems.map(item=>item.id),sourceHashes}))}</metadata><g font-family="DejaVu Sans,Arial,Helvetica,sans-serif">${out.join('\n')}</g></svg>`;
 await fs.mkdir(path.join(root,'dist/previews'),{recursive:true});
@@ -354,9 +365,11 @@ The hall tub now has white square tiles with narrow gray grout and a centered ro
 
 ## Kitchen and utility interpretation
 
-The kitchen work area includes a double sink, electric stove, dishwasher with countertop microwave, preparation counter with blender and toaster, wall cabinets, refrigerator, wall oven, pantry and cookie-jar counter. The cookie jar now follows IMG_0035: a rounded tan glazed crock with subtle throwing rings, a dark rim, a shallow lid, broad knob and small side handles. Its exact size is fitted to the existing counter. The stove includes a lower oven as part of its generic appliance design; the separate wall oven follows the explicit label in the sketch. Exact appliance types and cabinet divisions can be revised from photographs or recollections.
+The sink stays under the west window. In IMG_0109 a broad smoked-glass microwave with what appears to be Quasar lettering sits to the left of the sink. The silver trim, coral key, two tall canisters of pasta, shorter jar, small auxiliary tap and white aerator follow that picture. The stove and hood turn onto the adjoining south wall to free the corner. This arrangement and the exact appliance model are estimates. The dishwasher sits on the right. The eastern bank retains the oven, refrigerator, pantry and tan cookie crock from IMG_0035.
 
-The kitchen counter tops and visible edges use deep navy square tile with light grout, following the counter edge visible behind the striped chair in \`IMG_9960.jpeg\`. Extending that finish to the other counter surfaces is an interpretation. The west work run and sink apertures retain their positions. The full-size east appliance bank and cookie counter move 0.65 m west with the shared divider, carrying their tiles, jar and hardware.
+IMG_0102 suggests smooth pale blue laminate and a matching backsplash in 1981. The 1987 worktops and backsplash follow the navy squares and pale grout in IMG_0109 and IMG_9960. The light rounded counter edge follows the closer sink photo. The photographs show different stretches of counter, so the extent and timing of the finish change are estimates. Both versions have golden oak slab fronts, black bow pulls, exposed H hinges and amber light switches.
+
+The breakfast table in IMG_0102 has a polished reddish surface, blue placemats, a round tray and a small bouquet in a brass-colored vase. Open wood shutters frame the breakfast window. This table is separate from the formal oval suite.
 
 The buffet holds a cream Pepperidge Farm Goldfish bag, an older red-and-yellow Barnum’s Animals wagon carton with a carry cord, and a yellow Nilla Wafers box with diagonal cream title band. A 22 cm plate holds seven fish-shaped crackers, three animal crackers and four round wafers. Goldfish lettering follows \`IMG_9955.jpeg\`; Nilla graphics follow an advertisement attributed to 1983; the animal-cracker carton uses older archive artwork with its household brand explicitly inferred. Shared period reconstructions serve both years because exact 1981 and 1987 editions are unverified. These nonblocking tabletop details rest on the existing buffet tile surface. See \`docs/KITCHEN_SNACKS.md\` for sources and limits.
 

@@ -3,6 +3,7 @@
  * furniture designs are provisional, original meshes rather than exact brands.
  */
 import {createFurnishingKit} from './furnishing-kit.js';
+import {breakfastDetails} from './kitchen-photo-details.js';
 import {buildFormalDiningSet} from './formal-dining-set.js';
 
 export function buildTablesStorage(THREE,site,plan){
@@ -17,7 +18,7 @@ export function buildTablesStorage(THREE,site,plan){
   const vinyl=kit.material('brown desk chair upholstery',0x665039,{roughness:.83});
   const chrome=kit.material('brushed chair chrome',0x8c9291,{roughness:.35,metalness:.76});
   const dark=kit.material('desk chair casters',0x292a28,{roughness:.85});
-  const laminate=kit.material('cream kitchen table laminate',0xd8cdb3,{roughness:.53});
+  const chestnut=kit.material('Polished chestnut wood breakfast table',0x9e5435,{roughness:.29});
   const paper=kit.material('unmarked book page edges',0xd2c3a3,{roughness:.92});
   const cloth=[0x78533c,0x48615c,0x9a8650,0x72534b,0x576b77].map((color,i)=>kit.material(`plain cloth book ${i+1}`,color,{roughness:.95}));
 
@@ -159,7 +160,8 @@ export function buildTablesStorage(THREE,site,plan){
 
   // Compact kitchen tables are separate from the built-in cabinet/appliance
   // module. Chair positions preserve the route toward both utility doors.
-  table({id:'kitchen-breakfast-table',name:'Kitchen breakfast table',roomId:'kitchen',x:-5.85,z:-10.60,width:1.05,depth:.85,height:.75},{top:laminate,legs:oak});
+  const breakfast=table({id:'kitchen-breakfast-table',sourcePhoto:'IMG_0102.jpeg',name:'Polished kitchen table with blue placemats and a brass flower vase',roomId:'kitchen',x:-5.85,z:-10.60,width:1.05,depth:.85,height:.75},{top:chestnut,legs:oak});
+  breakfastDetails(THREE,kit,breakfast,board);
   chair({id:'breakfast-chair-north',name:'Kitchen chair',roomId:'kitchen',x:-5.85,z:-11.32,yaw:0},{mat:oak});
   chair({id:'breakfast-chair-south',name:'Kitchen chair',roomId:'kitchen',x:-5.85,z:-9.88,yaw:Math.PI},{mat:oak});
   // A small westward move keeps the turn to both rear entrances open after

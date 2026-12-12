@@ -77,6 +77,24 @@ const laterIds=['family-green-padded-chair','family-chair-chevron-afghan','famil
 const babyIds=['family-wooden-crib-1981','family-crib-star-cloud-mobile-1981','child-crib-1982','child-yellow-drummer-lamp-1982','child-blue-soldier-lamp-1982','child-changing-dresser-1982','child-changing-top-cloth-1982','child-changing-pad-1982','child-baby-powder-1982','child-nursery-lamp-stand-1982','child-rainbow-mobile-1982','baby-woven-bassinet-1982','baby-walker-1982'];
 const sharedIds=['family-corner-hex-table','family-corner-brass-urn-lamp','child-photo-carpet','child-small-brown-plush','child-table','hall-bath-orange-cup','hall-bath-turquoise-container','family-sofa-panda','family-table-white-bowl','kitchen-counter-stool-west','kitchen-counter-stool-east','kitchen-counter-brown-crock','kitchen-counter-small-lidded-jar','kitchen-counter-dark-lidded-dish'];
 
+check('kitchen surfaces switch together while hardware, the Quasar, jars and breakfast nook stay put',()=>{
+  const batches=meshes(furnishings.group);
+  const count=part=>batches.filter(effectiveVisible).reduce((n,m)=>n+(m.userData.parts||[]).filter(s=>s.includes(part)).length,0);
+  for(const year of [1987,1981,1987]){
+    furnishings.setEra(year);
+    for(const part of ['pale blue slab','Unbroken blue backsplash'])assert.equal(count(part)>0,year===1981,part);
+    for(const part of ['navy ceramic top tile','Blue square backsplash tile','rounded nosing'])assert.equal(count(part)>0,year===1987,part);
+    for(const part of ['Quasar nameplate','White faucet aerator','Slender auxiliary tap','Brass bud vase','Tall coral key'])assert.equal(count(part),1,part);
+    assert.equal(count('Clear glass with rolled shoulder'),3);
+    assert.equal(count('Blue placemat'),4);
+    assert(count('H hinge leaf')>20&&count('Curved iron grip')>10);
+    const sink=item(furnishings,'kitchen-sink');
+    assert(item(furnishings,'kitchen-microwave-counter').z>sink.z);
+    assert(item(furnishings,'kitchen-dishwasher').z<sink.z);
+    assert.match(furnishings.getRoomSummary('kitchen'),year===1981?/pale blue/:/Navy tile/);
+  }
+});
+
 check('1987 defaults and 1981 substitutions show exactly the intended bedroom and family-room furniture, drawings and outfits',()=>{
   assert.equal(furnishings.getEra(),1987);assert.equal(props.getEra(),1987);
   for(const year of [1987,1981,1987]){

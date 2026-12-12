@@ -84,7 +84,10 @@ export function createFurnishingKit(THREE,plan,name='Interior furnishings'){
     group.traverse(object=>{
       if(!object.isMesh)return;
       if(Array.isArray(object.material))throw new Error(`Furnishing material arrays are unsupported: ${object.name}`);
-      const owner=owners.get(object),eras=owner?.eras||supportedEras,monochrome=owner?.monochrome===true;
+      // A shared furnishing can change its surface without duplicating its collider.
+      const owner=owners.get(object),monochrome=owner?.monochrome===true;
+      const shared=owner?.eras||supportedEras;
+      const eras=object.userData.eras?eraList(object.userData.eras).filter(year=>shared.includes(year)):shared;
       const key=`${eras.join(',')}:${Number(monochrome)}:${object.material.uuid}:${Number(object.castShadow)}:${Number(object.receiveShadow)}`;
       if(!batches.has(key))batches.set(key,{material:object.material,eras,monochrome,furnishingIds:new Set(),cast:object.castShadow,receive:object.receiveShadow,positions:[],normals:[],uvs:[],parts:[]});
       const b=batches.get(key),g=object.geometry.index?object.geometry.toNonIndexed():object.geometry.clone();g.applyMatrix4(object.matrixWorld);

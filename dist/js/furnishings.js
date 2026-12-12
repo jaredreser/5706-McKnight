@@ -25,7 +25,7 @@ export const furnishingRoomSummaries={
   linen:'Six-panel hall closet opposite the front doors. Use Space or Interact at the knob to open it.',
   'hall-bath':'White tiled tub and shower with the photographed ceramic soap holder, orange bath cup and turquoise pouring cup, toilet, and sink vanity.',
   ensuite:'Shower, toilet, and sink vanity.',
-  kitchen:'Navy tiled counters, appliances, the rounded ceramic cookie jar, two wooden counter stools, brown pottery, breakfast and children’s tables, and Goldfish crackers, animal crackers and Nilla Wafers in period packaging.',
+  kitchen:'Navy tile with cream joints, honey oak cabinets, a Quasar microwave, glass pasta jars and a double sink. Blue placemats and flowers dress the breakfast table by the shutters.',
   utility:'Washer and dryer beneath the Big City Four poster, water heater, and sewing table.',
   dining:'Oval polished mahogany dining table and six carved splat-back chairs with dark upholstered seats, with the photographed taupe patterned curtains and cream sheers at the street-facing window.',
   living:'Coffee table, front-wall buffet, corner armchair, and the photographed taupe patterned curtains and cream sheers at the street-facing window.',
@@ -38,6 +38,7 @@ export const furnishingRoomSummaries={
 
 export const furnishingEraRoomSummaries={
   1981:{
+    kitchen:'Smooth pale blue counters and backsplash, honey oak cabinets, a Quasar microwave and a white-tipped tap. Blue placemats and a brass vase sit by the open oak shutters.',
     child:'Cream and wood crib, white woven bassinet, dark changing dresser on the west wall with a pale pad and pink-lidded powder tub, hanging rainbow mobile, blue soldier lamp on a pale side cabinet, yellow drummer lamp on the drawer chest, rocking chair, low wooden table on colored bins, red curtains and airplane needlepoint.',
     family:'Blue ribbed sofa, two striped wooden armchairs, six-sided wood table with the large brass urn lamp, natural wooden crib with blue bedding and a star/cloud mobile, cream and brown rug, oak book cabinet, snack table, cream wheeled baby walker, polished wooden rocking horse, colorful donut rings on a red stacking cone, and the TV’s five-second family-photo slideshow.',
     'child-closet':'Closet rail, drawer storage, low wooden shelf, and an empty upper display shelf with a white backing.',

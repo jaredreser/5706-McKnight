@@ -2,7 +2,7 @@
 
 This pass fills the approved room layout using Jared’s drawing, `IMG_9940.jpeg`, and refines the child’s bedroom, closet clothes, hall bath, television room and kitchen counters using the supplied family photographs. The exterior footprint, room partitions and large family-room window are retained. IMG_0032 and Jared’s clarification establish separate kitchen and utility rear exits: the kitchen opens east into the courtyard and the utility opens north from the projecting west wing. The former inferred utility opening on the driveway side is closed; exact door coordinates and widths remain reconstruction estimates. Family vehicles retain their approved starting locations and driving controls.
 
-The default 1987 view contains **138 active furnishing assemblies**, including **57 solid furniture or fixture obstacles** and 81 nonblocking floor finishes and tabletop details. Each major assembly can contain many small parts: for example, a vanity includes its basin, faucet and mirror, and the preparation counter includes a toaster and blender. The separate 1981 view substitutes an inferred crib and hides later bed-supported keepsakes, child-sized outfits and comics; see `docs/ERAS.md`.
+The default 1987 view contains **144 active furnishing assemblies**, including **60 solid furniture or fixture obstacles** and 84 nonblocking floor finishes and tabletop details. Each major assembly can contain many small parts: for example, a vanity includes its basin, faucet and mirror, and the preparation counter includes a toaster and blender. The separate 1981 view substitutes an inferred crib and hides later bed-supported keepsakes, child-sized outfits and comics; see `docs/ERAS.md`.
 
 ## What the drawing establishes
 
@@ -16,7 +16,7 @@ The drawing does not provide furniture measurements, reliable cabinet dimensions
 |---|---|---:|
 | Dining | Oval polished mahogany dining table and six carved splat-back chairs with dark upholstered seats, with the photographed taupe patterned curtains and cream sheers at the street-facing window. | 9 |
 | Living | Coffee table, front-wall buffet, corner armchair, and the photographed taupe patterned curtains and cream sheers at the street-facing window. | 4 |
-| Kitchen | Navy tiled counters, appliances, the rounded ceramic cookie jar, two wooden counter stools, brown pottery, breakfast and children’s tables, and Goldfish crackers, animal crackers and Nilla Wafers in period packaging. | 27 |
+| Kitchen | Navy tile with cream joints, honey oak cabinets, a Quasar microwave, glass pasta jars and a double sink. Blue placemats and flowers dress the breakfast table by the shutters. | 33 |
 | Utility | Washer and dryer beneath the Big City Four poster, water heater, and sewing table. | 5 |
 | Family room | Blue ribbed sofa, two striped wooden armchairs, green chair with a pink, rust, cream and olive zigzag blanket, six-sided lamp table, cream corded telephone and small reading lamp, cream and brown rug, oak book cabinet, snack table, childhood drawings, and the TV’s five-second family-photo slideshow. | 35 |
 | Child’s room | Yellow bed, ribboned bolster, village painting, headboard boats and keepsakes, soldier lamps, stuffed animals, playable racing set and The Time Machine facing the room door on a low wooden table supported by four red/yellow/blue bin stacks, curled rocking chair, red curtains and airplane needlepoint. | 31 |
@@ -60,9 +60,11 @@ The hall tub now has white square tiles with narrow gray grout and a centered ro
 
 ## Kitchen and utility interpretation
 
-The kitchen work area includes a double sink, electric stove, dishwasher with countertop microwave, preparation counter with blender and toaster, wall cabinets, refrigerator, wall oven, pantry and cookie-jar counter. The cookie jar now follows IMG_0035: a rounded tan glazed crock with subtle throwing rings, a dark rim, a shallow lid, broad knob and small side handles. Its exact size is fitted to the existing counter. The stove includes a lower oven as part of its generic appliance design; the separate wall oven follows the explicit label in the sketch. Exact appliance types and cabinet divisions can be revised from photographs or recollections.
+The sink stays under the west window. In IMG_0109 a broad smoked-glass microwave with what appears to be Quasar lettering sits to the left of the sink. The silver trim, coral key, two tall canisters of pasta, shorter jar, small auxiliary tap and white aerator follow that picture. The stove and hood turn onto the adjoining south wall to free the corner. This arrangement and the exact appliance model are estimates. The dishwasher sits on the right. The eastern bank retains the oven, refrigerator, pantry and tan cookie crock from IMG_0035.
 
-The kitchen counter tops and visible edges use deep navy square tile with light grout, following the counter edge visible behind the striped chair in `IMG_9960.jpeg`. Extending that finish to the other counter surfaces is an interpretation. The west work run and sink apertures retain their positions. The full-size east appliance bank and cookie counter move 0.65 m west with the shared divider, carrying their tiles, jar and hardware.
+IMG_0102 suggests smooth pale blue laminate and a matching backsplash in 1981. The 1987 worktops and backsplash follow the navy squares and pale grout in IMG_0109 and IMG_9960. The light rounded counter edge follows the closer sink photo. The photographs show different stretches of counter, so the extent and timing of the finish change are estimates. Both versions have golden oak slab fronts, black bow pulls, exposed H hinges and amber light switches.
+
+The breakfast table in IMG_0102 has a polished reddish surface, blue placemats, a round tray and a small bouquet in a brass-colored vase. Open wood shutters frame the breakfast window. This table is separate from the formal oval suite.
 
 The buffet holds a cream Pepperidge Farm Goldfish bag, an older red-and-yellow Barnum’s Animals wagon carton with a carry cord, and a yellow Nilla Wafers box with diagonal cream title band. A 22 cm plate holds seven fish-shaped crackers, three animal crackers and four round wafers. Goldfish lettering follows `IMG_9955.jpeg`; Nilla graphics follow an advertisement attributed to 1983; the animal-cracker carton uses older archive artwork with its household brand explicitly inferred. Shared period reconstructions serve both years because exact 1981 and 1987 editions are unverified. These nonblocking tabletop details rest on the existing buffet tile surface. See `docs/KITCHEN_SNACKS.md` for sources and limits.
 
@@ -102,29 +104,35 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 | Kitchen | Kitchen chair | 0.48 × 0.50 × 0.92 | -5.85, -11.32 | 0° | Floor |
 | Kitchen | Kitchen chair | 0.48 × 0.50 × 0.92 | -5.85, -9.88 | 180° | Floor |
 | Kitchen | Red and yellow Barnums Animals wagon carton | 0.17 × 0.07 × 0.15 | -6.57, -12.25 | -2° | 0.90 m |
-| Kitchen | Kitchen breakfast table | 1.05 × 0.85 × 0.75 | -5.85, -10.60 | 0° | Floor |
+| Kitchen | Polished kitchen table with blue placemats and a brass flower vase | 1.05 × 0.85 × 0.75 | -5.85, -10.60 | 0° | Floor |
+| Kitchen | Open louvered breakfast shutters and paneling | 2.12 × 0.37 × 2.17 | -7.53, -11.42 | 90° | Floor |
 | Kitchen | Kitchen buffet | 1.50 × 0.62 × 0.96 | -6.55, -12.18 | 0° | Floor |
 | Kitchen | Orange-red childhood food cup with pale base | 0.29 × 0.18 × 0.12 | -5.21, -12.03 | 0° | 0.52 m |
 | Kitchen | Small kitchen stool | 0.33 × 0.33 × 0.34 | -5.25, -11.48 | 0° | Floor |
 | Kitchen | Silver handled childhood water cup | 0.13 × 0.09 × 0.09 | -5.44, -12.03 | 0° | 0.52 m |
 | Kitchen | Counter with cookie jar | 0.43 × 0.72 × 1.24 | -4.49, -9.09 | -90° | Floor |
+| Kitchen | Upper cabinets over Quasar | 1.00 × 0.38 × 0.71 | -7.50, -7.33 | 90° | 1.48 m |
 | Kitchen | Rounded brown pottery crock on the kitchen counter | 0.21 × 0.21 × 0.26 | -6.80, -12.30 | 0° | 0.90 m |
 | Kitchen | Low dark lidded dish on the kitchen counter | 0.19 × 0.19 × 0.08 | -7.05, -12.04 | 0° | 0.90 m |
 | Kitchen | Small rounded brown jar with a dark lid | 0.15 × 0.15 × 0.21 | -6.33, -12.32 | 0° | 0.90 m |
 | Kitchen | East dark wooden kitchen counter stool | 0.43 × 0.39 × 1.03 | -6.47, -11.66 | 180° | Floor |
 | Kitchen | West dark wooden kitchen counter stool | 0.43 × 0.39 × 1.03 | -7.04, -11.66 | 180° | Floor |
-| Kitchen | Dishwasher and countertop microwave | 0.62 × 0.70 × 1.31 | -7.34, -9.20 | 90° | Floor |
+| Kitchen | Dishwasher to the right of the sink | 0.62 × 0.70 × 0.90 | -7.34, -9.20 | 90° | Floor |
 | Kitchen | Top freezer refrigerator | 0.78 × 0.76 × 1.82 | -4.50, -8.47 | -90° | Floor |
 | Kitchen | Cream Pepperidge Farm Goldfish Cheddar bag | 0.17 × 0.10 × 0.27 | -7.02, -12.24 | 3° | 0.90 m |
-| Kitchen | Stove hood and shallow upper cabinet | 0.83 × 0.48 × 0.70 | -7.45, -7.28 | 90° | 1.50 m |
+| Kitchen | Stove hood and shallow upper cabinet | 0.83 × 0.48 × 0.70 | -6.29, -7.08 | 180° | 1.50 m |
 | Kitchen | Small kitchen kids table | 0.80 × 0.48 × 0.52 | -5.25, -12.05 | 0° | Floor |
+| Kitchen | Corner counter, Quasar microwave and glass pasta jars | 0.87 × 0.66 × 1.26 | -7.34, -7.25 | 90° | Floor |
 | Kitchen | Yellow and red Nilla Wafers box | 0.16 × 0.08 × 0.24 | -6.13, -12.24 | 32° | 0.90 m |
 | Kitchen | Tall kitchen pantry | 0.50 × 0.71 × 2.14 | -4.49, -7.12 | -90° | Floor |
 | Kitchen | Kitchen preparation counter with blender and toaster | 0.85 × 0.72 × 1.36 | -7.34, -9.96 | 90° | Floor |
-| Kitchen | Double kitchen sink and base cabinet | 1.19 × 0.72 × 1.23 | -7.34, -8.28 | 90° | Floor |
+| Kitchen | Short counter beside range | 0.34 × 0.63 × 0.90 | -6.84, -7.15 | 180° | Floor |
+| Kitchen | Range backsplash and light switch | 1.80 × 0.07 × 1.52 | -6.78, -6.84 | 180° | Floor |
+| Kitchen | Double kitchen sink and base cabinet | 1.19 × 0.72 × 1.26 | -7.34, -8.28 | 90° | Floor |
+| Kitchen | Kitchen backsplash and sink blind | 3.82 × 0.06 × 2.18 | -7.68, -8.73 | 90° | Floor |
 | Kitchen | Small plate of Goldfish, animal crackers and Nilla wafers | 0.23 × 0.23 × 0.05 | -6.57, -12.04 | 0° | 0.90 m |
-| Kitchen | Electric stove and oven | 0.76 × 0.72 × 1.07 | -7.31, -7.28 | 90° | Floor |
-| Kitchen | Upper kitchen wall cabinets | 1.51 × 0.39 × 0.71 | -7.48, -9.86 | 90° | 1.48 m |
+| Kitchen | Electric stove and oven | 0.76 × 0.72 × 1.07 | -6.29, -7.18 | 180° | Floor |
+| Kitchen | Upper kitchen wall cabinets | 1.57 × 0.39 × 0.71 | -7.48, -9.55 | 90° | 1.48 m |
 | Kitchen | Wall oven in wood cabinet | 0.65 × 0.74 × 2.14 | -4.49, -7.72 | -90° | Floor |
 | Utility | Framed Big City Four poster | 0.61 × 0.02 × 0.81 | -6.94, -12.62 | 180° | 1.30 m |
 | Utility | Clothes dryer | 0.70 × 0.66 × 1.10 | -6.53, -12.94 | 180° | Floor |
@@ -232,9 +240,8 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - Other fixture positions and finishes retain the practical first interpretation from the sketch; no family photo is used as a bathroom texture.
 - Hall bath: tub/shower on north wall, toilet and sink on west wall. Master bath: north-west vanity, south-west toilet, south-east shower.
 - Doors, partitions, exterior windows and the measured building footprint are unchanged.
-- IMG_9960 shows dark navy glazed square tiles with pale joints along the kitchen counter/pass-through edge. The modeled 100 mm tile pitch and 2.4 mm ivory joints are estimates.
-- The metal sink rim, two recessed basins and west work run retain their positions. The full-size east appliance bank and its blue cookie counter follow the shared kitchen/TV-room divider west, with their existing hardware and tile finish attached.
-- Applying the same tile to the preparation counter, dishwasher top, cookie-jar counter and buffet is an inferred continuation of the photographed finish. No floor retiling or new bar across the kitchen-family passage is added.
+- IMG_0102 suggests a smooth pale blue worktop and backsplash for 1981. IMG_0109 and IMG_9960 guide the 1987 navy square tiles, cream joints and ivory counter edge. Coverage beyond the photos is inferred.
+- Both kitchens use golden oak doors, exposed dark hinges, bow pulls, amber switches, a white faucet tip, a second tap, pasta canisters and a period Quasar interpretation. The range and hood turn onto the south wall. The sink and east appliance bank stay in place.
 - IMG_0035 resolves the cookie jar as rounded tan glazed pottery with a dark reddish-brown rim, stepped lid, broad disk-topped knob and small side lugs. It replaces the ochre cylinder and cream label on the same counter. Its approximately 0.296 m body diameter and 0.309 m height are estimates; the foot rests directly on the unchanged counter top in both eras.
 - Cream/red/black Goldfish packaging follows the family photograph; yellow Nilla packaging follows a print ad attributed to 1983; the red/yellow Barnum’s Animals wagon is an inferred household brand based on older carton artwork. Shared period reconstructions serve both years; exact 1981/1987 editions are unverified.
 - IMG_9960 supplies two tall dark wooden stools and partially visible brown pottery/dark lidded counter objects. The stools use a 0.665 m seat height for the existing 0.900 m buffet; this counter placement is inferred to preserve the approved kitchen-family passage. All remain in both eras, and the snack packages are unchanged.
@@ -316,11 +323,11 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - **Small rounded brown jar with a dark lid:** The small rounded brown counter object and dark top in IMG_9960 guide this plain glazed vessel. Exact lid profile, dimensions and placement are inferred.
 - **East dark wooden kitchen counter stool:** Pair of tall dark wooden stools visible at the counter in IMG_9960. Seat height is 0.665 m for the existing 0.900 m buffet. Their placement along this buffet is inferred so the remembered kitchen-family passage stays open.
 - **West dark wooden kitchen counter stool:** Pair of tall dark wooden stools visible at the counter in IMG_9960. Seat height is 0.665 m for the existing 0.900 m buffet. Their placement along this buffet is inferred so the remembered kitchen-family passage stays open.
-- **Dishwasher and countertop microwave:** Microwave placed on the short counter above the dishwasher to preserve working space.
 - **Cream Pepperidge Farm Goldfish Cheddar bag:** Cream/red/black paper-bag artwork, condensed serif branding and red base waves follow IMG_9955.jpeg. No smiling cracker or modern mascot. Shared period reconstruction, not a verified exact-year edition; dimensions and placement are estimates.
+- **Corner counter, Quasar microwave and glass pasta jars:** Dark microwave with silver edging and a coral key. Quasar is the apparent brand. Specific model and dates are uncertain.
 - **Yellow and red Nilla Wafers box:** Yellow carton with a diagonal cream title band, enlarged dark-red NILLA lettering, dark Wafers, small Nabisco corner seal, milk glass and wafer pile follows the peach-torte advertisement attributed to 1983. The printed face turns toward the kitchen and family-room approach for readability. Authored reconstruction shared across both years, not a verified 1981/1987 edition; size and placement are estimates.
 - **Small plate of Goldfish, animal crackers and Nilla wafers:** A 22 cm ivory dessert plate holds individually modeled fish-shaped cheddar crackers, elephant/lion/camel animal crackers, and round domed vanilla wafers. Contents and arrangement are inferred.
-- **Electric stove and oven:** Stove on the southwest work run follows the sketch; coil model and almond finish are provisional.
+- **Electric stove and oven:** Range and hood inferred on the short southwest return to leave room for the microwave on the sink wall.
 - **Clothes dryer:** Placed at the west end against the south utility partition, facing north, to keep the photo-confirmed north exterior door usable. The equipment remains at the west end shown in the sketch; exact positions are inferred.
 - **Sewing table and sewing machine:** Estimated position beneath the utility window, west of the north entrance.
 - **Top loading washing machine:** Placed at the west end against the south utility partition, facing north, to keep the photo-confirmed north exterior door usable. The equipment remains at the west end shown in the sketch; exact positions are inferred.

@@ -230,6 +230,10 @@ if source.get('sceneMode')=='entrance-hall':
     scene.cycles.diffuse_bounces=1
     scene.cycles.sample_clamp_indirect=.85
 views={
+    'kitchen-1987':{'position':(-5.16,1.96,-8.63),'target':(-7.40,1.57,-8.40),'lens':22},
+    'kitchen-1981':{'position':(-5.16,1.96,-8.63),'target':(-7.40,1.57,-8.40),'lens':22},
+    'quasar':{'position':(-6.10,1.79,-7.92),'target':(-7.31,1.54,-7.45),'lens':31},
+    'breakfast-1981':{'position':(-4.40,2.00,-10.08),'target':(-6.38,1.40,-10.77),'lens':24},
     'lawn-chair':{'position':(1.28,1.10,-16.82),'target':(.70,.61,-15.30),'lens':31},
     'oval-dining':{'position':(-3.52,2.68,-2.25),'target':(-6.25,1.04,-4.25),'lens':27},
     'dining-detail':{'position':(-3.68,2.25,-5.65),'target':(-6.25,1.04,-4.25),'lens':26},
@@ -400,7 +404,7 @@ for name in args.views.split(','):
     camera.location=xyz(v['position'])
     if detail_fill is not None:
         # Avoid reflecting the preview light disk over the courtyard glazing.
-        detail_fill.visible_glossy=name not in ('courtyard-glazing','backyard-north')
+        detail_fill.visible_glossy=name not in ('courtyard-glazing','backyard-north','kitchen-1981','kitchen-1987','quasar','breakfast-1981')
         light_position=list(v['position']);light_position[1]+=.45
         detail_fill.location=xyz(light_position);aim(detail_fill,xyz(v['target']))
     if name in ('plan','rooms'):

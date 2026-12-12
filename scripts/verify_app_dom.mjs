@@ -108,7 +108,7 @@ globalThis.matchMedia=()=>({matches:!touchMode});
 globalThis.innerWidth=1280;globalThis.innerHeight=800;globalThis.devicePixelRatio=1;
 const explicitAerial=process.argv.includes('--aerial');
 const entryLink=process.argv.includes('--entry');
-const furnitureLink=['dining','lawn-chair'].find(id=>process.argv.includes('--'+id));
+const furnitureLink=['dining','lawn-chair','kitchen','breakfast'].find(id=>process.argv.includes('--'+id));
 const yardLink=['courtyard','garage-side'].find(id=>process.argv.includes('--'+id));
 globalThis.location={href:furnitureLink?'http://localhost/?view='+furnitureLink:yardLink?'http://localhost/?view='+yardLink:entryLink?'http://localhost/?view=entry':explicitAerial?'http://localhost/?view=aerial':'http://localhost/'};
 globalThis.requestAnimationFrame=fn=>frameQueue.push(fn);
@@ -204,8 +204,8 @@ try{
   };
   const blocked=(x,z)=>solid.some(c=>c.enabled!==false&&occupiesAvatar(c,x,z));
   if(furnitureLink){
-    const dining=furnitureLink==='dining';
-    const item=(dining?model.furnishings:model.backyard).items.find(o=>o.id===(dining?'dining-table':'backyard-green-folding-chair'));
+    const id={dining:'dining-table','lawn-chair':'backyard-green-folding-chair',kitchen:'kitchen-sink',breakfast:'kitchen-breakfast-table'}[furnitureLink];
+    const item=(furnitureLink==='lawn-chair'?model.backyard:model.furnishings).items.find(o=>o.id===id);
     assert(!blocked(model.player.x,model.player.z),'clear initial view of '+item.name);
     near(model.player.yaw,Math.atan2(model.player.x-item.x,model.player.z-item.z));
     assert(item.active);

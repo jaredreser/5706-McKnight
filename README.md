@@ -2,6 +2,17 @@
 
 A browser walkthrough reconstructing the Reser family home at 5706 McKnight in **1981 and 1987**.
 
+## Kitchen photographs
+
+Walk into the [1981 kitchen](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=kitchen&year=1981), [1987 kitchen](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=kitchen&year=1987) or [breakfast nook](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=breakfast&year=1981). Switch years from the same spot to compare the worktops and backsplash.
+
+The baby photograph suggests a smooth pale blue surface. The later sink view shows deep blue squares with ivory grout and a pale rounded edge. The two photos frame different parts of the room, so the year and coverage of the change are estimates. The paired black pulls and exposed hinges, golden oak grain, white aerator, smaller tap, pasta canisters, bamboo shade and light switches appear in both versions. The apparent Quasar badge, silver trim and coral key guide the microwave. The exact model is unknown. The stove and hood turn onto the south wall to put the microwave to the left of the sink.
+
+| 1981 | 1987 |
+| --- | --- |
+| ![Smooth blue sink counter](dist/previews/kitchen-1981.webp) | ![Tiled sink counter](dist/previews/kitchen-1987.webp) |
+| ![Breakfast table and window shutters](dist/previews/breakfast-1981.webp) | ![Microwave and canisters](dist/previews/quasar.webp) |
+
 ## Front walk and furniture details
 
 [Start on the front sidewalk](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/). The double doors begin to swing at 10 feet. They open in 0.76 seconds and close in 1.04 seconds. The family photo shows a softer panel profile and subtler hardware. The satin brass color is an estimate.
@@ -372,7 +383,7 @@ The v12 pass introduced the dusty blue ribbed sofa, two striped wooden chairs an
 
 The fish pillow uses original pixels from the visible fabric in `IMG_9946.jpeg`, reduced to 208 × 200 pixels. The three drawings are individually cropped from `IMG_9961.jpeg` and displayed on separate unframed sheets in their photographed left-to-right order. These are the actual supplied artworks. Perspective correction and downsampling preserve the visible content; the pillow's partly hidden edge is not invented. The complete photographs are included separately in the television-only slideshow; these wall and pillow materials keep their isolated artwork crops. [Texture crops and provenance](docs/TV_ROOM_TEXTURES.md).
 
-Warm oak paneling with vertical grooves and grain covers the television room's interior wall faces, clipped around its existing window and doorways. The kitchen countertops and their visible edges use deep navy ceramic squares with light grout, matching the counter edge visible behind the striped chair in `IMG_9960.jpeg`. Applying that finish to the other existing counter surfaces is an interpretation; the photograph does not establish a navy-tiled floor. The sink openings and calibrated room shell remain intact.
+Warm oak paneling with vertical grooves and grain covers the television room's interior wall faces, clipped around its existing window and doorways. The 1987 kitchen uses deep navy ceramic squares with light grout, matching the counter edge behind the striped chair in IMG_9960 and the sink wall in IMG_0109. The 1981 kitchen uses the smoother finish seen in IMG_0102. The sink openings and room shell remain intact.
 
 [Earlier TV-room layout](dist/previews/tv-room.webp) · [Fish pillow](dist/previews/tv-room-pillow.webp) · [Original childhood drawings](dist/previews/tv-room-drawings.webp) · [Navy kitchen tile](dist/previews/kitchen-blue-tile.webp) · [Furniture decisions](docs/TV_ROOM_FURNITURE.md) · [Wall and counter finishes](docs/TV_ROOM_FINISHES.md)
 

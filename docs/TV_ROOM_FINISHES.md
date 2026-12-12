@@ -8,7 +8,7 @@ The TV room is the existing `family` room. This refinement preserves the room la
 | --- | --- | --- |
 | `IMG_9946.jpeg` | Blue/teal upholstered couch against a warm wood-paneled wall | The wall finish behind the existing couch uses honey oak paneling. Furniture reconstruction is handled separately. |
 | `IMG_9947.jpeg` | Narrow vertical grooves and broad oak-like grain behind the couch | Panels have small wavy fibers and nested cathedral grain rather than a uniform flat brown surface. The precise timber species and stain are not independently established. |
-| `IMG_9960.jpeg` | Warm vertical paneling and dark navy square ceramic tiles with pale joints on a kitchen counter/pass-through edge | Navy ceramic is used on the existing countertop tops and exposed edges. The photograph does not show a navy tiled floor. |
+| `IMG_9960.jpeg` | Warm vertical paneling and dark navy square ceramic tiles with pale joints on a kitchen counter/pass-through edge | The 1987 surfaces use navy ceramic and a pale front edge. The photograph does not show a navy tiled floor. |
 | `IMG_9961.jpeg` | Three separate, unframed childhood artworks on the wood wall: portrait at left, larger landscape sheet in the middle, smaller abstract at right | Exact individual crop textures are placed in that order, with their original aspects and relative heights. The physical sheet sizes and their placement above the south-wall couch are inferred. |
 
 The photographs have aged print color and variable lighting. Honey oak, navy glaze and ivory grout are photo-informed finishes, not calibrated color measurements. Extending the paneling to the other existing family-room faces, and extending the photographed tile finish to the unseen kitchen counters, are documented interpretations.
@@ -43,23 +43,16 @@ Optional `drawingPortraitWidth`, `drawingLandscapeWidth`, `drawingAbstractWidth`
 
 The south wall faces north into the room. From that viewing direction, image-left is the east side of the model, so the portrait has the largest world X coordinate. Each image plane is rotated with its original UV coordinates intact. There is no mirroring, stretching, added frame or invented drawing content. If artwork textures are unavailable, the sheets remain plain paper rather than substituting generated drawings. No full family photograph is placed on a wall.
 
-## Navy kitchen tile
+## Kitchen finishes by year
 
-`dist/js/kitchen-utility.js` replaces the previous cream countertop surfaces with physical square ceramic geometry. The tile pitch is **100 mm**, grout width is **2.4 mm**, and the top pieces have small beveled edges with a restrained glazed sheen. Three closely related navy colors provide slight natural variation. The grid uses the cabinet's position and orientation to maintain physical scale and alignment across neighboring surfaces.
+The 1981 kitchen has a smooth pale blue surface and matching backsplash, based on the continuous edge and absence of visible grout in IMG_0102. The 1987 version follows the square navy backsplash in IMG_0109 and the tiled counter in IMG_9960. The source images show different portions of the room. The extent and timing of this change remain estimates.
 
-The top caps and cut-tile fascias fit inside the existing countertop envelopes. They cover the preparation counter, dishwasher top, cookie-jar counter, buffet, and four narrow countertop strips around the sink. The double sink's metal rim and two recessed bowls remain unchanged, including their open apertures. The cabinet locations, appliance positions, countertop heights and existing collision boxes are preserved.
+The later tile pitch is 100 mm, with 2.4 mm joints on the top and 4 mm joints on the wall. The light bullnose runs across the counter front. The tiled and laminate surfaces share the same supporting cabinets and collision boxes. Both versions leave the sink openings clear and preserve the floor.
 
-The photograph establishes the tile treatment on the counter/pass-through edge. Applying it to the other existing kitchen counters is an inferred continuation. No new bar or ledge crosses the wide family-room opening, and no floor surface has been retiled. Utility-room furnishings retain their previous finishes.
-
-The kitchen group's `userData.counterFinish` records the source image, physical tile module, grout width, coverage and uncertainty. The navy tile geometry is batched by material with the rest of the furnishings.
+The kitchen group records both finishes in its counterFinish metadata. The era checks verify that changing years swaps the counter and backsplash together while retaining the microwave, hardware, taps and table setting.
 
 ## Construction checks
 
 Direct construction without DOM or texture assets succeeds for both builders. All position, normal and UV values are finite.
 
-| Assembly | Items | Collision boxes | Material batches | Triangles |
-| --- | ---: | ---: | ---: | ---: |
-| TV-room wall finish and drawings | 4 | 0 | 10 | 1,578 |
-| Kitchen and utility furnishings | 15 | 15 | 18 | 24,164 |
-
-The 96 visible oak panel pieces have no overlap with either preserved doorway or the north window opening. There are no navy tile vertices inside the two open sink-bowl volumes. Artwork geometry preserves the three supplied aspect ratios. Parent integration remains responsible for scene previews, navigation checks and the source-texture inspection.
+The 96 visible oak panel pieces have no overlap with either preserved doorway or the north window opening. There are no navy tile vertices inside the two open sink-bowl volumes. Artwork geometry preserves the three supplied aspect ratios.
