@@ -6,7 +6,7 @@ This pass divides the existing measured exterior into rooms, closets, halls, and
 
 The room polygons, partition lines, and clear doorway intervals live in `dist/js/floorplan.js`. Both the interactive interior and `dist/previews/interior-plan.svg` use this source. The drawing also imports `dist/js/site.js` for the measured exterior. Run `node scripts/create_floorplan.mjs` to regenerate the diagram and this document after editing the layout.
 
-The front, kitchen and utility entrances use the same coordinates, orientations and widths as the modeled house. Their clear widths from `site.house.exteriorOpenings` are **1.38 m**, **0.82 m** and **0.90 m**, respectively. The kitchen door faces east into the courtyard; the utility door faces north into the backyard. The family room retains its **2.60 × 1.40 m** courtyard-facing window. The former inferred utility opening on the west driveway wall is closed.
+The front, kitchen and utility entrances use the same coordinates, orientations and widths as the modeled house. Their clear widths from `site.house.exteriorOpenings` are **1.52 m**, **0.82 m** and **0.90 m**, respectively. The kitchen door faces east into the courtyard; the utility door faces north into the backyard. The family room retains its **2.60 × 1.40 m** courtyard-facing window. The former inferred utility opening on the west driveway wall is closed.
 
 ## Confidence and dimensional approach
 
@@ -40,7 +40,7 @@ The front porch is at the bottom of the drawing, the backyard at the top. Coordi
 
 ## Openings
 
-These widths are the actual clear intervals cut out of the modeled partition walls. Door casings sit outside the clear openings. Door swing directions are intentionally left unassigned because the sketch does not establish them consistently.
+These widths are the actual clear intervals cut out of the modeled partition walls. Door casings sit outside the clear openings. The double front doors swing inward from a threshold set 0.62 m back from the brick. The interior door swings remain unassigned.
 
 | Connection | Clear width | Treatment |
 |---|---:|---|
@@ -59,7 +59,7 @@ These widths are the actual clear intervals cut out of the modeled partition wal
 | Master bedroom ↔ Master closet | 0.82 m / 2.7 ft | Doorway, swing not assigned |
 | Private hall ↔ Hall bath | 0.80 m / 2.6 ft | Doorway, swing not assigned |
 | Private hall ↔ Linen closet | 0.90 m / 3.0 ft | Doorway, swing not assigned |
-| Outside ↔ Entrance hall | 1.38 m / 4.5 ft | Paired front entrance |
+| Outside ↔ Entrance hall | 1.52 m / 5.0 ft | Recessed double doors, opening inward |
 | Outside ↔ Kitchen | 0.82 m / 2.7 ft | East-facing glazed door into the courtyard |
 | Outside ↔ Utility | 0.90 m / 3.0 ft | North-facing screen door into the backyard |
 | Living ↔ Dining | Broad open zone | No full dividing wall |

@@ -214,6 +214,10 @@ if source.get('sceneMode') in ('room-photo-review','wardrobe-details','closet-to
     detail_data=bpy.data.lights.new('Interior review soft fill','AREA');detail_data.energy=125;detail_data.shape='DISK';detail_data.size=2.4;detail_data.color=(1.0,.97,.91)
     detail_fill=bpy.data.objects.new('Interior review soft fill',detail_data);bpy.context.collection.objects.link(detail_fill)
 views={
+    'front-entry-1981':{'position':(1.35,1.61,1.06),'target':(1.35,1.595,-2.18),'lens':31.5},
+    'front-entry-1987':{'position':(1.35,1.61,1.06),'target':(1.35,1.595,-2.18),'lens':31.5},
+    'front-entry-recess':{'position':(.46,1.60,-.43),'target':(1.39,1.586,-1.94),'lens':18.5},
+    'front-entry-open':{'position':(1.35,1.61,.47),'target':(1.35,1.595,-2.18),'lens':25},
     'family-crib-1981-v33':{'position':(-.95,1.68,-9.43),'target':(-3.27,1.05,-8.35),'lens':31},
     'dresser-lamp-1981-v33':{'position':(5.60,1.56,-2.93),'target':(5.98,1.44,-4.45),'lens':48},
     'patio-cushions-1987-v33':{'position':(-1.25,1.20,-13.14),'target':(-.80,.89,-12.35),'lens':37},

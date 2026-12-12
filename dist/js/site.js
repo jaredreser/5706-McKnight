@@ -100,7 +100,9 @@ export const site = {
     // from the outside brick face to the center of its pad.
     eastCondenser: {z:-9.18, offset:.393, width:.61, depth:.77, height:.74, padWidth:.67, padDepth:.86},
     exteriorOpenings: {
-      frontDoor: {width:1.38,height:2.12},
+      // IMG_0076 shows the two leaves behind a paneled porch recess.
+      // Width, height and depth are estimates fitted to the entrance hall.
+      frontDoor: {width:1.524,height:2.06,recess:.62,jamb:.085,head:.20},
       // IMG_0045 resolves the narrow west, broader middle and moderate east
       // openings, with brick visibly separating their paired shutters.
       // Fixed widths are photo estimates; centers and room bounds stay put.
@@ -177,7 +179,7 @@ export function surfaceHeight(x, z) {
   const g = site.garage;
   if (x > g.x0 + .25 && x < g.x1 - .25 && z > g.z0 + .25 && z < g.z1 - .25) return g.wallY;
   const h = site.house;
-  const inMain=x>h.main.x0+h.wallInset&&x<h.main.x1-h.wallInset&&z>h.main.z0+h.wallInset&&z<h.main.z1-h.porchDepth;
+  const inMain=x>h.main.x0+h.wallInset&&x<h.main.x1-h.wallInset&&z>h.main.z0+h.wallInset&&z<=h.main.z1-h.porchDepth;
   const inWing=[h.westWing,h.eastWing].some(b=>x>b.x0+h.wallInset&&x<b.x1-h.wallInset&&z>b.z0+h.wallInset&&z<h.main.z0+h.wallInset+.15);
   if(inMain||inWing)return h.wallY+.035;
   for(const door of [h.exteriorOpenings.kitchenDoor,h.exteriorOpenings.utilityDoor]){

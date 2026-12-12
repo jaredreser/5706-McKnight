@@ -188,8 +188,13 @@ for(const wall of floorPlan.walls){
 }
 
 const doors=h.exteriorOpenings;
-rect(h.frontDoorX-doors.frontDoor.width/2,front-t-.012,h.frontDoorX+doors.frontDoor.width/2,front+.012,palette.floor);
-line([h.frontDoorX-doors.frontDoor.width/2,front-.02],[h.frontDoorX+doors.frontDoor.width/2,front-.02],'#a3b3a3',1.4);
+const entrance=doors.frontDoor,entryZ=front-entrance.recess,entryHalf=entrance.width/2;
+rect(h.frontDoorX-entryHalf,entryZ,h.frontDoorX+entryHalf,front+.012,'#dedcc9');
+for(const side of [-1,1]){
+  const px=h.frontDoorX+side*(entryHalf+entrance.jamb/2);
+  line([px,entryZ],[px,front],palette.wall,entrance.jamb*scale);
+}
+line([h.frontDoorX-entryHalf,entryZ-.02],[h.frontDoorX+entryHalf,entryZ-.02],'#a3b3a3',1.4);
 // Rear exits follow their actual outward normals, rather than assuming that
 // the utility door is on the west driveway wall. The old west wall stays solid.
 const rearDoorDiagrams=[];

@@ -139,7 +139,7 @@ function chooseView(next,spawn=null){
   for(const btn of document.querySelectorAll('[data-view]')){const active=btn.dataset.view===next;btn.classList.toggle('selected',active);btn.setAttribute('aria-pressed',active);}
   const cutaway=next==='rooms'||next==='cutaway';
   house.roofGroup.visible=!cutaway;house.ceilingGroup.visible=!cutaway;
-  house.setDoorsOpen(cutaway||next==='walk');interior.setCutaway(cutaway);furnishings.setCutaway(cutaway);
+  interior.setCutaway(cutaway);furnishings.setCutaway(cutaway);
   interior.labelsGroup.visible=cutaway&&showRoomNames;
   selectedOutline.visible=cutaway;
   $('#room-panel').hidden=!cutaway;$('#walk-location').hidden=next!=='walk';
@@ -161,6 +161,7 @@ function chooseView(next,spawn=null){
     else if(next==='cutaway'){target.set(0,.7,-8.5);yaw=.36;pitch=.98;distance=29;orbitCamera();}
     else{target.set(-1,.2,-8);yaw=.40;pitch=.63;distance=55;orbitCamera();}
   }
+  house.setDoorsOpen(cutaway||next==='walk',next==='walk'?walkPos:null);
   renderer.domElement.focus({preventScroll:true});
 }
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>chooseView(b.dataset.view)));
@@ -338,6 +339,7 @@ function animate(now){
     }else{
       walkYaw-=command.steer*1.85*dt;const speed=1.75*(command.boost?2:1);
       moveWalk(0,command.forward*dt*speed);
+      house.updateFrontDoor(walkPos,dt);
       walkPos.y=THREE.MathUtils.lerp(walkPos.y,surfaceHeight(walkPos.x,walkPos.z)+walkView.eyeHeight,Math.min(1,dt*12));
       perspective.position.copy(walkPos);perspective.rotation.order='YXZ';perspective.rotation.set(walkPitch,walkYaw,0);
     }

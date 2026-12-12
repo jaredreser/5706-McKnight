@@ -2,6 +2,12 @@
 
 A browser walkthrough reconstructing the Reser family home at 5706 McKnight in **1981 and 1987**.
 
+## Recessed front entrance
+
+Walk straight up the path in either year. Both doors swing inward when you come within 10 feet of the threshold. They close once you move more than 11 feet away. The same approach works from the hall. The recess is about two feet deep, estimated from the 2022 photograph. The lamps, centered address and two paint schemes follow the family pictures.
+
+[1981 charcoal doors](dist/previews/front-entry-1981.webp) · [1987 white doors](dist/previews/front-entry-1987.webp) · [Recess and trim](dist/previews/front-entry-recess.webp) · [Open doorway](dist/previews/front-entry-open.webp) · [Reference notes](docs/FRONT_ENTRY_PHOTO.md)
+
 ## Driveway windows and utility entrance
 
 The two west-facing windows line up with the kitchen sink and the buffet end of the kitchen. Both have paired louvered shutters. Cream vertical boards with recessed joints cover the east and west gables above the brick. From the backyard, the utility screen door sits just to the right of the meter. The room assignments for the windows and the exact offsets are estimates.
@@ -70,7 +76,7 @@ The **1987 shelf models** follow the clearer silhouettes and details of the yell
 
 The two selectable years are now **1981** and **1987**, following Jared's correction of the early period and the year the family moved away. The later view remains the default. Existing baby-era and later-childhood furnishings, bicycles, swings, tree sizes and playset finishes retain their corresponding assignments under the new dates. The interface, room descriptions, floor plans and model controls use the corrected years. Old saved links with `year=1982` or `year=1986` still open the corresponding early or later view.
 
-`IMG_0046.jpeg` resolves the **double front doors**, with two small upper windows and four molded lower panels on each leaf, paired brass pulls, a left mail slot and right deadbolt. The leaves are **dark charcoal blue in 1981** and **warm white in 1987**. Bronze-colored **5706** is centered above both doors on fixed pale cream casing. The number uses actual mesh geometry and remains visible when the entrance opens for walking. The existing doorway dimensions and v29 kitchen/family-room correction are retained.
+`IMG_0046.jpeg` resolves the **double front doors**, with two small upper windows and four molded lower panels on each leaf, paired brass pulls, a left mail slot and right deadbolt. The leaves are **dark charcoal blue in 1981** and **warm white in 1987**. Bronze-colored **5706** is centered above both doors on fixed pale cream casing. The number uses actual mesh geometry and remains visible when the entrance opens for walking. The later close-up supplied the dimensions used in the recessed entrance above.
 
 The new portrait photograph is also appended to the television. Its **50 unique images** show for **five seconds each**, giving a nominal **4:10 loop**. The earlier 49 prepared images and their records are unchanged. The original upload is preserved, while the TV copy is cropped to the photographic print and straightened using the established image-preparation workflow.
 
@@ -373,7 +379,7 @@ The dedicated slideshow verification runs with `node scripts/verify_tv_slideshow
 - **Driving:** Up/W accelerates, Down/S brakes then reverses, and Left/Right or A/D steers. A chase camera follows. Cars coast when released and stop against the house, fences, other cars, pool and equipment. A normal 6 m/s speed cap and 12 m/s boost suit the small site; these are arcade controls, not a simulation of each vehicle's real performance.
 - **Compass:** the Galleria-style green readout shows facing direction and degrees clockwise from north. It follows the viewing camera while walking, driving and orbiting; room plans remain north-up.
 - **Changing views:** pauses the car in its current position. Returning to Walk resumes that car. Choosing **Enter this room** parks the car and moves the visitor to clear floor inside the selected room. Losing focus or hiding the browser tab clears held controls and stops the car.
-- **Walk inside:** starts in the entrance hall. The front and utility exterior doors open in walking mode; interior doorways remain open during this room-layout pass.
+- **Walk inside:** starts in the entrance hall. The front doors open as you approach. The rear entrances and interior doorways remain open in walking mode.
 - **Dimensions:** show approximate metric dimensions and selected imperial equivalents.
 - **High detail / Lighter detail:** adjust graphics load.
 
@@ -407,7 +413,7 @@ Run the geometry checks with:
 
 ```sh
 node scripts/verify_geometry.mjs
-node scripts/verify_tv_room_layout.mjs --baseline docs/reference/tv-room-layout-v24.json --verify
+node scripts/verify_tv_room_layout.mjs --baseline docs/reference/tv-room-layout-v28.json --verify
 node scripts/verify_driving.mjs
 node scripts/verify_input.mjs
 node scripts/verify_app_dom.mjs

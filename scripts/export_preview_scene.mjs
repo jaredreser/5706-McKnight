@@ -97,6 +97,7 @@ const photoProps=buildPhotoProps(THREE,site);
 house.setEra(year);furnishings.setEra(year);photoProps.setEra(year);grounds.setEra(year);backyard.setEra(year);
 house.garage?.controls.setOpen(garageDoorState==='open',{immediate:true});
 if(garageView&&house.garage?.roofGroup)house.garage.roofGroup.visible=false;
+if(frontEntryView&&process.argv.includes('--front-entry-open'))house.setDoorsOpen(true);
 if(roomPhotoView||tvRoomView){house.roofGroup.visible=false;house.ceilingGroup.visible=false;interior.ceilingGroup.visible=false;house.setDoorsOpen(true);}
 if(interiorView){
   house.roofGroup.visible=false;house.ceilingGroup.visible=false;

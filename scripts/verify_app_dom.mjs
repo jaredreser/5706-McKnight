@@ -560,9 +560,31 @@ try{
     for(const view of ['front','rooms','yard','cutaway','walk']){
       model.chooseView(view);tick(1);
       const open=['rooms','cutaway','walk'].includes(view);
-      for(const group of doorCategories)assert.equal(visibleInScene(group),!open,`${year}: ${group.name} follows actual ${view} visibility`);
-      for(const collider of closedDoorColliders)assert.equal(collider.enabled,!open,`${year}: ${collider.name} follows actual ${view} collision state`);
+      for(const group of doorCategories.slice(1))assert.equal(visibleInScene(group),!open,`${year}: ${group.name} follows actual ${view} visibility`);
+      for(const collider of closedDoorColliders.slice(1))assert.equal(collider.enabled,!open,`${year}: ${collider.name} follows actual ${view} collision state`);
     }
+    const entry=model.house.group.userData.frontDoor;
+    const [leftDoor,rightDoor]=doorCategories[0].children;
+    model.chooseView('walk',[entry.x,entry.z+3.2]);tick();
+    assert(visibleInScene(leftDoor)&&visibleInScene(rightDoor));
+    assert(closedDoorColliders[0].enabled,'Distant front door should start closed in walk mode');
+    key('ArrowUp');tick(3);assert.equal(Math.abs(leftDoor.rotation.y),0);
+    tick(10);assert(leftDoor.rotation.y>0&&leftDoor.rotation.y<Math.PI/2);
+    near(leftDoor.rotation.y,-rightDoor.rotation.y);
+    tick(45);near(leftDoor.rotation.y,Math.PI/2);
+    tick(197);key('ArrowUp',false);tick(50);
+    assert(model.player.z<entry.z-3.42,'Walked through the recessed front entrance into the hall');
+    assert(closedDoorColliders[0].enabled,'Doors closed behind the walker');
+    key('ArrowDown');tick(80);near(leftDoor.rotation.y,Math.PI/2);
+    tick(185);key('ArrowDown',false);tick(50);
+    assert(model.player.z>entry.z+3.42,'Walked back through both front leaves onto the porch');
+    assert(closedDoorColliders[0].enabled,'Doors closed again on the way out');
+    spawn();key('ShiftLeft');key('ArrowUp');tick(140);
+    assert(closedDoorColliders[0].enabled,'The entry stays closed on the front path');
+    tick(25);assert(leftDoor.rotation.y>0&&leftDoor.rotation.y<Math.PI/2);
+    tick(50);key('ArrowUp',false);key('ShiftLeft',false);
+    near(model.player.z,8.8-215*.016*3.5);
+    assert(model.player.z<entry.z-.9,'The front leaves clear the boosted walker without a pause');
     for(const [keyName,roomId,normal]of rearDoors){
       const door=model.house.group.userData[keyName];assert(door,`Missing ${keyName} metadata`);assert.deepEqual(door.normal,normal);
       const room=model.floorPlan.rooms.find(room=>room.id===roomId),start=[door.x+normal[0]*.78,door.z+normal[2]*.78];
@@ -685,7 +707,8 @@ try{
     'lower walking eye, responsive portrait/landscape lens, and unchanged orbit/driving lens',
     'both eras allow actual walking through the TV-room central floor beside all three chairs and tables',
     'both eras walk through the real kitchen and relocated utility doors with full avatar collision',
-    'all three exterior door leaves and colliders follow Walk, orbit and cutaway transitions',
+    'the paired front doors open from either side, close after passage and clear a boosted approach from the street',
+    'rear exterior doors and colliders follow Walk, orbit and cutaway transitions',
     'the old west utility opening and family-room window remain impassable in both eras',
     'live exterior shutter and double-door paint follow both corrected era buttons',
     'garage wall controls operate with Space and touch and retain state across views',

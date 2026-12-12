@@ -1,28 +1,14 @@
-# Double front entrance from IMG_0046
+# Recessed double front entrance
 
-Jared's new photograph confirms a pair of front doors and **5706 centered above the entrance**. He also corrects the two walkthrough dates to **1981 and 1987**, with dark doors in the early view and light doors in the later view.
+The family pictures IMG_0095 and IMG_0094 show the charcoal and white paint periods. IMG_0046 places **5706 above the center of the pair**. The 2022 close-up IMG_0076 shows where the brick ends, how the cream side boards return to the frame, and how the hardware fits the woodwork. The reconstruction keeps the earlier porch lamps and centered number. It omits the later kickplates.
 
-## Photographic evidence and modeled details
+## Geometry and movement
 
-The original portrait print shows two separate door leaves with a central meeting line. Each leaf has two small upper glazed openings, two tall rectangular middle panels and two shorter bottom panels. The center hardware includes paired long brass pulls; a brass mail slot is visible on the left leaf and a deadbolt on the right. Pale casing surrounds the opening, and warm bronze-colored numerals sit above its center.
+The two doors sit about 0.62 m (24 inches) behind the brick. Their combined opening is 1.524 m (60 inches) wide and 2.06 m (81 inches) tall. These estimates fit the entrance hall and the proportions in the photographs. The porch floor and ceiling continue back to the threshold. Fluted trim, corner rosettes, a cream header and the right-hand bell stay fixed when the doors move.
 
-The new `dist/js/front-entry.js` constructs those details as regular meshes. The upper lights occupy actual gaps between stiles and rails. Eight recessed fields and beveled molding frames form the lower panels. The house batches the geometry using its existing material and visibility categories.
+Each door has two glazed openings, two tall panels, two shorter panels, a lock and a bowed pull. The left carries a mail flap and the right has a small oval plate. The dark hardware finish and the inward direction of the swing are interpretations. The earlier and later paint colors remain unchanged.
 
-| Feature | Current model |
-| --- | --- |
-| Overall doorway | Existing 1.38 m width and 2.12 m height |
-| Leaves | Two, with a narrow central join |
-| Upper lights | Four total, two per leaf |
-| Tall middle panels | Four total, two per leaf |
-| Short lower panels | Four total, two per leaf |
-| Handles | Two bowed brass pulls with upper and lower plates |
-| Mail slot and lock | Left mail slot, right deadbolt |
-| Head casing | Pale cream, 0.13 m high, centered on the opening |
-| House number | Four mesh numerals spelling 5706, centered at X 1.35 m |
-
-The number is built from three-dimensional strokes. It therefore appears in both browser and headless model builds without needing a canvas font. It belongs to the fixed shell, so opening the door leaves for walking does not hide the address. The previous number positioned left of the entrance is replaced; the separate curb address remains.
-
-The existing aperture, porch, floor levels, wall layout and door collider retain their positions. The head casing reaches Y 2.715 m, beneath the established porch ceiling at Y 2.7325 m. All dimensions, concealed construction and exact paint or hardware finishes remain reconstruction estimates. The new photograph establishes visible relationships and detail, rather than surveyed measurements.
+In Walk mode both leaves start to swing at a horizontal distance of 3.048 m (10 feet) from the closed door center. The approach works from both directions. They turn 90 degrees in 0.55 seconds and begin closing beyond 3.42 m (about 11 feet). The extra distance keeps a visitor standing near the approach point from repeatedly triggering the doors. Moving obstacles follow the hinges. The floor plans use the same recess and opening measurements as the house.
 
 ## Colors and dates
 
@@ -43,10 +29,8 @@ The source is preserved byte for byte at `assets/source/family-photos/IMG_0046.j
 
 ## Verification and review
 
-The full geometry suite passes 39 groups, including new checks of both leaf bodies, four actual glazing apertures, eight panel fields, both handles, the mail slot and deadbolt, and numeral geometry centered above the opening. It verifies that the fixed frame and numerals remain visible when leaves are hidden, while the door collider follows the opening state. Repeated year changes preserve resource and collider identities and restore the requested colors.
+The geometry checks cover the four glazed openings, eight molded fields, pulls, mail slot, doorbell, fixed numerals and paired swing. They test the ten-foot approach from the inside and outside, including a reversal while closing. Application checks exercise both years, passage in each direction and a double-speed walk from the initial street position on desktop and touch configurations.
 
-The era suite passes 10 groups. The actual application event/state suite passes 39 checks for each of desktop and touch input, including both new year buttons and the live door-paint changes. These checks do not use a WebGL renderer. The available cloud browser has disabled graphics acceleration, so offline renders of the exported actual scene provide the visual review.
+[1981 entrance](../dist/previews/front-entry-1981.webp) · [1987 entrance](../dist/previews/front-entry-1987.webp) · [Side detail](../dist/previews/front-entry-recess.webp) · [Open doors](../dist/previews/front-entry-open.webp)
 
-[1981 entrance](../dist/previews/front-entry-1981-v30.webp) · [1987 entrance](../dist/previews/front-entry-1987-v30.webp)
-
-The [review provenance](../dist/previews/v30-review-provenance.json) records each view's source hashes, image-asset hashes, year and camera. Both views use the same camera and lighting setup.
+The close-ups use the exported house and hall geometry with offline lighting. The closed views use the same camera for both years. The [earlier review](../dist/previews/v30-review-provenance.json) records the original flush entrance.

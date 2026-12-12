@@ -388,7 +388,7 @@ check('closed exterior doors block and open apertures admit the full avatar belo
       }
     }
   }
-  for(const name of names)assert.ok(!isVisible(house.group.getObjectByName('house-'+name)),`Open ${name} still has a solid visual leaf`);
+  for(const name of names.slice(1))assert.ok(!isVisible(house.group.getObjectByName('house-'+name)),`Open ${name} still has a solid visual leaf`);
   setSceneEra(defaultYear);
 });
 
@@ -597,6 +597,11 @@ check('photographed double entry has four upper panes, eight molded panels and c
   assert.equal(parts.filter(name=>/^front (left|right) curved brass pull$/.test(name)).length,2);
   assert(parts.includes('front left leaf brass mail-slot surround'));
   assert(parts.includes('front right leaf brass deadbolt'));
+  assert(parts.includes('front ivory bell push'));
+  assert.equal(parts.filter(n=>n==='front return vertical tongue and groove').length,12);
+  assert(!parts.some(n=>/front.*kick ?(plate|board)/i.test(n)));
+  close(detail.z,house.group.userData.porch.z0-.62,1e-9,'Recess from the brick wall');
+  assert(detail.bell.x>detail.x+detail.width/2,'Bell mounted on the right jamb');
   assert.equal(number.text,'5706');assert.equal(number.category,'shell');
   assert.deepEqual(number.digits.map(digit=>digit.character),['5','7','0','6']);
   close(number.center.x,site.house.frontDoorX,1e-12,'number centered over both leaves');
@@ -629,7 +634,10 @@ check('front door paint follows 1981 and 1987 while its cream frame, number and 
     for(const mesh of casing)assert.equal(mesh.material.color.getHex(),0xe9e3d2);
     for(const open of [false,true]){
       house.setDoorsOpen(open);assert.equal(doorSolid.enabled,!open);
-      assert(leaves.every(mesh=>isVisible(mesh)===!open));
+      assert(leaves.every(isVisible),'Both hinged leaves remain visible in their open positions');
+      const pair=house.group.getObjectByName('house-frontDoor').children;
+      assert.equal(pair.length,2);
+      for(const [i,h] of pair.entries())close(h.rotation.y,open?(i===0?1:-1)*Math.PI/2:0,1e-9,'Door rotation');
       assert([...casing,...numerals].every(isVisible),'Fixed frame and number remain when the entrance is open');
     }
     assert.deepEqual(selected.map(mesh=>mesh.geometry),geometry);
@@ -640,8 +648,25 @@ check('front door paint follows 1981 and 1987 while its cream frame, number and 
   house.setEra(defaultYear);house.setDoorsOpen(false);
 });
 
+check('paired front doors open at ten feet, reverse smoothly and close beyond the approach',()=>{
+  const {x,z}=house.group.userData.frontDoor;
+  const [left,right]=house.group.getObjectByName('house-frontDoor').children;
+  for(const side of [-1,1]){
+    const move=(d,dt)=>house.updateFrontDoor({x,z:z+side*d},dt);
+    house.setDoorsOpen(false);
+    move(3.05,1);assert.equal(Math.abs(left.rotation.y),0);
+    move(3.047,.24);assert(left.rotation.y>0&&left.rotation.y<Math.PI/2);
+    close(left.rotation.y,-right.rotation.y,1e-9,'Symmetric swing');
+    move(3.1,.4);close(left.rotation.y,Math.PI/2,1e-9,'No flutter at the opening radius');
+    assert.equal(blockers(x,z).length,0);
+    move(3.6,.28);const mid=left.rotation.y;assert(mid>0&&mid<Math.PI/2);
+    move(2.9,.03);assert(left.rotation.y>mid&&left.rotation.y<Math.PI/2);
+    move(3.6,1);assert(blockers(x,z).some(c=>c.name==='closed front entrance'));
+  }
+});
+
 check('front-door sightline reaches a white interior corner while courtyard faces remain brick',()=>{
-  const origin=new THREE.Vector3(1.35,1.90,-2.20);
+  const origin=new THREE.Vector3(1.35,1.90,house.group.userData.frontDoor.z-.25);
   const opaque=hit=>hit.object.isMesh&&!hit.object.material.transparent;
   for(const x of [1.7053,1.7653,1.8253]){
     const target=new THREE.Vector3(x,1.90,-11.4986);

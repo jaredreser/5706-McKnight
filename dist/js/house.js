@@ -491,7 +491,8 @@ export function buildHouse(THREE, site, mats) {
   const left=main.x0+inset, right=main.x1-inset, wallTop=eave-0.16;
   const rear=main.z0+inset;
   const w=right-left, porchY=base+0.035;
-  const doorX=h.frontDoorX??(left+w*0.59), dw=h.exteriorOpenings.frontDoor.width, dh=h.exteriorOpenings.frontDoor.height;
+  const doorX=h.frontDoorX??(left+w*0.59),entry=h.exteriorOpenings.frontDoor;
+  const portalWidth=entry.width+2*entry.jamb;
   const frontWindows=Object.entries(h.exteriorOpenings.frontWindows).map(([id,config])=>({
     ...config,id,name:`front ${id} windows`,x:left+w*config.centerFraction,
     width:config.width??w*config.widthFraction,bottom:base+config.sillAboveBase,
@@ -533,7 +534,7 @@ export function buildHouse(THREE, site, mats) {
   }
   exteriorWall('front exterior wall',[left,front],[right,front],[
     ...frontWindows.map(window=>windowOpening(window.x,window.width,window.bottom,window.height)),
-    doorOpening(doorX,dw,dh)
+    doorOpening(doorX,portalWidth,entry.height+entry.head)
   ],base,wallTop);
   const eastWindows=h.exteriorOpenings.eastWindows;
   exteriorWall('east exterior wall',[right,front],[right,east?east.z0:rear],
@@ -680,15 +681,13 @@ export function buildHouse(THREE, site, mats) {
     shuttersAt(window.name,window.x,window.bottom,front+.015,window.width,window.height,window.shutterWidth);
   }
 
-  // IMG_0046 resolves both paneled leaves and the centered house number.
-  // The fixed casing stays visible while the batched leaves open for walking.
-  const frontEntry=buildFrontEntry(THREE,{x:doorX,y:porchY,z:front,width:dw,height:dh,
-    paint:entryPaint,panelPaint:entryPanelPaint,casing:entryCasing,glass:entryGlass,threshold:m.metal});
+  const frontEntry=buildFrontEntry(THREE,{x:doorX,y:porchY,wallZ:front,...entry,
+    paint:entryPaint,panelPaint:entryPanelPaint,casing:entryCasing,glass:entryGlass,
+    threshold:m.metal,paving:m.concrete});
   work.add(frontEntry.group);
-  const frontDoorCollider={name:'closed front entrance',minX:doorX-dw/2,maxX:doorX+dw/2,minZ:front-.20,maxZ:front+.14,minY:porchY,maxY:porchY+dh,enabled:true};
-  colliders.push(frontDoorCollider);
+  colliders.push(...frontEntry.colliders);
   for(const side of [-1,1]){
-    const lampX=doorX+side*(dw/2+0.38), lampY=base+1.68;
+    const lampX=doorX+side*1.07, lampY=base+1.68;
     box('porch lantern wall plate',lampX,lampY,front+0.04,0.12,0.29,0.055,warmMetal);
     box('porch lantern glass',lampX,lampY,front+0.14,0.13,0.21,0.11,m.glass);
     for(const yy of [lampY-0.13,lampY+0.13]) box('porch lantern cap',lampX,yy,front+0.14,0.18,0.035,0.16,warmMetal);
@@ -1019,16 +1018,26 @@ export function buildHouse(THREE, site, mats) {
   for(const name of ['shell','roof','ceiling','garageRoof','frontDoor','utilityDoor','kitchenDoor']){
     const child=new THREE.Group();child.name='house-'+name;child.userData.category=name;categories[name]=child;group.add(child);
   }
+  // Door trim batches with the shell. Each moving leaf has its own local
+  // coordinate system so the glass, panels and handles pivot as one piece.
+  for(const hinge of frontEntry.hinges){
+    categories[hinge.name]=hinge;
+    categories.frontDoor.add(hinge);
+  }
   for(const batch of batches.values()){
     const geo=new THREE.BufferGeometry();
     geo.setAttribute('position',new THREE.Float32BufferAttribute(batch.positions,3));
     geo.setAttribute('normal',new THREE.Float32BufferAttribute(batch.normals,3));
     geo.setAttribute('uv',new THREE.Float32BufferAttribute(batch.uvs,2));
+    const parent=categories[batch.category];
+    if(parent.parent===categories.frontDoor){
+      geo.translate(-parent.position.x,-parent.position.y,-parent.position.z);
+    }
     geo.computeBoundingSphere();
     const mesh=new THREE.Mesh(geo,batch.material);mesh.name=batch.parts[0];
     mesh.castShadow=batch.shadow;mesh.receiveShadow=batch.receive;mesh.userData.parts=batch.parts;
     mesh.userData.category=batch.category;
-    categories[batch.category].add(mesh);
+    parent.add(mesh);
   }
   work.traverse(o=>{if(o.isMesh)o.geometry.dispose();});
   group.userData.frontDoor={...frontEntry.details};
@@ -1071,9 +1080,11 @@ export function buildHouse(THREE, site, mats) {
     Object.defineProperty(group.userData.garage,'doorsOpen',{enumerable:true,get:()=>controls.isOpen()});
     group.userData.garage.photoDoors=controls.group.userData;
   }
-  function setDoorsOpen(open){
-    categories.frontDoor.visible=!open;categories.utilityDoor.visible=!open;categories.kitchenDoor.visible=!open;
-    frontDoorCollider.enabled=!open;for(const collider of outsideDoors)collider.enabled=!open;
+  function setDoorsOpen(open,walker=null){
+    categories.utilityDoor.visible=!open;categories.kitchenDoor.visible=!open;
+    for(const collider of outsideDoors)collider.enabled=!open;
+    if(walker)frontEntry.update(walker,0,true);
+    else frontEntry.setOpen(open);
     group.userData.doorsOpen=!!open;
   }
   setDoorsOpen(false);
@@ -1099,5 +1110,6 @@ export function buildHouse(THREE, site, mats) {
     return year;
   }
   setEra(1987);
-  return {group,colliders,roofGroup:categories.roof,ceilingGroup:categories.ceiling,garage,setDoorsOpen,setEra,getEra:()=>currentEra};
+  return {group,colliders,roofGroup:categories.roof,ceilingGroup:categories.ceiling,garage,
+    setDoorsOpen,updateFrontDoor:frontEntry.update,setEra,getEra:()=>currentEra};
 }
