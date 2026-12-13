@@ -51,6 +51,13 @@ export function buildVehicles(THREE,site){
     Object.assign(c,{minX:b.min.x,maxX:b.max.x,minZ:b.min.z,maxZ:b.max.z,minY:b.min.y,maxY:b.max.y});
     return true;
   }
-  group.userData.note='Drivable recollection-based family vehicles retain their original colors on and off the property. Mustang and Volvo body styles are first-pass interpretations pending confirmation.';
-  return {group,colliders,instances,updatePose};
+  let year=1987;
+  function setEra(next){
+    if(![1981,1987,2026].includes(next))throw new RangeError('Choose 1981, 1987 or 2026.');
+    year=next;group.visible=next!==2026;group.userData.currentYear=next;
+    for(const instance of instances)instance.collider.enabled=group.visible;
+    return year;
+  }
+  group.userData.note='Drivable recollection-based family vehicles retain their original colors on and off the property in the childhood years. They are absent in 2026. Mustang and Volvo body styles are first-pass interpretations pending confirmation.';
+  return {group,colliders,instances,updatePose,setEra,getEra:()=>year};
 }

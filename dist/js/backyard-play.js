@@ -21,7 +21,7 @@ export function createBackyardPlayController({THREE,site,backyard,colliders=[],s
 
   function allowed(){
     const p=profile();
-    return p.role==='child'&&backyard.group.visible&&p.year===backyard.getEra();
+    return p.role==='child'&&[1981,1987].includes(p.year)&&backyard.group.visible&&p.year===backyard.getEra();
   }
   function clearGround(point,ignored=new Set(),replacement=[]){
     const p=profile(),radius=Math.max(.12,finite(p.radius,.18));

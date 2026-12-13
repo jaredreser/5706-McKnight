@@ -73,7 +73,7 @@ check('playset seats, Time Machine and zip line follow their years without invis
   backyard.setVisible(false);backyard.setEra(1987);eraState(backyard,1987,false);
   assert.equal(travel.isAvailable(),false,'A hidden Time Machine has no active prompt');
   backyard.setVisible(true);eraState(backyard,1987);
-  travel.activate();assert.deepEqual(travelledYears,[1981]);
+  travel.activate();assert.deepEqual(travelledYears,[2026]);
   assert.throws(()=>backyard.setEra(1984),/1981 or 1987/);
   assert.equal(backyard.getEra(),1987);
 });

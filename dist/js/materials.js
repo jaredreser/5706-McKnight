@@ -25,27 +25,32 @@ export function makeMaterials(THREE, renderer) {
         c.strokeRect(xx+joint/2,yy+joint/2,w-joint,h-joint);
         c.fillStyle='rgba(222,206,191,.20)';c.fillRect(xx+joint/2,yy+joint/2,w-joint,1.4);
       }
-    } else if(kind==='roof') {
+    } else if(kind==='roof'||kind==='futureRoof') {
       // Jared remembers a darker brown roof than the first photo-based pass.
       // Preserve the shingle scale and irregular lower edges while reducing
       // the light tan values introduced by sun and the aged prints' warm cast.
       // IMG_0031/0033 also resolve a subdued reddish-brown cast. Preserve the
       // remembered darker roof without reproducing the aged print's pink cast.
-      c.fillStyle='#4a3430';c.fillRect(0,0,size,size);
+      // The supplied modern street views show cool gray shingles in 2026.
+      // Keep the calibrated roof geometry and shingle dimensions unchanged.
+      const future=kind==='futureRoof';
+      c.fillStyle=future?'#626b70':'#4a3430';c.fillRect(0,0,size,size);
       const rows=8,cols=4,h=size/rows,w=size/cols;
-      const palette=['#6b4c43','#765348','#65473f','#79564a','#694b41','#715044','#60443c'];
+      const palette=future?['#929a9d','#9ca4a6','#899297','#a1a8aa','#91999d','#97a0a3','#858f94']:
+        ['#6b4c43','#765348','#65473f','#79564a','#694b41','#715044','#60443c'];
       for(let row=0;row<rows;row++)for(let col=-1;col<cols;col++) {
         const x=col*w+(row%2)*w/2,y=row*h;
         c.fillStyle=palette[(row*5+((col+cols)%cols)*3+Math.floor(row/2))%palette.length];c.fillRect(x,y,w,h-2);
         for(let k=0;k<85;k++){
-          c.fillStyle=r()>.45?'rgba(170,139,122,.13)':'rgba(37,26,23,.20)';
+          c.fillStyle=r()>.45?(future?'rgba(215,223,224,.15)':'rgba(170,139,122,.13)'):
+            (future?'rgba(53,65,71,.18)':'rgba(37,26,23,.20)');
           const sx=x+r()*w,sy=y+r()*h;
           c.fillRect(sx,sy,.6+r()*1.5,3+r()*20);
         }
-        c.fillStyle='rgba(31,23,18,.48)';c.fillRect(x,y+h-4,w,4);
+        c.fillStyle=future?'rgba(43,54,61,.38)':'rgba(31,23,18,.48)';c.fillRect(x,y+h-4,w,4);
         for(let k=0;k<12;k++)c.fillRect(x+r()*w,y+h-5-r()*4,5+r()*14,5);
-        c.fillStyle='rgba(40,28,20,.32)';c.fillRect(x,y+h*.48,2.1,h*.52);
-        c.fillStyle='rgba(180,150,132,.16)';c.fillRect(x,y,w,1.4);
+        c.fillStyle=future?'rgba(51,64,70,.27)':'rgba(40,28,20,.32)';c.fillRect(x,y+h*.48,2.1,h*.52);
+        c.fillStyle=future?'rgba(225,232,233,.20)':'rgba(180,150,132,.16)';c.fillRect(x,y,w,1.4);
       }
     } else if(kind==='siding') {
       // The garage close-up shows broad cream overlapping courses with a
@@ -76,18 +81,18 @@ export function makeMaterials(THREE, renderer) {
       c.fillStyle=kind==='road'?'#c1bfad':kind==='soil'?'#665843':kind==='bark'?'#81715b':'#c6c5b7';c.fillRect(0,0,size,size);
     }
     const im=c.getImageData(0,0,size,size),d=im.data;
-    const strength=kind==='grass'?12:kind==='roof'?13:kind==='brick'?10:kind==='road'?9:6;
+    const strength=kind==='grass'?12:(kind==='roof'||kind==='futureRoof')?13:kind==='brick'?10:kind==='road'?9:6;
     for(let i=0;i<d.length;i+=4){const n=(r()-.5)*strength;d[i]+=n;d[i+1]+=n;d[i+2]+=n;}
     c.putImageData(im,0,0);
     const t=new THREE.CanvasTexture(canvas);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
     if(kind==='brick')t.repeat.set(1/.92,1/.90);
-    if(kind==='roof')t.repeat.set(1/1.20,1/1.04);
+    if(kind==='roof'||kind==='futureRoof')t.repeat.set(1/1.20,1/1.04);
     return t;
   }
-  const maps={brick:tex('brick',1024),roof:tex('roof',1024),siding:tex('siding'),grass:tex('grass',1024),concrete:tex('concrete'),road:tex('road'),wood:tex('wood'),soil:tex('soil'),bark:tex('bark')};
+  const maps={brick:tex('brick',1024),roof:tex('roof',1024),futureRoof:tex('futureRoof',1024),siding:tex('siding'),grass:tex('grass',1024),concrete:tex('concrete'),road:tex('road'),wood:tex('wood'),soil:tex('soil'),bark:tex('bark')};
   const mat=(map,roughness=1,bump=0)=>new THREE.MeshStandardMaterial({map,roughness,metalness:0,bumpMap:bump?map:null,bumpScale:bump});
   return {
-    brick:mat(maps.brick,.94,.008),roof:mat(maps.roof,.95,.012),siding:mat(maps.siding,.85,.008),
+    brick:mat(maps.brick,.94,.008),roof:mat(maps.roof,.95,.012),futureRoof:mat(maps.futureRoof,.94,.012),siding:mat(maps.siding,.85,.008),
     grass:mat(maps.grass,.99,.017),concrete:mat(maps.concrete,.96,.006),asphalt:mat(maps.road,.98,.008),
     wood:mat(maps.wood,.94,.012),soil:mat(maps.soil,1,.02),bark:mat(maps.bark,1,.014),
     trim:new THREE.MeshStandardMaterial({color:0xeee9db,roughness:.70}),

@@ -1,6 +1,16 @@
 # 5706 McKnight
 
-A browser walkthrough reconstructing the Reser family home at 5706 McKnight in **1981 and 1987**.
+A browser walkthrough reconstructing the Reser family home at 5706 McKnight in **1981 and 1987**, with a discoverable visit to **2026**.
+
+## Discover 2026 through the Time Machine
+
+In **1987**, choose **Child**, walk to the Time Machine on the driveway, and press **Space** or tap **Enter Time Machine**. The first-person view moves down into the photographed inner tube, then reveals the future. The **2026** year button appears after this first trip and stays unlocked in that browser. The earlier years remain available, and either perspective can use the earned future button. A fresh browser cannot bypass discovery with a `?year=2026` link.
+
+The future has the modern reference photographs' cool gray roof, pale exterior finishes, a huge spreading oak at the exact childhood oak's root, a low palm-like plant across the front walkway, and much fuller shrubs. The whole surrounding neighborhood appears in color. Its trees and bushes also grow between eras. The approved 1981 and 1987 front-oak sizes remain, and the backyard trees and shrubs are visibly larger in the later childhood setting.
+
+In 2026, the house and garage have **no childhood furniture or belongings**. The backyard contains only the larger trees and overgrown bushes, with permanent paving, fences, and buildings retained. The fort, swings, sandbox, hammock, pool, patio furniture, hanging fern, shelf, bug box, bicycles, tricycle, Time Machine, and old family cars are absent. Hidden objects also lose their collision and interaction targets. Returning to a childhood year restores that year's scene.
+
+The child visiting 2026 remains **45 inches** high and the parent remains **6 ft 3 in**. They are visitors from the later childhood setting. [Future controls, photo interpretation and verification](docs/FUTURE_2026.md).
 
 ## Parent and Child perspectives
 
@@ -206,7 +216,7 @@ In the [1987 closet](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?vi
 
 On the [red bedroom shelf](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=portraits&year=1987), the blue frame holds Jared’s great-grandmother. The red frames hold his paternal grandparents and maternal grandfather, in that order. The last photo uses the portion visible beside the shelf edge. A white **DM Reser** label floats above the swirls of color inside the glass ball.
 
-The [driveway Time Machine](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=time-machine&year=1987) exists only in 1987. Use **Space** or tap **Travel** beside the clock to visit 1981; the year controls remain available to return. The yellow zip line, including its cable and triangular handhold, is also absent in 1981. At the [1987 playset](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=glider&year=1987), use **Push glider** to set the wooden seat in motion. The Summer 1984 photograph guided the later playset, with the toddler seat retained in 1981. The separate yellow rope trapeze hangs from a short extension beside the A-frame. Its exact location is an estimate.
+The [driveway Time Machine](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=time-machine&year=1987) exists only in 1987. Choose **Child**, then use **Space** or tap **Enter Time Machine** beside the clock to discover 2026; the year controls remain available to return. The yellow zip line, including its cable and triangular handhold, is also absent in 1981. At the [1987 playset](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=glider&year=1987), use **Push glider** to set the wooden seat in motion. The Summer 1984 photograph guided the later playset, with the toddler seat retained in 1981. The separate yellow rope trapeze hangs from a short extension beside the A-frame. Its exact location is an estimate.
 
 | Bedroom | Outdoors |
 | --- | --- |
@@ -279,7 +289,7 @@ In both 1981 and 1987, the dining room has an oval mahogany table and six carved
 
 ## The family home in 1981 and 1987
 
-A fresh visit now starts in **Walk** at the front approach. The two year buttons and switch announcements show only **1981** and **1987**. The visible sky, background and distant haze are blue in every direction, including outside the family parcel. Explicit links such as `?view=aerial` retain their requested view.
+A fresh visit now starts in **Walk** at the front approach. The two childhood year buttons show **1981** and **1987**. After the child enters the Time Machine, **2026** joins them. The visible sky, background and distant haze are blue in every direction, including outside the family parcel. Explicit links such as `?view=aerial` retain their requested view.
 
 The **1981 family room** now has the photographed light natural wood crib with blue bedding, low casters, open vertical slats and a curved pale star-and-cloud mobile. The green padded chair, its cushion and afghan, the little phone table, telephone, cord, small reading lamp and glass appear only in **1987**. The separate hexagonal table and large brass urn lamp stay in both years. The three child drawings also appear only in 1987. The yellow drummer lamp on the 1981 bedroom dresser faces south into the room; its scale and support position are unchanged.
 
@@ -321,7 +331,7 @@ The **1987 shelf models** follow the clearer silhouettes and details of the yell
 
 ## Previous update: photographed double entrance and corrected years
 
-The two selectable years are now **1981** and **1987**, following Jared's correction of the early period and the year the family moved away. The later view remains the default. Existing baby-era and later-childhood furnishings, bicycles, swings, tree sizes and playset finishes retain their corresponding assignments under the new dates. The interface, room descriptions, floor plans and model controls use the corrected years. Old saved links with `year=1982` or `year=1986` still open the corresponding early or later view.
+The two childhood years are **1981** and **1987**, following Jared's correction of the early period and the year the family moved away. The later-added **2026** visit is unlocked through the Time Machine. The later view remains the default. Existing baby-era and later-childhood furnishings, bicycles, swings, tree sizes and playset finishes retain their corresponding assignments under the new dates. The interface, room descriptions, floor plans and model controls use the corrected years. Old saved links with `year=1982` or `year=1986` still open the corresponding early or later view.
 
 `IMG_0046.jpeg` resolves the **double front doors**, with two small upper windows and four molded lower panels on each leaf, paired brass pulls, a left mail slot and right deadbolt. The leaves are **dark charcoal blue in 1981** and **warm white in 1987**. Bronze-colored **5706** is centered above both doors on fixed pale cream casing. The number uses actual mesh geometry and remains visible when the entrance opens for walking. The later close-up supplied the dimensions used in the recessed entrance above.
 
@@ -679,8 +689,10 @@ node scripts/verify_neighborhood.mjs
 | --- | --- |
 | `dist/js/site.js` | Uniform calibration, traced plan geometry, dimensions, and ground heights |
 | `dist/js/neighborhood.js` | Generic surrounding ranch houses, mature oaks and street furniture |
-| `dist/js/property-color.js` | Final-output grayscale outside the property, with grass, streets, family cars and yellow grip exemptions |
-| `dist/js/era-controls.js` | Accessible 1981/1987 selector that retains the current view |
+| `dist/js/property-color.js` | Historical final-output grayscale outside the property, original color everywhere in 2026, with existing childhood exemptions |
+| `dist/js/era-controls.js` | Accessible year selector, guarded 2026 discovery, and persisted future unlock |
+| `dist/js/time-travel.js` | Child-only Time Machine entry, future reveal, cancellation and reduced-motion behavior |
+| `dist/js/landscape-growth.js` | Mature oak, low radial palm-like plant and reversible vegetation growth |
 | `dist/js/childhood-crib.js` | Inferred 1981 crib in the later bed's footprint |
 | `dist/js/childhood-changing-table.js` | Photo-based 1981 changing dresser, pad, powder container, mobile and pale lamp cabinet |
 | `dist/js/baby-photo-props.js` | Photo-based 1981 wicker bassinet and cream baby walker, with inferred room placements |

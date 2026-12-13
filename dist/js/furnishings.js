@@ -67,20 +67,20 @@ export function buildFurnishings(THREE,site,plan,assets={}){
   let currentYear=1987,visible=true,cutaway=false;
   function applyCutaway(){for(const part of parts)part.setCutaway?.(cutaway);}
   function setEra(year){
-    if(![1981,1987].includes(year))throw new Error('Choose the 1981 or 1987 furnishing era.');
+    if(![1981,1987,2026].includes(year))throw new Error('Choose the 1981 or 1987 furnishing era, or 2026.');
     for(const part of parts)part.setEra?.(year);
-    currentYear=year;group.userData.currentYear=year;applyCutaway();return currentYear;
+    currentYear=year;group.userData.currentYear=year;group.visible=visible&&year!==2026;applyCutaway();return currentYear;
   }
   function setVisible(on){
-    visible=Boolean(on);group.visible=visible;
+    visible=Boolean(on);group.visible=visible&&currentYear!==2026;
     for(const part of parts)part.setVisible?.(visible);
     applyCutaway();
   }
   function setCutaway(on){cutaway=Boolean(on);applyCutaway();}
-  const getRoomSummary=roomId=>furnishingEraRoomSummaries[currentYear]?.[roomId]??furnishingRoomSummaries[roomId]??'';
+  const getRoomSummary=roomId=>currentYear===2026?'The room is empty in 2026. The childhood furniture and belongings are gone.':furnishingEraRoomSummaries[currentYear]?.[roomId]??furnishingRoomSummaries[roomId]??'';
   group.userData={itemCount:items.length,currentYear,source:'Jared’s layout and family photographs',note:'The sketch establishes room relationships; family photographs refine the child bedroom, closet clothes, hall bath, TV-room furniture and paneling, kitchen counter finishes, and front living/dining curtains. Some dimensions, positions and era-specific appearances remain estimates.'};
   const animatedParts=parts.filter(part=>typeof part.update==='function');
-  function update(dt){for(const part of animatedParts)part.update(dt);}
+  function update(dt){if(currentYear!==2026&&visible)for(const part of animatedParts)part.update(dt);}
   return {group,items,colliders,bedroomAnchors:bedroom.anchors,interactives:parts.flatMap(part=>part.interactives||[]),notes:parts.flatMap(part=>part.notes||[]),setEra,getEra:()=>currentYear,getRoomSummary,setCutaway,setVisible,update};
 }
 

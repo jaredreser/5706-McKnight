@@ -1,5 +1,6 @@
 /**
  * Keep the remembered property in color and desaturate its surroundings.
+ * A shared uniform restores the whole neighborhood's color in the future.
  * This is a material-local final-output operation, not a screen/HUD effect.
  * World positions follow morph/skinning, batching, instancing, and modelMatrix.
  * Sources for the injection points are the repository's Three.js r160 chunks.
@@ -30,7 +31,7 @@ function modeOption(options){
 /** CPU equivalent of the final fragment mask, for offline rendering/tests. */
 export function samplePropertyMask(worldPosition,lot,options={}){
   const bounds=readLot(lot),mode=modeOption(options),{x,z}=coordinates(worldPosition);
-  if(mode==='keep-color')return 0;
+  if(options.enabled===false||mode==='keep-color')return 0;
   if(mode==='always-gray')return 1;
   return x>=bounds.x0&&x<=bounds.x1&&z>=bounds.z0&&z<=bounds.z1?0:1;
 }
@@ -63,12 +64,13 @@ function insertBeforeMainEnd(source,code){
   }
   throw new Error('Property color could not find the end of GLSL main.');
 }
-function installShader(shader,lotUniform,forceGray){
+function installShader(shader,lotUniform,forceGray,enabledUniform){
   if(shader.vertexShader.includes(vertexMarker)||shader.fragmentShader.includes(fragmentMarker))throw new Error('Property color must be installed once per material shader.');
   const project='#include <project_vertex>';
   if(!shader.vertexShader.includes(project))throw new Error('Property color requires the Three.js project_vertex chunk.');
   shader.uniforms.mcknightLotBounds={value:lotUniform};
   shader.uniforms.mcknightForceGray={value:forceGray};
+  shader.uniforms.mcknightGrayEnabled=enabledUniform;
   shader.vertexShader='varying vec2 vMcknightPropertyXZ;\n'+shader.vertexShader.replace(project,`${project}
 ${vertexMarker}
 vec4 mcknightWorldPosition = vec4( transformed, 1.0 );
@@ -81,13 +83,13 @@ vec4 mcknightWorldPosition = vec4( transformed, 1.0 );
 mcknightWorldPosition = modelMatrix * mcknightWorldPosition;
 vMcknightPropertyXZ = mcknightWorldPosition.xz;
 `);
-  shader.fragmentShader='varying vec2 vMcknightPropertyXZ;\nuniform vec4 mcknightLotBounds;\nuniform float mcknightForceGray;\n'+insertBeforeMainEnd(shader.fragmentShader,`
+  shader.fragmentShader='varying vec2 vMcknightPropertyXZ;\nuniform vec4 mcknightLotBounds;\nuniform float mcknightForceGray;\nuniform float mcknightGrayEnabled;\n'+insertBeforeMainEnd(shader.fragmentShader,`
 ${fragmentMarker}
 float mcknightInsideLot = step( mcknightLotBounds.x, vMcknightPropertyXZ.x )
   * step( vMcknightPropertyXZ.x, mcknightLotBounds.y )
   * step( mcknightLotBounds.z, vMcknightPropertyXZ.y )
   * step( vMcknightPropertyXZ.y, mcknightLotBounds.w );
-float mcknightGrayMask = max( mcknightForceGray, 1.0 - mcknightInsideLot );
+float mcknightGrayMask = mcknightGrayEnabled * max( mcknightForceGray, 1.0 - mcknightInsideLot );
 float mcknightGray = dot( gl_FragColor.rgb, vec3( 0.2126, 0.7152, 0.0722 ) );
 gl_FragColor.rgb = mix( gl_FragColor.rgb, vec3( mcknightGray ), mcknightGrayMask );
 `);
@@ -110,6 +112,10 @@ function supportedMaterial(material){
 export function applyPropertyColor(THREE,root,lot,options={}){
   if(!root?.traverse||typeof THREE?.Vector4!=='function')throw new TypeError('Property color requires Three.js and an Object3D root.');
   const bounds=readLot(lot),lotUniform=new THREE.Vector4(bounds.x0,bounds.x1,bounds.z0,bounds.z1);
+  // Every material and already-compiled program shares this same object.
+  // Switching eras never replaces a material, recompiles a shader or repaints
+  // source colors, so repeated trips restore the authored colors exactly.
+  const enabledUniform={value:options.enabled===false?0:1};
   const keptObjects=new Set(options.keepColorObjects||[]),keptMaterials=new Set(options.keepColorMaterials||[]);
   const keptObjectNames=new Set(options.keepColorObjectNames||[]),keptMaterialNames=new Set(options.keepColorMaterialNames||[]);
   const assignments=[],clones=new Map(),unsupported=[],skippedObjects=[];
@@ -141,7 +147,7 @@ export function applyPropertyColor(THREE,root,lot,options={}){
     clone.userData={...clone.userData,propertyColor:materialMetadata};
     clone.onBeforeCompile=function(shader,renderer){
       if(typeof previousCompile==='function')previousCompile.call(this,shader,renderer);
-      installShader(shader,lotUniform,mode==='always-gray'?1:0);
+      installShader(shader,lotUniform,mode==='always-gray'?1:0,enabledUniform);
     };
     clone.customProgramCacheKey=function(){
       // The source context preserves Three's default onBeforeCompile key and
@@ -163,9 +169,24 @@ export function applyPropertyColor(THREE,root,lot,options={}){
   });
 
   function getState(){
-    return{schema:PROPERTY_COLOR_SCHEMA,disposed,affectedObjects:affectedObjectCount,keptObjects:keptObjectCount,
+    return{schema:PROPERTY_COLOR_SCHEMA,disposed,enabled:enabledUniform.value===1,affectedObjects:affectedObjectCount,keptObjects:keptObjectCount,
       patchedMaterials:[...clones.values()].reduce((sum,modes)=>sum+modes.size,0),
       unsupportedMaterials:unsupported.map(item=>({...item})),skippedObjects:skippedObjects.map(item=>({...item})),metadata};
+  }
+  function setEnabled(enabled){
+    if(typeof enabled!=='boolean')throw new TypeError('Property color enabled state must be a boolean.');
+    if(disposed)return false;
+    const value=enabled?1:0,changed=value!==enabledUniform.value;
+    enabledUniform.value=value;
+    return changed;
+  }
+  function setEra(year){
+    const value=Number(year);
+    if(![1981,1987,2026].includes(value))throw new RangeError('Property color requires 1981, 1987 or 2026.');
+    return setEnabled(value!==2026);
+  }
+  function sampleOptionsForState(sampleOptions){
+    return{...sampleOptions,enabled:enabledUniform.value===1&&sampleOptions.enabled!==false};
   }
   function dispose(){
     if(disposed)return;disposed=true;
@@ -176,8 +197,8 @@ export function applyPropertyColor(THREE,root,lot,options={}){
     }
     for(const modes of clones.values())for(const material of modes.values())material.dispose();
   }
-  return{metadata,getState,
-    sampleMask:(worldPosition,sampleOptions={})=>samplePropertyMask(worldPosition,bounds,sampleOptions),
-    sampleColor:(rgb,worldPosition,sampleOptions={})=>samplePropertyColor(rgb,worldPosition,bounds,sampleOptions),
+  return{metadata,getState,setEnabled,setEra,
+    sampleMask:(worldPosition,sampleOptions={})=>samplePropertyMask(worldPosition,bounds,sampleOptionsForState(sampleOptions)),
+    sampleColor:(rgb,worldPosition,sampleOptions={})=>samplePropertyColor(rgb,worldPosition,bounds,sampleOptionsForState(sampleOptions)),
     dispose};
 }

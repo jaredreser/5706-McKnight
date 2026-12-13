@@ -1,5 +1,6 @@
 import {buildEastFence} from './east-fence.js';
 import {buildCurbAddress} from './curb-address.js';
+import {buildFutureFrontPlanting,landscapeEra} from './landscape-growth.js';
 
 /**
  * Exterior ground surfaces and period planting. All coordinates are metres.
@@ -477,7 +478,7 @@ export function buildGrounds(THREE, site, mats = {}) {
   const bedGap=0.8;
   if(doorX-bedGap>bedMin)rect(bedMin,doorX-bedGap,main.z1-0.12,main.z1+0.78,Y+0.007,soil,'west-foundation-bed');
   if(doorX+bedGap<bedMax)rect(doorX+bedGap,bedMax,main.z1-0.12,main.z1+0.78,Y+0.007,soil,'east-foundation-bed');
-  const shrubMatrices=[],shrubLeaves=[],shrubStems=[];
+  const shrubMatrices=[],shrubLeaves=[],shrubStems=[],shrubModels=[],shrubMeshes=[];
   const maxShrubHeight=site.shrubs?.height??site.shrubHeight??0.98;
   const shrubWidth=site.shrubs?.width??0.98,shrubDepth=site.shrubs?.depth??0.86;
   const shrubTransform=(collection,x,y,z,sx,sy,sz,rx=0,ry=0,rz=0)=>{
@@ -489,6 +490,8 @@ export function buildGrounds(THREE, site, mats = {}) {
     const h=maxShrubHeight*(nearDoor?.72+random()*.12:.82+random()*.18);
     const w=shrubWidth*(.85+random()*.20),d=shrubDepth*(.88+random()*.13);
     const cx=x+(random()-.5)*.12,cz=plantingZ+(random()-.5)*.14;
+    const shrubModel={id:`front-foundation-shrub-${shrubModels.length+1}`,anchor:[cx,Y,cz],nearDoor,height:h,
+      starts:[shrubMatrices.length,shrubLeaves.length,shrubStems.length]};
     shrubTransform(shrubMatrices,cx,Y+h*.50,cz,w*.76,h*.69,d*.76,0,random()*Math.PI,0);
     for(let j=0;j<12;j++){
       const a=j*2.39996,ny=-.32+j*.113,nr=Math.sqrt(1-ny*ny);
@@ -506,6 +509,7 @@ export function buildGrounds(THREE, site, mats = {}) {
       const a=j*2.4,from=new THREE.Vector3(cx,Y+.01,cz),to=new THREE.Vector3(cx+Math.cos(a)*w*.19,Y+h*(.47+random()*.18),cz+Math.sin(a)*d*.19);
       const direction=to.clone().sub(from);dummy.position.copy(from).add(to).multiplyScalar(.5);dummy.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),direction.clone().normalize());dummy.scale.set(.013,direction.length(),.013);dummy.updateMatrix();shrubStems.push(dummy.matrix.clone());
     }
+    shrubModel.ends=[shrubMatrices.length,shrubLeaves.length,shrubStems.length];shrubModels.push(shrubModel);
   }
   if(shrubMatrices.length) {
     const shrubGeometry=new THREE.IcosahedronGeometry(0.5,2);
@@ -526,6 +530,7 @@ export function buildGrounds(THREE, site, mats = {}) {
     foliageDetail.name='natural-period-shrub-leaves';foliageDetail.castShadow=true;foliageDetail.receiveShadow=true;group.add(foliageDetail);
     const stems=new THREE.InstancedMesh(new THREE.CylinderGeometry(.50,1,1,6),bark,shrubStems.length);
     shrubStems.forEach((m,i)=>stems.setMatrixAt(i,m));stems.name='foundation-shrub-woody-stems';stems.castShadow=true;group.add(stems);
+    shrubMeshes.push(shrubs,foliageDetail,stems);
   }
 
   // Preserve the established oak's deterministic shape when hedge detail changes.
@@ -598,6 +603,23 @@ export function buildGrounds(THREE, site, mats = {}) {
     saplingEraModel={group:saplingGroup,baseScale:saplingGroup.scale.clone(),localMinY:bounds.min.y,height:targetHeight,width:crownWidth};
     group.add(saplingGroup);
   }
+  const futurePlanting=buildFutureFrontPlanting(THREE,{oakX:sapling?.x??-5.65,oakZ:sapling?.z??4.75,floorY:Y,bark,foliage:leafMat,soil});
+  group.add(futurePlanting.group);colliders.push(...futurePlanting.colliders);
+  const shrubSources=[shrubMatrices,shrubLeaves,shrubStems];
+  const growthMatrix=new THREE.Matrix4(),rootMatrix=new THREE.Matrix4(),instanceMatrix=new THREE.Matrix4();
+  function growFoundationShrubs(year){
+    for(const shrub of shrubModels){
+      const horizontal=year===1981?.78:year===2026?(shrub.nearDoor?1.52:2.10):1;
+      const vertical=year===1981?.76:year===2026?2.45:1;
+      const depth=year===1981?.78:year===2026?2.10:1;
+      const [x,y,z]=shrub.anchor;
+      growthMatrix.makeScale(horizontal,vertical,depth);
+      rootMatrix.makeTranslation(x,y,z).multiply(growthMatrix).multiply(new THREE.Matrix4().makeTranslation(-x,-y,-z));
+      shrubMeshes.forEach((mesh,index)=>{for(let i=shrub.starts[index];i<shrub.ends[index];i++)mesh.setMatrixAt(i,instanceMatrix.multiplyMatrices(rootMatrix,shrubSources[index][i]));});
+      shrub.scale=[horizontal,vertical,depth];shrub.activeHeight=shrub.height*vertical;
+    }
+    for(const mesh of shrubMeshes){mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingBox();mesh.computeBoundingSphere();}
+  }
 
   // Hundreds of narrow pavement joints share two draw calls.
   const jointBatches=new Map();
@@ -632,15 +654,22 @@ export function buildGrounds(THREE, site, mats = {}) {
   group.userData.periodFence={rear:'Oxide red basket weave with a flat cap from IMG_0103 and IMG_9952',sides:'Weathered vertical boards; full historical treatment not resolved',boundaryChanged:false};
   let era='1987';
   function setEra(value){
-    const next=Number(value);
-    if(![1981,1987].includes(next))throw new Error('Choose the 1981 or 1987 planting era.');
+    const next=landscapeEra(value);
     era=String(next);
+    futurePlanting.setEra(next);growFoundationShrubs(next);
     if(saplingEraModel){
       const m=saplingEraModel,height=era==='1981'?.762:m.height,width=era==='1981'?.52:m.width;
+      m.group.visible=next!==2026;
       m.group.scale.set(m.baseScale.x*width/m.width,m.baseScale.y*height/m.height,m.baseScale.z*width/m.width);
       m.group.position.y=Y-m.localMinY*m.group.scale.y;
       m.group.userData.heightMetres=height;m.group.userData.crownWidthMetres=width;
-      group.userData.periodPlanting={...group.userData.periodPlanting,era,saplingHeight:height,saplingCrownWidth:width,growth:'The approved 0.762 m tree and 0.52 m crown remain in the 1981 early view. The approved 1.9812 m tree and 1.30 m crown remain in the 1987 later view. The corrected year labels do not change these estimated sizes.'};
+      const activeOak=next===2026?futurePlanting.metadata.oak:{id:'front-oak',anchor:[sapling.x,Y,sapling.z],height,width,depth:width,kind:'young-oak'};
+      group.userData.periodPlanting={...group.userData.periodPlanting,era,saplingHeight:height,saplingCrownWidth:width,shrubHeight:maxShrubHeight*(next===1981?.76:next===2026?2.45:1),palm:next===2026,
+        growth:'The same front-oak root stays fixed in all three eras. Its young 0.762 m and 1.9812 m forms become a broad, forked mature oak in 2026. Foundation shrubs grow at their original roots; the low radial palm-like plant appears only in 2026.'};
+      group.userData.vegetation={era:next,oak:activeOak,palm:next===2026?futurePlanting.metadata.palm:null,
+        shrubs:shrubModels.map(({id,anchor,scale,activeHeight})=>({id,anchor:[...anchor],scale:[...scale],height:activeHeight})),
+        stableMeshCount:2+futurePlanting.group.children.reduce((sum,child)=>sum+child.children.length,0)+shrubMeshes.length,
+        sourcePhotos:futurePlanting.metadata.sourcePhotos,dimensionsEstimated:true};
     }
     return era;
   }

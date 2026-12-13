@@ -32,10 +32,12 @@
 @media(max-width:600px){.walk-location{left:12px;top:max(105px,calc(env(safe-area-inset-top,0px) + 87px));min-width:0;width:max-content;max-width:calc(100vw - 103px);padding:13px 18px 16px;border-radius:3px 15px 3px 15px}.location-eyebrow{margin-bottom:6px;font-size:10px;letter-spacing:.15em}#location-name{font-size:27px}.location-detail{margin-top:8px;font-size:14px}}
 @media(max-height:550px) and (orientation:landscape){.walk-location{top:86px;left:12px;min-width:0;max-width:300px;padding:10px 17px 13px}.location-eyebrow{margin-bottom:5px;font-size:10px}#location-name{font-size:26px}.location-detail{margin-top:6px}.play-controls{bottom:97px}}
 
-/* The year pair stays separate from navigation and remains easy to tap. */
+/* The future year joins the remembered pair after the Time Machine visit. */
 #identity-era{margin:0;color:inherit;font-variant-numeric:tabular-nums}
 .era-controls{position:fixed;top:max(121px,calc(env(safe-area-inset-top,0px) + 101px));left:max(25px,env(safe-area-inset-left,0px));display:flex;gap:4px;width:248px;padding:5px;border:1px solid #e7c98a59;border-radius:11px;background:#1c392ff2;box-shadow:0 4px 20px #142d251b}
-.era-controls button{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:49px;padding:6px 8px;border:0;border-radius:7px;background:transparent;color:#d7dfcd;white-space:nowrap}
+.era-controls button{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:49px;padding:6px 8px;border:0;border-radius:7px;background:transparent;color:#d7dfcd;white-space:nowrap}
+.era-controls button[hidden]{display:none}
+body[data-future-unlocked=true] .era-controls button{padding-inline:6px}
 .era-controls strong{font:700 23px/1 "McKnight Fraunces",Georgia,serif;letter-spacing:-.025em}
 .era-controls button.selected{background:#e9ddc0;color:#253f32;box-shadow:0 1px 5px #10271f33}
 .era-controls button:hover:not(.selected){background:#ffffff12}
@@ -83,19 +85,29 @@
   #joystick,.play-controls{bottom:115px}
 }
 @media(max-height:550px) and (orientation:landscape){
-  body{--landscape-left:max(12px,env(safe-area-inset-left,0px));--landscape-right:max(12px,env(safe-area-inset-right,0px))}
+  body{--landscape-left:max(12px,env(safe-area-inset-left,0px));--landscape-right:max(12px,env(safe-area-inset-right,0px));--landscape-era-width:160px}
+  body[data-future-unlocked=true]{--landscape-era-width:224px}
   .identity,.era-controls{left:var(--landscape-left)}
   .tools{right:var(--landscape-right)}
   .compass{padding:4px;min-height:69px}
-  .era-controls{width:160px}
+  .era-controls{width:var(--landscape-era-width)}
   .era-controls button{min-height:44px}
-  .perspective-controls{top:82px;left:calc(var(--landscape-left) + 172px);width:180px;padding:4px;gap:3px}
+  .perspective-controls{top:82px;left:calc(var(--landscape-left) + var(--landscape-era-width) + 12px);width:180px;padding:4px;gap:3px}
   .perspective-controls button{min-height:48px;padding:6px 4px}
   .perspective-controls strong{font-size:16px}
   .perspective-controls button span{font-size:10px}
-  .walk-location{top:82px;left:calc(var(--landscape-left) + 364px);min-width:0;width:min(300px,calc(100vw - var(--landscape-left) - var(--landscape-right) - 364px));max-width:min(300px,calc(100vw - var(--landscape-left) - var(--landscape-right) - 364px));padding:9px 12px 11px}
+  .walk-location{top:82px;left:calc(var(--landscape-left) + var(--landscape-era-width) + 204px);min-width:0;width:min(300px,calc(100vw - var(--landscape-left) - var(--landscape-right) - var(--landscape-era-width) - 204px));max-width:min(300px,calc(100vw - var(--landscape-left) - var(--landscape-right) - var(--landscape-era-width) - 204px));padding:9px 12px 11px}
   #location-name{font-size:22px}
   .room-panel{top:145px;left:var(--landscape-left);max-height:calc(100dvh - 215px)}
   #joystick{left:max(18px,env(safe-area-inset-left,0px))}
   .play-controls{right:max(18px,env(safe-area-inset-right,0px))}
 }
+@media(max-width:620px) and (max-height:550px) and (orientation:landscape){
+  body[data-future-unlocked=true] .walk-location{top:149px;left:calc(var(--landscape-left) + 126px);width:calc(100vw - var(--landscape-left) - var(--landscape-right) - 288px);max-width:calc(100vw - var(--landscape-left) - var(--landscape-right) - 288px);padding:8px 10px}
+  body[data-future-unlocked=true] #location-name{font-size:20px;overflow-wrap:anywhere}
+}
+
+/* One steady fade accompanies entering the machine and arriving in 2026. */
+#time-travel-transition{position:fixed;inset:0;z-index:4;display:grid;place-items:center;background:radial-gradient(ellipse at center,#fffdf5,#eee7d7);color:#254438;opacity:0;pointer-events:none}
+#time-travel-transition[hidden]{display:none}
+#time-travel-year{font:700 clamp(72px,17vw,200px)/1 "McKnight Fraunces",Georgia,serif;letter-spacing:-.035em;font-variant-numeric:tabular-nums;text-shadow:0 2px 0 #fff9}

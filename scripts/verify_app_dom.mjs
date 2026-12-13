@@ -108,7 +108,9 @@ globalThis.document={
 globalThis.window=globalThis;window.events={};
 window.addEventListener=(type,fn)=>(window.events[type]??=[]).push(fn);
 const touchMode=process.argv.includes('--touch');
-globalThis.matchMedia=()=>({matches:!touchMode});
+globalThis.matchMedia=query=>({matches:query==='(pointer:fine)'&&!touchMode});
+const savedState=new Map();
+globalThis.localStorage={getItem:key=>savedState.get(key)??null,setItem:(key,value)=>savedState.set(key,String(value))};
 const resize=(width,height)=>{globalThis.innerWidth=width;globalThis.innerHeight=height;for(const fn of window.events.resize||[])fn({type:'resize'});};
 globalThis.innerWidth=1280;globalThis.innerHeight=800;globalThis.devicePixelRatio=1;
 const explicitAerial=process.argv.includes('--aerial');
@@ -205,7 +207,11 @@ try{
   assert.equal(document.body.dataset.mode,explicitAerial?'aerial':'walk');
   assert.deepEqual(views.filter(button=>button.getAttribute('aria-pressed')==='true').map(button=>button.dataset.view),[explicitAerial?'aerial':'walk']);
   assert(/data-view="walk" class="selected" aria-pressed="true"/.test(html),'The initial HTML also selects Walk');
-  assert.deepEqual(years.map(button=>button.textContent),['1981','1987'],'Year buttons show the year alone');
+  assert.deepEqual(years.map(button=>button.textContent),['1981','1987','2026'],'Year buttons show the year alone');
+  assert.equal(model.futureUnlocked,false);assert.equal(model.setYear(2026),false);
+  const futureButton=years.find(button=>button.dataset.year==='2026');
+  assert(futureButton.hidden&&futureButton.disabled,'The future button stays unavailable until the actual child visit.');
+  futureButton.fire('click');assert.equal(model.year,1987);
   const sky=model.scene.getObjectByName('blue-sky-dome');
   assert(sky?.isMesh&&sky.material.isMeshBasicMaterial,'Actual app uses the blue all-direction sky dome');
   assert.equal(sky.material.userData.propertyColor,undefined,'Sky is exempt from neighborhood grayscale');
@@ -471,12 +477,12 @@ try{
     if(changed)assert.equal(document.querySelector('#interaction-message').textContent,String(year),'Year-change announcement contains only the year');
   };
   function assertYearUI(year){
-    assert.deepEqual(years.map(button=>Number(button.dataset.year)),[1981,1987],'Only the two newly requested years appear in the switcher');
+    assert.deepEqual(years.filter(button=>!button.hidden).map(button=>Number(button.dataset.year)),model.futureUnlocked?[1981,1987,2026]:[1981,1987],'The future year appears only after the visit.');
     assert.equal(model.year,year);assert.equal(document.body.dataset.year,String(year));
     assert.equal(document.querySelector('#identity-era').textContent,String(year));
-    assert.equal(document.querySelector('#room-drawing').getAttribute('href'),year===1981?'./previews/furnished-plan-1981.svg':'./previews/furnished-plan.svg');
+    assert.equal(document.querySelector('#room-drawing').getAttribute('href'),year===2026?'./previews/interior-plan.svg':year===1981?'./previews/furnished-plan-1981.svg':'./previews/furnished-plan.svg');
     if(model.view==='walk')assert.equal(document.querySelector('#location-eyebrow').textContent.split(' · ').at(-1),String(year));
-    assert.equal(years.length,2);
+    assert.equal(years.length,3);
     assert.equal(years.filter(button=>button.getAttribute('aria-pressed')==='true').length,1,'Exactly one year is pressed');
     assert.equal(years.filter(button=>button.classList.contains('selected')).length,1,'Exactly one year has the selected style');
     for(const button of years){
@@ -809,10 +815,56 @@ try{
   assert.equal(model.play.active?.id,'playset-glider');assert(!rest.equals(post.matrix),'Riding animates the actual glider');
   document.querySelector('#interact').fire('click');tick(2);assert(!model.play.active);assert(!glide.getState().running);
   assert(!blocked(model.player.x,model.player.z));model.setPerspective('parent');
-  promptAt(-8.78,6.08,'Travel to 1981');space();tick(9);
-  assertYearUI(1981);assert(!glide.isAvailable());
   const timeMachine=model.backyard.interactives.find(i=>i.id==='driveway-travel');
+  model.chooseView('walk',[-8.78,6.08]);tick(9);
+  assert.notEqual(document.querySelector('#interact-label').textContent,'Enter Time Machine','A parent cannot unlock the future.');
+  space();tick(9);assertYearUI(1987);assert(!model.timeTravel.active);assert(!model.futureUnlocked);
+  model.setPerspective('child');promptAt(-8.78,6.08,'Enter Time Machine');
+  space();tick(30);assert(model.timeTravel.active);assert(!model.futureUnlocked);assertYearUI(1987);
+  assert(model.pose.y<surfaceHeight(model.pose.x,model.pose.z)+model.profile.eyeHeight,'Entry lowers the actual first-person camera into the tube.');
+  assert.equal(model.setPerspective('parent'),false,'Role switching cannot interrupt the entry pose.');
+  assert.equal(model.setYear(1981),false,'A manual era switch cannot interrupt the trip.');
+  const pausedTrip=model.timeTravel.getState();
+  document.hidden=true;for(const fn of document.events.visibilitychange||[])fn({type:'visibilitychange'});tick(40);
+  assert.deepEqual(model.timeTravel.getState(),pausedTrip,'A background tab does not advance time travel.');
+  document.hidden=false;for(const fn of document.events.visibilitychange||[])fn({type:'visibilitychange'});
+  model.chooseView('aerial');assert(!model.timeTravel.active);assert(!model.futureUnlocked);
+  assert(document.querySelector('#time-travel-transition').hidden,'Explicit navigation clears a cancelled transition.');
+  promptAt(-8.78,6.08,'Enter Time Machine');
+  if(touchMode)document.querySelector('#interact').fire('click');else space();
+  tick(200);
+  assertYearUI(2026);assert(model.futureUnlocked);assert(!model.timeTravel.active);
+  assert.equal(savedState.get('mcknight.future2026.unlocked.v1'),'1','The completed discovery persists.');
+  assert(!futureButton.hidden&&!futureButton.disabled);assert(document.querySelector('#time-travel-transition').hidden);
+  assert.equal(model.perspective,'child');near(model.pose.y-surfaceHeight(model.pose.x,model.pose.z),1.143);
+  assert(!blocked(model.player.x,model.player.z),'The future arrival is clear ground.');
+  near(model.player.x,timeMachine.x);near(model.player.z,timeMachine.z);
+  assert.equal(model.propertyColor.getState().enabled,false);
+  assert.deepEqual(model.propertyColor.sampleColor([.7,.2,.1],[model.site.lot.x1+10,0,0],{mode:'always-gray'}),[.7,.2,.1]);
+  const oak=model.grounds.group.userData.vegetation.oak;
+  assert(oak.height>10);near(oak.anchor[0],model.site.sapling.x);near(oak.anchor[2],model.site.sapling.z);
+  assert(model.grounds.group.userData.vegetation.palm);
+  for(const collection of [model.furnishings,model.photoProps]){
+    assert(collection.items.every(item=>!item.active));assert(collection.colliders.every(c=>c.enabled===false));
+    collection.group.traverse(object=>{if(object.isMesh)assert(!visibleInScene(object),'No historical furniture or loose props are visible in2026.');});
+  }
+  assert.deepEqual(model.backyard.items.filter(item=>item.active).map(item=>item.id).sort(),['backyard-cable-tree','backyard-overgrowth-2026','backyard-tire-tree']);
+  assert(model.house.garage.items.every(item=>!item.active));assert(model.house.garage.contentColliders?.every(c=>c.enabled===false)??true);
+  assert(!model.backyard.play.fort.isAvailable());assert.equal(model.play.interactionTarget(model.pose),null);assert.equal(model.cycles.interactionTarget(model.pose),null);
+  assert(!timeMachine.isAvailable());assert.equal(model.vehicles.group.visible,false);assert(model.vehicles.colliders.every(c=>c.enabled===false));
+  assert.equal(model.tvSlideshow.getState().playing,false,'The absent TV is paused in the future.');
+  const futureTV=model.tvSlideshow.getState().elapsedMs;tick(30);near(model.tvSlideshow.getState().elapsedMs,futureTV);
+  document.hidden=true;for(const fn of document.events.visibilitychange||[])fn({type:'visibilitychange'});
+  document.hidden=false;for(const fn of document.events.visibilitychange||[])fn({type:'visibilitychange'});
+  assert.equal(model.tvSlideshow.getState().playing,false,'Tab visibility cannot revive the absent TV.');
+  assert(model.setPerspective('parent'));near(model.pose.y-surfaceHeight(model.pose.x,model.pose.z),1.905);
+  assert.equal(model.driving.nearestVehicle(model.pose),null,'The future has no invisible historical cars to drive.');
+  clickYear(1987);assertYearUI(1987);assert(timeMachine.isAvailable());assert.equal(model.propertyColor.getState().enabled,true);
+  assert(model.furnishings.group.visible);assert(model.vehicles.group.visible);assert.equal(model.tvSlideshow.getState().playing,television.getState().on);
+  clickYear(2026);assertYearUI(2026);assert.equal(model.perspective,'parent','Either visitor may use the earned future button.');
+  clickYear(1981);assertYearUI(1981);assert(!glide.isAvailable());
   assert(!timeMachine.isAvailable(),'The Time Machine does not exist in 1981');
+  model.chooseView('walk',[-8.78,6.08]);tick(9);
   assert.equal(document.querySelector('#interact-label').textContent,'Interact');
   assert(document.querySelector('#interact').disabled,'The absent Time Machine has no invisible return prompt');
   space();document.querySelector('#interact').fire('click');tick(9);assertYearUI(1981);
@@ -1147,6 +1199,11 @@ try{
     'default Walk startup, explicit aerial link, simplified HUD and live location title',
     'year-only button text and switch announcement, with blue sky and haze in every direction',
     '1987 default and real year-button handlers with exclusive aria/header/drawing states and canvas focus',
+    'child-only Space/touch Time Machine entry, camera lowering, hidden-tab pause and cancellation before discovery',
+    '2026 stays locked until arrival, persists its unlock and retains the later child or parent eye height',
+    'future furniture, garage contents, cycles and historical cars are invisible and non-colliding while only backyard vegetation remains',
+    'full neighborhood color in2026, original oak anchor, mature vegetation and reversible childhood restoration',
+    'the absent future television remains paused through tab visibility changes',
     'crib, bed, lamps, wardrobe, comics, horse, pram, and bicycle era visibility/colliders',
     'year switching preserves camera/view, TV timer/live material, and clear vehicle poses',
     'year switching pauses active driving and clears held keyboard/touch movement',

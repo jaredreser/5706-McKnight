@@ -31,6 +31,13 @@ export function buildHouse(THREE, site, mats) {
     wood: mats.wood || fallback(0xa19c86),
     screen: mats.screen || mats.dark || fallback(0x424c43),
   };
+  // Only this house changes finishes across time. Keep private material
+  // instances so a later roof/trim repaint cannot recolor neighboring houses.
+  const historicalRoof=m.roof,modernRoof=mats.futureRoof||fallback(0x929a9d,.94);
+  m.roof=historicalRoof.clone();
+  m.roof.name='House era shingle roof';
+  const historicalTrim=m.trim.color.clone();
+  m.trim=m.trim.clone();
   const warmMetal = new THREE.MeshStandardMaterial({color:0x776b4b, roughness:0.5, metalness:0.65});
   const doorPanel = m.trim.clone();
   doorPanel.color.multiplyScalar(0.94);
@@ -83,6 +90,9 @@ export function buildHouse(THREE, site, mats) {
   const frontShutterRecess=new THREE.MeshStandardMaterial({color:0xdad5c8,roughness:.88});
   frontShutterRecess.name='Front shutter shallow louver recess';
   frontShutterRecess.userData.keepColor=true;
+  const westShutterPaint=frontShutterPaint.clone(),westShutterRecess=frontShutterRecess.clone();
+  westShutterPaint.name='West window era shutter paint';
+  westShutterRecess.name='West shutter shallow louver recess';
   const windowDetails=[];
   const roofPhotoDetails={downspouts:[],pairedLight:null};
   const rearPhotoDetails={sourcePhotos:['IMG_0032.jpeg','IMG_0080.webp'],roofFittings:[],electricalService:null,
@@ -351,19 +361,19 @@ export function buildHouse(THREE, site, mats) {
     }
     section('pier',cursor,high,bottom,top);
   }
-  function shuttersAt(name,x,bottom,z,width,height,shutterWidth,rotation=0){
+  function shuttersAt(name,x,bottom,z,width,height,shutterWidth,rotation=0,paint=frontShutterPaint,recessPaint=frontShutterRecess){
     const parent=new THREE.Group();parent.name=name+' paired side shutters';
     parent.position.set(x,bottom,z);parent.rotation.y=rotation;work.add(parent);
     for(const side of [-1,1]){
       const cx=side*(width/2+.060+shutterWidth/2);
-      box(name+' shutter panel',cx,height/2,.043,shutterWidth,height+.06,.045,frontShutterRecess,parent);
-      for(const edge of [-1,1])box(name+' shutter vertical stile',cx+edge*(shutterWidth/2-.023),height/2,.076,.046,height+.06,.030,frontShutterPaint,parent);
-      for(const yy of [-.007,height/2,height+.007])box(name+' shutter cross rail',cx,yy,.076,shutterWidth-.092,.046,.030,frontShutterPaint,parent);
+      box(name+' shutter panel',cx,height/2,.043,shutterWidth,height+.06,.045,recessPaint,parent);
+      for(const edge of [-1,1])box(name+' shutter vertical stile',cx+edge*(shutterWidth/2-.023),height/2,.076,.046,height+.06,.030,paint,parent);
+      for(const yy of [-.007,height/2,height+.007])box(name+' shutter cross rail',cx,yy,.076,shutterWidth-.092,.046,.030,paint,parent);
       const leaves=Math.floor(height/.063);
       for(let i=0;i<leaves;i++){
         const yy=.042+i*(height-.084)/(leaves-1);
         if(Math.abs(yy-height/2)<.032)continue;
-        const louver=box(name+' shutter louver',cx,yy,.076,shutterWidth-.074,.045,.014,frontShutterPaint,parent,false);
+        const louver=box(name+' shutter louver',cx,yy,.076,shutterWidth-.074,.045,.014,paint,parent,false);
         louver.rotation.x=-.34;
       }
     }
@@ -717,7 +727,7 @@ export function buildHouse(THREE, site, mats) {
     const bottom=porchY+side.sillAboveFloor;
     windowUnit(name,left-.016,bottom,side.z,side.width,side.height,-Math.PI/2,1,1,
       {...rearWindowStyle,glass:westGlass,grid:{columns:side.panels,rows:1},reference:'IMG_0082.webp'});
-    shuttersAt(name,left-.016,bottom,side.z,side.width,side.height,side.shutterWidth,-Math.PI/2);
+    shuttersAt(name,left-.016,bottom,side.z,side.width,side.height,side.shutterWidth,-Math.PI/2,westShutterPaint,westShutterRecess);
   }
   for(const px of [main.x0+0.04,main.x1-0.04]){
     pipe('front downspout upper',[px,eave-0.05,main.z1-0.03],[px,eave-0.34,main.z1-0.19],0.035,m.trim);
@@ -750,6 +760,7 @@ export function buildHouse(THREE, site, mats) {
   // Viewed past the west arm of the chair through the left picture bay.
   // The bracket scrolls hang on the brick beyond the kitchen-door jamb.
   if(west){
+    const previousCategory=category;category='historicalPatioShelf';
     const x=west.x1,z=kitchenDoor.z-1.38,y=porchY+1.39;
     const iron=fallback(0x35312a,.64);iron.name='Courtyard shelf black iron';
     box('Pale plant ledge on courtyard brick',x+.127,y,z,.254,.041,1.09,m.trim);
@@ -779,7 +790,8 @@ export function buildHouse(THREE, site, mats) {
     }
     rearPhotoDetails.windowShelf={wallX:x,centerZ:z,height:y,topY:y+.0205,width:1.09,depth:.254,
       references:['IMG_0115.jpeg','IMG_0243.jpeg','IMG_0244.jpeg'],contents:['blue container','wooden mesh-sided bug box','small plant in a tan pot'],
-      bugBoxPlacement:'Jared confirmed the bug box belonged on this patio shelf.',estimated:true};
+      bugBoxPlacement:'Jared confirmed the bug box belonged on this patio shelf.',eras:[1981,1987],estimated:true};
+    category=previousCategory;
   }
   windowUnit('small courtyard hall window',hallWindow.x,porchY+hallWindow.sillAboveFloor,rear-.016,
     hallWindow.width,hallWindow.height,Math.PI,1,1,
@@ -1105,7 +1117,7 @@ export function buildHouse(THREE, site, mats) {
   });
   const group=new THREE.Group();group.name='home';
   const categories={};
-  for(const name of ['shell','roof','ceiling','garageRoof','frontDoor',...outsideDoors.map(d=>d.name)]){
+  for(const name of ['shell','roof','ceiling','garageRoof','historicalPatioShelf','frontDoor',...outsideDoors.map(d=>d.name)]){
     const child=new THREE.Group();child.name='house-'+name;child.userData.category=name;categories[name]=child;group.add(child);
   }
   // Door trim batches with the shell. Each moving leaf has its own local
@@ -1148,6 +1160,14 @@ export function buildHouse(THREE, site, mats) {
     preserved:'Family picture window, interior room boundaries, front entrance and facade, roof planes and footprint',
     roofFittings:rearPhotoDetails.roofFittings.map(({id})=>id),electricalService:'Round meter, narrow weathered cabinet, conduits and short drip loop'};
   group.userData.frontPhotoDetails={sourcePhotos:['IMG_0031.jpeg','IMG_0033.jpeg','IMG_0045.jpeg','IMG_0046.jpeg'],door:{...frontEntry.details},number:frontEntry.details.houseNumber,porchPosts:{centers:postPositions,width:.09,decorativeCapitals:false},header:{height:.13,depth:.13},mainGable:'Cream painted vertical boards with recessed joints on both gable ends, based on IMG_0082 and IMG_0074',roofGeometryChanged:false,footprintChanged:false,frontWallApertureChanged:true,windowConstructionChanged:true,collidersChanged:true,windows:frontWindows.map(({id,x,width,height,columns,rows,shutterWidth})=>({id,x,width,height,columns,rows,panes:columns*rows,whiteShutters:true,shutterWidth})),rightWindowWidthBasis:'1.70 m estimate from IMG_0045, with six panes explicitly confirmed by Jared; room footprint unchanged',shutterPaintByYear:{1981:'dark blue-green',1987:'warm white'},frontWidthEstimates:[1.40,1.90,1.70],eraAssignment:[1981,1987],uncertainty:'Photo colors are affected by age and exposure. Exact paint/roof product, porch connection details and hidden door construction remain estimates.'};
+  group.userData.futureExterior={
+    sourcePhotos:['IMG_9923(1).webp','IMG_9924(1).webp','IMG_9925(1).webp','IMG_9930(1).webp','IMG_9931(1).webp'],
+    eraAssignment:[2026],roof:'Cool gray asphalt shingles on the existing calibrated roof planes',
+    finishes:'Pale cream porch posts, fascia, gables and paired entry doors; charcoal west driveway shutters',
+    retained:'Original brick facade, room plan, window openings, porch-post locations, four upper entry lights, paired pull handles and mail slot',
+    footprintChanged:false,roofGeometryChanged:false,openingsChanged:false,
+    uncertainty:'The user supplied these modern views as the 2026 reference. One image is labeled January 2015; exact paint colors and unpictured modern construction are not independently established.'
+  };
   group.userData.windowDetails=windowDetails;
   group.userData.roofPhotoDetails=roofPhotoDetails;
   group.userData.rearPhotoDetails=rearPhotoDetails;
@@ -1190,22 +1210,40 @@ export function buildHouse(THREE, site, mats) {
   setDoorsOpen(false);
   let currentEra=1987;
   function setEra(year){
-    if(year!==1981&&year!==1987)throw new RangeError('House era must be 1981 or 1987.');
+    if(year!==1981&&year!==1987&&year!==2026)throw new RangeError('House era must be 1981 or 1987, or the unlocked 2026 future.');
     currentEra=year;
     garage?.setEra(year);
-    entryPaint.color.setHex(year===1981?0x414654:0xf1eee5);
-    entryPanelPaint.color.setHex(year===1981?0x3e4350:0xede9df);
+    const future=year===2026,roof=future?modernRoof:historicalRoof;
+    categories.historicalPatioShelf.visible=!future;
+    const shaderChanged=m.roof.map!==roof.map||m.roof.bumpMap!==roof.bumpMap;
+    m.roof.color.copy(roof.color);m.roof.map=roof.map;m.roof.bumpMap=roof.bumpMap;
+    m.roof.bumpScale=roof.bumpScale;m.roof.roughness=roof.roughness;m.roof.metalness=roof.metalness;
+    if(shaderChanged)m.roof.needsUpdate=true;
+    if(future)m.trim.color.setHex(0xe5e4d6);else m.trim.color.copy(historicalTrim);
+    porchPaint.color.setHex(future?0xe5e4d6:0xeee9dc);
+    const gableColors=future?[0xe6e6d7,0xe2e2d3,0xe9e7db]:[0xeee9db,0xeae5d8,0xf0ecdf];
+    gableBoards.forEach((paint,index)=>paint.color.setHex(gableColors[index]));
+    gableJoint.color.setHex(future?0xb8bcaf:0xbdb7a6);
+    entryCasing.color.setHex(future?0xe5e3d4:0xe9e3d2);
+    entryPaint.color.setHex(year===1981?0x414654:future?0xe2e1d3:0xf1eee5);
+    entryPanelPaint.color.setHex(year===1981?0x3e4350:future?0xd9d8c9:0xede9df);
+    group.userData.exteriorEra=year;
+    group.userData.roofColor=future?'cool gray':'dark reddish-brown';
     group.userData.frontDoorYear=year;
-    group.userData.frontDoorColor=year===1981?'dark charcoal blue':'warm white';
+    group.userData.frontDoorColor=year===1981?'dark charcoal blue':future?'pale cream':'warm white';
     for(const detail of [group.userData.frontDoor,group.userData.frontPhotoDetails.door]){
       detail.year=year;detail.paint=group.userData.frontDoorColor;
     }
-    frontShutterPaint.color.setHex(year===1981?0x293e40:0xf1eee5);
-    frontShutterRecess.color.setHex(year===1981?0x1d2d2f:0xdad5c8);
+    frontShutterPaint.color.setHex(year===1981?0x293e40:future?0xe2e2d7:0xf1eee5);
+    frontShutterRecess.color.setHex(year===1981?0x1d2d2f:future?0xc9cdc3:0xdad5c8);
+    westShutterPaint.color.copy(frontShutterPaint.color);
+    westShutterRecess.color.copy(frontShutterRecess.color);
+    if(future){westShutterPaint.color.setHex(0x333b3b);westShutterRecess.color.setHex(0x242c2b);}
     group.userData.shutterYear=year;
-    group.userData.shutterColor=year===1981?'dark blue-green':'warm white';
+    group.userData.shutterColor=year===1981?'dark blue-green':future?'pale cream':'warm white';
+    group.userData.westShutterColor=future?'charcoal':group.userData.shutterColor;
     for(const window of group.userData.frontPhotoDetails.windows){
-      window.whiteShutters=year===1987;window.shutterColor=group.userData.shutterColor;
+      window.whiteShutters=year!==1981;window.shutterColor=group.userData.shutterColor;
     }
     return year;
   }

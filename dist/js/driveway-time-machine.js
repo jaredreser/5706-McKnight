@@ -3,7 +3,7 @@ export function drivewayTimeMachine(T,kit,{makeItem,box,cylinder,torus,rod},trav
   const x=-9.26,z=4.55;
   const p=makeItem('driveway-time-machine','Time Machine',x,z,1.46,1.49,.88,{
     roomId:'driveway',category:'toy',symbol:'time-machine',sourcePhotos:['IMG_0110.jpeg'],bottom:.018,eras:[1987],
-    notes:'Smooth dark inner tube on the east side of the driveway. Jared confirms this toy was absent in 1981. Its clock and painted sign mark the time switch only in the later setting. The flexible toy leaves the driving route clear.'});
+    notes:'Smooth dark inner tube on the east side of the driveway. Jared confirms this toy was absent in 1981. In the later childhood setting the child can enter it to discover 2026. The flexible toy leaves the driving route clear.'});
   const rubber=kit.material('Inflated charcoal rubber',0x242126,{roughness:.41});
   const edge=kit.material('Faint vulcanized seam',0x353036,{roughness:.56});
   const red=kit.material('Red enamel alarm clock',0xa02d24,{roughness:.29,metalness:.19});
@@ -62,6 +62,7 @@ export function drivewayTimeMachine(T,kit,{makeItem,box,cylinder,torus,rod},trav
   kit.mesh(board,'Time Machine sign',new T.PlaneGeometry(.595,.158),label,0,0,.009);
   const isAvailable=()=>kit.group.visible&&travel.year()===1987;
   return {id:'driveway-travel',x,y:.55,z,range:2.12,isAvailable,
-    getPrompt:()=> 'Travel to 1981',
-    activate:()=>isAvailable()?travel.go(1981):null};
+    destinationYear:2026,seatedEyeHeight:.60,furnishingIds:['driveway-time-machine'],
+    getPrompt:()=> 'Enter Time Machine',
+    activate:()=>isAvailable()?travel.go(2026):null};
 }

@@ -158,6 +158,7 @@ check('four-year oak growth and fuller period shrubs preserve the porch view',()
   close(visibleTree.max.y-visibleTree.min.y,expectedHeight,0.005,'visible oak vertex height');
   const names=[];let foliageCount=0;
   grounds.group.traverse(o=>{
+    for(let ancestor=o;ancestor;ancestor=ancestor.parent)if(!ancestor.visible)return;
     names.push(o.name);
     if(o.isMesh && o.material.userData.role==='leaf'){
       foliageCount++;

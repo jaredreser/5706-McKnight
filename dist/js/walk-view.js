@@ -5,9 +5,12 @@ export const perspectiveRoles = Object.freeze(['parent', 'child']);
 
 function makeProfile(year, role, eyeHeight, label, heightLabel, heightDescription, walkSpeed) {
   const isCrawling = year === 1981 && role === 'child';
+  const isVisitor = year === 2026;
   return Object.freeze({
     role,
     year,
+    originYear: isVisitor ? 1987 : year,
+    isVisitor,
     eyeHeight,
     bodyHeight: eyeHeight + .10,
     radius: .22,
@@ -17,7 +20,7 @@ function makeProfile(year, role, eyeHeight, label, heightLabel, heightDescriptio
     label,
     heightLabel,
     heightDescription,
-    description: `${label} · ${heightLabel}`,
+    description: `${isVisitor ? 'Visitor' : label} · ${heightLabel}`,
     isCrawling,
     canDriveCars: role === 'parent',
     canRideCycles: role === 'child',
@@ -34,14 +37,19 @@ const profiles = Object.freeze({
     parent: makeProfile(1987, 'parent', 1.905, 'Father', '6′3″', '6 feet 3 inches', 1.75),
     child: makeProfile(1987, 'child', 1.143, 'Child', '45″', '45 inches', 1.25),
   }),
+  // Time travel changes the surroundings, not the visitor's age or stature.
+  2026: Object.freeze({
+    parent: makeProfile(2026, 'parent', 1.905, 'Father', '6′3″', '6 feet 3 inches', 1.75),
+    child: makeProfile(2026, 'child', 1.143, 'Child', '45″', '45 inches', 1.25),
+  }),
 });
 
 export function getPerspectiveProfile(year = 1987, role = 'parent') {
-  const rememberedYear = Number(year);
-  if (!Object.hasOwn(profiles, rememberedYear) || !perspectiveRoles.includes(role)) {
+  const viewYear = Number(year);
+  if (!Object.hasOwn(profiles, viewYear) || !perspectiveRoles.includes(role)) {
     throw new RangeError(`Unknown walking perspective: ${year}, ${role}`);
   }
-  return profiles[rememberedYear][role];
+  return profiles[viewYear][role];
 }
 
 // Keep the established lens and a default height for older walking callers.

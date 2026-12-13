@@ -1,19 +1,20 @@
 /* Backyard objects remembered in Jared's layout drawing.
  * All dimensions are metres. Existing aerial-calibrated buildings, paths and
  * parcel edges remain authoritative. Object sizes and finishes are provisional.
- * Front planting is configured separately in site.js; no palm is introduced.
+ * Front planting and its modern palm-like plant are handled by grounds.js.
  */
 import {addPlaysetDetails} from './playset-details.js';
 import {drivewayTimeMachine} from './driveway-time-machine.js';
 import {createFurnishingKit} from './furnishing-kit.js';
 import {buildPhotographedPatio} from './patio-photo-set.js';
 import {addPatioGardenDetails} from './patio-garden-details.js';
+import {anchoredBatchGrowth} from './landscape-growth.js';
 
 export function buildBackyardMemories(THREE,site,travelTo){
   const floorY=site.yardHeight??.15;
   const kit=createFurnishingKit(THREE,{floorY},'Backyard memories');
   const colliders=[];
-  const pendulumDefinitions=[];
+  const pendulumDefinitions=[],vegetationRoots=[];
   const materials={
     timber:kit.material('Backyard weathered cedar wood',0x8b694a,{roughness:.9}),
     endgrain:kit.material('Backyard warm cedar trim wood',0xa88158,{roughness:.85}),
@@ -211,7 +212,8 @@ export function buildBackyardMemories(THREE,site,travelTo){
   }
 
   function backyardTree(id,name,x,z,height,spread,extra={}){
-    const tree=makeItem(id,name,x,z,spread*2.15,spread*2.15,height,{symbol:'tree',notes:'Backyard tree location follows the memory drawing; species, age and crown shape are provisional. Only its trunk blocks movement.',...extra});
+    const tree=makeItem(id,name,x,z,spread*2.15,spread*2.15,height,{symbol:'tree',category:'vegetation',eras:[1981,1987,2026],motion:`vegetation-${id}`,notes:'Backyard tree location follows the memory drawing; species, age and crown shape are provisional. Only its trunk blocks movement.',...extra});
+    vegetationRoots.push({id,anchor:[x,floorY,z],scales:{1981:[.88,.88,.88],1987:[1,1,1],2026:[1.95,1.70,1.95]}});
     const trunkHeight=height*.58;
     const hammockTree=id==='backyard-tire-tree';
     if(hammockTree){
@@ -916,10 +918,30 @@ export function buildBackyardMemories(THREE,site,travelTo){
   }
 
   const patioGardenDetails=addPatioGardenDetails(THREE,kit,site);
+  // The future lawn remains open where the fort, pool and furniture used to
+  // stand. Irregular overgrowth gathers at the fence and former garden edges.
+  // Exact plant species and dimensions cannot be measured from the references.
+  // Each crown can extend up to 1.82 m from its root. A 1.85 m margin
+  // preserves the fences, garage roof, rear house roof and empty patio.
+  const futureShrubRoots=[[-2.10,-27.9],[-.10,-27.9],[2.10,-27.8],[4.30,-27.9],[6.35,-27.9],
+    [7.35,-26.5],[7.35,-24.4],[7.35,-22.2],[7.35,-20.05],[-2.10,-25.6],[-2.10,-23.3],[-2.10,-18.6],[3.45,-18.3]];
+  {
+    const p=makeItem('backyard-overgrowth-2026','Overgrown bushes around the empty future backyard',2.60,-23.1,12.7,13.0,2.55,{
+      symbol:'shrub',category:'vegetation',eras:[2026],motion:'vegetation-future-overgrowth',sourcePhotos:['IMG_9930(1).webp'],
+      notes:'The user requests an empty future backyard with only mature trees and overgrown bushes. Irregular shrubs fill its rear and side edges; the measured buildings, paving and fences are retained. Placement, species and sizes are estimates.'});
+    for(const [index,[wx,wz]]of futureShrubRoots.entries()){
+      const x=wx-p.position.x,z=wz-p.position.z,h=1.25+(index%4)*.29,w=.92+(index%3)*.14;
+      for(let k=0;k<5;k++){const a=k*2.39996;rod(p,'Overgrown woody shrub stem',[x,.025,z],[x+Math.cos(a)*w*.46,h*.78,z+Math.sin(a)*w*.42],.035,materials.bark,.009,6);}
+      for(let k=0;k<21;k++){
+        const a=k*2.39996,r=Math.sqrt((k+.5)/21)*w,yy=.48+h*(.26+random()*.43);
+        sphere(p,'Irregular overgrown green shrub crown',.46,x+Math.cos(a)*r,yy,z+Math.sin(a)*r,materials.leaves[(k+index)%4],.90+random()*.45,.70+random()*.45,.90+random()*.45);
+      }
+    }
+  }
   const result=kit.finish();
   const glider=startGlider(result,colliders);
   const play={
-    fort:{id:'backyard-fort',x:6,z:-20.7,yaw:.55,floorY,deckY:floorY+1.3375,
+    fort:{id:'backyard-fort',eras:[1981,1987],isAvailable:()=>result.group.visible&&[1981,1987].includes(result.getEra()),x:6,z:-20.7,yaw:.55,floorY,deckY:floorY+1.3375,
       deck:{minX:-.75,maxX:.75,minZ:-.73,maxZ:.73},
       ladder:{ground:[0,0,2.55],foot:[0,.06,1.98],top:[0,1.3375,1.01],deck:[0,1.3375,.60]},
       slide:{start:[0,1.35,-1.03],end:[0,.13,-3.70],ground:[0,0,-4.48]}},
@@ -949,11 +971,17 @@ export function buildBackyardMemories(THREE,site,travelTo){
     item.footprint=actualFootprint;
   }
   result.group.userData={...result.group.userData,source:'Jared’s childhood layout and family photographs',drivewayTimeMachine:true,patioPhotoSet,patioGardenDetails};
+  const vegetation=vegetationRoots.map(root=>anchoredBatchGrowth(THREE,result,root.id,root.anchor,colliders,root.scales));
+  const stableMeshCount=(()=>{let count=0;result.group.traverse(object=>{if(object.isMesh)count++;});return count;})();
   let outdoorVisible=true;
   for(const collider of colliders)collider.eras=[...result.items.find(item=>item.id===collider.itemId).eras];
   const applyColliderEra=()=>{for(const collider of colliders)collider.enabled=outdoorVisible&&collider.eras.includes(result.getEra());};
   const setEra=year=>{
     const activeYear=result.setEra(year);
+    for(const growth of vegetation)growth.setEra(activeYear);
+    result.group.userData.vegetation={era:activeYear,trees:vegetation.map(growth=>growth.metadata),
+      futureShrubCount:activeYear===2026?futureShrubRoots.length:0,futureShrubAnchors:futureShrubRoots.map(([x,z])=>[x,floorY,z]),
+      stableMeshCount,stableColliderCount:colliders.length,dimensionsEstimated:true};
     for(const [material,fresh,weathered] of playsetFinishes)material.color.setHex(activeYear===1981?fresh:weathered);
     result.group.userData.playsetFinish=activeYear===1981?'Fresh light natural wood':'Darker weathered wood in the later view';
     glider.update(0);applyColliderEra();return activeYear;
@@ -973,7 +1001,8 @@ export function buildBackyardMemories(THREE,site,travelTo){
     'The driveway Time Machine and the entire cable with its yellow triangular two-handled grip appear only in 1987, as Jared confirms they were absent in 1981. The Time Machine interaction is also unavailable in 1981. Yellow handhold and trolley pieces keep their original color across the boundary; the neighboring east support tree remains present and monochrome in both years.',
     'Red glass fragments lie behind the garage. Their scatter is decorative and does not block movement.',
     'Only solid trunks, pool water/sidewalls, play-structure parts and furniture block movement. The hammock, tree crowns, suspension ropes and cable allow walking through.',
-    'The aerial-calibrated house, garage, paving and lot remain unchanged. Grounds separately applies Jared’s taller 1.3716 m front oak and fuller historical bushes; no palm is included.'
+    'The aerial-calibrated house, garage, paving and lot remain unchanged. Grounds separately models the same front oak from sapling to mature tree, growing foundation hedges and the low palm-like plant in the 2026 reference photos.',
+    'Trees grow at fixed roots between 1981, 1987 and 2026. In 2026 all childhood equipment, patio objects, pots and garden fixtures disappear, leaving the larger trees and overgrown perimeter bushes. Vegetation dimensions are visual estimates.'
   ]};
 }
 

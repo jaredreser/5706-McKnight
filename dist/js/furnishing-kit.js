@@ -3,9 +3,12 @@
  * details are batched by material after its real bounds have been recorded.
  */
 const materialCaches=new WeakMap();
-const supportedEras=[1981,1987];
-function eraList(value=supportedEras){
-  if(!Array.isArray(value)||!value.length||value.some(year=>!supportedEras.includes(year)))throw new Error('Furnishing eras must contain 1981 and/or 1987.');
+const rememberedEras=[1981,1987];
+const supportedEras=[...rememberedEras,2026];
+// Untagged belongings remain historical. Only explicitly tagged permanent
+// objects or vegetation can appear after the visit to 2026.
+function eraList(value=rememberedEras){
+  if(!Array.isArray(value)||!value.length||value.some(year=>!supportedEras.includes(year)))throw new Error('Furnishing eras must contain 1981 or 1987, or 2026.');
   return [...new Set(value)].sort();
 }
 
@@ -86,7 +89,7 @@ export function createFurnishingKit(THREE,plan,name='Interior furnishings'){
       if(Array.isArray(object.material))throw new Error(`Furnishing material arrays are unsupported: ${object.name}`);
       // A shared furnishing can change its surface without duplicating its collider.
       const owner=owners.get(object),monochrome=owner?.monochrome===true;
-      const shared=owner?.eras||supportedEras;
+      const shared=owner?.eras||rememberedEras;
       const eras=object.userData.eras?eraList(object.userData.eras).filter(year=>shared.includes(year)):shared;
       // Keep each moving linkage or hanger together after batching by material.
       const motion=object.userData.motion||owner?.motion||'';
@@ -123,7 +126,7 @@ export function createFurnishingKit(THREE,plan,name='Interior furnishings'){
       group.userData.currentYear=currentYear;
     }
     function setEra(year){
-      if(!supportedEras.includes(year))throw new Error('Choose the 1981 or 1987 furnishing era.');
+      if(!supportedEras.includes(year))throw new Error('Choose the 1981 or 1987 furnishing era, or 2026.');
       currentYear=year;applyEra();return currentYear;
     }
     function setVisible(on){visible=Boolean(on);group.visible=visible;applyEra();}

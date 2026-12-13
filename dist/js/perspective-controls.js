@@ -27,7 +27,7 @@ export function createPerspectiveControls({
       const profile = getPerspectiveProfile(year, role);
       const selected = role === perspective;
       const roleLabel = role === 'parent' ? 'Parent' : 'Child';
-      const posture = profile.isCrawling ? 'Baby crawling' : profile.label;
+      const posture = profile.isCrawling ? 'Baby crawling' : profile.isVisitor ? `${profile.label} visiting from ${profile.originYear}` : profile.label;
       button.classList.toggle('selected', selected);
       button.setAttribute('aria-pressed', String(selected));
       button.setAttribute('aria-label', `${roleLabel} view, ${posture}, ${profile.heightDescription} above the floor, ${year}`);

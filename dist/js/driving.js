@@ -105,6 +105,8 @@ export function createDrivingController({THREE,site,vehicles,colliders,surfaceHe
     return true;
   }
   function entryDistance(vehicle,player,maxDistance){
+    for(let node=vehicle.group;node;node=node.parent)if(!node.visible)return Infinity;
+    if(vehicle.collider.enabled===false)return Infinity;
     if(!player||!Number.isFinite(player.x)||!Number.isFinite(player.z)||!inWorld(player.x,player.z,tuning.avatarRadius))return Infinity;
     const local=toLocal(vehicle,player.x,player.z),b=vehicle.localBounds;
     const edge=toWorld(vehicle,clamp(local.x,b.min.x,b.max.x),clamp(local.z,b.min.z,b.max.z));
@@ -215,6 +217,7 @@ export function createDrivingController({THREE,site,vehicles,colliders,surfaceHe
   function clearNewObstacles(obstacles=[]){
     const moved=[];
     for(const vehicle of instances){
+      if(vehicle.collider.enabled===false)continue;
       const position=vehicle.group.position,yaw=vehicle.group.rotation.y;
       const shape=shapeAt(vehicle,position.x,position.z,yaw);
       if(!obstacles.some(box=>usable(box,vehicle)&&(box.maxY??Infinity)>position.y+.18&&(box.minY??-Infinity)<position.y+vehicle.localBounds.max.y&&overlaps(shape,box,tuning.collisionMargin)))continue;
