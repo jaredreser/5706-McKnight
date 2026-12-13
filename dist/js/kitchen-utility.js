@@ -383,92 +383,214 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
   const spoonHandle=M(spoon,'Small feeding spoon rounded handle',new THREE.SphereGeometry(1,16,8),childSpoon,0,.004,.013);spoonHandle.scale.set(.006,.0035,.040);
   const spoonBowl=M(spoon,'Small feeding spoon oval head',new THREE.SphereGeometry(1,16,8),childSpoon,0,.005,-.034);spoonBowl.scale.set(.012,.004,.017);
 
-  // UTILITY: IMG_0032 establishes the screened north exterior entrance.
-  // Keep the sketch's laundry at the west end, now against the south
-  // partition, leaving a route past the sewing table to the kitchen doorway.
-  function laundryItem(id,name,x,isDryer){
-    const item=kit.item({id,name,roomId:'utility',x,z:-12.94,width:.70,depth:.66,height:1.10,yaw:Math.PI,category:'appliance',symbol:isDryer?'dryer':'washer',notes:'Placed at the west end against the south utility partition, facing north, to keep the photo-confirmed north exterior door usable. The equipment remains at the west end shown in the sketch; exact positions are inferred.'});
-    enamelBody(item,'laundry enamel body',.67,.90,.605,0,.47,-.015,ivory);
-    B(item,'laundry toe shadow',.61,.045,.55,0,.023,-.015,dark);
-    B(item,'laundry machine top',.685,.035,.625,0,.937,-.014,almond);
-    B(item,'laundry back controls',.67,.125,.066,0,1.025,-.267,almond);
-    B(item,'laundry control inset',.58,.075,.014,0,1.026,-.225,dark);
-    knob(item,-.20,1.028,-.210,.026);knob(item,.19,1.028,-.210,.036);
-    for(const x of [-.07,.02])B(item,'laundry setting slider',.035,.008,.006,x,1.026,-.203,ivory);
+  // UTILITY ROOM: IMG_0219–0227 and Jared's north-up sketch correct the
+  // original guessed layout. X increases east; Z increases south.
+  // Keep the already corrected interior doorway and the separate screened
+  // north exterior door exactly where the house and floor plan place them.
+  //
+  // South is toward the kitchen (-12.55), north toward the back yard
+  // (approximately -14.26); the west utility wall is near X=-7.7.
+  // In both eras the two Maytag appliances stand north/south along the
+  // west wall, the brown sewing station is NE, and the heater is SE.
+  const utilityBrown=kit.material('Utility dark brown sewing station wood',0x695038,{roughness:.57});
+  const utilitySewing=kit.material('Utility antique brown sewing machine enamel',0x775b3c,{roughness:.33,metalness:.20,wood:false});
+  const utilityShelfWhite=kit.material('Off-white utility shelf and laundry cabinet',0xd8d1bd,{roughness:.70,wood:false});
+  const footballLeather=kit.material('Utility shelf brown leather football',0x724227,{roughness:.82,wood:false});
+  const footballStripes=kit.material('Football stripes and lacing',0xe9e1d0,{roughness:.77,wood:false});
+  const storedBlue=kit.material('Utility stored blue household can',0x404e62,{roughness:.72,wood:false});
+  const storedGreen=kit.material('Utility dark green folded bag',0x434d3b,{roughness:.84,wood:false});
+  const storedOchre=kit.material('Utility ochre storage carton',0xbaa267,{roughness:.86,wood:false});
+
+  // Maytag photographed controls have a sloped dark rectangular face, a
+  // circular dial, and a pair of bright controls. The dryer has a low
+  // rectangular front door rather than the previously invented round door.
+  const maytagLogo=kit.material('Maytag utility machine control legend',0xffffff,{roughness:.67,wood:false});
+  if(typeof document!=='undefined'&&!maytagLogo.map){
+    const canvas=document.createElement('canvas');canvas.width=512;canvas.height=128;
+    const ctx=canvas.getContext('2d');
+    if(ctx){
+      ctx.fillStyle='#222827';ctx.fillRect(0,0,512,128);
+      ctx.fillStyle='#eeeae0';ctx.textAlign='center';
+      ctx.font='bold 74px Arial, sans-serif';ctx.fillText('MAYTAG',256,90);
+      maytagLogo.map=new THREE.CanvasTexture(canvas);
+      maytagLogo.map.colorSpace=THREE.SRGBColorSpace;
+      maytagLogo.needsUpdate=true;
+    }
+  }
+  function laundryItem(id,name,z,isDryer){
+    const item=kit.item({
+      id,name,roomId:'utility',x:-7.29,z,
+      width:.705,depth:.65,height:1.12,yaw:Math.PI/2,
+      category:'appliance',symbol:isDryer?'dryer':'washer',
+      sourcePhoto:'IMG_0219(2).jpeg, IMG_0220(2).jpeg',
+      notes:'Period Maytag machine along the WEST utility wall, facing east. Appliance sizes and the exact north-to-south order are fitted estimates.'
+    });
+    enamelBody(item,'Maytag ivory steel body',.67,.89,.605,0,.47,-.015,ivory);
+    B(item,'Maytag dark base recess',.61,.044,.55,0,.023,-.015,dark);
+    B(item,'Maytag broad flat lid and top',.684,.034,.624,0,.938,-.012,almond);
+    // Rear upward-facing Maytag control hood, with two bright switches and one dial.
+    B(item,'Maytag raised control console',.676,.126,.073,0,1.029,-.272,almond);
+    B(item,'Maytag black sloping fascia',.620,.078,.017,0,1.040,-.225,dark);
+    M(item,'MAYTAG brand control-panel logo',new THREE.PlaneGeometry(.170,.042),
+      maytagLogo,-.056,1.039,-.215);
+    knob(item,.227,1.045,-.210,.032);
+    for(const x of [.077,.132])B(item,'Maytag rectangular bright control',.029,.034,.009,x,1.037,-.211,ivory);
     if(isDryer){
-      const ring=M(item,'dryer round door seam',new THREE.TorusGeometry(.195,.012,7,32),dark,0,.51,.292);
-      C(item,'dryer door panel',.185,.185,.022,0,.51,.302,almond,32).rotation.x=Math.PI/2;
-      B(item,'dryer door grip',.12,.025,.028,.032,.66,.307,chrome);
+      B(item,'Rectangular dryer door dark reveal',.472,.525,.010,0,.485,.296,dark);
+      B(item,'Dryer recessed cream door panel',.438,.491,.010,0,.485,.303,ivory);
+      B(item,'Dryer lower inset face',.408,.462,.006,0,.489,.310,almond);
+      B(item,'Maytag dryer small horizontal pull',.121,.024,.023,-.139,.696,.319,chrome);
     }else{
-      B(item,'top loader lid dark seam',.515,.009,.445,0,.959,-.010,dark);
-      B(item,'closed washer lid',.492,.012,.423,0,.966,-.012,ivory);
-      B(item,'washer lid grip',.16,.013,.025,0,.978,.167,chrome);
+      B(item,'Top-loading washer lid dark reveal',.515,.010,.445,0,.959,-.010,dark);
+      B(item,'Closed Maytag top-loading washer lid',.492,.013,.423,0,.967,-.012,ivory);
+      B(item,'Top-loading washer lid grip',.160,.014,.024,0,.978,.166,chrome);
     }
     return item;
   }
-  laundryItem('utility-washer','Top loading washing machine',-7.34,false);
-  laundryItem('utility-dryer','Clothes dryer',-6.53,true);
+  // South washer, north dryer. Both are parallel to the WEST wall, rather
+  // than lining the kitchen's south partition as the previous version did.
+  laundryItem('utility-washer','West-wall Maytag top-loading washer',-12.985,false);
+  laundryItem('utility-dryer','West-wall Maytag clothes dryer',-13.745,true);
 
-  // The washer and dryer back onto the south partition. The room is on its north side.
-  const partition = plan.walls.find(wall => wall.id === 'utility-kitchen');
-  const northSurface = partition.a[1] - (partition.thickness ?? plan.wallThickness) / 2;
-  const inch = 0.0254;
-  const width = 24 * inch, height = 32 * inch, depth = 0.018;
-  const poster = kit.item({
-    id: 'utility-big-city-four', name: 'Framed Big City Four poster',
-    roomId: 'utility', category: 'wall-art', symbol: 'art', collide: false,
-    x: (-7.34 - 6.53) / 2, z: northSurface - depth / 2 - 0.001,
-    width, height, depth, bottom: 1.30, yaw: Math.PI
+  // Open storage CABINET above the WEST-wall washer and dryer. The second
+  // shelf shows the assorted cans, storage boxes and folded household items
+  // of IMG_0221. The shelving is intentionally open, not a solid cabinet block.
+  const laundryCabinet=kit.item({
+    id:'utility-laundry-upper',name:'Open laundry storage cabinet above Maytag pair',
+    roomId:'utility',x:-7.505,z:-13.355,width:1.620,depth:.300,height:.900,
+    bottom:1.425,yaw:Math.PI/2,collide:false,category:'cabinet',symbol:'shelf',
+    sourcePhoto:'IMG_0221(2).jpeg',
+    notes:'Two open storage levels above the west-wall Maytag pair. Cabinet depth and item shapes are photo-based estimates.'
   });
-  const blackFrame = kit.material('Big City Four black frame', 0x151515, {roughness: 0.67});
-  kit.box(poster, 'Thin black poster backing', width, height, depth, 0, height / 2, 0, blackFrame);
-  const print = kit.material('Big City Four printed face', 0xffffff, {roughness: 0.94});
-  print.map = assets.utilityPosterTexture ?? null;
-  print.needsUpdate = true;
-  const faceWidth = width - 0.002;
-  const faceHeight = faceWidth * utilityPosterArtwork.height / utilityPosterArtwork.width;
-  const face = kit.mesh(poster, 'North-facing Big City Four print',
-    new THREE.PlaneGeometry(faceWidth, faceHeight), print, 0, height / 2, depth / 2 + 0.0006);
-  face.castShadow = false;
+  B(laundryCabinet,'Laundry cabinet back board',1.620,.900,.017,0,.450,-.139,utilityShelfWhite);
+  for(const x of [-.792,.792])B(laundryCabinet,'Laundry cabinet upright',.033,.900,.300,x,.450,0,utilityShelfWhite);
+  for(const y of [.035,.445,.873])B(laundryCabinet,'Open laundry cabinet shelf board',1.620,.033,.300,0,y,0,utilityShelfWhite);
+  B(laundryCabinet,'Laundry cabinet front top trim',1.620,.064,.026,0,.870,.140,utilityShelfWhite);
+  B(laundryCabinet,'Laundry cabinet front bottom trim',1.620,.039,.026,0,.025,.140,utilityShelfWhite);
+  // Folded dark bags on the top shelf and a blue jar, plus mixed supplies
+  // below. Avoid tiny, unreadable pseudo-brand labels.
+  for(const [x,w,z] of [[-.520,.32,-.025],[-.490,.38,.026],[-.440,.26,.074]])
+    B(laundryCabinet,'Folded canvas household bag',w,.042,.110,x,.528,z,storedGreen);
+  C(laundryCabinet,'Tall blue storage can',.062,.062,.210,.100,.574,-.006,storedBlue);
+  for(const x of [.335,.440])C(laundryCabinet,'Light round storage tub',.053,.053,.094,x,.503,-.005,storedOchre);
+  for(const [x,w,h,mat] of [
+    [-.572,.102,.155,storedOchre],[-.424,.086,.188,storedGreen],
+    [-.253,.109,.169,storedBlue],[-.066,.130,.123,utilityShelfWhite],
+    [.157,.170,.133,storedOchre],[.440,.148,.165,storedGreen]
+  ]){
+    B(laundryCabinet,'Lower laundry shelf household supply',w,h,.150,x,.463+h/2,-.016,mat);
+  }
 
-  // The photographed exit occupies the former sewing-table bay. A shallow
-  // table fits beneath the north window with walking space at the machines.
-  const sewing=kit.item({id:'utility-sewing-table',name:'Sewing table and sewing machine',
-    roomId:'utility',x:site.house.exteriorOpenings.utilityWindow.x,z:-13.995,
-    width:1.06,depth:.48,height:1.18,category:'table',symbol:'table',
-    notes:'Estimated position beneath the utility window, west of the north entrance.'});
-  B(sewing,'sewing cabinet top',1.05,.04,.47,0,.755,0,wood);
-  for(const x of [-.46,.46])for(const z of [-.18,.18])B(sewing,'sewing table leg',.045,.725,.045,x,.3625,z,wood);
-  B(sewing,'sewing table apron',.98,.12,.025,0,.68,.19,wood);handle(sewing,.30,.68,.219,.14);
-  const machine=group(sewing,'ivory sewing machine',-.04,.78,.015);
-  B(machine,'sewing machine base',.46,.035,.205,0,.0175,0,ivory);
-  enamelBody(machine,'sewing motor column',.115,.265,.16,.15,.161,-.008,ivory);
-  enamelBody(machine,'sewing horizontal arm',.35,.095,.14,-.005,.281,-.01,ivory);
-  enamelBody(machine,'sewing needle head',.09,.20,.13,-.155,.213,-.01,ivory);
-  B(machine,'needle shaft',.006,.072,.006,-.155,.072,.017,chrome);
-  B(machine,'needle plate',.13,.004,.13,-.155,.039,.017,chrome);
-  const wheel=C(machine,'sewing hand wheel',.068,.068,.027,.227,.228,-.01,chrome,24);wheel.rotation.z=Math.PI/2;
-  C(machine,'thread spool',.023,.023,.042,.06,.351,-.005,ivory,16);
-  C(machine,'spool pin',.003,.003,.064,.06,.36,-.005,chrome,10);
-  knob(machine,.106,.215,.077,.023);
-  pipe(machine,'needle thread line',[[.06,.374,-.005],[-.155,.328,.045],[-.155,.09,.025]],.0014,ivory);
-  B(sewing,'sewing foot pedal',.14,.025,.19,0,.018,.16,dark);
-  pipe(sewing,'sewing pedal cable',[[.1,.045,.10],[.22,.04,-.10],[.25,.65,-.20]],.005,dark);
+  // Big City Four was already placed on the south partition. Preserve it
+  // as a separate picture rather than moving it over the west-wall machines.
+  const partition=plan.walls.find(wall=>wall.id==='utility-kitchen');
+  const northSurface=partition.a[1]-(partition.thickness??plan.wallThickness)/2;
+  const inch=.0254,width=24*inch,height=32*inch,depth=.018;
+  const poster=kit.item({
+    id:'utility-big-city-four',name:'Framed Big City Four poster',
+    roomId:'utility',category:'wall-art',symbol:'art',collide:false,
+    x:(-7.34-6.53)/2,z:northSurface-depth/2-.001,
+    width,height,depth,bottom:1.30,yaw:Math.PI
+  });
+  const blackFrame=kit.material('Big City Four black frame',0x151515,{roughness:.67});
+  kit.box(poster,'Thin black poster backing',width,height,depth,0,height/2,0,blackFrame);
+  const print=kit.material('Big City Four printed face',0xffffff,{roughness:.94});
+  print.map=assets.utilityPosterTexture??null;
+  print.needsUpdate=true;
+  const faceWidth=width-.002,faceHeight=faceWidth*utilityPosterArtwork.height/utilityPosterArtwork.width;
+  const face=kit.mesh(poster,'North-facing Big City Four print',new THREE.PlaneGeometry(faceWidth,faceHeight),
+    print,0,height/2,depth/2+.0006);
+  face.castShadow=false;
 
-  const heater=kit.item({id:'utility-water-heater',name:'Cylindrical water heater',roomId:'utility',x:-3.94,z:-13.88,width:.64,depth:.68,height:2.22,category:'utility',symbol:'water-heater'});
-  for(const angle of [0,Math.PI*2/3,Math.PI*4/3])C(heater,'water heater support foot',.032,.032,.05,Math.sin(angle)*.21,.025,Math.cos(angle)*.21,almond,12);
-  C(heater,'water heater cylindrical tank',.270,.270,1.48,0,.80,0,ivory,40);
-  C(heater,'water heater top cap',.272,.266,.07,0,1.565,0,almond,40);
-  C(heater,'water heater base ring',.277,.277,.055,0,.065,0,almond,40);
-  B(heater,'water heater control cover',.14,.12,.040,0,.29,.272,almond);
+  // Brown sewing machine in the NORTHEAST corner. This is no longer the
+  // provisional ivory machine below the utility window, which would have
+  // overlapped the corrected yard-door approach.
+  const sewing=kit.item({
+    id:'utility-sewing-table',name:'Brown sewing machine on northeast wooden cabinet',
+    roomId:'utility',x:-4.155,z:-13.870,width:1.040,depth:.530,height:1.22,
+    yaw:0,category:'table',symbol:'table',sourcePhoto:'IMG_0222(2).jpeg, IMG_0223(2).jpeg',
+    notes:'Sewing table at the NORTH-EAST side, facing south. Dark brown wood cabinet and brown metal machine follow the supplied video. Exact size is estimated.'
+  });
+  B(sewing,'Brown sewing tabletop',1.030,.043,.525,0,.755,0,utilityBrown);
+  for(const x of [-.475,.475])for(const z of [-.225,.225])
+    B(sewing,'Brown sewing table square leg',.040,.735,.040,x,.3675,z,utilityBrown);
+  B(sewing,'Brown sewing table back modesty panel',.970,.45,.018,0,.480,-.220,utilityBrown);
+  B(sewing,'Sewing cupboard right-hand side',.022,.685,.455,.466,.342,0,utilityBrown);
+  B(sewing,'Brown sewing cupboard lower door',.405,.560,.024,.258,.362,.237,utilityBrown);
+  B(sewing,'Sewing left-hand drawer front',.435,.108,.022,-.275,.674,.238,utilityBrown);
+  handle(sewing,-.275,.680,.256,.130);
+  handle(sewing,.288,.407,.258,.100);
+  const machine=group(sewing,'Photographed dark brown vintage sewing machine',-.115,.785,-.020);
+  B(machine,'Brown sewing machine base',.465,.035,.205,0,.018,0,utilitySewing);
+  enamelBody(machine,'Brown sewing machine motor column',.115,.265,.160,.153,.162,-.008,utilitySewing);
+  enamelBody(machine,'Brown sewing machine horizontal arm',.355,.095,.142,-.006,.282,-.010,utilitySewing);
+  enamelBody(machine,'Brown sewing machine needle head',.093,.200,.132,-.159,.215,-.009,utilitySewing);
+  B(machine,'Sewing needle shaft',.006,.072,.006,-.159,.074,.017,chrome);
+  B(machine,'Silver sewing needle plate',.128,.004,.133,-.159,.041,.017,chrome);
+  const wheel=C(machine,'Brown sewing machine hand wheel',.067,.067,.028,.230,.229,-.010,chrome,24);
+  wheel.rotation.z=Math.PI/2;
+  C(machine,'Small sewing thread spool',.022,.022,.043,.060,.353,-.005,ivory,16);
+  C(machine,'Thread spool pin',.003,.003,.063,.060,.363,-.005,chrome,10);
+  knob(machine,.107,.216,.079,.023);
+  pipe(machine,'Needle thread',[[.060,.372,-.005],[-.159,.327,.045],[-.159,.090,.025]],.0014,ivory);
+  B(sewing,'Sewing-machine foot pedal',.140,.025,.190,-.17,.018,.180,dark);
+  pipe(sewing,'Sewing pedal cord',[[-.18,.042,.17],[.03,.04,-.11],[.09,.68,-.20]],.005,dark);
+
+  // The narrow metal wall shelf sits directly above the sewing machine.
+  // Football placement, small dark boxes and the open brackets follow
+  // IMG_0225–0227, leaving the outside doorway unobstructed.
+  const sewShelf=kit.item({
+    id:'utility-sewing-football-shelf',name:'Open shelf with football above the sewing machine',
+    roomId:'utility',x:-4.140,z:-14.105,width:1.160,depth:.260,height:.400,
+    bottom:1.735,yaw:0,category:'shelf',symbol:'shelf',collide:false,
+    sourcePhoto:'IMG_0225(2).jpeg, IMG_0226(2).jpeg, IMG_0227(2).jpeg',
+    notes:'Northeast wall wire shelf above the sewing machine with the remembered brown football. Other stored contents are approximated from the blurry stills.'
+  });
+  for(const z of [-.102,.102])B(sewShelf,'Sewing wall shelf front/back rail',1.160,.016,.016,0,.076,z,utilityShelfWhite);
+  for(let k=-5;k<=5;k++)B(sewShelf,'Sewing shelf thin wire',.008,.014,.240,k*.102,.076,0,utilityShelfWhite);
+  for(const x of [-.47,.47]){
+    B(sewShelf,'Sewing shelf back mounting plate',.043,.220,.018,x,-.040,-.125,utilityShelfWhite);
+    B(sewShelf,'Sewing shelf angled brace',.020,.220,.019,x,-.030,-.017,utilityShelfWhite).rotation.x=-.66;
+  }
+  // A scale-adjusted sphere is a sufficiently smooth leather prolate ball.
+  const ball=M(sewShelf,'American football above the brown sewing machine',
+    new THREE.SphereGeometry(1,28,16),footballLeather,-.225,.175,-.005);
+  ball.scale.set(.170,.086,.086);
+  for(const side of [-1,1]){
+    const band=M(sewShelf,'White football end stripe',new THREE.TorusGeometry(.065,.006,6,26),
+      footballStripes,-.225+side*.119,.175,-.005);
+    band.rotation.y=Math.PI/2;
+  }
+  B(sewShelf,'Football central white lace',.104,.004,.009,-.225,.259,-.005,footballStripes);
+  for(let i=-2;i<=2;i++)
+    B(sewShelf,'Football short cross lace',.006,.004,.036,-.225+i*.018,.260,-.005,footballStripes);
+  B(sewShelf,'Soft grey sewing supply box',.170,.115,.190,.145,.144,-.006,storedBlue);
+  B(sewShelf,'Honey-colored shelf carton',.138,.093,.153,.335,.135,-.016,storedOchre);
+
+  // Cylindrical heater in the SOUTHEAST corner, rather than the earlier
+  // northern position. Preserve its exposed copper fittings and floor access.
+  const heater=kit.item({
+    id:'utility-water-heater',name:'Southeast corner cylindrical water heater',
+    roomId:'utility',x:-3.940,z:-12.967,width:.640,depth:.680,height:2.22,
+    category:'utility',symbol:'water-heater',sourcePhoto:'IMG_0224(2).jpeg',
+    notes:'Cylindrical utility water heater in the SOUTHEAST corner with metal flue, copper lines and lower access panel. Size and label are approximate.'
+  });
+  for(const angle of [0,Math.PI*2/3,Math.PI*4/3])
+    C(heater,'Water heater support foot',.032,.032,.050,Math.sin(angle)*.21,.025,Math.cos(angle)*.21,almond,12);
+  C(heater,'Water heater cylindrical tank',.270,.270,1.48,0,.80,0,ivory,40);
+  C(heater,'Water heater top cap',.272,.266,.070,0,1.565,0,almond,40);
+  C(heater,'Water heater base ring',.277,.277,.055,0,.065,0,almond,40);
+  B(heater,'Water heater access cover',.14,.12,.040,0,.29,.272,almond);
   knob(heater,0,.29,.302,.025);
-  B(heater,'small water heater label',.118,.19,.004,0,1.11,.271,laminate);
-  for(const y of [1.06,1.09,1.12,1.15])B(heater,'water heater label rule',.085,.003,.003,0,y,.275,dark);
-  C(heater,'water heater flue collar',.087,.12,.08,0,1.64,0,chrome,24);
-  C(heater,'water heater vertical vent',.067,.067,.45,0,1.89,0,chrome,24);
-  pipe(heater,'water heater vent elbow',[[0,2.09,0],[0,2.14,-.08],[0,2.14,-.20]],.067,chrome);
-  for(const x of [-.16,.16])pipe(heater,'short utility service pipe',[[x,1.59,0],[x,1.77,0],[x,1.81,-.22]],.012,copper);
-  C(heater,'water heater drain cock',.015,.015,.065,0,.17,.293,copper,12).rotation.x=Math.PI/2;
+  B(heater,'Water heater information panel',.118,.19,.004,0,1.11,.271,laminate);
+  for(const y of [1.06,1.09,1.12,1.15])
+    B(heater,'Water heater printed label rule',.085,.003,.003,0,y,.275,dark);
+  C(heater,'Water heater flue collar',.087,.12,.08,0,1.64,0,chrome,24);
+  C(heater,'Water heater vertical vent',.067,.067,.45,0,1.89,0,chrome,24);
+  pipe(heater,'Water heater vent elbow',[[0,2.09,0],[0,2.14,-.08],[0,2.14,-.20]],.067,chrome);
+  for(const x of [-.16,.16])
+    pipe(heater,'Water heater copper service pipe',[[x,1.59,0],[x,1.77,0],[x,1.81,-.22]],.012,copper);
+  C(heater,'Water heater drain valve',.015,.015,.065,0,.17,.293,copper,12).rotation.x=Math.PI/2;
   kit.group.updateMatrixWorld(true);
   const jarBounds=new THREE.Box3().setFromObject(jar),jarCenter=jar.getWorldPosition(new THREE.Vector3());
   const jarDimensions=new THREE.Vector3();jarBounds.getSize(jarDimensions);
