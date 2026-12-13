@@ -161,9 +161,8 @@ export function buildTablesStorage(THREE,site,plan,assets={}){
   for(const sx of [-1,1])kit.box(stool,'stool side stretcher',.022,.022,.23,sx*.115,.125,0,oak);
 
   // The low photographed play table and rocking chair are built in childhood-bedroom.js.
-  cabinet({id:'child-drawers',name:'Child’s drawer chest',roomId:'child',x:5.98,z:-4.45,width:1.40,depth:.46,height:.82,notes:'Drawer chest stays beneath the paired closets; shifted 0.72 m west to keep drawers approachable beside the east-wall bed.'},{drawers:3,mat:oak,drawerOnly:true});
-  const redShelf=kit.material('Child shelf red lacquer',0x95322a,{roughness:.34});
-  bookshelf({id:'child-shelf',name:'Child’s low shelf',roomId:'child',x:2.65,z:-2.92,width:1.35,depth:.30,height:1.08,yaw:Math.PI/2,eras:[1987],notes:'The later-childhood west shelf remains in 1987. The photographed changing dresser occupies this west-wall area in 1981.'},{mat:redShelf,levels:3});
+  cabinet({id:'child-drawers',eras:[1981],name:'Child’s drawer chest',roomId:'child',x:5.98,z:-4.45,width:1.40,depth:.46,height:.82,notes:'Drawer chest stays beneath the paired closets; shifted 0.72 m west to keep drawers approachable beside the east-wall bed.'},{drawers:3,mat:oak,drawerOnly:true});
+  const redShelf=kit.material('Child shelf red lacquer',0xb8222b,{roughness:.34});
   familyShelf(THREE,kit,assets,redShelf);
 
   // Two touching desk segments form the L without reserving the empty inside

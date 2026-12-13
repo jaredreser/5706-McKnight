@@ -2,6 +2,28 @@
 
 A browser walkthrough reconstructing the Reser family home at 5706 McKnight in **1981 and 1987**.
 
+## Jared’s bedroom in 1987
+
+[Stand by the play table](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=child-room&year=1987). Select **Rooms** and choose **Child’s room** or **Child closet** for eleven viewpoints. Moving forward or backward returns the camera to standing height.
+
+![Looking east across the bedroom toward the bulletin board](dist/previews/child-room.webp)
+
+The walls are white in both years. The curtains, bookcases and barn keep their own reds. The video supplies the pinned schoolwork, the painting over the walnut desk and Dad’s SMU football cutout. The side window position, furniture dimensions and details obscured in the footage are estimates.
+
+| [Above the bed](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=bulletin&year=1987) | [North wall](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=child-desk&year=1987) |
+| --- | --- |
+| ![Paper bunny, snowman, clock and calendar](dist/previews/bulletin.webp) | ![Walnut desk, framed painting and airplane needlepoint](dist/previews/child-desk.webp) |
+| [Pinocchio and the Kachina](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=dolls&year=1987) | [The red shelves](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=red-shelves&year=1987) |
+| ![Two dolls beside the lamp](dist/previews/dolls.webp) | ![Open west shelves with the family portraits](dist/previews/red-shelves.webp) |
+| [Wooden Brontosaurus](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=dinosaur&year=1987) | [Grandpa’s barn](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=barn&year=1987) |
+| ![Interlocking wood ribs and vertebrae](dist/previews/dinosaur.webp) | ![Red barn, moccasins and purple birds](dist/previews/barn.webp) |
+| [Alphie and the rabbit](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=alphie&year=1987) | [The toy airplane](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=toy-plane&year=1987) |
+| ![Alphie and a soft bunny](dist/previews/alphie.webp) | ![Airplane on the lowest shelf](dist/previews/toy-plane.webp) |
+| [Closet games and toy soldiers](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=closet-games&year=1987) | [Dad at SMU](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=smu&year=1987) |
+| ![Three games with the soldiers above](dist/previews/closet-games.webp) | ![The photographed football cutout](dist/previews/smu.webp) |
+
+[Bedroom reconstruction notes](docs/CHILD_BEDROOM.md) describe the reference frames and estimated dimensions. Run `node scripts/verify_childhood_displays.mjs` to check the supports, white paint, photo surfaces and year changes.
+
 ## Mother’s office
 
 [Stand at the corner desk](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=office-desk&year=1987) or select **Rooms** and choose **Office** for close-ups. From the chair, the telephone and files are on the left. The horizontal computer case sits diagonally in the corner. The monitor and printer are on the right.
@@ -363,7 +385,7 @@ The year buttons beneath the address switch between **1982 · Baby** and **1986 
 
 | Detail | 1982 | 1986 |
 |---|---|---|
-| Childhood bedroom | Cream-and-wood crib, changing dresser and mobile, pale lamp cabinet and wicker bassinet | Yellow bed, quilt, bolster, headboard keepsakes and west shelf |
+| Childhood bedroom | Cream-and-wood crib, changing dresser and mobile, pale lamp cabinet and wicker bassinet | Yellow bed, bulletin board, desk and dolls, red shelving, board games and football cutout |
 | Baby walker | At the television-room northeast edge | Removed |
 | Outdoor baby carriage and white spring horse | Present | Removed |
 | Mom’s green bicycle with yellow child carrier | On the garage apron | Removed |
@@ -413,9 +435,9 @@ Space or the touch action button switches the TV and computer on and off when ne
 
 ### Childhood bedroom, closet and bath photographs
 
-The v9 interior pass follows Jared's orientation correction: he faces north while sitting on the bed, placing the headboard and its shelves at the south end. The bed has a golden yellow mattress cover, dark navy lower fabric, an ivory pillow and a dark cylindrical bolster tied with yellow ribbons. A folded rust, gold and dark blue-gray geometric quilt leaves the yellow cover visible. The bedroom has pale blue walls, warm brown carpet, white window louvers, red curtains gathered with dark ties, a wooden play table with its top 0.36 m above the floor, and a dark wooden rocking chair with red upholstery. Room boundaries and doors remain unchanged. In v24 the louvers, curtains and interior wall finish follow the narrower east/front window configuration.
+The v9 interior pass follows Jared's orientation correction: he faces north while sitting on the bed, placing the headboard and its shelves at the south end. The bed has a golden yellow mattress cover, dark navy lower fabric, an ivory pillow and a dark cylindrical bolster tied with yellow ribbons. A folded rust, gold and dark blue-gray geometric quilt leaves the yellow cover visible. The bedroom has white walls, warm brown carpet, white window louvers, red curtains gathered with dark ties, a wooden play table with its top 0.36 m above the floor, and a dark wooden rocking chair with red upholstery. Room boundaries and doors remain unchanged. In v24 the louvers, curtains and interior wall finish follow the narrower east/front window configuration.
 
-The headboard shelves hold the yellow drummer lamp, boats, a small handled case, globe toy, radio, books, gray cat and pale owl. The blue soldier lamp stands on the existing western shelf. Stuffed animals reproduce the photographed colors and silhouettes, including the yarn-haired rag doll, striped tiger, yellow cloth animal and small brown plush toy. The two lamps have modeled figures and pleated yellow shades. Dimensions, the quilt's resting position and some small-object placements remain estimates from the photographs.
+The headboard shelves hold the yellow drummer lamp, boats, a small handled case, globe toy, radio, books, gray cat and pale owl. The blue soldier lamp stands on the north desk beside the Kachina. Stuffed animals reproduce the photographed colors and silhouettes, including the yarn-haired rag doll, striped tiger, yellow cloth animal and small brown plush toy. The two lamps have modeled figures and pleated yellow shades. Dimensions, the quilt's resting position and some small-object placements remain estimates from the photographs.
 
 The closet now contains only the white and blue-gray ringer shirt with **RESER mirrored across the whole word and its letters**, the red striped polo from the bicycle photograph, and a white taekwondo jacket and trousers. The uniform has a plain white belt and basic black-and-white yin-yang and red-and-blue taegeuk patches. The garments and patch textures are authored for this reconstruction.
 
@@ -576,7 +598,7 @@ node scripts/verify_neighborhood.mjs
 | `dist/js/childhood-bedroom.js` | Photo-based child's bed, bolster, quilt, headboard, low table, rocker, wall finishes, curtains and frame |
 | `dist/js/childhood-keepsakes.js` | Two soldier lamps, shelf keepsakes, boats, radio, globe toy and stuffed animals |
 | `dist/js/childhood-wardrobe.js` | Mirrored RESER shirt, red striped bicycle polo and patched taekwondo uniform |
-| `dist/js/bedroom-photo-assets.js` | Loading and attribution for the isolated airplane needlepoint texture |
+| `dist/js/bedroom-photo-assets.js` | Loading and attribution for the bedroom photo textures |
 | `dist/js/front-room-curtains.js` | Photo-based drapes and sheers in the large street-facing living/dining room |
 | `dist/js/walk-view.js` | Eye height and responsive walking-only lens settings |
 | `dist/js/tv-room-furniture.js` | Photographed blue sofa, striped wooden chairs, small table, fish pillow and room details |

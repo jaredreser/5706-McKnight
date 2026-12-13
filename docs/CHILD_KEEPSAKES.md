@@ -47,7 +47,7 @@ All heights below are relative to the child's room floor, which is at world Y = 
 | --- | --- |
 | South headboard upper shelf | Y = 1.13 m. Yellow lamp at X = 7.54 m; boats, case and gray figure distributed toward smaller X |
 | South headboard lower shelf | Y = 0.73 m. Globe toy, books, owl and radio occupy the space below the upper shelf |
-| Existing west low shelf, 1987 only | Y = 1.08 m. Blue soldier lamp at X = 2.65 m, Z = -2.92 m. Its placement is inferred because the close photograph does not establish its room coordinate |
+| North writing desk, 1987 only | Y = 0.82 m. Blue soldier lamp at X = 6.838 m, Z = −4.525 m, facing south beside the Kachina as shown in IMG_0162 |
 | Pale cabinet beside changing dresser, 1981 only | Y = 0.82 m. Blue soldier lamp near X = 2.68 m, Z = -3.91 m, facing east. This cabinet and its relationship to the changing dresser follow IMG_0043; exact dimensions remain estimated |
 | Northern drawer chest, 1981 only | Y = 0.82 m. Yellow drummer lamp near X = 5.98 m, Z = -4.45 m, facing south into the room. Version 33 turns only this lamp 180 degrees at Jared's request; its existing supported position remains inferred |
 | Yellow mattress | Y = 0.60 m. Tiger and rag doll sit along the east bed edge, facing west into the room |
@@ -77,9 +77,9 @@ The toy bounds are separated from one another. The tiger stops before the pillow
 
 Only `child-yellow-drummer-lamp-1982`, the stable ID for the yellow drummer on the **1981** northern drawer chest, changes orientation. Its explicit `facing: 'south'` uses the existing facing logic to change yaw from **π to 0**, turning the face toward **+Z**, into the room. Its origin remains **X = 5.98 m, Z = -4.45 m**, its support remains `child-drawers` at **0.82 m above the floor**, and its uniform scale remains **0.82**. The lamp's position, dimensions, support height and model construction are unchanged.
 
-The blue 1981 soldier continues to face east from its pale cabinet. Both 1987 lamps continue to face north from their existing shelves. Their geometry and metadata were compared with a pre-change snapshot and remain identical.
+The blue 1981 soldier continues to face east from its pale cabinet. In 1987 the drummer faces north from the headboard and the blue soldier faces south from the north desk.
 
-`node scripts/verify_soldier_lamps.mjs` checks all four lamps using the actual batched red-nose vertices, so the direction assertion is tied to the visible face rather than only to a metadata label. It also checks the supported origins, scale, dimensions relevant to placement, lack of separate lamp collisions and era visibility. The verification run with the optional `--baseline` snapshot confirmed the target's exact half-turn and unchanged support/size, and unchanged geometry hashes and metadata for the other three lamps.
+`node scripts/verify_soldier_lamps.mjs` checks all four lamps using the actual batched red-nose vertices, so the direction assertion is tied to the visible face rather than only to a metadata label. It also checks the supported origins, scale, dimensions relevant to placement, lack of separate lamp collisions and era visibility. An earlier verification run with the optional `--baseline` snapshot confirmed the target's exact half-turn and unchanged support/size, and unchanged geometry hashes and metadata for the other three lamps.
 
 ## Integration
 

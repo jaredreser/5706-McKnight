@@ -108,7 +108,19 @@ globalThis.matchMedia=()=>({matches:!touchMode});
 globalThis.innerWidth=1280;globalThis.innerHeight=800;globalThis.devicePixelRatio=1;
 const explicitAerial=process.argv.includes('--aerial');
 const entryLink=process.argv.includes('--entry');
-const photoTargets={'office-bowl':[6.317,-8.535],
+const photoTargets={
+  'child-room':[7.4,-3.31],
+  'bulletin':[7.735,-2.8],
+  'child-desk':[6.26,-4.54],
+  'dolls':[6.403,-4.5],
+  'red-shelves':[2.6,-3.057],
+  'barn':[2.65,-3.035],
+  'alphie':[2.65,-3.37],
+  'closet-games':[4.815,-5.166],
+  'smu':[4.965,-5.24],
+  'dinosaur':[2.63,-2.532],
+  'toy-plane':[2.65,-3.466],
+  'office-bowl':[6.317,-8.535],
   'office-desk':[4.56,-6.288],
   'office-computer':[4.04,-6.715],
   'office-phone':[5.328,-6.023],
@@ -276,6 +288,23 @@ try{
     }
     const [cx,cz]=photoTargets[photoView];
     near(yaw,Math.atan2(x-cx,z-cz));
+    if(photoView==='child-room'){
+      const surface=model.renderer.domElement;
+      model.chooseView('rooms');tick(2);model.camera.updateMatrixWorld(true);
+      const point=model.camera.position.clone().set(4.46,.465,-2.60).project(model.camera);
+      const event={clientX:(1+point.x)*innerWidth/2,clientY:(1-point.y)*innerHeight/2,pointerId:2};
+      surface.fire('pointerdown',event);surface.fire('pointerup',event);
+      const buttons=document.querySelector('#child-details');
+      assert.equal(buttons.hidden,false);
+      model.setYear(1981);tick(1);assert.equal(buttons.hidden,true);
+      model.setYear(1987);tick(1);assert.equal(buttons.hidden,false);
+      for(const [id,lens,height] of [["child-room",60,1.5],["bulletin",37,1.61],["child-desk",56,1.407],["dolls",32,1.114],["red-shelves",68,1.2],["barn",48,1.685],["alphie",32,0.6],["closet-games",29,0.416],["smu",23,0.349],["dinosaur",28,1.704],["toy-plane",28,0.275]]){
+        model.chooseView('rooms');document.querySelector('#see-'+id).fire('click');tick(2);
+        assert.equal(model.view,'walk',id+' enters walk mode');
+        near(model.camera.fov,lens);
+        near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),height);
+      }
+    }
     if(photoView==='office'){
       const roomCanvas=model.renderer.domElement;
       model.chooseView('rooms');tick(2);
@@ -570,7 +599,7 @@ try{
   const bedroom=model.furnishings.group.children.find(group=>group.userData.bedHeadDirection==='south');
   assert(bedroom,'The photographed bedroom is present in the live scene');
   const bedroomMeshes=[];bedroom.traverse(object=>{if(object.isMesh)bedroomMeshes.push(object);});
-  const wallFinish=bedroomMeshes.filter(mesh=>mesh.material.name==='child pale blue photo wall finish');
+  const wallFinish=bedroomMeshes.filter(mesh=>mesh.material.name==='child white bedroom wall finish');
   const bedroomProps=bedroomMeshes.filter(mesh=>!wallFinish.includes(mesh)&&(!mesh.userData.eras||mesh.userData.eras.includes(model.year)));
   assert(wallFinish.length&&bedroomProps.length,'The bedroom contains wall finishes and independent prop geometry');
   const bedroomViewStates=['walk','rooms','cutaway','walk'].map(view=>{

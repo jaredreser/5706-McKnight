@@ -24,7 +24,7 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
   const shutterShade=kit.material('child shutter recess shadow',0x888d8b,{roughness:.93});
   const redSeat=kit.material('child rocker red upholstery',0x9e3b32,{roughness:1});
   const redFrame=kit.material('child red airplane needlepoint frame',0xa93d2f,{roughness:.45});
-  const wallPaint=kit.material('child pale blue photo wall finish',0xbfcfd3,{roughness:.96,side:THREE.FrontSide});
+  const wallPaint=kit.material('child white bedroom wall finish',0xfafafa,{roughness:.96,side:THREE.FrontSide});
   const carpet=kit.material('child warm brown low pile carpet',0x8b795f,{roughness:1});
   const quilt=kit.material('child rust gold dark patchwork quilt',0xffffff,{roughness:1,side:THREE.DoubleSide});
   const quiltEdge=kit.material('child quilt dark binding',0x413936,{roughness:1});
@@ -33,7 +33,7 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
     headboard:{x:7.10,z:-1.995,width:1.27,depth:.27,upperY:1.13,lowerY:.73,usableX:[6.52,7.68],usableZ:[-2.10,-1.885]},
     bed:{x:7.10,z:-3.18,width:1.02,depth:1.98,topY:.60,headDirection:'south',
       quilt:{z:-3.94,depth:.34,topY:.66},toyArea:{minX:6.61,maxX:7.59,minZ:-4.10,maxZ:-2.85}},
-    westShelf:{x:2.65,z:-2.92,width:.30,depth:1.35,topY:1.08},
+    westShelf:{x:2.63,z:-2.984,width:.36,depth:1.69,topY:1.44},
     table:{x:5.05,z:-3.22,width:1.08,depth:.80,topY:.36},
   };
 
@@ -107,7 +107,7 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
   }
 
   // Liners sit just inside the existing faces, and preserve the true apertures.
-  const walls=kit.item({id:'child-photo-wall-finish',name:'Pale blue bedroom wall finish',roomId:'child',x:(L+R)/2,z:(N+S)/2,width:R-L-.008,depth:S-N-.008,height:wallHeight,collide:false,category:'wall-finish',symbol:'wall',
+  const walls=kit.item({id:'child-photo-wall-finish',name:'White bedroom wall finish',roomId:'child',x:(L+R)/2,z:(N+S)/2,width:R-L-.008,depth:S-N-.008,height:wallHeight,collide:false,category:'wall-finish',symbol:'wall',
     notes:'Thin inside finish planes only. North door/closet intervals and the original south window remain open.'});
   function wallPlane(name,axis,fixed,a,b,bottom,top,normal){
     if(b-a<.002||top-bottom<.002)return;
@@ -119,26 +119,26 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
   let cursor=L+.064;
   for(const opening of northWall.openings){
     const center=northWall.a[0]+opening.center,lo=center-opening.width/2,hi=center+opening.width/2;
-    wallPlane('north blue finish pier','x',N+plan.wallThickness/2+.003,cursor,lo,.08,wallHeight,1);
-    wallPlane('north blue finish over doorway','x',N+plan.wallThickness/2+.003,lo,hi,opening.height,wallHeight,1);cursor=hi;
+    wallPlane('north white finish pier','x',N+plan.wallThickness/2+.003,cursor,lo,.08,wallHeight,1);
+    wallPlane('north white finish over doorway','x',N+plan.wallThickness/2+.003,lo,hi,opening.height,wallHeight,1);cursor=hi;
   }
-  wallPlane('north blue finish end pier','x',N+plan.wallThickness/2+.003,cursor,R-.004,.08,wallHeight,1);
+  wallPlane('north white finish end pier','x',N+plan.wallThickness/2+.003,cursor,R-.004,.08,wallHeight,1);
   const sideWindow=site.house.exteriorOpenings.eastWindows.find(w=>w.room==='child');
   const sideStart=sideWindow.z-sideWindow.width/2,sideEnd=sideWindow.z+sideWindow.width/2;
-  wallPlane('east blue north pier','z',R-.003,N+.064,sideStart,.08,wallHeight,-1);
-  wallPlane('east blue south pier','z',R-.003,sideEnd,S-.004,.08,wallHeight,-1);
-  wallPlane('east blue below side window','z',R-.003,sideStart,sideEnd,.08,sideWindow.sillAboveFloor,-1);
-  wallPlane('east blue above side window','z',R-.003,sideStart,sideEnd,sideWindow.sillAboveFloor+sideWindow.height,wallHeight,-1);
-  wallPlane('west blue inside finish','z',L+plan.wallThickness/2+.003,N+.064,S-.004,.08,wallHeight,1);
+  wallPlane('east white north pier','z',R-.003,N+.064,sideStart,.08,wallHeight,-1);
+  wallPlane('east white south pier','z',R-.003,sideEnd,S-.004,.08,wallHeight,-1);
+  wallPlane('east white below side window','z',R-.003,sideStart,sideEnd,.08,sideWindow.sillAboveFloor,-1);
+  wallPlane('east white above side window','z',R-.003,sideStart,sideEnd,sideWindow.sillAboveFloor+sideWindow.height,wallHeight,-1);
+  wallPlane('west white inside finish','z',L+plan.wallThickness/2+.003,N+.064,S-.004,.08,wallHeight,1);
   const h=site.house,left=h.main.x0+h.wallInset,right=h.main.x1-h.wallInset,w=right-left;
   const eastWindow=h.exteriorOpenings.frontWindows?.east;
   const window={x:left+w*(eastWindow?.centerFraction??.80),width:eastWindow?.width??w*(eastWindow?.widthFraction??.225),
     bottom:(h.wallY+(eastWindow?.sillAboveBase??.53))-plan.floorY,height:eastWindow?.height??1.48};
   const wx0=window.x-window.width/2,wx1=window.x+window.width/2;
-  wallPlane('south blue finish west pier','x',S-.003,L+.064,wx0,.08,wallHeight,-1);
-  wallPlane('south blue finish east pier','x',S-.003,wx1,R-.004,.08,wallHeight,-1);
-  wallPlane('south blue finish below window','x',S-.003,wx0,wx1,.08,window.bottom,-1);
-  wallPlane('south blue finish above window','x',S-.003,wx0,wx1,window.bottom+window.height,wallHeight,-1);
+  wallPlane('south white finish west pier','x',S-.003,L+.064,wx0,.08,wallHeight,-1);
+  wallPlane('south white finish east pier','x',S-.003,wx1,R-.004,.08,wallHeight,-1);
+  wallPlane('south white finish below window','x',S-.003,wx0,wx1,.08,window.bottom,-1);
+  wallPlane('south white finish above window','x',S-.003,wx0,wx1,window.bottom+window.height,wallHeight,-1);
 
   const floor=kit.item({id:'child-photo-carpet',name:'Warm brown bedroom carpet',roomId:'child',x:(L+R)/2,z:(N+S)/2,width:R-L-.13,depth:S-N-.07,height:.004,bottom:.002,collide:false,category:'floor',symbol:'floor'});
   kit.box(floor,'close pile carpet surface',R-L-.13,.004,S-N-.07,0,.002,0,carpet);
@@ -171,12 +171,13 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
   qg.computeVertexNormals();const qt=kit.mesh(folded,'visible stitched patchwork quilt face',qg,quilt,0,.048,0);qt.rotation.x=-Math.PI/2;
   for(const x of [-.484,.484])tube(folded,'folded quilt bound edge',[[x,.045,-.15],[x,.052,0],[x,.045,.15]],.005,quiltEdge,14);
 
+  const redShelf=kit.material('Child shelf red lacquer',0xb8222b,{roughness:.34});
   const shelf=anchors.headboard,headboard=kit.item({id:'child-headboard-shelves',name:'South headboard bookshelf',roomId:'child',x:shelf.x,z:shelf.z,width:shelf.width,depth:shelf.depth,height:shelf.upperY,symbol:'shelf',eras:[1987],
     notes:'Two open shelves behind the north-facing child, with original lamps and keepsakes on their separate support levels.'});
-  for(const x of [-shelf.width/2+.018,shelf.width/2-.018])kit.box(headboard,'headboard shelf side',.036,shelf.upperY,shelf.depth,x,shelf.upperY/2,0,oak);
-  for(const top of [.16,shelf.lowerY,shelf.upperY])kit.box(headboard,'headboard level board',shelf.width,.034,shelf.depth,0,top-.017,0,oak);
-  for(const y of [.30,.89])kit.box(headboard,'headboard narrow rear brace',shelf.width-.05,.055,.021,0,y,.121,woodEdge);
-  kit.box(headboard,'headboard lower center divider',.028,.54,.23,0,.43,.005,oak);
+  for(const x of [-shelf.width/2+.018,shelf.width/2-.018])kit.box(headboard,'headboard shelf side',.036,shelf.upperY,shelf.depth,x,shelf.upperY/2,0,redShelf);
+  for(const top of [.16,shelf.lowerY,shelf.upperY])kit.box(headboard,'headboard level board',shelf.width,.034,shelf.depth,0,top-.017,0,redShelf);
+  for(const y of [.30,.89])kit.box(headboard,'headboard narrow rear brace',shelf.width-.05,.055,.021,0,y,.121,redShelf);
+  kit.box(headboard,'headboard lower center divider',.028,.54,.23,0,.43,.005,redShelf);
 
   const table=anchors.table,tableThickness=.035,binBaseY=0,stackTopY=table.topY-tableThickness;
   const binWidth=.24,binDepth=.22,binHeight=(stackTopY-binBaseY)/3;
@@ -315,8 +316,8 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
   // Supplied original-photo texture is framed, never redrawn in this module.
   const aspect=Number.isFinite(assets.airplaneAspect)&&assets.airplaneAspect>0?assets.airplaneAspect:.235;
   const imageH=Math.min(1.56,.43/aspect),imageW=imageH*aspect,frameW=imageW+.05,frameH=imageH+.05;
-  const art=kit.item({id:'child-airplane-needlepoint',name:'Framed airplane needlepoint',roomId:'child',x:2.68,z:S-.030,width:frameW,depth:.037,height:frameH,bottom:1.28-frameH/2,collide:false,category:'wall-art',symbol:'picture',
-    notes:'Photo texture supplied by the root artwork extraction. Tall red frame follows IMG_9963(1).jpeg; exact hidden portions are not invented by this model.'});
+  const art=kit.item({id:'child-airplane-needlepoint',name:'Framed airplane needlepoint',roomId:'child',x:7.43,z:-4.758,yaw:Math.PI,width:frameW,depth:.037,height:frameH,bottom:1.28-frameH/2,collide:false,category:'wall-art',symbol:'picture',
+    notes:'Photo texture supplied by the root artwork extraction. Placement follows IMG_0161. Tall red frame follows IMG_9963(1).jpeg; exact hidden portions are not invented by this model.'});
   const picture=kit.material('child airplane photo artwork surface',0xffffff,{roughness:.9});
   picture.map=assets.airplaneTexture||null;picture.needsUpdate=true;
   kit.box(art,'airplane frame dark backing',frameW-.009,frameH-.009,.012,0,frameH/2,.009,woodEdge);
@@ -353,7 +354,7 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
     'The low wooden table remains .36 m high at its established footprint and location. Four corner stacks replace its former wooden supports: each contains a red bottom, yellow middle and blue top open-front bin, with empty recessed interiors and molded stacking ribs, following IMG_0036 and Jared’s correction. Bin dimensions are scaled to the existing low table; its racing set, comic surface and conservative collider are unchanged.',
     'The rocker retains its open rolled scroll ends. The fan-shaped object near the white window louvers is omitted at Jared’s request.',
     'The painting follows the specific composition in IMG_0055. Its .81 m width, photographed aspect and lower, slightly western position follow its relationship to the fixed shelf. Small hidden portions are reconstructed, and its earlier shared-era assignment is retained.',
-    'Pale blue inner finish panels preserve every existing entry, closet and window opening. They hide in cutaway views.',
-    'The yellow bed, its pillow/bolster, folded quilt and headboard shelves belong to the 1987 view. Walls, curtains, rocking chair, table, wall art and carpet remain available in both eras.',
+    'White finish panels follow the entry, closet and window openings. They hide in cutaway views.',
+    'The yellow bed, its pillow/bolster, folded quilt and headboard shelves belong to the 1987 view. The white walls, south window curtains, rocking chair, table, airplane panel, village painting and carpet remain in both eras.',
   ]};
 }

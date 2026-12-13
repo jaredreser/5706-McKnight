@@ -27,9 +27,11 @@ The two years describe the family home. The controls and year-change announcemen
 | `child-small-brown-plush` | Visible | Visible | The small toy remains on the carpet outside both sleeping footprints. Its exact acquisition date is unknown. |
 | `child-yellow-drummer-lamp-1982` | Visible | Hidden | The photographed yellow drummer uses an inferred supported position on the existing north drawer chest. It faces south into the room after Jared corrected its backwards orientation. Its earlier west-shelf placement is superseded by the changing-table photograph. |
 | `child-yellow-drummer-lamp` | Hidden | Visible | Original photographed yellow drummer lamp position on the headboard upper shelf. |
-| `child-blue-soldier-lamp` | Hidden | Visible | Retains its established west-shelf position in 1987. |
+| `child-blue-soldier-lamp` | Hidden | Visible | Faces south from the north desk beside the Kachina in IMG_0162. |
 | `child-blue-soldier-lamp-1982` | Visible | Hidden | The same photographed blue soldier lamp stands on the pale cabinet beside the changing dresser, following `IMG_0043.jpeg`. |
-| `child-shelf` | Hidden | Visible | The west shelf gives way to the photographed changing arrangement in the baby era. Its later position and contents are retained. |
+| `child-shelf` | Hidden | Visible | The west shelf with the toy barn and dinosaur gives way to the changing arrangement in the baby era. |
+| `child-drawers` | Visible | Hidden | The nursery chest supports the yellow drummer lamp. |
+| `child-north-desk`, `child-bulletin`, `child-games`, `child-smu` | Hidden | Visible | The schoolwork, desk and closet display follow the later home video. |
 | `child-changing-dresser-1982`, `child-changing-top-cloth-1982`, `child-changing-pad-1982`, `child-baby-powder-1982` | Visible | Hidden | The dark dresser, pale covering and pad, and white powder tub with pink lid follow `IMG_0043.jpeg`. Sizes and cropped lower construction are estimated. |
 | `child-nursery-lamp-stand-1982`, `child-rainbow-mobile-1982` | Visible | Hidden | The adjacent pale cabinet and hanging colored rainbows/figures follow the same baby photograph. The mobile motifs are enlarged for visibility; hidden construction remains inferred. |
 | `baby-woven-bassinet-1982` | Visible | Hidden | White wicker carrier, open hood, patterned liner and pale cloth follow `IMG_0042.jpeg`. Placement near the crib beneath the front window is inferred; the photograph does not identify its room. |

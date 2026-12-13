@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import * as T from '../dist/vendor/three.module.min.js';
+import {site} from '../dist/js/site.js';
+import {floorPlan} from '../dist/js/floorplan.js';
+import {buildFurnishings} from '../dist/js/furnishings.js';
+import {bedroomVideoArt} from '../dist/js/bedroom-photo-assets.js';
+
+const assets={};
+for(const art of bedroomVideoArt){
+  const file=await readFile(art.url);
+  assert.equal(file.toString('ascii',8,12),'WEBP');
+  assert(file.length>1000);
+  assets[art.textureKey]=new T.Texture();
+}
+const model=buildFurnishings(T,site,floorPlan,assets);
+const get=key=>model.items.find(it=>it.id==='child-'+key);
+const bounds=key=>get(key).geometryBounds;
+const near=(a,b,e=.003)=>assert(Math.abs(a-b)<e,a+' must be close to '+b);
+const y=key=>bounds(key).min[1]-floorPlan.floorY;
+const groups={
+  'north-desk':['duck','shells','pinocchio','kachina','blue-soldier-lamp'],
+  shelf:['brontosaurus','barn','moccasins','crystal-birds','family-portraits','alphie','bunny','toy-airplane'],
+  games:['soldiers','smu'],
+};
+for(const [k,values] of Object.entries(groups)){
+  const support=bounds(k);
+  for(const id of values){
+    const v=bounds(id);
+    assert.equal(get(id).supportId,get(k).id);
+    for(const i of [0,2]){
+      assert(v.min[i]>=support.min[i]-.01&&v.max[i]<=support.max[i]+.01,'Supported '+id);
+    }
+    if(id!=='family-portraits')near(y(id),({alphie:.36,bunny:.36,'toy-airplane':.09})[id]??get(k).height);
+    else near(y(id),.72383);
+  }
+}
+assert(bounds('north-desk').max[2]<bounds('bed').min[2]);
+assert(bounds('bulletin').min[2]>bounds('east-drapes').max[2]);
+assert(bounds('bulletin').max[2]<bounds('yellow-drummer-lamp').min[2]);
+assert(bounds('games').min[0]>bounds('closet-comic-shelf').max[0]);
+assert(bounds('smu').max[1]<bounds('taekwondo-uniform').min[1]);
+assert(bounds('smu').max[0]<5.2);
+assert(bounds('brontosaurus').min[2]>bounds('barn').max[2]);
+assert(get('moccasins').z>get('crystal-birds').z);
+assert(get('alphie').z>get('bunny').z);
+const displayKeys=['bulletin','north-painting','east-drapes',...Object.keys(groups),...Object.values(groups).flat()];
+for(const year of [1987,1981,1987]){
+  model.setEra(year);
+  for(const key of [...displayKeys,'drawers']){
+    const shown=key==='drawers'?year===1981:year===1987;
+    assert.equal(get(key).active,shown,key);
+    const meshes=[];
+    model.group.traverse(o=>{if(o.userData.furnishingIds?.includes(get(key).id))meshes.push(o);});
+    assert(meshes.length>0&&meshes.every(o=>o.visible===shown),key);
+  }
+  const colors=new Set();
+  model.group.traverse(o=>{
+    if(o.userData.furnishingIds?.includes('child-photo-wall-finish')&&o.visible)colors.add(o.material.color.getHex());
+  });
+  assert.deepEqual([...colors],[0xfafafa]);
+}
+for(const [key,owner] of [['footballArt','smu'],['northArt','north-painting'],['boardArt','bulletin']]){
+  const owners=[];
+  model.group.traverse(o=>{if(o.material?.map===assets[key])owners.push(...o.userData.furnishingIds);});
+  assert.deepEqual(owners,['child-'+owner]);
+}
+console.log('Verified '+displayKeys.length+' later bedroom assemblies, support clearances, neutral walls, video textures and both eras.');

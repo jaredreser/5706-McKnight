@@ -9,7 +9,7 @@ export function buildChildhoodKeepsakes(THREE,site,plan,anchors={}){
   const kit=createFurnishingKit(THREE,plan,'Photographed childhood keepsakes');
   const shelf={x:7.10,z:-1.995,width:1.27,depth:.27,upperY:1.13,lowerY:.73,...anchors.headboard};
   const bed={x:7.10,z:-3.18,width:1.02,depth:1.98,topY:.60,quilt:{z:-3.94,depth:.34,topY:.66},...anchors.bed};
-  const west={x:2.65,z:-2.92,width:.30,depth:1.35,topY:1.08,...anchors.westShelf};
+  const west={x:2.63,z:-2.984,width:.36,depth:1.69,topY:1.44,...anchors.westShelf};
   const nurseryStand={id:'child-nursery-lamp-stand-1982',x:2.68,z:-3.91,topY:.82,...anchors.nursery?.lampStand};
   const sx=shelf.x-7.10,bx=bed.x-7.10,bz=bed.z+3.18;
   const room=plan.rooms.find(r=>r.id==='child');
@@ -151,7 +151,7 @@ export function buildChildhoodKeepsakes(THREE,site,plan,anchors={}){
   }
   function soldierLamp({id,name,x,z,bottom,blue=false,eras=[1987],support,supportId,eraBasis,facing='north',reference,notes,portraitDetail=false}){
     const p=item(id,name,x,z,.312,.312,.706,bottom,reference??(blue?'IMG_9948.jpeg':'IMG_9956.jpeg'),
-      notes??(blue?'Blue uniform, red cap, white band and yellow pleated shade follow the close photograph. Position on west shelf is inferred.':'Yellow drummer, green hat and base, front drum and pleated yellow shade follow the headboard photograph.'),{eras,eraBasis});
+      notes??(blue?'Blue uniform, red cap, white band and yellow pleated shade follow the close photograph. The 1987 lamp sits on the north desk.':'Yellow drummer, green hat and base, front drum and pleated yellow shade follow the headboard photograph.'),{eras,eraBasis});
     const yellowPaint=portraitDetail?m.lateYellow:m.yellow;
     if(portraitDetail){
       kit.box(p,'1987 drummer broad dark rectangular base',.188,.014,.129,0,.007,0,m.dark);
@@ -227,7 +227,7 @@ export function buildChildhoodKeepsakes(THREE,site,plan,anchors={}){
     const shadeParts=p.children.slice(shadeStart);
     tube(p,'short lamp cord resting on shelf',[[.024,.016,-.040],[.045,.004,-.083],[.067,.003,-.114]],.0025,m.dark,12);
     fitSupportedItem(p,{scale:.82,facing,surfaceY:bottom,
-      support:support??(blue?'west shelf top':'south headboard upper shelf'),supportId:supportId??(blue?'child-shelf':'child-headboard-shelves')});
+      support:support??(blue?'north desk top':'south headboard upper shelf'),supportId:supportId??(blue?'child-north-desk':'child-headboard-shelves')});
     if(portraitDetail){
       const measure=parts=>{const bounds=new THREE.Box3();for(const part of parts)bounds.union(new THREE.Box3().setFromObject(part,true));return {min:bounds.min.toArray(),max:bounds.max.toArray()};};
       const baseGeometryBounds=measure(baseParts),shadeGeometryBounds=measure(shadeParts);
@@ -238,7 +238,7 @@ export function buildChildhoodKeepsakes(THREE,site,plan,anchors={}){
   }
   soldierLamp({id:'child-yellow-drummer-lamp',name:'Yellow drummer soldier lamp',x:7.54+sx,z:shelf.z,bottom:shelf.upperY,portraitDetail:true,reference:'IMG_0055.jpeg',
     notes:'The 1987 portrait resolves a broad tall pleated yellow shade above a compact green-capped drummer. The body is shortened vertically while the face remains round; white side hair, coat buttons, white upper trousers, black boots, red-triangle drum and stepped base remain modeled. Overall height and 82% scale are preserved. The base shifts 0.03 m east along the same shelf; the shade overhangs north while clearing both walls and the painting.'});
-  soldierLamp({id:'child-blue-soldier-lamp',name:'Blue soldier lamp',x:west.x,z:west.z,bottom:west.topY,blue:true,eras:[1987]});
+  soldierLamp({id:'child-blue-soldier-lamp',name:'Blue soldier lamp',x:6.838,z:-4.525,bottom:.82,blue:true,eras:[1987],facing:'south',supportId:'child-north-desk',support:'north desk top',reference:'IMG_0162.jpeg',notes:'At the right end of the north desk beside the Kachina.'});
   soldierLamp({id:'child-blue-soldier-lamp-1982',name:'Blue soldier lamp beside the changing dresser in 1981',x:nurseryStand.x,z:nurseryStand.z,bottom:nurseryStand.topY,blue:true,eras:[1981],facing:'east',reference:'IMG_0043.jpeg',
     support:'small pale cabinet beside the changing dresser',supportId:nurseryStand.id,eraBasis:'The supplied infant-era photograph shows the blue soldier lamp on the separate pale support beside the changing surface.',
     notes:'The existing blue soldier lamp faces into the room from the pale cabinet beside the photographed changing dresser. Its earlier close-up supplies the finer paint and shade details.'});

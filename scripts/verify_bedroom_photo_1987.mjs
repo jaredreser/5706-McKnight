@@ -196,7 +196,7 @@ try{
 
   await check('shared artwork and 1987 shelf objects honor year, comparison visibility, and cutaway together',async()=>{
     assert.deepEqual(painting.eras,[1981,1987]);
-    const wallMeshes=meshes(bedroom.group).filter(mesh=>mesh.material.name==='child pale blue photo wall finish');assert(wallMeshes.length);
+    const wallMeshes=meshes(bedroom.group).filter(mesh=>mesh.material.name==='child white bedroom wall finish');assert(wallMeshes.length);
     for(const year of [1987,1981,1987,1981,1987]){
       bedroom.setEra(year);keepsakes.setEra(year);
       assertVisible(bedroom,paintingId,true);assertVisible(bedroom,shelfId,year===1987);

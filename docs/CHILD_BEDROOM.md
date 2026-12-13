@@ -1,6 +1,21 @@
 # Childhood bedroom, closet and bath from family photographs
 
-## Current 1987 photograph refinement
+## The 1987 home video
+
+**Color reference for future work.** Jared confirms the walls are white. Treat the tape’s orange and red cast and crushed shadows as recording artifacts. Preserve the differences between real reds, golds, greens and blues. Avoid sampling darkened corners to set base paint colors.
+
+| Frame | Visible evidence and placement |
+| --- | --- |
+| IMG_0160 and IMG_0169 | Wood-framed corkboard on the east wall, snowman, bunny, school papers, dinosaur calendar and clock. Red shelves and the village picture meet it around the south corner. |
+| IMG_0161 through IMG_0163 | Walnut kneehole desk at the north wall. Duck on a box, conch and scallops, Pinocchio, Kachina and the blue soldier lamp. The airplane panel hangs near the northeast corner beside the tied curtains. |
+| IMG_0164 and IMG_0165 | Three games in the closet with a dark platform for the soldiers and Dad’s football cutout. The card uses the actual visible photo with a traced outline. |
+| IMG_0166 through IMG_0168 | Red unit with three upper bays and two smaller right openings. The top holds the wooden skeleton, handmade barn, moccasins and two purple birds. Alphie and the rabbit sit above the airplane. |
+
+The desk is estimated at 1.62 × 0.53 × 0.82 m. The west shelves are 1.69 × 0.36 × 1.44 m. The lower desk drawers, printed vehicles, card on Alphie, barn detailing, colors and small toy shapes are interpretive. The model retains the hinged family photographs at their previous height. A low game platform leaves clearance for the moving uniform. The south window, bed and room retain their original dimensions. The east window center shifts from Z −3.57 to −3.99 m to fit the board alongside the window. That offset is an estimate.
+
+The game uses three perspective-corrected texture samples with mild channel balancing. `scripts/extract_childhood_textures.mjs` records the sample positions and gains. Only these small regions of the new frames enter the build. The cutout silhouette in `childhood-games.js` follows the source image and preserves its low resolution. No replacement face or jersey lettering was drawn. The other objects use original geometry and lettering. The 1981 nursery retains its own dresser and lamp locations.
+
+## Earlier 1987 photograph refinement
 
 The closer `IMG_0055.jpeg`, dated **1987 by Jared**, replaces the earlier generic wall-art interpretation with a recreation of the specific photographed painting. Its size and position now follow the visible shelf relationship: 0.81 m wide, approximately 0.488 m high, center X 6.94 m and bottom 1.33 m above the floor. The image is unmirrored, faces north and has no added decorative frame. The existing painting item remains shared between 1981 and 1987, with its 1981 presence still an interpretation. [The new painting record](BEDROOM_PAINTING_1987.md) describes the source, restored areas, texture and validation.
 
@@ -25,10 +40,10 @@ The room remains inside its existing calibrated polygon, X **2.35 to 7.755964 m*
 | Reference | Evidence used |
 | --- | --- |
 | `IMG_9962.jpeg` | Golden yellow mattress cover; dark lower bed fabric; dark bolster with yellow ties; very low wood play surface; dark curved rocking chair with red upholstery; white horizontal window louvers and red curtains gathered with dark ties |
-| `IMG_9956.jpeg` | Open wooden headboard shelves behind the north-facing child, pale blue wall, yellow drummer lamp, boats and smaller keepsakes, the small folk textile, and white ringer shirt with mirrored RESER lettering |
+| `IMG_9956.jpeg` | Open wooden headboard shelves behind the north-facing child, white wall, yellow drummer lamp, boats and smaller keepsakes, the small folk textile, and white ringer shirt with mirrored RESER lettering |
 | `IMG_9955.jpeg` | Stuffed-animal silhouettes and colors, including the yarn-haired rag doll, large orange-and-black tiger, yellow cloth animal and small brown plush toy |
 | `IMG_9948.jpeg` | Geometric patchwork in dark blue-gray, rust red and yellow, with visible stitched joins and small patterned yellow pieces |
-| `IMG_9963(1).jpeg` | Tall red frame around the airplane needlepoint beside a red curtain; the upper four unobstructed airplanes supply the only source-photo texture |
+| `IMG_9963(1).jpeg` | Tall red frame around the airplane needlepoint beside a red curtain; the upper four unobstructed airplanes supply the needlepoint texture |
 | `IMG_9964(1).jpeg` | Red, cream and dark horizontal stripes and small collar of the bicycle polo, reproduced as a closet shirt |
 | `IMG_9954.jpeg` | White square bath tiles and the central ceramic soap holder with rounded upper lip and lower tray |
 | `IMG_0036.jpeg` | Two example stacks of molded open-front storage bins, red below yellow below blue, with low sloping front lips and raised side ribs; Jared specifies four such stacks beneath the play table |
@@ -48,7 +63,7 @@ All heights below are relative to the room floor.
 | Low play table | Center X **5.05**, Z **−3.22**; **1.08 × 0.80 m** | Top **0.36 m**, replacing the earlier 0.59 m table interpretation. The existing rounded wooden slab is supported by four corner stacks of open-front red, yellow and blue plastic bins. |
 | Rocking chair | Center X **3.65**, Z **−2.47**; **0.74 × 0.94 m** footprint | Approximately **1.12 m** tall, with curved runners and arms, wood spindles, red seat and back cushions. Its exact position is inferred. |
 
-In 1986, the existing northern drawer chest and western low shelf remain in their approved positions. Separate keepsake geometry uses the returned `anchors` object to place the lamps, boats, handled case, radio, globe toy, cat, owl and stuffed toys on actual supports. The yellow drummer lamp occupies the eastern end of the headboard's upper shelf, matching photograph-left. The blue soldier lamp uses the western low shelf's **1.08 m** top surface. Both lamps have modeled figures and pleated yellow shades.
+In 1987 the desk and red shelving replace the provisional chest and low bookcase. Separate keepsake geometry uses the returned `anchors` object to place the lamps, boats, handled case, radio, globe toy, cat, owl and stuffed toys on actual supports. The yellow drummer lamp occupies the eastern end of the headboard's upper shelf, matching photograph-left. The blue soldier lamp uses the western low shelf's **1.08 m** top surface. Both lamps have modeled figures and pleated yellow shades.
 
 In 1982, the newly supplied `IMG_0043.jpeg` establishes a dark changing dresser and a small pale cabinet holding the blue soldier lamp. The dresser faces east from the west wall, as Jared specified. The later western shelf is hidden in that year. The blue lamp uses the pale cabinet's **0.82 m** top, and the yellow drummer lamp rests on the existing northern drawer chest, an estimated placement. A pale draped cover, white contoured pad, pink-lidded powder container and enlarged rainbow mobile follow the photograph. The white woven carrier from `IMG_0042.jpeg` is placed near the crib; the exact position and low portable base are inferred. See [the changing arrangement](CHILD_CHANGING_TABLE.md) and [baby photo props](BABY_PHOTO_PROPS.md). All these nursery substitutions disappear in 1986.
 
@@ -71,11 +86,11 @@ The assembly remains `child-table`. Its `tableBinSupports` metadata records the 
 
 ## Walls and window
 
-The pale blue finish consists of thin inside planes placed just in front of the existing wall faces. The north entry and closet openings come directly from `floorPlan.walls`. The original south window opening, **3.5701 m wide** at X **4.78255 m**, remains unchanged. Its bottom is **0.495 m** above the floor and its height is **1.48 m**.
+The white finish consists of thin inside planes placed just in front of the existing wall faces. The north entry and closet openings come directly from `floorPlan.walls`. The original south window opening, **3.5701 m wide** at X **4.78255 m**, remains unchanged. Its bottom is **0.495 m** above the floor and its height is **1.48 m**.
 
 Three white louvered panels, slim stiles and tilt rods sit inside that opening. Red cloth has modeled vertical folds and a narrower gathered section around each dark tie. The curtain assembly sits 55 mm farther into the room than its original position to clear the louvers. The eastern panel gathers 0.20 m farther west to clear the unchanged headboard bookcase. These offsets resolve mesh intersections while preserving the window opening. The window treatment is decorative and adds no walking collider.
 
-The room receives a thin warm-brown carpet surface. The wall finish has its own material batch so `setCutaway(true)` can hide it with the original cutaway walls, while normal walking views show the pale blue finish.
+The room receives a thin warm-brown carpet surface. The wall finish has its own material batch so `setCutaway(true)` can hide it with the original cutaway walls, while normal walking views show the white finish.
 
 ## Framed artwork
 
@@ -105,7 +120,7 @@ The model estimates a **108 mm** tile module and places the holder center **1.12
 
 ## Source photographs and privacy
 
-The bedroom's wall artwork uses the isolated airplane-art crop. At Jared's later request, compact full-frame copies of all supplied reference photographs, including the bedroom and bath photographs, are also included in the television-only slideshow. Bedroom fabrics, garments, lamps, toys, bath surfaces and the small folk textile are authored geometry or procedural textures informed by the references. The two printed comic covers have separate sources documented in `COMIC_COVERS.md`.
+The bedroom uses the isolated airplane-art crop and the three later video samples. The television slideshow has its own selection of earlier photographs. Bedroom fabrics, garments, lamps, toys, bath surfaces and the small folk textile are authored geometry or procedural textures informed by the references. The two printed comic covers have separate sources documented in `COMIC_COVERS.md`.
 
 The crop preserves the original visible artwork instead of fabricating the panel's occluded area. Color choices for the remaining model still reflect interpretation of aged prints rather than exact original paint or fabric measurements.
 

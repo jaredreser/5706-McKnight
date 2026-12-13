@@ -46,6 +46,12 @@ export const keepsakeArt=[
   reference:textureKey==='paintedCotton'?'IMG_0113.jpeg':'IMG_0112.jpeg',
   url:new URL('../assets/bedroom/'+name+'.webp',import.meta.url)}));
 
+export const bedroomVideoArt=[
+  ['Bulletin board over the bed','boardArt','east-bulletin.webp',650,531,'IMG_0160.jpeg'],
+  ['North wall painting','northArt','north-painting.webp',250,404,'IMG_0162.jpeg'],
+  ['SMU football photo','footballArt','smu-standee.webp',141,322,'IMG_0164.jpeg'],
+].map(([name,textureKey,filename,width,height,reference])=>({name,textureKey,filename,width,height,reference,url:new URL('../assets/bedroom/'+filename,import.meta.url)}));
+
 export function createBedroomPhotoAssets(THREE, additionalArtwork = []){
   const assets={airplaneTexture:null,airplaneAspect:airplaneArtwork.width/airplaneArtwork.height,folkPaintingTexture:null,folkPaintingAspect:bedroomFolkPainting.width/bedroomFolkPainting.height,timeMachineTexture:null,offOnACometTexture:null,ready:Promise.resolve(false)};
   if(typeof document==='undefined'||typeof Image==='undefined')return assets;

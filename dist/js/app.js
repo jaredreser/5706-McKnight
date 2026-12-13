@@ -15,7 +15,7 @@ import {buildFurnishings,findRoomWalkPoint,furnishingRoomSummaries} from './furn
 import {buildBackyardMemories} from './backyard-memories.js';
 import {buildPhotoProps} from './photo-props.js';
 import {utilityPosterArtwork} from './kitchen-utility.js';
-import {createBedroomPhotoAssets} from './bedroom-photo-assets.js';
+import {createBedroomPhotoAssets,bedroomVideoArt} from './bedroom-photo-assets.js';
 import {createTVRoomPhotoAssets} from './tv-room-photo-assets.js';
 import {createClosetToyAssets} from './closet-toy-assets.js';
 import {createTVPhotoSlideshow} from './tv-photo-slideshow.js';
@@ -78,7 +78,7 @@ const grounds=buildGrounds(THREE,site,mats);
 const neighborhood=buildNeighborhood(THREE,site,mats);
 const interior=buildInterior(THREE,site,floorPlan);
 const vehicles=buildVehicles(THREE,site);
-const bedroomPhotoAssets=createBedroomPhotoAssets(THREE, [utilityPosterArtwork,bathPicture]);
+const bedroomPhotoAssets=createBedroomPhotoAssets(THREE, [utilityPosterArtwork,bathPicture,...bedroomVideoArt]);
 const tvRoomPhotoAssets=createTVRoomPhotoAssets(THREE);
 const closetToyAssets=createClosetToyAssets(THREE);
 const tvSlideshow=createTVPhotoSlideshow(THREE,{slides:tvPhotoSlides});
@@ -181,6 +181,7 @@ function chooseView(next,spawn=null){
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>chooseView(b.dataset.view)));
 function selectRoom(room){
   selectedRoom=room;
+  $('#child-details').hidden=!['child','child-closet'].includes(room?.id)||furnishings.getEra()!==1987||!furnishings.group.visible;
   $('#office-details').hidden=room?.id!=='office'||!furnishings.group.visible;
   while(selectedOutline.children.length){const o=selectedOutline.children[0];selectedOutline.remove(o);o.geometry.dispose();o.material.dispose();}
   if(room){
@@ -199,13 +200,13 @@ $('#enter-room').onclick=()=>{
   house.setDoorsOpen(true);
   if(selectedRoom?.id==='master-closet')interior.bedroomCloset.setOpen(true);
   if(selectedRoom?.id==='linen')interior.closet.setOpen(true);
-  const viewId={master:'parents',ensuite:'parents-bath',office:'office'}[selectedRoom?.id];
+  const viewId={...(furnishings.getEra()===1987?{child:'child-room','child-closet':'closet-games'}:{}),master:'parents',ensuite:'parents-bath',office:'office'}[selectedRoom?.id];
   if(viewId&&openInteriorView(viewId))return;
   const p=findRoomWalkPoint(selectedRoom,colliders,floorPlan.floorY)||[1.35,-2.5];
   if(!blocked(p[0],p[1]))chooseView('walk',p);
   else chooseView('walk',[1.35,-2.5]);
 };
-$('#show-furnishings').onchange=e=>{furnishings.setVisible(e.target.checked);$('#office-details').hidden=selectedRoom?.id!=='office'||!e.target.checked;updatePlayHUD();};
+$('#show-furnishings').onchange=e=>{furnishings.setVisible(e.target.checked);selectRoom(selectedRoom);updatePlayHUD();};
 $('#show-room-names').onchange=e=>{showRoomNames=e.target.checked;interior.labelsGroup.visible=(view==='rooms'||view==='cutaway')&&showRoomNames;};
 selectRoom(null);
 function showMeasures(visible){measureGroup.visible=visible;$('#measure-panel').hidden=!visible;$('#measure-toggle').setAttribute('aria-pressed',visible);}
@@ -418,6 +419,18 @@ const eraControls=createEraControls({document,initialYear,onChange:year=>applyYe
 applyYear(eraControls.getYear(),{announce:false});
 const initialView=new URL(location.href).searchParams.get('view');
 const interiorViews={
+  'child-room':[4.135,-3.54,7.4,-3.31,-0.12],
+  'bulletin':[5.99,-2.799,7.735,-2.8,-0.078,{height:1.61,fov:37}],
+  'child-desk':[5.94,-2.764,6.26,-4.54,-0.194,{height:1.407,fov:56}],
+  'dolls':[6.28,-3.62,6.403,-4.5,-0.127,{height:1.114,fov:32}],
+  'red-shelves':[4.135,-3.571,2.6,-3.057,-0.155,{height:1.2,fov:68}],
+  'barn':[3.963,-3.252,2.65,-3.035,-0.086,{height:1.685,fov:48}],
+  'alphie':[3.48,-3.37,2.65,-3.37,-0.098,{height:0.6,fov:32}],
+  'closet-games':[4.801,-3.975,4.815,-5.166,-0.177,{height:0.416,fov:29}],
+  'smu':[4.953,-4.5,4.965,-5.24,-0.072,{height:0.349,fov:23}],
+  'dinosaur':[3.426,-3.238,2.63,-2.532,-0.117,{height:1.704,fov:28}],
+  'toy-plane':[3.478,-3.59,2.65,-3.466,-0.12,{height:0.275,fov:28}],
+
   'office-bowl':[6.35,-8.141,6.317,-8.535,-.178,{height:1.255,fov:42}],
   'office-desk':[6.058,-8.041,4.56,-6.288,-0.164],
   'office-computer':[4.885,-7.49,4.04,-6.715,-0.256,{height:1.225,fov:42}],
@@ -444,6 +457,7 @@ function openInteriorView(id){
   if(detail){detailView=detail;walkPos.y=surfaceHeight(x,z)+detail.height;updatePerspectiveLens();}
   return true;
 }
+for(const id of ["child-room","bulletin","child-desk","dolls","red-shelves","barn","alphie","closet-games","smu","dinosaur","toy-plane"])$('#see-'+id).onclick=()=>openInteriorView(id);
 for(const name of ['bowl','incense','desk','computer','printer','phone','hutch'])$('#see-'+name).onclick=()=>openInteriorView('office-'+name);
 if(Object.hasOwn(interiorViews,initialView)){
   if(!openInteriorView(initialView))chooseView('walk');

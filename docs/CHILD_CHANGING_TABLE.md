@@ -15,7 +15,7 @@ Coordinates are metres in the existing house model. Positive X is east; negative
 
 Width is along the wall, so the dresser's nominal world bounds are X 2.47–3.03 and Z −3.66–−2.26. The lamp cabinet bounds are X 2.47–2.89 and Z −4.13–−3.69. The cabinet's north edge leaves 0.72 m to the bedroom's north wall. These are model dimensions and placements, not recovered measurements of the original furniture.
 
-`buildChildhoodChangingTable(THREE, site, plan, {layout})` accepts `dresser` and `lampStand` overrides with `x`, `z`, `yaw`, `width`, `depth` and `height`. Its `anchors.dresser` and `anchors.lampStand` expose the support IDs, placement and `topY`/`topAboveFloor`. `anchors.blueLampSupport` also points to the pale cabinet. This module contains no lamp geometry. The keepsakes builder uses the support to place the existing blue soldier lamp in 1982; its later version remains on the west shelf in 1986.
+`buildChildhoodChangingTable(THREE, site, plan, {layout})` accepts `dresser` and `lampStand` overrides with `x`, `z`, `yaw`, `width`, `depth` and `height`. Its `anchors.dresser` and `anchors.lampStand` expose the support IDs, placement and `topY`/`topAboveFloor`. `anchors.blueLampSupport` also points to the pale cabinet. This module contains no lamp geometry. The keepsakes builder uses the support to place the blue soldier lamp in 1981. In 1987 it stands on the north desk beside the Kachina.
 
 ## Dresser details
 
@@ -37,4 +37,4 @@ The rainbow arcs are 0.16–0.20 m wide, and the figures are 0.145–0.160 m tal
 
 All six records are 1982-only. The dresser and pale cabinet provide the only two collision volumes. The cloth, pad, powder and hanging mobile add no separate obstacles. The common furnishing kit records actual geometry bounds before batching, and the runtime geometry is also used for previews.
 
-The original west shelf is replaced by this arrangement only in 1982 through the main furnishing integration. The blue lamp remains a single visible object in each era. The 1982 yellow drummer lamp is supported separately on the existing drawer chest by the keepsakes integration.
+The changing furniture occupies the west side in 1981 and the red shelves occupy it in 1987. The blue lamp remains a single visible object in each era. The 1981 yellow drummer lamp is supported separately on the existing drawer chest by the keepsakes integration.

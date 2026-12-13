@@ -2,7 +2,7 @@
 
 This pass fills the approved room layout using Jared’s drawing, `IMG_9940.jpeg`, and refines the child’s bedroom, closet clothes, hall bath, television room and kitchen counters using the supplied family photographs. The exterior footprint, room partitions and large family-room window are retained. IMG_0032 and Jared’s clarification establish separate kitchen and utility rear exits: the kitchen opens east into the courtyard and the utility opens north from the projecting west wing. The former inferred utility opening on the driveway side is closed; exact door coordinates and widths remain reconstruction estimates. Family vehicles retain their approved starting locations and driving controls.
 
-The default 1987 view contains **181 active furnishing assemblies**, including **71 solid furniture or fixture obstacles** and 110 nonblocking floor finishes and tabletop details. Each major assembly can contain many small parts: for example, a vanity includes its basin, faucet and mirror, and the preparation counter includes a toaster and blender. The separate 1981 view substitutes an inferred crib and hides later bed-supported keepsakes, child-sized outfits and comics; see `docs/ERAS.md`.
+The default 1987 view contains **198 active furnishing assemblies**, including **71 solid furniture or fixture obstacles** and 127 nonblocking floor finishes and tabletop details. Each major assembly can contain many small parts: for example, a vanity includes its basin, faucet and mirror, and the preparation counter includes a toaster and blender. The separate 1981 view substitutes an inferred crib and hides later bed-supported keepsakes, child-sized outfits and comics; see `docs/ERAS.md`.
 
 ## What the drawing establishes
 
@@ -19,8 +19,8 @@ The drawing does not provide furniture measurements, reliable cabinet dimensions
 | Kitchen | Navy tile with cream joints, honey oak cabinets, a Quasar microwave, glass pasta jars and a double sink. Blue placemats and flowers dress the breakfast table by the shutters. | 34 |
 | Utility | Washer and dryer beneath the Big City Four poster, water heater, and sewing table. | 5 |
 | Family room | Light blue sofa with pink pillows, remotes and magazine rack. By the window are the McIntosh speaker, apricot chair and TV with a five-second slideshow. A Yamaha record player sits by the oak cupboard, books, LPs and striped chair. The green chair and telephone are by the kitchen. | 39 |
-| Child’s room | Yellow bed, ribboned bolster, village painting, headboard boats and keepsakes, soldier lamps, stuffed animals, playable racing set and The Time Machine facing the room door on a low wooden table supported by four red/yellow/blue bin stacks, curled rocking chair, red curtains and airplane needlepoint. | 32 |
-| Child closet | Use Next outfit to move the rail. It holds the hand-painted T-shirt, mirrored RESER shirt, striped bicycle polo, patterned sweater and taekwondo uniform. Below are comics topped by Off on a Comet, and all 17 remembered toys together in one photographic scene on a white-backed shelf. | 10 |
+| Child’s room | Yellow bed with a bulletin board above it. Pinocchio and the Kachina stand beside the soldier lamp on the north desk. Across the room, Grandpa’s barn sits on top of the red shelves. | 46 |
+| Child closet | Use Next outfit to move the rail. It holds the hand-painted T-shirt, mirrored RESER shirt, striped bicycle polo, patterned sweater and taekwondo uniform. Look below the outfits for the comics, board games, toy soldiers and Dad’s SMU football cutout. The toy collection is on the upper shelf. | 13 |
 | Office | Find the blossom bowl on the third shelf down and the dragon burner on the low case. Press Space or tap Interact to turn the burner or power the computer at the corner desk. | 24 |
 | Master bath | South wall mirror, light blue tiled counter, floral picture and plant. Use Interact by the sink to pull out the wicker stool. | 6 |
 | Master bedroom | An arched mirror, crystal bottles and Russian lacquer box sit above a bow-front dresser. The bed faces a tall chest. A needlepoint chair sits by the west closet. Use Space or Interact to open it. | 12 |
@@ -34,13 +34,15 @@ Jared’s stated north-facing position establishes a south-side headboard. The c
 
 The 1987 closet conveyor displays three outfits at a time. It starts with the mirrored RESER ringer, the hand-painted T-shirt and white taekwondo uniform. Advance the rail to bring the striped bicycle polo and patterned glider sweater into view. Three hinged portrait frames in blue, red and red sit on the red shelf beside the DM Reser glass ball. Only the visible part of the rightmost portrait survives in the reference crop. The v10 shirt refinement uses smaller custom rounded heavy RESER letters and the bicycle photograph's broad rust-red, cream, muted dark, and cream horizontal repeat. The red-framed airplane picture contains original image pixels from the unobstructed upper portion of the needlepoint photograph. The hidden lower-right part of the full panel is not reconstructed. Full-frame copies of the reference photographs are included separately in the television slideshow. See `docs/CHILD_BEDROOM.md`, `docs/CHILD_KEEPSAKES.md` and `docs/CHILD_CLOTHES_AND_BATH.md` for the individual decisions and uncertainties.
 
-The soldier lamps are uniformly reduced to 82% of their earlier size. Their 1987 shelf placements are retained. In 1981, the blue soldier lamp rests on the pale cabinet beside the changing dresser, as shown in IMG_0043; the yellow drummer lamp uses the northern drawer chest, an estimated position, and now faces south into the room. Stuffed animals face west into the room from the wall side of the bed or carpet beside it. The former provisional green TV-room armchairs are now striped, exposed-wood chairs based on the family photographs. Their updated positions preserve the kitchen and hall routes.
+The soldier lamps are uniformly reduced to 82% of their earlier size. In 1987 the blue soldier stands beside the two dolls on the north desk and the yellow drummer stands above the bed. In 1981, the blue soldier lamp rests on the pale cabinet beside the changing dresser, as shown in IMG_0043; the yellow drummer lamp uses the northern drawer chest, an estimated position, and now faces south into the room. Stuffed animals face west into the room from the wall side of the bed or carpet beside it. The former provisional green TV-room armchairs are now striped, exposed-wood chairs based on the family photographs. Their updated positions preserve the kitchen and hall routes.
 
 The Time Machine comic lies on the child's low wooden desk table. Six comics occupy a low shelf in the child closet, with Off on a Comet as the visible top cover. Their Classics Illustrated cover scans are edge-cropped and reduced to 384 pixels wide, preserving aspect ratio and avoiding white scan borders. The shelf is a practical placement assumption. The exact printing Jared owned is not established. See `docs/COMIC_COVERS.md` for sources and image processing.
 
-In 1981, a dark wooden changing dresser faces east from the bedroom’s west wall, replacing the later low shelf. A pale draped cloth, contoured white changing pad, white powder tub with a pink lid, and larger hanging rainbow and figure pieces follow IMG_0043. The adjacent pale cabinet supports the blue soldier lamp. The hooded white woven carrier, colorful patchwork lining, lace rim and pale yellow cloth follow IMG_0042 and are placed near the crib. The cream wheeled walker from IMG_0044, with its red seat, open wraparound tray and folding frame, is parked beside the TV. These objects and their collisions appear only in 1981; exact dimensions and concealed construction are estimates. See `docs/CHILD_CHANGING_TABLE.md` and `docs/BABY_PHOTO_PROPS.md`.
+In 1981, a dark wooden changing dresser faces east from the bedroom’s west wall, replacing the later red shelf unit. A pale draped cloth, contoured white changing pad, white powder tub with a pink lid, and larger hanging rainbow and figure pieces follow IMG_0043. The adjacent pale cabinet supports the blue soldier lamp. The hooded white woven carrier, colorful patchwork lining, lace rim and pale yellow cloth follow IMG_0042 and are placed near the crib. The cream wheeled walker from IMG_0044, with its red seat, open wraparound tray and folding frame, is parked beside the TV. These objects and their collisions appear only in 1981; exact dimensions and concealed construction are estimates. See `docs/CHILD_CHANGING_TABLE.md` and `docs/BABY_PHOTO_PROPS.md`.
 
-The child’s drawer chest remains in its approved position to preserve an approach beside the east-wall bed. Object sizes and the placement of details not established by a photograph remain estimates; the bedroom walls retain their positions.
+The bedroom walls are white in both years. Home video tends to exaggerate red, orange and dark shadows. Use neutral whites and normal daylight for future additions. The side window center is estimated 42 cm farther north to leave space for the board between the window and headboard. The room dimensions are unchanged.
+
+In 1987 the north desk replaces the earlier drawer chest. The bird rests on a box to the left of two shell groups, Pinocchio, a Kachina and the blue soldier lamp. The framed painting and airplane needlepoint hang above and to the right. The east bulletin board and north painting use their photographed surfaces. The closet holds three game boxes, painted soldiers and a traced standee using the visible SMU photograph from IMG_0164. The west shelves hold the family portraits, wood dinosaur, handmade barn, beaded moccasins, two purple birds, Alphie, the rabbit and an airplane. Dimensions and obscured details are estimates.
 
 ## Television-room photographs
 
@@ -197,35 +199,49 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 | Family room | Small clear stemmed glass beside the telephone | 0.07 × 0.07 × 0.15 | -3.57, -9.08 | 0° | 0.55 m |
 | Family room | Apricot upholstered window chair with blue cushion | 0.79 × 0.71 × 0.88 | -2.75, -10.85 | 6° | Floor |
 | Family room | Yamaha YP-211 record player | 0.47 × 0.38 × 0.16 | -0.14, -10.81 | -90° | 0.77 m |
-| Child’s room | Framed airplane needlepoint | 0.48 × 0.04 × 1.46 | 2.68, -1.83 | 0° | 0.55 m |
+| Child’s room | Framed airplane needlepoint | 0.48 × 0.04 × 1.46 | 7.43, -4.76 | 180° | 0.55 m |
+| Child’s room | Alphie learning robot | 0.27 × 0.20 × 0.31 | 2.65, -3.19 | 90° | 0.36 m |
+| Child’s room | Grandpa’s handmade red barn | 0.40 × 0.29 × 0.34 | 2.61, -3.08 | 90° | 1.44 m |
 | Child’s room | Child’s yellow bed | 1.02 × 1.98 × 0.86 | 7.10, -3.18 | 180° | Floor |
 | Child’s room | Low red-brown bedside radio | 0.22 × 0.10 × 0.09 | 6.72, -2.01 | 180° | 0.73 m |
 | Child’s room | Blue globe and suspended-boat toy | 0.16 × 0.15 × 0.30 | 7.51, -2.01 | 180° | 0.73 m |
-| Child’s room | Blue soldier lamp | 0.25 × 0.25 × 0.58 | 2.65, -2.92 | 180° | 1.08 m |
+| Child’s room | Blue soldier lamp | 0.25 × 0.25 × 0.58 | 6.84, -4.53 | 0° | 0.82 m |
+| Child’s room | Plywood Brontosaurus skeleton | 0.68 × 0.19 × 0.28 | 2.63, -2.51 | 90° | 1.44 m |
+| Child’s room | Schoolwork and clock over the bed | 1.12 × 0.06 × 0.93 | 7.72, -2.80 | -90° | 1.01 m |
+| Child’s room | Bunny beside Alphie | 0.17 × 0.19 × 0.29 | 2.65, -3.55 | 90° | 0.36 m |
 | Child’s room | Cream upright toy with red top and yellow curved piece | 0.22 × 0.14 × 0.32 | 6.28, -2.54 | -90° | 0.01 m |
-| Child’s room | Child’s drawer chest | 1.40 × 0.46 × 0.82 | 5.98, -4.45 | 0° | Floor |
+| Child’s room | Two purple crystal birds | 0.30 × 0.20 × 0.21 | 2.63, -3.64 | 90° | 1.44 m |
+| Child’s room | Carved bird on a wooden box | 0.33 × 0.15 × 0.21 | 5.61, -4.59 | -3° | 0.82 m |
+| Child’s room | Tied red side-window curtains | 1.23 × 0.13 × 1.51 | 7.68, -3.99 | -90° | 0.72 m |
 | Child’s room | Three linked family portraits and DM Reser glass paperweight | 0.83 × 0.29 × 0.24 | 2.65, -3.14 | 90° | 0.72 m |
 | Child’s room | Gray long-eared animal figure | 0.16 × 0.11 × 0.30 | 6.60, -2.00 | 180° | 1.13 m |
 | Child’s room | Books behind the pillow | 0.23 × 0.16 × 0.05 | 7.25, -2.01 | 180° | 0.73 m |
 | Child’s room | South headboard bookshelf | 1.27 × 0.27 × 1.13 | 7.10, -2.00 | 0° | Floor |
 | Child’s room | Photographed village painting above the bed | 0.81 × 0.01 × 0.49 | 6.94, -1.82 | 0° | 1.33 m |
+| Child’s room | Kachina | 0.20 × 0.15 × 0.37 | 6.52, -4.62 | -5° | 0.82 m |
+| Child’s room | Pair of beaded moccasins | 0.20 × 0.24 × 0.15 | 2.67, -3.38 | 90° | 1.44 m |
 | Child’s room | Red and white tall-prowed boat | 0.20 × 0.08 × 0.15 | 6.79, -2.00 | 180° | 1.13 m |
 | Child’s room | Red and white cabin boat with rigging | 0.24 × 0.10 × 0.26 | 7.24, -2.00 | 180° | 1.13 m |
+| Child’s room | Walnut kneehole desk with brass pulls | 1.62 × 0.53 × 0.82 | 6.21, -4.50 | 0° | Floor |
+| Child’s room | Painting over the desk | 0.48 × 0.03 × 0.76 | 5.98, -4.75 | 0° | 1.06 m |
 | Child’s room | Pale owl keepsake | 0.15 × 0.11 × 0.22 | 6.99, -2.02 | 180° | 0.73 m |
 | Child’s room | Folded rust and yellow patchwork quilt | 0.99 × 0.34 × 0.06 | 7.10, -3.94 | 0° | 0.60 m |
 | Child’s room | Warm brown bedroom carpet | 5.28 × 2.98 × 0.00 | 5.05, -3.32 | 0° | 0.00 m |
-| Child’s room | Pale blue bedroom wall finish | 5.40 × 3.04 × 2.35 | 5.05, -3.32 | 0° | Floor |
+| Child’s room | White bedroom wall finish | 5.40 × 3.04 × 2.35 | 5.05, -3.32 | 0° | Floor |
+| Child’s room | Pinocchio | 0.14 × 0.13 × 0.33 | 6.29, -4.61 | 22° | 0.82 m |
 | Child’s room | Yellow wired toy-car controller | 0.08 × 0.10 × 0.03 | 4.64, -2.98 | 0° | 0.36 m |
 | Child’s room | Toy controller lead | 0.09 × 0.25 × 0.01 | 4.64, -3.14 | 0° | 0.36 m |
 | Child’s room | Red yarn-haired rag doll | 0.27 × 0.22 × 0.48 | 7.48, -3.54 | -90° | 0.60 m |
 | Child’s room | Dark wooden rocking chair | 0.74 × 0.94 × 1.12 | 3.65, -2.47 | 0° | 0.00 m |
-| Child’s room | Child’s low shelf | 1.35 × 0.30 × 1.08 | 2.65, -2.92 | 90° | Floor |
+| Child’s room | Big red shelving system | 1.69 × 0.36 × 1.44 | 2.63, -2.98 | 90° | Floor |
+| Child’s room | Conch and two groups of shells | 0.90 × 0.26 × 0.19 | 6.20, -4.36 | 0° | 0.82 m |
 | Child’s room | Two-lane toy racing circuit | 0.94 × 0.43 × 0.09 | 5.05, -3.37 | 0° | 0.36 m |
 | Child’s room | Small brown plush toy | 0.22 × 0.14 × 0.28 | 7.60, -4.41 | -90° | 0.01 m |
 | Child’s room | Dark brown handled shelf case | 0.16 × 0.10 × 0.15 | 7.00, -2.00 | 180° | 1.13 m |
 | Child’s room | Large orange and black stuffed tiger | 0.46 × 0.30 × 0.56 | 7.44, -3.13 | -90° | 0.60 m |
 | Child’s room | Low wooden play table | 1.08 × 0.80 × 0.36 | 5.05, -3.22 | 0° | Floor |
 | Child’s room | The Time Machine on child’s desk table | 0.23 × 0.33 × 0.01 | 5.05, -3.02 | -131° | 0.36 m |
+| Child’s room | Toy airplane below the rabbit and Alphie | 0.48 × 0.35 × 0.19 | 2.63, -3.47 | 90° | 0.09 m |
 | Child’s room | White shutters and tied red curtains | 1.83 × 0.10 × 2.15 | 4.77, -1.86 | 0° | 0.03 m |
 | Child’s room | Yellow floppy cloth animal | 0.24 × 0.21 × 0.45 | 7.48, -3.98 | -90° | 0.66 m |
 | Child’s room | Yellow drummer soldier lamp | 0.37 × 0.37 × 0.58 | 7.54, -2.00 | 180° | 1.13 m |
@@ -234,10 +250,13 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 | Child closet | Complete childhood toy collection on white | 1.82 × 0.00 × 0.43 | 4.60, -5.17 | 0° | 1.90 m |
 | Child closet | Closet toy scene shelf and white backing | 1.88 × 0.33 × 0.46 | 4.60, -5.33 | 0° | 1.88 m |
 | Child closet | Comics topped by Off on a Comet | 0.23 × 0.33 × 0.04 | 4.14, -5.17 | 0° | 0.28 m |
+| Child closet | Scrabble for Juniors, Hi-Ho! Cherry-O and Sorry! | 0.80 × 0.41 × 0.20 | 4.78, -5.18 | 0° | Floor |
 | Child closet | Patterned glider sweater | 0.62 × 0.13 × 0.78 | 4.60, -5.19 | 50° | 1.03 m |
 | Child closet | Hand-painted T-shirt | 0.59 × 0.13 × 0.78 | 4.60, -5.19 | 50° | 1.03 m |
 | Child closet | Red striped bicycle polo shirt | 0.58 × 0.13 × 0.78 | 4.60, -5.19 | 50° | 1.03 m |
 | Child closet | Mirrored RESER ringer shirt | 0.59 × 0.13 × 0.78 | 4.14, -5.19 | 50° | 1.03 m |
+| Child closet | Dad in his SMU football uniform | 0.10 × 0.05 × 0.20 | 4.97, -5.28 | 0° | 0.20 m |
+| Child closet | Painted toy soldiers and horses | 0.54 × 0.30 × 0.11 | 4.79, -5.18 | 0° | 0.20 m |
 | Child closet | White taekwondo uniform with yin-yang patches | 0.64 × 0.13 × 1.40 | 5.06, -5.19 | 50° | 0.41 m |
 | Office | Cream corded phone with peach memo | 0.29 × 0.39 × 0.18 | 5.35, -6.05 | 180° | 0.75 m |
 | Office | Cream wastebasket | 0.27 × 0.24 × 0.34 | 3.91, -6.69 | 0° | Floor |
@@ -310,8 +329,8 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - The low wooden table remains .36 m high at its established footprint and location. Four corner stacks replace its former wooden supports: each contains a red bottom, yellow middle and blue top open-front bin, with empty recessed interiors and molded stacking ribs, following IMG_0036 and Jared’s correction. Bin dimensions are scaled to the existing low table; its racing set, comic surface and conservative collider are unchanged.
 - The rocker retains its open rolled scroll ends. The fan-shaped object near the white window louvers is omitted at Jared’s request.
 - The painting follows the specific composition in IMG_0055. Its .81 m width, photographed aspect and lower, slightly western position follow its relationship to the fixed shelf. Small hidden portions are reconstructed, and its earlier shared-era assignment is retained.
-- Pale blue inner finish panels preserve every existing entry, closet and window opening. They hide in cutaway views.
-- The yellow bed, its pillow/bolster, folded quilt and headboard shelves belong to the 1987 view. Walls, curtains, rocking chair, table, wall art and carpet remain available in both eras.
+- White finish panels follow the entry, closet and window openings. They hide in cutaway views.
+- The yellow bed, its pillow/bolster, folded quilt and headboard shelves belong to the 1987 view. The white walls, south window curtains, rocking chair, table, airplane panel, village painting and carpet remain in both eras.
 - Racing set follows the loops, pale cars, barriers and yellow controller in IMG_9962. Circuit routing and dimensions are interpreted; the bridge gives the crossing real clearance. Space or the existing Interact button starts/stops the cars in 1987.
 - The 1981 crib replaces the 1987 yellow bed in the same bedroom area. The original crib is not visible in the supplied photographs, so its restrained cream/wood appearance is inferred.
 - The crib has a low flat yellow mattress and no pillows, bolster, quilt or bulky plush toys. Its model and collision volume are built once and toggled by era.
@@ -423,13 +442,13 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - **Small clear stemmed glass beside the telephone:** A small stemmed glass is visible near the front edge of the telephone table in IMG_0041. Its contents and exact cut pattern cannot be resolved; the reconstructed glass remains unlabelled.
 - **Apricot upholstered window chair with blue cushion:** The curved padded sides wrap around the loose blue back pillow. The home video gives the fabric a strong warm cast, so the apricot tone is approximate.
 - **Yamaha YP-211 record player:** The walnut plinth, pale concentric mat, 33/45 lever, S-arm and black Technics headshell follow the surviving player. The projecting shelf and the hidden hookup are inferred.
-- **Framed airplane needlepoint:** Photo texture supplied by the root artwork extraction. Tall red frame follows IMG_9963(1).jpeg; exact hidden portions are not invented by this model.
+- **Framed airplane needlepoint:** Photo texture supplied by the root artwork extraction. Placement follows IMG_0161. Tall red frame follows IMG_9963(1).jpeg; exact hidden portions are not invented by this model.
 - **Child’s yellow bed:** Head and pillow face south. Yellow cover, navy skirt, ivory pillow and dark yellow-tied bolster follow the photographs; size remains twin-scale.
 - **Low red-brown bedside radio:** Low red-brown rounded case with a long dark front and a pale rectangle at photo-right. Fine grille, tuning marks and unseen controls remain restrained interpretations; no brand or display text is invented.
 - **Blue globe and suspended-boat toy:** A glossy blue orb stands above a reddish central support and two suspended boatlike cradles, on a flared blue-red base with pale markings. Its exact identity and operating mechanism are not established.
-- **Blue soldier lamp:** Blue uniform, red cap, white band and yellow pleated shade follow the close photograph. Position on west shelf is inferred.
+- **Blue soldier lamp:** At the right end of the north desk beside the Kachina.
+- **Schoolwork and clock over the bed:** The snowman, bunny, chick, other cutouts, schoolwork and dinosaur calendar are sampled from the tape.
 - **Cream upright toy with red top and yellow curved piece:** The small object beside the bed has a cream/tan upright, a red rounded top and a yellow curved piece. Its hidden faces, dimensions and placement are estimated. No brand or operating mechanism is assigned.
-- **Child’s drawer chest:** Drawer chest stays beneath the paired closets; shifted 0.72 m west to keep drawers approachable beside the east-wall bed.
 - **Three linked family portraits and DM Reser glass paperweight:** From left to right, great-grandmother, paternal grandparents and maternal grandfather. Only the visible portion of the last portrait survives in the reference.
 - **Gray long-eared animal figure:** A seated gray figure has long upright ears, a narrow chest, short bent forepaws, broad haunches and an extended tail toward photo-right. These visible features replace the former cat interpretation; species, material and hidden side remain uncertain.
 - **Books behind the pillow:** Small stack of books on the lower headboard shelf; no invented publication titles.
@@ -437,13 +456,14 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - **Photographed village painting above the bed:** The 1987 close photograph establishes the navy sky, orange sun, clouds, village, trees, small figures and animals. The supplied recreation preserves their visible arrangement. A small obscured area and cropped top edge are conservatively reconstructed. Width, height and wall placement are estimated relative to the fixed headboard shelf. No added decorative frame.
 - **Red and white tall-prowed boat:** White open hull with red gunwale, small painted side marks and a tall swept red prow. The clearer portrait shows no sail or jib. The tiny dark deck detail and hidden side are not fully resolved.
 - **Red and white cabin boat with rigging:** White cabin boat with dark vertical windows, red roof and hull line, brown mast and fine rigging. The partly occluded deck and hidden side remain estimates.
+- **Walnut kneehole desk with brass pulls:** At the foot of the bed. Drawer layout below the visible top row is estimated.
 - **Pale owl keepsake:** The pale broad-headed owl beside the radio has small dark eyes, soft side wings and low rounded ear tufts. Its exact fabric or ceramic surface is unresolved.
 - **Folded rust and yellow patchwork quilt:** The dark, rust-red and yellow geometric patchwork is based on IMG_9948.jpeg. Its resting position at the foot is inferred.
-- **Pale blue bedroom wall finish:** Thin inside finish planes only. North door/closet intervals and the original south window remain open.
+- **White bedroom wall finish:** Thin inside finish planes only. North door/closet intervals and the original south window remain open.
 - **Yellow wired toy-car controller:** Yellow wired controller visible near the front edge in the bedroom photo. Shape and control mechanism are interpreted.
 - **Red yarn-haired rag doll:** Cloth rag doll with orange-red yarn hair, rosy cheeks, stitched smile and a faded blue dress.
 - **Dark wooden rocking chair:** Curved runners, pronounced rolled scroll ends on the arms, turned posts and red cushions follow the chair beside the curtained window. Placement is estimated on the window’s west side.
-- **Child’s low shelf:** The later-childhood west shelf remains in 1987. The photographed changing dresser occupies this west-wall area in 1981.
+- **Big red shelving system:** Heights estimated around the linked family portraits, Alphie and the airplane. Open back as visible through the left bay.
 - **Two-lane toy racing circuit:** Two loops, small white cars, white barriers and crossing supports follow IMG_9962. The compact bridge circuit is an interpretation fitted to the established low table.
 - **Small brown plush toy:** Small brown plush companion based on the partially visible soft toy. It sits on the carpet against the east wall beyond the bed foot, facing west, so the quilt and pillow remain clear.
 - **Dark brown handled shelf case:** The portrait resolves a dark rectangular case, pale edge binding, a loop handle, an upper lid band and a mottled lower front panel. The worn panel motif and hidden surfaces remain unspecified.
@@ -458,8 +478,10 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - **Complete childhood toy collection on white:** All 17 catalog members share one uninterrupted image on white. The complete source scene is contained without cropping or stretching on the stable canvas texture. Catalog member IDs are metadata only; there are no individual toy card meshes. The single image is hidden in 1981.
 - **Closet toy scene shelf and white backing:** One lower wooden tray supports a continuous white board above the unchanged clothes and rail. The former intermediate shelf and individual photo cards are removed. The underside stays 1.88 m above the floor, clear of the normal walking body. The shelf and empty white backing appear in both years.
 - **Comics topped by Off on a Comet:** Six thin comics in the child closet, topped by the full-bleed Classics Illustrated Off on a Comet cover. The exact owned printing is not established.
+- **Scrabble for Juniors, Hi-Ho! Cherry-O and Sorry!:** Game spines reconstructed from the legible titles. The low placement leaves room for the moving outfits.
 - **Red striped bicycle polo shirt:** Bicycle photograph: rust-red, cream, muted slate-blue, cream bands repeat in a 14:5:7:5 width ratio. A compact cream collar, short placket and bound cuffs finish the polo.
 - **Mirrored RESER ringer shirt:** White cotton shirt with blue-gray collar and sleeve bands. Small rounded heavy RESER glyphs follow the photographed ink shapes, mirrored and about 54% of the torso width.
+- **Dad in his SMU football uniform:** Direct sample of the photographed cutout. Only a mild channel balance and a traced outer contour are applied.
 - **White taekwondo uniform with yin-yang patches:** White jacket, trousers and unranked white belt. Neutral black/white yin-yang and red/blue Taegeuk circles recall the requested basic patches without adding a school or rank.
 - **Scalloped blossom bowl on a carved stand:** Upright in the left bay, third shelf from the top. Branches and pink flowers are redrawn from the close-up.
 - **Office CRT computer:** Ivory CRT on the low base seen in the office footage. Space lights the screen blue-violet.

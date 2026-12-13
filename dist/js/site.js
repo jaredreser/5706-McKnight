@@ -127,7 +127,7 @@ export const site = {
       // IMG_0074/75 look north; IMG_0078 looks south from the northeast corner.
       // Street-to-yard order is visible. Room identities and dimensions are inferred.
       eastWindows: [
-        {room:'child',  z:-3.57, width:1.13, height:1.32, sillAboveFloor:.82, panels:1},
+        {room:'child',  z:-3.99, width:1.13, height:1.32, sillAboveFloor:.82, panels:1},
         {room:'office', z:-7.53, width:1.82, height:1.37, sillAboveFloor:.77, panels:2},
         {room:'ensuite',z:-11.64,width:.82,  height:.77,  sillAboveFloor:1.37,panels:1},
         {room:'master', z:-15.10,width:1.10, height:1.36, sillAboveFloor:.865,panels:1},

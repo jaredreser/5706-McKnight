@@ -1,6 +1,6 @@
 /** Export the actual browser model for offline Blender preview rendering. */
 import {bathPicture} from '../dist/js/parents-bathroom.js';
-import {keepsakeArt,lacquerBoxArt} from '../dist/js/bedroom-photo-assets.js';
+import {keepsakeArt,lacquerBoxArt,bedroomVideoArt} from '../dist/js/bedroom-photo-assets.js';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -43,7 +43,8 @@ const roomPhotoView=process.argv.includes('--room-photos');
 const furnitureDetails=process.argv.includes('--with-patio');
 const bathView=process.argv.includes('--parents-bath');
 const officeView=process.argv.includes('--office');
-const tvRoomView=officeView||bathView||process.argv.includes('--tv-room');
+const childView=process.argv.includes('--child-details');
+const tvRoomView=childView||officeView||bathView||process.argv.includes('--tv-room');
 const propertyDetails=process.argv.includes('--property-details');
 const eastElevation=process.argv.includes('--east-elevation');
 const hallView=process.argv.includes('--entrance-hall');
@@ -79,7 +80,7 @@ const photoAssets={airplaneTexture,airplaneAspect:airplaneArtwork.width/airplane
   const texture=new THREE.CanvasTexture(target);texture.colorSpace=THREE.SRGBColorSpace;texture.name=bedroomFolkPainting.name;
   photoAssets[bedroomFolkPainting.textureKey]=texture;photoAssets.folkPaintingAspect=image.width/image.height;
 }
-for(const art of [...Object.values(comicArtwork), ...keepsakeArt, lacquerBoxArt, bathPicture, utilityPosterArtwork]){
+for(const art of [...Object.values(comicArtwork), ...bedroomVideoArt, ...keepsakeArt, lacquerBoxArt, bathPicture, utilityPosterArtwork]){
   const image=await canvas.loadImage(fileURLToPath(art.url));
   const target=canvas.createCanvas(image.width,image.height);target.getContext('2d').drawImage(image,0,0);
   const texture=new THREE.CanvasTexture(target);texture.colorSpace=THREE.SRGBColorSpace;texture.name=art.name ?? `Printed cover: ${art.title}`;
@@ -104,7 +105,7 @@ house.setEra(year);furnishings.setEra(year);photoProps.setEra(year);grounds.setE
 house.garage?.controls.setOpen(garageDoorState==='open',{immediate:true});
 if(garageView&&house.garage?.roofGroup)house.garage.roofGroup.visible=false;
 if(hallView||(frontEntryView&&process.argv.includes('--front-entry-open')))house.setDoorsOpen(true);
-if(roomPhotoView||tvRoomView){house.roofGroup.visible=false;house.ceilingGroup.visible=false;interior.ceilingGroup.visible=bathView;house.setDoorsOpen(true);}
+if(roomPhotoView||tvRoomView){house.roofGroup.visible=false;house.ceilingGroup.visible=false;interior.ceilingGroup.visible=bathView||childView;house.setDoorsOpen(true);}
 if(interiorView){
   house.roofGroup.visible=false;house.ceilingGroup.visible=false;
   house.setDoorsOpen(true);interior.setCutaway(true);furnishings.setCutaway(true);
@@ -162,7 +163,7 @@ group.updateMatrixWorld(true);
 const payload={
   format:'three-mesh-preview-v1',
   description:'Actual scene geometry, transforms, UVs, instance colors and textures, including isolated original-pixel artwork, the reference-guided 1987 painting recreation and printed comic covers. Three Y-up converted to Blender Z-up at import.',
-  sceneMode:closetToysOnly?'closet-toy-display-details':wardrobeOnly?'wardrobe-details':hallView?'entrance-hall':frontEntryView?'front-entry-details':eastElevation?'east-elevation':rearWindowView?'rear-window-review':officeView?'office-review':bathView?'parents-bath-review':tvRoomView?'tv-room-photo-review':roomPhotoView?'room-photo-review':vehiclesOnly?'vehicle-details':garageView?'garage-cutaway':interiorView?'interior-cutaway':propertyDetails?'property-details':'exterior',includeLabels,
+  sceneMode:closetToysOnly?'closet-toy-display-details':wardrobeOnly?'wardrobe-details':hallView?'entrance-hall':frontEntryView?'front-entry-details':eastElevation?'east-elevation':rearWindowView?'rear-window-review':childView?'child-review':officeView?'office-review':bathView?'parents-bath-review':tvRoomView?'tv-room-photo-review':roomPhotoView?'room-photo-review':vehiclesOnly?'vehicle-details':garageView?'garage-cutaway':interiorView?'interior-cutaway':propertyDetails?'property-details':'exterior',includeLabels,
   year,sky:daylightSky,garageDoors:house.garage?.controls.getState()||null,propertyColor:propertyColor?.getState()||null,neighborhood:neighborhood.metadata,
   calibration,site,floorPlan,furnishings:furnishings.items,backyard:backyard.items,photoProps:photoProps.items,televisionSlideshow:tvSlideshow.getState(),garage:house.garage?.items||[],materials:[],meshes:[],lines:[],sourceHashes:{},
 };
@@ -170,6 +171,7 @@ for(const name of (await fs.readdir(path.join(root,'dist/js'))).filter(name=>nam
   const data=await fs.readFile(path.join(root,'dist/js',name));payload.sourceHashes[name]=createHash('sha256').update(data).digest('hex');
 }
 payload.assetHashes={'assets/bedroom/airplane-needlepoint.webp':createHash('sha256').update(await fs.readFile(fileURLToPath(airplaneArtwork.url))).digest('hex')};
+for(const art of bedroomVideoArt)payload.assetHashes['assets/bedroom/'+art.filename]=createHash('sha256').update(await fs.readFile(fileURLToPath(art.url))).digest('hex');
 payload.assetHashes['assets/bedroom/bathroom-flowers.webp']=createHash('sha256').update(await fs.readFile(fileURLToPath(bathPicture.url))).digest('hex');
 payload.assetHashes['assets/bedroom/russian-box-lid.webp']=createHash('sha256').update(await fs.readFile(fileURLToPath(lacquerBoxArt.url))).digest('hex');
 payload.assetHashes['assets/utility/big-city-four.webp']=createHash('sha256').update(await fs.readFile(fileURLToPath(utilityPosterArtwork.url))).digest('hex');
@@ -210,6 +212,7 @@ let triangleCount=0;
 for(const object of objects) {
   // A batch can span several rooms. Keep shared batches and the house shell.
   const owners=object.userData.furnishingIds;
+  if(childView&&owners?.length&&!owners.some(id=>id.startsWith("child-")))continue;
   if(officeView&&owners?.length&&!owners.some(id=>id.startsWith('office-')))continue;
   if(object.isLine){
     const a=object.geometry.attributes.position,points=[];

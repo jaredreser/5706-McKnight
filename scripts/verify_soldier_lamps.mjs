@@ -16,7 +16,7 @@ const specifications=[
   {id:'child-yellow-drummer-lamp-1982',year:1981,facing:'south',yaw:0,x:5.98,z:-4.45,top:.82,support:'child-drawers',axis:2,sign:1,headDrop:0},
   {id:'child-blue-soldier-lamp-1982',year:1981,facing:'east',yaw:Math.PI/2,x:2.68,z:-3.91,top:.82,support:'child-nursery-lamp-stand-1982',axis:0,sign:1,headDrop:0},
   {id:'child-yellow-drummer-lamp',year:1987,facing:'north',yaw:Math.PI,x:7.54,z:-1.995,top:1.13,support:'child-headboard-shelves',axis:2,sign:-1,headDrop:.100},
-  {id:'child-blue-soldier-lamp',year:1987,facing:'north',yaw:Math.PI,x:2.65,z:-2.92,top:1.08,support:'child-shelf',axis:2,sign:-1,headDrop:0},
+  {id:'child-blue-soldier-lamp',year:1987,facing:'south',yaw:0,x:6.838,z:-4.525,top:.82,support:'child-north-desk',axis:2,sign:1,headDrop:0},
 ];
 const records={};
 for(const spec of specifications){
