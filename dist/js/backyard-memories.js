@@ -916,6 +916,36 @@ export function buildBackyardMemories(THREE,site,travelTo){
     }
   }
 
+  // Later childhood rose shrubs: spaced inside the north and east fences.
+  const roseLeaves=[0x315b32,0x46733b,0x5b803e].map((c,i)=>kit.material('Rose bush foliage '+i,c,{roughness:.92}));
+  const rosePetals=[0xa72543,0xe45b76,0xc8405b,0xf1c2b9,0xf6e0d0].map((c,i)=>kit.material('Rose blossom petal '+i,c,{roughness:.77,wood:false}));
+  const roseRoots=[[-3.0,-28.91],[-.45,-28.88],[2.4,-28.9],[5.1,-28.85],[7.75,-28.88],[8.45,-25.8],[8.43,-23.1],[8.43,-19.1]];
+  for(const [index,[x,z]] of roseRoots.entries()){
+    const p=makeItem('backyard-rose-'+index,'Flowering backyard rose bush',x,z,1.32,1.32,1.33,{eras:[1987],symbol:'shrub',category:'vegetation',notes:'Later childhood roses spaced along the fence; color and individual varieties are reconstructed.'});
+    for(let branch=0;branch<10;branch++){
+      const a=branch*2.39996+index*.43,r=.20+(branch%4)*.105,h=.58+(branch%5)*.123;
+      const bx=Math.cos(a)*r,bz=Math.sin(a)*r;
+      rod(p,'Rose woody cane',[0,.025,0],[bx,h,bz],.013,materials.bark,.006,5);
+      for(let j=1;j<=5;j++){
+        const t=j/6,side=j%2?1:-1;
+        const leaf=sphere(p,'Rose pointed green leaf',.115,bx*t+Math.cos(a+side*1.3)*.11,h*t+.08,bz*t+Math.sin(a+side*1.3)*.11,roseLeaves[(branch+j)%3],1,.27,.58);
+        leaf.rotation.y=a+side*1.3;leaf.rotation.z=side*.32;
+      }
+      sphere(p,'Rose green calyx',.045,bx,h,bz,roseLeaves[branch%3],1,.75,1);
+      const color=rosePetals[(index+Math.floor(branch/4))%rosePetals.length];
+      for(let ring=0;ring<2;ring++)for(let k=0;k<5;k++){
+        const angle=k*Math.PI*2/5+ring*.55;
+        const petal=sphere(p,'Rose overlapping cupped petal',.047,bx+Math.cos(angle)*(.037-ring*.017),h+.025+ring*.021,bz+Math.sin(angle)*(.037-ring*.017),color,1,.56,.72);
+        petal.rotation.y=-angle;petal.rotation.z=.30;
+      }
+      sphere(p,'Rose tightly folded center',.026,bx,h+.065,bz,color,1,.85,1);
+    }
+    for(let j=0;j<14;j++){
+      const a=j*2.39996,r=.12+Math.sqrt((j+1)/14)*.32;
+      sphere(p,'Rose dense inner foliage',.15,Math.cos(a)*r,.30+(j%4)*.135,Math.sin(a)*r,roseLeaves[j%3],1.05,.73,.92);
+    }
+  }
+
   const patioGardenDetails=addPatioGardenDetails(THREE,kit,site);
   // The future lawn remains open where the fort, pool and furniture used to
   // stand. Irregular overgrowth gathers at the fence and former garden edges.

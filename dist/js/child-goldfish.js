@@ -25,7 +25,7 @@ export function addChildGoldfishTable(T,kit,{x,z}){
   }
   const bowl=kit.item({id:'child-goldfish-bowl',name:'Large glass bowl with two goldfish',roomId:'child',x,z,width:.49,depth:.49,height:.40,bottom:top,
     collide:false,category:'detail',symbol:'bowl',supportId:'child-goldfish-table',fishCount:2,
-    notes:'Open round glass bowl, clear pale water, small gravel bed and two separately modeled large goldfish. No live reflections, transmission or additional render passes.'});
+    notes:'Open round glass bowl, clear pale water, small gravel bed and two separately modeled goldfish at 40% of their former size. No live reflections, transmission or additional render passes.'});
   const profile=[[.132,0],[.172,.022],[.217,.085],[.24,.168],[.236,.236],[.209,.307],[.173,.368],[.17,.389]];
   const shell=kit.mesh(bowl,'Open rounded goldfish bowl',new T.LatheGeometry(profile.map(p=>new T.Vector2(...p)),40),glass);
   shell.castShadow=false;
@@ -47,8 +47,9 @@ export function addChildGoldfishTable(T,kit,{x,z}){
   const fishIds=[];
   for(const [i,dx,dz,y,yaw]of [[1,-.008,-.063,.223,.28],[2,.018,.074,.148,Math.PI+.38]]){
     const id='child-goldfish-'+i;fishIds.push(id);
-    const fish=kit.item({id,name:'Large orange goldfish '+i,roomId:'child',x:x+dx,z:z+dz,bottom:top+y-.058,width:.36,depth:.14,height:.13,yaw,
+    const fish=kit.item({id,name:'Orange goldfish '+i,roomId:'child',x:x+dx,z:z+dz,bottom:top+y-.058*.4,width:.144,depth:.056,height:.052,yaw,
       collide:false,category:'detail',symbol:'fish',supportId:'child-goldfish-bowl',supportMode:'swimming',goldfishIndex:i});
+    fish.scale.setScalar(.4);
     const bodyY=.058;
     oval(fish,'Goldfish '+i+' plump oval body',orange,0,bodyY,0,.099,.045,.032);
     oval(fish,'Goldfish '+i+' golden belly',gold,.004,bodyY-.017,0,.084,.030,.029);

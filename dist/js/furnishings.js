@@ -42,7 +42,7 @@ export const furnishingRoomSummaries={
   'office-closet':'Use Space or Interact to open the folding closet doors from the office.',
   'upper-closet':'Use Space or Interact to open the paneled closet door from the upper hall.',
   master:'An arched mirror, crystal bottles and Russian lacquer box sit above a bow-front dresser. The bed faces a tall chest. A needlepoint chair sits by the west closet. Use Space or Interact to open it.',
-  office:'Find the blossom bowl on the third shelf down and the dragon burner on the low case. Press Space or tap Interact to turn the burner. At the corner computer, choose Play Space Invaders for the blue screen with white characters.',
+  office:'Find the blossom bowl on the third shelf down and the dragon burner on the low case. Press Space or tap Interact to turn the burner. At the corner computer, explore the blue-and-white DOS Hercules thesis directory, or choose Space Invaders.',
 };
 
 export const furnishingEraRoomSummaries={

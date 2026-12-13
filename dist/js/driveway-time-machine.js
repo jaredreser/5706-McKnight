@@ -118,8 +118,8 @@ export function drivewayTimeMachine(T,kit,{makeItem,box,cylinder,torus,rod,floor
   steering.traverse(mesh=>{if(mesh.isMesh)mesh.userData.motion='time-machine-steering';});
   const pose={x,y:floorY,z,yaw:0,steering:0},bounds=new T.Box3(),localBounds=new T.Box3();
   const solid={name:'Time Machine wheeled frame',itemId:'driveway-time-machine',type:'time-machine',eras:[1987],enabled:true};
-  let movable=null,steeringRoot=null,riding=false;
-  const isAvailable=year=>kit.group.visible&&travel.year()===1987&&(year===undefined||year===1987);
+  let movable=null,steeringRoot=null,riding=false,discovered=true,record=null;
+  const isAvailable=year=>discovered&&kit.group.visible&&travel.year()===1987&&(year===undefined||year===1987);
   function updateBounds(){
     if(!movable)return;
     movable.updateMatrixWorld(true);bounds.setFromObject(movable);
@@ -133,6 +133,7 @@ export function drivewayTimeMachine(T,kit,{makeItem,box,cylinder,torus,rod,floor
   }
   function bindModel(model){
     if(movable)return;
+    record=model.items.find(item=>item.id==='driveway-time-machine');
     movable=new T.Group();movable.name='Driveable childhood Time Machine';movable.userData={furnishingId:'driveway-time-machine',eras:[1987],keepColor:true};
     steeringRoot=new T.Group();steeringRoot.name='Linked front wheel fork and handlebars';steeringRoot.position.copy(steeringPivot);movable.add(steeringRoot);
     const inverse=p.matrixWorld.clone().invert();
@@ -144,10 +145,11 @@ export function drivewayTimeMachine(T,kit,{makeItem,box,cylinder,torus,rod,floor
     }
     model.group.add(movable);movable.updateMatrixWorld(true);localBounds.setFromObject(movable);setPose(pose);
   }
+  function syncEra(){if(movable)movable.visible=isAvailable();solid.enabled=isAvailable()&&!riding;if(record)record.active=discovered&&travel.year()===1987;}
   return {id:'driveway-travel',name:'Time Machine',kind:'time-machine',get x(){return pose.x;},get y(){return pose.y+.55;},get z(){return pose.z;},get yaw(){return pose.yaw;},get group(){return movable;},bounds,localBounds,colliders:[solid],
     width:1.46,length:2.12,wheelbase:1.32,radius:.78,eras:[1987],bindModel,setPose,getPose:()=>({...pose}),setSteering:value=>setPose({steering:value}),
     setRiding:on=>{riding=Boolean(on);if(movable)movable.userData.parked=!riding;solid.enabled=isAvailable()&&!riding;},
-    syncEra:()=>{if(movable)movable.visible=isAvailable();solid.enabled=isAvailable()&&!riding;},range:2.12,isAvailable,
+    syncEra,setDiscovered:value=>{discovered=Boolean(value);syncEra();},get discovered(){return discovered;},range:2.12,isAvailable,
     destinationYear:2026,seatedEyeHeight:.60,furnishingIds:['driveway-time-machine'],
     getPrompt:()=> 'Enter Time Machine',
     activate:()=>isAvailable()?travel.go(2026):null};

@@ -99,3 +99,74 @@ export function createOfficeGameUI({document,computer,canOpen=()=>true,onOpen=()
   closeButton.addEventListener('click',close);
   return {open,close,pause,update,handleKeyDown,handleKeyUp,get active(){return active;},getState:()=>({active,game:game?.getState()??null})};
 }
+
+
+// DOS is the default activity. Space Invaders is still available from the
+// reconstructed desktop, using its existing keyboard/touch game controller.
+export function createOfficeComputerUI({document,computer,canOpen=()=>true,onOpen=()=>{},onClose=()=>{}}){
+  const arcade=createOfficeGameUI({document,computer,canOpen,onOpen,onClose:()=>{computer.showDOS?.();onClose();}});
+  let activeDOS=false,overlay=null,entryButtons=null,field=null;
+  const dos=computer?.dos;
+  function refresh(){
+    if(!entryButtons)return;
+    entryButtons.replaceChildren();
+    for(const entry of dos.entries()){
+      const button=document.createElement('button');button.type='button';
+      button.textContent=entry.name+(entry.directory?' /':'');
+      button.addEventListener('click',()=>{dos.execute((entry.directory?'CD ':'TYPE ')+entry.name);refresh();});
+      entryButtons.append(button);
+    }
+  }
+  function closeDOS({notify=true}={}){
+    if(!activeDOS)return false;
+    activeDOS=false;overlay.hidden=true;document.body.classList.remove('computer-game-open');
+    if(notify)onClose();return true;
+  }
+  function createOverlay(){
+    overlay=document.createElement('section');overlay.hidden=true;
+    overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','Mother’s computer - Hercules thesis DOS files');
+    Object.assign(overlay.style,{position:'fixed',inset:'0',zIndex:'10000',background:'rgba(0,0,0,.85)',padding:'12px',overflow:'auto',color:'white',fontFamily:'monospace'});
+    const body=document.createElement('div');
+    Object.assign(body.style,{maxWidth:'680px',margin:'0 auto',background:'#1c2541',padding:'14px',borderRadius:'8px'});
+    const heading=document.createElement('h2');heading.textContent='Mother’s computer';
+    const caption=document.createElement('p');caption.textContent='Hercules thesis - reconstructed DOS file system';
+    const control=document.createElement('div');Object.assign(control.style,{display:'flex',gap:'8px',flexWrap:'wrap',margin:'8px 0'});
+    function button(label,action,where=control){const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',action);where.append(b);return b;}
+    button('Return to room',()=>closeDOS());
+    button('Space Invaders',()=>{closeDOS({notify:false});if(arcade.open())computer.showArcade?.();else onClose();});
+    button('DIR',()=>{dos.execute('DIR');refresh();});
+    button('CD ..',()=>{dos.execute('CD ..');refresh();});
+    button('HELP',()=>{dos.execute('HELP');refresh();});
+    const screen=dos.canvas;
+    Object.assign(screen.style,{width:'100%',height:'auto',display:'block',imageRendering:'pixelated',background:'#102dcc'});
+    const form=document.createElement('form');Object.assign(form.style,{display:'flex',gap:'6px',marginTop:'8px'});
+    field=document.createElement('input');field.type='text';field.placeholder='DIR, CD NOTES, TYPE OUTLINE.TXT';field.autocomplete='off';field.spellcheck=false;field.setAttribute('aria-label','DOS command');Object.assign(field.style,{flex:'1',minWidth:'0',padding:'8px',fontFamily:'monospace'});
+    const submit=document.createElement('button');submit.type='submit';submit.textContent='Enter';form.append(field,submit);
+    form.addEventListener('submit',e=>{e.preventDefault();dos.execute(field.value);field.value='';refresh();});
+    entryButtons=document.createElement('div');Object.assign(entryButtons.style,{display:'flex',flexWrap:'wrap',gap:'6px',marginTop:'8px'});
+    body.append(heading,caption,control,screen,form,entryButtons);overlay.append(body);document.body.append(overlay);
+  }
+  function open(){
+    if(activeDOS||arcade.active)return true;
+    if(!dos?.canvas||computer.isAvailable?.()===false||!canOpen())return false;
+    if(!overlay)createOverlay();
+    computer.setOn(true);computer.showDOS?.();
+    activeDOS=true;overlay.hidden=false;document.body.classList.add('computer-game-open');refresh();onOpen();
+    if(typeof matchMedia==='function'&&matchMedia('(pointer:fine)').matches)field.focus({preventScroll:true});
+    return true;
+  }
+  function close(){return activeDOS?closeDOS():arcade.close();}
+  function update(dt){
+    if(activeDOS){if(computer.isAvailable?.()===false||!computer.getState().on)closeDOS();return;}
+    arcade.update(dt);
+  }
+  function handleKeyDown(e){
+    if(!activeDOS)return arcade.handleKeyDown(e);
+    if(e.code==='Escape'){e.preventDefault();closeDOS();}
+    return true;
+  }
+  return {open,close,update,pause:()=>activeDOS?true:arcade.pause(),handleKeyDown,
+    handleKeyUp:e=>activeDOS?true:arcade.handleKeyUp(e),
+    get active(){return activeDOS||arcade.active;},
+    getState:()=>({active:activeDOS||arcade.active,mode:activeDOS?'dos':arcade.active?'arcade':null,dos:dos?.getState(),game:arcade.getState().game})};
+}

@@ -27,7 +27,7 @@ export function addKitchenVideoProps(T,kit,{B,C,M,group,pipe,chrome,dark,wood,iv
     g.translate(0,0,-sd/2);return M(p,n,g,mat,x,y,z);
   }
   // The stepped chrome motor is a conspicuous silhouette in IMG_0197.
-  const blender=group(prep,'Photographed chrome blender',-.145,.900,-.025);
+  const blender=group(prep,'Photographed chrome blender',-.085,.900,-.025);
   lathe(blender,'Blender black foot',[[0,0],[.080,0],[.087,.006],[.087,.012],[0,.012]],dark);
   lathe(blender,'Blender ribbed polished motor',[[0,.010],[.085,.010],[.088,.020],[.080,.030],[.078,.040],[.085,.048],[.082,.057],[.071,.062],[.074,.077],[.080,.082],[.075,.094],[.065,.099],[.068,.114],[.073,.119],[.066,.132],[.057,.140],[.058,.162],[.053,.169],[0,.169]],polished,32);
   C(blender,'Blender dark jar coupling',.052,.056,.013,0,.173,0,dark,24);
@@ -56,7 +56,7 @@ export function addKitchenVideoProps(T,kit,{B,C,M,group,pipe,chrome,dark,wood,iv
   B(toaster,'Toaster dark lever',.023,.010,.023,.137,.131,.019,dark);
   C(toaster,'Toaster browning dial',.015,.015,.008,.076,.048,.084,dark,16).rotation.x=Math.PI/2;
   // A pale processor motor is shown with its bowl removed beside the blender.
-  const processor=group(prep,'Pale small-appliance motor base',.190,.900,.105);
+  const processor=group(prep,'Cuisinart motor base to the left of blender',-.300,.900,-.125);
   softBox(processor,'Small-appliance black foot',.190,.014,.161,0,.007,0,dark,.006);
   softBox(processor,'Small-appliance pale body',.199,.089,.169,0,.054,0,ivory,.017);
   C(processor,'Small-appliance round top',.084,.085,.016,0,.101,0,ivory,24);

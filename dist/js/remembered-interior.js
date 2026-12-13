@@ -6,6 +6,7 @@
 import {createFurnishingKit} from './furnishing-kit.js';
 import {comicArtwork} from './bedroom-photo-assets.js';
 import {createSpaceInvaders} from './space-invaders.js';
+import {createHerculesDOS} from './hercules-dos.js';
 
 export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,timeMachineTexture=null,offOnACometTexture=null,tvSlideshow=null,onTVPowerChange=null,spaceInvadersOptions={}}={}){
   const kit=createFurnishingKit(THREE,plan,'Remembered furniture and electronics');
@@ -283,7 +284,8 @@ export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,ti
 
   const televisionImage=tvSlideshow?.texture||null;
   const computerGame=createSpaceInvaders(THREE,spaceInvadersOptions);
-  const computerImage=computerGame.texture;
+  const dos=createHerculesDOS(THREE,spaceInvadersOptions);
+  const computerImage=dos.texture;
   function powerSwitch({id,name,roomId,x,z,y,range,furnishingIds,screen,lamp,texture,offColor,onColor,label,initialOn=false,onPowerChange=null}){
     let on=Boolean(initialOn);
     function apply(){
@@ -299,10 +301,12 @@ export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,ti
   }
   const interactives=[
     powerSwitch({id:'family-tv-power',name:'Family-room television',label:'TV',roomId:'family',x:-1.858,z:-10.63,y:plan.floorY+.54,range:2.2,furnishingIds:['family-console-tv'],screen:tvScreen,lamp:tvLamp,texture:televisionImage,offColor:0x283632,onColor:0x101512,initialOn:true,onPowerChange:onTVPowerChange||((on)=>tvSlideshow?.setPlaying(on))}),
-    powerSwitch({id:'office-computer-power',name:'Office computer',label:'computer',roomId:'office',x:4.108,z:-6.767,y:plan.floorY+.974,range:1.65,furnishingIds:['office-computer','office-desk-main','office-keyboard'],screen:computerScreen,lamp:computerLamp,texture:computerImage,offColor:0x373c46,onColor:0x102dcc,onPowerChange:on=>{if(!on)computerGame.pause();}}),
+    powerSwitch({id:'office-computer-power',name:'Office computer',label:'computer',roomId:'office',x:4.108,z:-6.767,y:plan.floorY+.974,range:1.65,furnishingIds:['office-computer','office-desk-main','office-keyboard'],screen:computerScreen,lamp:computerLamp,texture:computerImage,offColor:0x373c46,onColor:0x102dcc,initialOn:true,onPowerChange:on=>{if(!on)computerGame.pause();}}),
   ];
   const model=kit.finish(),officePower=interactives.find(target=>target.id==='office-computer-power');
-  officePower.game=computerGame;
+  officePower.game=computerGame;officePower.dos=dos;
+  officePower.showDOS=()=>{if(officePower.getState().on){computerScreen.map=dos.texture;computerScreen.color.setHex(dos.texture?0xffffff:0x102dcc);computerScreen.needsUpdate=true;}};
+  officePower.showArcade=()=>{if(officePower.getState().on){computerScreen.map=computerGame.texture;computerScreen.color.setHex(computerGame.texture?0xffffff:0x102dcc);computerScreen.needsUpdate=true;}};
   officePower.isAvailable=()=>model.group.visible&&[1981,1987].includes(model.getEra());
   function setEra(year){
     const previous=model.getEra(),result=model.setEra(year);
@@ -314,6 +318,6 @@ export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,ti
     'The family couch and paired armchairs, console TV, and comics follow IMG_9940.jpeg. Office equipment follows the home video. The photographed child bedroom and closet have dedicated builders.',
     'Furniture models and textiles are authored interpretations. The television alone displays the full reference photographs. The office CRT shows a playable original Space Invaders interpretation with white pixel characters on saturated blue.',
     'The child drawer chest moves 0.72 m west along the same wall to provide access beside the east-wall bed. No room geometry changes.',
-    'The television starts on with a silent, five-second looping photo slideshow. Space pauses it by turning the TV off, and resumes it when switched back on. The office computer starts off. Its game and the enlarged player share one canvas texture, and leaving the game pauses it.',
+    'The television starts on with a silent, five-second looping photo slideshow. Space pauses it by turning the TV off, and resumes it when switched back on. The office computer starts on in the reconstructed Hercules thesis DOS directory; Space Invaders remains optional. Its game and the enlarged player share one canvas texture, and leaving the game pauses it.',
   ]};
 }

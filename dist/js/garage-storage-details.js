@@ -113,10 +113,10 @@ export function addGarageStorageDetails(THREE,kit,site,bounds){
   const deckAboveFloor=.9144,deckTop=.148,rackBottom=deckAboveFloor-deckTop;
   const rackHeight=ceilingHeight-rackBottom,rackWidth=2.10,rackDepth=1.20;
   const rackDef={...common,id:'garage-ceiling-timber-storage-shelf',
-    name:'West wall ceiling-supported timber garage storage platform',x:left+.02+rackWidth/2,z:back+2.05,
+    name:'West wall ceiling-supported timber garage storage platform',x:left+.02+rackWidth/2,z:back+.60,
     width:rackWidth,depth:rackDepth,height:rackHeight,bottom:rackBottom,
     sourcePhotos:['IMG_0239.jpeg','IMG_0240.jpeg'],
-    notes:'Jared’s correction lowers the top of the wooden deck to three feet (.9144 m) above the garage floor and places the entire built-in platform on the west side, completely left of the workbench. Long wood ceiling hangers, bolted corner braces and a wall ledger support the heavy timber deck without floor posts. Its dimensions fit between the parked tricycle and the west-wall ladder, clear of the saw and garage-door travel.'};
+    notes:'Jared’s correction lowers the top of the wooden deck to three feet (.9144 m) above the garage floor and places the entire built-in platform on the west side, completely left of the workbench. Long wood ceiling hangers, bolted corner braces and a wall ledger support the heavy timber deck without floor posts. The deck now meets the north back wall as well as the west wall, completely west of the saw and bench.'};
   const rack=kit.item(rackDef);
   for(const z of [-.55,.55])box(rack,'overhead shelf long timber rim beam',0,.055,z,rackWidth,.11,.10,mat.timberEdge);
   for(const x of [-.96,-.48,0,.48,.96])box(rack,'overhead shelf underside timber cross bearer',x,.06,0,.09,.10,1.10,mat.timberEdge);
@@ -124,6 +124,7 @@ export function addGarageStorageDetails(THREE,kit,site,bounds){
   // This ledger meets the west lining; it is a structural connection, not
   // another leg or a barrier projected across the garage floor.
   box(rack,'overhead shelf west wall timber ledger',-.999,.055,0,.102,.11,1.00,mat.timberEdge);
+  box(rack,'overhead shelf rear wall timber ledger',0,.055,-.55,2.00,.11,.10,mat.timberEdge);
   for(const z of [-.43,0,.43])rod(rack,'overhead shelf wall ledger fixing',[-1.048,.055,z],[-.938,.055,z],.010,mat.darkMetal,8);
   for(const x of [-.96,.96])for(const z of [-.52,.52]){
     const start=.08,finish=rackHeight;

@@ -11,12 +11,13 @@ export function buildFrontCornerPieces(w,plan){
   const cornerZ=plan.frontRoomLayout.northZ+.67;
   // The desk's back meets the living face of the divider. Its writing side
   // faces east into the room; the long dimension follows the north-south wall.
-  const deskPlace=[divider+wallHalf+.30,cornerZ,Math.PI/2];
-  const desk=part('lincoln-desk','Lincoln secretary desk',deskPlace,[1180,558,1700],null,{
+  const deskPlace=[divider+wallHalf+.21,cornerZ,Math.PI/2];
+  const desk=part('lincoln-desk','Lincoln secretary desk',deskPlace,[826,390.6,1190],null,{
     sourcePhoto:'IMG_0270.jpeg',sourcePhotos:['IMG_0270.jpeg','IMG_0271.jpeg'],source:'Jared’s corrected photographs and confirmed room placement',
     category:'furniture',symbol:'desk',collide:true,confirmedPlacement:true,
-    notes:'The corrected front and oblique photographs show a tall warm reddish walnut secretary: broad cornice, upper drawer with keyhole, large recessed fall-front with a hanging tassel, projecting writing shelf, one lower drawer with two wood knobs, and tall angular legs with turned collars and feet. It retains the northwest living-room position and 1.18 by .558 m footprint. The 1.70 m height and concealed joinery are estimated from the photographs.'
+    notes:'The corrected front and oblique photographs show a tall warm reddish walnut secretary: broad cornice, upper drawer with keyhole, large recessed fall-front with a hanging tassel, projecting writing shelf, one lower drawer with two wood knobs, and tall angular legs with turned collars and feet. It retains the northwest living-room position and 0.826 by .391 m footprint after the 30% reduction. The 1.19 m height and concealed joinery are estimated from the photographs.'
   });
+  desk.scale.setScalar(.0007);
   const deskWood=material('Lincoln secretary warm reddish walnut',0x70452e,{wood:true,roughness:.38});
   const deskPanel=material('Lincoln secretary softly polished walnut panels',0x784a31,{wood:true,roughness:.34});
   const deskEdge=material('Lincoln secretary shaped walnut edges',0x865638,{wood:true,roughness:.36});

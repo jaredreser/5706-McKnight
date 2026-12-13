@@ -249,7 +249,7 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
   B(fridge,'freezer dark gasket',.721,.016,.012,0,1.194,.335,dark);
   for(const [y,h] of [[.938,.37],[1.443,.30]]){B(fridge,'refrigerator vertical handle',.023,h,.042,-.275,y,.365,chrome);for(const side of [-1,1])B(fridge,'fridge handle bracket',.026,.025,.030,-.275,y+side*(h/2-.015),.343,chrome);}
   B(fridge,'small fridge badge',.10,.025,.005,.21,1.70,.336,chrome);
-  const cookie=kit.item({id:'kitchen-cookie-counter',name:'Counter with cookie jar',roomId:'kitchen',x:eastBankX,z:-9.09,width:.43,depth:.88,height:1.24,yaw:eastYaw,category:'kitchen',symbol:'counter',sourcePhoto:'IMG_0035.jpeg',
+  const cookie=kit.item({id:'kitchen-cookie-counter',name:'Stepped tiled counter with cookie jar, fruit and telephone',roomId:'kitchen',x:eastBankX,z:-9.09,width:.43,depth:.88,height:1.36,yaw:eastYaw,category:'kitchen',symbol:'counter',sourcePhoto:'IMG_0035.jpeg',
     notes:'The photographed rounded tan glazed cookie crock rests on its original-size counter, which follows the shared kitchen/TV-room divider west with the appliance bank. Dark reddish-brown rim, stepped lid, disk-topped knob and small ceramic side lugs follow the photograph. Dimensions, hidden reverse and glaze colors are estimates; no maker or date is asserted.'});
   cabinet(cookie,.405,.865,.58,1,true);
   // IMG_0121 looks past the jar to the breakfast table. Complete the
@@ -273,7 +273,44 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
   }
   // IMG_0035 shows a squat glazed pottery crock, not the earlier ochre
   // cylinder with a label. Keep its remembered counter and horizontal center.
-  const jar=group(cookie,'Photographed rounded ceramic cookie jar',0,.900,.012);
+  // IMG_0229: raised back step, fruit plate and cream corded push-button phone.
+  const raisedTop=1.020;
+  B(cookie,'Raised rear counter step structure',.430,.085,.320,0,.9425,-.232,wood);
+  counter(cookie,'Raised rear tiled step',.430,.035,.320,0,raisedTop-.0175,-.232);
+  B(cookie,'Early pale blue riser',.430,.109,.008,0,.955,-.068,blue).userData.eras=[1981];
+  B(cookie,'Raised step grout face',.430,.109,.008,0,.955,-.068,tileGrout).userData.eras=[1987];
+  for(let i=0;i<4;i++)B(cookie,'Raised step dark ceramic riser tile',.103,.104,.010,-.162+i*.108,.955,-.063,navyTiles[i%3]).userData.eras=[1987];
+  const jar=group(cookie,'Photographed rounded ceramic cookie jar',0,raisedTop,-.232);
+  const fruitPlate=kit.material('Dark glazed fruit platter',0x354238,{roughness:.39,wood:false});
+  const appleGreen=kit.material('Green apple skin',0x79a93a,{roughness:.42,wood:false});
+  const appleRed=kit.material('Red apple skin',0xb43d32,{roughness:.43,wood:false});
+  const bananaYellow=kit.material('Ripe banana peel',0xe9ca45,{roughness:.55,wood:false});
+  const orangeFruit=kit.material('Orange peel',0xe78931,{roughness:.83,wood:false});
+  const fruitStem=kit.material('Fruit stems',0x675032,{roughness:.91,wood:false});
+  const fruit=group(cookie,'Fruit plate with apples, bananas and oranges',-.078,.900,.140);
+  const plate=M(fruit,'Shallow oval ceramic fruit plate',new THREE.SphereGeometry(1,24,10),fruitPlate,0,.012,0);plate.scale.set(.125,.013,.115);
+  for(const [i,xx,zz]of [[0,-.067,.040],[1,-.007,.055],[2,.058,.035]]){
+    const a=M(fruit,'Fresh apple '+i,new THREE.SphereGeometry(1,16,12),i===2?appleRed:appleGreen,xx,.054,zz);a.scale.set(.037,.036,.036);
+    C(fruit,'Apple stem',.0028,.0035,.015,xx,.091,zz,fruitStem,6);
+  }
+  for(const [xx,zz]of [[.064,-.038],[-.071,-.045]]){
+    const o=M(fruit,'Orange on fruit plate',new THREE.SphereGeometry(.036,16,10),orangeFruit,xx,.055,zz);o.scale.y=.94;
+  }
+  for(let i=0;i<3;i++){
+    const yy=.075+i*.018,zz=-.041+i*.026;
+    pipe(fruit,'Curved yellow banana',[[ -.073,yy+.032,zz],[-.047,yy+.004,zz],[.002,yy-.008,zz],[.050,yy+.011,zz],[.078,yy+.037,zz]],.016,bananaYellow);
+    M(fruit,'Banana brown tip',new THREE.SphereGeometry(.007,8,5),fruitStem,.078,yy+.037,zz);
+  }
+  const phone=group(cookie,'Cream push-button kitchen telephone',.137,.900,.155);
+  const phoneBody=kit.material('Kitchen telephone warm ivory plastic',0xe6dcc0,{roughness:.46,wood:false});
+  B(phone,'Telephone sloping base',.133,.035,.177,0,.022,0,phoneBody);
+  B(phone,'Telephone raised control face',.128,.018,.160,0,.046,-.005,phoneBody).rotation.x=.13;
+  B(phone,'Dark telephone keypad recess',.058,.007,.083,.027,.058,.020,dark);
+  for(let row=0;row<4;row++)for(let col=0;col<3;col++)B(phone,'Telephone push button',.013,.006,.014,.009+col*.018,.063,-.010+row*.019,ivory);
+  B(phone,'Telephone handset grip',.039,.033,.099,-.037,.064,-.004,phoneBody);
+  for(const end of [-1,1])B(phone,'Telephone handset enlarged end',.052,.040,.042,-.037,.061,end*.062,phoneBody);
+  pipe(phone,'Telephone short cord',[[ -.04,.050,-.074],[-.063,.021,-.095],[-.040,.012,-.121],[.007,.012,-.115]],.004,dark);
+
   const jarBody=kit.material('Photographed cookie jar warm tan ceramic glaze',0xc2a17b,{roughness:.27,wood:false});
   const jarLid=kit.material('Photographed cookie jar pale tan stepped lid',0xc4ae8b,{roughness:.30,wood:false});
   const jarRim=kit.material('Photographed cookie jar reddish brown glazed rim',0x694438,{roughness:.24,wood:false});
@@ -608,11 +645,11 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
   const jarDimensions=new THREE.Vector3();jarBounds.getSize(jarDimensions);
   const result=kit.finish();
   result.group.userData.cookieJar={sourcePhoto:'IMG_0035.jpeg',supportId:'kitchen-cookie-counter',eras:[1981,1987],
-    worldCenter:[jarCenter.x,jarCenter.y,jarCenter.z],supportTopAboveFloor:.900,supportTopWorld:plan.floorY+.900,
+    worldCenter:[jarCenter.x,jarCenter.y,jarCenter.z],supportTopAboveFloor:raisedTop,supportTopWorld:plan.floorY+raisedTop,
     geometryBounds:{min:jarBounds.min.toArray(),max:jarBounds.max.toArray()},worldDimensions:jarDimensions.toArray(),
     estimatedBodyDiameter:.296,lidDiameter:.278,knobDiameter:.076,height:.309,
     details:['Rounded tan glazed ceramic body','Dark reddish-brown neck and fine lid edge','Gently conical stepped lid','Short gray-brown pedestal with broad disk knob','Two small side lug handles','Restrained throwing rings and irregular glaze'],
-    counterGeometryChanged:false,counterColliderChanged:eastBankShiftX!==0,counterTranslationX:eastBankShiftX,separateCollider:false,labelRemoved:true,
+    counterGeometryChanged:true,counterColliderChanged:true,counterTranslationX:eastBankShiftX,separateCollider:false,labelRemoved:true,
     uncertainty:'Visible shape and finish follow the photograph. Absolute size, concealed reverse handle and glaze variation are estimates. No manufacturer or historical production date is inferred.'};
   result.group.userData.counterFinish={
     westWorktops:'Smooth pale surfaces on the microwave corner, sink, dishwasher, small-appliance counter and peninsula, from IMG_0188 and IMG_0192–0202',

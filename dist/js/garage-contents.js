@@ -196,7 +196,7 @@ export function buildGarageContents(THREE,site){
   // IMG_0241 shows the low, stretched tricycle with a broad black saddle,
   // thick rear tires and high curved chrome bars. The video tint is not paint.
   const trike=item('garage-tricycle','Low dark blue tricycle',left+.68,back+.68,.79,1.28,.92,Math.PI,
-    'IMG_0241 refines the dark blue curved frame, low black saddle, black grips, large front wheel and two smaller thick rear wheels. The established rear-west garage position and both-year presence remain. Wheel construction, hidden fittings and metre dimensions are interpreted.');
+    'IMG_0241 refines the dark blue curved frame, low black saddle, black grips, large front wheel and two smaller thick rear wheels. Parked just outside the garage on the driveway apron in both childhood years. Wheel construction, hidden fittings and metre dimensions are interpreted.');
   function trikeWheel(x,y,z,r,width,frontWheel=false){
     const firstPart=trike.children.length;
     const tire=mesh(trike,'Tricycle thick rounded black tire',new THREE.TorusGeometry(r-width*.35,width*.35,10,56),mat.black,x,y,z);tire.rotation.y=Math.PI/2;
@@ -250,6 +250,9 @@ export function buildGarageContents(THREE,site){
     for(let j=-2;j<=2;j++)box(trike,'Tricycle pedal tread ridge',s*.148+j*.020,frontRadius+s*.063+.017,frontZ+s*.051,.007,.005,.066,mat.steel);
     for(const part of trike.children.slice(firstCrankPart))part.userData.motion='cycle-tricycle-front-wheel';
   }
+  rod(trike,'Tricycle small silver bell clamp',[.172,.853,-.181],[.172,.878,-.181],.021,mat.trikeChrome,16);
+  const bell=mesh(trike,'Tricycle circular silver bell button',new THREE.SphereGeometry(.031,16,10),mat.trikeChrome,.172,.894,-.181);bell.scale.y=.36;
+  rod(trike,'Tricycle silver bell thumb striker',[.153,.879,-.163],[.139,.88,-.142],.007,mat.steel,10);
   trike.traverse(part=>{if(part.isMesh&&!part.userData.motion)part.userData.motion='cycle-tricycle-body';});
 
   // Southeast tools begin the east-wall sequence, north of the side doorway.
@@ -282,6 +285,9 @@ export function buildGarageContents(THREE,site){
       {name:'Tricycle right rear wheel rotation',motion:'cycle-tricycle-right-wheel',center:[.29,rearRadius,rearZ],radius:rearRadius}
     ]
   })];
+  // Park beside the west edge of the driveway apron, clear of the garage doors.
+  const trikeHome={x:left+.43,y:(site.yardHeight??.15)+.018,z:g.z1+1.15,yaw:Math.PI};
+  rideables[0].updatePose(trikeHome);Object.assign(rideables[0].home,trikeHome);
   Object.assign(result.items.find(entry=>entry.id==='garage-tricycle'),{
     sourcePhotos:['IMG_0241.jpeg'],
     photoRefinements:{frame:'Low, stretched dark-blue frame',seat:'Broad low black saddle',wheels:'Large front wheel and two smaller thick rear wheels',grips:'Black',dimensionsEstimated:true}
@@ -298,8 +304,8 @@ export function buildGarageContents(THREE,site){
   }
   return {...result,setEra,rideables,notes:[
     'The photo-informed workbench, hanging chairs, wooden ceiling storage, eagle rug and horizontal aluminum ladder appear in both years; vehicles remain outside.',
-    'IMG_0241 refines the tricycle into a low dark-blue frame with a broad black saddle, curved chrome bars, black grips and thick tires. It starts in its established garage position in both years and the child can ride and park it. The smaller green bicycle remains exclusive to 1987.',
-    'The lowered storage platform has its deck three feet above the floor, near the west wall and completely west of the workbench. It fits forward of the parked tricycle and saw and north of the horizontal ladder. Both front bays, the central walking aisle, moving garage doors and southeast pedestrian doorway stay accessible.',
+    'IMG_0241 refines the tricycle into a low dark-blue frame with a broad black saddle, curved chrome bars, black grips and thick tires. It starts outside the garage in both years and the child can ride and park it. The smaller green bicycle remains exclusive to 1987.',
+    'The lowered storage platform has its deck three feet above the floor, near the west wall and completely west of the workbench. It meets the north and west walls, wholly west of the saw and bench. Both front bays, the central walking aisle, moving garage doors and southeast pedestrian doorway stay accessible.',
     'All remembered contents are absent in 2026. The garage shell and door controls remain available; returning to childhood restores contents according to the selected year and visibility setting.'
   ]};
 }

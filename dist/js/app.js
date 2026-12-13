@@ -28,7 +28,7 @@ import {createBackyardPlayController} from './backyard-play.js';
 import {createTimeTravelController} from './time-travel.js';
 import {createPerspectiveControls} from './perspective-controls.js';
 import {createGameInput} from './game-input.js';
-import {createOfficeGameUI} from './office-game-ui.js';
+import {createOfficeComputerUI} from './office-game-ui.js';
 import {createCompass} from './compass.js';
 import {walkView,walkingFov,getPerspectiveProfile,perspectiveRoles} from './walk-view.js';
 import {daylightSky,buildDaylightSky} from './sky.js';
@@ -108,6 +108,10 @@ let perspectiveControls;
 const currentProfile=()=>getPerspectiveProfile(furnishings.getEra(),perspectiveControls?.getPerspective()??initialPerspective);
 const driving=createDrivingController({THREE,site,vehicles,colliders,surfaceHeight,getProfile:currentProfile});
 const timeMachine=backyard.timeMachine;
+// A first visit to the interior earns the cart; later years cannot bypass this gate.
+let enteredHouseOnce=false;
+try{enteredHouseOnce=localStorage.getItem('mcknight.houseVisited.v1')==='1';}catch{}
+timeMachine.setDiscovered(enteredHouseOnce);
 const timeMachineRideable=createTimeMachineRideable(timeMachine);
 const cycles=createCycleRidingController({THREE,site,photoProps,garage:house.garage,colliders,surfaceHeight,getProfile:currentProfile,ramps:neighborhood.ramps,extraRideables:[timeMachineRideable]});
 const play=createBackyardPlayController({THREE,site,backyard,colliders,surfaceHeight,getProfile:currentProfile});
@@ -121,7 +125,7 @@ const timeTravel=createTimeTravelController({machine:timeMachine,getProfile:curr
   }});
 const input=createGameInput();
 const officeComputer=furnishings.interactives.find(target=>target.id==='office-computer-power');
-const computerArcade=createOfficeGameUI({document,computer:officeComputer,
+const computerArcade=createOfficeComputerUI({document,computer:officeComputer,
   canOpen:()=>view==='walk'&&!driving.active&&!cycles.active&&!play.active&&!timeTravel.active&&
     furnishings.group.visible&&Math.hypot(walkPos.x-officeComputer.x,walkPos.z-officeComputer.z)<=officeComputer.range&&visibleInteraction(officeComputer),
   onOpen:()=>{resetControls();updatePlayHUD();},
@@ -281,7 +285,7 @@ function pointerUp(e){
 }
 canvas.addEventListener('pointerdown',pointerDown);canvas.addEventListener('pointermove',pointerMove);canvas.addEventListener('pointerup',pointerUp);canvas.addEventListener('pointercancel',pointerUp);canvas.addEventListener('contextmenu',e=>e.preventDefault());
 canvas.addEventListener('wheel',e=>{e.preventDefault();if(computerArcade.active)return;const f=Math.exp(e.deltaY*.001);if(isPlan()){ortho.zoom=THREE.MathUtils.clamp(ortho.zoom/f,.45,6);ortho.updateProjectionMatrix();}else if(view==='walk'){if(!driving.active&&!cycles.active&&!play.active&&!timeTravel.active)moveWalk(0,-Math.sign(e.deltaY)*.20*(currentProfile().isCrawling?.2:1));}else distance=THREE.MathUtils.clamp(distance*f,6,110);},{passive:false});
-const gameKeys=new Set(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD','Space','ShiftLeft','ShiftRight']);
+const gameKeys=new Set(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD','Space','ShiftLeft','ShiftRight','KeyB']);
 window.addEventListener('keydown',e=>{
   if(computerArcade.active){computerArcade.handleKeyDown(e);return;}
   const focusedUI=e.target instanceof Element?e.target.closest('button,input,select,textarea,a,[contenteditable="true"]'):null;
@@ -294,6 +298,7 @@ window.addEventListener('keydown',e=>{
   if(fresh&&!e.repeat&&e.code==='Space'&&view==='walk')interact();
   if(fresh&&e.code==='Escape'&&view==='walk')chooseView('aerial');
   if(fresh&&e.code==='KeyR')chooseView('front');
+  if(fresh&&e.code==='KeyB'&&view==='walk')ringTricycleBell();
 });
 window.addEventListener('keyup',e=>{if(computerArcade.active)computerArcade.handleKeyUp(e);else input.setKey(e.code,false,performance.now());});
 window.addEventListener('blur',()=>{resetControls();driving.pause();cycles.pause();play.pause();computerArcade.pause();});
@@ -310,6 +315,24 @@ $('#joystick').addEventListener('pointermove',e=>{if(e.pointerId===joyId)setJoy(
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])$('#joystick').addEventListener(ev,e=>{if(e.pointerId!==joyId)return;joyId=null;input.setJoystick(0,0,performance.now());$('#joystick-knob').style.transform='';});
 $('#interact').addEventListener('click',()=>{interact();if(!computerArcade.active)canvas.focus({preventScroll:true});});
 $('#time-machine-travel').addEventListener('click',()=>{beginTimeTravel();canvas.focus({preventScroll:true});});
+let bellAudio=null;
+function ringTricycleBell(){
+  if(cycles.active?.cycle.kind!=='tricycle'||view!=='walk'||computerArcade.active)return false;
+  notifyPlayer('Ring ring!');
+  if($('#sound-toggle')?.getAttribute('aria-pressed')==='false')return true;
+  const Audio=globalThis.AudioContext||globalThis.webkitAudioContext;if(!Audio)return true;
+  try{
+    bellAudio ||= new Audio();if(bellAudio.state==='suspended')bellAudio.resume().catch(()=>{});
+    const now=bellAudio.currentTime;
+    for(const [offset,freq,volume]of [[0,1380,.055],[0,2080,.024],[.13,1380,.045],[.13,2080,.019]]){
+      const oscillator=bellAudio.createOscillator(),gain=bellAudio.createGain();oscillator.type='sine';oscillator.frequency.value=freq;
+      gain.gain.setValueAtTime(volume,now+offset);gain.gain.exponentialRampToValueAtTime(.0001,now+offset+.24);
+      oscillator.connect(gain);gain.connect(bellAudio.destination);oscillator.start(now+offset);oscillator.stop(now+offset+.25);
+    }
+  }catch{}
+  return true;
+}
+$('#tricycle-bell').addEventListener('click',()=>{ringTricycleBell();canvas.focus({preventScroll:true});});
 
 let messageUntil=0;
 function notifyPlayer(message){$('#interaction-message').textContent=message;$('#interaction-message').hidden=false;messageUntil=performance.now()+3100;}
@@ -382,7 +405,7 @@ function interactionTarget(){
     const d=Math.hypot(target.x-walkPos.x,target.z-walkPos.z);
     if(d<distance&&d<=(target.range??1.8)&&visibleInteraction(target)){nearest=target;distance=d;}
   }
-  return nearest?{kind:'object',target:nearest,label:nearest.id==='office-computer-power'?'Play Space Invaders':nearest.getPrompt?.()||nearest.actionLabel||nearest.name}:null;
+  return nearest?{kind:'object',target:nearest,label:nearest.id==='office-computer-power'?'Use computer':nearest.getPrompt?.()||nearest.actionLabel||nearest.name}:null;
 }
 function interact(){
   const choice=interactionTarget();if(!choice)return;
@@ -413,6 +436,7 @@ function interact(){
   updatePlayHUD();
 }
 function updatePlayHUD(){
+  $('#tricycle-bell').hidden=view!=='walk'||cycles.active?.cycle.kind!=='tricycle'||computerArcade.active;
   $('#time-machine-travel').hidden=view!=='walk'||cycles.active?.cycle!==timeMachineRideable||timeTravel.active||computerArcade.active;
   if(view!=='walk')return;
   updatePerspectiveLens();
@@ -487,6 +511,12 @@ function animate(now){
       perspective.position.copy(walkPos);perspective.rotation.order='YXZ';perspective.rotation.set(walkPitch,walkYaw,0);
     }
     if(!driving.active){
+      if(!enteredHouseOnce&&!cycles.active&&!play.active&&roomAt(walkPos.x,walkPos.z)){
+        enteredHouseOnce=true;try{localStorage.setItem('mcknight.houseVisited.v1','1');}catch{}
+        timeMachine.setDiscovered(true);
+        const appeared=timeMachine.colliders.filter(c=>c.enabled!==false);
+        driving.clearNewObstacles(appeared);cycles.clearNewObstacles(appeared);
+      }
       house.updateDoors(walkPos,dt);
       interior.closet.update(walkPos,dt);
       interior.bedroomCloset.update(walkPos,dt);
@@ -630,7 +660,7 @@ const interiorViews={
   'barn':[3.963,-3.252,2.65,-3.035,-0.086,{height:1.685,fov:48}],
   'alphie':[3.483,-3.522,2.653,-3.522,-.098,{height:1.275,fov:32,frameAspect:1.47}],
   'closet-games':[4.801,-3.975,4.815,-5.166,-0.177,{height:0.416,fov:29}],
-  'smu':[4.628,-4.320,4.64,-5.060,-.072,{height:.397,fov:29}],
+  'smu':[4.628,-4.320,4.64,-5.300,-.072,{height:.397,fov:29}],
   'dinosaur':[3.426,-3.238,2.63,-2.532,-0.117,{height:1.704,fov:28}],
   'toy-plane':[3.478,-3.59,2.65,-3.466,-0.12,{height:0.275,fov:28}],
   'desk-toys':[4.315,-4.282,5.21,-4.475,-0.197,{height:0.409,fov:42,frameAspect:1.25}],

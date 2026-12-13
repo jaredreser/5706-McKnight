@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {createHerculesDOS} from '../dist/js/hercules-dos.js';
+const dos=createHerculesDOS({});
+assert.deepEqual(dos.getState().path,['THESIS']);
+assert(dos.entries().some(x=>x.name==='NOTES'&&x.directory));
+dos.execute('CD NOTES');assert.deepEqual(dos.getState().path,['THESIS','NOTES']);
+dos.execute('TYPE LION.TXT');assert(dos.getState().lines.some(s=>s.includes('Nemean lion')));
+dos.execute('CD ..');assert.deepEqual(dos.getState().path,['THESIS']);
+dos.execute('CD MISSING');assert.deepEqual(dos.getState().path,['THESIS']);
+dos.execute('CD C:\\THESIS\\CHAPTERS');assert.deepEqual(dos.getState().path,['THESIS','CHAPTERS']);
+dos.execute('TYPE CHAP1.TXT');assert(dos.getState().lines.some(s=>s.includes('Origins')));
+dos.execute('CLS');assert.deepEqual(dos.getState().lines,[]);
+dos.execute('HELP');assert(dos.getState().lines.some(s=>s.includes('List directory')));
+console.log('Hercules DOS navigation checks passed.');
