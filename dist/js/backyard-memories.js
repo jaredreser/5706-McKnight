@@ -9,6 +9,7 @@ import {createFurnishingKit} from './furnishing-kit.js';
 import {buildPhotographedPatio} from './patio-photo-set.js';
 import {addPatioGardenDetails} from './patio-garden-details.js';
 import {anchoredBatchGrowth} from './landscape-growth.js';
+import {addTexasBluebonnets} from './texas-bluebonnets.js';
 
 export function buildBackyardMemories(THREE,site,travelTo){
   const floorY=site.yardHeight??.15;
@@ -636,18 +637,12 @@ export function buildBackyardMemories(THREE,site,travelTo){
   }
 
   {
-    const p=makeItem('backyard-corner-garden','Small corner garden',7.8,-28.4,2.5,2.20,.8,{symbol:'garden',notes:'Triangular rear-east garden bed follows the sketch. Soil, edging and young vegetables are inferred.'});
+    const p=makeItem('backyard-corner-garden','Texas bluebonnets in the triangular corner garden',7.8,-28.4,2.5,2.20,.8,{symbol:'garden',sourcePhoto:'IMG_0286.jpeg',notes:'Jared identifies Texas bluebonnets in the northeast triangular bed. Blue clustered flower spikes, pale tips and palmate leaves follow the supplied close photograph. Plant counts, sizes and spacing are estimates; the original soil and low timber edging are retained.'});
     const shape=new THREE.Shape();shape.moveTo(-1.17,1.05);shape.lineTo(1.17,1.05);shape.lineTo(1.17,-1.05);shape.closePath();
     const soil=kit.mesh(p,'Triangular cultivated soil',new THREE.ShapeGeometry(shape),materials.soil,0,.065,0);soil.rotation.x=-Math.PI/2;
     const corners=[[-1.17,.1,-1.05],[1.17,.1,-1.05],[1.17,.1,1.05]];
     for(let i=0;i<3;i++)rod(p,'Low timber garden edging',corners[i],corners[(i+1)%3],.05,materials.timber,.05,5);
-    for(const [x,z] of [[-.66,-.80],[-.10,-.80],[.48,-.80],[.98,-.80],[.48,-.23],[.98,-.23],[.98,.39]]){
-      cylinder(p,'Vegetable stem',.008,.012,.28,x,.21,z,materials.leaves[0],5);
-      for(let k=0;k<5;k++){
-        const a=k*2.4;
-        const leaf=sphere(p,'Garden vegetable leaf',.11,x+Math.cos(a)*.12,.17+k*.035,z+Math.sin(a)*.12,materials.leaves[k%4],1,.35,.7);leaf.rotation.z=Math.sin(a)*.45;
-      }
-    }
+    addTexasBluebonnets(THREE,kit,p);
     // Low edging is visible but stepping into the garden is left unrestricted.
   }
 
