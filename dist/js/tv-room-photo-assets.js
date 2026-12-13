@@ -1,5 +1,5 @@
 // The drawings and visible fish-pillow fabric use their documented crops.
-// The middle shelf plate uses the complete supplied WebP at native resolution.
+// The shelf plate and living-room painting use the complete supplied WebPs.
 // Other full photographs use the separate television slideshow.
 export const tvRoomArtwork={
   portrait:{filename:'drawing-portrait.webp',width:192,height:272,textureKey:'drawingPortraitTexture',aspectKey:'drawingPortraitAspect',name:'Original childhood portrait drawing',reference:'IMG_9961.jpeg'},
@@ -7,8 +7,9 @@ export const tvRoomArtwork={
   abstract:{filename:'drawing-abstract.webp',width:256,height:200,textureKey:'drawingAbstractTexture',aspectKey:'drawingAbstractAspect',name:'Original childhood abstract drawing',reference:'IMG_9961.jpeg'},
   fishPillow:{filename:'fish-pillow.webp',width:208,height:200,textureKey:'fishPillowTexture',aspectKey:'fishPillowAspect',name:'Photographed fish-pillow fabric',reference:'IMG_9946.jpeg'},
   herculesPlate:{filename:'hercules-lion-plate.webp',width:1254,height:1254,textureKey:'herculesPlateTexture',aspectKey:'herculesPlateAspect',name:'Original Hercules and lion display plate image',reference:'7B13DB9D-CE4E-4A3A-9DE3-5701322BE587.webp'},
+  livingPainting:{filename:'village-painting.webp',url:new URL('../assets/living/village-painting.webp',import.meta.url),width:1448,height:1086,textureKey:'livingPaintingTexture',aspectKey:'livingPaintingAspect',name:'Gold-framed village painting with green mat',reference:'8A665EE0-B29C-45FD-8813-CA35A38A0E3C.webp'},
 };
-for(const entry of Object.values(tvRoomArtwork))entry.url=new URL(`../assets/tv-room/${entry.filename}`,import.meta.url);
+for(const entry of Object.values(tvRoomArtwork))entry.url??=new URL(`../assets/tv-room/${entry.filename}`,import.meta.url);
 
 export function createTVRoomPhotoAssets(THREE){
   const assets={ready:Promise.resolve(false)};

@@ -246,6 +246,21 @@ export function buildTVRoomFurniture(THREE,site,plan,assets={}){
   addEarlySofa(formerSofa);
   dateMeshes(formerSofa,1987);
 
+  // The supplied image already includes the gold frame and green mat.
+  // Keep every pixel and center it on the sofa, just in front of its wall.
+  const paintingWidth=1.40,paintingHeight=paintingWidth/(assets.livingPaintingAspect||4/3);
+  const painting=kit.item({id:'living-village-painting',name:'Gold-framed village painting above the couch',roomId:'living',
+    x:formerSofa.position.x,z:plan.frontRoomLayout.northZ+plan.wallThickness/2+.022,yaw:formerSofa.rotation.y,
+    width:paintingWidth,depth:.03,height:paintingHeight,bottom:1.17,category:'wall-art',symbol:'art',collide:false,eras:formerSofa.userData.eras,
+    sourceImage:'8A665EE0-B29C-45FD-8813-CA35A38A0E3C.webp',centeredAboveId:'living-former-family-sofa',
+    notes:'Jared supplied this complete gold-framed village painting with its green mat and requested it centered above the living-room couch. The original image is used without cropping or alteration; the estimated 1.40 m frame width preserves its 4:3 proportions.'});
+  const paintingEdge=kit.material('Living-room painting gold frame edge',0x8c662d,{roughness:.52,metalness:.35,wood:false});
+  kit.box(painting,'Shallow framed painting backing',paintingWidth,paintingHeight,.03,0,paintingHeight/2,0,paintingEdge);
+  const paintingFace=kit.material('Living-room original framed village painting',assets.livingPaintingTexture?0xffffff:0xb4ba6b,{roughness:.92,wood:false});
+  if(assets.livingPaintingTexture){paintingFace.map=assets.livingPaintingTexture;paintingFace.needsUpdate=true;}
+  const paintingImage=kit.mesh(painting,'Complete supplied gold frame, green mat and village painting',new THREE.PlaneGeometry(paintingWidth,paintingHeight),paintingFace,0,paintingHeight/2,.016);
+  paintingImage.castShadow=false;
+
   const tub=kit.item({id:'family-window-chair',name:'Apricot upholstered window chair with blue cushion',roomId:'family',eras:[1987],
     x:-2.753,z:-10.854,yaw:.106,width:.792,depth:.714,height:.875,symbol:'chair',sourcePhotos:['IMG_0115.jpeg','IMG_0120.jpeg'],
     notes:'The curved padded sides wrap around the loose blue back pillow. The home video gives the fabric a strong warm cast, so the apricot tone is approximate.'});
