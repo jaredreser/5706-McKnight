@@ -105,6 +105,7 @@ globalThis.window=globalThis;window.events={};
 window.addEventListener=(type,fn)=>(window.events[type]??=[]).push(fn);
 const touchMode=process.argv.includes('--touch');
 globalThis.matchMedia=()=>({matches:!touchMode});
+const resize=(width,height)=>{globalThis.innerWidth=width;globalThis.innerHeight=height;for(const fn of window.events.resize||[])fn({type:'resize'});};
 globalThis.innerWidth=1280;globalThis.innerHeight=800;globalThis.devicePixelRatio=1;
 const explicitAerial=process.argv.includes('--aerial');
 const entryLink=process.argv.includes('--entry');
@@ -120,6 +121,7 @@ const photoTargets={
   'smu':[4.965,-5.24],
   'dinosaur':[2.63,-2.532],
   'toy-plane':[2.65,-3.466],
+  'desk-toys':[5.21,-4.475],
   'office-bowl':[6.317,-8.535],
   'office-desk':[4.56,-6.288],
   'office-computer':[4.04,-6.715],
@@ -288,6 +290,19 @@ try{
     }
     const [cx,cz]=photoTargets[photoView];
     near(yaw,Math.atan2(x-cx,z-cz));
+    const pair={alphie:['alphie','bunny'],'desk-toys':['plush-lion','plush-cowboy']}[photoView];
+    if(pair){
+      for(const [w,h] of [[390,844],[768,768],[1280,800]]){
+        resize(w,h);tick(2);model.camera.updateMatrixWorld(true);
+        for(const key of pair){
+          const b=model.furnishings.items.find(item=>item.id==='child-'+key).geometryBounds;
+          for(const xx of [b.min[0],b.max[0]])for(const zz of [b.min[2],b.max[2]])for(const yy of [b.min[1],b.max[1]]){
+            const v=model.camera.position.clone().set(xx,yy,zz).project(model.camera);
+            assert(Math.abs(v.x)<1,key+' stays in frame at '+w+'x'+h+' (x = '+v.x+')');
+          }
+        }
+      }
+    }
     if(photoView==='child-room'){
       const surface=model.renderer.domElement;
       model.chooseView('rooms');tick(2);model.camera.updateMatrixWorld(true);
@@ -298,7 +313,7 @@ try{
       assert.equal(buttons.hidden,false);
       model.setYear(1981);tick(1);assert.equal(buttons.hidden,true);
       model.setYear(1987);tick(1);assert.equal(buttons.hidden,false);
-      for(const [id,lens,height] of [["child-room",60,1.5],["bulletin",37,1.61],["child-desk",56,1.407],["dolls",32,1.114],["red-shelves",68,1.2],["barn",48,1.685],["alphie",32,0.6],["closet-games",29,0.416],["smu",23,0.349],["dinosaur",28,1.704],["toy-plane",28,0.275]]){
+      for(const [id,lens,height] of [["child-room",60,1.5],["bulletin",37,1.61],["child-desk",56,1.407],["dolls",32,1.114],["red-shelves",68,1.2],["barn",48,1.685],["alphie",32,0.6],["closet-games",29,0.416],["smu",23,0.349],["dinosaur",28,1.704],["toy-plane",28,0.275],["desk-toys",42,0.409]]){
         model.chooseView('rooms');document.querySelector('#see-'+id).fire('click');tick(2);
         assert.equal(model.view,'walk',id+' enters walk mode');
         near(model.camera.fov,lens);
@@ -879,7 +894,6 @@ try{
 
   // The walking lens responds to actual view transitions and viewport changes.
   // These are camera/projection checks, not a claim of live-browser rendering.
-  const resize=(width,height)=>{globalThis.innerWidth=width;globalThis.innerHeight=height;for(const fn of window.events.resize||[])fn({type:'resize'});};
   const horizontalFov=()=>2*Math.atan(Math.tan(model.camera.fov*Math.PI/360)*model.camera.aspect)*180/Math.PI;
   model.chooseView('walk',[1.35,-2.5]);tick(2);
   near(model.camera.position.y-surfaceHeight(1.35,-2.5),1.50);

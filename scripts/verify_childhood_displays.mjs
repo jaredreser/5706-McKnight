@@ -44,7 +44,26 @@ assert(bounds('smu').max[0]<5.2);
 assert(bounds('brontosaurus').min[2]>bounds('barn').max[2]);
 assert(get('moccasins').z>get('crystal-birds').z);
 assert(get('alphie').z>get('bunny').z);
-const displayKeys=['bulletin','north-painting','east-drapes',...Object.keys(groups),...Object.values(groups).flat()];
+assert(bounds('alphie').max[1]<floorPlan.floorY+.69);
+const robotParts=[];
+model.group.traverse(o=>{
+  if(o.userData.furnishingIds?.includes('child-alphie'))robotParts.push(...o.userData.parts);
+});
+for(const [part,count] of [['Answer key',10],['Green function key',6],['Blank key',1],['Bellows rib',12]]){
+  assert.equal(robotParts.filter(k=>k===part).length,count,part);
+}
+const plush=['plush-lion','plush-cowboy'];
+for(const key of plush){
+  const toy=get(key),b=bounds(key),desk=bounds('north-desk');
+  assert.equal(toy.supportId,'child-photo-carpet');
+  assert.equal(toy.collide,false);
+  near(floorPlan.floorY+toy.bottom,bounds('photo-carpet').max[1]);
+  assert(b.max[0]<desk.min[0]&&desk.min[0]-b.max[0]<.05,'Against side of desk');
+  assert(b.min[0]>4.98&&b.min[2]>-4.85,'Clear of the closet');
+  assert(toy.z>desk.min[2]&&toy.z<desk.max[2]&&Math.sin(toy.yaw)<-.95);
+}
+assert(get(plush[0]).z<get(plush[1]).z);
+const displayKeys=[...plush,'bulletin','north-painting','east-drapes',...Object.keys(groups),...Object.values(groups).flat()];
 for(const year of [1987,1981,1987]){
   model.setEra(year);
   for(const key of [...displayKeys,'drawers']){
@@ -60,7 +79,7 @@ for(const year of [1987,1981,1987]){
   });
   assert.deepEqual([...colors],[0xfafafa]);
 }
-for(const [key,owner] of [['footballArt','smu'],['northArt','north-painting'],['boardArt','bulletin']]){
+for(const [key,owner] of [['alphieFace','alphie'],['alphieTab','alphie'],['alphieCard','alphie'],['footballArt','smu'],['northArt','north-painting'],['boardArt','bulletin']]){
   const owners=[];
   model.group.traverse(o=>{if(o.material?.map===assets[key])owners.push(...o.userData.furnishingIds);});
   assert.deepEqual(owners,['child-'+owner]);

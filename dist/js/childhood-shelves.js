@@ -1,3 +1,4 @@
+import {buildAlphie} from './childhood-alphie.js';
 // The west unit has three upper compartments, a tall left opening and
 // unequal shelves below. The existing hinged family frame fits the middle bay.
 export function buildRedShelves(parts){
@@ -108,6 +109,7 @@ export function buildRedShelves(parts){
       oval(q,'Dark eye',black,i*.027,.139,.053,.005,.005,.005,8);
     }
   }
+  buildAlphie(parts,toy);
   makeLowerToys(parts,toy);
 }
 
@@ -144,37 +146,6 @@ function makeDinosaur({T,material,rod,oval,box,plaque,mesh,brown,dark},p){
 }
 
 function makeLowerToys({T,box,cylinder,material,oval,group,rod,mesh,flat,print,plaque,cream,blue,black,white,red,pink,navy,yellow,brass},toy){
-  const a=toy('alphie','Alphie learning robot',.201,.36,.023,.269,.31,.199);
-  for(const s of [-1,1]){
-    box(a,'Robot foot',.084,.023,.139,.051*s,.018,0,cream);
-    box(a,'Foot stripe',.085,.01,.14,.051*s,.007,0,blue);
-    cylinder(a,'Robot ankle',.027,.03,.034,.052*s,.044,0,white,10);
-    oval(a,'Rotating shoulder',red,.097*s,.169,0,.025,.026,.024);
-    rod(a,'Robot arm',cream,[.111*s,.164,0],[.119*s,.1,.018],.018,.015);
-    oval(a,'Hand grip',blue,.119*s,.094,.018,.015,.019,.019);
-  }
-  box(a,'Beveled learning panel surround',.196,.158,.105,0,.127,0,cream);
-  box(a,'Horizontal red trim',.184,.011,.006,0,.195,.054,red);
-  box(a,'Card recess',.135,.128,.009,0,.122,.055,navy);
-  const card=print('Alphie card',240,256,c=>{
-    c.fillStyle='#fff4d2';c.fillRect(0,0,240,256);c.textAlign='center';c.fillStyle='#1b466c';
-    c.font='bold 51px sans-serif';c.fillText('Alphie',120,51);
-    for(let i=0;i<3;i++){
-      c.fillStyle=['#d43334','#358391','#e49a26'][i];c.fillRect(12+i*76,68,65,76);c.fillRect(12+((i+1)%3)*76,159,65,76);
-      c.fillStyle='white';c.font='bold 51px serif';c.fillText('ABC'[i],44+i*76,124);c.fillText(String(i+1),44+i*76,215);
-    }
-  });
-  flat(a,'Letters and numbers',card,.126,.116,0,.122,.061);
-  for(const s of [-1,1])for(let k=0;k<6;k++)box(a,'Side key',.016,.013,.008,s*.081,.071+.02*k,.055,[red,blue,yellow][k%3]);
-  cylinder(a,'Head swivel',.048,.048,.022,0,.213,0,red,18);
-  box(a,'Ivory robot head',.128,.084,.104,0,.256,0,cream);
-  box(a,'Dark visor',.107,.054,.01,0,.257,.054,navy);
-  for(const s of [-1,1]){
-    oval(a,'White side cap',white,s*.064,.255,0,.016,.026,.026);
-    oval(a,'Round light',yellow,s*.025,.26,.061,.01,.011,.003);
-  }
-  box(a,'Smile slot',.042,.004,.004,0,.244,.06,white);
-  box(a,'Top switch',.045,.008,.03,0,.302,0,red);
   const plush=material('Bunny fur',0xe5c3a2,{roughness:1});
   const q=toy('bunny','Bunny beside Alphie',.568,.36,.023,.174,.293,.186);
   oval(q,'Stuffed bunny',plush,0,.082,-.01,.07,.079,.06,16);

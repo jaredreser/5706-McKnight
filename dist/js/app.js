@@ -139,7 +139,9 @@ function updatePerspectiveLens(force=false){
   let fov=view==='walk'&&!driving.active?walkingFov(perspective.aspect):walkView.orbitFov;
   if(view==='walk'&&!driving.active&&detailView?.fov){
     const halfAngle=detailView.fov*Math.PI/360;
-    fov=360/Math.PI*Math.atan(Math.tan(halfAngle)/Math.min(1,perspective.aspect));
+    // Keep paired toys together even when a phone is turned upright.
+    const fit=Math.min(1,perspective.aspect/(detailView.frameAspect||1));
+    fov=360/Math.PI*Math.atan(Math.tan(halfAngle)/fit);
   }
   if(force||Math.abs(perspective.fov-fov)>1e-8){perspective.fov=fov;perspective.updateProjectionMatrix();}
 }
@@ -425,11 +427,12 @@ const interiorViews={
   'dolls':[6.28,-3.62,6.403,-4.5,-0.127,{height:1.114,fov:32}],
   'red-shelves':[4.135,-3.571,2.6,-3.057,-0.155,{height:1.2,fov:68}],
   'barn':[3.963,-3.252,2.65,-3.035,-0.086,{height:1.685,fov:48}],
-  'alphie':[3.48,-3.37,2.65,-3.37,-0.098,{height:0.6,fov:32}],
+  'alphie':[3.48,-3.37,2.65,-3.37,-0.098,{height:0.6,fov:32,frameAspect:1.47}],
   'closet-games':[4.801,-3.975,4.815,-5.166,-0.177,{height:0.416,fov:29}],
   'smu':[4.953,-4.5,4.965,-5.24,-0.072,{height:0.349,fov:23}],
   'dinosaur':[3.426,-3.238,2.63,-2.532,-0.117,{height:1.704,fov:28}],
   'toy-plane':[3.478,-3.59,2.65,-3.466,-0.12,{height:0.275,fov:28}],
+  'desk-toys':[4.315,-4.282,5.21,-4.475,-0.197,{height:0.409,fov:42,frameAspect:1.25}],
 
   'office-bowl':[6.35,-8.141,6.317,-8.535,-.178,{height:1.255,fov:42}],
   'office-desk':[6.058,-8.041,4.56,-6.288,-0.164],
@@ -457,7 +460,7 @@ function openInteriorView(id){
   if(detail){detailView=detail;walkPos.y=surfaceHeight(x,z)+detail.height;updatePerspectiveLens();}
   return true;
 }
-for(const id of ["child-room","bulletin","child-desk","dolls","red-shelves","barn","alphie","closet-games","smu","dinosaur","toy-plane"])$('#see-'+id).onclick=()=>openInteriorView(id);
+for(const id of ["child-room","bulletin","child-desk","dolls","red-shelves","barn","alphie","closet-games","smu","dinosaur","desk-toys","toy-plane"])$('#see-'+id).onclick=()=>openInteriorView(id);
 for(const name of ['bowl','incense','desk','computer','printer','phone','hutch'])$('#see-'+name).onclick=()=>openInteriorView('office-'+name);
 if(Object.hasOwn(interiorViews,initialView)){
   if(!openInteriorView(initialView))chooseView('walk');

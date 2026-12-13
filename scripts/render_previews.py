@@ -274,6 +274,7 @@ views={
     'smu':{'position':(4.953,0.814,-4.5),'target':(4.965,0.7606,-5.24),'vfov':23},
     'dinosaur':{'position':(3.426,2.169,-3.238),'target':(2.63,2.0439,-2.532),'vfov':28},
     'toy-plane':{'position':(3.478,0.74,-3.59),'target':(2.65,0.639,-3.466),'vfov':28},
+    'desk-toys':{'position':(4.315,0.874,-4.282),'target':(5.21,0.6913,-4.475),'vfov':42},
     'office-bowl':{'position':(6.35,1.72,-8.141),'target':(6.317,1.649,-8.535),'lens':31},
     'office-desk':{'position':(6.058,1.965,-8.041),'target':(4.56,1.583,-6.288),'lens':21},
     'office-computer':{'position':(4.885,1.69,-7.49),'target':(4.04,1.39,-6.715),'lens':29},
@@ -482,7 +483,7 @@ for name in args.views.split(','):
         detail_fill.visible_glossy=name not in ('office-bowl','parents-bath','bath-counter','bath-picture','bath-stool','vanity','flacons','lacquer-box','parents','tall-chest','needlepoint','yamaha','patio-shelf','tv-window','breakfast-view','courtyard-glazing','backyard-north','kitchen-1981','kitchen-1987','quasar','breakfast-1981')
         light_position=list(v['position']);light_position[1]+=.45
         detail_fill.location=xyz(light_position);aim(detail_fill,xyz(v['target']))
-        detail_fill.data.energy={'child-room':78,'bulletin':38,'child-desk':56,'dolls':22,'red-shelves':48,'barn':34,'alphie':23,'closet-games':26,'smu':21,'dinosaur':22,'toy-plane':26,'office-bowl':19,'office-desk':48,'office-computer':17,'office-phone':11,'office-hutch':38,'office-printer':12,'office-incense':18,'office':69,'parents-bath':31,'bath-counter':13,'bath-picture':13,'bath-stool':21,'parents':68,'vanity':58,'needlepoint':42,'lacquer-box':9,'flacons':10,'tall-chest':80,'yamaha':12,'mcintosh':46,'remotes':42,'patio-shelf':28,
+        detail_fill.data.energy={'child-room':78,'bulletin':38,'child-desk':56,'dolls':22,'red-shelves':48,'barn':34,'alphie':23,'closet-games':26,'smu':21,'dinosaur':22,'toy-plane':26,'desk-toys':21,'office-bowl':19,'office-desk':48,'office-computer':17,'office-phone':11,'office-hutch':38,'office-printer':12,'office-incense':18,'office':69,'parents-bath':31,'bath-counter':13,'bath-picture':13,'bath-stool':21,'parents':68,'vanity':58,'needlepoint':42,'lacquer-box':9,'flacons':10,'tall-chest':80,'yamaha':12,'mcintosh':46,'remotes':42,'patio-shelf':28,
                                  'tv-window':84,'pink-pillows':95,'stereo-wall':89,
                                  'family-frames':56,'painted-shirt':56,'closet-rail':56}.get(name,125)
     if name in ('plan','rooms'):

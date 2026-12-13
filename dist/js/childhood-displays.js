@@ -1,7 +1,8 @@
-// Later childhood, IMG_0160 through IMG_0169. Dimensions are in metres.
+// Later childhood, IMG_0160 through IMG_0170 and IMG_0256. Dimensions are in metres.
 // Local +Z faces the viewer. All surfaces use room light, never the tape tint.
 import {createFurnishingKit} from './furnishing-kit.js';
 import {buildRedShelves} from './childhood-shelves.js';
+import {buildDeskPlush} from './childhood-plush.js';
 import {buildGamesDisplay} from './childhood-games.js';
 
 export function buildChildhoodDisplays(T,site,plan,assets={}){
@@ -134,6 +135,7 @@ export function buildChildhoodDisplays(T,site,plan,assets={}){
   buildShells(parts,display('shells','Conch and two groups of shells',6.204,-4.362,.90,.193,.256));
   buildDolls(parts,display('pinocchio','Pinocchio',6.29,-4.608,.145,.325,.133,.38),display('kachina','Kachina',6.52,-4.62,.203,.367,.146,-.09));
   buildRedShelves(parts);
+  buildDeskPlush(parts);
   buildGamesDisplay(parts);
   return kit.finish();
 }

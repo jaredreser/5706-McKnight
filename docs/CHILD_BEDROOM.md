@@ -10,10 +10,16 @@
 | IMG_0161 through IMG_0163 | Walnut kneehole desk at the north wall. Duck on a box, conch and scallops, Pinocchio, Kachina and the blue soldier lamp. The airplane panel hangs near the northeast corner beside the tied curtains. |
 | IMG_0164 and IMG_0165 | Three games in the closet with a dark platform for the soldiers and Dad’s football cutout. The card uses the actual visible photo with a traced outline. |
 | IMG_0166 through IMG_0168 | Red unit with three upper bays and two smaller right openings. The top holds the wooden skeleton, handmade barn, moccasins and two purple birds. Alphie and the rabbit sit above the airplane. |
+| IMG_0170 | Two stuffed animals sit on the carpet at the west end of the desk, by the closet opening. The tawny one sits on the left and the one with a cowboy hat sits on the right. |
+| IMG_0256 | Playskool Alphie has an ivory shell, a silver face surround, five answer keys on each side, six green keys and one blank. The face, addition card and its heading use the supplied photograph. |
 
-The desk is estimated at 1.62 × 0.53 × 0.82 m. The west shelves are 1.69 × 0.36 × 1.44 m. The lower desk drawers, printed vehicles, card on Alphie, barn detailing, colors and small toy shapes are interpretive. The model retains the hinged family photographs at their previous height. A low game platform leaves clearance for the moving uniform. The south window, bed and room retain their original dimensions. The east window center shifts from Z −3.57 to −3.99 m to fit the board alongside the window. That offset is an estimate.
+The desk is estimated at 1.62 × 0.53 × 0.82 m. The west shelves are 1.69 × 0.36 × 1.44 m. The lower desk drawers, printed vehicles, barn detailing, colors and small toy shapes are interpretive. The model retains the hinged family photographs at their previous height. A low game platform leaves clearance for the moving uniform. The south window, bed and room retain their original dimensions. The east window center shifts from Z −3.57 to −3.99 m to fit the board alongside the window. That offset is an estimate.
 
-The game uses three perspective-corrected texture samples with mild channel balancing. `scripts/extract_childhood_textures.mjs` records the sample positions and gains. Only these small regions of the new frames enter the build. The cutout silhouette in `childhood-games.js` follows the source image and preserves its low resolution. No replacement face or jersey lettering was drawn. The other objects use original geometry and lettering. The 1981 nursery retains its own dresser and lamp locations.
+The shelf view keeps Alphie beside the bunny. The shell, stepped head, ribbed arms, keys and striped shoes are modeled in three dimensions. Only the printed regions are sampled from the reference. The sides and depth are estimated from the front view.
+
+The doorway view looks east toward the pair. The dark area around the left toy’s head is interpreted as a mane. The other toy has raised paws, a red shirt, a tied cord and a straw hat with a curled brim. Their exact identities, dimensions and colors remain uncertain.
+
+The game uses three perspective-corrected video samples with mild channel balancing and three unaltered-color samples from the Alphie photograph. `scripts/extract_childhood_textures.mjs` records the sample positions and gains. Only these small regions of the new frames enter the build. The cutout silhouette in `childhood-games.js` follows the source image and preserves its low resolution. No replacement face or jersey lettering was drawn. The other objects use original geometry and lettering. The 1981 nursery retains its own dresser and lamp locations.
 
 ## Earlier 1987 photograph refinement
 

@@ -4,7 +4,7 @@ A browser walkthrough reconstructing the Reser family home at 5706 McKnight in *
 
 ## Jared’s bedroom in 1987
 
-[Stand by the play table](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=child-room&year=1987). Select **Rooms** and choose **Child’s room** or **Child closet** for eleven viewpoints. Moving forward or backward returns the camera to standing height.
+[Stand by the play table](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=child-room&year=1987). Select **Rooms** and choose **Child’s room** or **Child closet** for twelve viewpoints. Moving forward or backward returns the camera to standing height.
 
 ![Looking east across the bedroom toward the bulletin board](dist/previews/child-room.webp)
 
@@ -21,6 +21,10 @@ The walls are white in both years. The curtains, bookcases and barn keep their o
 | ![Alphie and a soft bunny](dist/previews/alphie.webp) | ![Airplane on the lowest shelf](dist/previews/toy-plane.webp) |
 | [Closet games and toy soldiers](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=closet-games&year=1987) | [Dad at SMU](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=smu&year=1987) |
 | ![Three games with the soldiers above](dist/previews/closet-games.webp) | ![The photographed football cutout](dist/previews/smu.webp) |
+
+[See the two stuffed animals at the end of the desk](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=desk-toys&year=1987). The dark mane and the toy under the straw hat are interpretations of the home video. Alphie’s face and addition card use the close-up photograph.
+
+![The pair sitting on the carpet by the desk](dist/previews/desk-toys.webp)
 
 [Bedroom reconstruction notes](docs/CHILD_BEDROOM.md) describe the reference frames and estimated dimensions. Run `node scripts/verify_childhood_displays.mjs` to check the supports, white paint, photo surfaces and year changes.
 

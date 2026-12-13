@@ -47,6 +47,9 @@ export const keepsakeArt=[
   url:new URL('../assets/bedroom/'+name+'.webp',import.meta.url)}));
 
 export const bedroomVideoArt=[
+  ['Alphie printed face','alphieFace','alphie-display.webp',310,210,'IMG_0256.jpeg'],
+  ['Alphie arithmetic activity','alphieCard','alphie-addition.webp',336,384,'IMG_0256.jpeg'],
+  ['Alphie card heading','alphieTab','alphie-tab.webp',330,76,'IMG_0256.jpeg'],
   ['Bulletin board over the bed','boardArt','east-bulletin.webp',650,531,'IMG_0160.jpeg'],
   ['North wall painting','northArt','north-painting.webp',250,404,'IMG_0162.jpeg'],
   ['SMU football photo','footballArt','smu-standee.webp',141,322,'IMG_0164.jpeg'],
