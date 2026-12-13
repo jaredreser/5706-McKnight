@@ -16,6 +16,8 @@ import {buildBabyPhotoProps} from './baby-photo-props.js';
 import {buildBabyPlayroomToys} from './baby-playroom-toys.js';
 import {buildFamilyRoomCrib} from './family-room-crib.js';
 import {buildChildhoodKeepsakes} from './childhood-keepsakes.js';
+import {buildCharacterSlippers} from './child-character-slippers.js';
+import {buildHobbyHorse} from './child-hobby-horse.js';
 import {buildChildhoodPersonalItems} from './childhood-personal-items.js';
 import {buildChildhoodWardrobe} from './childhood-wardrobe.js';
 import {buildClosetToyShelf} from './closet-toy-shelf.js';
@@ -37,7 +39,7 @@ export const furnishingRoomSummaries={
   dining:'Tan walls and a white chair rail surround the oval mahogany table and six carved chairs. A little curved wooden table with a decanter stands in the northeast corner, opposite the Lincoln desk across the short divider. The north doorway leads into the kitchen.',
   living:'A carving, two books and a lamp stand on the chest just inside the hall. Follow the green chair and silver service to the mirrored dresser and separate round cabinet with the hatching bird. The Lincoln desk stands in the northwest corner beside the short dining-room divider.',
   family:'Light blue sofa with pink pillows, remotes and magazine rack. Two McIntosh speakers flank the window chair and TV, including the matching speaker to the right of the television. The center table is empty. The Yamaha record player sits in the middle of the oak cupboard, with books at either side. The green chair and telephone are by the kitchen.',
-  child:'A little Mickey Mouse sits on the yellow bed beneath the bulletin board. The navy Astros cap is on the north desk, along with Pinocchio, the Kachina and the soldier lamp. The airplane needlepoint hangs above the duck, and two goldfish share a large bowl on a small table beside the south window. Across the room, Grandpa’s barn sits on top of the red shelves.',
+  child:'A little Mickey Mouse sits on the yellow bed beneath the bulletin board. Ernie and Bert slippers sit beside the bed, and a pale hobby horse on a wooden pole leans near the north wall. The navy Astros cap is on the north desk, along with Pinocchio, the Kachina and the soldier lamp. The airplane needlepoint hangs above the duck, and two goldfish share a large bowl on a small table beside the south window. Across the room, Grandpa’s barn sits on top of the red shelves.',
   'child-closet':'The closet starts open. Use Next outfit to move the rail, or Space or Interact beside a door pull to close or reopen the doors. The rail holds the hand-painted T-shirt, mirrored RESER shirt, striped bicycle polo, patterned sweater and taekwondo uniform. Look below the outfits for the comics, board games, toy soldiers and Dad’s SMU football cutout. The toy collection is on the upper shelf.',
   'office-closet':'Use Space or Interact to open the folding closet doors from the office.',
   'upper-closet':'Use Space or Interact to open the paneled closet door from the upper hall.',
@@ -61,6 +63,10 @@ export function buildFurnishings(THREE,site,plan,assets={}){
   const nursery=buildChildhoodChangingTable(THREE,site,plan);
   const babyProps=buildBabyPhotoProps(THREE,site,plan);
   const parts=[buildLivingRoom(THREE,plan,assets),buildDiningRoomShell(THREE,site,plan),buildEntranceDesk(THREE,plan,assets),buildChildhoodDisplays(THREE,site,plan,assets),buildParentsBedroom(THREE,site,plan,assets),buildBathrooms(THREE,site,plan,assets),buildKitchenUtility(THREE,site,plan,assets),buildTablesStorage(THREE,site,plan,assets),buildMothersOffice(THREE,site,plan),buildRememberedInterior(THREE,site,plan,{...assets,childTableHeight:bedroom.anchors.table.topY}),bedroom,buildBedroomRacingSet(THREE,site,plan,bedroom.anchors),buildChildhoodCrib(THREE,site,plan,bedroom.anchors),nursery,babyProps,buildBabyPlayroomToys(THREE,site,plan),buildFamilyRoomCrib(THREE,site,plan),buildChildhoodKeepsakes(THREE,site,plan,{...bedroom.anchors,nursery:nursery.anchors}),buildChildhoodWardrobe(THREE,site,plan,assets),buildClosetToyShelf(THREE,site,plan,assets),buildTVRoomFurniture(THREE,site,plan,assets),buildTVRoomCorner(THREE,site,plan,{layout:tvRoomLayout.corner}),buildTVRoomShell(THREE,site,plan,assets),buildFrontRoomCurtains(THREE,site,plan)];
+  parts.push(
+    buildCharacterSlippers(THREE,plan,{x:bedroom.anchors.bed.x-bedroom.anchors.bed.width/2-.29,z:bedroom.anchors.bed.z+.03}),
+    buildHobbyHorse(THREE,plan,{x:bedroom.anchors.bed.x+.18,z:bedroom.anchors.bed.z-bedroom.anchors.bed.depth/2-.46})
+  );
   parts.push(buildChildhoodPersonalItems(THREE,site,plan,bedroom.anchors,parts.flatMap(part=>part.items)));
   const group=new THREE.Group();group.name='Remembered interior furnishings';
   group.add(...parts.map(part=>part.group));
