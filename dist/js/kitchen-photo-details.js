@@ -1,4 +1,6 @@
-/* Fitted details inferred from IMG_0102 and IMG_0109. Measurements in metres.
+/* Fitted details inferred from IMG_0102, IMG_0109 and IMG_0187–0206.
+ * The video frames distinguish tiled backsplashes from smooth west worktops.
+ * No new remodel date is inferred from those frames. Measurements in metres.
  * Cabinet fronts look down local +Z. No photograph is mapped onto the room.
  */
 export function kitchenDetails(T,kit,{B,C,M,group,pipe,chrome,dark,wood,glass,navyTiles,tileGrout,blue}){
@@ -148,24 +150,23 @@ export function kitchenDetails(T,kit,{B,C,M,group,pipe,chrome,dark,wood,glass,na
   function wallDetails(westX){
     const trim=kit.material('Reed shade warm slats',0xae7d49,{roughness:.83});
     const cord=kit.material('Reed shade binding thread',0x624126,{roughness:.85});
-    const west=kit.item({id:'kitchen-sink-wall',name:'Kitchen backsplash and sink blind',roomId:'kitchen',x:westX+.032,z:-8.73,width:3.82,depth:.064,height:2.18,yaw:Math.PI/2,collide:false,category:'wall-finish',symbol:'wall-trim'});
-    const south=kit.item({id:'kitchen-range-wall',name:'Range backsplash and light switch',roomId:'kitchen',x:-6.78,z:-6.845,width:1.80,depth:.07,height:1.52,yaw:Math.PI,collide:false,category:'wall-finish',symbol:'wall-trim'});
+    const west=kit.item({id:'kitchen-sink-wall',name:'Kitchen tiled backsplash and sink blind',roomId:'kitchen',x:westX+.032,z:-8.73,width:3.82,depth:.064,height:2.18,yaw:Math.PI/2,collide:false,category:'wall-finish',symbol:'wall-trim',sourcePhoto:'IMG_0188.jpeg, IMG_0192.jpeg, IMG_0197.jpeg',notes:'The kitchen video shows square blue wall tiles above a smooth pale worktop. The shared finish does not assign a new remodel date.'});
+    const south=kit.item({id:'kitchen-range-wall',name:'Cooktop tiled backsplash and light switch',roomId:'kitchen',x:-6.78,z:-6.845,width:1.80,depth:.07,height:1.52,yaw:Math.PI,collide:false,category:'wall-finish',symbol:'wall-trim',sourcePhoto:'IMG_0187.jpeg, IMG_0190.jpeg'});
     // Local Z=0 at the finished face, with the lowest row sitting on the counter.
     function splash(p,left,right,top){
       const low=.898,w=right-left,h=top-low,x=(right+left)/2,y=low+h/2;
-      B(p,'Unbroken blue backsplash',w,h,.028,x,y,-.014,blue).userData.eras=[1981];
-      B(p,'Ivory backsplash joints',w,h,.024,x,y,-.016,tileGrout).userData.eras=[1987];
+      B(p,'Ivory backsplash joints',w,h,.024,x,y,-.016,tileGrout);
       for(let i=Math.floor(left*10);i<right*10-.001;i++)for(let j=0;j<h*10-.001;j++){
         const a=Math.max(left,i/10),b=Math.min(right,(i+1)/10),dy=Math.min(.10,h-j/10);
         if(b-a<.006||dy<.006)continue;
-        B(p,'Blue square backsplash tile',b-a-.004,dy-.004,.005,(a+b)/2,low+j/10+dy/2,-.002,navyTiles[Math.abs(i+j*5)%3]).userData.eras=[1987];
+        B(p,'Blue square backsplash tile',b-a-.004,dy-.004,.005,(a+b)/2,low+j/10+dy/2,-.002,navyTiles[Math.abs(i+j*5)%3]);
       }
     }
     splash(west,-1.91,-.88,1.50);splash(west,-.88,-.02,1.04);splash(west,-.02,1.65,1.50);
     splash(south,-.90,.90,1.52);
     // Bridge the shallow service gap between the counter backs and the wall.
     for(const [p,w,depth,x] of [[west,3.58,.033,-.12],[south,1.79,.024,0]]){
-      for(const year of [1981,1987])B(p,'Counter back return',w,.032,depth,x,.883,depth/2-.006,year===1981?blue:tileGrout).userData.eras=[year];
+      B(p,'Smooth pale counter back return',w,.032,depth,x,.883,depth/2-.006,blue);
     }
     for(const [wall,x] of [[south,.242],[west,1.53]]){
       B(wall,'Amber single gang plate',.076,.122,.008,x,1.188,.006,brown);
@@ -173,6 +174,26 @@ export function kitchenDetails(T,kit,{B,C,M,group,pipe,chrome,dark,wood,glass,na
       B(wall,'Porcelain light switch',.012,.011,.023,x,1.19,.024,pale).rotation.x=-.35;
       for(const s of [-1,1])C(wall,'Plate screw',.003,.003,.002,x,1.188+s*.043,.011,chrome,10).rotation.x=Math.PI/2;
     }
+    // These hang independently of the shallow wall finish. Their compact
+    // recorded envelope includes the pan rims, but creates no walk collider.
+    const cookware=kit.item({id:'kitchen-hanging-cookware',name:'Hanging dark pans and metal ladle above the cooktop',roomId:'kitchen',x:-6.78,z:-6.845,width:1.80,depth:.16,height:.52,bottom:1.00,yaw:Math.PI,collide:false,category:'detail',symbol:'wall-trim',sourcePhoto:'IMG_0189.jpeg, IMG_0190.jpeg, IMG_0191.jpeg',notes:'Three dark pans and a long metal ladle hang against the blue backsplash below the wooden fascia. Exact pan sizes and unseen backs are estimated.'});
+    const panMetal=kit.material('Dark seasoned kitchen pan metal',0x2e302b,{roughness:.56,metalness:.43});
+    const panRim=kit.material('Worn dark pan rims',0x454840,{roughness:.43,metalness:.52});
+    for(const [x,cy,r,tilt] of [[-.74,.215,.095,-.10],[-.43,.235,.108,.06],[-.10,.235,.096,-.08]]){
+      const pan=group(cookware,'Hanging cooking pan',x,cy,.022);pan.rotation.z=tilt;
+      const shape=[[0,0],[r*.79,0],[r*.94,.006],[r,.024],[r,.044],[r*.94,.047],[r*.89,.040],[r*.83,.018],[0,.018]];
+      const body=new T.LatheGeometry(shape.map(p=>new T.Vector2(...p)),24);body.rotateX(Math.PI/2);
+      M(pan,'Shallow dark pan bowl',body,panMetal);
+      M(pan,'Subtle rolled pan rim',new T.TorusGeometry(r*.965,.0034,5,28),panRim,0,0,.044);
+      B(pan,'Dark pan handle',.024,.172,.018,0,r+.074,.026,iron);
+      C(pan,'Pan handle hanging eye',.014,.014,.008,0,r+.159,.026,iron,14).rotation.x=Math.PI/2;
+      C(pan,'Pan handle eye recess',.006,.006,.009,0,r+.159,.031,panMetal,12).rotation.x=Math.PI/2;
+      pipe(pan,'Small wall hook',[[0,r+.164,-.008],[0,r+.164,.037],[0,r+.146,.045]],.0032,chrome);
+    }
+    const ladle=group(cookware,'Long metal kitchen ladle',.115,.025,.031);
+    pipe(ladle,'Ladle curved stem',[[0,.438,0],[.004,.424,.006],[.006,.301,.013],[0,.196,.019],[-.012,.150,.025]],.006,chrome);
+    const ladleBowl=M(ladle,'Ladle rounded bowl',new T.SphereGeometry(.041,16,10),chrome,-.012,.111,.030);ladleBowl.scale.set(1,1.22,.52);
+    pipe(ladle,'Ladle hanging hook',[[.002,.443,-.009],[.002,.448,.016],[.002,.428,.024]],.0032,chrome);
     for(let j=0;j<33;j++)B(west,'Bamboo window shade reed',.864,.011,.012,-.45,2.157-j*.012,.029,j%3?trim:wood);
     for(let i=0;i<6;i++)B(west,'Woven blind binding',.004,.391,.016,-.835+i*.154,1.963,.03,cord);
     C(west,'Rolled bamboo blind',.030,.030,.865,-.45,1.756,.033,trim).rotation.z=Math.PI/2;
@@ -194,6 +215,7 @@ export function kitchenDetails(T,kit,{B,C,M,group,pipe,chrome,dark,wood,glass,na
       }
       for(let i=0;i<35;i++)B(shutter,'Angled oak louver',.238,.033,.009,s*.152,(i-17)*.036,0,boards[i%3]).rotation.x=.59;
     }
+    return {west,south,cookware};
   }
   return {doorFace,taps,microwave,pasta,wallDetails};
 }

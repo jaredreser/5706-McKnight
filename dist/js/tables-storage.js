@@ -146,10 +146,13 @@ export function buildTablesStorage(THREE,site,plan,assets={}){
 
   // Compact kitchen tables are separate from the built-in cabinet/appliance
   // module. Chair positions preserve the route toward both utility doors.
-  const breakfast=table({id:'kitchen-breakfast-table',sourcePhoto:'IMG_0102.jpeg',name:'Polished kitchen table with blue placemats and a brass flower vase',roomId:'kitchen',x:-5.85,z:-10.60,width:1.05,depth:.85,height:.75},{top:chestnut,legs:oak});
+  // Clearance only for the new photographed peninsula. Nook detailing is
+  // deferred; keep the north chair clear of the existing child's stool.
+  const breakfastClearanceX=.40;
+  const breakfast=table({id:'kitchen-breakfast-table',sourcePhoto:'IMG_0102.jpeg',name:'Polished kitchen table with blue placemats and a brass flower vase',roomId:'kitchen',x:-5.85+breakfastClearanceX,z:-10.60,width:1.05,depth:.85,height:.75},{top:chestnut,legs:oak});
   breakfastDetails(THREE,kit,breakfast,board);
   chair({id:'breakfast-chair-north',name:'Kitchen chair',roomId:'kitchen',x:-5.85,z:-11.32,yaw:0},{mat:oak});
-  chair({id:'breakfast-chair-south',name:'Kitchen chair',roomId:'kitchen',x:-5.85,z:-9.88,yaw:Math.PI},{mat:oak});
+  chair({id:'breakfast-chair-south',name:'Kitchen chair',roomId:'kitchen',x:-5.85+breakfastClearanceX,z:-9.88,yaw:Math.PI},{mat:oak});
   // A small westward move keeps the turn to both rear entrances open after
   // the shared kitchen/TV-room divider moves. The table and stool keep size.
   const kidsTableShiftX=plan.kitchenFamilyLayout?.kidsTableShiftX??0;

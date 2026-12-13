@@ -2,7 +2,7 @@
 
 This pass fills the approved room layout using Jared’s drawing, `IMG_9940.jpeg`, and refines the child’s bedroom, closet clothes, hall bath, television room and kitchen counters using the supplied family photographs. The exterior footprint and large family-room window are retained. The living/dining divider now aligns with the kitchen/family divider, following Jared’s clarification. IMG_0032 and Jared’s clarification establish separate kitchen and utility rear exits: the kitchen opens east into the courtyard and the utility opens north from the projecting west wing. The former inferred utility opening on the driveway side is closed; exact door coordinates and widths remain reconstruction estimates. Family vehicles retain their approved starting locations and driving controls.
 
-The default 1987 view contains **222 active furnishing assemblies**, including **75 solid furniture or fixture obstacles** and 147 nonblocking floor finishes and tabletop details. Each major assembly can contain many small parts: for example, a vanity includes its basin, faucet and mirror, and the preparation counter includes a toaster and blender. The separate 1981 view substitutes an inferred crib and hides later bed-supported keepsakes, child-sized outfits and comics; see `docs/ERAS.md`.
+The default 1987 view contains **226 active furnishing assemblies**, including **77 solid furniture or fixture obstacles** and 149 nonblocking floor finishes and tabletop details. Each major assembly can contain many small parts: for example, a vanity includes its basin, faucet and mirror, and the preparation counter includes a toaster and blender. The separate 1981 view substitutes an inferred crib and hides later bed-supported keepsakes, child-sized outfits and comics; see `docs/ERAS.md`.
 
 ## What the drawing establishes
 
@@ -16,7 +16,7 @@ The drawing does not provide furniture measurements, reliable cabinet dimensions
 |---|---|---:|
 | Dining | Tan walls and a white chair rail surround the oval mahogany table and six carved chairs. The short dividing wall separates the living room; the doorway on the north wall leads into the kitchen. | 9 |
 | Living | A carving, two books and a lamp stand on the chest just inside the hall. Follow the green chair and silver service to the mirrored dresser. The hatching bird sits on its own round cabinet toward the dining room. | 17 |
-| Kitchen | Navy tile with cream joints, honey oak cabinets, a Quasar microwave, glass pasta jars and a double sink. Blue placemats and flowers dress the breakfast table by the shutters. | 34 |
+| Kitchen | A pale peninsula and overhead wood cupboards separate the cooking area from the breakfast nook. Blue tile backs the double sink and four-burner cooktop. A diagonal microwave, hanging pans, chrome blender and separate wall oven complete the kitchen. | 38 |
 | Utility | Washer and dryer beneath the Big City Four poster, water heater, and sewing table. | 5 |
 | Family room | Light blue sofa with pink pillows, remotes and magazine rack. By the window are the McIntosh speaker, apricot chair and TV with a five-second slideshow. A Yamaha record player sits by the oak cupboard, books, LPs and striped chair. The green chair and telephone are by the kitchen. | 39 |
 | Entrance hall | The desk and stool face the living room. Two partridge paintings flank the arched mirror. The kneeling centaur holds flowers beside a crystal bowl of incense. | 9 |
@@ -150,9 +150,9 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 | Living | Handled silver tray and pouring service | 0.76 × 0.41 × 0.30 | -1.58, -2.28 | 180° | 0.74 m |
 | Living | Old man with hat and walking stick | 0.18 × 0.17 × 0.39 | 0.15, -2.95 | -90° | 0.91 m |
 | Kitchen | Kitchen chair | 0.48 × 0.50 × 0.92 | -5.85, -11.32 | 0° | Floor |
-| Kitchen | Kitchen chair | 0.48 × 0.50 × 0.92 | -5.85, -9.88 | 180° | Floor |
+| Kitchen | Kitchen chair | 0.48 × 0.50 × 0.92 | -5.45, -9.88 | 180° | Floor |
 | Kitchen | Red and yellow Barnums Animals wagon carton | 0.17 × 0.07 × 0.15 | -6.57, -12.25 | -2° | 0.90 m |
-| Kitchen | Polished kitchen table with blue placemats and a brass flower vase | 1.05 × 0.85 × 0.75 | -5.85, -10.60 | 0° | Floor |
+| Kitchen | Polished kitchen table with blue placemats and a brass flower vase | 1.05 × 0.85 × 0.75 | -5.45, -10.60 | 0° | Floor |
 | Kitchen | Open louvered breakfast shutters and paneling | 2.12 × 0.37 × 2.17 | -7.53, -11.42 | 90° | Floor |
 | Kitchen | Kitchen buffet | 1.50 × 0.62 × 0.96 | -6.55, -12.18 | 0° | Floor |
 | Kitchen | Orange-red childhood food cup with pale base | 0.29 × 0.18 × 0.12 | -5.21, -12.03 | 0° | 0.52 m |
@@ -168,20 +168,24 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 | Kitchen | Dishwasher to the right of the sink | 0.62 × 0.70 × 0.90 | -7.34, -9.20 | 90° | Floor |
 | Kitchen | Top freezer refrigerator | 0.78 × 0.76 × 1.82 | -4.50, -8.47 | -90° | Floor |
 | Kitchen | Cream Pepperidge Farm Goldfish Cheddar bag | 0.17 × 0.10 × 0.27 | -7.02, -12.24 | 3° | 0.90 m |
-| Kitchen | Stove hood and shallow upper cabinet | 0.83 × 0.48 × 0.70 | -6.29, -7.08 | 180° | 1.50 m |
+| Kitchen | Hanging dark pans and metal ladle above the cooktop | 1.80 × 0.16 × 0.52 | -6.78, -6.84 | 180° | 1.00 m |
+| Kitchen | Wooden cooktop canopy and upper cupboards | 1.20 × 0.48 × 0.75 | -6.29, -7.08 | 180° | 1.48 m |
 | Kitchen | Small kitchen kids table | 0.80 × 0.48 × 0.52 | -5.25, -12.05 | 0° | Floor |
-| Kitchen | Corner counter, Quasar microwave and glass pasta jars | 0.87 × 0.66 × 1.26 | -7.34, -7.25 | 90° | Floor |
+| Kitchen | Diagonal corner microwave and glass pasta jars | 0.87 × 0.74 × 1.26 | -7.34, -7.25 | 90° | Floor |
 | Kitchen | Yellow and red Nilla Wafers box | 0.16 × 0.08 × 0.24 | -6.13, -12.24 | 32° | 0.90 m |
 | Kitchen | Tall kitchen pantry | 0.50 × 0.71 × 2.14 | -4.49, -7.12 | -90° | Floor |
+| Kitchen | West-attached kitchen peninsula with pale worktop | 0.56 × 0.76 × 0.90 | -6.76, -9.96 | 0° | Floor |
+| Kitchen | Suspended wood cupboards above the peninsula | 0.89 × 0.36 × 0.72 | -6.93, -9.96 | 0° | 1.48 m |
 | Kitchen | Kitchen preparation counter with blender and toaster | 0.85 × 0.72 × 1.36 | -7.34, -9.96 | 90° | Floor |
-| Kitchen | Short counter beside range | 0.34 × 0.63 × 0.90 | -6.84, -7.15 | 180° | Floor |
-| Kitchen | Range backsplash and light switch | 1.80 × 0.07 × 1.52 | -6.78, -6.84 | 180° | Floor |
+| Kitchen | Short counter beside range | 0.30 × 0.63 × 0.90 | -6.83, -7.15 | 180° | Floor |
+| Kitchen | Cooktop tiled backsplash and light switch | 1.80 × 0.07 × 1.52 | -6.78, -6.84 | 180° | Floor |
 | Kitchen | Tiled serving ledge on iron brackets | 0.73 × 0.43 × 0.90 | -4.42, -9.52 | 0° | Floor |
 | Kitchen | Double kitchen sink and base cabinet | 1.19 × 0.72 × 1.26 | -7.34, -8.28 | 90° | Floor |
-| Kitchen | Kitchen backsplash and sink blind | 3.82 × 0.06 × 2.18 | -7.68, -8.73 | 90° | Floor |
+| Kitchen | Kitchen tiled backsplash and sink blind | 3.82 × 0.06 × 2.18 | -7.68, -8.73 | 90° | Floor |
 | Kitchen | Small plate of Goldfish, animal crackers and Nilla wafers | 0.23 × 0.23 × 0.05 | -6.57, -12.04 | 0° | 0.90 m |
-| Kitchen | Electric stove and oven | 0.76 × 0.72 × 1.07 | -6.29, -7.18 | 180° | Floor |
+| Kitchen | Four-coil electric cooktop in oak base cabinet | 0.79 × 0.74 × 0.99 | -6.29, -7.18 | 180° | Floor |
 | Kitchen | Upper kitchen wall cabinets | 1.57 × 0.39 × 0.71 | -7.48, -9.55 | 90° | 1.48 m |
+| Kitchen | Paper towel roll beneath upper kitchen cabinet | 0.39 × 0.14 × 0.15 | -7.49, -9.72 | 90° | 1.33 m |
 | Kitchen | Wall oven in wood cabinet | 0.65 × 0.74 × 2.14 | -4.49, -7.72 | -90° | Floor |
 | Utility | Framed Big City Four poster | 0.61 × 0.02 × 0.81 | -6.94, -12.62 | 180° | 1.30 m |
 | Utility | Clothes dryer | 0.70 × 0.66 × 1.10 | -6.53, -12.94 | 180° | Floor |
@@ -356,8 +360,10 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - IMG_0133 to IMG_0137 establish the south vanity, light blue tiles, large mirror, plant, picture and wicker stool. The face of the floral frame is sampled from IMG_0133.
 - Hall bath: tub/shower on north wall, toilet and sink on west wall. Master bath: south vanity, estimated north toilet and northwest shower.
 - Doors, partitions, exterior windows and the measured building footprint are unchanged.
-- IMG_0102 suggests a smooth pale blue worktop and backsplash for 1981. IMG_0109 and IMG_9960 guide the 1987 navy square tiles, cream joints and ivory counter edge. Coverage beyond the photos is inferred.
-- Both kitchens use golden oak doors, exposed dark hinges, bow pulls, amber switches, a white faucet tip, a second tap, pasta canisters and a period Quasar interpretation. The range and hood turn onto the south wall. The sink and east appliance bank stay in place.
+- The twenty kitchen stills IMG_0187–0206 resolve smooth pale worktops along the west cooking/sink run and peninsula, with blue square tiles on the vertical backsplash. IMG_0205–0206 confirm a separate tiled horizontal counter; assigning that cropped view to the established east bank remains an inference. The images do not establish new dates or exact colors.
+- The west-attached peninsula and overhead cupboard return follow both north-up sketches and IMG_0198–0202. Their open gap preserves the view toward the breakfast area. The free eastern tip leaves the kitchen-family circulation route open. Dimensions and concealed construction are estimates; the breakfast furniture is reserved for a separate pass.
+- IMG_0187 resolves the south cooking unit as a four-coil electric cooktop with four small surface controls, separate from the east wall oven. IMG_0188 guides the diagonal microwave, and IMG_0189–0191 guide the broad wooden canopy and hanging pans. Both reconstruction eras use these geometry corrections.
+- Simple wood doors, dark bow handles and exposed hinges, the double sink, pasta jars and the earlier Quasar interpretation are retained. Added details include the ribbed chrome blender, toaster, pale appliance base, paper-towel roll, wire sink rack with utensil cup, soap pump, cutting board and pale lidded canister. Their proportions follow the photographs; exact brands and concealed surfaces are not inferred.
 - IMG_0035 resolves the cookie jar as rounded tan glazed pottery with a dark reddish-brown rim, stepped lid, broad disk-topped knob and small side lugs. It replaces the ochre cylinder and cream label on the same counter. Its approximately 0.296 m body diameter and 0.309 m height are estimates; the foot rests directly on the unchanged counter top in both eras.
 - Cream/red/black Goldfish packaging follows the family photograph; yellow Nilla packaging follows a print ad attributed to 1983; the red/yellow Barnum’s Animals wagon is an inferred household brand based on older carton artwork. Shared period reconstructions serve both years; exact 1981/1987 editions are unverified.
 - IMG_9960 supplies two tall dark wooden stools and partially visible brown pottery/dark lidded counter objects. The stools use a 0.665 m seat height for the existing 0.900 m buffet; this counter placement is inferred to preserve the approved kitchen-family passage. All remain in both eras, and the snack packages are unchanged.
@@ -440,11 +446,17 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - **East dark wooden kitchen counter stool:** Pair of tall dark wooden stools visible at the counter in IMG_9960. Seat height is 0.665 m for the existing 0.900 m buffet. Their placement along this buffet is inferred so the remembered kitchen-family passage stays open.
 - **West dark wooden kitchen counter stool:** Pair of tall dark wooden stools visible at the counter in IMG_9960. Seat height is 0.665 m for the existing 0.900 m buffet. Their placement along this buffet is inferred so the remembered kitchen-family passage stays open.
 - **Cream Pepperidge Farm Goldfish Cheddar bag:** Cream/red/black paper-bag artwork, condensed serif branding and red base waves follow IMG_9955.jpeg. No smiling cracker or modern mascot. Shared period reconstruction, not a verified exact-year edition; dimensions and placement are estimates.
-- **Corner counter, Quasar microwave and glass pasta jars:** Dark microwave with silver edging and a coral key. Quasar is the apparent brand. Specific model and dates are uncertain.
+- **Hanging dark pans and metal ladle above the cooktop:** Three dark pans and a long metal ladle hang against the blue backsplash below the wooden fascia. Exact pan sizes and unseen backs are estimated.
+- **Wooden cooktop canopy and upper cupboards:** Broad wood fascia and simple upper cupboards above the hanging pans follow IMG_0189–0191; the concealed vent and dimensions are estimates.
+- **Diagonal corner microwave and glass pasta jars:** IMG_0188 shows the broad dark microwave facing diagonally into the corner between cooktop and sink. Quasar remains the apparent brand from the earlier photograph; exact model, angle, dimensions and dates are uncertain.
 - **Yellow and red Nilla Wafers box:** Yellow carton with a diagonal cream title band, enlarged dark-red NILLA lettering, dark Wafers, small Nabisco corner seal, milk glass and wafer pile follows the peach-torte advertisement attributed to 1983. The printed face turns toward the kitchen and family-room approach for readability. Authored reconstruction shared across both years, not a verified 1981/1987 edition; size and placement are estimates.
+- **West-attached kitchen peninsula with pale worktop:** A short eastward counter return attaches to the west prep run, as shown in both remembered plans. Its smooth pale top and cupboard front follow the video frames. Length and depth are estimates fitted around the existing breakfast furniture.
+- **Suspended wood cupboards above the peninsula:** The upper cupboard return joins the west cabinets and extends over the peninsula. The gap below remains open toward the breakfast nook. Both doors rest closed; photographs of opened doors guide their plain slab construction and dark exposed hardware. Dimensions are estimated.
 - **Tiled serving ledge on iron brackets:** The short return projects toward the family room. Its depth is estimated from the jar and the kitchen opening.
+- **Kitchen tiled backsplash and sink blind:** The kitchen video shows square blue wall tiles above a smooth pale worktop. The shared finish does not assign a new remodel date.
 - **Small plate of Goldfish, animal crackers and Nilla wafers:** A 22 cm ivory dessert plate holds individually modeled fish-shaped cheddar crackers, elephant/lion/camel animal crackers, and round domed vanilla wafers. Contents and arrangement are inferred.
-- **Electric stove and oven:** Range and hood inferred on the short southwest return to leave room for the microwave on the sink wall.
+- **Four-coil electric cooktop in oak base cabinet:** Four electric coil burners and four controls on the horizontal cooktop follow IMG_0187. The south-wall cooktop is separate from the east wall oven. Its unseen lower cabinet and exact dimensions are reconstructed estimates.
+- **Paper towel roll beneath upper kitchen cabinet:** Horizontal paper-towel roll visible beneath the upper cabinet beside the blender. Size and unseen mounting are estimates.
 - **Clothes dryer:** Placed at the west end against the south utility partition, facing north, to keep the photo-confirmed north exterior door usable. The equipment remains at the west end shown in the sketch; exact positions are inferred.
 - **Sewing table and sewing machine:** Estimated position beneath the utility window, west of the north entrance.
 - **Top loading washing machine:** Placed at the west end against the south utility partition, facing north, to keep the photo-confirmed north exterior door usable. The equipment remains at the west end shown in the sketch; exact positions are inferred.

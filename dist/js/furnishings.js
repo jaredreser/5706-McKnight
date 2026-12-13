@@ -31,7 +31,7 @@ export const furnishingRoomSummaries={
   linen:'Six-panel hall closet opposite the front doors. Use Space or Interact at the knob to open it.',
   'hall-bath':'White tiled tub and shower with the photographed ceramic soap holder, orange bath cup and turquoise pouring cup, toilet, and sink vanity.',
   ensuite:'South wall mirror, light blue tiled counter, floral picture and plant. Use Interact by the sink to pull out the wicker stool.',
-  kitchen:'Navy tile with cream joints, honey oak cabinets, a Quasar microwave, glass pasta jars and a double sink. Blue placemats and flowers dress the breakfast table by the shutters.',
+  kitchen:'A pale peninsula and overhead wood cupboards separate the cooking area from the breakfast nook. Blue tile backs the double sink and four-burner cooktop. A diagonal microwave, hanging pans, chrome blender and separate wall oven complete the kitchen.',
   utility:'Washer and dryer beneath the Big City Four poster, water heater, and sewing table.',
   dining:'Tan walls and a white chair rail surround the oval mahogany table and six carved chairs. The short dividing wall separates the living room; the doorway on the north wall leads into the kitchen.',
   living:'A carving, two books and a lamp stand on the chest just inside the hall. Follow the green chair and silver service to the mirrored dresser. The hatching bird sits on its own round cabinet toward the dining room.',
@@ -44,7 +44,7 @@ export const furnishingRoomSummaries={
 
 export const furnishingEraRoomSummaries={
   1981:{
-    kitchen:'Smooth pale blue counters and backsplash, honey oak cabinets, a Quasar microwave and a white-tipped tap. Blue placemats and a brass vase sit by the open oak shutters.',
+    kitchen:furnishingRoomSummaries.kitchen,
     child:'Cream and wood crib, white woven bassinet, dark changing dresser on the west wall with a pale pad and pink-lidded powder tub, hanging rainbow mobile, blue soldier lamp on a pale side cabinet, yellow drummer lamp on the drawer chest, rocking chair, low wooden table on colored bins, red curtains and airplane needlepoint.',
     family:'Blue ribbed sofa, two striped wooden armchairs, six-sided wood table with the large brass urn lamp, natural wooden crib with blue bedding and a star/cloud mobile, cream and brown rug, oak bookcase with LPs and a Yamaha turntable, snack table, cream wheeled baby walker, polished wooden rocking horse, colorful donut rings on a red stacking cone, and the TV’s five-second family-photo slideshow.',
     'child-closet':'Closet rail, drawer storage, low wooden shelf, and an empty upper display shelf with a white backing.',

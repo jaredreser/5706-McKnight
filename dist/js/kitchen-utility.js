@@ -1,10 +1,13 @@
-/* Kitchen and utility furnishings interpreted from Jared's remembered plan.
- * IMG_0102 and IMG_0109 suggest two different periods of the kitchen.
- * The finish of hidden surfaces and the date of the remodel are estimates.
+/* Kitchen and utility furnishings interpreted from Jared's plan and photographs.
+ * IMG_0187–0206 distinguish smooth west worktops from a separate tiled counter,
+ * and show the cooktop and the cupboard return over the attached peninsula.
+ * Dimensions, concealed surfaces and the dates of finish changes are estimates.
  */
 import {kitchenDetails} from './kitchen-photo-details.js';
 import {createFurnishingKit} from './furnishing-kit.js';
 import {addKitchenSnacks} from './kitchen-snacks.js';
+import {addKitchenVideoProps} from './kitchen-video-props.js';
+import {addKitchenPeninsula} from './kitchen-peninsula.js';
 
 export const utilityPosterArtwork = {
   name: 'Big City Four',
@@ -18,6 +21,7 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
   const kit=createFurnishingKit(THREE,plan,'Kitchen and utility furnishings');
   const wood=kit.material('kitchen warm oak wood',0xc3894c,{roughness:.58});
   const blue=kit.material('Kitchen light blue laminate',0xa5c7d1,{roughness:.32});
+  const smoothTop=kit.material('Photographed pale smooth kitchen worktops',0xcbd5d5,{roughness:.32,wood:false});
   const edge=kit.material('kitchen cabinet edge wood',0xad7949,{roughness:.62});
   const dark=kit.material('appliance seams and toe recesses',0x282b29,{roughness:.70});
   const almond=kit.material('almond enamel appliances',0xd7cbb1,{roughness:.32,metalness:.10});
@@ -45,8 +49,17 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
     B(parent,'cabinet handle',w,.016,.022,x,y,z,chrome);
     for(const side of [-1,1])B(parent,'handle post',.014,.017,.020,x+side*w*.38,y,z-.017,chrome);
   }
-  const {doorFace,taps,microwave,pasta,wallDetails}=kitchenDetails(THREE,kit,{B,C,M,group,pipe,chrome,dark,wood,glass,navyTiles,tileGrout,blue});
-  function counter(parent,label,w,h,d,x,y,z,laterOnly=false){
+  const {doorFace,taps,microwave,pasta,wallDetails}=kitchenDetails(THREE,kit,{B,C,M,group,pipe,chrome,dark,wood,glass,navyTiles,tileGrout,blue:smoothTop});
+  const smoothWorktops=new Set(['kitchen-microwave-counter','kitchen-range-landing','kitchen-stove','kitchen-sink','kitchen-dishwasher','kitchen-prep-counter','kitchen-peninsula']);
+  function counter(parent,label,w,h,d,x,y,z,laterOnly=false,finish=smoothWorktops.has(parent.userData.furnishingId)?'smooth':'period'){
+    if(finish==='smooth'){
+      B(parent,label+' smooth pale surface',w,h,d,x,y,z,smoothTop);
+      if(z+d/2>.20){
+        B(parent,label+' pale finished front',w,h-.007,.008,x,y-.003,z+d/2+.002,smoothTop);
+        C(parent,label+' softly rounded front edge',.007,.007,w,x,y+h/2-.007,z+d/2,smoothTop,12).rotation.z=Math.PI/2;
+      }
+      return;
+    }
     if(!laterOnly)B(parent,label+' pale blue slab',w,h,d,x,y,z,blue).userData.eras=[1981];
     const start=parent.children.length;
     const module=.10,grout=.0024,cap=.0032,yaw=parent.rotation.y;
@@ -141,37 +154,38 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
     }
   }
 
-  // The microwave and jars are left of the sink as seen from the room.
-  // The range and matching hood turn the corner onto the adjacent south wall.
+  // The microwave sits diagonally between the south cooktop and west sink.
+  // The separate wall oven remains in the east appliance bank.
   const westYaw=Math.PI/2;
-  wallDetails(site.house.main.x0+site.house.wallInset+.20);
-  const corner=kit.item({id:'kitchen-microwave-counter',name:'Corner counter, Quasar microwave and glass pasta jars',roomId:'kitchen',x:-7.34,z:-7.25,width:.87,depth:.66,height:1.26,yaw:westYaw,category:'kitchen',symbol:'counter',sourcePhoto:'IMG_0109.jpeg',
-    notes:'Dark microwave with silver edging and a coral key. Quasar is the apparent brand. Specific model and dates are uncertain.'});
+  const kitchenWalls=wallDetails(site.house.main.x0+site.house.wallInset+.20);
+  const corner=kit.item({id:'kitchen-microwave-counter',name:'Diagonal corner microwave and glass pasta jars',roomId:'kitchen',x:-7.34,z:-7.25,width:.87,depth:.74,height:1.26,yaw:westYaw,category:'kitchen',symbol:'counter',sourcePhoto:'IMG_0188.jpeg',
+    notes:'IMG_0188 shows the broad dark microwave facing diagonally into the corner between cooktop and sink. Quasar remains the apparent brand from the earlier photograph; exact model, angle, dimensions and dates are uncertain.'});
   B(corner,'Blind corner plinth',.83,.10,.53,0,.05,-.02,dark);
-  B(corner,'Oak corner cabinet',.856,.765,.60,0,.4825,0,wood);
-  doorFace(corner,.323,.485,.312,.192,.718,1);
-  counter(corner,'Corner counter',.870,.035,.635,0,.8825,.005);
-  microwave(group(corner,'Quasar',-.092,.90,-.047));
+  B(corner,'Oak corner cabinet',.856,.765,.68,0,.4825,0,wood);
+  doorFace(corner,.323,.485,.352,.192,.718,1);
+  counter(corner,'Corner counter',.870,.035,.715,0,.8825,.005);
+  const cornerMicrowave=group(corner,'Diagonal Quasar microwave',-.092,.90,0);
+  cornerMicrowave.rotation.y=Math.PI/4;cornerMicrowave.scale.setScalar(.94);
+  microwave(cornerMicrowave);
   pasta(corner);
   const cornerUpper=kit.item({id:'kitchen-corner-upper',name:'Upper cabinets over Quasar',roomId:'kitchen',x:-7.50,z:-7.325,width:1.00,depth:.38,height:.71,bottom:1.48,yaw:westYaw,category:'cabinet',symbol:'wall-cabinet'});
   B(cornerUpper,'Oak corner wall cabinet',1,.70,.32,0,.35,-.018,wood);
   for(const side of [-1,1])doorFace(cornerUpper,side*.244,.35,.154,.476,.66,side,true);
-  const landing=kit.item({id:'kitchen-range-landing',name:'Short counter beside range',roomId:'kitchen',x:-6.845,z:-7.151,width:.345,depth:.625,height:.90,yaw:Math.PI,category:'kitchen',symbol:'counter'});
-  cabinet(landing,.320,.865,.59,1);
-  const stove=kit.item({id:'kitchen-stove',name:'Electric stove and oven',roomId:'kitchen',x:-6.29,z:-7.185,width:.76,depth:.72,height:1.07,yaw:Math.PI,category:'appliance',symbol:'stove',notes:'Range and hood inferred on the short southwest return to leave room for the microwave on the sink wall.'});
-  enamelBody(stove,'almond stove body',.735,.85,.62,0,.475,-.015,almond);
-  B(stove,'stove foot recess',.70,.08,.55,0,.04,0,dark);
-  B(stove,'enamel cooktop',.75,.038,.65,0,.915,-.005,ivory);
-  for(const x of [-.18,.18])for(const z of [-.16,.13]){
-    C(stove,'burner drip pan',.118,.118,.009,x,.940,z,chrome,24);
-    for(const r of [.035,.061,.087,.107]){const coil=M(stove,'electric coil ring',new THREE.TorusGeometry(r,.008,5,24),dark,x,.947,z);coil.rotation.x=Math.PI/2;}
+  const landing=kit.item({id:'kitchen-range-landing',name:'Short counter beside range',roomId:'kitchen',x:-6.825,z:-7.151,width:.305,depth:.625,height:.90,yaw:Math.PI,category:'kitchen',symbol:'counter'});
+  cabinet(landing,.280,.865,.59,1);
+  const stove=kit.item({id:'kitchen-stove',name:'Four-coil electric cooktop in oak base cabinet',roomId:'kitchen',x:-6.29,z:-7.185,width:.79,depth:.74,height:.99,yaw:Math.PI,category:'appliance',symbol:'stove',sourcePhoto:'IMG_0187.jpeg',notes:'Four electric coil burners and four controls on the horizontal cooktop follow IMG_0187. The south-wall cooktop is separate from the east wall oven. Its unseen lower cabinet and exact dimensions are reconstructed estimates.'});
+  cabinet(stove,.735,.865,.62,2,true);
+  B(stove,'Pale inset electric cooktop',.75,.018,.64,0,.909,-.005,ivory);
+  for(const [x,z,radius] of [[-.22,-.17,.108],[.22,-.17,.102],[-.22,.15,.118],[.22,.15,.108]]){
+    C(stove,'Recessed round burner drip pan',radius+.007,radius+.007,.009,x,.923,z,chrome,28);
+    C(stove,'Dark burner recess',radius-.003,radius-.003,.003,x,.928,z,dark,28);
+    for(const ratio of [.28,.51,.74,.94]){const coil=M(stove,'Electric coil burner ring',new THREE.TorusGeometry(radius*ratio,.006,5,28),black,x,.934,z);coil.rotation.x=Math.PI/2;}
   }
-  B(stove,'raised stove control panel',.74,.12,.078,0,1.00,-.275,almond);
-  for(const x of [-.25,-.12,.12,.25])knob(stove,x,1.003,-.224,.022);
-  B(stove,'oven window surround',.62,.34,.019,0,.48,.311,dark);
-  B(stove,'oven glass window',.51,.24,.009,0,.48,.323,black);
-  handle(stove,0,.700,.350,.53);
-  B(stove,'lower storage drawer seam',.64,.006,.012,0,.20,.319,dark);
+  for(const x of [-.052,.052])for(const z of [.035,.185]){
+    C(stove,'Cooktop control chrome foot',.024,.026,.005,x,.923,z,chrome,18);
+    C(stove,'Small tapered surface control',.010,.020,.023,x,.937,z,dark,18);
+    B(stove,'Surface control silver marker',.003,.002,.013,x,.950,z-.002,ivory);
+  }
 
   const sink=kit.item({id:'kitchen-sink',name:'Double kitchen sink and base cabinet',roomId:'kitchen',x:-7.34,z:-8.28,width:1.19,depth:.72,height:1.26,yaw:westYaw,category:'kitchen',symbol:'sink'});
   cabinet(sink,1.16,.865,.59,2,false);
@@ -192,30 +206,23 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
 
   const prep=kit.item({id:'kitchen-prep-counter',name:'Kitchen preparation counter with blender and toaster',roomId:'kitchen',x:-7.34,z:-9.96,width:.85,depth:.72,height:1.36,yaw:westYaw,category:'kitchen',symbol:'counter'});
   cabinet(prep,.82,.865,.59,2,true);
-  const blender=group(prep,'countertop blender',-.20,.906,-.04);
-  enamelBody(blender,'almond blender motor',.18,.13,.18,0,.065,0,almond);
-  C(blender,'pitcher steel coupling',.060,.060,.025,0,.142,0,chrome,18);
-  C(blender,'glass blender pitcher',.072,.052,.245,0,.27,0,glass,12);
-  C(blender,'pitcher lid',.078,.078,.020,0,.402,0,dark,20);
-  pipe(blender,'pitcher handle',[[.062,.36,0],[.118,.35,0],[.122,.21,0],[.057,.20,0]],.009,ivory);
-  for(const x of [-.04,0,.04])B(blender,'blender push button',.022,.013,.025,x,.10,.092,dark);
-  const toast=group(prep,'two slice toaster',.18,.905,.015);
-  enamelBody(toast,'toaster enamel shell',.255,.18,.17,0,.09,0,ivory);
-  B(toast,'toaster chrome top',.25,.014,.168,0,.184,0,chrome);
-  for(const z of [-.039,.039])B(toast,'toaster slot',.185,.006,.025,0,.194,z,dark);
-  B(toast,'toaster lever groove',.010,.097,.005,.128,.10,.014,dark);
-  B(toast,'toaster push lever',.030,.012,.025,.142,.126,.014,dark);
-  knob(toast,.082,.052,.088,.018);
 
   const upper=kit.item({id:'kitchen-upper-cabinet',name:'Upper kitchen wall cabinets',roomId:'kitchen',x:-7.48,z:-9.55,width:1.57,depth:.39,height:.71,bottom:1.48,yaw:westYaw,category:'cabinet',symbol:'wall-cabinet'});
   B(upper,'upper cabinet box',1.56,.70,.29,0,.35,-.018,wood);
-  for(let i=0;i<4;i++)doorFace(upper,(i-1.5)*.383,.35,.140,.373,.66,i%2?1:-1,true);
-  const hood=kit.item({id:'kitchen-hood',name:'Stove hood and shallow upper cabinet',roomId:'kitchen',x:-6.29,z:-7.085,width:.83,depth:.48,height:.70,bottom:1.50,yaw:Math.PI,category:'cabinet',symbol:'wall-cabinet'});
-  B(hood,'stove hood housing',.80,.105,.44,0,.075,.005,almond);
-  B(hood,'hood underside grille',.58,.006,.24,0,.021,.02,dark);
-  for(const x of [-.16,.16])B(hood,'hood light lens',.13,.01,.08,x,.014,.16,ivory);
-  B(hood,'shallow overhead cabinet',.80,.52,.29,0,.425,-.06,wood);
-  for(const x of [-.20,.20])doorFace(hood,x,.424,.094,.38,.48,Math.sign(x),true);
+  // Two accessible south doors and a narrow north end panel leave the
+  // peninsula cupboard junction free of buried handles or overlapping leaves.
+  for(const [x,hinge] of [[-.517,-1],[.005,1]])doorFace(upper,x,.35,.140,.503,.66,hinge,true);
+  B(upper,'West upper return end panel',.207,.66,.025,.669,.35,.140,wood);
+  const hood=kit.item({id:'kitchen-hood',name:'Wooden cooktop canopy and upper cupboards',roomId:'kitchen',x:-6.29,z:-7.085,width:1.20,depth:.48,height:.75,bottom:1.48,yaw:Math.PI,category:'cabinet',symbol:'wall-cabinet',sourcePhoto:'IMG_0189.jpeg',notes:'Broad wood fascia and simple upper cupboards above the hanging pans follow IMG_0189–0191; the concealed vent and dimensions are estimates.'});
+  B(hood,'Broad wooden cooktop fascia',1.17,.19,.44,0,.105,.005,wood);
+  B(hood,'Canopy lower wood lip',1.18,.024,.45,0,.018,.006,edge);
+  B(hood,'Concealed hood underside grille',.58,.006,.24,0,.004,.02,dark);
+  for(const x of [-.19,.19])B(hood,'Small recessed hood light',.10,.006,.06,x,.002,.14,ivory);
+  B(hood,'Upper cooking wall cupboard',1.17,.52,.30,0,.475,-.06,wood);
+  for(const x of [-.291,.291])doorFace(hood,x,.474,.096,.558,.48,Math.sign(x),true);
+
+  const peninsulaDetails=addKitchenPeninsula(THREE,kit,{B,C,M,group,doorFace,counter,wood,dark,ivory,chrome,glass});
+  const videoDetails=addKitchenVideoProps(THREE,kit,{B,C,M,group,pipe,chrome,dark,wood,ivory,glass,steel,corner,sink,prep,southWall:kitchenWalls.south});
 
   // EAST APPLIANCE BANK remains entirely south of the wide kitchen-family
   // opening. It follows the shared divider west without shrinking any
@@ -524,8 +531,14 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
     details:['Rounded tan glazed ceramic body','Dark reddish-brown neck and fine lid edge','Gently conical stepped lid','Short gray-brown pedestal with broad disk knob','Two small side lug handles','Restrained throwing rings and irregular glaze'],
     counterGeometryChanged:false,counterColliderChanged:eastBankShiftX!==0,counterTranslationX:eastBankShiftX,separateCollider:false,labelRemoved:true,
     uncertainty:'Visible shape and finish follow the photograph. Absolute size, concealed reverse handle and glaze variation are estimates. No manufacturer or historical production date is inferred.'};
-  result.group.userData.counterFinish={1981:'Smooth light blue laminate inferred from IMG_0102',1987:'Deep navy tile with ivory grout and rounded ivory nosing from IMG_0109 and IMG_9960',tilePitchMetres:.10,groutWidthMetres:.0024,floorChanged:false};
-  result.group.userData.layoutAdjustment={eastBankShiftX,kidsTableShiftX:childTableShiftX,rangeOnSouthReturn:true,tableDimensionsChanged:false,westWorkRunMoved:false,northBuffetMoved:false};
+  result.group.userData.counterFinish={
+    westWorktops:'Smooth pale surfaces on the microwave corner, sink, dishwasher, small-appliance counter and peninsula, from IMG_0188 and IMG_0192–0202',
+    backsplash:'Blue square vertical tiles on the west and south cooking walls in both reconstruction eras',
+    separateCounter:'Dark horizontal tiles confirmed by IMG_0205–0206; established eastern counter placement and existing era treatment retained because the cropped photographs do not establish a remodel date',
+    tilePitchMetres:.10,groutWidthMetres:.0024,floorChanged:false};
+  result.group.userData.layoutAdjustment={eastBankShiftX,kidsTableShiftX:childTableShiftX,cooktopOnSouthReturn:true,separateEastWallOven:true,microwaveYaw:3*Math.PI/4,tableDimensionsChanged:false,westWorkRunMoved:false,northBuffetMoved:false};
+  result.group.userData.peninsula=peninsulaDetails;
+  result.group.userData.videoProps=videoDetails;
   result.group.userData.snacks=snackDetails;
   result.group.userData.photoCounterDetails={sourcePhoto:'IMG_9960.jpeg',eras:[1981,1987],stoolIds:counterStoolIds,stoolSeatAboveFloor:.665,counterTopAboveFloor:.900,supportId:'kitchen-buffet',
     potteryIds:['kitchen-counter-brown-crock','kitchen-counter-small-lidded-jar','kitchen-counter-dark-lidded-dish'],
@@ -535,8 +548,10 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
     placement:'Silver handled water cup to the left of the red food dish on the existing low kitchen kids table, as requested. Jared confirms the cup finish; their indoor location and dimensions are inferred from the backyard photograph.',
     collisions:'Nonblocking tabletop details use the existing kids table collider. The outside orange-and-yellow table/bench is built separately in the backyard.'};
   return {...result,notes:[
-    'IMG_0102 suggests a smooth pale blue worktop and backsplash for 1981. IMG_0109 and IMG_9960 guide the 1987 navy square tiles, cream joints and ivory counter edge. Coverage beyond the photos is inferred.',
-    'Both kitchens use golden oak doors, exposed dark hinges, bow pulls, amber switches, a white faucet tip, a second tap, pasta canisters and a period Quasar interpretation. The range and hood turn onto the south wall. The sink and east appliance bank stay in place.',
+    'The twenty kitchen stills IMG_0187–0206 resolve smooth pale worktops along the west cooking/sink run and peninsula, with blue square tiles on the vertical backsplash. IMG_0205–0206 confirm a separate tiled horizontal counter; assigning that cropped view to the established east bank remains an inference. The images do not establish new dates or exact colors.',
+    'The west-attached peninsula and overhead cupboard return follow both north-up sketches and IMG_0198–0202. Their open gap preserves the view toward the breakfast area. The free eastern tip leaves the kitchen-family circulation route open. Dimensions and concealed construction are estimates; the breakfast furniture is reserved for a separate pass.',
+    'IMG_0187 resolves the south cooking unit as a four-coil electric cooktop with four small surface controls, separate from the east wall oven. IMG_0188 guides the diagonal microwave, and IMG_0189–0191 guide the broad wooden canopy and hanging pans. Both reconstruction eras use these geometry corrections.',
+    'Simple wood doors, dark bow handles and exposed hinges, the double sink, pasta jars and the earlier Quasar interpretation are retained. Added details include the ribbed chrome blender, toaster, pale appliance base, paper-towel roll, wire sink rack with utensil cup, soap pump, cutting board and pale lidded canister. Their proportions follow the photographs; exact brands and concealed surfaces are not inferred.',
     'IMG_0035 resolves the cookie jar as rounded tan glazed pottery with a dark reddish-brown rim, stepped lid, broad disk-topped knob and small side lugs. It replaces the ochre cylinder and cream label on the same counter. Its approximately 0.296 m body diameter and 0.309 m height are estimates; the foot rests directly on the unchanged counter top in both eras.',
     'Cream/red/black Goldfish packaging follows the family photograph; yellow Nilla packaging follows a print ad attributed to 1983; the red/yellow Barnum’s Animals wagon is an inferred household brand based on older carton artwork. Shared period reconstructions serve both years; exact 1981/1987 editions are unverified.',
     'IMG_9960 supplies two tall dark wooden stools and partially visible brown pottery/dark lidded counter objects. The stools use a 0.665 m seat height for the existing 0.900 m buffet; this counter placement is inferred to preserve the approved kitchen-family passage. All remain in both eras, and the snack packages are unchanged.',

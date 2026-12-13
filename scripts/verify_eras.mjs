@@ -77,13 +77,16 @@ const laterIds=['family-mcintosh','family-window-chair','family-remote-table','f
 const babyIds=['family-armchair-west','family-sofa-panda','family-wooden-crib-1981','family-crib-star-cloud-mobile-1981','child-crib-1982','child-yellow-drummer-lamp-1982','child-blue-soldier-lamp-1982','child-changing-dresser-1982','child-changing-top-cloth-1982','child-changing-pad-1982','child-baby-powder-1982','child-nursery-lamp-stand-1982','child-rainbow-mobile-1982','baby-woven-bassinet-1982','baby-walker-1982'];
 const sharedIds=['family-corner-hex-table','family-corner-brass-urn-lamp','child-photo-carpet','child-small-brown-plush','child-table','hall-bath-orange-cup','hall-bath-turquoise-container','family-yamaha','family-record-console','family-table-white-bowl','kitchen-counter-stool-west','kitchen-counter-stool-east','kitchen-counter-brown-crock','kitchen-counter-small-lidded-jar','kitchen-counter-dark-lidded-dish'];
 
-check('kitchen surfaces switch together while hardware, the Quasar, jars and breakfast nook stay put',()=>{
+check('photographed west kitchen surfaces and peninsula remain coherent across both eras',()=>{
   const batches=meshes(furnishings.group);
   const count=part=>batches.filter(effectiveVisible).reduce((n,m)=>n+(m.userData.parts||[]).filter(s=>s.includes(part)).length,0);
   for(const year of [1987,1981,1987]){
     furnishings.setEra(year);
-    for(const part of ['pale blue slab','Unbroken blue backsplash'])assert.equal(count(part)>0,year===1981,part);
-    for(const part of ['navy ceramic top tile','Blue square backsplash tile','rounded nosing'])assert.equal(count(part)>0,year===1987,part);
+    assert.equal(count('pale blue slab')>0,year===1981,'Earlier separate counters');
+    for(const part of ['navy ceramic top tile','rounded nosing'])assert.equal(count(part)>0,year===1987,part);
+    for(const part of ['smooth pale surface','Blue square backsplash tile'])assert(count(part)>0,part);
+    assert.equal(count('Unbroken blue backsplash'),0,'Video references show square vertical tiles');
+    assert.equal(count('raised stove control panel'),0,'Cooktop controls sit on the horizontal surface');
     for(const part of ['Quasar nameplate','White faucet aerator','Slender auxiliary tap','Brass bud vase','Tall coral key'])assert.equal(count(part),1,part);
     assert.equal(count('Clear glass with rolled shoulder'),3);
     assert.equal(count('Blue placemat'),4);
@@ -91,7 +94,7 @@ check('kitchen surfaces switch together while hardware, the Quasar, jars and bre
     const sink=item(furnishings,'kitchen-sink');
     assert(item(furnishings,'kitchen-microwave-counter').z>sink.z);
     assert(item(furnishings,'kitchen-dishwasher').z<sink.z);
-    assert.match(furnishings.getRoomSummary('kitchen'),year===1981?/pale blue/:/Navy tile/);
+    assert.match(furnishings.getRoomSummary('kitchen'),/peninsula/);
   }
 });
 
