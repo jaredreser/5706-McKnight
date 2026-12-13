@@ -56,7 +56,7 @@ check('perspective changes preserve all cached bounds, colliders, vehicle poses 
       assert.deepEqual(car.collider,saved.colliderValue);assert(car.bounds.equals(saved.boundsValue));
       assert(car.group.position.equals(saved.position));assert(car.group.rotation.equals(saved.rotation));
       assert.deepEqual(meshes(car.group),saved.meshes);
-      if(car!==jeep)assert(saved.meshes.every(visible),'Mustang and Volvo remain complete in either perspective');
+      if(car!==jeep)assert(saved.meshes.every(mesh=>visible(mesh)===car.placement.eras.includes(vehicles.getEra())),'Each era car retains its complete model and existing visibility across perspectives');
     }
   }
   assert.throws(()=>vehicles.setPerspective('driver'),RangeError);assert.equal(vehicles.getPerspective(),'parent');
@@ -69,7 +69,7 @@ check('era changes retain the selected perspective and 2026 keeps every car and 
       vehicles.setEra(year);assert.equal(vehicles.getPerspective(),role);
       assert.equal(jeep.turretGroup.visible,role!=='parent');
       assert.equal(visible(jeep.turretGroup),role!=='parent'&&year!==2026);
-      for(const car of vehicles.instances)assert.equal(car.collider.enabled,year!==2026);
+      for(const car of vehicles.instances)assert.equal(car.collider.enabled,car.placement.eras.includes(year));
       if(year===2026)assert(meshes(vehicles.group).every(mesh=>!visible(mesh)));
     }
   }

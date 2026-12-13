@@ -87,7 +87,13 @@ for(const key of plush){
   assert(toy.z>desk.min[2]&&toy.z<desk.max[2]&&Math.sin(toy.yaw)<-.95);
 }
 assert(get(plush[0]).z<get(plush[1]).z);
-const displayKeys=[...plush,'bulletin','north-painting','east-drapes',...Object.keys(groups),...Object.values(groups).flat()];
+assert.equal(get('north-painting'),undefined,'The removed landscape cannot remain above Pinocchio and the duck');
+assert(!bedroomVideoArt.some(art=>art.textureKey==='northArt'),'The removed painting should not request its image');
+const airplane=get('airplane-needlepoint'),duck=get('duck'),pinocchio=get('pinocchio');
+assert(airplane.x>duck.x&&airplane.x<duck.x+(pinocchio.x-duck.x)/2,'The airplane hangs just east of the duck, toward Pinocchio');
+assert(airplane.geometryBounds.min[1]>duck.geometryBounds.max[1]+.04,'The entire frame hangs above the duck');
+assert(airplane.geometryBounds.max[1]<floorPlan.wallTop-.08,'The relocated frame clears the ceiling');
+const displayKeys=[...plush,'bulletin','east-drapes',...Object.keys(groups),...Object.values(groups).flat()];
 for(const year of [1987,1981,1987]){
   model.setEra(year);
   for(const key of [...displayKeys,'drawers']){
@@ -103,7 +109,7 @@ for(const year of [1987,1981,1987]){
   });
   assert.deepEqual([...colors],[0xfafafa]);
 }
-for(const [key,owner] of [['alphieFace','alphie'],['alphieTab','alphie'],['alphieCard','alphie'],['footballArt','smu'],['northArt','north-painting'],['boardArt','bulletin']]){
+for(const [key,owner] of [['alphieFace','alphie'],['alphieTab','alphie'],['alphieCard','alphie'],['footballArt','smu'],['boardArt','bulletin']]){
   const owners=[];
   model.group.traverse(o=>{if(o.material?.map===assets[key])owners.push(...o.userData.furnishingIds);});
   assert.deepEqual(owners,['child-'+owner]);

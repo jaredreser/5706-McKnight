@@ -8,6 +8,7 @@ import {applyPropertyColor} from '../dist/js/property-color.js';
 import {buildPhotoProps} from '../dist/js/photo-props.js';
 import {buildGarageContents} from '../dist/js/garage-contents.js';
 import {createCycleRidingController} from '../dist/js/cycle-riding.js';
+import {createGameInput} from '../dist/js/game-input.js';
 
 const close=(actual,expected,tolerance=.001)=>assert.ok(Math.abs(actual-expected)<tolerance,`${actual} != ${expected} within ${tolerance}`);
 let passed=0;function check(name,fn){fn();passed++;console.log('PASS '+name);}
@@ -91,6 +92,37 @@ check('the bicycle climbs on its real wheels, launches without Space and lands w
   colliders.forEach((c,i)=>assert.equal(cycle.colliders[i],c));
   const actual=new THREE.Box3().setFromObject(cycle.group,true);assert(actual.min.y>=cycle.bounds.min.y-.001&&actual.max.y<=cycle.bounds.max.y+.001);
   assert(cycle.group.position.x<ramp.x-ramp.length/2-.5);assert(controller.exit());
+});
+
+check('double and triple tap bicycle speeds still climb, launch and land safely at the real street ramp',()=>{
+  for(const tier of [2,3])for(const dt of [1/30,1/120]){
+    // A sufficiently long run-up reaches the selected speed before the ramp.
+    const {controller,cycle}=fixture('bicycle',{x:ramp.x+ramp.length/2+30});
+    const input=createGameInput();
+    for(let i=0;i<tier;i++){
+      input.setKey('ArrowUp',true,i*150);if(i<tier-1)input.setKey('ArrowUp',false,i*150+65);
+    }
+    assert.equal(input.sample().boostMultiplier,tier);
+    let launchSpeed=null,highest=cycle.group.position.y;
+    until(controller,state=>{
+      highest=Math.max(highest,cycle.group.position.y);
+      assert([cycle.group.position.x,cycle.group.position.y,cycle.group.position.z,state.speed,state.pitch].every(Number.isFinite));
+      if(state.airborne&&launchSpeed===null)launchSpeed=state.speed;
+      return state.landingCount>0;
+    },{seconds:20,dt,input:input.sample()});
+    close(launchSpeed,2.8*tier,.02);assert(highest>ramp.y+.70);
+    assert.equal(controller.getState().jumpCount,1);assert.equal(controller.getState().phase,'ground');
+    close(cycle.group.rotation.x,0);close(cycle.group.position.y,surfaceHeight(cycle.group.position.x,cycle.group.position.z));
+    assert(cycle.group.position.x<ramp.x-ramp.length/2-1);
+    assert(controller.exit(),'A boosted jump must leave a safe dismount');
+  }
+  const wallX=ramp.x-ramp.length/2-2.3;
+  const wall={name:'Fast jump thin wall',minX:wallX-.02,maxX:wallX,minZ:ramp.z-2,maxZ:ramp.z+2,minY:0,maxY:3};
+  const {controller,cycle}=fixture('bicycle',{x:ramp.x+ramp.length/2+30,extras:[wall]});
+  until(controller,s=>s.jumpCount>0&&s.landingCount>0,{seconds:20,dt:.25,input:{forward:1,boost:true,boostMultiplier:3}});
+  assert(cycle.bounds.min.x>=wall.maxX-.001,'A 3× airborne bike cannot tunnel through a narrow wall');
+  close(cycle.group.position.y,surfaceHeight(cycle.group.position.x,cycle.group.position.z));
+  assert(controller.exit(),'The blocked boosted landing must recover to a safe dismount');
 });
 
 check('tricycles stop at the wedge and off-axis bicycles cannot use it as a launch',()=>{

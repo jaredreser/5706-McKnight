@@ -95,10 +95,6 @@ export function buildChildhoodDisplays(T,site,plan,assets={}){
     g.computeVertexNormals();mesh(drapes,'Gathered side curtain',g,cloth);
     oval(drapes,'Black velvet tie',black,s*.54,.573,.055,.057,.029,.043);
   }
-  const art=item({id:'child-north-painting',name:'Painting over the desk',x:5.98,z:-4.755,width:.478,depth:.026,
-    bottom:1.065,height:.757,category:'wall-art',symbol:'picture',sourcePhoto:'IMG_0162.jpeg'});
-  frame(art,.478,.757,.023,wood,.011);
-  flat(art,'Photographed border and landscape',photo('North painting','northArt'),.458,.736,0,.378,.006);
   const desk=item({id:'child-north-desk',name:'Walnut kneehole desk with brass pulls',x:6.205,z:-4.495,width:1.62,depth:.53,height:.82,
     category:'furniture',collide:true,symbol:'desk',sourcePhoto:'IMG_0162.jpeg',notes:'At the foot of the bed. Drawer layout below the visible top row is estimated.'});
   box(desk,'Desktop',1.62,.039,.53,0,.8005,0,dark);

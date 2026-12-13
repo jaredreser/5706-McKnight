@@ -163,8 +163,8 @@ export function buildBathrooms(THREE,site,plan,assets={}){
     tube(holder,'soap holder rounded front tray rim',[[-.123,-.082,.102],[-.09,-.079,.123],[0,-.079,.126],[.09,-.079,.123],[.123,-.082,.102]],.009,whiteCeramic);
     for(const x of [-.065,0,.065])tube(holder,'soap dish shallow drainage ridge',[[x,-.075,.039],[x,-.074,.068],[x,-.075,.104]],.0035,whiteCeramic);
   }
-  function bathFloor(roomId,x,z,w,d){
-    const o=kit.item({id:roomId+'-tile-floor',name:roomId==='hall-bath'?'Hall bathroom tile floor':'Master bathroom tile floor',roomId,x,z,width:w,depth:d,height:.006,bottom:.002,category:'bathroom',symbol:'floor',collide:false});
+  function bathFloor(roomId,x,z,w,d,suffix=''){
+    const o=kit.item({id:roomId+'-tile-floor'+suffix,name:roomId==='hall-bath'?'Hall bathroom tile floor':'Master bathroom tile floor',roomId,x,z,width:w,depth:d,height:.006,bottom:.002,category:'bathroom',symbol:'floor',collide:false});
     kit.box(o,'small square floor tiles',w,.006,d,0,.003,0,floorTile);
   }
 
@@ -313,7 +313,8 @@ export function buildBathrooms(THREE,site,plan,assets={}){
   }
 
   bathFloor('hall-bath',2.89265,-12.60,1.875,2.56);
-  bathFloor('ensuite',6.35298,-11.225,2.666,2.01);
+  bathFloor('ensuite',6.35298,-10.575,2.666,3.31);
+  bathFloor('ensuite',4.32,-9.50,1.40,1.16,'-extension');
   bathtub();
   bathPlayCups();
   toilet({id:'hall-toilet',roomId:'hall-bath',x:2.31,z:-12.60,yaw:Math.PI/2});
@@ -328,7 +329,7 @@ export function buildBathrooms(THREE,site,plan,assets={}){
     'The orange beaker and pale turquoise pouring container from IMG_9954 are hollow plastic geometry resting on the back tub rim near the soap holder. Both remain in the two remembered years, add no collision, and contain no guessed handles or brands.',
     'IMG_0133 to IMG_0137 establish the south vanity, light blue tiles, large mirror, plant, picture and wicker stool. The face of the floral frame is sampled from IMG_0133.',
     'Hall bath: tub/shower on north wall, toilet and sink on west wall. Master bath: south vanity, estimated north toilet and northwest shower.',
-    'Doors, partitions, exterior windows and the measured building footprint are unchanged.'
+    'The en suite extends south and west into the former closet and hall junction. Its blue vanity and working wicker stool follow the new south wall. The north shower, toilet and exterior window retain their positions. The hall bath now opens from its south side.'
   ];
   return result;
 }

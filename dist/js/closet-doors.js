@@ -91,7 +91,9 @@ export function buildClosetDoors(THREE,{plan,colliders,makeLeaf,batchChildren}){
         targetOpen=!targetOpen;
       }
     }));
-    setOpen(false);
+    // Jared keeps the child's closet open when the game starts. Other closets
+    // retain their closed default; the same controls can still close this one.
+    setOpen(roomId==='child-closet');
     return {id,roomId,name,kind,group:assembly,colliders:parts.map(p=>p.solid),interactives,
       inside,occupied,setOpen,update,
       getState:()=>({open:targetOpen,phase,obstructions,roomId,kind,center:[...center],normal:[...normal],width})};
@@ -122,19 +124,20 @@ export function buildClosetDoors(THREE,{plan,colliders,makeLeaf,batchChildren}){
   folding('child-closet','child-closet-entry','Child closet',[0,1]);
   folding('office-closet','office-closet-entry','Office closet',[0,-1]);
 
-  // The deeper upper closet has room for a regular leaf opening inward to
-  // the east. It does not sweep across the narrow private hallway.
+  // The deeper upper closet uses an inward-opening leaf. Derive its side
+  // from the room polygon so the relocated west closet still clears the hall.
   {
     const roomId='upper-closet',o=opening('upper-closet-entry'),id=roomId+'-door',name='Upper hall closet';
+    const room=plan.rooms.find(r=>r.id===roomId),inwardSign=pointInPolygon(o.x+.20,o.z,room.polygon)?1:-1;
     const assembly=new THREE.Group();assembly.name=name+' doorway';group.add(assembly);
     const leaf=makeLeaf(o.width,o.height,'upper hall closet',true);
-    leaf.position.set(o.x+.008,floor,o.z-o.width/2+.005);assembly.add(leaf);
+    leaf.position.set(o.x+.008*inwardSign,floor,o.z-o.width/2+.005);assembly.add(leaf);
     const w=o.width-.008,localBounds=new THREE.Box3(new THREE.Vector3(-w,0,0),new THREE.Vector3(0,o.height,.039));
     const parts=[bodyCollider(id,name+' swinging door leaf',leaf,localBounds)];
-    const node=new THREE.Object3D();node.position.set(-w+.060,.925,-.052);leaf.add(node);
+    const node=new THREE.Object3D();node.position.set(-w+.060,.925,-.052*inwardSign);leaf.add(node);
     const anchors=[{node,position:new THREE.Vector3()}];
-    const pose=t=>{leaf.rotation.y=Math.PI/2+t*Math.PI/2;};
-    doors.push(controls({id,roomId,name,assembly,parts,pose,anchors,center:[o.x,o.z],normal:[-1,0],width:o.width,kind:'hinged'}));
+    const pose=t=>{leaf.rotation.y=Math.PI/2+inwardSign*t*Math.PI/2;};
+    doors.push(controls({id,roomId,name,assembly,parts,pose,anchors,center:[o.x,o.z],normal:[-inwardSign,0],width:o.width,kind:'hinged'}));
   }
   const byRoom=new Map(doors.map(door=>[door.roomId,door]));
   group.userData={roomIds:doors.map(door=>door.roomId),eras:[1981,1987],

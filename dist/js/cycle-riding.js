@@ -4,7 +4,7 @@
  */
 export const cycleRidingTuning=Object.freeze({
   entryDistance:.92,avatarRadius:.22,collisionMargin:.014,maxFrameTime:.25,
-  maxStep:.18,bicycleSpeed:2.8,bicycleBoost:3.6,tricycleSpeed:1.45,tricycleBoost:1.95,
+  maxStep:.18,bicycleSpeed:2.8,bicycleBoost:5.6,bicycleFastest:8.4,tricycleSpeed:1.45,tricycleBoost:1.95,
   babySpeed:.42,babyReverse:.20,bicycleReverse:.75,tricycleReverse:.50,
   lowSpeedSteer:.64,highSpeedSteer:.36,steerResponse:2.9,gravity:9.81,
 });
@@ -203,7 +203,8 @@ export function createCycleRidingController({THREE,site,photoProps,garage,collid
       if(!throttle&&!steer&&!input.boost)return;
       state.paused=false;if(state.phase==='airborne')state.speed=state.pausedSpeed;
     }
-    const maxSpeed=baby?tuning.babySpeed:bike?(input.boost?tuning.bicycleBoost:tuning.bicycleSpeed):(input.boost?tuning.tricycleBoost:tuning.tricycleSpeed);
+    const bikeMultiplier=input.boost?clamp(Number(input.boostMultiplier)||2,2,3):1;
+    const maxSpeed=baby?tuning.babySpeed:bike?tuning.bicycleSpeed*bikeMultiplier:(input.boost?tuning.tricycleBoost:tuning.tricycleSpeed);
     const reverse=baby?tuning.babyReverse:bike?tuning.bicycleReverse:tuning.tricycleReverse;
     if(baby)state.speed=clamp(state.speed,-reverse,maxSpeed);
     const acceleration=baby?.32:bike?1.5:.95,braking=baby?1.0:bike?3.7:2.5,coasting=baby?.38:bike?.68:.72;

@@ -1,0 +1,88 @@
+import assert from 'node:assert/strict';
+import * as T from '../dist/vendor/three.module.min.js';
+import {site} from '../dist/js/site.js';
+import {floorPlan,pointInPolygon} from '../dist/js/floorplan.js';
+import {buildFurnishings} from '../dist/js/furnishings.js';
+import {breakfastNookLayout} from '../dist/js/breakfast-layout.js';
+
+const model=buildFurnishings(T,site,floorPlan),floor=floorPlan.floorY;
+const item=id=>{const result=model.items.find(i=>i.id===id);assert(result,id);return result;};
+const overlap=(a,b)=>[0,1,2].every(k=>a.geometryBounds.min[k]<b.geometryBounds.max[k]-.003&&a.geometryBounds.max[k]>b.geometryBounds.min[k]+.003);
+const near=(a,b,tolerance=.0001)=>assert(Math.abs(a-b)<tolerance,`${a} != ${b}`);
+const checks=[],check=(name,fn)=>{fn();checks.push(name);console.log('PASS '+name);};
+const table=item('child-goldfish-table'),bowl=item('child-goldfish-bowl'),fish=model.items.filter(i=>i.goldfishIndex);
+
+check('south-window fish table has clear physical space in both childhood arrangements',()=>{
+  const window=item('child-window-dressing');
+  assert(Math.abs(table.x-window.x)<.10,'The table is beside the southern window');
+  assert(table.geometryBounds.max[2]<window.geometryBounds.min[2]-.05,'The table must not cut through the curtains');
+  for(const id of ['child-rocking-chair','child-table','baby-woven-bassinet-1982','child-bed','child-headboard-shelves']){
+    assert(!overlap(table,item(id)),'The new table overlaps '+id);
+    assert(!overlap(bowl,item(id)),'The bowl overlaps '+id);
+  }
+  const room=floorPlan.rooms.find(r=>r.id==='child');
+  for(const p of table.footprint)assert(pointInPolygon(...p,room.polygon),'The table leaves the room');
+  assert.equal(table.collide,false);assert.equal(table.walkThrough,true);
+  assert(!model.colliders.some(c=>['child-goldfish-table','child-goldfish-bowl',...fish.map(f=>f.id)].includes(c.furnishingId)),'The table or fish still block the visitor');
+});
+
+check('large open bowl rests on the tabletop and holds exactly two visible modeled goldfish',()=>{
+  near(bowl.geometryBounds.min[1],table.geometryBounds.max[1]);
+  assert.equal(bowl.supportId,table.id);assert.equal(bowl.fishCount,2);assert.equal(fish.length,2);
+  assert(bowl.width>=.48&&bowl.height>=.38);
+  for(const f of fish){
+    assert.equal(f.supportId,bowl.id);assert.equal(f.supportMode,'swimming');
+    assert(f.geometryBounds.max[0]-f.geometryBounds.min[0]>.24,'The goldfish is too small to read');
+    assert(f.geometryBounds.min[1]>floor+.64+.035,'A fish intersects the gravel or bowl bottom');
+    assert(f.geometryBounds.max[1]<floor+.64+.300,'A fish protrudes above the waterline');
+  }
+  const names=[];
+  model.group.traverse(o=>{if(o.userData.furnishingIds?.some(id=>fish.some(f=>f.id===id)))names.push(...o.userData.parts);});
+  for(const i of [1,2])for(const part of ['plump oval body','upper fan tail','lower fan tail','dorsal fin','black pupil']){
+    assert(names.includes(`Goldfish ${i} ${part}`),`Goldfish ${i} is missing its ${part}`);
+  }
+  const profile=[[.014,.13],[.031,.164],[.089,.207],[.17,.229],[.235,.225],[.300,.201]];
+  const waterRadius=y=>{
+    const j=profile.findIndex(([py])=>py>=y);assert(j>0,'Fish point outside the modeled water');
+    const [ay,ar]=profile[j-1],[by,br]=profile[j];return ar+(br-ar)*(y-ay)/(by-ay);
+  };
+  model.group.traverse(o=>{
+    if(!o.isMesh||!o.userData.furnishingIds?.some(id=>fish.some(f=>f.id===id)))return;
+    const p=o.geometry.attributes.position;
+    for(let i=0;i<p.count;i++){
+      const x=p.getX(i)-bowl.x,y=p.getY(i)-floor-.64,z=p.getZ(i)-bowl.z;
+      assert(Number.isFinite(x+y+z));
+      assert(Math.hypot(x,z)<waterRadius(y)+.002,'A goldfish cuts through the curved bowl wall');
+    }
+  });
+});
+
+check('the bowl uses simple transparent surfaces and the full addition follows the selected era',()=>{
+  const materials=[];model.group.traverse(o=>{if(o.userData.furnishingIds?.includes(bowl.id))materials.push(o.material);});
+  assert(materials.some(m=>m.name==='Goldfish bowl clear glass'&&m.transparent&&m.opacity<.2));
+  assert(materials.some(m=>m.name==='Goldfish bowl pale clear water'&&m.transparent&&m.opacity<.2));
+  assert(materials.every(m=>m.isMeshStandardMaterial&&!m.transmission),'The fish bowl cannot add a costly transmission render');
+  for(const year of [1981,1987,2026]){
+    model.setEra(year);
+    for(const i of [table,bowl,...fish])assert.equal(i.active,year!==2026);
+    model.group.traverse(o=>{if(o.userData.furnishingIds?.some(id=>[table,bowl,...fish].some(i=>i.id===id)))assert.equal(o.visible,year!==2026);});
+  }
+});
+
+check('the child breakfast table, chairs and feeding pieces move one foot east and clear the utility doorway',()=>{
+  near(item('kitchen-kids-table').x,-5.02+.3048);
+  near(item('kitchen-child-chair-west').x,-5.40+.3048);
+  near(item('kitchen-child-chair-south').x,-4.94+.3048);
+  const kids=item('kitchen-kids-table');
+  near(item('kitchen-child-water-cup').x,kids.x-.19);
+  near(item('kitchen-child-food-cup').x,kids.x+.085);
+  const wall=floorPlan.walls.find(w=>w.id==='utility-kitchen'),door=wall.openings.find(o=>o.id==='utility-entry');
+  const doorRight=wall.a[0]+door.center+door.width/2;
+  for(const i of [kids,...breakfastNookLayout.childChairs.map(c=>item(c.id))]){
+    assert(i.geometryBounds.min[0]>doorRight+.05,`${i.id} intrudes into the utility doorway`);
+    assert(i.geometryBounds.max[0]<floorPlan.kitchenFamilyLayout.wallX-.06,`${i.id} intersects the eastern divider`);
+    assert.equal(i.collide,false);
+  }
+});
+
+console.log(JSON.stringify({passed:true,checks:checks.length,fish:fish.map(f=>f.id),tableCenter:[table.x,table.z],scope:'Actual Three.js geometry, bounds, material and era checks'},null,2));

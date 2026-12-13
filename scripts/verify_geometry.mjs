@@ -42,7 +42,7 @@ const scene = new THREE.Group(); scene.add(house.group, grounds.group, interior.
 const colliders = [...house.colliders, ...grounds.colliders, ...interior.colliders,...vehicles.colliders,...furnishings.colliders,...backyard.colliders,...photoProps.colliders];
 const defaultYear=1987,eraYears=[1987,1981];
 const activeItems=model=>model.items.filter(item=>item.active!==false);
-function setSceneEra(year){furnishings.setEra(year);photoProps.setEra(year);backyard.setEra(year);}
+function setSceneEra(year){furnishings.setEra(year);photoProps.setEra(year);backyard.setEra(year);vehicles.setEra(year);}
 assert.equal(furnishings.getEra(),defaultYear);assert.equal(photoProps.getEra(),defaultYear);
 const ray = new THREE.Raycaster();
 function hitsAt(x,z,root=scene) {
@@ -474,7 +474,7 @@ check('large divided courtyard window and small sash are real openings into sepa
   close(f.bottom-floorPlan.floorY,.24,.01,'low sill');
   close(f.bottom+f.height,h.bottom+h.height,1e-6,'matching heads');
   assert(h.x-h.width/2>f.x+f.width/2&&h.height<f.height/2);
-  for(const [w,id,sections,columns,rows,name] of [[f,'family',3,3,5,'family room picture window'],[h,'hall',1,1,2,'small courtyard hall window']]){
+  for(const [w,id,sections,columns,rows,name] of [[f,'family',3,3,5,'family room picture window'],[h,'upper-closet',1,1,2,'small courtyard hall window']]){
     const unit=windowDetails.find(v=>v.name===name);
     assert.equal(unit.units.length,sections);
     assert.equal(unit.divisions.columns,columns);
@@ -839,7 +839,8 @@ check('rear hall faces a white interior corner while courtyard faces remain bric
 });
 
 check('parked vehicles fit their real-world scale and remain outside the house',()=>{
-  assert.equal(vehicles.instances.length,3,'Expected Mustang, Volvo, and Jeep');
+  assert.equal(vehicles.instances.length,4,'Expected era-specific Duster and Mustang, Volvo, and Jeep');
+  assert.equal(vehicles.instances.filter(car=>car.group.visible).length,3,'Three family cars appear in either childhood year');
   for(const car of vehicles.instances){
     const b=bounds(car.group),size=b.getSize(new THREE.Vector3());
     const length=car.id==='volvo'?size.z:size.x;
@@ -868,7 +869,7 @@ check('private corridor clear widths include actual partition thickness',()=>{
     return right-left;
   }
   close(clearWidth(2.95,-6.30),1.08,.001,'lower private hall clear width');
-  close(clearWidth(4.425,-11.00),.93,.001,'upper private hall clear width');
+  close(clearWidth(2.95,-9.50),1.08,.001,'upper private hall clear width');
 });
 
 check('the mahogany tabletop stays oval while the dining table and chairs allow passage in both years',()=>{

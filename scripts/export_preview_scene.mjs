@@ -72,6 +72,7 @@ const house=buildHouse(THREE,site,mats),grounds=buildGrounds(THREE,site,mats);
 const neighborhood=buildNeighborhood(THREE,site,mats);
 const interior=buildInterior(THREE,site,floorPlan);
 const vehicles=buildVehicles(THREE,site);
+vehicles.setEra(year);
 const artworkImage=await canvas.loadImage(fileURLToPath(airplaneArtwork.url));
 const artworkCanvas=canvas.createCanvas(artworkImage.width,artworkImage.height);
 artworkCanvas.getContext('2d').drawImage(artworkImage,0,0);

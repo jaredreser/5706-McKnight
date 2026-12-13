@@ -1,5 +1,6 @@
 // IMG_0133 to IMG_0137, facing south. Local +X is west, +Z is north.
 // The counter is divided around an actual opening for the drop-in basin.
+import {masterSuiteLayout} from './floorplan.js';
 export const bathMirrorName='Parents bathroom south wall glass';
 export const bathPicture={
   name:'Floral picture from the vanity',textureKey:'bathPictureTexture',
@@ -8,7 +9,7 @@ export const bathPicture={
   corners:[[547,447],[958,422],[982,777],[562,809]],
 };
 
-const pi=Math.PI, sinkX=6.50, stoolZ=-10.714, slide=.31;
+const pi=Math.PI, sinkX=6.50, southShift=masterSuiteLayout.bathVanityShiftZ,stoolZ=-10.714+southShift, slide=.31;
 export function addParentsVanity(T,kit,assets,h){
   const {box,mesh,cylinder,material:mat}=kit;
   const {roundedOutline:outline,loft,cap,flatRing,tube,sphere,drain,chrome,porcelain,shadow}=h;
@@ -21,7 +22,7 @@ export function addParentsVanity(T,kit,assets,h){
   }
   const half=1.32,top=.836,mid=6.35-sinkX,module=.108;
   const v=kit.item({id:'master-vanity',name:'Blue tiled vanity and wall mirror',roomId:'ensuite',
-    x:6.35,z:-10.512,yaw:pi,width:2*half,depth:.584,height:2.17,category:'bathroom',symbol:'sink',
+    x:6.35,z:-10.512+southShift,yaw:pi,width:2*half,depth:.584,height:2.17,category:'bathroom',symbol:'sink',
     notes:'South wall. Diagonal tile, two straight courses of blue backsplash, framed picture, plant, powder jar, brushes and an open stool bay.'});
   const cream=mat('Enamel vanity ivory',0xf2dfb3,{roughness:.41});
   const line=mat('Shaded inset below the tile',0x876945);

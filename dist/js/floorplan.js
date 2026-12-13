@@ -43,15 +43,26 @@ const entrance=Object.freeze({
   lightZ:-5.13,closetWidth:.61,closetHeight:2.015,
 });
 
+// Reclaim the oversized rear hall as usable suite space. The bedroom gains
+// a southwest entrance bay; the bath continues south through the former
+// upper closet. That closet now occupies the unused western hall pocket.
+// The photographed exterior windows and all exterior walls stay in place.
+export const masterSuiteLayout=Object.freeze({
+  bedroomEntryZ:-11.25,bathNorthZ:-12.3,bathSouthZ:-8.85,
+  bathWestX:4.95,bathExtensionWestX:3.55,bathExtensionNorthZ:-10.15,
+  bathVanityShiftZ:1.30,hallWestX:2.35,hallEastX:3.55,
+  hallBathDoorX:3.20,upperClosetDoorZ:-10.12,
+});
+
 export const floorPlan={
-  version:11,
+  version:12,
   source:'Floor sketch, furnishing plan and entrance views IMG_0081 and IMG_0097 through IMG_0099',
   status:'The hall openings follow the view through the front doors. Dimensions are estimates.',
   floorY:h.wallY+.035,
   wallTop:h.eaveY-.16,
   wallThickness:p,
   exteriorThickness:t,
-  kitchenFamilyLayout,frontRoomLayout,entrance,
+  kitchenFamilyLayout,frontRoomLayout,entrance,masterSuiteLayout,
   footprint:[[L,F],[R,F],[R,EB],[E,EB],[E,B],[W,B],[W,WB],[L,WB]],
   rooms:[
     room('dining','Dining',rect(L,-6.75,sharedWallX,F),[frontRoomLayout.diningCenterX,-4.05],'living',2.7),
@@ -61,16 +72,15 @@ export const floorPlan={
     room('family','Family room',rect(sharedWallX,B,.49,-6.75),[kitchenFamilyLayout.centerX,-9.3],'living',3),
     room('entry','Entrance hall',rect(.49,entryEnd,2.35,F),[entrance.axis,-4.93],'hall',1.65),
     room('hall','Private hall',[
-      [.49,closetBack],[2.35,closetBack],[2.35,-4.85],[3.55,-4.85],[3.55,-8.85],
-      [4.95,-8.85],[4.95,-12.3],[3.9,-12.3],[3.9,-11.25],[E,-11.25],[E,B],[.49,B]
-    ],[2.95,-10.12],'hall',2.15),
+      [2.35,-11.25],[4.95,-11.25],[4.95,-10.15],[3.55,-10.15],[3.55,-4.85],[2.35,-4.85]
+    ],[2.95,-8.95],'hall',1.05),
     room('child','Child’s room',rect(2.35,-4.85,R,F),[5.10,-3.22],'bedroom',3.3),
     room('child-closet','Child closet',rect(3.55,-5.55,5.65,-4.85),[4.60,-5.20],'closet',1.65),
     room('office-closet','Office closet',rect(5.65,-5.55,R,-4.85),[6.73,-5.20],'closet',1.65),
     room('office','Office',rect(3.55,-8.85,R,-5.55),[5.67,-7.17],'bedroom',3),
-    room('upper-closet','Closet',rect(4.95,-10.15,R,-8.85),[6.38,-9.48],'closet',2.1),
-    room('ensuite','Master bath',rect(4.95,-12.3,R,-10.15),[6.38,-11.22],'service',2.25),
-    room('master','Master bedroom',[[closetReturnX,EB],[R,EB],[R,-12.3],[3.9,-12.3],[3.9,closetReturnZ],[closetReturnX,closetReturnZ]],[5.83,-14.15],'bedroom',3.2),
+    room('upper-closet','Closet',[[.49,B],[E,B],[E,-11.25],[2.35,-11.25],[2.35,closetBack],[.49,closetBack]],[1.42,-10.18],'closet',1.5),
+    room('ensuite','Master bath',[[4.95,-12.3],[R,-12.3],[R,-8.85],[3.55,-8.85],[3.55,-10.15],[4.95,-10.15]],[6.12,-10.64],'service',2.25),
+    room('master','Master bedroom',[[closetReturnX,EB],[R,EB],[R,-12.3],[4.95,-12.3],[4.95,-11.25],[3.9,-11.25],[3.9,closetReturnZ],[closetReturnX,closetReturnZ]],[5.83,-14.15],'bedroom',3.2),
     room('master-closet','Master closet',[[E,EB],[closetReturnX,EB],[closetReturnX,closetReturnZ],[3.9,closetReturnZ],[3.9,-13.95],[E,-13.95]],[2.90,-14.92],'closet',1.7),
     room('hall-bath','Hall bath',rect(E,-13.95,3.9,-11.25),[2.9,-12.65],'service',1.8),
     room('linen','Hall closet',rect(.49,closetBack,2.35,entryEnd),[entrance.axis,(entryEnd+closetBack)/2],'closet',1.54),
@@ -94,19 +104,22 @@ export const floorPlan={
     vertical('entry-private-divider',2.35,closetBack,F,[['hall-junction',-7.615,1.02]]),
     horizontal('closet-end-wall',entryEnd,.49,2.35,[['linen-entry',entrance.axis,entrance.closetWidth,'paneled']]),
     horizontal('closet-back',closetBack,.49,2.35),
+    vertical('private-hall-west',2.35,-11.25,closetBack,[['upper-closet-entry',masterSuiteLayout.upperClosetDoorZ,.80]]),
     vertical('office-hall',3.55,-8.85,-4.85,[['office-entry',-8.15,.90]]),
     horizontal('child-north',-4.85,2.35,R,[['child-entry',2.95,.90],['child-closet-entry',4.60,1.20]]),
     horizontal('office-south',-5.55,3.55,R,[['office-closet-entry',6.70,1.20]]),
     vertical('paired-closet-divider',5.65,-5.55,-4.85),
     horizontal('office-north',-8.85,3.55,R),
-    vertical('east-bath-and-closet-hall',4.95,-12.3,-8.85,[['upper-closet-entry',-9.48,.80]]),
-    horizontal('east-bath-closet',-10.15,4.95,R),
-    horizontal('master-south',-12.3,3.9,R,[['master-entry',4.43,.86],['ensuite-entry',7.05,.82]]),
+    vertical('east-bath-hall',4.95,-12.3,-10.15),
+    horizontal('bath-hall-return',-10.15,3.55,4.95),
+    vertical('bath-hall-west',3.55,-10.15,-8.85),
+    horizontal('master-south',-12.3,4.95,R,[['ensuite-entry',7.05,.82]]),
+    horizontal('master-entrance-bay',-11.25,3.9,4.95,[['master-entry',4.43,.86]]),
     vertical('master-window-recess-side',closetReturnX,EB,closetReturnZ),
     horizontal('master-window-recess-back',closetReturnZ,closetReturnX,3.9),
-    vertical('master-service-wall',3.9,closetReturnZ,-10.55,[['master-closet-entry',-14.69,.82],['hall-bath-entry',-11.85,.80]]),
+    vertical('master-service-wall',3.9,closetReturnZ,-11.25,[['master-closet-entry',-14.69,.82]]),
     horizontal('master-closet-bath',-13.95,E,3.9),
-    horizontal('hall-bath-south',-11.25,E,3.9),
+    horizontal('hall-bath-south',-11.25,E,3.9,[['hall-bath-entry',masterSuiteLayout.hallBathDoorX,.82]]),
     vertical('hall-bath-return',E,h.main.z0+h.wallInset,-11.25),
   ],
   connections:[
@@ -130,7 +143,7 @@ export const floorPlan={
     'The parents’ closet door opens from the west side of the bedroom just south of the needlepoint chair. Its exact hinge position and swing into the closet are estimates.',
     'The west rear bathroom is interpreted as the hall bath; the east bathroom is entered from the master bedroom.',
     'The two closets between office and child’s room are interpreted as opening into opposite rooms.',
-    'The doorway into the closet above the office is inferred from circulation needs.',
+    'Jared identified the broad empty rear junction as wasted space. The master bedroom now has a southwest entrance bay, the en-suite bathroom extends south and west through the former upper closet, and that closet moves into the western hall pocket. A compact L-shaped hallway still reaches the child room, office, hall bath, master bedroom and relocated closet. The hall bath now opens through its south wall. Exterior windows and the original hall-closet location are preserved.',
     'Jared confirmed a large family-room window facing the courtyard, with no outside door there.',
     'Jared identified the left glass-paneled door in IMG_0032 as the kitchen door and the right screened door as the utility door. The kitchen now opens through the west courtyard return and the utility through the projecting wing north wall. The former inferred west driveway opening is closed. Exact positions and dimensions remain estimates.',
     'The first furnishings follow IMG_9940.jpeg. Exact fixture sizes, bathroom arrangements, and finishes are provisional.',

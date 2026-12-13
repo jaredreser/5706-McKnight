@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1450" height="1640" viewBox="0 0 1450 1640" role="img" aria-labelledby="title description"><title id="title">5706 McKnight furnished interior plan, 1981</title><desc id="description">Scaled 1981 plan showing only this era's active furnishings: an inferred bedroom crib and the photographed natural wooden family-room crib, seating, television, office equipment, bathroom fixtures, kitchen appliances, utility equipment, tables and storage. Furniture footprints and door gaps match the 3D model. Separate exits connect the kitchen east to the courtyard and the utility north to the backyard; the former west utility opening is closed. The family-room opening remains a large window. Backyard is up and front porch down. Exact fixture choices and finishes are provisional.</desc><metadata>{&quot;source&quot;:&quot;IMG_9940.jpeg&quot;,&quot;year&quot;:1981,&quot;floorPlanVersion&quot;:11,&quot;rearExteriorDoors&quot;:[{&quot;id&quot;:&quot;kitchen-exterior-entry&quot;,&quot;room&quot;:&quot;Kitchen&quot;,&quot;style&quot;:&quot;multi-light glazed door&quot;,&quot;x&quot;:-3.299641255605381,&quot;z&quot;:-12,&quot;width&quot;:0.82,&quot;normal&quot;:[1,0,0],&quot;axis&quot;:&quot;z&quot;,&quot;landingDepth&quot;:0.5,&quot;stepDepth&quot;:0.32,&quot;opening&quot;:[[-3.5116412556053813,-12.41],[-3.5116412556053813,-11.59],[-3.287641255605381,-11.59],[-3.287641255605381,-12.41]],&quot;landing&quot;:[[-3.299641255605381,-12.51],[-3.299641255605381,-11.49],[-2.799641255605381,-11.49],[-2.799641255605381,-12.51]],&quot;step&quot;:[[-2.799641255605381,-12.51],[-2.799641255605381,-11.49],[-2.4796412556053813,-11.49],[-2.4796412556053813,-12.51]]},{&quot;id&quot;:&quot;utility-exterior-entry&quot;,&quot;room&quot;:&quot;Utility&quot;,&quot;style&quot;:&quot;screen door&quot;,&quot;x&quot;:-5.2,&quot;z&quot;:-14.458206278026905,&quot;width&quot;:0.9,&quot;normal&quot;:[0,0,-1],&quot;axis&quot;:&quot;x&quot;,&quot;landingDepth&quot;:0.5,&quot;stepDepth&quot;:0.32,&quot;opening&quot;:[[-5.65,-14.246206278026905],[-4.75,-14.246206278026905],[-4.75,-14.470206278026906],[-5.65,-14.470206278026906]],&quot;landing&quot;:[[-5.75,-14.458206278026905],[-4.65,-14.458206278026905],[-4.65,-14.958206278026905],[-5.75,-14.958206278026905]],&quot;step&quot;:[[-5.75,-14.958206278026905],[-4.65,-14.958206278026905],[-4.65,-15.278206278026905],[-5.75,-15.278206278026905]]}],&quot;scalePixelsPerMeter&quot;:73,&quot;assemblies&quot;:173,&quot;activeItemIds&quot;:[&quot;living-chest&quot;,&quot;living-woodcarving&quot;,&quot;living-books&quot;,&quot;living-lamp&quot;,&quot;living-accent-chair&quot;,&quot;living-serving-table&quot;,&quot;living-silver&quot;,&quot;living-buffet&quot;,&quot;living-dresser-mirror&quot;,&quot;living-crystal-decanter&quot;,&quot;living-crystal-goblet&quot;,&quot;living-crystal-bowl&quot;,&quot;living-carriage&quot;,&quot;living-round-cabinet&quot;,&quot;living-hatchling&quot;,&quot;living-lincoln-desk&quot;,&quot;dining-decanter-table&quot;,&quot;dining-corner-decanter&quot;,&quot;dining-wall-finish&quot;,&quot;entry-desk&quot;,&quot;entry-stool&quot;,&quot;entry-mirror&quot;,&quot;entry-birds-left&quot;,&quot;entry-birds-right&quot;,&quot;entry-centaur&quot;,&quot;entry-incense&quot;,&quot;entry-desk-wall&quot;,&quot;entry-stone&quot;,&quot;master-east-dresser&quot;,&quot;master-hamper&quot;,&quot;master-tall-chest&quot;,&quot;master-bed&quot;,&quot;master-west-stand&quot;,&quot;master-east-stand&quot;,&quot;master-bed-print&quot;,&quot;master-south-print&quot;,&quot;master-needlepoint&quot;,&quot;master-drapes-0&quot;,&quot;master-drapes-1&quot;,&quot;master-pine&quot;,&quot;hall-bath-tile-floor&quot;,&quot;ensuite-tile-floor&quot;,&quot;hall-bathtub&quot;,&quot;hall-bath-orange-cup&quot;,&quot;hall-bath-turquoise-container&quot;,&quot;hall-toilet&quot;,&quot;hall-vanity&quot;,&quot;master-vanity&quot;,&quot;master-towel&quot;,&quot;master-wicker-stool&quot;,&quot;master-toilet&quot;,&quot;master-shower&quot;,&quot;kitchen-sink-wall&quot;,&quot;kitchen-range-wall&quot;,&quot;kitchen-hanging-cookware&quot;,&quot;kitchen-breakfast-window&quot;,&quot;kitchen-microwave-counter&quot;,&quot;kitchen-corner-upper&quot;,&quot;kitchen-range-landing&quot;,&quot;kitchen-stove&quot;,&quot;kitchen-sink&quot;,&quot;kitchen-dishwasher&quot;,&quot;kitchen-prep-counter&quot;,&quot;kitchen-upper-cabinet&quot;,&quot;kitchen-hood&quot;,&quot;kitchen-peninsula&quot;,&quot;kitchen-peninsula-upper&quot;,&quot;kitchen-peninsula-upper-end&quot;,&quot;kitchen-video-paper-towel&quot;,&quot;kitchen-pantry&quot;,&quot;kitchen-wall-oven&quot;,&quot;kitchen-fridge&quot;,&quot;kitchen-cookie-counter&quot;,&quot;kitchen-buffet&quot;,&quot;kitchen-buffet-plant&quot;,&quot;kitchen-buffet-small-plant&quot;,&quot;kitchen-child-water-cup&quot;,&quot;kitchen-child-food-cup&quot;,&quot;utility-washer&quot;,&quot;utility-dryer&quot;,&quot;utility-laundry-upper&quot;,&quot;utility-big-city-four&quot;,&quot;utility-sewing-table&quot;,&quot;utility-sewing-football-shelf&quot;,&quot;utility-water-heater&quot;,&quot;dining-table&quot;,&quot;dining-chair-west-north&quot;,&quot;dining-chair-west-south&quot;,&quot;dining-chair-east-north&quot;,&quot;dining-chair-east-south&quot;,&quot;dining-chair-north&quot;,&quot;dining-chair-south&quot;,&quot;living-coffee-table&quot;,&quot;kitchen-breakfast-table&quot;,&quot;breakfast-chair-north&quot;,&quot;breakfast-chair-south&quot;,&quot;breakfast-chair-east&quot;,&quot;kitchen-kids-table&quot;,&quot;kitchen-child-chair-west&quot;,&quot;kitchen-child-chair-south&quot;,&quot;child-drawers&quot;,&quot;office-desk-main&quot;,&quot;office-desk-return&quot;,&quot;family-bookshelf&quot;,&quot;family-record-console&quot;,&quot;family-yamaha&quot;,&quot;office-low-shelf&quot;,&quot;office-shelf&quot;,&quot;office-bowl&quot;,&quot;office-stand&quot;,&quot;office-incense&quot;,&quot;office-pencil&quot;,&quot;office-basket&quot;,&quot;office-plant&quot;,&quot;office-chair&quot;,&quot;office-system-unit&quot;,&quot;office-answering-machine&quot;,&quot;office-reference-books&quot;,&quot;office-desk-objects&quot;,&quot;office-desk-bust&quot;,&quot;office-mail&quot;,&quot;office-files&quot;,&quot;office-reading-lamp&quot;,&quot;office-pinboard&quot;,&quot;office-hutch&quot;,&quot;family-console-tv&quot;,&quot;office-computer&quot;,&quot;office-keyboard&quot;,&quot;office-printer&quot;,&quot;child-closet-comic-shelf&quot;,&quot;child-photo-wall-finish&quot;,&quot;child-photo-carpet&quot;,&quot;child-table&quot;,&quot;child-rocking-chair&quot;,&quot;child-window-dressing&quot;,&quot;child-airplane-needlepoint&quot;,&quot;child-headboard-wall-textile&quot;,&quot;child-crib-1982&quot;,&quot;child-changing-dresser-1982&quot;,&quot;child-changing-top-cloth-1982&quot;,&quot;child-changing-pad-1982&quot;,&quot;child-baby-powder-1982&quot;,&quot;child-nursery-lamp-stand-1982&quot;,&quot;child-rainbow-mobile-1982&quot;,&quot;baby-woven-bassinet-1982&quot;,&quot;baby-walker-1982&quot;,&quot;baby-wooden-rocking-horse&quot;,&quot;baby-colored-ring-stack&quot;,&quot;baby-loose-yellow-ring&quot;,&quot;family-wooden-crib-1981&quot;,&quot;family-crib-star-cloud-mobile-1981&quot;,&quot;child-blue-soldier-lamp-1982&quot;,&quot;child-yellow-drummer-lamp-1982&quot;,&quot;child-small-brown-plush&quot;,&quot;child-closet-clothes-rail&quot;,&quot;child-closet-toy-shelf&quot;,&quot;family-sofa&quot;,&quot;family-sofa-panda&quot;,&quot;family-armchair-west&quot;,&quot;family-armchair-east&quot;,&quot;family-end-table&quot;,&quot;family-geometric-rug&quot;,&quot;family-corner-hex-table&quot;,&quot;family-corner-brass-urn-lamp&quot;,&quot;family-corner-ceramic-jar&quot;,&quot;family-corner-patterned-dish&quot;,&quot;family-corner-branching-ornament&quot;,&quot;family-corner-dried-bouquet&quot;,&quot;family-corner-small-coaster&quot;,&quot;family-photo-wall-finish&quot;,&quot;family-rear-window-curtains&quot;,&quot;front-dining-curtains&quot;,&quot;front-living-curtains&quot;],&quot;sourceHashes&quot;:{&quot;site.js&quot;:&quot;20419891eff57295b26ec29c05d1b83519cfee70888b69d52cb9b3a19f0a791d&quot;,&quot;floorplan.js&quot;:&quot;b928df9f65ff67ef47f6a5079e1cf3edbfd652acff0bbc946e4c019e5df14cfa&quot;,&quot;furnishing-kit.js&quot;:&quot;c7771865d0f00c593acbdd295dc043834ee5a8c3300bac390495807504755df1&quot;,&quot;furnishings.js&quot;:&quot;987c1e12fb9ee76b4c5c606dc3fbc456682171426b713cf75d21c2abf934ac08&quot;,&quot;living-room.js&quot;:&quot;13e19cc95cde286e57608a72c348c5dd0c8fe64888d3d0646d05f07419e48ce2&quot;,&quot;dining-room-shell.js&quot;:&quot;08607cb73b654112a7d1d1c2ecba1f57d8b55e24babfcf67b3845f1e64ea7a56&quot;,&quot;living-workshop.js&quot;:&quot;85c88fbe636c745a8bb66d7863ac356dfdcd4ec932dbb5ed21c13ab98dd59e51&quot;,&quot;living-furniture.js&quot;:&quot;0f9568b872137abdf0a725a37a72d5c80c5c72df12f67904431300a5f1b04caa&quot;,&quot;living-dresser.js&quot;:&quot;1cf78b48777315ec5f35ea30ef1fc7519d0af69c3224c452edff21088bbd50ca&quot;,&quot;living-keepsakes.js&quot;:&quot;190052bf579590b7376018c3a997ead38b89b89a419c9da45b2f91d8558ffc93&quot;,&quot;entrance-desk.js&quot;:&quot;0b4ad4c448e9f9f66273efadc8bf2f1d0162e4f892645e9eccc5cf34f63c6352&quot;,&quot;hall-porcelain.js&quot;:&quot;e71027e4716c0667abbf0ccec56a74da4210eff61fddc3ba3f6af2048bbc39df&quot;,&quot;childhood-displays.js&quot;:&quot;73a6446460be75e0149b9278de73b66a7540daac2d5ddca50dc389d7cde4be79&quot;,&quot;childhood-games.js&quot;:&quot;ef5b979bd4e8022ec7d95786d256dfd0a3eccedbde67b6846f721c62ad5da89a&quot;,&quot;childhood-shelves.js&quot;:&quot;0cf48f2845f6fd1ae1ddff2670f3604f4549a96a09ebb6d4d8e3dd5357635efe&quot;,&quot;childhood-alphie.js&quot;:&quot;18498953d8dc1409229cc8a4b4788754076fee347e2e7fa550f589b63397acc6&quot;,&quot;childhood-plush.js&quot;:&quot;3dca66903b9c13a2ed80433e11b3ceff960b5b3ea16bf37a98e16f1456e7d42f&quot;,&quot;mothers-office.js&quot;:&quot;1757593d9dad8cbb21b3e97c0d69f7e77653c3470593d40315951069abec14bf&quot;,&quot;office-enamel.js&quot;:&quot;6400cbb6c5d5a13becbf714411167375d7d9c72fdbb4e4fe99e7ee6499c5449c&quot;,&quot;office-workspace.js&quot;:&quot;801fe6f32cbfdc39d8718040ec7c1a9cc4d6308164dde5fd76dc64d5cffd7919&quot;,&quot;parents-bedroom.js&quot;:&quot;00918bd67303a0e7c9e0de833e96e7b34d2bd8c175f8a26fa8871aa8c2aed34a&quot;,&quot;bedroom-mirror.js&quot;:&quot;a4a743e166b30105e9ed455b34c93033b5b32c0a71ee969f020db2fa82f13cdf&quot;,&quot;parents-bathroom.js&quot;:&quot;4f57d0637457dcfee460586c89274ff3331ea7709b1cea7ed511afb6943b73a3&quot;,&quot;bathroom-fixtures.js&quot;:&quot;3abd2a52dbd11e4fed63fe259fd5ef95b42b92f9379bbdaadc02b4bc53e23801&quot;,&quot;kitchen-utility.js&quot;:&quot;7972c17f94c0448a0be51acb023fa62c944ae2778ef0ace8c64feb9d93680c06&quot;,&quot;kitchen-photo-details.js&quot;:&quot;c284e723f5b1b5b78b55d1c415753ceee910359a5f52d0c1a386f7531e8a3c85&quot;,&quot;kitchen-snacks.js&quot;:&quot;53b4d2e37cf811dcb555df8b2562b6ab34554f8db3fb5a053623029451e1c39b&quot;,&quot;tables-storage.js&quot;:&quot;4151f2416969d2caddf0a9d3a25fb8d4e170bda547d645add9f82039ec97396f&quot;,&quot;formal-dining-set.js&quot;:&quot;27b7917e2546c7dd0afe4584b2c880187aab43be2da86c308048d58a7f95252f&quot;,&quot;remembered-interior.js&quot;:&quot;68f319b600ba211aca8d9480360ba2e9124324eea69784077a63de0f963d476c&quot;,&quot;childhood-bedroom.js&quot;:&quot;6b64a7ec3312fa961c27ecdf662492418e8da19b86b4f73002c9e68cf2ebe4a2&quot;,&quot;bedroom-folk-textile.js&quot;:&quot;48aebf6e490c1bd11395c26f386291ebf5660bfea3d73c0c41ca6f577d773e44&quot;,&quot;bedroom-racing-set.js&quot;:&quot;7790dec2b275c02d2667d7489850a89d84328a37f8fea75b16b7595a6433857a&quot;,&quot;childhood-crib.js&quot;:&quot;a80a482948cea7f09b24c3d91572fe8e117a1ace0f433c672015e84f1603ee31&quot;,&quot;childhood-changing-table.js&quot;:&quot;4f44c5e9fd0f030c73519be6adbe359fd3fbaad7ff8df449e51b20d06802c947&quot;,&quot;baby-photo-props.js&quot;:&quot;79fa08c22ad5ce8aea0caac00d67b0f8262d4d8ee1fac926b3a5aaaf9b7f5d45&quot;,&quot;baby-playroom-toys.js&quot;:&quot;4e3e672ea3493ae4e09491c3ec8cd05b95f94257f99d89695e1ef6a2a3825568&quot;,&quot;family-room-crib.js&quot;:&quot;71b7fcaaf51a0f7667d63ac642c7393455acef2227e64ce2fe4cf94b43e843ab&quot;,&quot;childhood-keepsakes.js&quot;:&quot;6311447aedeb7b2aa2bc9303509fb93f22a91aa6cd693b1788354245b987f1a2&quot;,&quot;childhood-wardrobe.js&quot;:&quot;f4b9fcb2a307c5ef5883ebcee1956d4b23f6ba7cee11c2aef40e01f78bc1b576&quot;,&quot;family-shelf.js&quot;:&quot;bb81a6a81703e2c7b4ce74ee9e74e750a66ac638d3182b131a95f78efff7294a&quot;,&quot;closet-toy-shelf.js&quot;:&quot;0629bbeb665c06dbfb51e2b50fae60e227108979eb45eb323e50e8ce568df622&quot;,&quot;closet-toy-assets.js&quot;:&quot;4973dce9ea36d4300b34278c46fba9a1afb2918c2f4de3abf3b444d589068427&quot;,&quot;closet-toy-catalog.js&quot;:&quot;b9caaa16effde27e55771f84d5e264c1a18c2c14ff898902a72a2a05361f4409&quot;,&quot;bedroom-photo-assets.js&quot;:&quot;6f34d36e092dde4e167dd654cbcf507582fa02041bdebcb561d0c99a045389f1&quot;,&quot;tv-room-layout.js&quot;:&quot;47e841244b07d865fadd2508d3314a08c234728c14bec30c29a07ef289211bfe&quot;,&quot;tv-room-furniture.js&quot;:&quot;f28214d088694726f2daf9a6aa450b6d189f6ae4f17167eca1a921740c173c99&quot;,&quot;tv-room-stereo.js&quot;:&quot;2ff61023002236fa9397b208403e2e291111ef5d4d332e1d1006020bb99aa637&quot;,&quot;tv-room-corner.js&quot;:&quot;d51ee36ca55c502218c0f9c20bc15c346762403d40a4330828ef30354abfaea2&quot;,&quot;tv-room-shell.js&quot;:&quot;6718c9340cae9e979f38346f982ed018a1f5debf1e23bdc21dd5bd1c16c30af8&quot;,&quot;tv-room-photo-assets.js&quot;:&quot;24186871330c05995f4288c5d82293f438dbba569535c74a55101df4e692d0b3&quot;,&quot;front-room-curtains.js&quot;:&quot;4a0a8e940e959bb9eb0f715a1f523225f21dbbd0f61e2516c4c6b3f323c091e9&quot;,&quot;kitchen-peninsula.js&quot;:&quot;0dfc4ec97572d7a290c185667756ced8b09b4f76e309cef0cd5cd862c229f31d&quot;,&quot;kitchen-video-props.js&quot;:&quot;2169cdb0ceb9fc1403aa7f05e27ade122054a865d558de85f910742161795242&quot;,&quot;breakfast-layout.js&quot;:&quot;04b097f8edb8b0835e93a3def8de63a69d662f23d0d607d3e19179fc39320dd3&quot;,&quot;breakfast-buffet.js&quot;:&quot;e8e3daf306436dc1338d8041f752210a33d8055ec279a6db32fe8766dd61ce9f&quot;,&quot;breakfast-tables.js&quot;:&quot;aac8e3dff1c5ce507af0ac14030336338fde0c12b43ac2ab34a11ecc3629fa6c&quot;,&quot;living-corner-pieces.js&quot;:&quot;ec77e72750c49f0356d80ccfe036c0e88b49a46da87882585f4a82868814e104&quot;}}</metadata><g font-family="DejaVu Sans,Arial,Helvetica,sans-serif"><rect width="1450" height="1640" fill="#faf8f1"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1450" height="1640" viewBox="0 0 1450 1640" role="img" aria-labelledby="title description"><title id="title">5706 McKnight furnished interior plan, 1981</title><desc id="description">Scaled 1981 plan showing only this era's active furnishings: an inferred bedroom crib and the photographed natural wooden family-room crib, seating, television, office equipment, bathroom fixtures, kitchen appliances, utility equipment, tables and storage. Furniture footprints and door gaps match the 3D model. Separate exits connect the kitchen east to the courtyard and the utility north to the backyard; the former west utility opening is closed. The family-room opening remains a large window. Backyard is up and front porch down. Exact fixture choices and finishes are provisional.</desc><metadata>{&quot;source&quot;:&quot;IMG_9940.jpeg&quot;,&quot;year&quot;:1981,&quot;floorPlanVersion&quot;:12,&quot;rearExteriorDoors&quot;:[{&quot;id&quot;:&quot;kitchen-exterior-entry&quot;,&quot;room&quot;:&quot;Kitchen&quot;,&quot;style&quot;:&quot;multi-light glazed door&quot;,&quot;x&quot;:-3.299641255605381,&quot;z&quot;:-12,&quot;width&quot;:0.82,&quot;normal&quot;:[1,0,0],&quot;axis&quot;:&quot;z&quot;,&quot;landingDepth&quot;:0.5,&quot;stepDepth&quot;:0.32,&quot;opening&quot;:[[-3.5116412556053813,-12.41],[-3.5116412556053813,-11.59],[-3.287641255605381,-11.59],[-3.287641255605381,-12.41]],&quot;landing&quot;:[[-3.299641255605381,-12.51],[-3.299641255605381,-11.49],[-2.799641255605381,-11.49],[-2.799641255605381,-12.51]],&quot;step&quot;:[[-2.799641255605381,-12.51],[-2.799641255605381,-11.49],[-2.4796412556053813,-11.49],[-2.4796412556053813,-12.51]]},{&quot;id&quot;:&quot;utility-exterior-entry&quot;,&quot;room&quot;:&quot;Utility&quot;,&quot;style&quot;:&quot;screen door&quot;,&quot;x&quot;:-5.2,&quot;z&quot;:-14.458206278026905,&quot;width&quot;:0.9,&quot;normal&quot;:[0,0,-1],&quot;axis&quot;:&quot;x&quot;,&quot;landingDepth&quot;:0.5,&quot;stepDepth&quot;:0.32,&quot;opening&quot;:[[-5.65,-14.246206278026905],[-4.75,-14.246206278026905],[-4.75,-14.470206278026906],[-5.65,-14.470206278026906]],&quot;landing&quot;:[[-5.75,-14.458206278026905],[-4.65,-14.458206278026905],[-4.65,-14.958206278026905],[-5.75,-14.958206278026905]],&quot;step&quot;:[[-5.75,-14.958206278026905],[-4.65,-14.958206278026905],[-4.65,-15.278206278026905],[-5.75,-15.278206278026905]]}],&quot;scalePixelsPerMeter&quot;:73,&quot;assemblies&quot;:179,&quot;activeItemIds&quot;:[&quot;living-chest&quot;,&quot;living-woodcarving&quot;,&quot;living-books&quot;,&quot;living-lamp&quot;,&quot;living-accent-chair&quot;,&quot;living-serving-table&quot;,&quot;living-silver&quot;,&quot;living-buffet&quot;,&quot;living-dresser-mirror&quot;,&quot;living-crystal-decanter&quot;,&quot;living-crystal-goblet&quot;,&quot;living-crystal-bowl&quot;,&quot;living-carriage&quot;,&quot;living-round-cabinet&quot;,&quot;living-hatchling&quot;,&quot;living-lincoln-desk&quot;,&quot;dining-decanter-table&quot;,&quot;dining-corner-decanter&quot;,&quot;dining-wall-finish&quot;,&quot;entry-desk&quot;,&quot;entry-stool&quot;,&quot;entry-mirror&quot;,&quot;entry-birds-left&quot;,&quot;entry-birds-right&quot;,&quot;entry-centaur&quot;,&quot;entry-incense&quot;,&quot;entry-desk-wall&quot;,&quot;entry-stone&quot;,&quot;master-east-dresser&quot;,&quot;master-hamper&quot;,&quot;master-tall-chest&quot;,&quot;master-bed&quot;,&quot;master-west-stand&quot;,&quot;master-east-stand&quot;,&quot;master-bed-print&quot;,&quot;master-south-print&quot;,&quot;master-needlepoint&quot;,&quot;master-drapes-0&quot;,&quot;master-drapes-1&quot;,&quot;master-pine&quot;,&quot;hall-bath-tile-floor&quot;,&quot;ensuite-tile-floor&quot;,&quot;ensuite-tile-floor-extension&quot;,&quot;hall-bathtub&quot;,&quot;hall-bath-orange-cup&quot;,&quot;hall-bath-turquoise-container&quot;,&quot;hall-toilet&quot;,&quot;hall-vanity&quot;,&quot;master-vanity&quot;,&quot;master-towel&quot;,&quot;master-wicker-stool&quot;,&quot;master-toilet&quot;,&quot;master-shower&quot;,&quot;kitchen-sink-wall&quot;,&quot;kitchen-range-wall&quot;,&quot;kitchen-hanging-cookware&quot;,&quot;kitchen-breakfast-window&quot;,&quot;kitchen-microwave-counter&quot;,&quot;kitchen-corner-upper&quot;,&quot;kitchen-range-landing&quot;,&quot;kitchen-stove&quot;,&quot;kitchen-sink&quot;,&quot;kitchen-dishwasher&quot;,&quot;kitchen-prep-counter&quot;,&quot;kitchen-upper-cabinet&quot;,&quot;kitchen-hood&quot;,&quot;kitchen-peninsula&quot;,&quot;kitchen-peninsula-upper&quot;,&quot;kitchen-peninsula-upper-end&quot;,&quot;kitchen-video-paper-towel&quot;,&quot;kitchen-pantry&quot;,&quot;kitchen-wall-oven&quot;,&quot;kitchen-fridge&quot;,&quot;kitchen-cookie-counter&quot;,&quot;kitchen-buffet&quot;,&quot;kitchen-buffet-plant&quot;,&quot;kitchen-buffet-small-plant&quot;,&quot;kitchen-child-water-cup&quot;,&quot;kitchen-child-food-cup&quot;,&quot;utility-washer&quot;,&quot;utility-dryer&quot;,&quot;utility-laundry-upper&quot;,&quot;utility-big-city-four&quot;,&quot;utility-sewing-table&quot;,&quot;utility-sewing-football-shelf&quot;,&quot;utility-water-heater&quot;,&quot;dining-table&quot;,&quot;dining-chair-west-north&quot;,&quot;dining-chair-west-south&quot;,&quot;dining-chair-east-north&quot;,&quot;dining-chair-east-south&quot;,&quot;dining-chair-north&quot;,&quot;dining-chair-south&quot;,&quot;living-coffee-table&quot;,&quot;kitchen-breakfast-table&quot;,&quot;breakfast-chair-north&quot;,&quot;breakfast-chair-south&quot;,&quot;breakfast-chair-east&quot;,&quot;kitchen-kids-table&quot;,&quot;kitchen-child-chair-west&quot;,&quot;kitchen-child-chair-south&quot;,&quot;child-drawers&quot;,&quot;office-desk-main&quot;,&quot;office-desk-return&quot;,&quot;family-bookshelf&quot;,&quot;family-record-console&quot;,&quot;family-yamaha&quot;,&quot;office-low-shelf&quot;,&quot;office-shelf&quot;,&quot;office-bowl&quot;,&quot;office-stand&quot;,&quot;office-incense&quot;,&quot;office-pencil&quot;,&quot;office-basket&quot;,&quot;office-plant&quot;,&quot;office-chair&quot;,&quot;office-system-unit&quot;,&quot;office-answering-machine&quot;,&quot;office-reference-books&quot;,&quot;office-desk-objects&quot;,&quot;office-desk-bust&quot;,&quot;office-mail&quot;,&quot;office-files&quot;,&quot;office-reading-lamp&quot;,&quot;office-pinboard&quot;,&quot;office-hutch&quot;,&quot;family-console-tv&quot;,&quot;office-computer&quot;,&quot;office-keyboard&quot;,&quot;office-printer&quot;,&quot;child-closet-comic-shelf&quot;,&quot;child-photo-wall-finish&quot;,&quot;child-photo-carpet&quot;,&quot;child-table&quot;,&quot;child-rocking-chair&quot;,&quot;child-window-dressing&quot;,&quot;child-goldfish-table&quot;,&quot;child-goldfish-bowl&quot;,&quot;child-goldfish-1&quot;,&quot;child-goldfish-2&quot;,&quot;child-airplane-needlepoint&quot;,&quot;child-headboard-wall-textile&quot;,&quot;child-crib-1982&quot;,&quot;child-changing-dresser-1982&quot;,&quot;child-changing-top-cloth-1982&quot;,&quot;child-changing-pad-1982&quot;,&quot;child-baby-powder-1982&quot;,&quot;child-nursery-lamp-stand-1982&quot;,&quot;child-rainbow-mobile-1982&quot;,&quot;baby-woven-bassinet-1982&quot;,&quot;baby-walker-1982&quot;,&quot;baby-wooden-rocking-horse&quot;,&quot;baby-colored-ring-stack&quot;,&quot;baby-loose-yellow-ring&quot;,&quot;family-wooden-crib-1981&quot;,&quot;family-crib-star-cloud-mobile-1981&quot;,&quot;child-blue-soldier-lamp-1982&quot;,&quot;child-yellow-drummer-lamp-1982&quot;,&quot;child-small-brown-plush&quot;,&quot;child-closet-clothes-rail&quot;,&quot;child-closet-toy-shelf&quot;,&quot;family-sofa&quot;,&quot;family-sofa-panda&quot;,&quot;family-armchair-west&quot;,&quot;family-armchair-east&quot;,&quot;family-end-table&quot;,&quot;family-geometric-rug&quot;,&quot;family-corner-hex-table&quot;,&quot;family-corner-brass-urn-lamp&quot;,&quot;family-corner-ceramic-jar&quot;,&quot;family-corner-patterned-dish&quot;,&quot;family-corner-branching-ornament&quot;,&quot;family-corner-dried-bouquet&quot;,&quot;family-corner-small-coaster&quot;,&quot;family-photo-wall-finish&quot;,&quot;family-rear-window-curtains&quot;,&quot;front-dining-curtains&quot;,&quot;front-living-curtains&quot;,&quot;child-astros-cap-1981&quot;],&quot;sourceHashes&quot;:{&quot;site.js&quot;:&quot;1babc7aa49a20621ba60f9cd0da80d13bfbc39ec8ae9c2c26249ddeabc397498&quot;,&quot;floorplan.js&quot;:&quot;28041b52526809f0e8a50313f86774e67141700735b4c44b48d3bf9fee93f46c&quot;,&quot;furnishing-kit.js&quot;:&quot;87bffd7b0fe8bebc7e1c6531b161bce3d5e280f700f41b4ac256014923e078d4&quot;,&quot;furnishings.js&quot;:&quot;a70598f750debb6be6913048c4700a7d71726ef14eebd08bb4f07a7feb0fc21e&quot;,&quot;living-room.js&quot;:&quot;13e19cc95cde286e57608a72c348c5dd0c8fe64888d3d0646d05f07419e48ce2&quot;,&quot;living-corner-pieces.js&quot;:&quot;6c8401bb93a0bb7c0df3ff0e20f6853b0540d0772ae7c801dce7775ebad0b99b&quot;,&quot;dining-room-shell.js&quot;:&quot;994be8d491733bc059d28629a501810f5e9322bda67a861b7ff4305745f0d761&quot;,&quot;living-workshop.js&quot;:&quot;85c88fbe636c745a8bb66d7863ac356dfdcd4ec932dbb5ed21c13ab98dd59e51&quot;,&quot;living-furniture.js&quot;:&quot;0f9568b872137abdf0a725a37a72d5c80c5c72df12f67904431300a5f1b04caa&quot;,&quot;living-dresser.js&quot;:&quot;1cf78b48777315ec5f35ea30ef1fc7519d0af69c3224c452edff21088bbd50ca&quot;,&quot;living-keepsakes.js&quot;:&quot;190052bf579590b7376018c3a997ead38b89b89a419c9da45b2f91d8558ffc93&quot;,&quot;entrance-desk.js&quot;:&quot;0b4ad4c448e9f9f66273efadc8bf2f1d0162e4f892645e9eccc5cf34f63c6352&quot;,&quot;hall-porcelain.js&quot;:&quot;e71027e4716c0667abbf0ccec56a74da4210eff61fddc3ba3f6af2048bbc39df&quot;,&quot;childhood-displays.js&quot;:&quot;465ea62cf72368088e940893a11335b04f5d4de7947526a6761e38b1cc27d413&quot;,&quot;childhood-games.js&quot;:&quot;db694aae31c48e9828b5d3e5775bffdf8776f7b3b65df1daca6e899c6d80b382&quot;,&quot;childhood-shelves.js&quot;:&quot;f01a7b24ec762b5940d0e88aac2a852f8002e9897881ab29a741865a4c73ac82&quot;,&quot;childhood-alphie.js&quot;:&quot;3e354efd2457dae05486bb2b14da4fa1bb6bcb9aa8165d819ed07e11c0a22fa8&quot;,&quot;childhood-plush.js&quot;:&quot;3dca66903b9c13a2ed80433e11b3ceff960b5b3ea16bf37a98e16f1456e7d42f&quot;,&quot;mothers-office.js&quot;:&quot;1757593d9dad8cbb21b3e97c0d69f7e77653c3470593d40315951069abec14bf&quot;,&quot;office-enamel.js&quot;:&quot;6400cbb6c5d5a13becbf714411167375d7d9c72fdbb4e4fe99e7ee6499c5449c&quot;,&quot;office-workspace.js&quot;:&quot;801fe6f32cbfdc39d8718040ec7c1a9cc4d6308164dde5fd76dc64d5cffd7919&quot;,&quot;parents-bedroom.js&quot;:&quot;cade276b684bce7d4fa9b6571b0a960bb45a1f43d68009b1ec02c0ba9506ce0b&quot;,&quot;bedroom-mirror.js&quot;:&quot;a4a743e166b30105e9ed455b34c93033b5b32c0a71ee969f020db2fa82f13cdf&quot;,&quot;parents-bathroom.js&quot;:&quot;846150611511645aaa1a53cf9a4ebd497f3997377083c10ce6e5d4b4d746aa2f&quot;,&quot;bathroom-fixtures.js&quot;:&quot;b42ac741bfd5fe45f488fcf3d1fa9bb03b73f5676977ecdc8e389d04b7b56501&quot;,&quot;kitchen-utility.js&quot;:&quot;beccf45ec30ca063c004e9194f4f8bdb0ed6b2cc7f032c306a629f326ae55135&quot;,&quot;kitchen-photo-details.js&quot;:&quot;c284e723f5b1b5b78b55d1c415753ceee910359a5f52d0c1a386f7531e8a3c85&quot;,&quot;kitchen-snacks.js&quot;:&quot;53b4d2e37cf811dcb555df8b2562b6ab34554f8db3fb5a053623029451e1c39b&quot;,&quot;tables-storage.js&quot;:&quot;ea4a7a7c54d2f05ae4e90daa52bdd635fd1053ad911fa4c4560c947607e92679&quot;,&quot;formal-dining-set.js&quot;:&quot;27b7917e2546c7dd0afe4584b2c880187aab43be2da86c308048d58a7f95252f&quot;,&quot;remembered-interior.js&quot;:&quot;bbe8bcd77b39a5a1ca88d205ee6292d25d8cf37c4c77c6a52f19c3445a2763bb&quot;,&quot;childhood-bedroom.js&quot;:&quot;f98384c865b1458252b1c7e10b6808c541b7113fa33c991e953459af6cf77602&quot;,&quot;child-goldfish.js&quot;:&quot;cd4625cdb07980d962876f4b02734b0f7c5984df8cc075b0ab0350979ef67912&quot;,&quot;breakfast-layout.js&quot;:&quot;6cffe7149f0b292c6e734a2d84d407b54e60362012ef196618bad93dfb872e05&quot;,&quot;breakfast-tables.js&quot;:&quot;aac8e3dff1c5ce507af0ac14030336338fde0c12b43ac2ab34a11ecc3629fa6c&quot;,&quot;bedroom-folk-textile.js&quot;:&quot;48aebf6e490c1bd11395c26f386291ebf5660bfea3d73c0c41ca6f577d773e44&quot;,&quot;bedroom-racing-set.js&quot;:&quot;7790dec2b275c02d2667d7489850a89d84328a37f8fea75b16b7595a6433857a&quot;,&quot;childhood-crib.js&quot;:&quot;a80a482948cea7f09b24c3d91572fe8e117a1ace0f433c672015e84f1603ee31&quot;,&quot;childhood-changing-table.js&quot;:&quot;4f44c5e9fd0f030c73519be6adbe359fd3fbaad7ff8df449e51b20d06802c947&quot;,&quot;baby-photo-props.js&quot;:&quot;79fa08c22ad5ce8aea0caac00d67b0f8262d4d8ee1fac926b3a5aaaf9b7f5d45&quot;,&quot;baby-playroom-toys.js&quot;:&quot;4e3e672ea3493ae4e09491c3ec8cd05b95f94257f99d89695e1ef6a2a3825568&quot;,&quot;family-room-crib.js&quot;:&quot;71b7fcaaf51a0f7667d63ac642c7393455acef2227e64ce2fe4cf94b43e843ab&quot;,&quot;childhood-keepsakes.js&quot;:&quot;6311447aedeb7b2aa2bc9303509fb93f22a91aa6cd693b1788354245b987f1a2&quot;,&quot;childhood-wardrobe.js&quot;:&quot;f4b9fcb2a307c5ef5883ebcee1956d4b23f6ba7cee11c2aef40e01f78bc1b576&quot;,&quot;family-shelf.js&quot;:&quot;bb81a6a81703e2c7b4ce74ee9e74e750a66ac638d3182b131a95f78efff7294a&quot;,&quot;closet-toy-shelf.js&quot;:&quot;0629bbeb665c06dbfb51e2b50fae60e227108979eb45eb323e50e8ce568df622&quot;,&quot;closet-toy-assets.js&quot;:&quot;4973dce9ea36d4300b34278c46fba9a1afb2918c2f4de3abf3b444d589068427&quot;,&quot;closet-toy-catalog.js&quot;:&quot;b9caaa16effde27e55771f84d5e264c1a18c2c14ff898902a72a2a05361f4409&quot;,&quot;bedroom-photo-assets.js&quot;:&quot;bcdf0acb7fc8a5042de25fc274df9c84c233b516f1f01ee92bd73d045ac7063a&quot;,&quot;tv-room-layout.js&quot;:&quot;47e841244b07d865fadd2508d3314a08c234728c14bec30c29a07ef289211bfe&quot;,&quot;tv-room-furniture.js&quot;:&quot;f28214d088694726f2daf9a6aa450b6d189f6ae4f17167eca1a921740c173c99&quot;,&quot;tv-room-stereo.js&quot;:&quot;2ff61023002236fa9397b208403e2e291111ef5d4d332e1d1006020bb99aa637&quot;,&quot;tv-room-corner.js&quot;:&quot;4263ee9830671e2d04bc18ea4c05f2feafccaf9383f20684fc252079af2dd7f6&quot;,&quot;tv-room-shell.js&quot;:&quot;6718c9340cae9e979f38346f982ed018a1f5debf1e23bdc21dd5bd1c16c30af8&quot;,&quot;tv-room-photo-assets.js&quot;:&quot;548681be8d48afe63ccc1ff221eee688266636fa74236e7bc799a5c87ac191fe&quot;,&quot;front-room-curtains.js&quot;:&quot;4a0a8e940e959bb9eb0f715a1f523225f21dbbd0f61e2516c4c6b3f323c091e9&quot;,&quot;kitchen-peninsula.js&quot;:&quot;0dfc4ec97572d7a290c185667756ced8b09b4f76e309cef0cd5cd862c229f31d&quot;,&quot;kitchen-video-props.js&quot;:&quot;c38f127aeae155732396b011b79f32440dd48125162082d834b656c50b5b2af2&quot;,&quot;breakfast-buffet.js&quot;:&quot;e8e3daf306436dc1338d8041f752210a33d8055ec279a6db32fe8766dd61ce9f&quot;}}</metadata><g font-family="DejaVu Sans,Arial,Helvetica,sans-serif"><rect width="1450" height="1640" fill="#faf8f1"/>
 <text x="70" y="65" font-size="40" fill="#273c34" text-anchor="start" font-family="Georgia,serif">5706 McKnight</text>
 <text x="72" y="96" font-size="13" fill="#6f7a70" text-anchor="start" letter-spacing="2">FURNISHED INTERIOR · A HOUSE REMEMBERED</text>
 <text x="1380" y="63" font-size="16" fill="#6f7a70" text-anchor="end" >From Jared’s plan and family photographs</text>
-<text x="1380" y="91" font-size="13" fill="#6f7a70" text-anchor="end" >1981 · baby era · room layout retained</text>
+<text x="1380" y="91" font-size="13" fill="#6f7a70" text-anchor="end" >1981 · baby era · expanded master suite</text>
 <path d="M70 118H1380" stroke="#ccd1c5"/>
 <text x="725" y="156" font-size="12" fill="#6f7a70" text-anchor="middle" letter-spacing="2">BACKYARD</text>
 <path d="M1378 196V154m-6 10 6-12 6 12" stroke="#6f7a70" stroke-width="1.6" fill="none"/>
@@ -16,14 +16,14 @@
 <polygon points="162.088,317.151 469.526,317.151 469.526,441.85 162.088,441.85" fill="#f3f1e9" stroke="none" stroke-width="0"/>
 <polygon points="429.35,533.205 760.77,533.205 760.77,865.25 429.35,865.25" fill="#f3f1e9" stroke="none" stroke-width="0"/>
 <polygon points="760.77,755.75 896.55,755.75 896.55,1226.6 760.77,1226.6" fill="#fcfaf5" stroke="none" stroke-width="0"/>
-<polygon points="760.77,687.13 896.55,687.13 896.55,1003.95 984.15,1003.95 984.15,711.95 1086.35,711.95 1086.35,460.1 1009.7,460.1 1009.7,536.75 862.626,536.75 862.626,533.205 760.77,533.205" fill="#fcfaf5" stroke="none" stroke-width="0"/>
+<polygon points="896.55,536.75 1086.35,536.75 1086.35,617.05 984.15,617.05 984.15,1003.95 896.55,1003.95" fill="#fcfaf5" stroke="none" stroke-width="0"/>
 <polygon points="896.55,1003.95 1291.185,1003.95 1291.185,1226.6 896.55,1226.6" fill="#f3f1e9" stroke="none" stroke-width="0"/>
 <polygon points="984.15,952.85 1137.45,952.85 1137.45,1003.95 984.15,1003.95" fill="#eae8dd" stroke="none" stroke-width="0"/>
 <polygon points="1137.45,952.85 1291.185,952.85 1291.185,1003.95 1137.45,1003.95" fill="#eae8dd" stroke="none" stroke-width="0"/>
 <polygon points="984.15,711.95 1291.185,711.95 1291.185,952.85 984.15,952.85" fill="#f3f1e9" stroke="none" stroke-width="0"/>
-<polygon points="1086.35,617.05 1291.185,617.05 1291.185,711.95 1086.35,711.95" fill="#eae8dd" stroke="none" stroke-width="0"/>
-<polygon points="1086.35,460.1 1291.185,460.1 1291.185,617.05 1086.35,617.05" fill="#f3f1e9" stroke="none" stroke-width="0"/>
-<polygon points="946.92,199.303 1291.185,199.303 1291.185,460.1 1009.7,460.1 1009.7,227.23 946.92,227.23" fill="#f3f1e9" stroke="none" stroke-width="0"/>
+<polygon points="760.77,533.205 862.626,533.205 862.626,536.75 896.55,536.75 896.55,687.13 760.77,687.13" fill="#eae8dd" stroke="none" stroke-width="0"/>
+<polygon points="1086.35,460.1 1291.185,460.1 1291.185,711.95 984.15,711.95 984.15,617.05 1086.35,617.05" fill="#f3f1e9" stroke="none" stroke-width="0"/>
+<polygon points="946.92,199.303 1291.185,199.303 1291.185,460.1 1086.35,460.1 1086.35,536.75 1009.7,536.75 1009.7,227.23 946.92,227.23" fill="#f3f1e9" stroke="none" stroke-width="0"/>
 <polygon points="862.626,199.303 946.92,199.303 946.92,227.23 1009.7,227.23 1009.7,339.65 862.626,339.65" fill="#eae8dd" stroke="none" stroke-width="0"/>
 <polygon points="862.626,339.65 1009.7,339.65 1009.7,536.75 862.626,536.75" fill="#f3f1e9" stroke="none" stroke-width="0"/>
 <polygon points="760.77,687.13 896.55,687.13 896.55,755.75 760.77,755.75" fill="#eae8dd" stroke="none" stroke-width="0"/>
@@ -67,38 +67,66 @@
 <line x1="-0.938" y1="1.12" x2="0.938" y2="1.12" stroke="#dce7e2" stroke-width=".005"/>
 <line x1="-0.938" y1="1.27" x2="0.938" y2="1.27" stroke="#dce7e2" stroke-width=".005"/>
 </g>
-<g transform="translate(1188.768 538.575) rotate(0) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Master bathroom tile floor</title>
-<rect x="-1.333" y="-1.005" width="2.666" height="2.01" rx="0" fill="#edf3f1" stroke="#d5e1dc"/>
-<line x1="-1.183" y1="-1.005" x2="-1.183" y2="1.005" stroke="#dce7e2" stroke-width=".005"/>
-<line x1="-1.033" y1="-1.005" x2="-1.033" y2="1.005" stroke="#dce7e2" stroke-width=".005"/>
-<line x1="-0.883" y1="-1.005" x2="-0.883" y2="1.005" stroke="#dce7e2" stroke-width=".005"/>
-<line x1="-0.733" y1="-1.005" x2="-0.733" y2="1.005" stroke="#dce7e2" stroke-width=".005"/>
-<line x1="-0.583" y1="-1.005" x2="-0.583" y2="1.005" stroke="#dce7e2" stroke-width=".005"/>
-<line x1="-0.433" y1="-1.005" x2="-0.433" y2="1.005" stroke="#dce7e2" stroke-width=".005"/>
-<line x1="-0.283" y1="-1.005" x2="-0.283" y2="1.005" stroke="#dce7e2" stroke-width=".005"/>
-<line x1="-0.133" y1="-1.005" x2="-0.133" y2="1.005" stroke="#dce7e2" stroke-width=".005"/>
-<line x1="0.017" y1="-1.005" x2="0.017" y2="1.005" stroke="#dce7e2" stroke-width=".005"/>
-<line x1="0.167" y1="-1.005" x2="0.167" y2="1.005" stroke="#dce7e2" stroke-width=".005"/>
-<line x1="0.317" y1="-1.005" x2="0.317" y2="1.005" stroke="#dce7e2" stroke-width=".005"/>
-<line x1="0.467" y1="-1.005" x2="0.467" y2="1.005" stroke="#dce7e2" stroke-width=".005"/>
-<line x1="0.617" y1="-1.005" x2="0.617" y2="1.005" stroke="#dce7e2" stroke-width=".005"/>
-<line x1="0.767" y1="-1.005" x2="0.767" y2="1.005" stroke="#dce7e2" stroke-width=".005"/>
-<line x1="0.917" y1="-1.005" x2="0.917" y2="1.005" stroke="#dce7e2" stroke-width=".005"/>
-<line x1="1.067" y1="-1.005" x2="1.067" y2="1.005" stroke="#dce7e2" stroke-width=".005"/>
-<line x1="1.217" y1="-1.005" x2="1.217" y2="1.005" stroke="#dce7e2" stroke-width=".005"/>
-<line x1="-1.333" y1="-0.855" x2="1.333" y2="-0.855" stroke="#dce7e2" stroke-width=".005"/>
-<line x1="-1.333" y1="-0.705" x2="1.333" y2="-0.705" stroke="#dce7e2" stroke-width=".005"/>
-<line x1="-1.333" y1="-0.555" x2="1.333" y2="-0.555" stroke="#dce7e2" stroke-width=".005"/>
-<line x1="-1.333" y1="-0.405" x2="1.333" y2="-0.405" stroke="#dce7e2" stroke-width=".005"/>
-<line x1="-1.333" y1="-0.255" x2="1.333" y2="-0.255" stroke="#dce7e2" stroke-width=".005"/>
-<line x1="-1.333" y1="-0.105" x2="1.333" y2="-0.105" stroke="#dce7e2" stroke-width=".005"/>
-<line x1="-1.333" y1="0.045" x2="1.333" y2="0.045" stroke="#dce7e2" stroke-width=".005"/>
-<line x1="-1.333" y1="0.195" x2="1.333" y2="0.195" stroke="#dce7e2" stroke-width=".005"/>
-<line x1="-1.333" y1="0.345" x2="1.333" y2="0.345" stroke="#dce7e2" stroke-width=".005"/>
-<line x1="-1.333" y1="0.495" x2="1.333" y2="0.495" stroke="#dce7e2" stroke-width=".005"/>
-<line x1="-1.333" y1="0.645" x2="1.333" y2="0.645" stroke="#dce7e2" stroke-width=".005"/>
-<line x1="-1.333" y1="0.795" x2="1.333" y2="0.795" stroke="#dce7e2" stroke-width=".005"/>
-<line x1="-1.333" y1="0.945" x2="1.333" y2="0.945" stroke="#dce7e2" stroke-width=".005"/>
+<g transform="translate(1188.768 586.025) rotate(0) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Master bathroom tile floor</title>
+<rect x="-1.333" y="-1.655" width="2.666" height="3.31" rx="0" fill="#edf3f1" stroke="#d5e1dc"/>
+<line x1="-1.183" y1="-1.655" x2="-1.183" y2="1.655" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.033" y1="-1.655" x2="-1.033" y2="1.655" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.883" y1="-1.655" x2="-0.883" y2="1.655" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.733" y1="-1.655" x2="-0.733" y2="1.655" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.583" y1="-1.655" x2="-0.583" y2="1.655" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.433" y1="-1.655" x2="-0.433" y2="1.655" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.283" y1="-1.655" x2="-0.283" y2="1.655" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.133" y1="-1.655" x2="-0.133" y2="1.655" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="0.017" y1="-1.655" x2="0.017" y2="1.655" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="0.167" y1="-1.655" x2="0.167" y2="1.655" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="0.317" y1="-1.655" x2="0.317" y2="1.655" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="0.467" y1="-1.655" x2="0.467" y2="1.655" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="0.617" y1="-1.655" x2="0.617" y2="1.655" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="0.767" y1="-1.655" x2="0.767" y2="1.655" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="0.917" y1="-1.655" x2="0.917" y2="1.655" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="1.067" y1="-1.655" x2="1.067" y2="1.655" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="1.217" y1="-1.655" x2="1.217" y2="1.655" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.333" y1="-1.505" x2="1.333" y2="-1.505" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.333" y1="-1.355" x2="1.333" y2="-1.355" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.333" y1="-1.205" x2="1.333" y2="-1.205" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.333" y1="-1.055" x2="1.333" y2="-1.055" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.333" y1="-0.905" x2="1.333" y2="-0.905" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.333" y1="-0.755" x2="1.333" y2="-0.755" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.333" y1="-0.605" x2="1.333" y2="-0.605" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.333" y1="-0.455" x2="1.333" y2="-0.455" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.333" y1="-0.305" x2="1.333" y2="-0.305" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.333" y1="-0.155" x2="1.333" y2="-0.155" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.333" y1="-0.005" x2="1.333" y2="-0.005" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.333" y1="0.145" x2="1.333" y2="0.145" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.333" y1="0.295" x2="1.333" y2="0.295" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.333" y1="0.445" x2="1.333" y2="0.445" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.333" y1="0.595" x2="1.333" y2="0.595" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.333" y1="0.745" x2="1.333" y2="0.745" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.333" y1="0.895" x2="1.333" y2="0.895" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.333" y1="1.045" x2="1.333" y2="1.045" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.333" y1="1.195" x2="1.333" y2="1.195" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.333" y1="1.345" x2="1.333" y2="1.345" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.333" y1="1.495" x2="1.333" y2="1.495" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-1.333" y1="1.645" x2="1.333" y2="1.645" stroke="#dce7e2" stroke-width=".005"/>
+</g>
+<g transform="translate(1040.36 664.5) rotate(0) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Master bathroom tile floor</title>
+<rect x="-0.7" y="-0.58" width="1.4" height="1.16" rx="0" fill="#edf3f1" stroke="#d5e1dc"/>
+<line x1="-0.55" y1="-0.58" x2="-0.55" y2="0.58" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.4" y1="-0.58" x2="-0.4" y2="0.58" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.25" y1="-0.58" x2="-0.25" y2="0.58" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.1" y1="-0.58" x2="-0.1" y2="0.58" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="0.05" y1="-0.58" x2="0.05" y2="0.58" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="0.2" y1="-0.58" x2="0.2" y2="0.58" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="0.35" y1="-0.58" x2="0.35" y2="0.58" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="0.5" y1="-0.58" x2="0.5" y2="0.58" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="0.65" y1="-0.58" x2="0.65" y2="0.58" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.7" y1="-0.43" x2="0.7" y2="-0.43" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.7" y1="-0.28" x2="0.7" y2="-0.28" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.7" y1="-0.13" x2="0.7" y2="-0.13" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.7" y1="0.02" x2="0.7" y2="0.02" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.7" y1="0.17" x2="0.7" y2="0.17" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.7" y1="0.32" x2="0.7" y2="0.32" stroke="#dce7e2" stroke-width=".005"/>
+<line x1="-0.7" y1="0.47" x2="0.7" y2="0.47" stroke="#dce7e2" stroke-width=".005"/>
 </g>
 <g transform="translate(1093.868 1115.275) rotate(0) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Warm brown bedroom carpet</title>
 <rect x="-2.638" y="-1.49" width="5.276" height="2.98" rx="0" fill="#d5c1a1" stroke="#d5e1dc"/>
@@ -125,7 +153,7 @@
 <ellipse cx="0" cy="0" rx="0.305" ry="0.305" fill="#875739" />
 <ellipse cx="0" cy="0" rx="0.259" ry="0.259" fill="#b28057" />
 </g>
-<g transform="translate(455.63 914.16) rotate(-90) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Lincoln desk</title>
+<g transform="translate(455.63 914.16) rotate(-90) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Lincoln secretary desk</title>
 <rect x="-0.59" y="-0.279" width="1.18" height="0.558" rx="0.018" fill="#dcc19b" />
 <line x1="-0.565" y1="0.224" x2="0.565" y2="0.224" />
 <rect x="0.342" y="-0.244" width="0.201" height="0.488" rx="0.005" fill="none" stroke-width=".007"/>
@@ -213,7 +241,7 @@
 <line x1="0" y1="-0.173" x2="0" y2="-0.065" />
 <ellipse cx="0" cy="0.019" rx="0.018" ry="0.018" fill="#5d8288" />
 </g>
-<g transform="translate(1188.55 590.624) rotate(-180) scale(73)" fill="#d4e7e9" stroke="#5d8288" stroke-width=".014" stroke-linejoin="round"><title>Blue tiled vanity and wall mirror</title>
+<g transform="translate(1188.55 685.524) rotate(-180) scale(73)" fill="#d4e7e9" stroke="#5d8288" stroke-width=".014" stroke-linejoin="round"><title>Blue tiled vanity and wall mirror</title>
 <rect x="-1.32" y="-0.292" width="2.64" height="0.584" rx="0.015" fill="#d4e7e9" />
 <line x1="-1.32" y1="-0.25" x2="1.32" y2="-0.25" />
 <rect x="-0.445" y="-0.228" width="0.59" height="0.46" rx="0.044" fill="#fff7ec" />
@@ -224,7 +252,7 @@
 <ellipse cx="-1.1" cy="-0.1" rx="0.135" ry="0.125" fill="#74925f" />
 <ellipse cx="-0.56" cy="-0.02" rx="0.08" ry="0.08" fill="#efbbab" />
 </g>
-<g transform="translate(1199.5 575.878) rotate(0) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Round wicker stool</title>
+<g transform="translate(1199.5 670.778) rotate(0) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Round wicker stool</title>
 <ellipse cx="0" cy="0" rx="0.199" ry="0.199" fill="#f1d7a0" fill-opacity=".53" stroke-dasharray=".035 .02"/>
 <ellipse cx="0" cy="0" rx="0.163" ry="0.163" fill="none" stroke-width=".009"/>
 </g>
@@ -391,15 +419,15 @@
 <rect x="-0.185" y="-0.138" width="0.37" height="0.35" rx="0.055" fill="#dcc19b" />
 <rect x="-0.215" y="-0.23" width="0.43" height="0.087" rx="0.025" fill="#9c7952" />
 </g>
-<g transform="translate(358.54 476.16) rotate(0) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Northeast child’s light wooden table</title>
+<g transform="translate(380.79 476.16) rotate(0) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Northeast child’s light wooden table</title>
 <rect x="-0.33" y="-0.29" width="0.66" height="0.58" rx="0.045" fill="#dcc19b" />
 <rect x="-0.295" y="-0.255" width="0.59" height="0.51" rx="0.025" fill="none" stroke-width=".008"/>
 </g>
-<g transform="translate(330.8 477.62) rotate(-90) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Small light wood ladder-back child’s chair</title>
+<g transform="translate(353.05 477.62) rotate(-90) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Small light wood ladder-back child’s chair</title>
 <rect x="-0.146" y="-0.108" width="0.292" height="0.274" rx="0.055" fill="#dcc19b" />
 <rect x="-0.17" y="-0.18" width="0.34" height="0.068" rx="0.025" fill="#9c7952" />
 </g>
-<g transform="translate(364.38 508.28) rotate(-180) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Small light wood ladder-back child’s chair</title>
+<g transform="translate(386.63 508.28) rotate(-180) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Small light wood ladder-back child’s chair</title>
 <rect x="-0.146" y="-0.108" width="0.292" height="0.274" rx="0.055" fill="#dcc19b" />
 <rect x="-0.17" y="-0.18" width="0.34" height="0.068" rx="0.025" fill="#9c7952" />
 </g>
@@ -511,6 +539,10 @@
 <g transform="translate(1093.65 1122.94) rotate(0) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Low wooden play table</title>
 <rect x="-0.54" y="-0.4" width="1.08" height="0.8" rx="0.045" fill="#dcc19b" />
 <rect x="-0.505" y="-0.365" width="1.01" height="0.73" rx="0.025" fill="none" stroke-width=".008"/>
+</g>
+<g transform="translate(1078.506 1193.02) rotate(0) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Small wooden table beside the south window</title>
+<rect x="-0.35" y="-0.29" width="0.7" height="0.58" rx="0.045" fill="#dcc19b" />
+<rect x="-0.315" y="-0.255" width="0.63" height="0.51" rx="0.025" fill="none" stroke-width=".008"/>
 </g>
 <g transform="translate(1243.3 1125.86) rotate(0) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>1981 baby crib</title>
 <rect x="-0.41" y="-0.73" width="0.82" height="1.46" rx="0.035" fill="#eee7d5" />
@@ -660,11 +692,11 @@
 <rect x="-0.091" y="-0.073" width="0.182" height="0.146" rx="0.018" fill="#dcc19b" />
 <line x1="-0.066" y1="0.018" x2="0.066" y2="0.018" />
 </g>
-<g transform="translate(344.67 478.35) rotate(0) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Silver handled childhood water cup</title>
+<g transform="translate(366.92 478.35) rotate(0) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Silver handled childhood water cup</title>
 <rect x="-0.065" y="-0.046" width="0.13" height="0.092" rx="0.018" fill="#dcc19b" />
 <line x1="-0.04" y1="-0.009" x2="0.04" y2="-0.009" />
 </g>
-<g transform="translate(364.745 478.35) rotate(0) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Orange-red childhood food cup with pale base</title>
+<g transform="translate(386.995 478.35) rotate(0) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Orange-red childhood food cup with pale base</title>
 <rect x="-0.145" y="-0.091" width="0.29" height="0.182" rx="0.018" fill="#dcc19b" />
 <line x1="-0.12" y1="0.036" x2="0.12" y2="0.036" />
 </g>
@@ -696,6 +728,10 @@
 <rect x="-0.29" y="-0.182" width="0.58" height="0.364" rx="0.018" fill="#dcc19b" />
 <line x1="-0.265" y1="0.127" x2="0.265" y2="0.127" />
 </g>
+<g transform="translate(1078.506 1193.02) rotate(0) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Large glass bowl with two goldfish</title>
+<ellipse cx="0" cy="0" rx="0.24" ry="0.24" fill="#d7eced" />
+<ellipse cx="0" cy="0" rx="0.201" ry="0.201" fill="none" stroke="#93b9be" stroke-width=".012"/>
+</g>
 <g transform="translate(403.8 914.16) rotate(0) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Crystal decanter on the dining corner table</title>
 <rect x="-0.065" y="-0.065" width="0.13" height="0.13" rx="0.018" fill="#dcc19b" />
 <line x1="-0.04" y1="0.01" x2="0.04" y2="0.01" />
@@ -703,6 +739,10 @@
 <g transform="translate(1102.191 734.069) rotate(0) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Polished tray and spare ring stand</title>
 <rect x="-0.16" y="-0.113" width="0.319" height="0.226" rx="0.008" fill="#473536" />
 <ellipse cx="-0.086" cy="0" rx="0.056" ry="0.056" fill="#241819" />
+</g>
+<g transform="translate(1079.82 1198.422) rotate(-201.772) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Large orange goldfish 2</title>
+<ellipse cx="0" cy="0" rx="0.115" ry="0.055" fill="#e79b36" stroke="#ba7228" stroke-width=".007"/>
+<path d="M-0.079,0 L-0.176,-0.063 V0.063 Z" fill="#e79b36" stroke="#ba7228" stroke-width=".007"/>
 </g>
 <g transform="translate(1107.593 734.069) rotate(-2.292) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Tripod Chinese dragon incense burner</title>
 <ellipse cx="0" cy="0" rx="0.085" ry="0.085" fill="#852318" />
@@ -826,6 +866,10 @@
 <ellipse cx="-0.05" cy="0" rx="0.085" ry="0.085" fill="none" />
 <line x1="0.15" y1="-0.115" x2="0.174" y2="0.115" stroke="#fff" stroke-width=".021"/>
 </g>
+<g transform="translate(1077.922 1188.421) rotate(-16.043) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Large orange goldfish 1</title>
+<ellipse cx="0" cy="0" rx="0.115" ry="0.055" fill="#e79b36" stroke="#ba7228" stroke-width=".007"/>
+<path d="M-0.079,0 L-0.176,-0.063 V0.063 Z" fill="#e79b36" stroke="#ba7228" stroke-width=".007"/>
+</g>
 <g transform="translate(920.64 1072.57) rotate(-90) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Blue soldier lamp beside the changing dresser in 1981</title>
 <rect x="-0.124" y="-0.124" width="0.248" height="0.248" rx="0.018" fill="#dcc19b" />
 <line x1="-0.099" y1="0.069" x2="0.099" y2="0.069" />
@@ -833,6 +877,10 @@
 <g transform="translate(1161.54 1033.15) rotate(0) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Yellow drummer lamp on the drawer chest in 1981</title>
 <rect x="-0.124" y="-0.124" width="0.248" height="0.248" rx="0.018" fill="#dcc19b" />
 <line x1="-0.099" y1="0.069" x2="0.099" y2="0.069" />
+</g>
+<g transform="translate(1131.975 1038.99) rotate(0) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Navy Houston Astros mesh-back cap</title>
+<rect x="-0.102" y="-0.14" width="0.204" height="0.28" rx="0.018" fill="#dcc19b" />
+<line x1="-0.077" y1="0.085" x2="0.077" y2="0.085" />
 </g>
 <g transform="translate(925.75 1141.92) rotate(-90) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Pale cloth draped over the changing dresser</title>
 <rect x="-0.707" y="-0.291" width="1.414" height="0.582" rx="0.018" fill="#dcc19b" />
@@ -887,7 +935,7 @@
 <rect x="-0.588" y="-0.18" width="1.175" height="0.361" rx="0.003" fill="none" stroke-dasharray=".035 .023"/>
 <line x1="0" y1="-0.18" x2="0" y2="0.18" stroke-dasharray=".035 .023"/>
 </g>
-<g transform="translate(178.376 648.805) rotate(-90) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Paper towel roll beneath upper kitchen cabinet</title>
+<g transform="translate(178.376 693.306) rotate(-90) scale(73)" fill="#dcc19b" stroke="#9c7952" stroke-width=".014" stroke-linejoin="round"><title>Paper towel roll beneath upper kitchen cabinet</title>
 <rect x="-0.193" y="-0.07" width="0.386" height="0.14" rx="0.018" fill="#dcc19b" />
 <line x1="-0.168" y1="0.015" x2="0.168" y2="0.015" />
 </g>
@@ -998,6 +1046,8 @@
 <line x1="801.285" y1="755.75" x2="845.815" y2="755.75" stroke="#937446" stroke-width="2.3" />
 <line x1="845.815" y1="755.75" x2="896.55" y2="755.75" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
 <line x1="760.77" y1="687.13" x2="896.55" y2="687.13" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="896.55" y1="536.75" x2="896.55" y2="590.04" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="896.55" y1="648.44" x2="896.55" y2="687.13" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
 <line x1="984.15" y1="711.95" x2="984.15" y2="730.2" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
 <line x1="984.15" y1="795.9" x2="984.15" y2="1003.95" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
 <line x1="896.55" y1="1003.95" x2="907.5" y2="1003.95" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
@@ -1007,19 +1057,20 @@
 <line x1="1257.9" y1="952.85" x2="1291.185" y2="952.85" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
 <line x1="1137.45" y1="952.85" x2="1137.45" y2="1003.95" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
 <line x1="984.15" y1="711.95" x2="1291.185" y2="711.95" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
-<line x1="1086.35" y1="460.1" x2="1086.35" y2="636.76" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
-<line x1="1086.35" y1="695.16" x2="1086.35" y2="711.95" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
-<line x1="1086.35" y1="617.05" x2="1291.185" y2="617.05" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
-<line x1="1009.7" y1="460.1" x2="1017" y2="460.1" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
-<line x1="1079.78" y1="460.1" x2="1209.72" y2="460.1" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="1086.35" y1="460.1" x2="1086.35" y2="617.05" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="984.15" y1="617.05" x2="1086.35" y2="617.05" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="984.15" y1="617.05" x2="984.15" y2="711.95" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="1086.35" y1="460.1" x2="1209.72" y2="460.1" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
 <line x1="1269.58" y1="460.1" x2="1291.185" y2="460.1" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="1009.7" y1="536.75" x2="1017" y2="536.75" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="1079.78" y1="536.75" x2="1086.35" y2="536.75" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
 <line x1="946.92" y1="199.303" x2="946.92" y2="227.23" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
 <line x1="946.92" y1="227.23" x2="1009.7" y2="227.23" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
 <line x1="1009.7" y1="227.23" x2="1009.7" y2="255.7" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
-<line x1="1009.7" y1="315.56" x2="1009.7" y2="463.75" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
-<line x1="1009.7" y1="522.15" x2="1009.7" y2="587.85" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="1009.7" y1="315.56" x2="1009.7" y2="536.75" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
 <line x1="862.626" y1="339.65" x2="1009.7" y2="339.65" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
-<line x1="862.626" y1="536.75" x2="1009.7" y2="536.75" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="862.626" y1="536.75" x2="928.67" y2="536.75" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
+<line x1="988.53" y1="536.75" x2="1009.7" y2="536.75" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
 <line x1="862.626" y1="518.605" x2="862.626" y2="536.75" stroke="#45574f" stroke-width="8.76" stroke-linecap="butt"/>
 <rect x="767.924" y="1195.94" width="111.252" height="46.136" fill="#dedcc9" stroke="none" stroke-width="0"/>
 <line x1="764.822" y1="1195.94" x2="764.822" y2="1241.2" stroke="#45574f" stroke-width="6.205" />
@@ -1164,12 +1215,14 @@
 <text x="828.66" y="990.82" font-size="16" fill="#273c34" text-anchor="middle" font-weight="600">hall</text>
 </g>
 <g transform="rotate(-90 940.35 872.55)">
-<text x="940.35" y="872.55" font-size="16" fill="#faf8f1" text-anchor="middle" font-weight="600" stroke="#faf8f1" stroke-width="4" stroke-linejoin="round">Private hall</text>
-<text x="940.35" y="872.55" font-size="16" fill="#273c34" text-anchor="middle" font-weight="600">Private hall</text>
+<text x="940.35" y="863.05" font-size="12.5" fill="#faf8f1" text-anchor="middle" font-weight="600" stroke="#faf8f1" stroke-width="4" stroke-linejoin="round">Private</text>
+<text x="940.35" y="863.05" font-size="12.5" fill="#273c34" text-anchor="middle" font-weight="600">Private</text>
+<text x="940.35" y="882.05" font-size="12.5" fill="#faf8f1" text-anchor="middle" font-weight="600" stroke="#faf8f1" stroke-width="4" stroke-linejoin="round">hall</text>
+<text x="940.35" y="882.05" font-size="12.5" fill="#273c34" text-anchor="middle" font-weight="600">hall</text>
 </g>
 <g >
-<text x="1055.69" y="1197.4" font-size="16" fill="#faf8f1" text-anchor="middle" font-weight="600" stroke="#faf8f1" stroke-width="4" stroke-linejoin="round">Child’s room</text>
-<text x="1055.69" y="1197.4" font-size="16" fill="#273c34" text-anchor="middle" font-weight="600">Child’s room</text>
+<text x="1055.69" y="1076.95" font-size="16" fill="#faf8f1" text-anchor="middle" font-weight="600" stroke="#faf8f1" stroke-width="4" stroke-linejoin="round">Child’s room</text>
+<text x="1055.69" y="1076.95" font-size="16" fill="#273c34" text-anchor="middle" font-weight="600">Child’s room</text>
 </g>
 <g >
 <text x="1060.8" y="978.4" font-size="12.5" fill="#faf8f1" text-anchor="middle" font-weight="600" stroke="#faf8f1" stroke-width="4" stroke-linejoin="round">Child closet</text>
@@ -1184,12 +1237,12 @@
 <text x="1201.69" y="841.16" font-size="16" fill="#273c34" text-anchor="middle" font-weight="600">Office</text>
 </g>
 <g >
-<text x="1190.74" y="665.96" font-size="12.5" fill="#faf8f1" text-anchor="middle" font-weight="600" stroke="#faf8f1" stroke-width="4" stroke-linejoin="round">Closet</text>
-<text x="1190.74" y="665.96" font-size="12.5" fill="#273c34" text-anchor="middle" font-weight="600">Closet</text>
+<text x="828.66" y="614.86" font-size="12.5" fill="#faf8f1" text-anchor="middle" font-weight="600" stroke="#faf8f1" stroke-width="4" stroke-linejoin="round">Closet</text>
+<text x="828.66" y="614.86" font-size="12.5" fill="#273c34" text-anchor="middle" font-weight="600">Closet</text>
 </g>
 <g >
-<text x="1230.89" y="517.77" font-size="16" fill="#faf8f1" text-anchor="middle" font-weight="600" stroke="#faf8f1" stroke-width="4" stroke-linejoin="round">Master bath</text>
-<text x="1230.89" y="517.77" font-size="16" fill="#273c34" text-anchor="middle" font-weight="600">Master bath</text>
+<text x="1188.55" y="592.96" font-size="16" fill="#faf8f1" text-anchor="middle" font-weight="600" stroke="#faf8f1" stroke-width="4" stroke-linejoin="round">Master bath</text>
+<text x="1188.55" y="592.96" font-size="16" fill="#273c34" text-anchor="middle" font-weight="600">Master bath</text>
 </g>
 <g >
 <text x="1145.48" y="389.582" font-size="16" fill="#faf8f1" text-anchor="middle" font-weight="600" stroke="#faf8f1" stroke-width="4" stroke-linejoin="round">Master bedroom</text>
@@ -1231,5 +1284,5 @@
 <text x="70" y="1544" font-size="14" fill="#6f7a70" text-anchor="start" >Separate kitchen and utility exits follow the photograph; the family-room window remains. Door swing directions are not assumed.</text>
 <path d="M71 1583v10m0-5h146m0-5v10" stroke="#273c34" stroke-width="1.8" fill="none"/>
 <text x="144" y="1576" font-size="12" fill="#6f7a70" text-anchor="middle" >2 m / 6.6 ft</text>
-<text x="1380" y="1580" font-size="12" fill="#6f7a70" text-anchor="end" >173 active 1981 assemblies · same coordinates as the 3D scene</text>
+<text x="1380" y="1580" font-size="12" fill="#6f7a70" text-anchor="end" >179 active 1981 assemblies · same coordinates as the 3D scene</text>
 <text x="1380" y="1607" font-size="11" fill="#6f7a70" text-anchor="end" >Source: family layout and photographs + approved room geometry. Reconstruction study, not an architectural survey.</text></g></svg>

@@ -82,10 +82,10 @@ export function addGarageStorageDetails(THREE,kit,site,bounds){
   // middle between its two rails is exactly five feet above the floor.
   const ladderCenterline=1.524,ladderHeight=.52,ladderLength=2.8;
   const ladderDef={...common,id:'garage-horizontal-aluminum-ladder',
-    name:'West wall horizontal aluminum ladder',x:left+.11,z:back+3.48,
+    name:'West wall horizontal aluminum ladder',x:left+.11,z:back+4.3,
     width:ladderLength,depth:.18,height:ladderHeight,bottom:ladderCenterline-ladderHeight/2,yaw:Math.PI/2,
     source:'Jared remembers an aluminum ladder hanging horizontally about five feet up; it is not pictured.',
-    notes:'The west wall is an estimated placement. Centerline is 1.524 m above the floor. Wall hooks are shallow, and no invisible floor obstruction is created below the suspended ladder.'};
+    notes:'The west wall is an estimated placement. Centerline is 1.524 m above the floor. It hangs immediately south of the lowered timber platform so neither its rails nor the shelf ceiling hangers intersect. Wall hooks are shallow, with no invisible floor obstruction.'};
   const ladder=kit.item(ladderDef);
   for(const y of [.07,.45]){
     box(ladder,'horizontal aluminum ladder side rail',0,y,.017,2.76,.07,.054,mat.aluminum);
@@ -106,34 +106,40 @@ export function addGarageStorageDetails(THREE,kit,site,bounds){
     for(const y of [.20,.40])rod(ladder,'ladder wall hanger fixing',[x,y,-.088],[x,y,-.065],.007,mat.aluminum,7);
   }
 
-  // This is a ceiling-suspended timber platform, not a free-standing rack.
-  // It occupies the rear half of the garage, clear of the moving overhead
-  // door tracks in the front bays and clear of the central fluorescent light.
-  const rackBottom=2.05,rackHeight=ceilingHeight-rackBottom,rackWidth=4.5,rackDepth=1.2;
+  // Jared places the substantial platform all the way against the west
+  // wall, wholly west of the workbench, with the DECK three feet high.
+  // Its modest depth leaves the parked tricycle behind it and the horizontal
+  // ladder immediately south. Long ceiling hangers and a wall ledger carry it.
+  const deckAboveFloor=.9144,deckTop=.148,rackBottom=deckAboveFloor-deckTop;
+  const rackHeight=ceilingHeight-rackBottom,rackWidth=2.10,rackDepth=1.20;
   const rackDef={...common,id:'garage-ceiling-timber-storage-shelf',
-    name:'Large ceiling-suspended timber garage storage shelf',x:(left+right)/2,z:back+1.8,
+    name:'West wall ceiling-supported timber garage storage platform',x:left+.02+rackWidth/2,z:back+2.05,
     width:rackWidth,depth:rackDepth,height:rackHeight,bottom:rackBottom,
     sourcePhotos:['IMG_0239.jpeg','IMG_0240.jpeg'],
-    notes:'Pale timber platform with visible wood ceiling hangers, reconstructed from the garage photographs. Rear-half position and dimensions are estimated to keep the front garage door travel and central light clear. There are no floor posts.'};
+    notes:'Jared’s correction lowers the top of the wooden deck to three feet (.9144 m) above the garage floor and places the entire built-in platform on the west side, completely left of the workbench. Long wood ceiling hangers, bolted corner braces and a wall ledger support the heavy timber deck without floor posts. Its dimensions fit between the parked tricycle and the west-wall ladder, clear of the saw and garage-door travel.'};
   const rack=kit.item(rackDef);
   for(const z of [-.55,.55])box(rack,'overhead shelf long timber rim beam',0,.055,z,rackWidth,.11,.10,mat.timberEdge);
-  for(const x of [-2.16,-1.08,0,1.08,2.16])box(rack,'overhead shelf underside timber cross bearer',x,.06,0,.09,.10,1.10,mat.timberEdge);
+  for(const x of [-.96,-.48,0,.48,.96])box(rack,'overhead shelf underside timber cross bearer',x,.06,0,.09,.10,1.10,mat.timberEdge);
   for(let i=0;i<8;i++)box(rack,'overhead shelf individual wood deck plank',0,.134,-.525+i*.15,rackWidth,.028,.141,mat.timber);
-  for(const x of [-2.16,2.16])for(const z of [-.52,.52]){
+  // This ledger meets the west lining; it is a structural connection, not
+  // another leg or a barrier projected across the garage floor.
+  box(rack,'overhead shelf west wall timber ledger',-.999,.055,0,.102,.11,1.00,mat.timberEdge);
+  for(const z of [-.43,0,.43])rod(rack,'overhead shelf wall ledger fixing',[-1.048,.055,z],[-.938,.055,z],.010,mat.darkMetal,8);
+  for(const x of [-.96,.96])for(const z of [-.52,.52]){
     const start=.08,finish=rackHeight;
-    box(rack,'overhead shelf vertical timber ceiling hanger',x,(start+finish)/2,z,.076,finish-start,.076,mat.timber);
+    box(rack,'overhead shelf long vertical timber ceiling hanger',x,(start+finish)/2,z,.076,finish-start,.076,mat.timber);
     box(rack,'overhead shelf timber ceiling cleat',x,finish-.022,z,.16,.044,.15,mat.timberEdge);
     const inward=x>0?-1:1;
-    beam(rack,'overhead shelf short diagonal timber brace',[x,finish-.06,z],[x+inward*.28,.14,z],.041,.041,mat.timber);
-    for(const y of [.115,finish-.075])rod(rack,'overhead shelf hanger bolt',[x,y,z-.044],[x,y,z+.044],.009,mat.darkMetal,8);
+    beam(rack,'overhead shelf upper diagonal timber corner brace',[x,finish-.49,z],[x+inward*.31,finish-.055,z],.052,.052,mat.timber);
+    beam(rack,'overhead shelf lower diagonal timber corner brace',[x,.43,z],[x+inward*.24,.14,z],.052,.052,mat.timber);
+    for(const y of [.115,.41,finish-.075])rod(rack,'overhead shelf hanger bolt',[x,y,z-.044],[x,y,z+.044],.009,mat.darkMetal,8);
   }
-  // A few low stored items suggest use without blocking the ceiling joist
-  // that crosses this bay. They remain below the existing ceiling surface.
-  box(rack,'overhead shelf folded navy blanket lower fold',-1.03,.18,-.28,.89,.06,.42,mat.blanket);
-  box(rack,'overhead shelf folded navy blanket upper fold',-1.01,.229,-.28,.85,.038,.40,mat.blanket);
-  box(rack,'overhead shelf blanket woven edge',-1.01,.236,-.071,.82,.013,.012,mat.blanketEdge);
-  box(rack,'overhead shelf small cardboard carton',.63,.215,-.32,.47,.13,.34,mat.cardboard);
-  box(rack,'overhead shelf carton taped top seam',.63,.282,-.32,.035,.004,.342,mat.tape);
+  // Small stored belongings sit directly on the lowered deck.
+  box(rack,'overhead shelf folded navy blanket lower fold',-.40,.18,-.28,.72,.06,.42,mat.blanket);
+  box(rack,'overhead shelf folded navy blanket upper fold',-.39,.229,-.28,.69,.038,.40,mat.blanket);
+  box(rack,'overhead shelf blanket woven edge',-.39,.236,-.071,.67,.013,.012,mat.blanketEdge);
+  box(rack,'overhead shelf small cardboard carton',.49,.215,-.32,.47,.13,.34,mat.cardboard);
+  box(rack,'overhead shelf carton taped top seam',.49,.282,-.32,.035,.004,.342,mat.tape);
 
   return {
     estimated:true,
@@ -143,7 +149,7 @@ export function addGarageStorageDetails(THREE,kit,site,bounds){
       centerlineAboveFloor:ladderCenterline,projection:ladderDef.depth,placementEstimated:true,
       source:'Jared’s unpictured memory; horizontal aluminum ladder about five feet above the floor.'},
     overheadShelf:{id:rackDef.id,x:rackDef.x,z:rackDef.z,width:rackWidth,depth:rackDepth,
-      undersideAboveFloor:rackBottom,topAboveFloor:ceilingHeight,suspension:'wood ceiling hangers',
+      wall:'west',undersideAboveFloor:rackBottom,deckAboveFloor,topAboveFloor:ceilingHeight,suspension:'long wood ceiling hangers and west wall ledger',
       floorPosts:0,placementEstimated:true,sourcePhotos:rackDef.sourcePhotos},
     limits:{floorY,ceilingHeightAboveFloor:ceilingHeight,frontDoorTravelZoneStartsAt:front-2.8,
       shelfSouthEdge:rackDef.z+rackDepth/2,wallItemsBlockFloor:false},

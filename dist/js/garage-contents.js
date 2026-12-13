@@ -287,7 +287,7 @@ export function buildGarageContents(THREE,site){
     photoRefinements:{frame:'Low, stretched dark-blue frame',seat:'Broad low black saddle',wheels:'Large front wheel and two smaller thick rear wheels',grips:'Black',dimensionsEstimated:true}
   });
   result.group.userData.photoGarage={storage:photoStorage,rug:eagleRug,sourcePhotos:[...Array.from({length:10},(_,i)=>`IMG_${String(231+i).padStart(4,'0')}.jpeg`),'IMG_0241.jpeg']};
-  result.group.userData.note='Garage layout follows Jared’s compass directions and home-movie references: southeast tools, two hanging chairs, northeast workbench and paint cans, adjacent saw, ceiling-hung timber storage and eagle rug. The unpictured ladder is provisionally on the west wall. Dimensions and concealed details are interpreted.';
+  result.group.userData.note='Garage layout follows Jared’s compass directions and home-movie references: southeast tools, two hanging chairs, northeast workbench and paint cans, adjacent saw, west-wall timber storage with its deck three feet above the floor and eagle rug. The unpictured horizontal ladder hangs farther south along the west wall, clear of the platform. Dimensions and concealed details are interpreted.';
   function setEra(year){
     const value=result.setEra(year);
     // Era filtering owns batches and colliders, including the cycle meshes
@@ -299,7 +299,7 @@ export function buildGarageContents(THREE,site){
   return {...result,setEra,rideables,notes:[
     'The photo-informed workbench, hanging chairs, wooden ceiling storage, eagle rug and horizontal aluminum ladder appear in both years; vehicles remain outside.',
     'IMG_0241 refines the tricycle into a low dark-blue frame with a broad black saddle, curved chrome bars, black grips and thick tires. It starts in its established garage position in both years and the child can ride and park it. The smaller green bicycle remains exclusive to 1987.',
-    'The storage platform clears the moving garage doors. Both front bays, the central walking aisle and the southeast pedestrian doorway stay accessible.',
+    'The lowered storage platform has its deck three feet above the floor, near the west wall and completely west of the workbench. It fits forward of the parked tricycle and saw and north of the horizontal ladder. Both front bays, the central walking aisle, moving garage doors and southeast pedestrian doorway stay accessible.',
     'All remembered contents are absent in 2026. The garage shell and door controls remain available; returning to childhood restores contents according to the selected year and visibility setting.'
   ]};
 }

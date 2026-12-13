@@ -17,12 +17,19 @@ const at=(door,outward,along=0)=>{
   return {x:center[0]+normal[0]*outward+normal[1]*along,z:center[1]+normal[1]*outward-normal[0]*along};
 };
 
-check('three missing closets start closed with real paneled geometry and stable solid leaves',()=>{
+check('the child closet starts fully open while the other closets start closed',()=>{
   assert.deepEqual(doors.map(d=>d.roomId),['child-closet','office-closet','upper-closet']);
   assert.deepEqual(doors.map(d=>d.colliders.length),[4,4,1]);
   assert(interior.closet&&interior.bedroomCloset,'Existing hall and parents closet controls remain');
   for(const door of doors){
-    assert.equal(door.getState().open,false);assert.equal(door.getState().phase,0);
+    const child=door.roomId==='child-closet';
+    assert.equal(door.getState().open,child);assert.equal(door.getState().phase,child?1:0);
+    if(child){
+      assert(door.colliders.every(c=>c.enabled===false),'The default open child closet cannot retain a solid doorway');
+      assert(!blocked(...door.getState().center),'The child can enter the closet immediately after startup');
+    }
+    // The closed form remains a real barrier when manually selected.
+    door.setOpen(false);
     const {center,normal}=door.getState();assert(blocked(...center));
     const offsets=door.kind==='folding'?[-.44,-.15,.15,.44]:[-.23,0,.23];
     for(const offset of offsets){
@@ -33,6 +40,7 @@ check('three missing closets start closed with real paneled geometry and stable 
       assert(object.matrixWorld.elements.every(Number.isFinite));
       if(object.isMesh)for(const attribute of Object.values(object.geometry.attributes))assert([...attribute.array].every(Number.isFinite));
     });
+    if(child)door.setOpen(true);
   }
 });
 

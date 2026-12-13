@@ -10,6 +10,7 @@ import {buildGrounds} from '../dist/js/grounds.js';
 import {buildVehicles} from '../dist/js/vehicles.js';
 import {createCycleRidingController,cycleRidingTuning} from '../dist/js/cycle-riding.js';
 import {getPerspectiveProfile} from '../dist/js/walk-view.js';
+import {createGameInput} from '../dist/js/game-input.js';
 
 const close=(actual,expected,tolerance=.001)=>assert.ok(Math.abs(actual-expected)<tolerance,`${actual} is not within ${tolerance} of ${expected}`);
 let passed=0;
@@ -19,6 +20,15 @@ const cycles=[...photoProps.rideables,...garage.rideables];
 const flatSite={bounds:{x0:-200,x1:200,z0:-200,z1:200},yardHeight:0};
 let profile=getPerspectiveProfile(1987,'child');
 function run(controller,seconds,input={forward:1}){for(let index=0;index<Math.ceil(seconds*120);index++)controller.update(1/120,input);}
+function runInput(controller,seconds,input){for(let index=0;index<Math.ceil(seconds*120);index++)controller.update(1/120,input.sample());}
+function forwardGesture(controller,kind,count){
+  const input=createGameInput(),press=(on,time)=>kind==='keyboard'?input.setKey('ArrowUp',on,time):input.setJoystick(0,on?-1:0,time);
+  for(let i=0;i<count;i++){
+    press(true,i*160);
+    if(i<count-1){runInput(controller,.08,input);press(false,i*160+80);runInput(controller,.08,input);}
+  }
+  return input;
+}
 function side(cycle,offset=.32){return {x:cycle.bounds.min.x-offset,z:cycle.group.position.z,y:profile.eyeHeight};}
 function fixture(kind='bicycle',extras=[],options={}){
   profile=getPerspectiveProfile(options.year||1987,options.role||'child');
@@ -59,21 +69,54 @@ check('both cycles accelerate, steer, coast, brake and reverse at child-sized sp
     run(controller,2,{forward:-1});assert(controller.active.speed<-.4);
     controller.release();
   }
-  const {controller}=fixture();run(controller,3,{forward:1,boost:true});close(controller.active.speed,cycleRidingTuning.bicycleBoost);
-  run(controller,.25,{forward:-1});assert(controller.active.speed>0&&controller.active.speed<3,'reverse input initially brakes');
+  const {controller}=fixture();run(controller,5,{forward:1,boost:true});close(controller.active.speed,cycleRidingTuning.bicycleBoost);
+  const before=controller.active.speed;
+  run(controller,.25,{forward:-1});assert(controller.active.speed>0&&controller.active.speed<before,'reverse input initially brakes');
+});
+
+check('actual keyboard and touch gestures produce sustained normal, exactly double and exactly triple bicycle speed',()=>{
+  const speeds={keyboard:[],touch:[]};
+  for(const kind of ['keyboard','touch'])for(const tier of [1,2,3]){
+    const {controller,cycle}=fixture('bicycle');
+    const input=forwardGesture(controller,kind,tier);assert.equal(input.sample().boostMultiplier,tier);
+    runInput(controller,7,input);
+    close(controller.active.speed,cycleRidingTuning.bicycleSpeed*tier);
+    const before=cycle.group.position.clone();runInput(controller,1.25,input);
+    const distance=before.distanceTo(cycle.group.position);
+    close(distance,cycleRidingTuning.bicycleSpeed*tier*1.25,.004);
+    speeds[kind].push(controller.active.speed);
+    if(kind==='keyboard')input.setKey('ArrowUp',false,8000);else input.setJoystick(0,0,8000);
+    const moving=controller.active.speed;runInput(controller,.5,input);
+    assert(controller.active.speed>0&&controller.active.speed<moving,'Releasing forward should coast down, not stay in powered boost');
+    input.setKey('ArrowDown',true,8600);assert.equal(input.sample().boostMultiplier,1);
+    const coasting=controller.active.speed;runInput(controller,.25,input);
+    assert(controller.active.speed>=0&&controller.active.speed<coasting,'Down brakes before reversing');
+    runInput(controller,4,input);close(controller.active.speed,-cycleRidingTuning.bicycleReverse);
+    controller.release();
+  }
+  for(const values of Object.values(speeds)){close(values[1],values[0]*2);close(values[2],values[0]*3);}
+  close(speeds.keyboard[1],cycleRidingTuning.bicycleBoost);close(speeds.keyboard[2],cycleRidingTuning.bicycleFastest);
+});
+
+check('ordinary boost remains 2× and excessive bicycle multipliers are bounded at 3×',()=>{
+  for(const [input,expected]of [[{forward:1,boost:true},5.6],[{forward:1,boost:true,boostMultiplier:100},8.4],[{forward:1,boost:false,boostMultiplier:3},2.8]]){
+    const {controller}=fixture();run(controller,7,input);close(controller.active.speed,expected);controller.release();
+  }
 });
 
 check('Baby rides the tricycle slowly in either era while Child keeps ordinary riding speed',()=>{
   for(const year of [1981,1987]){
     const {controller,cycle}=fixture('tricycle',[],{year,role:'baby'});
-    run(controller,4,{forward:1,boost:true});close(controller.active.speed,cycleRidingTuning.babySpeed);
+    const input=forwardGesture(controller,'touch',3);
+    assert.equal(input.sample().boostMultiplier,3);
+    runInput(controller,4,input);close(controller.active.speed,cycleRidingTuning.babySpeed);
     assert(cycle.group.position.z> -1.5&&cycle.group.position.z<-.9);
     run(controller,2,{forward:-1});close(controller.active.speed,-cycleRidingTuning.babyReverse);
     const camera=controller.cameraPose();assert(camera.position.y<.55&&camera.position.y>.40);
     controller.release();
-    const child=fixture('tricycle',[],{year,role:'child'});run(child.controller,3,{forward:1,boost:true});
+    const child=fixture('tricycle',[],{year,role:'child'});run(child.controller,3,{forward:1,boost:true,boostMultiplier:3});
     close(child.controller.active.speed,cycleRidingTuning.tricycleBoost);
-    profile=getPerspectiveProfile(year,'baby');child.controller.update(.01,{forward:1,boost:true});
+    profile=getPerspectiveProfile(year,'baby');child.controller.update(.01,{forward:1,boost:true,boostMultiplier:3});
     assert(child.controller.active.speed<=cycleRidingTuning.babySpeed);child.controller.release();
   }
   const bicycle=fixture('bicycle',[],{role:'baby',mount:false});
@@ -116,6 +159,21 @@ check('thin walls and other parked objects stop moving cycles without tunneling'
   const car={name:'Parked car',vehicleId:'test-car',minX:-1,maxX:1,minZ:-5,maxZ:-3,minY:0,maxY:1.6};
   const {controller,cycle}=fixture('bicycle',[car]);run(controller,4);assert(cycle.bounds.min.z>=car.maxZ);
   car.minX=8;car.maxX=10;run(controller,2);assert(cycle.group.position.z<-5,'moving another shared collider opens the route');
+});
+
+check('full 3× bicycle speed cannot tunnel through a thin wall at normal, low or stalled frame rates',()=>{
+  const wall={name:'High-speed thin wall',minX:-20,maxX:20,minZ:-40,maxZ:-39.98,minY:0,maxY:3};
+  for(const dt of [1/120,1/30,.25,3]){
+    const {controller,cycle}=fixture('bicycle',[wall]);
+    const input=forwardGesture(controller,'keyboard',3);runInput(controller,7,input);
+    close(controller.active.speed,cycleRidingTuning.bicycleFastest);
+    assert(cycle.bounds.min.z>wall.maxZ,'The test must reach full speed before the barrier');
+    for(let i=0;i<Math.ceil(3/Math.min(dt,.25));i++)controller.update(dt,input.sample());
+    assert(cycle.bounds.min.z>=wall.maxZ-.003,`${dt}s frames tunneled through the barrier`);
+    close(controller.active.speed,0);assert.equal(controller.active.lastObstacle,wall.name);
+    const stopped=cycle.group.position.clone();controller.update(60,input.sample());assert(cycle.group.position.equals(stopped));
+    controller.release();
+  }
 });
 
 check('stairs, house interiors, overhead obstacles and site edges block riding appropriately',()=>{

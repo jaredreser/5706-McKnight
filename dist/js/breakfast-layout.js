@@ -11,10 +11,10 @@ export const breakfastNookLayout=Object.freeze({
     {id:'breakfast-chair-east',x:-5.84,z:-11.04,yaw:-Math.PI/2},
   ]),
   buffet:Object.freeze({x:-6.98,z:-12.205,width:1.28,depth:.52,height:1.68,yaw:0}),
-  childTable:Object.freeze({x:-5.02,z:-12.08,width:.66,depth:.58,height:.52,yaw:0}),
+  childTable:Object.freeze({x:-5.02+.3048,z:-12.08,width:.66,depth:.58,height:.52,yaw:0}),
   childChairs:Object.freeze([
-    {id:'kitchen-child-chair-west',x:-5.40,z:-12.06,yaw:Math.PI/2},
-    {id:'kitchen-child-chair-south',x:-4.94,z:-11.64,yaw:Math.PI},
+    {id:'kitchen-child-chair-west',x:-5.40+.3048,z:-12.06,yaw:Math.PI/2},
+    {id:'kitchen-child-chair-south',x:-4.94+.3048,z:-11.64,yaw:Math.PI},
   ]),
   utilityDoorX:-5.82,
   photoYear:1986,

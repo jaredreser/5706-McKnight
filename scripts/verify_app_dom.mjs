@@ -153,8 +153,8 @@ const photoTargets={
   'office-printer':[3.99,-7.36],
   'office-incense':[5.241,-8.547],
   'office':[6.024,-8.58],
-  'parents-bath':[6.514,-10.5],'bath-counter':[6.709,-10.494],
-  'bath-picture':[7.295,-10.527],'bath-stool':[6.5,-10.807],parents:[5.68,-15.37],vanity:[7.50,-13.82],needlepoint:[4.292,-15.411],
+  'parents-bath':[6.514,-9.2],'bath-counter':[6.709,-9.194],
+  'bath-picture':[7.295,-9.227],'bath-stool':[6.5,-9.507],parents:[5.68,-15.37],vanity:[7.50,-13.82],needlepoint:[4.292,-15.411],
   'lacquer-box':[7.391,-14.16],flacons:[7.40,-13.54],'tall-chest':[5.746,-12.64],
   'tv-east':[.05,-9.545],'front-brass':[1.35,-2.22],hammock:[-2.20,-22.55],
   'window-shelf':[-3.118,-13.38],'tv-sofa':[-1.845,-7.39],'tv-window':[-2.17,-10.91],turntable:[.18,-9.944],'tv-breakfast':[-5.81,-10.29]};
@@ -621,12 +621,19 @@ try{
   assert.equal(compassDirection.textContent,'W');assert.equal(compassBearing.textContent,'270°','The west-facing parked Mustang and chase camera agree');
   key('Space',true,true);tick(2);assert.equal(model.driving.active?.vehicle.id,'mustang','Held Space repeat must not exit');key('Space',false);
   const car=model.driving.active.vehicle,startYaw=car.group.rotation.y;
-  const activeDrive=model.driving.active;
   key('ArrowUp');tick(4);assert(model.driving.active.speed>0);
-  switchPreservingState(1981);assert.equal(model.driving.active,activeDrive);assert.equal(model.driving.active.speed,0,'Changing years pauses active driving');
+  clickYear(1981);tick(2);assert.equal(model.driving.active,null,'Changing to 1981 safely exits the disappearing Mustang');
+  assert.equal(car.group.visible,false);assert.equal(car.collider.enabled,false);assert(!blocked(model.player.x,model.player.z));
   const pausedYearPose=car.group.position.clone();tick(8);
-  assert(car.group.position.equals(pausedYearPose),'A held throttle is cleared by year switching');assert.equal(model.driving.active.speed,0);
-  key('ArrowUp',false);switchPreservingState(1987);assert.equal(model.driving.active,activeDrive);
+  assert(car.group.position.equals(pausedYearPose),'A held throttle is cleared by year switching');
+  key('ArrowUp',false);
+  const duster=approachCar('duster');assert.equal(document.querySelector('#interact-label').textContent,'Drive Duster');
+  key('Space');key('Space',false);tick(2);assert.equal(model.driving.active?.vehicle.id,'duster');
+  key('ArrowUp');tick(4);assert(model.driving.active.speed>0);
+  clickYear(1987);tick(2);assert.equal(model.driving.active,null,'Changing to 1987 safely exits the disappearing Duster');
+  assert.equal(duster.group.visible,false);assert.equal(duster.collider.enabled,false);assert(!blocked(model.player.x,model.player.z));
+  key('ArrowUp',false);approachCar('mustang');key('Space');key('Space',false);tick(2);
+  assert.equal(model.driving.active?.vehicle,car);
   key('ArrowUp');key('ArrowRight');tick(45);key('ArrowRight',false);key('ArrowUp',false);
   assert(model.driving.active.speed>0&&car.group.rotation.y<startYaw,'Car accelerates and steers right');
   model.chooseView('aerial');assert.equal(model.driving.active.speed,0,'Changing view parks motion');
@@ -1243,7 +1250,7 @@ try{
   assert(model.setPerspective('parent',{notify:false}));assertChildDetails();
   clickYear(1981);
   for(const role of ['baby','child']){
-    selectPerspective('parent');approachCar('mustang');selectPerspective(role);
+    selectPerspective('parent');approachCar('duster');selectPerspective(role);
     assert.equal(model.driving.nearestVehicle(model.pose),null);space();tick(2);assert.equal(model.driving.active,null,role+' cannot enter a car');
     selectPerspective('parent');space();tick(2);assert(model.driving.active,'Parent can enter the same car');
     selectPerspective(role);assert.equal(model.driving.active,null,'Changing role safely leaves the parent car');
@@ -1351,7 +1358,7 @@ try{
     'the absent future television remains paused through tab visibility changes',
     'crib, bed, lamps, wardrobe, comics, horse, pram, and bicycle era visibility/colliders',
     'year switching preserves camera/view, TV timer/live material, and clear vehicle poses',
-    'year switching pauses active driving and clears held keyboard/touch movement',
+    '1981 Duster and 1987 Mustang visibility, safe exits before era replacement, and cleared keyboard/touch movement',
     'new bed, pram, family crib and green chair recover an overlapping visitor into clear space',
     'new bicycle recovers an overlapping parked Jeep without moving other cars',
     'grass/road and family-car color exceptions, world-masked paving, and grayscale neighboring trees',

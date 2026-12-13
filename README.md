@@ -10,9 +10,18 @@ Sound starts **on** for each fresh visit. Use the speaker button in the upper-ri
 
 If a browser blocks automatic sound, the first tap, click or keypress starts playback. No extra Start screen is required.
 
-## Latest reference and movement corrections
+## Latest update: rooms, bicycles and the Duster
 
-- **Reference colors and furniture:** the parents' bed now has pale blue bedding, salmon shams with a broad red-orange stripe, and a salmon-peach blanket from `IMG_0127(2).jpeg`. `IMG_0071(2).jpeg` guides the reddish tan dining walls, long white chair rail three feet above the floor, and the northwest living-room Lincoln desk's dark top, scalloped apron and curved legs.
+- **Bedroom and bathroom space:** the master bedroom gains a southwest entrance area, and the master bathroom expands west and south into the former closet and oversized hall junction. The blue vanity and stool follow the bathroom's new south wall. The small closet formerly above the office moves into the western hall pocket, with a compact L-shaped passage preserving access to the bedroom, bathroom and office. Exterior windows stay in place.
+- **Faster bicycle:** quickly press **Up / W** twice and hold the second press for **2× speed**; press three times and hold the third for **3× speed**. The touch forward control works the same way, and **Shift** gives 2×. Bicycle speeds are 2.8, 5.6 and 8.4 m/s. Walking, cars, the baby carriage and tricycle retain their previous speeds.
+- **Family cars:** a **yellow 1973 Plymouth Duster with black side racing stripes** replaces the Mustang in **1981**, following `IMG_0266`, `IMG_0268` and `IMG_0269`. The tan Mustang returns in **1987**. The Volvo and Jeep remain in both childhood years. Changing to a year without the car being driven first places its driver safely outside.
+- **Child's room and breakfast nook:** the child closet starts open. The old painting above Pinocchio and the duck is removed, and the airplane picture now hangs above the duck, slightly toward Pinocchio. A small table by the south window holds a large bowl with two large goldfish in both childhood years. The breakfast nook's child table, chairs and cups move one foot east, clear of the doorway.
+- **Corrected Lincoln desk:** the new `IMG_0270` and `IMG_0271` photographs replace the earlier mistaken desk reference. The northwest living-room piece is now a tall walnut secretary with an upper drawer, recessed fall-front and tassel, projecting writing ledge, lower drawer with two wood knobs, and shaped legs.
+- **Garage platform:** the wooden deck now sits **three feet above the floor**, against the west side and entirely left of the workbench. Long ceiling hangers and a wall ledger support it. The horizontal ladder sits farther south along the same wall, clear of the platform. The saw, tricycle, workbench and moving garage doors remain clear.
+
+## Reference and movement corrections
+
+- **Reference colors and furniture:** the parents' bed now has pale blue bedding, salmon shams with a broad red-orange stripe, and a salmon-peach blanket from `IMG_0127(2).jpeg`. `IMG_0071(2).jpeg` guides the reddish tan dining walls and long white chair rail three feet above the floor. The Lincoln secretary now follows the corrected `IMG_0270` and `IMG_0271` photographs.
 - **Movement and doors:** tables and chairs throughout the game allow walking through, including desks, stools, benches, sofas and couches. Entrance doors stay stable when the game starts, and the child's closet doors no longer trap the visitor. The Baby, Child and Parent buttons show their names only and sit together below the year buttons.
 - **Sizes:** the utility-room Big City 4 poster is 40% larger, the father's football cutout is 50% taller, and the garage rug is half its previous width and depth. Onyx is 40% smaller and sleeps on his side in the passage beside the west neighbor's house.
 - **Placement:** paper towels moved two feet left. The light blue cushion sits between the green chair's arms. The Astros cap's H and star face into the room. Alphie takes the green car box's upper position; that box moves down beside the rabbit. The hanging fern occupies the southeast patio corner beside the small window.
@@ -63,9 +72,9 @@ Mother’s computer now plays **Space Invaders**, with a blue background and whi
 
 ## Room, year and bicycle corrections
 
-The **Lincoln desk** now stands in the northwest living-room corner, opposite the **little decanter table** in the northeast dining-room corner. The supplied `IMG_0071(2).jpeg` now guides its dark mahogany top, layered edge, scalloped apron and curved legs. Hidden joinery and exact dimensions remain interpretations. In the later **1987** setting, the original ribbed teal sofa moves to the living-room north wall, facing south. Its original geometry is reused, while the family room keeps its later pale-blue sofa. The family-room center table is completely empty in both years.
+The **Lincoln desk** now stands in the northwest living-room corner, opposite the **little decanter table** in the northeast dining-room corner. The corrected `IMG_0270.jpeg` and `IMG_0271.jpeg` guide its tall walnut case, recessed fall-front, tassel, writing ledge, two lower drawer knobs and shaped legs. Hidden joinery and exact dimensions remain interpretations. In the later **1987** setting, the original ribbed teal sofa moves to the living-room north wall, facing south. Its original geometry is reused, while the family room keeps its later pale-blue sofa. The family-room center table is completely empty in both years.
 
-The Yamaha record player sits within the middle of the oak cupboard, replacing a few books. A matching second McIntosh speaker stands to the right of the TV in 1987. The child and office closets have working folding doors, and the upper hall closet has an inward-opening door. Use **Space** or **Interact** near a handle; child-closet detail links open the doors for inspection.
+The Yamaha record player sits within the middle of the oak cupboard, replacing a few books. A matching second McIntosh speaker stands to the right of the TV in 1987. The child and office closets have working folding doors, and the relocated upper hall closet has an inward-opening door. The child's closet starts open on a fresh visit. Use **Space** or **Interact** near a handle; child-closet detail links open the doors for inspection.
 
 The driveway Time Machine and yellow zip line appear only in **1987**. The red bicycle now has the photographed fabric carrying pouch, padded crossbar, black saddle and silver spokes. The garage tricycle has a lower dark-blue frame, broad black saddle and thick rear tires. [Correction record, source identities and estimated details](docs/ROOM_AND_ERA_CORRECTIONS.md).
 
@@ -81,7 +90,7 @@ A cascading fern hangs in the southeast patio corner between the south and east 
 
 [Enter the garage](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=garage&year=1987). The east-wall sequence follows Jared's recollection: hanging garden tools at the southeast end, two folded wooden chairs with blue fabric, then the northeast workbench. The bench has a thick timber top, hanging tools, small-parts drawers, an open middle shelf and a row of paint cans below. The existing saw and bicycles complete the work area. The tricycle follows IMG_0241: a low, stretched dark-blue frame, broad black saddle, high curved chrome bars, large front wheel and two smaller thick rear wheels.
 
-A broad wooden storage platform hangs from the ceiling behind the garage-door tracks. A cream, navy and dark red rug with a spread-wing eagle and stars lies in front of the workbench. A horizontal aluminum ladder hangs on the west wall with its center about five feet above the floor. Its wall is provisional because the ladder was described but not pictured. These additions appear in both years, while the smaller green bicycle retains its 1987-only setting. The cars remain parked outside.
+A sturdy wooden storage platform sits against the west side, entirely left of the workbench, with its deck three feet above the garage floor. Long timber ceiling hangers and a wall ledger support it without floor posts. A cream, navy and dark red rug with a spread-wing eagle and stars lies in front of the workbench. A horizontal aluminum ladder hangs farther south on the west wall, clear of the platform, with its center about five feet above the floor. Its wall is provisional because the ladder was described but not pictured. These additions appear in both years, while the smaller green bicycle retains its 1987-only setting. The cars remain parked outside.
 
 [Workbench](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=garage-bench&year=1987) · [Eagle rug](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=garage-rug&year=1987) · [Ceiling storage](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=garage-storage&year=1987) · [Horizontal ladder](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=garage-ladder&year=1987) · [Garage references and layout decisions](docs/GARAGE.md)
 
@@ -95,7 +104,7 @@ The recently shifted kitchen-to-utility doorway and the separate north yard exit
 
 [View the longer peninsula](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=kitchen-peninsula&year=1987) or [enter the breakfast nook](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=breakfast-nook&year=1987). Jared's correction adds another cabinet length to the west-attached peninsula, bringing its projection into the room to about **2.53 times** the previous length. A separate matching upper cabinet covers the added section, with an open gap above the worktop.
 
-The northwest china buffet follows the new video views: pale wood, lower storage, two display levels of white china with blue floral decoration, a trailing green plant and a smaller pot. A light wooden child's table and two ladder-back chairs occupy the northeast part of the nook. The breakfast table has a plain rectangular top, broad-backed chairs, two woven plant baskets, a handled caddy, papers and small shakers.
+The northwest china buffet follows the new video views: pale wood, lower storage, two display levels of white china with blue floral decoration, a trailing green plant and a smaller pot. A light wooden child's table and two ladder-back chairs occupy the northeast part of the nook. The table, chairs and cups have moved one foot east while leaving the utility doorway clear. The breakfast table has a plain rectangular top, broad-backed chairs, two woven plant baskets, a handled caddy, papers and small shakers.
 
 The table has exactly the same **position, orientation and dimensions** in both supported years. The 1981 setting retains the blue placemats, condiment tray and brass bud vase, while the later view uses the photographed tabletop objects and the child's books and art supplies. These particular video stills are described as 1986 references; the application's established year choices remain 1981 and 1987.
 
@@ -155,11 +164,11 @@ The placement and subject of the figurine come from Jared’s recollection. Each
 
 ![Looking east across the bedroom toward the bulletin board](dist/previews/child-room.webp)
 
-The walls are white in both years. The curtains, bookcases and barn keep their own reds. The video supplies the pinned schoolwork, the painting over the walnut desk and Dad’s SMU football cutout. The side window position, furniture dimensions and details obscured in the footage are estimates.
+The walls are white in both years. The curtains, bookcases and barn keep their own reds. The video supplies the pinned schoolwork and Dad’s SMU football cutout. The old painting above the duck and Pinocchio is removed; the airplane picture hangs above the duck, slightly toward Pinocchio. A small table at the south window holds a large bowl with two large goldfish in both childhood years, and the closet starts open. The side window position, furniture dimensions and details obscured in the footage are estimates.
 
 | [Above the bed](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=bulletin&year=1987) | [North wall](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=child-desk&year=1987) |
 | --- | --- |
-| ![Paper bunny, snowman, clock and calendar](dist/previews/bulletin.webp) | ![Walnut desk, framed painting and airplane needlepoint](dist/previews/child-desk.webp) |
+| ![Paper bunny, snowman, clock and calendar](dist/previews/bulletin.webp) | ![Earlier north-wall preview before the painting removal and airplane move](dist/previews/child-desk.webp) |
 | [Pinocchio and the Kachina](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=dolls&year=1987) | [The red shelves](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=red-shelves&year=1987) |
 | ![Two dolls beside the lamp](dist/previews/dolls.webp) | ![Open west shelves with the family portraits](dist/previews/red-shelves.webp) |
 | [Wooden Brontosaurus](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=dinosaur&year=1987) | [Grandpa’s barn](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=barn&year=1987) |
@@ -568,9 +577,9 @@ The historical planting follows Jared's corrections: the young front oak is 1.37
 
 ### Family vehicles and corrected rear openings
 
-Three period vehicles start parked at the house: a tan 1977 Mustang II at the front curb, a tan 1982 Volvo 240 in the west driveway beside the house, and an olive-green WWII-style army Jeep at the front curb. The Jeep includes a decorative pedestal-mounted gun. These are original procedural 3D models in the same metre scale as the property, with individual body shapes, wheels, glazing, trim, and cabin details. All three are drivable. Approach a car in Walk mode and press Space or tap the contextual action button to get in. Space gets out again at a clear position beside the parked car.
+Three period vehicles appear in each childhood year. A yellow 1973 Plymouth Duster with black side racing stripes occupies the front curb in 1981; the tan 1977 Mustang II takes its place in 1987. A tan 1982 Volvo 240 remains in the west driveway beside the house, and an olive-green WWII-style army Jeep remains at the front curb in both childhood years. The Jeep includes a decorative pedestal-mounted gun. These are original procedural 3D models in the same metre scale as the property, with individual body shapes, wheels, glazing, trim, and cabin details. All three are drivable. Approach a car in Walk mode and press Space or tap the contextual action button to get in. Space gets out again at a clear position beside the parked car.
 
-The Mustang coupe and Volvo sedan body styles are working interpretations pending Jared's confirmation. The curb placements leave the front walk and driveway entrance clear, and the Volvo leaves a walking route along the house side of the driveway.
+The Duster's fastback shape and black side stripes follow the three supplied photographs. The Mustang coupe and Volvo sedan body styles remain working interpretations. The curb placements leave the front walk and driveway entrance clear, and the Volvo leaves a walking route along the house side of the driveway.
 
 The latest vehicle pass refines the silhouettes and period details. The Mustang has a crowned hardtop, filled rear sail panels, sculpted hood, recessed round headlights, tapered grille and running-pony emblems. The Volvo has U.S.-style paired rectangular headlights, the diagonal grille badge, black mirrors, four-door glazing and period wheel covers. The Jeep has real grille openings, more convincing canvas seats and instruments, windshield hardware, pioneer tools, and a detailed spare and jerry can. These details are authored geometry and small original textures, with no external model downloads required at runtime.
 
@@ -676,12 +685,13 @@ The dedicated slideshow verification runs with `node scripts/verify_tv_slideshow
 - **Furnishings / Room names:** compare the furnished and empty layout or show room labels from the room panel. Names are initially hidden so they do not cover the furnishings.
 - **Front / Backyard:** inspect the exterior from ground-level viewpoints.
 - **Walk:** use W/Up and S/Down to move forward/backward. A/Left and D/Right turn. Drag to look. Touch users have a pad that moves forward/backward and turns.
-- **Double speed:** quickly tap forward, release, then press and hold forward again. The second held press enables 2× walking speed or boosted driving speed until released. The 1981 crawling baby stays slow and does not boost. Touch uses the same quick forward tap, release, then hold on the movement pad. Shift remains an optional keyboard shortcut. The separate speed button and walking arrow tutorial have been removed.
-- **Space / Interact:** perform the displayed action. The Parent can enter and safely exit cars; the Child can ride cycles, drive the Time Machine in 1987, climb the fort’s fixed rear planks, choose the slide, or swing. Both can use ordinary household interactions such as the television, computer and closet doors. See [Parent and Child controls](docs/parent-child-play.md).
+- **Double speed:** quickly tap forward, release, then press and hold forward again. The second held press enables 2× walking speed or boosted driving speed until released. Baby stays slow and does not boost in any year. Touch uses the same quick forward tap, release, then hold on the movement pad. Shift remains an optional keyboard shortcut. The separate speed button and walking arrow tutorial have been removed.
+- **Bicycle speed:** quickly press Up/W twice and hold the second press for 2× speed, or three times and hold the third for 3×. Touch forward presses work the same way. Shift supplies 2×. Release forward to end the boost.
+- **Space / Interact:** perform the displayed action. The Parent can enter and safely exit cars; the Child can ride cycles, drive the Time Machine in 1987, climb the fort’s fixed rear planks, choose the slide, or swing. All three perspectives can use ordinary household interactions such as the television, computer and closet doors. See [Baby, Child and Parent controls](docs/parent-child-play.md).
 - **Driving, Parent only:** Up/W accelerates, Down/S brakes then reverses, and Left/Right or A/D steers. A chase camera follows. Cars coast when released and stop against the house, fences, other cars, pool and equipment. A normal 6 m/s speed cap and 12 m/s boost suit the small site; these are arcade controls, not a simulation of each vehicle's real performance.
 - **Compass:** the Galleria-style green readout shows facing direction and degrees clockwise from north. It follows the viewing camera while walking, driving and orbiting; room plans remain north-up.
 - **Changing views:** pauses the current car, cycle or play activity. Returning to Walk resumes it. Choosing **Enter this room** leaves the activity and moves the visitor to clear floor inside the selected room. Losing focus or hiding the browser tab clears held controls and pauses active motion.
-- **Walk inside:** starts in the entrance hall. The front doors open as you approach. The rear entrances and room passages stay open. Use Space or Interact near a closet handle to operate its doors. The child and office leaves fold outward; the upper hall leaf opens inward. Selecting the child closet or its detail views opens its doors.
+- **Walk inside:** starts in the entrance hall. The front doors open as you approach. The rear entrances and room passages stay open. Use Space or Interact near a closet handle to operate its doors. The child closet starts open. Its leaves and the office leaves fold outward; the relocated upper hall leaf opens inward. Selecting the child closet or its detail views opens its doors.
 - **Dimensions:** show approximate metric dimensions and selected imperial equivalents.
 - **High detail / Lighter detail:** adjust graphics load.
 
@@ -782,11 +792,12 @@ node scripts/verify_neighborhood.mjs
 | `dist/js/photo-props.js` | Photo-based red child's bicycle, white spring horse and navy/cream baby carriage |
 | `dist/js/vehicles.js` | Starting placements and mutable vehicle collision bounds |
 | `dist/js/driving.js` | Vehicle movement, collision, safe entry/exit, and chase-camera placement |
-| `dist/js/game-input.js` | Shared keyboard/touch intent and forward tap-then-hold boost |
+| `dist/js/game-input.js` | Shared keyboard/touch movement, double-press boost and bicycle triple-press boost |
 | `dist/js/compass.js` | Galleria-style cardinal direction and clockwise degree readout |
 | `dist/js/period-cars.js` | Stable entry points for the two period car models |
 | `dist/js/vehicle-kit.js` | Shared car materials, wheels, lettering, and geometry batching |
-| `dist/js/mustang-ii.js` | Detailed Mustang II bodywork, cabin, lights, trim, and emblems |
+| `dist/js/mustang-ii.js` | Detailed 1987 Mustang II bodywork, cabin, lights, trim, and emblems |
+| `dist/js/plymouth-duster.js` | Yellow 1973 Duster for 1981, with black side stripes, fastback roof and pale interior |
 | `dist/js/volvo-240.js` | Detailed Volvo 240 bodywork, glazing, lights, trim, and badges |
 | `dist/js/army-jeep.js` | Original WWII-style Jeep and decorative gun geometry |
 | `dist/js/grounds.js` | Pavement, yards, fences, low shrubs, and sapling |

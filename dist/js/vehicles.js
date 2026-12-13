@@ -3,11 +3,13 @@
  */
 import {buildMustang,buildVolvo} from './period-cars.js';
 import {buildJeep} from './army-jeep.js';
+import {buildPlymouthDuster} from './plymouth-duster.js';
 
 export const vehiclePlacements=[
-  {id:'mustang',name:'1977 Mustang II',color:'tan',builder:'mustang',bodyStyle:'coupe',x:-4.50,z:13.77,y:0,yaw:Math.PI/2,location:'curb in front of the house'},
-  {id:'volvo',name:'1982 Volvo 240',color:'tan',builder:'volvo',bodyStyle:'sedan',x:-10.065,z:-6.25,y:.171,yaw:Math.PI,location:'driveway beside the house'},
-  {id:'jeep',name:'WWII army Jeep',color:'olive green',builder:'jeep',x:4.30,z:13.72,y:0,yaw:Math.PI/2,location:'curb in front of the house'},
+  {id:'mustang',name:'1977 Mustang II',shortName:'Mustang',color:'tan',builder:'mustang',bodyStyle:'coupe',eras:[1987],x:-4.50,z:13.77,y:0,yaw:Math.PI/2,location:'curb in front of the house'},
+  {id:'duster',name:'1973 Plymouth Duster',shortName:'Duster',color:'yellow with black racing stripe',builder:'duster',bodyStyle:'fastback coupe',eras:[1981],x:-4.50,z:13.77,y:0,yaw:Math.PI/2,location:'curb in front of the house'},
+  {id:'volvo',name:'1982 Volvo 240',shortName:'Volvo',color:'tan',builder:'volvo',bodyStyle:'sedan',eras:[1981,1987],x:-10.065,z:-6.25,y:.171,yaw:Math.PI,location:'driveway beside the house'},
+  {id:'jeep',name:'WWII army Jeep',shortName:'Jeep',color:'olive green',builder:'jeep',eras:[1981,1987],x:4.30,z:13.72,y:0,yaw:Math.PI/2,location:'curb in front of the house'},
 ];
 
 export function buildVehicles(THREE,site){
@@ -15,7 +17,7 @@ export function buildVehicles(THREE,site){
   // These are the family's own cars even when parked/driven beyond the lot.
   // Inherited exemption preserves the authored paint, chrome and decals.
   group.userData.keepColor=true;
-  const builders={mustang:buildMustang,volvo:buildVolvo,jeep:buildJeep};
+  const builders={mustang:buildMustang,volvo:buildVolvo,jeep:buildJeep,duster:buildPlymouthDuster};
   const colliders=[],instances=[];
   for(const placement of vehiclePlacements){
     const model=builders[placement.builder](THREE,{bodyStyle:placement.bodyStyle});
@@ -35,7 +37,7 @@ export function buildVehicles(THREE,site){
       minX:bounds.min.x,maxX:bounds.max.x,minZ:bounds.min.z,maxZ:bounds.max.z,
       minY:bounds.min.y,maxY:bounds.max.y,enabled:true};
     colliders.push(collider);
-    instances.push({id:placement.id,name:placement.name,group:car,placement,dimensions:model.dimensions,localBounds,
+    instances.push({id:placement.id,name:placement.name,shortName:placement.shortName,group:car,placement,dimensions:model.dimensions,localBounds,
       referenceNotes:model.referenceNotes||[],bounds:bounds.clone(),collider,
       turretGroup:model.turretGroup,setPerspective:model.setPerspective});
   }
@@ -61,10 +63,14 @@ export function buildVehicles(THREE,site){
   function setEra(next){
     if(![1981,1987,2026].includes(next))throw new RangeError('Choose 1981, 1987 or 2026.');
     year=next;group.visible=next!==2026;group.userData.currentYear=next;
-    for(const instance of instances)instance.collider.enabled=group.visible;
+    for(const instance of instances){
+      const present=group.visible&&instance.placement.eras.includes(next);
+      instance.group.visible=present;instance.collider.enabled=present;
+    }
     return year;
   }
   setPerspective(perspective);
-  group.userData.note='Drivable recollection-based family vehicles retain their original colors on and off the property in the childhood years. The Jeep turret appears in Baby and Child views; its complete body and collision envelope are unchanged between perspectives. Family vehicles are absent in 2026. Mustang and Volvo body styles are first-pass interpretations pending confirmation.';
+  setEra(year);
+  group.userData.note='The yellow 1973 Plymouth Duster replaces the tan Mustang in 1981; the Mustang appears in 1987. Each car keeps its own parked or driven pose. All family vehicles retain their original colors on and off the property. The Jeep turret appears in Baby and Child views; its complete body and collision envelope are unchanged between perspectives. Family vehicles are absent in 2026.';
   return {group,colliders,instances,updatePose,setEra,getEra:()=>year,setPerspective,getPerspective:()=>perspective};
 }

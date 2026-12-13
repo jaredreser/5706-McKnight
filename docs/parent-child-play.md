@@ -24,7 +24,7 @@ Memory visibility follows the selected role immediately, including at initial lo
 
 ## Controls and activities
 
-**W / Up** and **S / Down** move forward and backward. **A / Left** and **D / Right** turn. Drag the scene to look around. On a phone, use the movement pad and drag the scene to look. Tap forward, release, then hold forward again for a boost; Shift is an optional keyboard shortcut. The crawling baby does not receive a speed boost.
+**W / Up** and **S / Down** move forward and backward. **A / Left** and **D / Right** turn. Drag the scene to look around. On a phone, use the movement pad and drag the scene to look. Quickly tap forward, release, then hold forward again for the usual 2× walking boost; Shift is an optional keyboard shortcut. The crawling baby does not receive a speed boost.
 
 **Space** or the touch **Interact** button performs the displayed action. One press starts one action, so holding Space does not repeatedly mount or dismount.
 
@@ -43,11 +43,31 @@ Memory visibility follows the selected role immediately, including at initial lo
 
 Approach an available bicycle or tricycle, press **Space**, and use the same movement controls to pedal and steer. Press **Space** again to get off at a clear position beside it. Baby uses a slower tricycle speed without a boost. The bike and tricycle keep their modeled wheels, frame, and photographic details as they move; the bicycle has a carrying pouch by its handlebars.
 
+### Bicycle speed
+
+The bicycle has three forward speeds. Use **Up** or **W**, or the touch movement pad's forward control:
+
+| Presses | Action | Speed |
+| --- | --- | --- |
+| One | Hold forward normally | 2.8 m/s |
+| Two, quickly | Tap, release, then hold the second press | 5.6 m/s, 2× |
+| Three, quickly | Tap twice, releasing between taps, then hold the third press | 8.4 m/s, 3× |
+
+Holding **Shift** while moving forward also gives 2× bicycle speed. Releasing forward ends the boost. These new speed levels apply to the bicycle; walking, family cars, the baby carriage and tricycle retain their existing speeds. Baby still rides the tricycle slowly without a boost.
+
 In **1987**, a wooden ramp stands **in the street beside Clinky's curb, two houses west of 5706**. In Child view, ride the bicycle onto its low eastern end and pedal west toward the raised lip. The wheels follow the slope, then the bicycle launches, falls under gravity and lands back on the street. Forward boost gives a longer jump. The tricycle cannot use this bicycle jump. The ramp is absent in 1981 and 2026.
+
+### Other activities
 
 In Child view, approach the fixed climbing planks **behind the fort** and press **Space** to climb. At the top, the Child remains on the platform until choosing an action. Move toward the blue slide entrance and press **Space** to slide down, or move toward the rear opening and press **Space** to climb back down. Approach an available swing and press **Space** to start swinging; another press gets off. The black belt swing remains in 1981, and the yellow-rope trapeze replaces it in the same bay in 1987. Baby can use the toddler swing in 1981.
 
 In **1987 Child** view, approach the driveway Time Machine and press **Space** or tap **Drive Time Machine** to get in. Drive and steer with the same movement controls. Press **Space** or **Get out of Time Machine** to leave. While riding, the separate **Travel to 2026** button starts the trip when selected. Arrival unlocks the future year for all three roles. See [The Time Machine and 2026](FUTURE_2026.md).
+
+### Family cars and closet doors
+
+Parent can drive the **yellow 1973 Plymouth Duster in 1981** and the **tan 1977 Mustang II in 1987**. The **Volvo and Jeep** remain available in both childhood years. Approach an available car and use **Space / Interact** to enter or leave it.
+
+The child's closet starts **open** on a fresh visit. Use **Space / Interact** at its handle to close or reopen it. The office and relocated hall closets keep their normal door controls. Tables and chairs remain passable throughout the home, including the new goldfish table beside the child's south window.
 
 ## Space Invaders on Mother’s computer
 
@@ -61,7 +81,7 @@ Use **Left / Right** or **A / D** to move, and hold **Space** to fire. On a phon
 
 Switching role first leaves any car, cycle, or play activity at a clear ground position with room for the newly selected perspective. If a safe role transition cannot be completed, the current role remains selected and a message explains what to move away from. Activity permissions are checked again when starting an action, so an old interaction prompt cannot give another role access to it.
 
-Changing year first leaves a cycle or play activity, and declines the change if no safe exit is available. A driven car pauses and keeps its occupant between the childhood years; entering 2026 first leaves the car because it is absent in the future. Newly appearing objects are checked for overlap. The selected role, camera height and movement speed remain unchanged across years.
+Changing year first leaves a cycle or play activity, and declines the change if no safe exit is available. A driven car can keep its occupant only when that same car exists in the next year. Switching from the Duster's 1981 to 1987, or from the Mustang's 1987 to 1981, first leaves the car at a clear position. Entering 2026 also leaves the car because all childhood vehicles are absent there. The Volvo and Jeep can remain occupied when switching between the two childhood years. Newly appearing objects are checked for overlap. The selected role, camera height and movement speed remain unchanged across years.
 
 Changing to an overview or hiding the page pauses active movement. Returning to Walk resumes the current activity without retaining held keys or a delayed burst of motion. Room-entry actions leave the activity before placing the visitor inside.
 

@@ -23,6 +23,7 @@ function sidePoint(vehicle){
   return {x:c.minX-.32,z:(c.minZ+c.maxZ)/2};
 }
 function fixture(id='mustang',extra=[],bounds=flatSite.bounds){
+  vehicles.setEra(id==='duster'?1981:1987);
   for(const [i,car]of vehicles.instances.entries())vehicles.updatePose(car,{x:200+i*12,z:200,y:0,yaw:0});
   const vehicle=vehicles.instances.find(v=>v.id===id);
   vehicles.updatePose(vehicle,{x:0,z:0,y:0,yaw:0});
@@ -39,6 +40,7 @@ function outsideWalkingBox(point,c,r=.22){
   return point.x+r<=c.minX||point.x-r>=c.maxX||point.z+r<=c.minZ||point.z-r>=c.maxZ;
 }
 function restoreParked(){
+  vehicles.setEra(1987);
   for(const car of vehicles.instances){
     const p=car.placement;
     vehicles.updatePose(car,{x:p.x,z:p.z,y:p.id==='volvo'?site.yardHeight+.021:site.roadY,yaw:p.yaw});
@@ -66,8 +68,8 @@ check('Only a parent can discover, enter or move a family car',()=>{
   assert(controller.exit(),'A safe exit stays available even after permission is revoked');
 });
 
-check('Mustang, Volvo and Jeep all accelerate in the direction of their noses',()=>{
-  for(const id of ['mustang','volvo','jeep']){
+check('Duster, Mustang, Volvo and Jeep accelerate in their own visible eras',()=>{
+  for(const id of ['duster','mustang','volvo','jeep']){
     const {controller,vehicle}=fixture(id);
     run(controller,2,{forward:1,steer:0});
     assert.ok(vehicle.group.position.z<-6,`${id} moves forward`);
@@ -176,7 +178,7 @@ check('low curbs are traversable while walls and the full-car world boundary sto
 });
 
 check('exiting rotated cars clears the walking avatar collider and retains the new pose',()=>{
-  for(const id of ['mustang','volvo','jeep']){
+  for(const id of ['duster','mustang','volvo','jeep']){
     const {controller,vehicle}=fixture(id);
     vehicles.updatePose(vehicle,{x:3,z:2,yaw:Math.PI/4});
     const position=vehicle.group.position.clone(),yaw=vehicle.group.rotation.y;
@@ -231,7 +233,12 @@ for(const [name,color]of Object.entries({roof:0x777b7a,brick:0xb38c70,trim:0xe8e
 const house=buildHouse(THREE,site,mats),grounds=buildGrounds(THREE,site,mats),interior=buildInterior(THREE,site,floorPlan),furnishings=buildFurnishings(THREE,site,floorPlan),backyard=buildBackyardMemories(THREE,site),photoProps=buildPhotoProps(THREE,site);
 house.setDoorsOpen(true);
 const worldColliders=[...house.colliders,...grounds.colliders,...interior.colliders,...vehicles.colliders,...furnishings.colliders,...backyard.colliders,...photoProps.colliders];
-function propertyController(){restoreParked();return createDrivingController({THREE,site,vehicles,colliders:worldColliders,surfaceHeight});}
+function propertyController(year=1987){
+  restoreParked();
+  for(const part of [vehicles,house,grounds,furnishings,backyard,photoProps])part.setEra?.(year);
+  house.setDoorsOpen(true);
+  return createDrivingController({THREE,site,vehicles,colliders:worldColliders,surfaceHeight});
+}
 
 check('a player in the kitchen cannot enter the Volvo through the exterior wall',()=>{
   const controller=propertyController(),volvo=vehicles.instances.find(v=>v.id==='volvo');
@@ -240,8 +247,10 @@ check('a player in the kitchen cannot enter the Volvo through the exterior wall'
   assert.equal(controller.nearestVehicle(player),null);assert.equal(controller.enter(volvo,player),false);
 });
 
-check('the parked Volvo clears the real driveway and reaches McKnight Street',()=>{
-  const controller=propertyController(),volvo=vehicles.instances.find(v=>v.id==='volvo');
+check('the1981 Volvo clears the real driveway and reaches McKnight Street',()=>{
+  // The movable Time Machine occupies this straight-line route in1987. Use
+  // the earlier year for a genuinely clear approach, retaining real colliders.
+  const controller=propertyController(1981),volvo=vehicles.instances.find(v=>v.id==='volvo');
   const player={x:volvo.collider.maxX+.34,z:volvo.group.position.z};
   assert.strictEqual(controller.nearestVehicle(player),volvo);assert.equal(controller.enter(volvo,player),true);
   run(controller,4.6,{forward:1});controller.stop();
@@ -250,6 +259,15 @@ check('the parked Volvo clears the real driveway and reaches McKnight Street',()
   assert.ok(volvo.bounds.max.z<site.street.z1,'front bumper remains on the street');
   near(volvo.group.position.y,site.roadY,.01);
   const exit=controller.exit();assert.ok(exit);assert.ok(outsideWalkingBox(exit,volvo.collider));
+});
+
+check('the1987 Volvo stops at the parked Time Machine instead of driving through its frame',()=>{
+  const controller=propertyController(1987),volvo=vehicles.instances.find(v=>v.id==='volvo');
+  assert(controller.enter(volvo,{x:volvo.collider.maxX+.34,z:volvo.group.position.z}));
+  run(controller,4.6,{forward:1});
+  assert.equal(controller.active.speed,0);assert.equal(controller.active.lastObstacle,'Time Machine wheeled frame');
+  const frame=backyard.colliders.find(c=>c.name==='Time Machine wheeled frame');assert(frame?.enabled);
+  assert(volvo.bounds.max.z<=frame.minZ-.001,'Volvo stays behind the real movable frame');controller.release();
 });
 
 check('the real backyard pool remains solid even though low street curbs are drivable',()=>{

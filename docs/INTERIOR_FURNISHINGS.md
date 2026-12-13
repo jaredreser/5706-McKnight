@@ -1,8 +1,8 @@
 # 5706 McKnight: remembered interior furnishings, 1987
 
-This pass fills the approved room layout using Jared’s drawing, `IMG_9940.jpeg`, and refines the child’s bedroom, closet clothes, hall bath, television room and kitchen counters using the supplied family photographs. The exterior footprint and large family-room window are retained. The living/dining divider now aligns with the kitchen/family divider, following Jared’s clarification. IMG_0032 and Jared’s clarification establish separate kitchen and utility rear exits: the kitchen opens east into the courtyard and the utility opens north from the projecting west wing. The former inferred utility opening on the driveway side is closed; exact door coordinates and widths remain reconstruction estimates. Family vehicles retain their approved starting locations and driving controls.
+This pass fills the approved room layout using Jared’s drawing, `IMG_9940.jpeg`, and refines the child’s bedroom, closet clothes, hall bath, television room and kitchen counters using the supplied family photographs. The exterior footprint and large family-room window are retained. The living/dining divider now aligns with the kitchen/family divider, following Jared’s clarification. IMG_0032 and Jared’s clarification establish separate kitchen and utility rear exits: the kitchen opens east into the courtyard and the utility opens north from the projecting west wing. The former inferred utility opening on the driveway side is closed; exact door coordinates and widths remain reconstruction estimates. Family vehicles retain their starting locations and driving controls, with the yellow Duster in 1981 and tan Mustang in 1987. The master bedroom gains a southwest entrance bay, and the bath expands south and west into the former upper closet and empty hall junction. The relocated closet occupies the western hall pocket.
 
-The default 1987 view contains **219 active furnishing assemblies**, including **82 solid furniture or fixture obstacles** and 137 nonblocking floor finishes and tabletop details. Each major assembly can contain many small parts: for example, a vanity includes its basin, faucet and mirror, and the preparation counter includes a toaster and blender. The separate 1981 view substitutes an inferred crib and hides later bed-supported keepsakes, child-sized outfits and comics; see `docs/ERAS.md`.
+The default 1987 view contains **226 active furnishing assemblies**, including **46 solid furniture or fixture obstacles** and 180 nonblocking floor finishes and tabletop details. Each major assembly can contain many small parts: for example, a vanity includes its basin, faucet and mirror, and the preparation counter includes a toaster and blender. The separate 1981 view substitutes an inferred crib and hides later bed-supported keepsakes, child-sized outfits and comics; see `docs/ERAS.md`.
 
 ## What the drawing establishes
 
@@ -20,14 +20,14 @@ The drawing does not provide furniture measurements, reliable cabinet dimensions
 | Utility | Maytag washer and dryer along the west wall beneath the open laundry cabinet. A brown sewing machine sits in the northeast corner, with a football on the shelf above. The cylindrical water heater stands in the southeast corner. The Big City Four poster remains on the south partition. | 7 |
 | Family room | Light blue sofa with pink pillows, remotes and magazine rack. Two McIntosh speakers flank the window chair and TV, including the matching speaker to the right of the television. The center table is empty. The Yamaha record player sits in the middle of the oak cupboard, with books at either side. The green chair and telephone are by the kitchen. | 32 |
 | Entrance hall | The desk and stool face the living room. Two partridge paintings flank the arched mirror. The kneeling centaur holds flowers beside a crystal bowl of incense. | 9 |
-| Child’s room | Yellow bed with a bulletin board above it. Pinocchio and the Kachina stand beside the soldier lamp on the north desk. Across the room, Grandpa’s barn sits on top of the red shelves. | 48 |
-| Child closet | Use Space or Interact to open the closet doors, then Next outfit to move the rail. It holds the hand-painted T-shirt, mirrored RESER shirt, striped bicycle polo, patterned sweater and taekwondo uniform. Look below the outfits for the comics, board games, toy soldiers and Dad’s SMU football cutout. The toy collection is on the upper shelf. | 13 |
-| Office | Find the blossom bowl on the third shelf down and the dragon burner on the low case. Press Space or tap Interact to turn the burner or power the computer at the corner desk. | 24 |
-| Master bath | South wall mirror, light blue tiled counter, floral picture and plant. Use Interact by the sink to pull out the wicker stool. | 6 |
+| Child’s room | A little Mickey Mouse sits on the yellow bed beneath the bulletin board. The navy Astros cap is on the north desk, along with Pinocchio, the Kachina and the soldier lamp. The airplane needlepoint hangs above the duck, and two goldfish share a large bowl on a small table beside the south window. Across the room, Grandpa’s barn sits on top of the red shelves. | 54 |
+| Child closet | The closet starts open. Use Next outfit to move the rail, or Space or Interact beside a door pull to close or reopen the doors. The rail holds the hand-painted T-shirt, mirrored RESER shirt, striped bicycle polo, patterned sweater and taekwondo uniform. Look below the outfits for the comics, board games, toy soldiers and Dad’s SMU football cutout. The toy collection is on the upper shelf. | 13 |
+| Office | Find the blossom bowl on the third shelf down and the dragon burner on the low case. Press Space or tap Interact to turn the burner. At the corner computer, choose Play Space Invaders for the blue screen with white characters. | 24 |
+| Master bath | South wall mirror, light blue tiled counter, floral picture and plant. Use Interact by the sink to pull out the wicker stool. | 7 |
 | Master bedroom | An arched mirror, crystal bottles and Russian lacquer box sit above a bow-front dresser. The bed faces a tall chest. A needlepoint chair sits by the west closet. Use Space or Interact to open it. | 12 |
 | Hall bath | White tiled tub and shower with the photographed ceramic soap holder, orange bath cup and turquoise pouring cup, toilet, and sink vanity. | 6 |
 
-The furnished model includes the master and child beds, family-room couch and three armchairs, matching McIntosh speakers, Yamaha turntable, small remote table, magazine rack, television on an open stand, empty rectangular center table, hexagonal lamp table, compact telephone table, living corner chair, office computer and printer, keyboard, corded telephone and comics. In the later 1987 view, the original 1981 sofa stands on the living room's north wall facing south, and the second McIntosh speaker stands to the right of the television. Closet doors open with Space or the touch Interact button; the child closet's outfit rail retains its separate Next outfit control. The TV and computer use the same Space or Interact power controls. The TV starts on and loops through all 57 unique supplied pictures at five seconds each. Space pauses the sequence by switching the TV off and resumes it when switched back on. The computer starts off. Power turns the CRT blue-violet. Both displays are silent. Backyard objects are documented separately in `docs/BACKYARD_MEMORIES.md`.
+The furnished model includes the master and child beds, family-room couch and three armchairs, matching McIntosh speakers, Yamaha turntable, small remote table, magazine rack, television on an open stand, empty rectangular center table, hexagonal lamp table, compact telephone table, living corner chair, office computer and printer, keyboard, corded telephone and comics. In the later 1987 view, the original 1981 sofa stands on the living room's north wall facing south, and the second McIntosh speaker stands to the right of the television. Closet doors open with Space or the touch Interact button. The child closet starts open, and its outfit rail retains its separate Next outfit control. The TV and computer use the same Space or Interact power controls. The TV starts on and loops through all 57 unique supplied pictures at five seconds each. Space pauses the sequence by switching the TV off and resumes it when switched back on. The computer starts off. Power turns the CRT blue-violet. Both displays are silent. Backyard objects are documented separately in `docs/BACKYARD_MEMORIES.md`.
 
 ## Bedroom photographs
 
@@ -43,17 +43,17 @@ In 1981, a dark wooden changing dresser faces east from the bedroom’s west wal
 
 The bedroom walls are white in both years. Home video tends to exaggerate red, orange and dark shadows. Use neutral whites and normal daylight for future additions. The side window center is estimated 42 cm farther north to leave space for the board between the window and headboard. The room dimensions are unchanged.
 
-In 1987 the north desk replaces the earlier drawer chest. The bird rests on a box to the left of two shell groups, Pinocchio, a Kachina and the blue soldier lamp. The framed painting and airplane needlepoint hang above and to the right. The east bulletin board and north painting use their photographed surfaces. The closet holds three game boxes, painted soldiers and a traced standee using the visible SMU photograph from IMG_0164. The west shelves hold the family portraits, wood dinosaur, handmade barn, beaded moccasins, two purple birds, Alphie, the rabbit and an airplane. The three printed surfaces on Alphie come from IMG_0256. Two stuffed animals sit on the carpet against the desk by the closet opening, following IMG_0170. Dimensions and obscured details are estimates.
+In 1987 the north desk replaces the earlier drawer chest. The bird rests on a box to the left of two shell groups, Pinocchio, a Kachina and the blue soldier lamp. The painting above the duck and Pinocchio has been removed. The airplane needlepoint now hangs directly above the duck, slightly toward Pinocchio. The east bulletin board retains its photographed surface. A small table beside the southern window holds a large clear bowl with two large goldfish in both childhood years. The closet holds three game boxes, painted soldiers and a traced standee using the visible SMU photograph from IMG_0164. The west shelves hold the family portraits, wood dinosaur, handmade barn, beaded moccasins, two purple birds, Alphie, the rabbit and an airplane. The three printed surfaces on Alphie come from IMG_0256. Two stuffed animals sit on the carpet against the desk by the closet opening, following IMG_0170. Dimensions and obscured details are estimates.
 
 ## Front living room
 
 The first left from the entrance hall leads into the living room. Jared confirmed the order visible in IMG_0177 through IMG_0181. The three-foot chest stands against the short hall wall, with a wooden man in a hat holding a cane, two upright books and a shaded lamp. The green chair turns out of the corner. Two open tiers support the silver serving tray at the window. The mirrored dresser stands farther west. The dining table and its six chairs remain at the western end. The partial dividing wall now continues from the kitchen/family boundary, separating a 4.54 m wide living room from a 3.66 m wide dining room. Its 1.65 m length is provisional until the new wall photograph arrives.
 
-IMG_0183 supplies the dresser silhouette, drawer and door profiles, burl and stone. Only small material samples from the furniture are used. The original mirror reflects the walkthrough. The horse, carriage, couple and son from IMG_0184 stand on the marble beside a decanter, goblet and bowl. Jared confirmed that the bird in IMG_0185 sits on its own round cabinet from IMG_0186. Its position just west of the dresser is an estimate. Both years use the same arrangement. The surfaces use daylight colors, with white walls, to compensate for the red cast of the tape.
+IMG_0183 supplies the dresser silhouette, drawer and door profiles, burl and stone. Only small material samples from the furniture are used. The framed mirror retains its glass appearance without a live reflection render pass. The horse, carriage, couple and son from IMG_0184 stand on the marble beside a decanter, goblet and bowl. Jared confirmed that the bird in IMG_0185 sits on its own round cabinet from IMG_0186. Its position just west of the dresser is an estimate. Both years use the same arrangement. The surfaces use daylight colors, with white walls, to compensate for the red cast of the tape.
 
 ## Dining room
 
-Tan paint and a white chair rail cover the dining-facing wall surfaces, with the north doorway leading to the kitchen. The paint shade, 87 cm rail height, and short dividing-wall length are estimates from Jared’s description. The living face remains neutral. All window and doorway apertures stay clear. The Lincoln desk now occupies the northwest corner of the living room against the living face of the divider. The separate little rounded wood table and decanter stand directly opposite it in the northeast corner of the dining room, near the kitchen doorway. Both pieces appear in both years. The table follows the curved cabinet form in IMG_0186(2). The desk's walnut top, drawers and turned legs, the decanter's cut-glass shape, and exact dimensions remain interpretations because the supplied views do not resolve those details.
+Reddish tan paint and a long white chair rail cover the dining-facing wall surfaces, with the north doorway leading to the kitchen. The chair rail is centered three feet above the floor. The paint follows the supplied photograph; the short dividing-wall length remains estimated. The living face remains neutral. All window and doorway apertures stay clear. The Lincoln desk now occupies the northwest corner of the living room against the living face of the divider. The separate little rounded wood table and decanter stand directly opposite it in the northeast corner of the dining room, near the kitchen doorway. Both pieces appear in both years. The table follows the curved cabinet form in IMG_0186(2). The Lincoln desk follows Jared’s corrected IMG_0270 and IMG_0271 photographs: a tall reddish brown secretary with a projecting cornice, shallow upper drawer and keyhole, recessed fall-front panel and hanging tassel, writing ledge, lower drawer with two round knobs, and shaped legs. Exact dimensions and concealed construction remain estimates. The separate decanter’s cut-glass shape is interpreted from its reference.
 
 ## Entrance hall
 
@@ -89,7 +89,7 @@ The parents’ bathroom has a south-wall mirror above two rows of light blue squ
 
 The round wicker stool in IMG_0135 and IMG_0137 slides forward from the open space beneath the basin. Press Space or use Interact nearby to slide it back. The shower in the northwest and toilet beside it are estimates that leave the south counter and the bedroom doorway clear. Both years share the same layout.
 
-The hall bathroom retains its north tub and shower, toilet and vanity.
+The hall bathroom retains its north tub and shower, toilet and vanity. Its entrance moves to the south wall to join the compact private hall. The master bath now reaches south to the office’s north wall, with a western annex in the former hall junction. Its blue vanity, mirror and movable wicker stool shift 1.30 m south together. The north shower, toilet, towel and exterior window retain their positions. Tile floors cover both parts of the enlarged bath.
 
 The hall tub now has white square tiles with narrow gray grout and a centered rounded ceramic soap holder, following the bath photograph. The holder has a recessed dish, rounded upper lip, side returns and ridged tray. Tile size, holder dimensions and the other porcelain, chrome and wood finishes remain estimates. Basin recesses, toilet bowls, tub interiors, drains, taps and shower fittings are modeled as visible geometry so the spaces can be reviewed from both a cutaway and normal walking height.
 
@@ -103,7 +103,7 @@ The breakfast table in IMG_0102 has a polished reddish surface, blue placemats, 
 
 The buffet holds a cream Pepperidge Farm Goldfish bag, an older red-and-yellow Barnum’s Animals wagon carton with a carry cord, and a yellow Nilla Wafers box with diagonal cream title band. A 22 cm plate holds seven fish-shaped crackers, three animal crackers and four round wafers. Goldfish lettering follows `IMG_9955.jpeg`; Nilla graphics follow an advertisement attributed to 1983; the animal-cracker carton uses older archive artwork with its household brand explicitly inferred. Shared period reconstructions serve both years because exact 1981 and 1987 editions are unverified. These nonblocking tabletop details rest on the existing buffet tile surface. See `docs/KITCHEN_SNACKS.md` for sources and limits.
 
-The backyard photo supplies a small handled water cup, whose silver finish Jared confirmed, and a rounded red food dish on a light base. They sit on the kids table in the kitchen with a small spoon. The table and stool move 0.25 m west to clear the turn toward the rear entrances after the shared wall moves. Their dishes retain their support-relative offsets at the table's 0.52 m height above the floor and appear in both years. Their sizes, the food dish lid and precise positions remain interpretations. See `docs/BACKYARD_PHOTO_DETAILS.md` for the photo evidence and measured model bounds.
+The backyard photo supplies a small handled water cup, whose silver finish Jared confirmed, and a rounded red food dish on a light base. They sit on the kids table in the kitchen with a small spoon. The latest correction moves the child’s breakfast table and its seating one foot (0.3048 m) east from their previous positions, preserving clearance beside the utility doorway. Their dishes retain their support-relative offsets at the table's 0.52 m height above the floor and appear in both years. Their sizes, the food dish lid and precise positions remain interpretations. See `docs/BACKYARD_PHOTO_DETAILS.md` for the photo evidence and measured model bounds.
 
 Jared identifies the photograph’s white multi-light door as the **kitchen exit** and the separate screened door as the **utility exit**. Within the fixed room footprint, the kitchen door is placed in the east-facing courtyard return at X = -3.30, Z = -12.00, with width 0.82 m. The utility door is placed in the west wing’s north wall at X = -5.20, Z = -14.46, with width 0.90 m. Room identities and the distinct doors are confirmed; these positions, widths, landings and step depths are estimates. The family room retains its large courtyard-facing window.
 
@@ -132,7 +132,7 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 | Dining | Crystal decanter on the dining corner table | 0.13 × 0.13 × 0.29 | -4.40, -6.08 | 0° | 0.72 m |
 | Dining | Small rounded wood table for the decanter | 0.52 × 0.52 × 0.72 | -4.40, -6.08 | -90° | Floor |
 | Dining | Oval carved mahogany dining table | 1.08 × 2.08 × 0.78 | -5.88, -4.25 | 0° | Floor |
-| Dining | Tan dining room with white chair rail | 3.65 × 4.94 × 2.35 | -5.88, -4.28 | 0° | Floor |
+| Dining | Reddish tan dining room with white chair rail | 3.65 × 4.94 × 2.35 | -5.88, -4.28 | 0° | Floor |
 | Dining | Front dining window patterned curtains and cream sheers | 2.02 × 0.12 × 2.27 | -5.77, -1.86 | 0° | Floor |
 | Living | Front living window patterned curtains and cream sheers | 2.52 × 0.12 × 2.27 | -2.28, -1.86 | 0° | Floor |
 | Living | Olive green club chair | 0.88 × 0.92 × 1.02 | -0.63, -2.54 | -166° | Floor |
@@ -148,7 +148,7 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 | Living | Original teal family sofa moved to the living room | 2.08 × 0.86 × 0.98 | -1.76, -6.23 | 0° | Floor |
 | Living | Painted bird emerging from an egg | 0.21 × 0.15 × 0.19 | -3.73, -2.31 | 180° | 0.77 m |
 | Living | Small urn lamp | 0.34 × 0.34 × 0.52 | 0.20, -2.40 | -90° | 0.91 m |
-| Living | Lincoln desk | 1.18 × 0.56 × 0.79 | -3.69, -6.08 | 90° | Floor |
+| Living | Lincoln secretary desk | 1.18 × 0.56 × 1.70 | -3.69, -6.08 | 90° | Floor |
 | Living | Round walnut cabinet | 0.61 × 0.61 × 0.77 | -3.73, -2.29 | 0° | Floor |
 | Living | Two-tier oval serving table | 0.72 × 0.49 × 0.74 | -1.58, -2.28 | 180° | Floor |
 | Living | Handled silver tray and pouring service | 0.76 × 0.41 × 0.30 | -1.58, -2.28 | 180° | 0.74 m |
@@ -161,15 +161,15 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 | Kitchen | Northwest china buffet with lower storage and glazed display | 1.28 × 0.52 × 1.68 | -6.98, -12.21 | 0° | Floor |
 | Kitchen | Trailing broad-leaf green plant above the china buffet | 1.25 × 0.56 × 0.77 | -7.06, -12.04 | 0° | 1.43 m |
 | Kitchen | Small potted green plant at the right of the china buffet | 0.31 × 0.31 × 0.35 | -6.53, -12.20 | 0° | 1.68 m |
-| Kitchen | Small light wood ladder-back child’s chair | 0.34 × 0.36 × 0.62 | -4.94, -11.64 | 180° | Floor |
-| Kitchen | Small light wood ladder-back child’s chair | 0.34 × 0.36 × 0.62 | -5.40, -12.06 | 90° | Floor |
+| Kitchen | Small light wood ladder-back child’s chair | 0.34 × 0.36 × 0.62 | -4.64, -11.64 | 180° | Floor |
+| Kitchen | Small light wood ladder-back child’s chair | 0.34 × 0.36 × 0.62 | -5.10, -12.06 | 90° | Floor |
 | Kitchen | Counter with cookie jar | 0.43 × 0.88 × 1.24 | -4.49, -9.09 | -90° | Floor |
 | Kitchen | Upper cabinets over Quasar | 1.00 × 0.38 × 0.71 | -7.50, -7.33 | 90° | 1.48 m |
 | Kitchen | Dishwasher to the right of the sink | 0.62 × 0.70 × 0.90 | -7.34, -9.20 | 90° | Floor |
 | Kitchen | Top freezer refrigerator | 0.78 × 0.76 × 1.82 | -4.50, -8.47 | -90° | Floor |
 | Kitchen | Hanging dark pans and metal ladle above the cooktop | 1.80 × 0.16 × 0.52 | -6.78, -6.84 | 180° | 1.00 m |
 | Kitchen | Wooden cooktop canopy and upper cupboards | 1.20 × 0.48 × 0.75 | -6.29, -7.08 | 180° | 1.48 m |
-| Kitchen | Northeast child’s light wooden table | 0.66 × 0.58 × 0.52 | -5.02, -12.08 | 0° | Floor |
+| Kitchen | Northeast child’s light wooden table | 0.66 × 0.58 × 0.52 | -4.72, -12.08 | 0° | Floor |
 | Kitchen | Diagonal corner microwave and glass pasta jars | 0.87 × 0.74 × 1.26 | -7.34, -7.25 | 90° | Floor |
 | Kitchen | Tall kitchen pantry | 0.50 × 0.71 × 2.14 | -4.49, -7.12 | -90° | Floor |
 | Kitchen | West-attached kitchen peninsula with pale worktop | 1.39 × 0.76 × 0.90 | -6.35, -9.96 | 0° | Floor |
@@ -183,9 +183,9 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 | Kitchen | Kitchen tiled backsplash and sink blind | 3.82 × 0.06 × 2.18 | -7.68, -8.73 | 90° | Floor |
 | Kitchen | Four-coil electric cooktop in oak base cabinet | 0.79 × 0.74 × 0.99 | -6.29, -7.18 | 180° | Floor |
 | Kitchen | Upper kitchen wall cabinets | 1.57 × 0.39 × 0.71 | -7.48, -9.55 | 90° | 1.48 m |
-| Kitchen | Paper towel roll beneath upper kitchen cabinet | 0.39 × 0.14 × 0.15 | -7.49, -9.72 | 90° | 1.33 m |
+| Kitchen | Paper towel roll beneath upper kitchen cabinet | 0.39 × 0.14 × 0.15 | -7.49, -9.11 | 90° | 1.33 m |
 | Kitchen | Wall oven in wood cabinet | 0.65 × 0.74 × 2.14 | -4.49, -7.72 | -90° | Floor |
-| Utility | Framed Big City Four poster | 0.61 × 0.02 × 0.81 | -6.94, -12.62 | 180° | 1.30 m |
+| Utility | Framed Big City Four poster | 0.85 × 0.02 × 1.14 | -6.94, -12.62 | 180° | 1.14 m |
 | Utility | West-wall Maytag clothes dryer | 0.70 × 0.65 × 1.12 | -7.29, -13.74 | 90° | Floor |
 | Utility | Open laundry storage cabinet above Maytag pair | 1.62 × 0.30 × 0.90 | -7.50, -13.43 | 90° | 1.43 m |
 | Utility | Open shelf with football above the sewing machine | 1.16 × 0.26 × 0.56 | -4.14, -14.11 | 0° | 1.57 m |
@@ -233,8 +233,9 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 | Entrance hall | Arched hall mirror | 0.69 × 0.06 × 1.02 | 2.25, -4.17 | -90° | 0.89 m |
 | Entrance hall | Irregular stone entry floor | 1.74 × 6.39 × 0.00 | 1.42, -5.00 | 0° | 0.00 m |
 | Entrance hall | Upholstered oval stool | 0.66 × 0.37 × 0.48 | 2.02, -4.17 | -90° | 0.00 m |
-| Child’s room | Framed airplane needlepoint | 0.48 × 0.04 × 1.46 | 7.43, -4.76 | 180° | 0.55 m |
-| Child’s room | Playskool Alphie learning robot | 0.25 × 0.15 × 0.31 | 2.65, -3.19 | 90° | 0.36 m |
+| Child’s room | Framed airplane needlepoint above the duck | 0.39 × 0.04 × 1.16 | 5.77, -4.76 | 180° | 1.10 m |
+| Child’s room | Playskool Alphie learning robot | 0.25 × 0.15 × 0.31 | 2.65, -3.52 | 90° | 1.03 m |
+| Child’s room | Navy Houston Astros mesh-back cap | 0.20 × 0.28 × 0.13 | 5.57, -4.37 | 0° | 0.82 m |
 | Child’s room | Grandpa’s handmade red barn | 0.40 × 0.29 × 0.34 | 2.61, -3.08 | 90° | 1.44 m |
 | Child’s room | Child’s yellow bed | 1.02 × 1.98 × 0.86 | 7.10, -3.18 | 180° | Floor |
 | Child’s room | Low red-brown bedside radio | 0.22 × 0.10 × 0.09 | 6.72, -2.01 | 180° | 0.73 m |
@@ -242,22 +243,27 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 | Child’s room | Blue soldier lamp | 0.25 × 0.25 × 0.58 | 6.84, -4.53 | 0° | 0.82 m |
 | Child’s room | Plywood Brontosaurus skeleton | 0.68 × 0.19 × 0.28 | 2.63, -2.51 | 90° | 1.44 m |
 | Child’s room | Schoolwork and clock over the bed | 1.12 × 0.06 × 0.93 | 7.72, -2.80 | -90° | 1.01 m |
-| Child’s room | Bunny beside Alphie | 0.17 × 0.19 × 0.29 | 2.65, -3.55 | 90° | 0.36 m |
+| Child’s room | Bunny beside the green car box | 0.17 × 0.19 × 0.29 | 2.65, -3.55 | 90° | 0.36 m |
 | Child’s room | Cream upright toy with red top and yellow curved piece | 0.22 × 0.14 × 0.32 | 6.28, -2.54 | -90° | 0.01 m |
 | Child’s room | Two purple crystal birds | 0.30 × 0.20 × 0.21 | 2.63, -3.64 | 90° | 1.44 m |
 | Child’s room | Carved bird on a wooden box | 0.33 × 0.15 × 0.21 | 5.61, -4.59 | -3° | 0.82 m |
 | Child’s room | Tied red side-window curtains | 1.23 × 0.13 × 1.51 | 7.68, -3.99 | -90° | 0.72 m |
 | Child’s room | Three linked family portraits and DM Reser glass paperweight | 0.83 × 0.29 × 0.24 | 2.65, -3.14 | 90° | 0.72 m |
+| Child’s room | Large orange goldfish 1 | 0.36 × 0.14 × 0.13 | 4.83, -2.32 | 16° | 0.80 m |
+| Child’s room | Large orange goldfish 2 | 0.36 × 0.14 × 0.13 | 4.86, -2.19 | 202° | 0.73 m |
+| Child’s room | Large glass bowl with two goldfish | 0.49 × 0.49 × 0.40 | 4.84, -2.26 | 0° | 0.64 m |
+| Child’s room | Small wooden table beside the south window | 0.70 × 0.58 × 0.64 | 4.84, -2.26 | 0° | Floor |
 | Child’s room | Gray long-eared animal figure | 0.16 × 0.11 × 0.30 | 6.60, -2.00 | 180° | 1.13 m |
+| Child’s room | Green car box beside the rabbit | 0.42 × 0.03 × 0.27 | 2.55, -3.19 | 90° | 0.36 m |
 | Child’s room | Books behind the pillow | 0.23 × 0.16 × 0.05 | 7.25, -2.01 | 180° | 0.73 m |
 | Child’s room | South headboard bookshelf | 1.27 × 0.27 × 1.13 | 7.10, -2.00 | 0° | Floor |
 | Child’s room | Photographed village painting above the bed | 0.81 × 0.01 × 0.49 | 6.94, -1.82 | 0° | 1.33 m |
 | Child’s room | Kachina | 0.20 × 0.15 × 0.37 | 6.52, -4.62 | -5° | 0.82 m |
+| Child’s room | Little seated Mickey Mouse plush | 0.20 × 0.20 × 0.29 | 6.83, -3.02 | -90° | 0.60 m |
 | Child’s room | Pair of beaded moccasins | 0.20 × 0.24 × 0.15 | 2.67, -3.38 | 90° | 1.44 m |
 | Child’s room | Red and white tall-prowed boat | 0.20 × 0.08 × 0.15 | 6.79, -2.00 | 180° | 1.13 m |
 | Child’s room | Red and white cabin boat with rigging | 0.24 × 0.10 × 0.26 | 7.24, -2.00 | 180° | 1.13 m |
 | Child’s room | Walnut kneehole desk with brass pulls | 1.62 × 0.53 × 0.82 | 6.21, -4.50 | 0° | Floor |
-| Child’s room | Painting over the desk | 0.48 × 0.03 × 0.76 | 5.98, -4.75 | 0° | 1.06 m |
 | Child’s room | Pale owl keepsake | 0.15 × 0.11 × 0.22 | 6.99, -2.02 | 180° | 0.73 m |
 | Child’s room | Folded rust and yellow patchwork quilt | 0.99 × 0.34 × 0.06 | 7.10, -3.94 | 0° | 0.60 m |
 | Child’s room | Warm brown bedroom carpet | 5.28 × 2.98 × 0.00 | 5.05, -3.32 | 0° | 0.00 m |
@@ -277,7 +283,7 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 | Child’s room | Large orange and black stuffed tiger | 0.46 × 0.30 × 0.56 | 7.44, -3.13 | -90° | 0.60 m |
 | Child’s room | Low wooden play table | 1.08 × 0.80 × 0.36 | 5.05, -3.22 | 0° | Floor |
 | Child’s room | The Time Machine on child’s desk table | 0.23 × 0.33 × 0.01 | 5.05, -3.02 | -131° | 0.36 m |
-| Child’s room | Toy airplane below the rabbit and Alphie | 0.48 × 0.35 × 0.19 | 2.63, -3.47 | 90° | 0.09 m |
+| Child’s room | Toy airplane below the rabbit and green car box | 0.48 × 0.35 × 0.19 | 2.63, -3.47 | 90° | 0.09 m |
 | Child’s room | White shutters and tied red curtains | 1.83 × 0.10 × 2.15 | 4.77, -1.86 | 0° | 0.03 m |
 | Child’s room | Yellow floppy cloth animal | 0.24 × 0.21 × 0.45 | 7.48, -3.98 | -90° | 0.66 m |
 | Child’s room | Yellow drummer soldier lamp | 0.37 × 0.37 × 0.58 | 7.54, -2.00 | 180° | 1.13 m |
@@ -291,7 +297,7 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 | Child closet | Hand-painted T-shirt | 0.59 × 0.13 × 0.78 | 4.60, -5.19 | 50° | 1.03 m |
 | Child closet | Red striped bicycle polo shirt | 0.58 × 0.13 × 0.78 | 4.60, -5.19 | 50° | 1.03 m |
 | Child closet | Mirrored RESER ringer shirt | 0.59 × 0.13 × 0.78 | 4.14, -5.19 | 50° | 1.03 m |
-| Child closet | Dad in his SMU football uniform | 0.10 × 0.05 × 0.20 | 4.97, -5.28 | 0° | 0.20 m |
+| Child closet | Dad in his SMU football uniform | 0.15 × 0.05 × 0.30 | 4.64, -5.06 | 0° | 0.20 m |
 | Child closet | Painted toy soldiers and horses | 0.54 × 0.30 × 0.11 | 4.79, -5.18 | 0° | 0.20 m |
 | Child closet | White taekwondo uniform with yin-yang patches | 0.64 × 0.13 × 1.40 | 5.06, -5.19 | 50° | 0.41 m |
 | Office | Cream corded phone with peach memo | 0.29 × 0.39 × 0.18 | 5.35, -6.05 | 180° | 0.75 m |
@@ -318,12 +324,13 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 | Office | Six-tier double office bookcase | 1.22 × 0.31 × 2.03 | 6.48, -8.59 | 0° | Floor |
 | Office | Polished tray and spare ring stand | 0.32 × 0.23 × 0.05 | 5.17, -8.55 | 0° | 0.73 m |
 | Office | Desktop computer with two disk drives | 0.52 × 0.42 × 0.19 | 4.04, -6.08 | 129° | 0.75 m |
-| Master bath | Master bathroom tile floor | 2.67 × 2.01 × 0.01 | 6.35, -11.22 | 0° | 0.00 m |
+| Master bath | Master bathroom tile floor | 2.67 × 3.31 × 0.01 | 6.35, -10.57 | 0° | 0.00 m |
+| Master bath | Master bathroom tile floor | 1.40 × 1.16 × 0.01 | 4.32, -9.50 | 0° | 0.00 m |
 | Master bath | Master bathroom shower | 0.94 × 0.95 × 2.14 | 5.50, -11.75 | 0° | Floor |
 | Master bath | Master bathroom toilet | 0.44 × 0.72 × 0.96 | 6.29, -11.87 | 0° | Floor |
 | Master bath | Butter yellow towel and bar | 0.55 × 0.14 × 0.54 | 6.32, -12.16 | 0° | 1.07 m |
-| Master bath | Blue tiled vanity and wall mirror | 2.64 × 0.58 × 2.17 | 6.35, -10.51 | 180° | Floor |
-| Master bath | Round wicker stool | 0.41 × 0.41 × 0.47 | 6.50, -10.71 | 0° | Floor |
+| Master bath | Blue tiled vanity and wall mirror | 2.64 × 0.58 × 2.17 | 6.35, -9.21 | 180° | Floor |
+| Master bath | Round wicker stool | 0.41 × 0.41 × 0.47 | 6.50, -9.41 | 0° | Floor |
 | Master bedroom | Bed with arched headboard | 1.54 × 2.09 × 1.25 | 5.76, -14.72 | 0° | Floor |
 | Master bedroom | Framed landscape | 0.76 × 0.04 × 0.45 | 5.76, -15.83 | 0° | 1.53 m |
 | Master bedroom | Gathered window drapes | 1.16 × 0.14 × 1.52 | 3.65, -15.79 | 0° | 0.79 m |
@@ -345,14 +352,14 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 
 ## Placement notes recorded in the model
 
-- The dining room has tan walls and a white chair rail. The warm tan color, 87 cm rail height and molding profile are estimates from Jared’s description pending the new reference photographs.
+- The dining room follows IMG_0071(2): warm reddish tan walls and a long white chair rail centered 0.9144 m (three feet) above the floor. The rail continues across each uninterrupted back-wall span and stops at the doorway casing.
 - Thin finish skins cover only dining-facing wall surfaces. The kitchen doorway and all existing exterior windows remain open, and the living side of the partial wall retains its existing finish.
 - The finish is shared by 1981 and 1987, adds no walking obstacle, and hides in room-plan/cutaway views.
 - IMG_9954 establishes the hall tub’s white square glazed tiles and projecting ceramic soap holder centered along the long wall. The estimated tile module is 108 mm; the holder center is 1.12 m above the bathroom floor.
 - The orange beaker and pale turquoise pouring container from IMG_9954 are hollow plastic geometry resting on the back tub rim near the soap holder. Both remain in the two remembered years, add no collision, and contain no guessed handles or brands.
 - IMG_0133 to IMG_0137 establish the south vanity, light blue tiles, large mirror, plant, picture and wicker stool. The face of the floral frame is sampled from IMG_0133.
 - Hall bath: tub/shower on north wall, toilet and sink on west wall. Master bath: south vanity, estimated north toilet and northwest shower.
-- Doors, partitions, exterior windows and the measured building footprint are unchanged.
+- The en suite extends south and west into the former closet and hall junction. Its blue vanity and working wicker stool follow the new south wall. The north shower, toilet and exterior window retain their positions. The hall bath now opens from its south side.
 - The twenty kitchen stills IMG_0187–0206 resolve smooth pale worktops along the west cooking/sink run and peninsula, with blue square tiles on the vertical backsplash. IMG_0205–0206 confirm a separate tiled horizontal counter; assigning that cropped view to the established east bank remains an inference. The images do not establish new dates or exact colors.
 - Jared corrected the peninsula to project more than twice as far toward the room center. Its projecting length is now 1.3725 m, with an added 0.83 m overhead cabinet and a clear eastern route. The photo-based breakfast nook is fitted north of this full-length peninsula, with a common main-table footprint across both years.
 - IMG_0187 resolves the south cooking unit as a four-coil electric cooktop with four small surface controls, separate from the east wall oven. IMG_0188 guides the diagonal microwave, and IMG_0189–0191 guide the broad wooden canopy and hanging pans. Both reconstruction eras use these geometry corrections.
@@ -361,13 +368,15 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - IMG_0208–0210 and IMG_0215 establish a northwest china hutch with lower storage, white china with blue floral motifs, and trailing plants. This new evidence supersedes the provisional counter-and-stool placement formerly assigned to that corner. Original photo-based details remain recoverable in the project history.
 - IMG_0024 supplies a loop-handled water cup and a rounded red-orange food dish with a light base. Jared confirms that the water cup is silver. They sit on the 0.520 m-high northeast child table in 1981, with a small pale spoon; the later-year table holds the photographed art supplies. Their broad silhouettes follow the photo; size, hidden surfaces, water level and the lid interpretation are estimates.
 - The family couch and paired armchairs, console TV, and comics follow IMG_9940.jpeg. Office equipment follows the home video. The photographed child bedroom and closet have dedicated builders.
-- Furniture models and textiles are authored interpretations. The television alone displays the full reference photographs; the office monitor lights blue-violet with an illustrative disk prompt.
+- Furniture models and textiles are authored interpretations. The television alone displays the full reference photographs. The office CRT shows a playable original Space Invaders interpretation with white pixel characters on saturated blue.
 - The child drawer chest moves 0.72 m west along the same wall to provide access beside the east-wall bed. No room geometry changes.
-- The television starts on with a silent, five-second looping photo slideshow. Space pauses it by turning the TV off, and resumes it when switched back on. The office computer starts off and retains its separate Space power switch.
+- The television starts on with a silent, five-second looping photo slideshow. Space pauses it by turning the TV off, and resumes it when switched back on. The office computer starts off. Its game and the enlarged player share one canvas texture, and leaving the game pauses it.
 - North-facing seated portrait establishes the headboard and keepsakes to the south. Photo-left corresponds to east.
 - Yellow mattress cover, dark bolster tied yellow, red gathered curtains and white louvers follow the family photographs.
 - The low wooden table remains .36 m high at its established footprint and location. Four corner stacks replace its former wooden supports: each contains a red bottom, yellow middle and blue top open-front bin, with empty recessed interiors and molded stacking ribs, following IMG_0036 and Jared’s correction. Bin dimensions are scaled to the existing low table; its racing set, comic surface and conservative collider are unchanged.
 - The rocker retains its open rolled scroll ends. The fan-shaped object near the white window louvers is omitted at Jared’s request.
+- A small wooden table stands beside the south window with a broad clear bowl and two large orange goldfish. The bowl uses simple transparent glass and water surfaces without live reflection or refraction rendering. It is present in both childhood years.
+- The airplane needlepoint hangs above the duck, slightly toward Pinocchio. The separate landscape painting formerly above the north desk has been removed at Jared’s request.
 - The painting follows the specific composition in IMG_0055. Its .81 m width, photographed aspect and lower, slightly western position follow its relationship to the fixed shelf. Small hidden portions are reconstructed, and its earlier shared-era assignment is retained.
 - White finish panels follow the entry, closet and window openings. They hide in cutaway views.
 - The yellow bed, its pillow/bolster, folded quilt and headboard shelves belong to the 1987 view. The white walls, south window curtains, rocking chair, table, airplane panel, village painting and carpet remain in both eras.
@@ -414,6 +423,8 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - IMG_0026 is the large front living/dining room, explicitly identified by Jared. Its brown/taupe looping patterned side panels, cream pleated sheers and dark curtain pole dress the existing street-facing west and middle windows only.
 - The curtains use an authored small repeating fabric motif, not a photograph of people. Colors, concealed hem details, physical scale and extension of the treatment to both windows remain estimates. The TV-room walls and curtains are unaffected.
 - Both 1981 and 1987 retain this shared room treatment. The thin dressing adds no walking collision and is hidden in room-plan/cutaway mode. Existing walls, window apertures, room boundaries and furniture positions are unchanged.
+- The navy Astros cap follows IMG_0262.webp: solid cloth front, open mesh back, curved stitched bill and orange star with a white H. Its resting position and childhood availability are inferred. It stays on a real furniture top in each historical era.
+- The little Mickey plush is an original 28.6 cm seated model on the 1987 yellow bed. It faces west into the room, clear of the other toys and the pillow. No Mickey remains in the earlier crib layout or in 2026.
 - **Photographed carved splat-back mahogany dining chair:** Deep brown padded seat, wavy carved crest and symmetrical openwork scroll splat; six pieces retain the photographed dining arrangement.
 - **Photographed carved splat-back mahogany dining chair:** Deep brown padded seat, wavy carved crest and symmetrical openwork scroll splat; six pieces retain the photographed dining arrangement.
 - **Photographed carved splat-back mahogany dining chair:** Deep brown padded seat, wavy carved crest and symmetrical openwork scroll splat; six pieces retain the photographed dining arrangement.
@@ -423,14 +434,14 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - **Crystal decanter on the dining corner table:** The decanter belongs on this little table according to Jared. The faceted glass body and stopper are an interpretation; the supplied close-up does not resolve the decanter itself.
 - **Small rounded wood table for the decanter:** Jared places the little decanter table in the northeast corner of the dining room, opposite the Lincoln desk across the dividing wall. The rounded top, curved wood panels and low feet use the supplied IMG_0186 cabinet form at an estimated 0.52 m diameter and 0.72 m height. This is a separate piece from the bird cabinet in the living room.
 - **Oval carved mahogany dining table:** Jared remembers an oval top. The polished mahogany, carved apron and turned legs follow the dining suite photograph. Both axes are estimated from the original seating layout.
-- **Tan dining room with white chair rail:** Tan dining-facing walls and a white protective chair rail follow Jared’s recollection. Exact hue, rail profile and height are estimates. Existing door and window openings remain clear.
+- **Reddish tan dining room with white chair rail:** The supplied photograph shows warm reddish tan walls and a long white chair-protection strip. The rail is centered three feet above the floor as Jared specifies. Existing door and window openings remain clear.
 - **Front dining window patterned curtains and cream sheers:** The photo belongs to the large front living/dining room. Taupe looping drapes, pleated cream sheers, rings and a dark finial-ended pole fit the unchanged street-facing window. Hidden hems, scale and use on both front-room windows are inferred. This thin furnishing has no walking collider.
 - **Front living window patterned curtains and cream sheers:** The photo belongs to the large front living/dining room. Taupe looping drapes, pleated cream sheers, rings and a dark finial-ended pole fit the unchanged street-facing window. Hidden hems, scale and use on both front-room windows are inferred. This thin furnishing has no walking collider.
 - **Olive green club chair:** A high olive back, rolled arms and broad fitted seat. The sheen and exact green are inferred.
 - **Marble-top dresser:** The contemporary photograph supplies the dresser details alone. The room, placement and objects follow the family video.
 - **Short-legged chest:** About three feet tall. The drawer layout below the lamp is inferred from the visible side and top.
 - **Original teal family sofa moved to the living room:** Jared confirms that the old 1981 family-room couch moved to the north wall of the living room, facing south, in the later setting. It reuses the identical early-sofa geometry, teal ribbed fabric, cushions, skirt, fish pillow and remote. The 1981 family-room sofa and its separate baby-year panda remain in their original room. Placement offsets are fitted to the north wall and Lincoln desk.
-- **Lincoln desk:** Jared places the Lincoln desk in the northwest corner of the living room, against the living face of the short dividing wall. The walnut writing top, drawers and turned legs are a restrained provisional interpretation because the supplied views do not show this desk clearly. Exact dimensions and joinery remain estimates.
+- **Lincoln secretary desk:** The corrected front and oblique photographs show a tall warm reddish walnut secretary: broad cornice, upper drawer with keyhole, large recessed fall-front with a hanging tassel, projecting writing shelf, one lower drawer with two wood knobs, and tall angular legs with turned collars and feet. It retains the northwest living-room position and 1.18 by .558 m footprint. The 1.70 m height and concealed joinery are estimated from the photographs.
 - **Round walnut cabinet:** The bird belongs here. Diameter, height and location just beyond the mirrored dresser are estimates.
 - **Two-tier oval serving table:** A shallow drawer over two open compartments. The curved ends and shelves follow the home video.
 - **Breakfast chair with broad plain back and thin metal frame:** Broad rectangular back and seat with narrow metal-looking supports follow the video. Hidden joints and exact upholstery or panel material are estimates.
@@ -454,7 +465,8 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - **Tiled serving ledge on iron brackets:** The short return projects toward the family room. Its depth is estimated from the jar and the kitchen opening.
 - **Kitchen tiled backsplash and sink blind:** The kitchen video shows square blue wall tiles above a smooth pale worktop. The shared finish does not assign a new remodel date.
 - **Four-coil electric cooktop in oak base cabinet:** Four electric coil burners and four controls on the horizontal cooktop follow IMG_0187. The south-wall cooktop is separate from the east wall oven. Its unseen lower cabinet and exact dimensions are reconstructed estimates.
-- **Paper towel roll beneath upper kitchen cabinet:** Horizontal paper-towel roll visible beneath the upper cabinet beside the blender. Size and unseen mounting are estimates.
+- **Paper towel roll beneath upper kitchen cabinet:** Horizontal paper-towel roll beneath the upper cabinet, moved two feet left when facing the counter as Jared requested. Size and unseen mounting are estimates.
+- **Framed Big City Four poster:** The original 24 by 32 inch poster is enlarged 40 percent in both dimensions around its existing center, preserving the photographed artwork ratio.
 - **West-wall Maytag clothes dryer:** Period Maytag machine along the WEST utility wall, facing east. Appliance sizes and the exact north-to-south order are fitted estimates.
 - **Open laundry storage cabinet above Maytag pair:** Two open storage levels above the west-wall Maytag pair. Cabinet depth and item shapes are photo-based estimates.
 - **Open shelf with football above the sewing machine:** Northeast wall wire shelf above the sewing machine with the remembered brown football. Other stored contents are approximated from the blurry stills.
@@ -462,7 +474,7 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - **West-wall Maytag top-loading washer:** Period Maytag machine along the WEST utility wall, facing east. Appliance sizes and the exact north-to-south order are fitted estimates.
 - **Southeast corner cylindrical water heater:** Cylindrical utility water heater in the SOUTHEAST corner with a cream insulation jacket, two bands, metal flue and service pipes. Its access cover faces west into the room. Size and label are approximate.
 - **East-wall striped wooden armchair:** The existing photo-scaled chair is squared against the east wall and faces across the open floor. Its former diagonal collision envelope took up excess circulation space. The book cabinet and hall doorway remain clear; exact placement is inferred.
-- **East-wall oak cupboard with centered record player and recessed bookshelves:** Flat paired oak doors with high brass knobs, a raised plinth and a thick ledge beneath the book row. Jared places the record player in the middle of this cabinet, replacing a few books. A clear central bay leaves books at either side, with the player fully supported behind the ledge edge. The home video adds three more rows of books, plates and ornaments above. Exact dimensions and book titles are unknown.
+- **East-wall oak cupboard with centered record player and recessed bookshelves:** Flat paired oak doors with high brass knobs, a raised plinth and a thick ledge beneath the book row. Jared places the record player in the middle of this cabinet, replacing a few books. A clear central bay leaves books at either side, with the player fully supported behind the ledge edge. The home video adds three more rows of books, plates and ornaments above. The middle display plate uses Jared’s exact supplied Hercules-and-lion image on its circular face. Exact dimensions and book titles are unknown.
 - **Photographed chevron afghan draped over the green chair:** Cream, pale pink, faded rust and sage/olive broad chevrons follow the clear repeat in IMG_0041. The knit texture is procedural and follows the chair surface. Hidden reverse and exact physical measurements remain estimates.
 - **Curved CRT, low stand and planter:** The dark set has a vertical control panel and a low open stand. The five-second photo slideshow and Space power control remain on the curved tube.
 - **Photographed small bronze-colored branching ornament:** The small dark bronze-colored tabletop object has branching stems and flared ends. Its exact subject is unresolved; the visible silhouette is reconstructed without a brand or character claim.
@@ -495,7 +507,8 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - **Yamaha YP-211 record player:** The walnut plinth, pale concentric mat, 33/45 lever, S-arm and black Technics headshell follow the surviving player. Jared places it in the middle of the oak cupboard, replacing books. Its body rests fully within the cabinet ledge, clear of the remaining books and shelf above.
 - **Bow-front hall desk:** Opposite the living room. The drawer depth and the turned profile follow the proportions of IMG_0173 through IMG_0176.
 - **Irregular stone entry floor:** The color mix and joints are estimated from the strip beneath the desk.
-- **Framed airplane needlepoint:** Photo texture supplied by the root artwork extraction. Placement follows IMG_0161. Tall red frame follows IMG_9963(1).jpeg; exact hidden portions are not invented by this model.
+- **Framed airplane needlepoint above the duck:** Original photo texture and red frame, now directly above the duck and slightly east toward Pinocchio as Jared requested. The tall picture is fitted between the desktop keepsakes and the ceiling without changing its aspect ratio.
+- **Navy Houston Astros mesh-back cap:** On the clear front-left corner of the north furniture, with the bill, H and orange star facing south into the room. Its navy fabric, mesh back and embroidered star/H follow the supplied cap photograph.
 - **Child’s yellow bed:** Head and pillow face south. Yellow cover, navy skirt, ivory pillow and dark yellow-tied bolster follow the photographs; size remains twin-scale.
 - **Low red-brown bedside radio:** Low red-brown rounded case with a long dark front and a pale rectangle at photo-right. Fine grille, tuning marks and unseen controls remain restrained interpretations; no brand or display text is invented.
 - **Blue globe and suspended-boat toy:** A glossy blue orb stands above a reddish central support and two suspended boatlike cradles, on a flared blue-red base with pale markings. Its exact identity and operating mechanism are not established.
@@ -503,10 +516,13 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - **Schoolwork and clock over the bed:** The snowman, bunny, chick, other cutouts, schoolwork and dinosaur calendar are sampled from the tape.
 - **Cream upright toy with red top and yellow curved piece:** The small object beside the bed has a cream/tan upright, a red rounded top and a yellow curved piece. Its hidden faces, dimensions and placement are estimated. No brand or operating mechanism is assigned.
 - **Three linked family portraits and DM Reser glass paperweight:** From left to right, great-grandmother, paternal grandparents and maternal grandfather. Only the visible portion of the last portrait survives in the reference.
+- **Large glass bowl with two goldfish:** Open round glass bowl, clear pale water, small gravel bed and two separately modeled large goldfish. No live reflections, transmission or additional render passes.
+- **Small wooden table beside the south window:** Small rectangular walnut table at the south window, supporting the remembered bowl of two goldfish. Dimensions are fitted estimates.
 - **Gray long-eared animal figure:** A seated gray figure has long upright ears, a narrow chest, short bent forepaws, broad haunches and an extended tail toward photo-right. These visible features replace the former cat interpretation; species, material and hidden side remain uncertain.
 - **Books behind the pillow:** Small stack of books on the lower headboard shelf; no invented publication titles.
 - **South headboard bookshelf:** Two open shelves behind the north-facing child, with original lamps and keepsakes on their separate support levels.
 - **Photographed village painting above the bed:** The 1987 close photograph establishes the navy sky, orange sun, clouds, village, trees, small figures and animals. The supplied recreation preserves their visible arrangement. A small obscured area and cropped top edge are conservatively reconstructed. Width, height and wall placement are estimated relative to the fixed headboard shelf. No added decorative frame.
+- **Little seated Mickey Mouse plush:** A little relaxed stuffed Mickey sits on the west side of the yellow mattress, facing into the room. Size and placement are inferred from the request. He is absent from the 1981 nursery and empty 2026 house.
 - **Red and white tall-prowed boat:** White open hull with red gunwale, small painted side marks and a tall swept red prow. The clearer portrait shows no sail or jib. The tiny dark deck detail and hidden side are not fully resolved.
 - **Red and white cabin boat with rigging:** White cabin boat with dark vertical windows, red roof and hull line, brown mast and fine rigging. The partly occluded deck and hidden side remain estimates.
 - **Walnut kneehole desk with brass pulls:** At the foot of the bed. Drawer layout below the visible top row is estimated.
@@ -536,17 +552,17 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - **Scrabble for Juniors, Hi-Ho! Cherry-O and Sorry!:** Game spines reconstructed from the legible titles. The low placement leaves room for the moving outfits.
 - **Red striped bicycle polo shirt:** Bicycle photograph: rust-red, cream, muted slate-blue, cream bands repeat in a 14:5:7:5 width ratio. A compact cream collar, short placket and bound cuffs finish the polo.
 - **Mirrored RESER ringer shirt:** White cotton shirt with blue-gray collar and sleeve bands. Small rounded heavy RESER glyphs follow the photographed ink shapes, mirrored and about 54% of the torso width.
-- **Dad in his SMU football uniform:** Direct sample of the photographed cutout. Only a mild channel balance and a traced outer contour are applied.
+- **Dad in his SMU football uniform:** The original photographed cutout is 50 percent taller with its aspect ratio preserved. It stands on the front of the same low display board, clear of the soldiers and hanging clothes.
 - **White taekwondo uniform with yin-yang patches:** White jacket, trousers and unranked white belt. Neutral black/white yin-yang and red/blue Taegeuk circles recall the requested basic patches without adding a school or rank.
 - **Scalloped blossom bowl on a carved stand:** Upright in the left bay, third shelf from the top. Branches and pink flowers are redrawn from the close-up.
-- **Office CRT computer:** Ivory CRT on the low base seen in the office footage. Space lights the screen blue-violet.
+- **Office CRT computer:** Ivory CRT on the low base seen in the office footage. Space launches the remembered blue-screen Space Invaders with white characters.
 - **Computer and printer desk:** The computer faces east. The printer sits to its right, short of the hall door.
 - **Tripod Chinese dragon incense burner:** The close-ups show three feet, a red body and a bronze vented lid. The red-and-gold vessel in the low bookcase looks like this piece.
 - **Master bathroom shower:** Compact stand-alone shower in the northwest corner, with a glass door facing south. Position estimated.
 - **Master bathroom toilet:** Conventional tank toilet, provisional position.
 - **Blue tiled vanity and wall mirror:** South wall. Diagonal tile, two straight courses of blue backsplash, framed picture, plant, powder jar, brushes and an open stool bay.
 - **Round wicker stool:** Light movable cane stool beneath the sink. Pull forward and tuck back with Interact.
-- **Bed with arched headboard:** IMG_0126 and IMG_0127. Layered blue and apricot pillows and a folded peach cover at the foot.
+- **Bed with arched headboard:** IMG_0126 and IMG_0127(2). Pale blue spread and pillows, salmon-orange shams with a broad red-orange center band, and a salmon-peach folded blanket at the foot. The new supplied still sets the color arrangement.
 - **Framed landscape:** Frame position inferred from the edge above the furniture. Landscape is illustrative.
 - **Gathered window drapes:** Folded fabric at the north jambs.
 - **Gathered window drapes:** Folded fabric at the north jambs.

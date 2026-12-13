@@ -1,4 +1,4 @@
-/* Compact arcade driving for the three family vehicles.
+/* Compact arcade driving for the era-specific family vehicles.
  * Metres and seconds; vehicle noses point -Z. Positive input.steer turns right.
  * Space/keyboard/touch handling and view selection belong to app.js.
  */
@@ -145,7 +145,7 @@ export function createDrivingController({THREE,site,vehicles,colliders,surfaceHe
   }
   function update(dt,input={}){
     if(!active||!Number.isFinite(dt)||dt<=0)return;
-    if(!getProfile().canDriveCars){stop();return;}
+    if(!getProfile().canDriveCars||active.vehicle.collider.enabled===false||!active.vehicle.group.visible||!vehicles.group.visible){stop();return;}
     const state=active,vehicle=state.vehicle,car=vehicle.group;
     const throttle=finiteInput(input.forward),steer=finiteInput(input.steer),boost=Boolean(input.boost);
     const wheelbase=vehicle.dimensions.wheelbase||2.4;

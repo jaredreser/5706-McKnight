@@ -4,6 +4,7 @@
  */
 import {createFurnishingKit} from './furnishing-kit.js';
 import {bedroomFolkPainting} from './bedroom-photo-assets.js';
+import {addChildGoldfishTable} from './child-goldfish.js';
 
 export function buildChildhoodBedroom(THREE,site,plan,assets={}){
   const kit=createFurnishingKit(THREE,plan,'Photographed childhood bedroom');
@@ -312,12 +313,13 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
     }
   }
   anchors.window={...window,z:S-.017,curtainBottom:.08,curtainTop:2.10};
+  anchors.goldfish=addChildGoldfishTable(THREE,kit,{x:window.x+.06,z:S-.46});
 
   // Supplied original-photo texture is framed, never redrawn in this module.
   const aspect=Number.isFinite(assets.airplaneAspect)&&assets.airplaneAspect>0?assets.airplaneAspect:.235;
-  const imageH=Math.min(1.56,.43/aspect),imageW=imageH*aspect,frameW=imageW+.05,frameH=imageH+.05;
-  const art=kit.item({id:'child-airplane-needlepoint',name:'Framed airplane needlepoint',roomId:'child',x:7.43,z:-4.758,yaw:Math.PI,width:frameW,depth:.037,height:frameH,bottom:1.28-frameH/2,collide:false,category:'wall-art',symbol:'picture',
-    notes:'Photo texture supplied by the root artwork extraction. Placement follows IMG_0161. Tall red frame follows IMG_9963(1).jpeg; exact hidden portions are not invented by this model.'});
+  const artBottom=1.10,imageH=Math.min(1.56,.43/aspect,wallHeight-artBottom-.15),imageW=imageH*aspect,frameW=imageW+.05,frameH=imageH+.05;
+  const art=kit.item({id:'child-airplane-needlepoint',name:'Framed airplane needlepoint above the duck',roomId:'child',x:5.77,z:-4.758,yaw:Math.PI,width:frameW,depth:.037,height:frameH,bottom:artBottom,collide:false,category:'wall-art',symbol:'picture',
+    notes:'Original photo texture and red frame, now directly above the duck and slightly east toward Pinocchio as Jared requested. The tall picture is fitted between the desktop keepsakes and the ceiling without changing its aspect ratio.'});
   const picture=kit.material('child airplane photo artwork surface',0xffffff,{roughness:.9});
   picture.map=assets.airplaneTexture||null;picture.needsUpdate=true;
   kit.box(art,'airplane frame dark backing',frameW-.009,frameH-.009,.012,0,frameH/2,.009,woodEdge);
@@ -353,6 +355,8 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
     'Yellow mattress cover, dark bolster tied yellow, red gathered curtains and white louvers follow the family photographs.',
     'The low wooden table remains .36 m high at its established footprint and location. Four corner stacks replace its former wooden supports: each contains a red bottom, yellow middle and blue top open-front bin, with empty recessed interiors and molded stacking ribs, following IMG_0036 and Jared’s correction. Bin dimensions are scaled to the existing low table; its racing set, comic surface and conservative collider are unchanged.',
     'The rocker retains its open rolled scroll ends. The fan-shaped object near the white window louvers is omitted at Jared’s request.',
+    'A small wooden table stands beside the south window with a broad clear bowl and two large orange goldfish. The bowl uses simple transparent glass and water surfaces without live reflection or refraction rendering. It is present in both childhood years.',
+    'The airplane needlepoint hangs above the duck, slightly toward Pinocchio. The separate landscape painting formerly above the north desk has been removed at Jared’s request.',
     'The painting follows the specific composition in IMG_0055. Its .81 m width, photographed aspect and lower, slightly western position follow its relationship to the fixed shelf. Small hidden portions are reconstructed, and its earlier shared-era assignment is retained.',
     'White finish panels follow the entry, closet and window openings. They hide in cutaway views.',
     'The yellow bed, its pillow/bolster, folded quilt and headboard shelves belong to the 1987 view. The white walls, south window curtains, rocking chair, table, airplane panel, village painting and carpet remain in both eras.',
