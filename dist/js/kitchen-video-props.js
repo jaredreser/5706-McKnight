@@ -114,11 +114,12 @@ export function addKitchenVideoProps(T,kit,{B,C,M,group,pipe,chrome,dark,wood,iv
   C(canister,'Pale lid knob foot',.010,.014,.010,0,.235,0,porcelain,16);
   M(canister,'Pale canister lid knob',new T.SphereGeometry(.011,14,8),porcelain,0,.246,0);
   // Independent record: this roll hangs above the prep counter's collider.
-  const yaw=prep.rotation.y,lx=-.245,lz=-.148;
+  // Left while facing the west-wall counter is south in world coordinates.
+  const yaw=prep.rotation.y,lx=-.245-.6096,lz=-.148;
   const towel=kit.item({id:'kitchen-video-paper-towel',name:'Paper towel roll beneath upper kitchen cabinet',roomId:'kitchen',
     x:prep.position.x+lx*Math.cos(yaw)+lz*Math.sin(yaw),z:prep.position.z-lx*Math.sin(yaw)+lz*Math.cos(yaw),
     bottom:1.33,width:.386,depth:.140,height:.150,yaw,collide:false,category:'detail',symbol:'wall-trim',sourcePhoto:'IMG_0197.jpeg',
-    notes:'Horizontal paper-towel roll visible beneath the upper cabinet beside the blender. Size and unseen mounting are estimates.'});
+    notes:'Horizontal paper-towel roll beneath the upper cabinet, moved two feet left when facing the counter as Jared requested. Size and unseen mounting are estimates.'});
   C(towel,'Paper towel cardboard core',.015,.015,.356,0,.075,0,wood,16).rotation.z=Math.PI/2;
   C(towel,'White paper towel roll',.050,.050,.318,0,.075,0,paper,28).rotation.z=Math.PI/2;
   for(const s of [-1,1]){

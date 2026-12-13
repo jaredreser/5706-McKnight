@@ -128,5 +128,28 @@ check('door and button state survives ordinary house cutaway changes',()=>{
   assert.ok(doors.group.userData.photoReference.footprintChanged===false);
 });
 
+check('entering 2026 closes both garage doors immediately and childhood restores the open routes',()=>{
+  const identities=[...doors.colliders];
+  for(const childhood of [1981,1987]){
+    house.setEra(childhood);doors.setOpen(true,{immediate:true});
+    // Enter the future while a door is moving, as well as from its open rest.
+    doors.setOpen(false);doors.update(.20);
+    assert(doors.getState().openness>0&&doors.getState().openness<1);
+    house.setEra(2026);
+    const future=doors.getState();
+    assert(future.closed&&!future.targetOpen);near(future.openness,0);
+    assert.equal(garage.doorsOpen,false);
+    for(const bay of garage.doorways)assert(blocked(bay.centerX,garage.frontZ),'Future garage opening remains physically closed');
+    for(const leaf of doors.leaves)near(leaf.group.userData.openness,0);
+    house.setEra(childhood);
+    assert(doors.isOpen()&&garage.doorsOpen);
+    for(const bay of garage.doorways)assert(!blocked(bay.centerX,garage.frontZ),'Returning to childhood restores the original open garage');
+    assert(doors.colliders.every((c,i)=>c===identities[i]),'Era changes retain live collision references');
+  }
+  // Choosing a childhood year again must preserve a deliberate manual close.
+  doors.setOpen(false,{immediate:true});house.setEra(1981);house.setEra(1987);
+  assert(doors.getState().closed,'Ordinary childhood changes must not force the garage open');
+});
+
 doors.setOpen(true,{immediate:true});
 console.log(`\n${results.length} garage-door groups passed.`);

@@ -10,9 +10,20 @@ Sound starts **on** for each fresh visit. Use the speaker button in the upper-ri
 
 If a browser blocks automatic sound, the first tap, click or keypress starts playback. No extra Start screen is required.
 
+## Latest reference and movement corrections
+
+- **Reference colors and furniture:** the parents' bed now has pale blue bedding, salmon shams with a broad red-orange stripe, and a salmon-peach blanket from `IMG_0127(2).jpeg`. `IMG_0071(2).jpeg` guides the reddish tan dining walls, long white chair rail three feet above the floor, and the northwest living-room Lincoln desk's dark top, scalloped apron and curved legs.
+- **Movement and doors:** tables and chairs throughout the game allow walking through, including desks, stools, benches, sofas and couches. Entrance doors stay stable when the game starts, and the child's closet doors no longer trap the visitor. Parent and Child controls sit below the other buttons.
+- **Sizes:** the utility-room Big City 4 poster is 40% larger, the father's football cutout is 50% taller, and the garage rug is half its previous width and depth. Onyx is 40% smaller and sleeps on his side in the passage beside the west neighbor's house.
+- **Placement:** paper towels moved two feet left. The light blue cushion sits between the green chair's arms. The Astros cap's H and star face into the room. Alphie takes the green car box's upper position; that box moves down beside the rabbit. The hanging fern occupies the southeast patio corner beside the small window.
+- **Outdoor details:** the 1981 belt swing becomes the yellow-rope trapeze in the same bay in 1987, without a beam extension. Fixed rear planks provide the fort climb. Clinky's wood-colored ramp sits near the curb in the street and launches westward. Mailbox names remain on their two sides only.
+- **Sound and graphics:** both songs remain in the repeating playlist, with sound on at each fresh visit and a visible off toggle. Mirrors retain polished silver surfaces; live reflection passes are disabled to reduce rendering work.
+
 ## Discover 2026 through the Time Machine
 
-In **1987**, choose **Child**, walk to the Time Machine on the driveway, and press **Space** or tap **Enter Time Machine**. The first-person view moves down into the photographed inner tube, then reveals the future. The **2026** year button appears after this first trip and stays unlocked in that browser. The earlier years remain available, and either perspective can use the earned future button. A fresh browser cannot bypass discovery with a `?year=2026` link.
+In **1987**, choose **Child**, walk to the Time Machine on the driveway, and press **Space** or tap **Drive Time Machine** to get in. Use the **arrow keys**, **WASD** or the **touch joystick** to drive and steer. Its bicycle handlebars, fork and front wheel turn together, and the sign uses uneven white chalk lettering in a child's handwriting. Press **Space** or tap **Get out** to leave the cart.
+
+While riding, select the separate **Travel to 2026** button when ready. The first-person view settles into the inner tube, then reveals the future with the **garage doors automatically closed**. The **2026** year button appears after this first trip and stays unlocked in that browser. The earlier years remain available, and either perspective can use the earned future button. A fresh browser cannot bypass discovery with a `?year=2026` link.
 
 The future has the modern reference photographs' cool gray roof, pale exterior finishes, a huge spreading oak at the exact childhood oak's root, a low palm-like plant across the front walkway, and much fuller shrubs. The whole surrounding neighborhood appears in color. Its trees and bushes also grow between eras. The approved 1981 and 1987 front-oak sizes remain, and the backyard trees and shrubs are visibly larger in the later childhood setting.
 
@@ -22,15 +33,15 @@ The child visiting 2026 remains **45 inches** high and the parent remains **6 ft
 
 ## Parent and Child perspectives
 
-The **Parent** and **Child** buttons switch the first-person view. In **1981**, the Parent is the mother at 5 ft 6 in and the Child crawls slowly at 12 inches above the floor. In **1987**, the Parent is 6 ft 3 in and the Child is 45 inches high. The selected role follows the year without changing the scale of the home.
+The **Parent** and **Child** buttons sit beneath the other controls and switch the first-person view. In **1981**, the Parent is the mother at 5 ft 6 in and the Child crawls slowly at 12 inches above the floor. In **1987**, the Parent is 6 ft 3 in and the Child is 45 inches high. The selected role follows the year without changing the scale of the home.
 
-The Parent can drive the cars. The Child can ride the bicycle and tricycle, climb the rear fort ladder, move around on its platform, choose the blue slide, and swing. Use **Space** or touch **Interact** for the displayed action. Role changes safely leave the active activity before updating the perspective. [Controls, permissions, heights and transition details](docs/parent-child-play.md).
+The Parent can drive the cars. The Child can ride the bicycle and tricycle, drive the Time Machine in 1987, climb the fixed planks on the back of the fort, move around on its platform, choose the blue slide, and swing. Use **Space** or touch **Interact** for the displayed action. Role changes safely leave the active activity before updating the perspective. [Controls, permissions, heights and transition details](docs/parent-child-play.md).
 
-Only the **Child** sees the red glass behind the garage, the Jeep's decorative machine-gun turret, and a sleeping black Labrador on the front lawn immediately west of 5706. Switching to **Parent** hides these details while keeping the Jeep itself available. The dog remains a child-only detail in all three years; the glass and family Jeep remain absent in 2026.
+Only the **Child** sees the red glass behind the garage, the Jeep's decorative machine-gun turret, and a sleeping black Labrador in the passage between the west neighbor’s house and the shared fence. Switching to **Parent** hides these details while keeping the Jeep itself available. The dog remains a child-only detail in all three years; the glass and family Jeep remain absent in 2026.
 
 ## Neighbors, keepsakes and Space Invaders
 
-The remembered neighbor names appear on curbside mailboxes:
+The remembered neighbor names appear on both sides of the curbside mailboxes. Their street-facing fronts have no name signs:
 
 | Name | House |
 | --- | --- |
@@ -39,9 +50,9 @@ The remembered neighbor names appear on curbside mailboxes:
 | Clinky | Two houses west of 5706, north side |
 | Gold | Two more houses west of Clinky, north side |
 
-In **1987 Child** view, ride the red bicycle to the wooden ramp on **Clinky’s front lawn**. Approach from its low western end, pedal east up the slope and ride off the lip to jump. The modeled wheels follow the boards and the airborne bicycle lands under gravity. The ramp is absent in 1981 and 2026, and the tricycle does not jump from it.
+In **1987 Child** view, ride the red bicycle to the wooden ramp **in the street beside Clinky’s curb**. Approach from its low eastern end, pedal west up the slope and ride off the lip to jump. The ramp keeps its natural wood color in the historical neighborhood. The modeled wheels follow the boards and the airborne bicycle lands under gravity. The ramp is absent in 1981 and 2026, and the tricycle does not jump from it.
 
-The sleeping black Labrador is **Onyx**. In Child view, approach him and press **Space** or tap **Check on Onyx** to see **“Onyx is sleeping.”**
+The sleeping black Labrador is **Onyx**, now 40% smaller and resting on his side farther back between the neighbor’s house and the shared fence. In Child view, approach him and press **Space** or tap **Check on Onyx** to see **“Onyx is sleeping.”**
 
 A navy **Houston Astros cap**, with a mesh back, curved stitched bill, orange star and white H, rests on the north drawer chest in 1981 and the north desk in 1987. A small seated **Mickey Mouse** sits on the yellow bed in 1987. Both are absent in the empty 2026 house.
 
@@ -49,7 +60,7 @@ Mother’s computer now plays **Space Invaders**, with a blue background and whi
 
 ## Room, year and bicycle corrections
 
-The **Lincoln desk** now stands in the northwest living-room corner, opposite the **little decanter table** in the northeast dining-room corner. The desk's walnut writing top, drawers and turned legs are estimated because the supplied views do not resolve its design. In the later **1987** setting, the original ribbed teal sofa moves to the living-room north wall, facing south. Its original geometry is reused, while the family room keeps its later pale-blue sofa. The family-room center table is completely empty in both years.
+The **Lincoln desk** now stands in the northwest living-room corner, opposite the **little decanter table** in the northeast dining-room corner. The supplied `IMG_0071(2).jpeg` now guides its dark mahogany top, layered edge, scalloped apron and curved legs. Hidden joinery and exact dimensions remain interpretations. In the later **1987** setting, the original ribbed teal sofa moves to the living-room north wall, facing south. Its original geometry is reused, while the family room keeps its later pale-blue sofa. The family-room center table is completely empty in both years.
 
 The Yamaha record player sits within the middle of the oak cupboard, replacing a few books. A matching second McIntosh speaker stands to the right of the TV in 1987. The child and office closets have working folding doors, and the upper hall closet has an inward-opening door. Use **Space** or **Interact** near a handle; child-closet detail links open the doors for inspection.
 
@@ -59,9 +70,9 @@ The driveway Time Machine and yellow zip line appear only in **1987**. The red b
 
 ## Backyard fort and patio from the home movies
 
-[Visit the fort](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=fort&year=1987) or [look at the patio corner](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=patio-corner&year=1987). The fort now follows the later reference views: low pitched roof with separate horizontal wood courses, open upper sections, broad vertical wall boards, a straight blue slide with wooden side rails, a sandbox beneath the deck and a wooden ladder behind it. Broad timber legs and crossboards refine the swing frame. The existing position, swing arrangements and lighter-1981/darker-1987 wood remain.
+[Visit the fort](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=fort&year=1987) or [look at the patio corner](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=patio-corner&year=1987). The fort now follows the later reference views: low pitched roof with separate horizontal wood courses, open upper sections, broad vertical wall boards, a straight blue slide with wooden side rails, a sandbox beneath the deck and horizontal climbing planks fixed to its rear posts. Broad timber legs and crossboards refine the swing frame. The belt swing remains in 1981; the yellow-rope trapeze replaces it in the same bay in 1987, alongside the separate glider. The beam has no added extension. The existing position and lighter-1981/darker-1987 wood remain.
 
-A cascading fern hangs in the patio corner beside the pale shelf and its two curved brackets. Jared confirms that the small wooden bug box belongs on this shelf; its mesh viewing wall sits alongside the blue container and potted plant. The incorrect lantern beside the garage hammock attachment has been removed. [Sandbox close view](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=fort-sandbox&year=1987) · [Bug box](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=bug-box&year=1987) · [Reference details](docs/BACKYARD_VIDEO_REFINEMENTS.md)
+A cascading fern hangs in the southeast patio corner between the south and east walls, beside the small window. The pale shelf and its two curved brackets remain on the west wall. Jared confirms that the small wooden bug box belongs on this shelf; its mesh viewing wall sits alongside the blue container and potted plant. The incorrect lantern beside the garage hammock attachment has been removed. [Sandbox close view](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=fort-sandbox&year=1987) · [Bug box](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=bug-box&year=1987) · [Reference details](docs/BACKYARD_VIDEO_REFINEMENTS.md)
 
 ## Garage from the home movies
 
@@ -93,11 +104,11 @@ The table has exactly the same **position, orientation and dimensions** in both 
 
 ## Dining room and its connection to the kitchen
 
-[Enter the dining room](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=dining&year=1987). Its width now follows the kitchen, while the living room follows the family room. A short wall continues from the kitchen/family divider. Tan walls and a white chair rail distinguish the dining room, with the oval table and six chairs centered inside it. The north doorway enters the kitchen from the dining room.
+[Enter the dining room](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=dining&year=1987). Its width now follows the kitchen, while the living room follows the family room. A short wall continues from the kitchen/family divider. Reddish tan walls and a long white chair rail follow `IMG_0071(2).jpeg`, with the oval table and six chairs centered inside the dining room. The north doorway enters the kitchen from the dining room.
 
-![Tan dining room with white chair rail](dist/previews/oval-dining.webp)
+![Dining room with white chair rail](dist/previews/oval-dining.webp)
 
-The return is provisionally 1.65 m long and the chair rail is 0.87 m above the floor. Its exact length and paint shade remain estimates. The Lincoln desk occupies the northwest living-room corner against the living side of the return. The small curved walnut decanter table occupies the northeast dining-room corner directly opposite it, clear of the kitchen approach. Both pieces appear in both years. The cabinet photo guides the table's form; the Lincoln desk's exact joinery and dimensions remain an interpretation.
+The return is provisionally 1.65 m long. The white chair-protection strip is centered three feet above the floor, with the new photograph guiding the warm reddish tan paint. The Lincoln desk occupies the northwest living-room corner against the living side of the return. The small curved walnut decanter table occupies the northeast dining-room corner directly opposite it, clear of the kitchen approach. Both pieces appear in both years. The cabinet photo guides the table's form; the Lincoln desk's exact joinery and dimensions remain an interpretation.
 
 ## Front living room
 
@@ -119,7 +130,7 @@ Turn left just inside the front door or choose **Rooms** and select **Living**. 
 | --- | --- |
 | ![Round cabinet](dist/previews/round-cabinet.webp) | ![Hatching bird](dist/previews/hatchling.webp) |
 
-The carved man, two books and lamp sit on the three-foot chest. The chair faces into the room beside the silver service at the window. The dresser was modeled from a present-day photograph of the original piece. Its mirror reflects the house as you move. The family and carriage sit on the marble with three pieces of crystal. The bird has a separate round cabinet just west of the dresser, on the living side of the corrected room boundary. The dining room is beyond the short dividing wall.
+The carved man, two books and lamp sit on the three-foot chest. The chair faces into the room beside the silver service at the window. The dresser was modeled from a present-day photograph of the original piece. Its mirror retains a polished silver surface, with live reflections disabled. The family and carriage sit on the marble with three pieces of crystal. The bird has a separate round cabinet just west of the dresser, on the living side of the corrected room boundary. The dining room is beyond the short dividing wall.
 
 ## Entrance hall
 
@@ -183,7 +194,7 @@ Both years share this arrangement. The worktops follow the southwest corner of t
 
 ## Parents’ bathroom
 
-[Enter the bathroom](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=parents-bath&year=1987) from the bedroom side. Move across the vanity to see the south wall mirror reflect the room and doorway. [Look down at the sink](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=bath-counter&year=1987) for the diagonal tile joints, two brushes, pink jar and wall-mounted soap dish. The [floral picture](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=bath-picture&year=1987) beside the plant uses the frame and picture surface from IMG_0133.
+[Enter the bathroom](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=parents-bath&year=1987) from the bedroom side. The south wall mirror retains its polished silver surface; live reflections are disabled to remove their extra rendering passes. [Look down at the sink](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=bath-counter&year=1987) for the diagonal tile joints, two brushes, pink jar and wall-mounted soap dish. The [floral picture](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=bath-picture&year=1987) beside the plant uses the frame and picture surface from IMG_0133.
 
 [Look under the sink](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=bath-stool&year=1987) and press **Space** or tap **Interact** to pull the wicker stool forward. Repeat to tuck it back. Walking returns the low camera to standing height.
 
@@ -196,9 +207,9 @@ The photos guide both years. The dimensions, exact shades, hardware and the posi
 
 ## Parents’ bedroom
 
-[Step inside](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=parents&year=1987) to see the curved walnut headboard, blue bedding and apricot pillows. The two small bedside cabinets hold lamps and books. Beside the [needlepoint chair](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=needlepoint&year=1987), press Space or tap Interact to open the west closet.
+[Step inside](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=parents&year=1987) to see the curved walnut headboard, pale blue bedding, salmon shams with a broad red-orange stripe, and a salmon-peach folded blanket, following `IMG_0127(2).jpeg`. The two small bedside cabinets hold lamps and books. Beside the [needlepoint chair](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=needlepoint&year=1987), press Space or tap Interact to open the west closet.
 
-[Face the east dresser](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=vanity&year=1987) and walk a few steps to change the reflection in the arched mirror. Walk mode renders the room from the reflected eye position. There is no player model in this first-person view. Take a closer look at the [Russian box](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=lacquer-box&year=1987) and the [crystal bottles](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=flacons&year=1987). The miniature is the picture inside the lid border from IMG_0124. The [south chest](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=tall-chest&year=1987) stands 4½ feet tall.
+[Face the east dresser](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=vanity&year=1987) to see the arched mirror. Mirrors keep their frames and polished silver surfaces. Live reflections are disabled to remove the additional scene-rendering passes and reduce graphics load. Take a closer look at the [Russian box](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=lacquer-box&year=1987) and the [crystal bottles](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=flacons&year=1987). The miniature is the picture inside the lid border from IMG_0124. The [south chest](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=tall-chest&year=1987) stands 4½ feet tall.
 
 The same arrangement appears in both years. The indoor tree is visible beside the bed and the dresser. Its species, the embroidery, exact furniture dimensions and the scenes in the partly visible wall frames are interpretations. These previews use the scene geometry with offline lighting.
 
@@ -245,7 +256,9 @@ In the [1987 closet](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?vi
 
 On the [red bedroom shelf](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=portraits&year=1987), the blue frame holds Jared’s great-grandmother. The red frames hold his paternal grandparents and maternal grandfather, in that order. The last photo uses the portion visible beside the shelf edge. A white **DM Reser** label floats above the swirls of color inside the glass ball.
 
-The [driveway Time Machine](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=time-machine&year=1987) exists only in 1987. Choose **Child**, then use **Space** or tap **Enter Time Machine** beside the clock to discover 2026; the year controls remain available to return. The yellow zip line, including its cable and triangular handhold, is also absent in 1981. At the [1987 playset](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=glider&year=1987), use **Push glider** to set the wooden seat in motion. The Summer 1984 photograph guided the later playset, with the toddler seat retained in 1981. The separate yellow rope trapeze hangs from a short extension beside the A-frame. Its exact location is an estimate.
+The [driveway Time Machine](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=time-machine&year=1987) exists only in 1987. Choose **Child**, then use **Space** or tap **Drive Time Machine** beside the clock to get in. Drive with the arrow keys, WASD or touch joystick, and choose **Travel to 2026** when ready. **Space** or **Get out** leaves the cart. The yellow zip line, including its cable and triangular handhold, is also absent in 1981.
+
+At the [1987 playset](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=glider&year=1987), use **Push glider** to set the wooden seat in motion. The Summer 1984 photograph guided that separate glider, with the toddler seat retained in 1981. The ordinary black belt swing remains in 1981, and the yellow-rope trapeze replaces it in the same bay in 1987. There is no added beam extension. The fort's rear climb uses horizontal planks fixed to its posts.
 
 | Bedroom | Outdoors |
 | --- | --- |
@@ -661,7 +674,7 @@ The dedicated slideshow verification runs with `node scripts/verify_tv_slideshow
 - **Front / Backyard:** inspect the exterior from ground-level viewpoints.
 - **Walk:** use W/Up and S/Down to move forward/backward. A/Left and D/Right turn. Drag to look. Touch users have a pad that moves forward/backward and turns.
 - **Double speed:** quickly tap forward, release, then press and hold forward again. The second held press enables 2× walking speed or boosted driving speed until released. The 1981 crawling baby stays slow and does not boost. Touch uses the same quick forward tap, release, then hold on the movement pad. Shift remains an optional keyboard shortcut. The separate speed button and walking arrow tutorial have been removed.
-- **Space / Interact:** perform the displayed action. The Parent can enter and safely exit cars; the Child can ride cycles, climb the fort ladder, choose the slide, or swing. Both can use ordinary household interactions such as the television, computer and closet doors. See [Parent and Child controls](docs/parent-child-play.md).
+- **Space / Interact:** perform the displayed action. The Parent can enter and safely exit cars; the Child can ride cycles, drive the Time Machine in 1987, climb the fort’s fixed rear planks, choose the slide, or swing. Both can use ordinary household interactions such as the television, computer and closet doors. See [Parent and Child controls](docs/parent-child-play.md).
 - **Driving, Parent only:** Up/W accelerates, Down/S brakes then reverses, and Left/Right or A/D steers. A chase camera follows. Cars coast when released and stop against the house, fences, other cars, pool and equipment. A normal 6 m/s speed cap and 12 m/s boost suit the small site; these are arcade controls, not a simulation of each vehicle's real performance.
 - **Compass:** the Galleria-style green readout shows facing direction and degrees clockwise from north. It follows the viewing camera while walking, driving and orbiting; room plans remain north-up.
 - **Changing views:** pauses the current car, cycle or play activity. Returning to Walk resumes it. Choosing **Enter this room** leaves the activity and moves the visitor to clear floor inside the selected room. Losing focus or hiding the browser tab clears held controls and pauses active motion.

@@ -1,13 +1,13 @@
-/* The dining room is tan with a white chair rail, as Jared remembers it.
+/* Reddish tan dining walls and a long white chair rail follow IMG_0071(2).
  * Finish skins follow the real room walls and preserve every door/window
- * opening. The hue and rail height are estimates pending the new photos.
+ * opening. Jared places the protective rail about three feet above the floor.
  */
 import {createFurnishingKit} from './furnishing-kit.js';
 
 export const diningRoomFinish=Object.freeze({
-  tan:0xc7ad88,
+  tan:0xc08065,
   white:0xf7f5ef,
-  chairRailHeight:.87,
+  chairRailHeight:3*.3048,
   chairRailBandHeight:.064,
   skinThickness:.004,
 });
@@ -20,12 +20,12 @@ export function buildDiningRoomShell(THREE,site,plan){
   const xs=room.polygon.map(p=>p[0]),zs=room.polygon.map(p=>p[1]);
   const L=Math.min(...xs),R=Math.max(...xs),N=Math.min(...zs),S=Math.max(...zs);
   const cx=(L+R)/2,cz=(N+S)/2,H=plan.wallTop-plan.floorY,t=plan.wallThickness??.12;
-  const kit=createFurnishingKit(THREE,plan,'Tan dining room and white chair rail');
-  const tan=kit.material('Dining room warm tan wall paint',diningRoomFinish.tan,{wood:false,roughness:.95});
+  const kit=createFurnishingKit(THREE,plan,'Reddish tan dining room and white chair rail');
+  const tan=kit.material('Dining room reddish tan wall paint',diningRoomFinish.tan,{wood:false,roughness:.95});
   const white=kit.material('Dining room white chair rail and skirting',diningRoomFinish.white,{wood:false,roughness:.68});
-  const shell=kit.item({id:'dining-wall-finish',name:'Tan dining room with white chair rail',roomId:'dining',
+  const shell=kit.item({id:'dining-wall-finish',name:'Reddish tan dining room with white chair rail',roomId:'dining',
     x:cx,z:cz,width:R-L-.008,depth:S-N-.008,height:H,collide:false,category:'wall-finish',symbol:'wall',
-    notes:'Tan dining-facing walls and a white protective chair rail follow Jared’s recollection. Exact hue, rail profile and height are estimates. Existing door and window openings remain clear.'});
+    sourcePhoto:'IMG_0071(2).jpeg',notes:'The supplied photograph shows warm reddish tan walls and a long white chair-protection strip. The rail is centered three feet above the floor as Jared specifies. Existing door and window openings remain clear.'});
   const surfaces=[],panels=[],chairRails=[],skirting=[],apertures=[];
   const planeSkin=diningRoomFinish.skinThickness,paintOffset=.0025;
 
@@ -112,7 +112,7 @@ export function buildDiningRoomShell(THREE,site,plan){
 
   const result=kit.finish();
   result.group.userData={...result.group.userData,roomId:'dining',
-    finishEvidence:'Jared’s description; exact tan shade and chair-rail dimensions are estimates.',
+    finishEvidence:'IMG_0071(2).jpeg and Jared’s correction: reddish tan walls, with the white protective chair rail about three feet above the floor.',
     ...diningRoomFinish,surfaces,panels,chairRails,skirting,apertures,
     livingFacePainted:false,doorwaysUnchanged:true,windowsUnchanged:true};
   let visible=true,cutaway=false;
@@ -121,7 +121,7 @@ export function buildDiningRoomShell(THREE,site,plan){
     setVisible(on){visible=Boolean(on);result.setVisible(visible);apply();},
     setCutaway(on){cutaway=Boolean(on);apply();},
     notes:[
-      'The dining room has tan walls and a white chair rail. The warm tan color, 87 cm rail height and molding profile are estimates from Jared’s description pending the new reference photographs.',
+      'The dining room follows IMG_0071(2): warm reddish tan walls and a long white chair rail centered 0.9144 m (three feet) above the floor. The rail continues across each uninterrupted back-wall span and stops at the doorway casing.',
       'Thin finish skins cover only dining-facing wall surfaces. The kitchen doorway and all existing exterior windows remain open, and the living side of the partial wall retains its existing finish.',
       'The finish is shared by 1981 and 1987, adds no walking obstacle, and hides in room-plan/cutaway views.'
     ]};

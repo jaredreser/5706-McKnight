@@ -5,7 +5,8 @@
  * Flat, batched geometry needs no canvas, image assets, fonts, or network.
  */
 export function addGarageEagleRug(THREE,kit,site,bounds){
-  const width=2.50,depth=1.03,height=.012,bottom=.001;
+  const originalWidth=2.50,originalDepth=1.03,scale=.5;
+  const width=originalWidth*scale,depth=originalDepth*scale,height=.012,bottom=.001;
   const x=bounds.right-1.78,z=bounds.back+1.43;
   const palette={cream:'#e7d6ad',navy:'#192c43',darkRed:'#702d35'};
   const sourcePhoto=['IMG_0236.jpeg','IMG_0237.jpeg'];
@@ -13,7 +14,7 @@ export function addGarageEagleRug(THREE,kit,site,bounds){
     id:'garage-eagle-rug',name:'Cream, navy and dark red eagle garage rug',
     roomId:'garage',category:'detail',symbol:'rug',x,z,width,depth,height,bottom,
     yaw:0,collide:false,eras:[1981,1987],palette,sourcePhoto,
-    notes:'IMG_0236 and IMG_0237 show the eagle rug directly in front of the workbench. Jared confirmed cream, navy blue, dark red, outspread wings and stars. Dimensions, feather details and star arrangement are interpreted; no exact star count is claimed.'
+    notes:'IMG_0236 and IMG_0237 show the eagle rug directly in front of the workbench. Jared confirmed cream, navy blue, dark red, outspread wings and stars. Its width and depth are each reduced by half at his request; its center, artwork and thin backing remain. Feather details and star arrangement are interpreted; no exact star count is claimed.'
   });
   const material={
     navy:kit.material('Garage eagle rug navy woven border',0x192c43,{wood:false,roughness:1}),
@@ -22,7 +23,7 @@ export function addGarageEagleRug(THREE,kit,site,bounds){
   };
   // Every surface is horizontal and remains inside the single declared rug
   // footprint. Its thin backing is visible at the edge without blocking feet.
-  const backing=kit.box(rug,'Navy rug backing and bound edge',width,.009,depth,0,.0045,0,material.navy);
+  const backing=kit.box(rug,'Navy rug backing and bound edge',originalWidth,.009,originalDepth,0,.0045,0,material.navy);
   backing.castShadow=false;
   function polygon(points){
     const shape=new THREE.Shape();
@@ -142,6 +143,7 @@ export function addGarageEagleRug(THREE,kit,site,bounds){
     [0,.376,.030],[.25,.376,.029],[.51,.373,.027],[.77,.365,.027],
     [-.88,-.235,.033],[-.49,-.275,.030],[.49,-.275,.030],[.88,-.235,.033]])star(cx,cy,r);
 
+  rug.scale.set(scale,1,scale);
   const placement={x,z,width,depth,height,bottom,yaw:0,
     surfaceY:site.garage.wallY+bottom,
     description:'In front of the northeast workbench, long edge parallel to the north wall.'};

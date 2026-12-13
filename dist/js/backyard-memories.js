@@ -403,7 +403,7 @@ export function buildBackyardMemories(THREE,site,travelTo){
     yaw:.55,symbol:'fort',sourcePhotos:['IMG_0023.jpeg','IMG_0247.jpeg','IMG_0250.jpeg','IMG_0252.jpeg','IMG_0253.jpeg'],
     photoRefinements:{roof:'Low gable with overlapping horizontal timber courses and overhanging eaves',
       slide:'Straight flat blue bed between raised wooden side rails',sandbox:'Pale sand within a low timber border under the raised deck',
-      ladder:'Wooden ladder at the rear, opposite the slide',dimensionsEstimated:true},
+      ladder:'Horizontal plank rungs fixed directly to the rear fort posts',dimensionsEstimated:true},
     notes:'The new photographs establish the low pitched timber roof, broad boarded sides, open upper windows and straight blue slide with thick wooden rails. Jared confirms a sandbox below the deck and a ladder behind the fort. The established center, rotation, 2.0 m platform and 1.30 m deck are preserved; roof overhang, sand depth and concealed construction remain estimates. Timber is lighter in 1981 and darker in 1987. In Child view, Space climbs the rear ladder; the child can move on the deck and separately choose the slide or climb down.'
   });
   {
@@ -478,19 +478,15 @@ export function buildBackyardMemories(THREE,site,travelTo){
     for(const x of [-1.195,1.195])for(const side of [-1,1]){
       timberBeam(p,'Fort gable verge timber trim',[x,3.335,0],[x,3.007,side*1.22],.055,.055,materials.fortRoof[0]);
     }
-    // Five broad treads climb the rear face, opposite the slide. The square
-    // wooden stringers extend just above deck level as visible handholds.
-    for(const x of [-.38,.38]){
-      timberBeam(p,'Fort rear ladder rectangular wooden stringer',[x,.05,2.02],[x,1.56,.83],.075,.10,materials.fortFrame);
-      for(let i=0;i<6;i++){
-        const t0=i/6,t1=(i+1)/6,z0=2.02-1.19*t0,z1=2.02-1.19*t1;
-        localCollision('backyard-fort','Rear ladder wooden stringer segment',p,x,(z0+z1)/2,.085,Math.abs(z1-z0)+.10,.05+1.51*t0-.04,.05+1.51*t1+.04);
-      }
-    }
+    // The remembered ladder is simply boards nailed across the fort's rear
+    // posts. There is no freestanding ladder or backward-projecting stringer.
     for(let i=0;i<5;i++){
-      const t=(i+1)/5,yy=.06+t*1.24,zz=2.02-t*1.01;
-      box(p,'Fort rear wooden ladder tread',.78,.065,.18,0,yy,zz,materials.fortWood[1]);
-      localCollision('backyard-fort','Rear ladder timber tread',p,0,zz,.78,.18,yy-.033,yy+.033);
+      const yy=.24+i*.24,zz=1.015;
+      box(p,'Fort rear fixed climbing plank',1.95,.115,.075,0,yy,zz,materials.fortWood[1]);
+      localCollision('backyard-fort','Rear ladder fixed climbing plank',p,0,zz,1.95,.075,yy-.0575,yy+.0575);
+      for(const xx of [-.91,.91]){
+        const nail=cylinder(p,'Rear climbing plank nail',.004,.004,.004,xx,yy,zz+.039,materials.darkmetal,7);nail.rotation.x=Math.PI/2;
+      }
     }
     localCollision('backyard-fort','Raised fort platform',p,0,0,2.03,2.03,1.18,1.4);
     // The photographed slide is one straight blue surface, edged with thick
@@ -511,9 +507,9 @@ export function buildBackyardMemories(THREE,site,travelTo){
     }
   }
   {
-    const p=makeItem('backyard-fort-swings','Two-place playset frame and black belt swing',6.0,-20.7,4.70,1.82,2.47,{
+    const p=makeItem('backyard-fort-swings','Two-place timber playset frame',6.0,-20.7,4.70,1.82,2.47,{
       yaw:.55,symbol:'swing',confirmedPlacement:true,sourcePhotos:['IMG_0023.jpeg','IMG_0245.jpeg','IMG_0247.jpeg','IMG_0251.jpeg'],
-      notes:'Broad rectangular timber A-frame legs, three horizontal tie boards and the high beam follow the new photographs. The regular seat remains a deeply curved black belt on silver chains. The established beam and swing anchors are preserved. Its other slot has the photographed wood toddler seat in 1981 and the remembered brown horse glider in 1987; the Summer 1984 photograph falls between the two walkthrough years.'
+      notes:'Broad rectangular timber A-frame legs, three horizontal tie boards and the high beam follow the new photographs. The first bay holds a deeply curved black belt on silver chains in 1981 and a wooden trapeze on yellow rope in 1987. The established beam and swing anchors are preserved without an extension. Its other slot has the photographed wood toddler seat in 1981 and the remembered brown horse glider in 1987; the Summer 1984 photograph falls between the two walkthrough years.'
     });
     box(p,'Swing beam',3.56,.14,.14,-2.65,2.36,.1,materials.fortFrame);
     for(const z of [-.70,.90]){
@@ -532,6 +528,7 @@ export function buildBackyardMemories(THREE,site,travelTo){
       }
     }
     {
+      const beltStart=p.children.length;
       const x=-2.02,half=.285,seatY=xx=>.52+.24*Math.pow(Math.abs(xx)/half,2.35),shape=new THREE.Shape();
       for(let i=0;i<=32;i++){const xx=-half+i*half/16;i?shape.lineTo(xx,seatY(xx)):shape.moveTo(xx,seatY(xx));}
       for(let i=32;i>=0;i--){const xx=-half+i*half/16;shape.lineTo(xx,seatY(xx)-.015);}shape.closePath();
@@ -550,8 +547,10 @@ export function buildBackyardMemories(THREE,site,travelTo){
         torus(p,'Swing beam eye bolt',.025,.007,xx,2.315,.10,materials.darkmetal,false,12);
       }
       localCollision('backyard-fort-swings','Curved black belt swing seat',p,x,.1,.60,.23,.50,.80);
+      colliders.at(-1).eras=[1981];
+      for(const mesh of p.children.slice(beltStart))mesh.traverse(part=>{if(part.isMesh)part.userData.eras=[1981];});
       pendulumDefinitions.push({id:'playset-belt',itemId:'backyard-fort-swings',name:'Black belt swing',motion:'play-belt-swing',parent:p,
-        pivot:[x,2.315,.10],seat:[x,.5275,.10],eras:[1981,1987],colliderName:'Curved black belt swing seat'});
+        pivot:[x,2.315,.10],seat:[x,.5275,.10],eras:[1981],colliderName:'Curved black belt swing seat'});
     }
   }
   const secondSwingX=6.0-3.32*Math.cos(.55)+.10*Math.sin(.55);
@@ -567,7 +566,7 @@ export function buildBackyardMemories(THREE,site,travelTo){
     pendulumDefinitions.push({id:'playset-toddler',itemId:'backyard-toddler-swing',name:'Wooden toddler swing',motion:'play-toddler-swing',parent:p,
       pivot:[0,2.31,0],seat:[0,.506,0],eras:[1981],colliderName:'Wooden playset toddler seat'});
   }
-  const helpers={makeItem,box,rod,roundedBlock,curveRod,torus,cylinder,localCollision,materials,floorY};
+  const helpers={makeItem,box,rod,roundedBlock,curveRod,torus,cylinder,localCollision,materials,floorY,pendulumDefinitions};
   const startGlider=addPlaysetDetails(THREE,kit,helpers);
   const machine=drivewayTimeMachine(THREE,kit,helpers,{year:()=>result.getEra(),go:year=>travelTo?.(year)});
 
@@ -939,11 +938,16 @@ export function buildBackyardMemories(THREE,site,travelTo){
     }
   }
   const result=kit.finish();
+  machine.bindModel(result);colliders.push(...machine.colliders);
+  // The kit's shared furniture policy also applies to outdoor hand-authored
+  // collider lists, including the picnic benches, lawn chair and patio set.
+  const walkThroughItems=new Set(result.items.filter(item=>item.walkThrough).map(item=>item.id));
+  for(let i=colliders.length-1;i>=0;i--)if(walkThroughItems.has(colliders[i].itemId))colliders.splice(i,1);
   const glider=startGlider(result,colliders);
   const play={
     fort:{id:'backyard-fort',eras:[1981,1987],isAvailable:()=>result.group.visible&&[1981,1987].includes(result.getEra()),x:6,z:-20.7,yaw:.55,floorY,deckY:floorY+1.3375,
       deck:{minX:-.75,maxX:.75,minZ:-.73,maxZ:.73},
-      ladder:{ground:[0,0,2.55],foot:[0,.06,1.98],top:[0,1.3375,1.01],deck:[0,1.3375,.60]},
+      ladder:{ground:[0,0,2.10],approach:[0,0,1.48],foot:[0,.06,1.25],top:[0,1.3375,1.12],deck:[0,1.3375,.60]},
       slide:{start:[0,1.35,-1.03],end:[0,.13,-3.70],ground:[0,0,-4.48]}},
     swings:pendulumDefinitions.map(definition=>createSwingMotion(THREE,result,colliders,definition)),
   };
@@ -989,7 +993,7 @@ export function buildBackyardMemories(THREE,site,travelTo){
     if(role!=='parent'&&role!=='child')return false;
     perspective=role;applyPerspective();return true;
   };
-  for(const collider of colliders)collider.eras=[...result.items.find(item=>item.id===collider.itemId).eras];
+  for(const collider of colliders)collider.eras=[...(collider.eras??result.items.find(item=>item.id===collider.itemId).eras)];
   const applyColliderEra=()=>{for(const collider of colliders)collider.enabled=outdoorVisible&&collider.eras.includes(result.getEra());};
   const setEra=year=>{
     const activeYear=result.setEra(year);
@@ -999,23 +1003,23 @@ export function buildBackyardMemories(THREE,site,travelTo){
       stableMeshCount,stableColliderCount:colliders.length,dimensionsEstimated:true};
     for(const [material,fresh,weathered] of playsetFinishes)material.color.setHex(activeYear===1981?fresh:weathered);
     result.group.userData.playsetFinish=activeYear===1981?'Fresh light natural wood':'Darker weathered wood in the later view';
-    glider.update(0);applyColliderEra();applyPerspective();return activeYear;
+    glider.update(0);applyColliderEra();machine.syncEra();applyPerspective();return activeYear;
   };
-  const setVisible=on=>{outdoorVisible=Boolean(on);result.setVisible(on);applyColliderEra();applyPerspective();};
+  const setVisible=on=>{outdoorVisible=Boolean(on);result.setVisible(on);applyColliderEra();machine.syncEra();applyPerspective();};
   setEra(result.getEra());
-  return {...result,colliders,setEra,setVisible,setPerspective,getPerspective:()=>perspective,play,update:glider.update,interactives:[glider.control,machine],notes:[
+  return {...result,colliders,setEra,setVisible,setPerspective,getPerspective:()=>perspective,play,timeMachine:machine,update:glider.update,interactives:[glider.control,machine],notes:[
     'Outdoor objects follow the hand-drawn layout, later recollections and family photographs. Dimensions and concealed placement details remain provisional.',
     'The white inflatable pool follows IMG_9949, with an estimated 1.80 m outside diameter, 0.20 m rim height and about 0.10 m of shallow water. Original little blue fish and boat marks evoke its printed vinyl.',
     'The photographed hammock is an open cotton rope net with wooden spreaders, anchored directly to the garage east wall and nearby tree. Jared requested that its bed allow walking through; the garage wall and tree trunk remain solid. A small slatted child swing hangs nearby as in the March 1982 image.',
     'The 1981 patio retains the earlier pale turquoise/cream web chairs and slatted table. In 1987, IMG_0053 replaces that set with blue metal armchairs, thick gray cushions with exactly four tuft buttons in a square on each backrest, a circular glass table, a large blue umbrella with white trim, and a flower planter surrounding its pole. The remembered table center stays fixed; exact dimensions, open canopy profile and concealed bracing remain estimates.',
-    'IMG_0243 and IMG_0244 refine the corner fern, pale shelf with two curved brackets, blue container, tan plant pot and coiled patio hose. Jared confirms the small wooden mesh-sided bug box belongs on this shelf. Its exact dimensions and hidden structure are interpreted. The incorrect lantern near the garage hammock attachment is removed, following his correction and IMG_0246.',
+    'IMG_0243 and IMG_0244 refine the fern, now placed in the southeast patio corner beside the small hall window, and the pale shelf with two curved brackets, blue container, tan plant pot and coiled patio hose. Jared confirms the small wooden mesh-sided bug box belongs on this shelf. Its exact dimensions and hidden structure are interpreted. The incorrect lantern near the garage hammock attachment is removed, following his correction and IMG_0246.',
     'IMG_0032 and IMG_0101 show a striped woven lawn chair with a tubular aluminum frame. Its lawn position, dimensions and presence in both years are inferred. It leaves existing patio furniture, wall planting and the 1981 spring horse clear.',
-    'The fort keeps its established position, 2.0 m platform and 1.30 m deck. IMG_0247 and IMG_0250 through IMG_0253 refine its low pitched timber roof, open upper windows, broad vertical sides and straight blue slide with wooden rails. Jared confirms the sand bed below the deck and wooden ladder behind it. The new A-frame has broad timber legs and three crossboards from IMG_0245. The timber remains light in 1981 and darker in 1987, with the established black belt swing and era-specific toddler seat or glider. Child view can climb the rear ladder, explore the deck, choose the blue slide and ride the era-appropriate swing seats. Roof dimensions, sand depth and concealed construction are estimates.',
+    'The fort keeps its established position, 2.0 m platform and 1.30 m deck. IMG_0247 and IMG_0250 through IMG_0253 refine its low pitched timber roof, open upper windows, broad vertical sides and straight blue slide with wooden rails. Jared confirms the sand bed below the deck and wooden ladder behind it. The new A-frame has broad timber legs and three crossboards from IMG_0245. The timber remains light in 1981 and darker in 1987, with the black belt swing and toddler seat in 1981. The yellow-rope trapeze replaces the belt swing on the original beam in 1987, alongside the separate glider. The rear climbing planks are fixed directly across the fort posts. Child view can climb the rear ladder, explore the deck, choose the blue slide and ride the era-appropriate swing seats. Roof dimensions, sand depth and concealed construction are estimates.',
     'The orange-and-yellow child table and low benches from IMG_0024 sit on the backyard lawn in both years. The tabletop color, thick rounded edge and orange ends are photo-supported; dimensions, hidden bench structure and placement are inferred. The matching food bowl and cup belong in the kitchen.',
     'Both basketball hoops face the street. The large hoop is mounted at the center of the garage; the other is a low plastic toy.',
-    'The driveway Time Machine and the entire cable with its yellow triangular two-handled grip appear only in 1987, as Jared confirms they were absent in 1981. The Time Machine interaction is also unavailable in 1981. Yellow handhold and trolley pieces keep their original color across the boundary; the neighboring east support tree remains present and monochrome in both years.',
+    'The driveway Time Machine and the entire cable with its yellow triangular two-handled grip appear only in 1987, as Jared confirms they were absent in 1981. The Time Machine has a chalk-lettered sign, linked bicycle steering and a wheeled frame that the child can drive in 1987 before traveling to 2026. Yellow handhold and trolley pieces keep their original color across the boundary; the neighboring east support tree remains present and monochrome in both years.',
     'Red glass fragments lie behind the garage in both childhood years and are visible only in Child view. Their scatter is decorative and does not block movement. They remain absent in 2026.',
-    'Only solid trunks, pool water/sidewalls, play-structure parts and furniture block movement. The hammock, tree crowns, suspension ropes and cable allow walking through.',
+    'Solid trunks, pool water/sidewalls and play-structure parts block movement. All tables, chairs and benches allow walking through, as do the hammock, tree crowns, suspension ropes and cable.',
     'The aerial-calibrated house, garage, paving and lot remain unchanged. Grounds separately models the same front oak from sapling to mature tree, growing foundation hedges and the low palm-like plant in the 2026 reference photos.',
     'Trees grow at fixed roots between 1981, 1987 and 2026. In 2026 all childhood equipment, patio objects, pots and garden fixtures disappear, leaving the larger trees and overgrown perimeter bushes. Vegetation dimensions are visual estimates.'
   ]};

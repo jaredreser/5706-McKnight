@@ -263,9 +263,10 @@ export function buildNeighborhood(THREE,site,mats={}){
   const needleGeometry=new THREE.BufferGeometry();needleGeometry.setAttribute('position',new THREE.Float32BufferAttribute(needlePositions,3));needleGeometry.computeVertexNormals();needleGeometry.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(needlePositions.length/3*2),2));
   instances('Batched photographed gray pine needles',needleGeometry,pineNeedles,needleTransforms,needleColors);
   // Use the adjacent modeled frontage, not a guessed historical address. The
-  // resting dog is on its east lawn, clear of its oak, hedges, drive and walk.
+  // resting dog lies farther back in the side passage between that house and
+  // the shared fence, clear of the wall and the driveway on its other side.
   const westNeighbor=config.lots.filter(lot=>lot.side==='north'&&lot.centerX<site.lot.x0).sort((a,b)=>b.centerX-a.centerX)[0];
-  const sleepingLabrador=westNeighbor?buildSleepingLabrador(THREE,{x:westNeighbor.houseX+4.69,y:Y,z:westNeighbor.frontZ+3.75,yaw:-.30,hostLotId:westNeighbor.id}):null;
+  const sleepingLabrador=westNeighbor?buildSleepingLabrador(THREE,{x:(westNeighbor.houseX+westNeighbor.width/2+site.lot.x0)/2,y:Y,z:westNeighbor.frontZ-4.35,yaw:-Math.PI/2,hostLotId:westNeighbor.id}):null;
   if(sleepingLabrador)group.add(sleepingLabrador.group);
   const details=buildNeighborhoodDetails(THREE,site);group.add(details.group);colliders.push(...details.colliders);
   let stableMeshCount=0;group.traverse(object=>{if(object.isMesh)stableMeshCount++;});

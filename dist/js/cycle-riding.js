@@ -42,9 +42,9 @@ function insidePolygon(x,z,points){
   return inside;
 }
 
-export function createCycleRidingController({THREE,site,photoProps,garage,colliders,surfaceHeight,getProfile,ramps=[]}){
+export function createCycleRidingController({THREE,site,photoProps,garage,colliders,surfaceHeight,getProfile,ramps=[],extraRideables=[]}){
   if(typeof getProfile!=='function')throw new TypeError('Cycle riding requires the current visitor profile.');
-  const cycles=[...(photoProps?.rideables||[]),...(garage?.rideables||[])],tuning=cycleRidingTuning;
+  const cycles=[...(photoProps?.rideables||[]),...(garage?.rideables||[]),...extraRideables],tuning=cycleRidingTuning;
   const bounds=site.bounds||site.lot,cameraPosition=new THREE.Vector3(),cameraTarget=new THREE.Vector3();
   let active=null,lastExit=null;
   const buildingVolumes=[],h=site.house;
@@ -72,6 +72,7 @@ export function createCycleRidingController({THREE,site,photoProps,garage,collid
     return {x:p.x+x*c+z*s,z:p.z-x*s+z*c};
   }
   function eyeHeight(cycle){
+    if(Number.isFinite(cycle.seatedEyeHeight))return cycle.seatedEyeHeight;
     const eye=Number.isFinite(profile().eyeHeight)?profile().eyeHeight:1.143;
     return cycle.kind==='bicycle'?.72+eye*.40:.33+eye*.50;
   }
@@ -263,7 +264,7 @@ export function createCycleRidingController({THREE,site,photoProps,garage,collid
       }else {state.phase='ground';state.rampId=null;rememberGround(state,x,y,z,yaw);}
     }
     state.pitch=pitch;
-    cycle.updatePose({x,y,z,yaw:Math.atan2(Math.sin(yaw),Math.cos(yaw)),pitch,distance});
+    cycle.updatePose({x,y,z,yaw:Math.atan2(Math.sin(yaw),Math.cos(yaw)),pitch,distance,steering:state.steering});
   }
   function exit(){
     if(!active)return null;
@@ -298,13 +299,13 @@ export function createCycleRidingController({THREE,site,photoProps,garage,collid
     const cycle=active.cycle;if(!settle(active)){pause();return null;}pause();cycle.setRiding(false);active=null;return cycle;
   }
   function interactionTarget(player){
-    if(active)return {id:'cycle-dismount',label:`Get off the ${active.cycle.kind}`,activate:exit};
+    if(active)return {id:'cycle-dismount',label:active.cycle.dismountLabel||`Get off the ${active.cycle.kind}`,activate:exit};
     const cycle=nearestCycle(player);
-    return cycle?{id:`ride-${cycle.id}`,label:`Ride the ${cycle.kind}`,activate:(currentPlayer=player)=>enter(cycle,currentPlayer)}:null;
+    return cycle?{id:`ride-${cycle.id}`,label:cycle.rideLabel||`Ride the ${cycle.kind}`,activate:(currentPlayer=player)=>enter(cycle,currentPlayer)}:null;
   }
   function cameraPose(){
     if(!active||!allowed(active.cycle))return null;
-    const cycle=active.cycle,p=cycle.group.position,yaw=cycle.group.rotation.y,c=Math.cos(yaw),s=Math.sin(yaw),localZ=cycle.kind==='bicycle'?.09:.17;
+    const cycle=active.cycle,p=cycle.group.position,yaw=cycle.group.rotation.y,c=Math.cos(yaw),s=Math.sin(yaw),localZ=cycle.cameraZ??(cycle.kind==='bicycle'?.09:.17);
     cameraPosition.set(0,eyeHeight(cycle),localZ).applyQuaternion(cycle.group.quaternion).add(p);
     const pitch=-.14+cycle.group.rotation.x*.65;
     cameraTarget.set(cameraPosition.x-s*3,cameraPosition.y+Math.tan(pitch)*3,cameraPosition.z-c*3);

@@ -84,8 +84,10 @@ check('fort travel landmarks match the existing deck, rear treads and blue slide
   fixture();
   const deck=rayBelow(world(0,2.0,0),/Fort upper deck plank/);assert(deck);near(deck.point.y,fort.deckY);
   for(let i=0;i<5;i++){
-    const t=(i+1)/5,step=rayBelow(world(0,1.8,2.02-t*1.01),/Fort rear wooden ladder tread/);
-    assert(step);near(step.point.y,fort.floorY+.06+t*1.24+.0325,.001);
+    const yy=.24+i*.24,origin=world(0,yy,1.8),direction=new THREE.Vector3(-s,0,-c);
+    const meshes=original.meshes.map(record=>record.object).filter(mesh=>mesh.visible&&mesh.userData.parts?.includes('Fort rear fixed climbing plank'));
+    const step=new THREE.Raycaster(new THREE.Vector3(origin.x,origin.y,origin.z),direction).intersectObjects(meshes,false)[0];
+    assert(step);near(local(step.point).z,1.0525,.001);near(step.point.y,fort.floorY+yy,.001);
   }
   for(const t of [.2,.5,.8]){
     const z=-1.03-2.67*t,hit=rayBelow(world(0,2.5,z),/Photographed uninterrupted flat blue slide bed/);assert(hit);
@@ -95,6 +97,19 @@ check('fort travel landmarks match the existing deck, rear treads and blue slide
   assert(clear(world(...fort.slide.ground)),'Slide landing must have body clearance');
 });
 
+check('the existing swing bay changes from the belt to the trapeze without extending the beam',()=>{
+  const belt=backyard.play.swings.find(swing=>swing.id==='playset-belt'),trapeze=backyard.play.swings.find(swing=>swing.id==='playset-trapeze'),glider=backyard.play.swings.find(swing=>swing.id==='playset-glider');
+  near(belt.restSeat.x,trapeze.restSeat.x);near(belt.restSeat.z,trapeze.restSeat.z);
+  assert(original.meshes.every(({object})=>object.userData.parts.every(part=>!/(beam extension|Outer diagonal brace)/i.test(part))));
+  for(const year of [1981,1987,2026]){
+    backyard.setEra(year);assert.equal(belt.isAvailable(),year===1981);assert.equal(trapeze.isAvailable(),year===1987);assert.equal(glider.isAvailable(),year===1987);
+    for(const mesh of belt.meshes)assert.equal(mesh.visible,year===1981);
+    for(const mesh of trapeze.meshes)assert.equal(mesh.visible,year===1987);
+    for(const solid of belt.colliders)assert.equal(solid.enabled,year===1981);
+    for(const solid of trapeze.colliders)assert.equal(solid.enabled,year===1987);
+  }
+});
+
 check('only a grounded child can activate a real ladder or swing, including stale actions',()=>{
   for(const year of [1981,1987]){
     fixture(year);const climbAction=target(/Climb the fort ladder/);
@@ -102,7 +117,7 @@ check('only a grounded child can activate a real ladder or swing, including stal
     person=getPerspectiveProfile(year,'child');
     const raised={...player,y:player.y+1.5};assert.equal(controller.interactionTarget(raised),null);assert.equal(climbAction.activate(raised),false);
     const wrongSide=world(0,person.eyeHeight,-1.6);assert.equal(controller.interactionTarget(wrongSide),null);
-    atSwing('playset-belt');const swingAction=target(/Swing on black belt/);
+    atSwing(person.year===1981?'playset-belt':'playset-trapeze');const swingAction=target(/Swing on (black belt|yellow rope trapeze)/);
     person=getPerspectiveProfile(year,'parent');assert.equal(controller.interactionTarget(player),null);assert.equal(swingAction.activate(player),false);
     person=getPerspectiveProfile(year,'child');assert.equal(swingAction.activate({...player,y:player.y+1.5}),false);
   }
@@ -110,13 +125,13 @@ check('only a grounded child can activate a real ladder or swing, including stal
 
 check('ladder and swing mounting cannot cross an intervening wall, fence or prop',()=>{
   fixture();const action=target(/Climb the fort ladder/);
-  const center=world(0,0,2.25),obstacle={name:'Test thin fence',minX:center.x-.20,maxX:center.x+.20,minZ:center.z-.06,maxZ:center.z+.06,minY:fort.floorY,maxY:fort.floorY+2,enabled:true};
+  const center=world(...fort.ladder.approach),obstacle={name:'Test thin fence',minX:center.x-.20,maxX:center.x+.20,minZ:center.z-.06,maxZ:center.z+.06,minY:fort.floorY,maxY:fort.floorY+2,enabled:true};
   colliders.push(obstacle);assert.equal(controller.interactionTarget(player),null);assert.equal(action.activate(player),false);colliders.pop();
-  const swing=atSwing('playset-belt'),mount=target(/Swing on black belt/);
+  const swing=atSwing(person.year===1981?'playset-belt':'playset-trapeze'),mount=target(/Swing on (black belt|yellow rope trapeze)/);
   const midpoint={x:(player.x+swing.restSeat.x)/2,z:(player.z+swing.restSeat.z)/2};
   const divider={...obstacle,minX:midpoint.x-.20,maxX:midpoint.x+.20,minZ:midpoint.z-.06,maxZ:midpoint.z+.06};
   colliders.push(divider);assert.equal(mount.activate(player),false);
-  const other=controller.interactionTarget(player);assert(!other||!other.label.includes('black belt'));
+  const other=controller.interactionTarget(player);assert(!other||!other.label.includes('trapeze'));
   colliders.pop();assert.equal(mount.activate(player),true);
 });
 
@@ -148,7 +163,7 @@ check('walking stays on the deck, respects slow crawling and supports a separate
 });
 
 check('both swing years move existing seats, suspension and eye position together, then dismount clearly',()=>{
-  for(const [year,id]of [[1981,'playset-belt'],[1981,'playset-toddler'],[1987,'playset-belt'],[1987,'playset-glider']]){
+  for(const [year,id]of [[1981,'playset-belt'],[1981,'playset-toddler'],[1987,'playset-trapeze'],[1987,'playset-glider']]){
     fixture(year);const swing=atSwing(id),action=target(id==='playset-glider'?/Ride wooden glider/:/Swing on/);
     const mesh=swing.meshes.find(mesh=>mesh.userData.motion==='glider-seat')||swing.meshes[0],restMatrix=mesh.matrix.clone();
     const solid=swing.colliders[0],restCollider={...solid};
@@ -173,8 +188,8 @@ check('glider riding takes ownership from its free push without fighting the exi
 });
 
 check('pause, zero or invalid time and repeated Space preserve a stable active pose',()=>{
-  fixture();atSwing('playset-belt');target(/Swing on/).activate(player);tick(1.45);
-  const before=controller.getState(),swing=backyard.play.swings.find(item=>item.id==='playset-belt'),matrices=swing.meshes.map(mesh=>mesh.matrix.clone());
+  fixture();atSwing(person.year===1981?'playset-belt':'playset-trapeze');target(/Swing on/).activate(player);tick(1.45);
+  const before=controller.getState(),swing=backyard.play.swings.find(item=>item.id==='playset-trapeze'),matrices=swing.meshes.map(mesh=>mesh.matrix.clone());
   controller.pause();assert.deepEqual(controller.getState(),before);
   for(const dt of [0,-1,NaN,Infinity])controller.update(dt,{yaw:player.yaw,pitch:player.pitch},player);
   assert.deepEqual(controller.getState(),before);swing.meshes.forEach((mesh,i)=>assert(mesh.matrix.equals(matrices[i])));
@@ -183,7 +198,7 @@ check('pause, zero or invalid time and repeated Space preserve a stable active p
 });
 
 check('a failed exit leaves the moving seat and its rider in the same pose',()=>{
-  fixture();const swing=atSwing('playset-belt');target(/Swing on/).activate(player);tick(1.5);
+  fixture();const swing=atSwing(person.year===1981?'playset-belt':'playset-trapeze');target(/Swing on/).activate(player);tick(1.5);
   const matrices=swing.meshes.map(mesh=>mesh.matrix.clone()),before=controller.getState();
   const blocked={name:'Temporary complete exit obstruction',minX:-100,maxX:100,minZ:-100,maxZ:100,minY:0,maxY:10,enabled:true};colliders.push(blocked);
   assert.equal(controller.exit(player),null);assert.deepEqual(controller.getState(),before);

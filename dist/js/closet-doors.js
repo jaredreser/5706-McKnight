@@ -66,13 +66,17 @@ export function buildClosetDoors(THREE,{plan,colliders,makeLeaf,batchChildren}){
     const occupied=p=>inside(p)||inSweep(p);
     function setPose(value){
       phase=value;pose(value*value*(3-2*value));assembly.updateMatrixWorld(true);updateBounds(parts);
+      // Folded or moving leaves must not sweep a collider through the player
+      // and pin them against the jamb. Only the fully closed doorway is solid.
+      for(const {solid}of parts)solid.enabled=phase===0;
       for(const anchor of anchors)anchor.node.getWorldPosition(anchor.position);
     }
     function setOpen(on){targetOpen=Boolean(on);setPose(targetOpen?1:0);}
     function update(p,dt){
       if(inside(p)&&!targetOpen){targetOpen=true;obstructions++;}
       if(!targetOpen&&phase>0&&occupied(p)){targetOpen=true;obstructions++;}
-      const next=THREE.MathUtils.clamp(phase+(targetOpen?1:-1)*Math.max(0,dt)/.62,0,1);
+      const elapsed=Number.isFinite(dt)?Math.max(0,dt):0;
+      const next=THREE.MathUtils.clamp(phase+(targetOpen?1:-1)*elapsed/.62,0,1);
       if(next!==phase)setPose(next);
     }
     const interactives=anchors.map((anchor,index)=>({

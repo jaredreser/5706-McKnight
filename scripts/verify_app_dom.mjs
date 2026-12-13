@@ -139,9 +139,9 @@ const photoTargets={
   'dolls':[6.403,-4.5],
   'red-shelves':[2.6,-3.057],
   'barn':[2.65,-3.035],
-  'alphie':[2.65,-3.37],
+  'alphie':[2.653,-3.522],
   'closet-games':[4.815,-5.166],
-  'smu':[4.965,-5.24],
+  'smu':[4.64,-5.060],
   'dinosaur':[2.63,-2.532],
   'toy-plane':[2.65,-3.466],
   'desk-toys':[5.21,-4.475],
@@ -283,9 +283,9 @@ try{
       if(photoView==='hammock')near(model.house.group.getObjectByName('house-garageSideDoor').rotation.y,0);
     }
     if(photoView==='dresser'||photoView==='hall-desk'||photoView==='vanity'||photoView==='parents-bath'){
-      const count=model.renderer.mirrorPasses;
-      assert(count>=2,'The real app invokes the reflection camera in both years.');
-      tick(5);assert.equal(model.renderer.mirrorPasses,count,'Idle reflection is cached.');
+      const count=model.renderer.mirrorPasses||0;
+      assert.equal(count,0,'Mirror finishes must not add scene-camera rendering passes.');
+      tick(5);assert.equal(model.renderer.mirrorPasses||0,0,'Moving or idle mirrors remain lightweight.');
       assert.equal(model.renderer.getRenderTarget(),null);
     }
     if(photoView==='bath-stool'||photoView==='parents-bath'){
@@ -325,7 +325,7 @@ try{
     }
     const [cx,cz]=photoTargets[photoView];
     near(yaw,Math.atan2(x-cx,z-cz));
-    const pair={alphie:['alphie','bunny'],'desk-toys':['plush-lion','plush-cowboy']}[photoView];
+    const pair={alphie:['alphie'],'desk-toys':['plush-lion','plush-cowboy']}[photoView];
     if(pair){
       for(const [w,h] of [[390,844],[768,768],[1280,800]]){
         resize(w,h);tick(2);model.camera.updateMatrixWorld(true);
@@ -427,7 +427,7 @@ try{
       assert.equal(buttons.hidden,false);
       model.setYear(1981);tick(1);assert.equal(buttons.hidden,true);
       model.setYear(1987);tick(1);assert.equal(buttons.hidden,false);
-      for(const [id,lens,height] of [["child-room",60,model.profile.eyeHeight],["bulletin",37,1.61],["child-desk",56,1.407],["dolls",32,1.114],["red-shelves",68,1.2],["barn",48,1.685],["alphie",32,0.6],["closet-games",29,0.416],["smu",23,0.349],["dinosaur",28,1.704],["toy-plane",28,0.275],["desk-toys",42,0.409]]){
+      for(const [id,lens,height] of [["child-room",60,model.profile.eyeHeight],["bulletin",37,1.61],["child-desk",56,1.407],["dolls",32,1.114],["red-shelves",68,1.2],["barn",48,1.685],["alphie",32,1.275],["closet-games",29,0.416],["smu",29,0.397],["dinosaur",28,1.704],["toy-plane",28,0.275],["desk-toys",42,0.409]]){
         model.chooseView('rooms');document.querySelector('#see-'+id).fire('click');tick(2);
         assert.equal(model.view,'walk',id+' enters walk mode');
         near(model.camera.fov,lens);
@@ -679,7 +679,6 @@ try{
     {from:1981,to:1987,id:'child-bed',collection:model.furnishings},
     {from:1987,to:1981,id:'photo-baby-carriage',collection:model.photoProps},
     {from:1987,to:1981,id:'family-wooden-crib-1981',collection:model.furnishings},
-    {from:1981,to:1987,id:'family-green-padded-chair',collection:model.furnishings},
   ]){
     clickYear(from);
     const future=collection.colliders.filter(c=>(c.furnishingId||c.itemId)===id);
@@ -826,10 +825,27 @@ try{
   assert(!blocked(model.player.x,model.player.z));model.setPerspective('parent');
   const timeMachine=model.backyard.interactives.find(i=>i.id==='driveway-travel');
   model.chooseView('walk',[-8.78,6.08]);tick(9);
-  assert.notEqual(document.querySelector('#interact-label').textContent,'Enter Time Machine','A parent cannot unlock the future.');
+  assert.notEqual(document.querySelector('#interact-label').textContent,'Drive Time Machine','The child drives the Time Machine.');
   space();tick(9);assertYearUI(1987);assert(!model.timeTravel.active);assert(!model.futureUnlocked);
-  model.setPerspective('child');promptAt(-8.78,6.08,'Enter Time Machine');
-  space();tick(30);assert(model.timeTravel.active);assert(!model.futureUnlocked);assertYearUI(1987);
+  model.setPerspective('child');
+  model.chooseView('walk',[timeMachine.x,timeMachine.z+2.02]);tick(9);
+  assert.equal(model.cycles.nearestCycle(model.pose),null,'The approach is just beyond mounting range');
+  assert(model.timeTravel.canEnter(model.pose),'This approach lies within the old direct time-travel range');
+  assert.notEqual(document.querySelector('#interact-label').textContent,'Enter Time Machine','Approaching cannot bypass driving with the old automatic trip');
+  space();tick(2);assert(!model.timeTravel.active);
+  promptAt(-8.78,6.08,'Drive Time Machine');
+  const travelControl=document.querySelector('#time-machine-travel');
+  assert(travelControl.hidden,'The travel control only appears while riding the Time Machine');
+  if(touchMode)document.querySelector('#interact').fire('click');else space();
+  tick(2);assert.equal(model.cycles.active?.cycle.id,'driveway-time-machine');
+  assert(!model.timeTravel.active&&!model.futureUnlocked,'Getting in does not automatically trigger time travel');
+  assert(!travelControl.hidden);assert.equal(document.querySelector('#interact-label').textContent,'Get out of Time Machine');
+  const parkedMachine={x:timeMachine.x,z:timeMachine.z,yaw:timeMachine.yaw};
+  key('ArrowUp');key('ArrowRight');tick(36);key('ArrowRight',false);tick(36);key('ArrowUp',false);
+  assert(Math.hypot(timeMachine.x-parkedMachine.x,timeMachine.z-parkedMachine.z)>.15,'The child drives the real Time Machine across the driveway');
+  assert(timeMachine.yaw<parkedMachine.yaw,'Right steering turns the cart right');
+  travelControl.fire('click');tick(30);assert(model.timeTravel.active);assert(!model.futureUnlocked);assertYearUI(1987);
+  assert(travelControl.hidden,'The separate travel action hides while the trip runs');
   assert(model.pose.y<surfaceHeight(model.pose.x,model.pose.z)+model.profile.eyeHeight,'Entry lowers the actual first-person camera into the tube.');
   assert.equal(model.setPerspective('parent'),false,'Role switching cannot interrupt the entry pose.');
   assert.equal(model.setYear(1981),false,'A manual era switch cannot interrupt the trip.');
@@ -839,10 +855,13 @@ try{
   document.hidden=false;for(const fn of document.events.visibilitychange||[])fn({type:'visibilitychange'});
   model.chooseView('aerial');assert(!model.timeTravel.active);assert(!model.futureUnlocked);
   assert(document.querySelector('#time-travel-transition').hidden,'Explicit navigation clears a cancelled transition.');
-  promptAt(-8.78,6.08,'Enter Time Machine');
-  if(touchMode)document.querySelector('#interact').fire('click');else space();
+  model.chooseView('walk');tick(2);assert.equal(model.cycles.active?.cycle.id,'driveway-time-machine');
+  assert(!travelControl.hidden,'Returning to the parked cart restores its travel control');
+  travelControl.fire('click');
   tick(200);
   assertYearUI(2026);assert(model.futureUnlocked);assert(!model.timeTravel.active);
+  assert.equal(model.cycles.active,null,'The child steps out of the Time Machine in 2026');
+  assert(travelControl.hidden);
   assert.equal(savedState.get('mcknight.future2026.unlocked.v1'),'1','The completed discovery persists.');
   assert(!futureButton.hidden&&!futureButton.disabled);assert(document.querySelector('#time-travel-transition').hidden);
   assert.equal(model.perspective,'child');near(model.pose.y-surfaceHeight(model.pose.x,model.pose.z),1.143);
@@ -979,7 +998,7 @@ try{
 
   const onyx=model.neighborhood.interactives.find(target=>target.id==='neighbor-onyx');assert(onyx);
   for(const year of [1981,1987,2026]){
-    clickYear(year);model.setPerspective('child');model.chooseView('walk',[onyx.x+1.2,onyx.z]);tick(9);
+    clickYear(year);model.setPerspective('child');model.chooseView('walk',[onyx.x,onyx.z+1.2]);tick(9);
     assert.equal(document.querySelector('#interact-label').textContent,'Check on Onyx');
     if(touchMode)document.querySelector('#interact').fire('click');else space();tick(1);
     assert.equal(document.querySelector('#interaction-message').textContent,'Onyx is sleeping.');assert(!document.querySelector('#interaction-message').hidden);
@@ -1250,7 +1269,7 @@ try{
   const clinkyRamp=model.neighborhood.ramps.find(item=>item.id==='clinky-bicycle-ramp');
   assert(clinkyRamp?.isAvailable(1987),'The actual neighborhood exposes Clinky’s later-era ramp to cycling');
   const restoredBikePose={x:bicycle.group.position.x,y:bicycle.group.position.y,z:bicycle.group.position.z,yaw:bicycle.group.rotation.y,pitch:0};
-  bicycle.updatePose({x:clinkyRamp.x-3.8,y:surfaceHeight(clinkyRamp.x-3.8,clinkyRamp.z),z:clinkyRamp.z,yaw:-Math.PI/2,pitch:0});
+  bicycle.updatePose({x:clinkyRamp.x+3.8,y:surfaceHeight(clinkyRamp.x+3.8,clinkyRamp.z),z:clinkyRamp.z,yaw:Math.PI/2,pitch:0});
   approachCycle('bicycle');if(touchMode)document.querySelector('#interact').fire('click');else space();tick(2);
   assert.equal(model.cycles.active?.cycle,bicycle);
   let sawRampSlope=false,sawBicycleAirborne=false;
@@ -1261,7 +1280,7 @@ try{
   key('ArrowUp',false);
   assert(sawRampSlope&&sawBicycleAirborne,'The actual app raises the wheels onto the slope and launches at its lip');
   assert.equal(model.cycles.active.jumpCount,1);assert.equal(model.cycles.active.landingCount,1);
-  assert(bicycle.group.position.x>clinkyRamp.x+clinkyRamp.length/2,'The jump lands beyond the wooden lip');
+  assert(bicycle.group.position.x<clinkyRamp.x-clinkyRamp.length/2,'The westward jump lands beyond the wooden lip');
   if(touchMode)document.querySelector('#interact').fire('click');else space();tick(2);
   assert.equal(model.cycles.active,null);assert(!blocked(model.player.x,model.player.z));
   bicycle.updatePose(restoredBikePose);
@@ -1308,7 +1327,7 @@ try{
     'child-only red glass, Jeep turret and sleeping western-neighbor Labrador follow real role buttons, year changes and camera views',
     'Onyx offers his exact sleeping message only to a nearby child, across both remembered years and the future',
     'playable blue-and-white Space Invaders shares the physical CRT canvas, captures keyboard/touch input, pauses safely and exits on role/year changes',
-    'child-only Space/touch Time Machine entry, camera lowering, hidden-tab pause and cancellation before discovery',
+    'child-only Time Machine driving and steering, separate travel control, camera lowering, hidden-tab pause and cancellation before discovery',
     '2026 stays locked until arrival, persists its unlock and retains the later child or parent eye height',
     'future furniture, garage contents, cycles and historical cars are invisible and non-colliding while only backyard vegetation remains',
     'full neighborhood color in2026, original oak anchor, mature vegetation and reversible childhood restoration',

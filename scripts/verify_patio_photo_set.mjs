@@ -74,7 +74,8 @@ check('plump backs and seats become thicker inside the unchanged blue frame and 
       const edge=localSurface(clothMeshes,matrix,.220,0,1);assert(front.z-edge.z>.012,'The cushion needs a rounded, inflated surface');
       for(let axis=0;axis<3;axis++){assert(cushion.geometryBounds.min[axis]>=bounds.min[axis]-1e-6);assert(cushion.geometryBounds.max[axis]<=bounds.max[axis]+1e-6);}
     }
-    const c=model.colliders.find(c=>c.itemId===chair.id);assert(c);close(c.maxX-c.minX,sideways?.65:.61);close(c.maxZ-c.minZ,sideways?.61:.65);
+    assert.equal(record.walkThrough,true);assert.equal(record.collide,false);
+    assert(!model.colliders.some(c=>c.itemId===chair.id),'Patio chairs must allow the user to pass through');
   }
 });
 
@@ -97,6 +98,14 @@ check('umbrella trim clears an adult and only its real narrow pole collides',()=
   const frame=allMeshes.filter(m=>m.material.name==='1987 patio saturated blue enamel frame');assert(frame.length);for(const mesh of frame){const c=mesh.material.color;assert(c.b>c.r*2&&c.g>c.r);assert.equal(mesh.material.userData.keepColor,true);}
 });
 
+check('the hanging fern occupies the southeast patio corner beside the small window',()=>{
+  const fern=model.group.userData.patioGardenDetails.fern,record=records.get(fern.id),east=site.house.eastWing.x0+(site.house.wallInset??.34),south=site.house.main.z0+(site.house.wallInset??.34);
+  close(fern.basketCenter[0],east-.525);close(fern.basketCenter[2],south-.55);close(fern.basketCenter[1],2.20);
+  const bounds=record.geometryBounds;assert(bounds.max[0]<east&&bounds.max[2]<south,'Fern geometry must clear both brick wall faces');
+  assert(bounds.min[0]>east-1.15&&bounds.min[2]>south-1.12,'The fern must remain in the southeast corner');
+  assert(!model.colliders.some(c=>c.itemId===fern.id),'The hanging fern must not obstruct walking');
+});
+
 check('the new set stays inside the courtyard and clear of existing green chair and rear planters',()=>{
   const buildings=[site.house.main,site.house.westWing,site.house.eastWing,site.garage];
   for(const id of meta.itemIds){const {min,max}=records.get(id).geometryBounds;
@@ -116,6 +125,7 @@ check('era and comparison changes switch both furniture and collisions without a
     model.setEra(year);for(const id of [...oldIds,...meta.itemIds]){
       const on=records.get(id).eras.includes(year);assert.equal(records.get(id).active,on);for(const mesh of batches(id))assert.equal(visible(mesh),on);
       for(const collider of model.colliders.filter(c=>c.itemId===id))assert.equal(collider.enabled,on);
+      if(records.get(id).walkThrough)assert(!model.colliders.some(c=>c.itemId===id));
     }
     allMeshes.forEach((m,i)=>{assert.equal(m,references[i][0]);assert.equal(m.geometry,references[i][1]);assert.equal(m.material,references[i][2]);});model.colliders.forEach((c,i)=>assert.equal(c,colliders[i]));
   }

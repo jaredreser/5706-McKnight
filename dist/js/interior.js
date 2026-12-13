@@ -218,6 +218,7 @@ function westCloset(THREE,plan,colliders,makeLeaf){
     door.rotation.y=Math.PI/2-a;door.updateMatrixWorld(true);
     collider.minX=x-w*Math.sin(a);collider.maxX=x+.04*Math.cos(a);
     collider.minZ=z-.04*Math.sin(a);collider.maxZ=z+w*Math.cos(a);
+    collider.enabled=t===0;
   }
   function setOpen(value){open=Boolean(value);pose(open?1:0);}
   const closet=plan.rooms.find(r=>r.id==='master-closet');
@@ -227,7 +228,8 @@ function westCloset(THREE,plan,colliders,makeLeaf){
   }
   function update(p,dt){
     if(occupied(p))open=true;
-    const next=THREE.MathUtils.clamp(phase+(open?dt:-dt)/.61,0,1);
+    const elapsed=Number.isFinite(dt)?Math.max(0,dt):0;
+    const next=THREE.MathUtils.clamp(phase+(open?elapsed:-elapsed)/.61,0,1);
     if(next!==phase)pose(next);
   }
   setOpen(false);

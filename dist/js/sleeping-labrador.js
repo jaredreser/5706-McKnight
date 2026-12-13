@@ -4,6 +4,8 @@
 export function buildSleepingLabrador(THREE,{x,y,z,yaw=-.30,hostLotId}){
   if(![x,y,z,yaw].every(Number.isFinite)||!hostLotId)throw new Error('A sleeping Labrador needs a finite lawn anchor and host lot.');
   const group=new THREE.Group();group.name='Sleeping black Labrador on west neighbor lawn';group.position.set(x,y,z);group.rotation.y=yaw;
+  // Jared's size correction applies equally to the body, head, paws and tail.
+  group.scale.setScalar(.60);
   group.userData={id:'west-neighbor-sleeping-labrador',visibleTo:'child',monochrome:true,hostLotId};
   const material=(name,color,extra={})=>{const m=new THREE.MeshStandardMaterial({color,roughness:.81,...extra});m.name=name;m.userData.monochrome=true;return m;};
   const coat=material('Sleeping Labrador soft black coat',0x171b1c);
@@ -19,7 +21,7 @@ export function buildSleepingLabrador(THREE,{x,y,z,yaw=-.30,hostLotId}){
     for(let i=0;i<positions.count;i++){b.positions.push(positions.getX(i),positions.getY(i),positions.getZ(i));b.normals.push(normals.getX(i),normals.getY(i),normals.getZ(i));b.uvs.push(uv?.getX(i)??0,uv?.getY(i)??0);}
     b.parts.push(label);g.dispose();geometry.dispose();
   }
-  function oval(label,position,scale,mat=coat,rotation=[0,0,0],segments=20){add(label,new THREE.SphereGeometry(1,segments,12),mat,position,scale,rotation);}
+  function oval(label,position,scale,mat=coat,rotation=[0,0,0],segments=18){add(label,new THREE.SphereGeometry(1,segments,10),mat,position,scale,rotation);}
   function curve(label,points,radius,mat=coat,segments=18){add(label,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p))),segments,radius,7,false),mat);}
   function tail(points){
     const path=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p))),segments=26,radial=10,frames=path.computeFrenetFrames(segments,false),positions=[],indices=[];
@@ -31,39 +33,40 @@ export function buildSleepingLabrador(THREE,{x,y,z,yaw=-.30,hostLotId}){
     oval('Soft rounded tail tip',points.at(-1),[.012,.012,.012],coat,[0,0,0],10);
   }
 
-  // Broad rib cage, strong Labrador shoulder and softly tucked hindquarters.
-  // The underside and all four paws rest just above the existing grass plane.
-  oval('Low relaxed Labrador rib cage',[-.17,.248,0],[.48,.226,.27]);
-  oval('Rounded resting shoulder',[.17,.239,0],[.255,.216,.252]);
-  oval('Rounded hindquarters',[-.51,.226,.025],[.255,.198,.258]);
-  oval('Near tucked hind thigh',[-.47,.137,.228],[.235,.117,.121],coat,[0,.17,.04]);
-  oval('Far tucked hind thigh',[-.50,.135,-.208],[.222,.110,.111],coat,[0,-.12,-.03]);
-  oval('Near hind paw',[-.25,.053,.286],[.185,.047,.092],coat,[0,-.20,0]);
-  oval('Far hind paw',[-.30,.049,-.259],[.17,.044,.084],coat,[0,.14,0]);
-
-  // Both forelegs extend under the chin, rather than holding up a standing dog.
-  oval('Near relaxed foreleg',[.40,.091,.166],[.32,.073,.076],coat,[0,-.04,-.07]);
-  oval('Far relaxed foreleg',[.39,.088,-.164],[.30,.070,.073],coat,[0,.05,-.06]);
-  oval('Near broad front paw',[.687,.054,.163],[.143,.048,.092]);
-  oval('Far broad front paw',[.675,.052,-.165],[.137,.046,.087]);
-  oval('Neck settled onto forelegs',[.331,.221,.005],[.218,.172,.190],coat,[0,0,-.18]);
-  oval('Broad Labrador head resting low',[.566,.202,.002],[.204,.142,.158],coat,[0,0,-.10]);
-  oval('Short broad upper muzzle',[.742,.136,.005],[.192,.092,.120],coat,[0,0,-.035]);
-  oval('Relaxed lower jaw on paws',[.745,.080,.004],[.165,.044,.103],earCoat);
-  oval('Broad dark wet nose',[.905,.137,.007],[.061,.047,.081],features,[0,0,-.06],16);
+  // Side sleeping, rather than a sphinx pose: a flattened flank and shoulder,
+  // cheek on the grass, and all four relaxed legs visible on the same side.
+  oval('Low relaxed Labrador rib cage',[-.17,.205,0],[.48,.190,.29],coat,[-.12,0,0]);
+  oval('Rounded resting shoulder',[.17,.190,.02],[.255,.177,.252]);
+  oval('Rounded hindquarters',[-.51,.190,.025],[.255,.174,.258]);
+  oval('Near relaxed hind thigh',[-.47,.135,.215],[.235,.117,.138],coat,[0,-.33,.03]);
+  oval('Far relaxed hind thigh',[-.58,.103,.195],[.222,.085,.125],coat,[0,-.28,-.03]);
+  oval('Near stretched hind lower leg',[-.38,.080,.385],[.074,.055,.187],coat,[0,.34,0]);
+  oval('Far stretched hind lower leg',[-.56,.061,.346],[.068,.047,.171],coat,[0,.18,0]);
+  oval('Near hind paw',[-.32,.049,.555],[.112,.043,.087],coat,[0,-.40,0]);
+  oval('Far hind paw',[-.53,.043,.494],[.106,.037,.083],coat,[0,-.24,0]);
+  oval('Near relaxed foreleg',[.35,.093,.302],[.078,.065,.253],coat,[0,.36,0]);
+  oval('Far relaxed foreleg',[.16,.068,.290],[.072,.050,.234],coat,[0,.28,0]);
+  oval('Near broad front paw',[.447,.048,.522],[.128,.042,.091]);
+  oval('Far broad front paw',[.224,.042,.496],[.122,.036,.084]);
+  oval('Neck relaxed sideways on the grass',[.331,.166,.035],[.218,.150,.190],coat,[.25,0,-.16]);
+  oval('Broad Labrador head resting low',[.553,.147,.060],[.204,.135,.158],coat,[.30,-.10,-.10]);
+  oval('Short broad upper muzzle',[.731,.091,.111],[.192,.080,.120],coat,[.22,-.15,-.035]);
+  oval('Relaxed lower jaw on the grass',[.731,.050,.110],[.165,.040,.103],earCoat);
+  oval('Broad dark wet nose',[.888,.097,.135],[.061,.047,.081],features,[.16,-.15,-.06],16);
   for(const side of [-1,1]){
     // Rounded hanging ears are solid, bevelled, drooping surfaces.
     const shape=new THREE.Shape();shape.moveTo(-.067,.019);shape.bezierCurveTo(-.13,-.023,-.16,-.119,-.105,-.178);shape.bezierCurveTo(-.067,-.216,.019,-.178,.033,-.125);shape.bezierCurveTo(.069,-.060,.039,.021,-.067,.019);shape.closePath();
     const geometry=new THREE.ExtrudeGeometry(shape,{depth:.028,bevelEnabled:true,bevelSize:.009,bevelThickness:.009,bevelSegments:2,curveSegments:12,steps:1});
     geometry.translate(0,0,-.014);
-    add(side===1?'Near floppy rounded Labrador ear':'Far floppy rounded Labrador ear',geometry,earCoat,[.478,.280,side*.146],[1,1,1],[side*-.16,side*.07,-.12]);
-    const zz=side*.130;
-    curve(side===1?'Near peacefully closed eyelid':'Far peacefully closed eyelid',[[.603,.232,zz],[.634,.221,zz+side*.006],[.666,.225,zz-side*.004]],.0043,features,12);
-    curve('Relaxed closed mouth line',[[.704,.093,side*.091],[.791,.087,side*.098],[.861,.101,side*.071]],.0028,features,12);
+    add(side===1?'Near floppy rounded Labrador ear':'Far floppy rounded Labrador ear',geometry,earCoat,[.455,.241,side*.146+.045],[1,.89,1],[side*-.22,side*.07,-.12]);
+    const zz=side*.130+.060;
+    curve(side===1?'Near peacefully closed eyelid':'Far peacefully closed eyelid',[[.590,.186,zz],[.621,.175,zz+side*.006],[.653,.179,zz-side*.004]],.0043,features,12);
+    curve('Relaxed closed mouth line',[[.691,.063,side*.091+.111],[.778,.057,side*.098+.111],[.848,.071,side*.071+.111]],.0028,features,12);
     // A few shallow divisions make the extended front paws readable.
-    for(const offset of [-.025,.025])curve('Subtle front paw toe division',[[.745,.083,side*.164+offset],[.793,.067,side*.164+offset]],.0025,earCoat,5);
+    const pawX=side===1?.447:.224,pawZ=side===1?.522:.496;
+    for(const offset of [-.025,.025])curve('Subtle front paw toe division',[[pawX+offset,.074,pawZ+.048],[pawX+offset,.052,pawZ+.084]],.0025,earCoat,5);
   }
-  tail([[-.64,.163,.039],[-.87,.092,.122],[-.91,.050,.318],[-.71,.031,.431],[-.42,.022,.412],[-.28,.018,.362]]);
+  tail([[-.64,.133,-.039],[-.87,.082,-.122],[-.94,.045,-.318],[-.77,.028,-.413],[-.52,.022,-.405],[-.40,.018,-.362]]);
 
   for(const [mat,b]of batches){
     const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(b.positions,3));geometry.setAttribute('normal',new THREE.Float32BufferAttribute(b.normals,3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(b.uvs,2));geometry.computeBoundingBox();geometry.computeBoundingSphere();
@@ -73,7 +76,7 @@ export function buildSleepingLabrador(THREE,{x,y,z,yaw=-.30,hostLotId}){
   for(const mesh of group.children){const position=mesh.geometry.attributes.position;for(let i=0;i<position.count;i++)bounds.expandByPoint(vertex.fromBufferAttribute(position,i).applyMatrix4(mesh.matrixWorld));}
   const extent=bounds.getSize(new THREE.Vector3());
   const metadata={id:'west-neighbor-sleeping-labrador',name:'Onyx',hostLotId,anchor:[x,y,z],yaw,visibleTo:'child',perspective:'parent',active:false,
-    eras:[1981,1987,2026],pose:'sleeping-on-ground',features:['soft black coat','floppy ears','closed eyes','head resting on extended front paws','tucked hind legs','relaxed tapered otter tail'],
+    eras:[1981,1987,2026],pose:'sleeping-on-side',scale:.60,features:['soft black coat','floppy ears','closed eyes','cheek resting on grass','four relaxed legs to one side','relaxed tapered otter tail'],
     dimensions:{width:extent.x,height:extent.y,depth:extent.z},bounds:{min:bounds.min.toArray(),max:bounds.max.toArray()},drawMeshes:group.children.length,
     estimated:true,source:'User request; original procedural Labrador anatomy and sleeping pose. No particular dog photograph was supplied.',collision:false,interaction:true};
   group.userData.metadata=metadata;
@@ -88,7 +91,7 @@ export function buildSleepingLabrador(THREE,{x,y,z,yaw=-.30,hostLotId}){
     for(let node=group;node;node=node.parent)if(!node.visible)return false;
     return true;
   };
-  const interactives=[{id:'neighbor-onyx',name:'Onyx',x,y:y+.22,z,range:1.8,
+  const interactives=[{id:'neighbor-onyx',name:'Onyx',x,y:y+.13,z,range:1.8,
     getPrompt:()=> 'Check on Onyx',isAvailable,activate:()=>isAvailable()?'Onyx is sleeping.':null}];
   return {group,metadata,setPerspective,getPerspective:()=>perspective,colliders:[],interactives};
 }

@@ -18,9 +18,9 @@ export function buildParentsBedroom(T,site,plan,{lacquerBoxTexture=null}={}){
   const ivory=mat('Glazed ivory',0xf6e9cc,{roughness:.27});
   const rose=mat('Rose enamel',0xc65448,{roughness:.3});
   const navy=mat('Midnight blue',0x313c48);
-  const linen=mat('Pale blue percale',0xb9ced5,{roughness:.96});
-  const sheet=mat('Cloud pillow cotton',0xe0e8e3,{roughness:.97});
-  const apricot=mat('Apricot bed throw',0xe18a51,{roughness:.96});
+  const linen=mat('Pale blue percale',0xb3c9d4,{roughness:.96});
+  const sheet=mat('Cloud pillow cotton',0xcbdbe2,{roughness:.97});
+  const apricot=mat('Salmon orange bed throw from IMG_0127',0xe39876,{roughness:.96,wood:false});
   const amber=mat('Golden apricot pillow',0xf1ae65,{roughness:.96});
   const cream=mat('Cream shade silk',0xffdfa3,{roughness:.83,emissive:0x5e3614});
   const paper=mat('Book page block',0xe4cca1);
@@ -235,22 +235,28 @@ export function buildParentsBedroom(T,site,plan,{lacquerBoxTexture=null}={}){
   oval(high,'Trinket dish',-.043,chestHeight+.018,.03,.087,.019,.062,bronze);
 
   // Curved, piped cushions. Each side bulges gently out from its perimeter.
-  function cushion(p,name,w,h,d,x,y,z,m,seam){
+  function cushion(p,name,w,h,d,x,y,z,m,seam,printed=false){
     const obj=group(p,x,y,z);
     const pow=(q,k)=>Math.sign(q)*Math.pow(Math.abs(q),k);
     function edge(a){
       const u=pow(Math.cos(a),.31),v=pow(Math.sin(a),.31);
       return [w*.5*u*(1-.048*(1-v*v)),h*.5*v*(1-.072*(1-u*u)),d*.045*Math.sin(3*a)];
     }
-    for(const s of sides)patch(obj,name,48,9,(u,v)=>{
-      const [xx,yy,zz]=edge(s*u*2*pi),f=Math.cos(v*pi/2);
-      return [xx*f,yy*f,zz*f+s*d*.5*Math.sin(v*pi/2)**.73];
-    },m);
+    for(const s of sides){
+      const surface=patch(obj,name,48,9,(u,v)=>{
+        const [xx,yy,zz]=edge(s*u*2*pi),f=Math.cos(v*pi/2);
+        return [xx*f,yy*f,zz*f+s*d*.5*Math.sin(v*pi/2)**.73];
+      },m);
+      if(printed){
+        const {position,uv}=surface.geometry.attributes;
+        for(let i=0;i<position.count;i++)uv.setXY(i,.5+position.getX(i)/w,.5+position.getY(i)/h);
+      }
+    }
     cord(obj,name+' welt',Array.from({length:48},(_,i)=>edge(2*pi*i/48)),.004,seam,true,80);
     return obj;
   }
   const bed=item('bed','Bed with arched headboard',5.76,-14.722,1.54,2.09,1.248,'bed',
-    'IMG_0126 and IMG_0127. Layered blue and apricot pillows and a folded peach cover at the foot.');
+    'IMG_0126 and IMG_0127(2). Pale blue spread and pillows, salmon-orange shams with a broad red-orange center band, and a salmon-peach folded blanket at the foot. The new supplied still sets the color arrangement.');
   plate(bed,'Dark walnut headboard',arch(1.512,.986,.364),.063,0,.242,-1.026,mahogany,.011);
   plate(bed,'Recessed arch',arch(1.425,.903,.312),.018,0,.273,-.96,walnut,.005);
   archBead(bed,'Headboard raised rim',1.455,.937,.325,.261,-.944,.015,mahogany);
@@ -271,15 +277,27 @@ export function buildParentsBedroom(T,site,plan,{lacquerBoxTexture=null}={}){
     },m);
   }
   cover('Draped blue-grey spread',-.919,.954,.381,0,linen);
-  cover('Apricot blanket folded across foot',.38,.958,.391,.024,apricot);
-  cover('Gold satin hem',.39,.421,.39,.029,amber);
+  cover('Salmon orange blanket folded across foot',.38,.958,.391,.024,apricot);
+  const peachEdge=mat('Soft peach blanket fold and sham piping',0xf0ae8d,{roughness:.96,wood:false});
+  cover('Soft peach folded blanket edge',.39,.421,.39,.029,peachEdge);
+  const bandedSham=mat('Salmon orange sham with vermilion center band',0xe39876,{roughness:.97,wood:false});
+  canvasMap(bandedSham,512,256,c=>{
+    c.fillStyle='#e39876';c.fillRect(0,0,512,256);
+    // The reference's broad red middle stripe is fabric color, not a shadow
+    // or an additional loose pillow. A small irregularity follows the cloth.
+    c.fillStyle='#ed503e';c.beginPath();c.moveTo(0,91);
+    c.bezierCurveTo(158,87,354,98,512,91);c.lineTo(512,180);
+    c.bezierCurveTo(348,174,164,183,0,177);c.closePath();c.fill();
+    for(let y=0;y<256;y+=3){c.fillStyle=y%2?'#ffffff08':'#66342406';c.fillRect(0,y,512,1);}
+  });
+  if(bandedSham.map)bandedSham.color.setHex(0xffffff);
   for(const s of sides){
     const pillow=cushion(bed,'Large blue pillow',.734,.437,.213,s*.366,.807,-.753,linen,sheet);
     pillow.rotation.set(-.29,s*.052,s*.048);
-    const warm=cushion(bed,'Apricot sham',.644,.368,.205,s*.36,.769,-.54,s<0?apricot:amber,cream);
+    const warm=cushion(bed,'Salmon sham with broad red-orange stripe',.644,.368,.205,s*.36,.769,-.54,bandedSham,peachEdge,true);
     warm.rotation.set(-.36,-s*.068,s*.086);
   }
-  cushion(bed,'Low ivory pillow',.593,.265,.192,.01,.719,-.316,sheet,linen).rotation.set(-.32,.105,-.04);
+  cushion(bed,'Low pale blue pillow',.593,.265,.192,.01,.719,-.316,sheet,linen).rotation.set(-.32,.105,-.04);
 
   function bedside(west){
     const p=item(west?'west-stand':'east-stand',west?'West nightstand and lamp':'East nightstand and lamp',

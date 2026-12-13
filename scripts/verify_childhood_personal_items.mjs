@@ -32,7 +32,7 @@ check('one cap rests on the correct real furniture top in each historical era',(
     assert(batches(capIds.find(other=>other!==id)).every(mesh=>!effectiveVisible(mesh)));
     close(bounds.min.y,floorPlan.floorY+support.bottom+support.height);
     assert(bounds.min.x>support.x-support.width/2+.02);assert(bounds.max.x<support.x+support.width/2-.02);
-    assert(bounds.min.z>support.z-support.depth/2+.02);assert(bounds.max.z<support.z+support.depth/2-.02);
+    assert(bounds.min.z>support.z-support.depth/2+.02);assert(bounds.max.z<support.z+support.depth/2,'The forward-facing bill must remain on the furniture top');
   }
   assert.deepEqual(record(capIds[0]).geometryBounds,record(capIds[1]).geometryBounds);
 });
@@ -41,6 +41,7 @@ check('the curved cap keeps an open mesh back and readable embroidered star and 
   model.setEra(1987);model.group.updateMatrixWorld(true);
   const cap=record(capIds[1]),capMeshes=batches(cap.id),allParts=parts(cap.id),origin=cap.placementOrigin;
   assert.equal(cap.photoReference,'IMG_0262.webp');assert.equal(group.userData.privatePhotoEmbedded,false);
+  assert.equal(cap.facingDirection,'south','The H and star face into the room from the north desk');
   const meshBack=capMeshes.find(mesh=>mesh.material.name==='Astros cap open navy mesh back');
   const solidFront=capMeshes.find(mesh=>mesh.material.name==='Astros cap navy woven front and bill');
   assert(meshBack.material.alphaMap?.isDataTexture);assert.equal(meshBack.material.alphaTest,.5);
@@ -51,12 +52,12 @@ check('the curved cap keeps an open mesh back and readable embroidered star and 
   assert(allParts.includes('curved navy cap bill underside'));
   assert(allParts.includes('slanted orange five point Astros star'));assert(allParts.includes('white serif H over orange star'));
   const cast=(localX,localY)=>{
-    const ray=new THREE.Raycaster(new THREE.Vector3(origin.x+.5,origin.y+localY,origin.z-localX),new THREE.Vector3(-1,0,0),0,1);
+    const ray=new THREE.Raycaster(new THREE.Vector3(origin.x+localX,origin.y+localY,origin.z+.5),new THREE.Vector3(0,0,-1),0,1);
     return ray.intersectObjects(capMeshes.filter(effectiveVisible),false)[0];
   };
   for(const [x,y]of [[0,.062],[-.013,.076],[.013,.048]])assert.equal(cast(x,y)?.object.material.name,'Astros cap warm white embroidered H','The H must sit on the outside of the curved crown');
   assert.equal(cast(-.004,.096)?.object.material.name,'Astros cap orange embroidered star');
-  const top=cast(.045,.09);assert(top&&top.face.normal.x>.25,'The solid crown must face outward after batching');
+  const top=cast(.045,.09);assert(top&&top.face.normal.z>.25,'The solid crown must face outward after batching');
   assert(cap.height>.11&&cap.height<.15);assert(cap.width>.19&&cap.width<.22);assert(cap.depth>.26&&cap.depth<.30);
 });
 

@@ -207,14 +207,45 @@ check('both raised garage doors admit a walking route to the remembered belongin
   }
 });
 
-check('west driveway retains a walking route beside the parked Volvo',()=>{
-  const x=-8.68, radius=0.3;
-  for(let z=site.street.z0+0.4;z>=site.garage.z1+0.55;z-=0.25){
-    for(const c of colliders.filter(c=>c.enabled!==false)){
-      const blocked=x>c.minX-radius&&x<c.maxX+radius&&z>c.minZ-radius&&z<c.maxZ+radius;
-      assert.ok(!blocked,`Driveway blocked near z=${z.toFixed(2)} by ${c.name||c.type||'collider'}`);
+check('west driveway retains a walking route around the Time Machine and parked Volvo',()=>{
+  // The steerable Time Machine is now a real parked object. A straight line
+  // through its frame is no longer a walking route, but the paved approach
+  // must still connect the street to the garage with the same body clearance.
+  const step=.10,radius=.30,drive=site.driveway.points;
+  const x0=Math.min(...drive.map(p=>p[0])),x1=Math.max(...drive.map(p=>p[0]));
+  const z0=site.garage.z1+.45,z1=site.street.z0+.40;
+  const nx=Math.ceil((x1-x0)/step)+1,nz=Math.ceil((z1-z0)/step)+1;
+  const position=i=>[x0+(i%nx)*step,z0+Math.floor(i/nx)*step];
+  for(const year of eraYears){
+    setSceneEra(year);
+    const valid=new Uint8Array(nx*nz),seen=new Uint8Array(nx*nz),queue=[];
+    const blocked=(x,z)=>{
+      const floor=surfaceHeight(x,z);
+      return colliders.some(c=>c.enabled!==false&&(c.maxY??Infinity)>floor+.06&&(c.minY??-Infinity)<floor+1.85&&
+        x>c.minX-radius&&x<c.maxX+radius&&z>c.minZ-radius&&z<c.maxZ+radius);
+    };
+    for(let i=0;i<valid.length;i++){
+      const [x,z]=position(i);
+      const paved=pointInPolygon(x,z,drive)||(z>=site.street.z0&&x>=drive[0][0]&&x<=drive[1][0]);
+      valid[i]=paved&&!blocked(x,z);
     }
+    const nearest=(x,z)=>Math.round((z-z0)/step)*nx+Math.round((x-x0)/step);
+    const seed=nearest(-10.065,site.street.z0+.30),target=nearest(-8.68,site.garage.z1+.55);
+    assert.ok(valid[seed]&&valid[target],`${year}: driveway endpoint is blocked`);
+    seen[seed]=1;queue.push(seed);
+    for(let head=0;head<queue.length;head++){
+      const i=queue[head],ix=i%nx,iz=Math.floor(i/nx),next=[];
+      if(ix)next.push(i-1);if(ix<nx-1)next.push(i+1);if(iz)next.push(i-nx);if(iz<nz-1)next.push(i+nx);
+      for(const n of next){
+        if(!valid[n]||seen[n])continue;
+        const a=position(i),b=position(n);
+        if(blocked((a[0]+b[0])/2,(a[1]+b[1])/2))continue;
+        seen[n]=1;queue.push(n);
+      }
+    }
+    assert.ok(seen[target],`${year}: no paved walking route from street to garage around the parked objects`);
   }
+  setSceneEra(defaultYear);
 });
 
 check('driveway and front path cross the curb through actual low openings',()=>{
@@ -840,21 +871,25 @@ check('private corridor clear widths include actual partition thickness',()=>{
   close(clearWidth(4.425,-11.00),.93,.001,'upper private hall clear width');
 });
 
-check('the mahogany top, edge and clear walking space follow an oval in both years',()=>{
+check('the mahogany tabletop stays oval while the dining table and chairs allow passage in both years',()=>{
   const table=furnishings.items.find(i=>i.id==='dining-table');
   assert.equal(table.footprintShape,'ellipse');
   const rx=table.width/2,rz=table.depth/2;
   for(const year of eraYears){
     setSceneEra(year);
     assert.equal(activeItems(furnishings).filter(i=>i.id.startsWith('dining-chair-')).length,6);
-    const solids=furnishings.colliders.filter(c=>c.furnishingId===table.id&&c.enabled);
+    const seats=activeItems(furnishings).filter(i=>i.id.startsWith('dining-chair-'));
+    for(const item of [table,...seats]){
+      assert.equal(item.collide,false,`${year}: ${item.id} must allow walking through`);
+      assert.ok(!furnishings.colliders.some(c=>c.furnishingId===item.id),`${item.id} regained a collision barrier`);
+    }
     for(const [a,b,inside]of [[0,0,true],[.95,0,true],[0,.95,true],[.6,.7,true],[.88,.83,false],[.72,.9,false]]){
       for(const sign of [-1,1]){
         const x=table.x+sign*a*rx,z=table.z+b*rz;
         const ray=new THREE.Raycaster(new THREE.Vector3(x,floorPlan.floorY+1,z),new THREE.Vector3(0,-1,0),0,.295);
         const hits=ray.intersectObject(furnishings.group,true).filter(h=>isVisible(h.object));
         assert.equal(hits.length>0,inside,'oval top silhouette at '+[a,b]);
-        assert.equal(solids.some(c=>x>=c.minX&&x<=c.maxX&&z>=c.minZ&&z<=c.maxZ),inside,'oval walking boundary');
+        assert.equal(blockers(x,z).length,0,'clear walking position through dining furniture at '+[a,b]);
       }
     }
   }
@@ -888,7 +923,7 @@ check('each era’s active furnishings remain in their assigned rooms at floor s
       assert.ok(b.min[1]>=floorPlan.floorY+item.bottom-.025,`${item.id} sinks below its placement floor`);
       assert.ok(b.max[1]<=floorPlan.wallTop+.025,`${item.id} extends through the ceiling`);
       const xs=item.footprint.map(p=>p[0]),zs=item.footprint.map(p=>p[1]);
-      assert.ok(b.min[0]>=Math.min(...xs)-.065&&b.max[0]<=Math.max(...xs)+.065&&b.min[2]>=Math.min(...zs)-.065&&b.max[2]<=Math.max(...zs)+.065,`${item.id} visible geometry leaves its collision footprint`);
+      assert.ok(b.min[0]>=Math.min(...xs)-.065&&b.max[0]<=Math.max(...xs)+.065&&b.min[2]>=Math.min(...zs)-.065&&b.max[2]<=Math.max(...zs)+.065,`${item.id} visible geometry leaves its placement footprint`);
     }
     for(const id of ['hall-bath','ensuite','kitchen','utility','dining','living','child','office','master','family','child-closet'])assert.ok(current.some(item=>item.roomId===id),`${year}: no requested furnishings in ${id}`);
   }
@@ -981,9 +1016,19 @@ check('backyard placement respects the confirmed neighbor tree and garage hoop a
         assert.ok(max[2]<=building.z0+h.wallInset-.04&&max[1]<h.eaveY,'Planter must stand outside the rear wall under its eave');
         continue;
       }
-      if(item.spatialScope==='patio-under-eave'&&building===h.westWing){
-        // The new hanging fern and shelf details belong beneath this roof's
-        // overhang. Check the actual brick face and soffit clearance in 3D.
+      if(item.id==='backyard-patio-hanging-fern'&&(building===h.eastWing||building===h.main)){
+        // Jared moved the fern to the southeast patio corner. Its hook may
+        // overlap either roof footprint while remaining beneath the soffit.
+        const eastFace=h.eastWing.x0+h.wallInset,southFace=h.main.z0+h.wallInset;
+        assert.ok(max[0]<=eastFace-.02,`${item.id} enters the east courtyard brick wall`);
+        assert.ok(max[2]<=southFace-.02,`${item.id} enters the south courtyard brick wall`);
+        assert.ok(min[0]>=eastFace-1.20&&min[2]>=southFace-1.20,`${item.id} leaves the southeast patio corner`);
+        assert.ok(max[1]<=h.eaveY-.225+.0001,`${item.id} enters the roof or soffit`);
+        continue;
+      }
+      if(item.spatialScope==='patio-under-eave'&&item.id!=='backyard-patio-hanging-fern'&&building===h.westWing){
+        // The shelf and hose remain under the west wing overhang. Check the
+        // actual brick face and soffit clearance instead of roof footprints.
         assert.ok(min[0]>=building.x1-h.wallInset+.02,`${item.id} enters the courtyard brick wall`);
         assert.ok(max[1]<=h.eaveY-.225+.0001,`${item.id} enters the roof or soffit`);
         assert.ok(min[2]>=building.z0&&max[2]<=building.z1,`${item.id} leaves the documented patio corner`);
@@ -995,7 +1040,9 @@ check('backyard placement respects the confirmed neighbor tree and garage hoop a
   for(const c of backyard.colliders){
     assert.ok(backyard.items.some(i=>i.id===c.itemId),`Undocumented backyard collider ${c.name}`);
     const inDrive=c.maxX>-11&&c.minX<-9.1&&c.maxZ>site.garage.z1+.15&&c.minZ<9.2;
-    assert.equal(inDrive,false,`${c.name} obstructs the driveway corridor`);
+    // The driveable Time Machine intentionally parks on the driveway. The
+    // street-to-garage route test above checks passage around its real frame.
+    if(c.itemId!=='driveway-time-machine')assert.equal(inDrive,false,`${c.name} obstructs the driveway corridor`);
     if(/trunk/.test(c.name))assert.ok(c.maxX-c.minX<.6&&c.maxZ-c.minZ<.6,'A tree canopy became a solid barrier');
   }
   const eastTrunk=backyard.colliders.find(c=>c.itemId==='backyard-cable-tree'&&/trunk/.test(c.name));

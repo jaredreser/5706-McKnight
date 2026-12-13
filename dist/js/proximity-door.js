@@ -4,20 +4,24 @@ export const trigger=3.048,release=3.42;
 export function proximityDoor(x,z,pose,{openSeconds=.55,closeSeconds=.74}={}){
   let progress=0,targetOpen=false;
   function setProgress(value){
-    progress=value;
-    pose(value);
+    progress=Math.max(0,Math.min(1,Number.isFinite(value)?value:progress));
+    pose(progress);
   }
   function setOpen(open){
     targetOpen=!!open;
     setProgress(targetOpen?1:0);
   }
   function update(walker,dt,immediate=false){
+    if(!walker||![walker.x,walker.z].every(Number.isFinite))return;
     const distance=Math.hypot(walker.x-x,walker.z-z);
     if(immediate){setOpen(distance<=trigger);return;}
     // Separate open and close radii prevent flutter at the ten-foot line.
     if(distance<=trigger)targetOpen=true;
     else if(distance>release)targetOpen=false;
-    const t=targetOpen?Math.min(1,progress+dt/openSeconds):Math.max(0,progress-dt/closeSeconds);
+    // RAF's first timestamp can predate setup's performance.now(). Never
+    // advance a hinge backwards in time or outside its closed/open interval.
+    const elapsed=Number.isFinite(dt)?Math.max(0,dt):0;
+    const t=targetOpen?Math.min(1,progress+elapsed/openSeconds):Math.max(0,progress-elapsed/closeSeconds);
     if(t!==progress)setProgress(t);
   }
   return {setOpen,update};

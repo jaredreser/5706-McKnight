@@ -19,7 +19,7 @@ const letters={
 export function buildNeighborhoodDetails(THREE,site){
   const group=new THREE.Group();group.name='Named neighborhood mailboxes and bicycle ramp';group.userData.monochrome=true;
   const mailGroup=new THREE.Group();mailGroup.name='Four remembered family mailboxes';mailGroup.userData.monochrome=true;group.add(mailGroup);
-  const rampGroup=new THREE.Group();rampGroup.name='Clinky wooden bicycle ramp in 1987';rampGroup.userData={monochrome:true,eras:[1987]};group.add(rampGroup);
+  const rampGroup=new THREE.Group();rampGroup.name='Clinky wooden bicycle ramp in 1987';rampGroup.userData={keepColor:true,eras:[1987]};group.add(rampGroup);
   const material=(name,color,extra={})=>{const m=new THREE.MeshStandardMaterial({color,roughness:.78,...extra});m.name=name;m.userData.monochrome=true;return m;};
   const metal=material('Neighbor mailbox muted galvanized metal',0x6f7776,{metalness:.42,roughness:.55});
   const black=material('Neighbor mailbox dark name plates and seams',0x1e2626),white=material('Readable mailbox surname letters',0xf2eedb);
@@ -57,7 +57,6 @@ export function buildNeighborhoodDetails(THREE,site){
     box(p,`${assignment.surname} small door latch`,.045,.022,.027,0,1.187,.291,metal);
     box(p,`${assignment.surname} flag stem`,.012,.17,.016,.147,1.055,-.03,flag);
     box(p,`${assignment.surname} red mail flag`,.016,.060,.092,.147,1.13,.006,flag);
-    namePlate(p,assignment.surname,0,.830,.243,.54);
     namePlate(p,assignment.surname,.142,1.046,0,.48,Math.PI/2);
     namePlate(p,assignment.surname,-.142,1.046,0,.48,-Math.PI/2);
     mailGroup.remove(p);
@@ -65,11 +64,11 @@ export function buildNeighborhoodDetails(THREE,site){
     const postZ=z-.10*Math.cos(yaw);
     colliders.push({name:`${assignment.surname} mailbox post`,itemId:id,type:'neighborhood-mailbox',enabled:true,minX:x-.075,maxX:x+.075,minZ:postZ-.075,maxZ:postZ+.075,minY:y,maxY:y+.94},
       {name:`${assignment.surname} mailbox`,itemId:id,type:'neighborhood-mailbox',enabled:true,minX:x-.28,maxX:x+.28,minZ:z-.31,maxZ:z+.31,minY:y+.77,maxY:y+1.23});
-    mailboxes.push({...assignment,id,anchor:[x,y,z],yaw,displayText:assignment.surname,lettering:'Readable uppercase vector lettering on front and both sides',eras:[1981,1987,2026],estimatedPlacement:true});
+    mailboxes.push({...assignment,id,anchor:[x,y,z],yaw,displayText:assignment.surname,lettering:'Readable uppercase vector lettering on the two sides only; no street-facing name sign',eras:[1981,1987,2026],estimatedPlacement:true});
   }
 
   const clinky=site.neighborhood.lots.find(lot=>lot.id==='north-west-2');
-  const ramp={id:'clinky-bicycle-ramp',hostLotId:'north-west-2',x:clinky.houseX+3.94,z:7.15,y:site.yardHeight,yaw:-Math.PI/2,
+  const ramp={id:'clinky-bicycle-ramp',hostLotId:'north-west-2',x:clinky.houseX+3.94,z:site.street.z0+.88,y:site.roadY,yaw:Math.PI/2,
     length:2.10,width:1.18,rise:.58,startHeight:.025,eras:[1987],kind:'wooden-bicycle-jump',allowedKind:'bicycle'};
   rampGroup.position.set(ramp.x,ramp.y,ramp.z);rampGroup.rotation.y=ramp.yaw;
   const slope=ramp.rise/ramp.length,angle=Math.atan(slope),deckLength=Math.hypot(ramp.length,ramp.rise);
@@ -91,19 +90,23 @@ export function buildNeighborhoodDetails(THREE,site){
   // Only a correctly aligned riding bicycle may follow its sloping surface.
   for(let i=0;i<12;i++){
     const a=i*ramp.length/12,b=(i+1)*ramp.length/12;
+    const c=Math.cos(ramp.yaw),s=Math.sin(ramp.yaw);
+    const corners=[[-ramp.width/2,ramp.length/2-a],[ramp.width/2,ramp.length/2-a],
+      [-ramp.width/2,ramp.length/2-b],[ramp.width/2,ramp.length/2-b]]
+      .map(([x,z])=>[ramp.x+x*c+z*s,ramp.z-x*s+z*c]);
     colliders.push({name:'Clinky wooden bicycle ramp',itemId:ramp.id,rampId:ramp.id,type:'bicycle-ramp',eras:[1987],enabled:true,
-      minX:ramp.x-ramp.length/2+a,maxX:ramp.x-ramp.length/2+b,minZ:ramp.z-ramp.width/2,maxZ:ramp.z+ramp.width/2,minY:ramp.y,maxY:ramp.y+ramp.startHeight+ramp.rise*(i+1)/12});
+      minX:Math.min(...corners.map(p=>p[0])),maxX:Math.max(...corners.map(p=>p[0])),minZ:Math.min(...corners.map(p=>p[1])),maxZ:Math.max(...corners.map(p=>p[1])),minY:ramp.y,maxY:ramp.y+ramp.startHeight+ramp.rise*(i+1)/12});
   }
   // World coordinates are baked into these small persistent batches.
   rampGroup.position.set(0,0,0);rampGroup.rotation.set(0,0,0);
   for(const b of batches.values()){
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(b.positions,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(b.normals,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(b.uvs,2));g.computeBoundingBox();g.computeBoundingSphere();
-    const mesh=new THREE.Mesh(g,b.mat);mesh.name=b.mat.name;mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData={monochrome:true,parts:b.parts};b.target.add(mesh);
+    const mesh=new THREE.Mesh(g,b.mat);mesh.name=b.mat.name;mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData={monochrome:b.target!==rampGroup,keepColor:b.target===rampGroup,parts:b.parts};b.target.add(mesh);
   }
   let era=1987;
   ramp.isAvailable=year=>{for(let node=rampGroup;node;node=node.parent)if(!node.visible)return false;return era===1987&&(year===undefined||year===1987);};
   function setEra(year){if(![1981,1987,2026].includes(Number(year)))throw new Error('Choose 1981, 1987 or 2026.');era=Number(year);rampGroup.visible=era===1987;for(const c of colliders)if(c.rampId)c.enabled=era===1987;return era;}
-  const metadata={mailboxes,ramp:{...ramp,isAvailable:undefined,forward:[1,0],slope,launch:'Automatic bicycle takeoff while riding up the wedge; no extra action key',dimensionsEstimated:true},source:'User-confirmed family surnames and relative homes; mailbox and ramp construction are procedural interpretations.'};
+  const metadata={mailboxes,ramp:{...ramp,isAvailable:undefined,forward:[-1,0],slope,keepColor:true,placement:'In the street beside the north curb, launching westward',launch:'Automatic bicycle takeoff while riding up the wedge; no extra action key',dimensionsEstimated:true},source:'User-confirmed family surnames and relative homes; mailbox and ramp construction are procedural interpretations.'};
   group.userData.metadata=metadata;setEra(1987);
   return{group,colliders,ramps:[ramp],metadata,setEra};
 }

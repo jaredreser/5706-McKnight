@@ -5,6 +5,12 @@
 const materialCaches=new WeakMap();
 const rememberedEras=[1981,1987];
 const supportedEras=[...rememberedEras,2026];
+// All tables and seating are visual furnishings, with free movement through
+// them in every era. Room walls, cabinets and other solid objects still block.
+export function isWalkThroughFurniture(def){
+  return /\b(table|desk|chair|stool|bench|workbench|sofa|couch)\b/i.test(
+    [def.symbol,def.name,def.id].filter(Boolean).join(' '));
+}
 // Untagged belongings remain historical. Only explicitly tagged permanent
 // objects or vegetation can appear after the visit to 2026.
 function eraList(value=rememberedEras){
@@ -45,6 +51,7 @@ export function createFurnishingKit(THREE,plan,name='Interior furnishings'){
   }
   function item(def){
     const d={yaw:0,bottom:0,category:'furniture',collide:true,...def,eras:eraList(def.eras)};
+    if(isWalkThroughFurniture(d)){d.collide=false;d.walkThrough=true;}
     d.monochrome=d.monochrome===true||/neighbor/i.test(d.spatialScope||'');
     if(!d.id||!d.roomId||![d.x,d.z,d.width,d.depth,d.height,d.bottom,d.yaw].every(Number.isFinite)||Math.min(d.width,d.depth,d.height)<=0)throw new Error(`Invalid furnishing ${d.id||d.name}`);
     const object=new THREE.Group();object.name=d.name||d.id;

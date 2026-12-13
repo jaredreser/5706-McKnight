@@ -1211,8 +1211,11 @@ export function buildHouse(THREE, site, mats) {
   let currentEra=1987;
   function setEra(year){
     if(year!==1981&&year!==1987&&year!==2026)throw new RangeError('House era must be 1981 or 1987, or the unlocked 2026 future.');
+    const previousEra=currentEra;
     currentEra=year;
     garage?.setEra(year);
+    if(year===2026&&previousEra!==2026)garage?.controls.setOpen(false,{immediate:true});
+    else if(previousEra===2026&&year!==2026)garage?.controls.setOpen(true,{immediate:true});
     const future=year===2026,roof=future?modernRoof:historicalRoof;
     categories.historicalPatioShelf.visible=!future;
     const shaderChanged=m.roof.map!==roof.map||m.roof.bumpMap!==roof.bumpMap;

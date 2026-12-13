@@ -20,7 +20,7 @@ const near=(a,b,e=.003)=>assert(Math.abs(a-b)<e,a+' must be close to '+b);
 const y=key=>bounds(key).min[1]-floorPlan.floorY;
 const groups={
   'north-desk':['duck','shells','pinocchio','kachina','blue-soldier-lamp'],
-  shelf:['brontosaurus','barn','moccasins','crystal-birds','family-portraits','alphie','bunny','toy-airplane'],
+  shelf:['brontosaurus','barn','moccasins','crystal-birds','family-portraits','alphie','green-car-box','bunny','toy-airplane'],
   games:['soldiers','smu'],
 };
 for(const [k,values] of Object.entries(groups)){
@@ -31,7 +31,7 @@ for(const [k,values] of Object.entries(groups)){
     for(const i of [0,2]){
       assert(v.min[i]>=support.min[i]-.01&&v.max[i]<=support.max[i]+.01,'Supported '+id);
     }
-    if(id!=='family-portraits')near(y(id),({alphie:.36,bunny:.36,'toy-airplane':.09})[id]??get(k).height);
+    if(id!=='family-portraits')near(y(id),({alphie:1.035,'green-car-box':.36,bunny:.36,'toy-airplane':.09})[id]??get(k).height);
     else near(y(id),.72383);
   }
 }
@@ -39,12 +39,36 @@ assert(bounds('north-desk').max[2]<bounds('bed').min[2]);
 assert(bounds('bulletin').min[2]>bounds('east-drapes').max[2]);
 assert(bounds('bulletin').max[2]<bounds('yellow-drummer-lamp').min[2]);
 assert(bounds('games').min[0]>bounds('closet-comic-shelf').max[0]);
-assert(bounds('smu').max[1]<bounds('taekwondo-uniform').min[1]);
 assert(bounds('smu').max[0]<5.2);
+assert(bounds('smu').min[2]>bounds('soldiers').max[2],'The enlarged cutout is in front of the soldiers');
 assert(bounds('brontosaurus').min[2]>bounds('barn').max[2]);
 assert(get('moccasins').z>get('crystal-birds').z);
 assert(get('alphie').z>get('bunny').z);
-assert(bounds('alphie').max[1]<floorPlan.floorY+.69);
+assert(bounds('alphie').max[1]<floorPlan.floorY+1.44-.034,'Alphie fits beneath the upper shelf');
+assert(bounds('green-car-box').min[2]>bounds('bunny').max[2],'The relocated green car clears the rabbit');
+// Check the real moving trousers, not just the outfit's original authored
+// bounding box. All five rail positions must clear the larger photograph.
+const cutout=new T.Box3(new T.Vector3(...bounds('smu').min),new T.Vector3(...bounds('smu').max));
+const uniformMeshes=[];
+model.group.traverse(o=>{if(o.isMesh&&o.userData.motion==='child-taekwondo-uniform')uniformMeshes.push(o);});
+const rail=model.interactives.find(i=>i.id==='child-clothes-control');
+const triangle=new T.Triangle(),a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3();
+for(let change=0;change<5;change++){
+  rail.activate();
+  for(let frame=0;frame<20;frame++){
+    model.update(.78/20);model.group.updateMatrixWorld(true);
+    for(const mesh of uniformMeshes){
+      if(!mesh.visible)continue;
+      const p=mesh.geometry.attributes.position;
+      for(let i=0;i<p.count;i+=3){
+        a.fromBufferAttribute(p,i).applyMatrix4(mesh.matrixWorld);
+        b.fromBufferAttribute(p,i+1).applyMatrix4(mesh.matrixWorld);
+        c.fromBufferAttribute(p,i+2).applyMatrix4(mesh.matrixWorld);
+        assert(!cutout.intersectsTriangle(triangle.set(a,b,c)),'The moving uniform intersects the enlarged cutout');
+      }
+    }
+  }
+}
 const robotParts=[];
 model.group.traverse(o=>{
   if(o.userData.furnishingIds?.includes('child-alphie'))robotParts.push(...o.userData.parts);

@@ -37,19 +37,20 @@ export function addPatioGardenDetails(THREE,kit,site){
 
   // The basket hangs close to the brick corner. Its foliage spreads mainly
   // into the courtyard, so rear fronds cannot pass through the masonry.
-  const basketX=-2.91,basketZ=-14.02,basketY=2.20;
-  const fernItemX=wallX+.57,fernBottom=1.40;
+  const eastWallX=site.house.eastWing.x0+(site.house.wallInset??.34),southWallZ=site.house.main.z0+(site.house.wallInset??.34);
+  const basketX=eastWallX-.525,basketZ=southWallZ-.55,basketY=2.20;
+  const fernItemX=basketX,fernBottom=1.40;
   const soffitY=site.house.eaveY-.225;
   const fern=makeItem('backyard-patio-hanging-fern','Large cascading patio fern',
     fernItemX,basketZ,1.10,.98,soffitY-fernBottom+.008,fernBottom-floorY,{
       symbol:'plant',sourcePhotos,spatialScope:'patio-under-eave',
-      notes:'IMG_0243 and IMG_0244 show a large cascading fern at the patio brick corner beside the shelf. Paired narrow leaflets, concealed basket, hanger and exact placement are interpreted. Natural fern greens replace the video color cast.'
+      notes:'Jared places the hanging fern in the southeast patio corner, where the south wall meets the east wall beside the small hall window. Paired narrow leaflets, concealed basket, hanger and exact offsets are interpreted. Natural fern greens replace the video color cast.'
     });
   const bx=basketX-fernItemX,by=basketY-fernBottom;
   kit.cylinder(fern,'Brown hanging basket under fern crown',.132,.082,.177,bx,by-.022,0,mat.basket,24);
   const rim=kit.mesh(fern,'Thin basket rim',new THREE.TorusGeometry(.131,.006,5,28),mat.basket,bx,by+.064,0);
   rim.rotation.x=-Math.PI/2;
-  const hangerX=wallX+.30-fernItemX,hangerY=soffitY-fernBottom;
+  const hangerX=eastWallX-.30-fernItemX,hangerY=soffitY-fernBottom;
   kit.box(fern,'Small fern hook plate under soffit',.040,.008,.036,hangerX,hangerY-.004,0,mat.wire);
   tube(fern,'Fern suspension hook',[[hangerX,hangerY-.007,0],[hangerX,hangerY-.025,0],
     [hangerX+.010,hangerY-.038,0],[hangerX+.020,hangerY-.025,0]],.0022,mat.wire,13,5);
@@ -85,7 +86,7 @@ export function addPatioGardenDetails(THREE,kit,site){
     leafletCount++;
   }
   function frond(angle,radial,drop,rise,pairs,index){
-    const dx=Math.cos(angle),dz=Math.sin(angle),reachX=(dx<0?.245:.52)*radial,reachZ=.36*radial;
+    const dx=Math.cos(angle),dz=Math.sin(angle),reachX=(dx<0?.52:.245)*radial,reachZ=.36*radial;
     const point=t=>new THREE.Vector3(
       bx+dx*reachX*t,
       2.270-fernBottom+rise*Math.sin(Math.PI*t)-drop*Math.pow(t,1.38),
@@ -178,9 +179,9 @@ export function addPatioGardenDetails(THREE,kit,site){
   return {
     sourcePhotos,eras:[1981,1987],estimatedDimensions:true,
     fern:{id:'backyard-patio-hanging-fern',basketCenter:[basketX,basketY,basketZ],
-      soffitAttachment:[wallX+.30,soffitY,basketZ],frondCount,leafletCount,
+      soffitAttachment:[eastWallX-.30,soffitY,basketZ],frondCount,leafletCount,
       foliage:'Natural green pinnate fronds with many paired narrow leaflets; no spherical broad-leaf substitute.',
-      placement:'Patio brick corner beside the north end of the shelf; exact placement fitted to the existing house.'},
+      placement:'Southeast patio corner between the south and east walls, beside the small hall window.'},
     bugBox:{id:'backyard-patio-bug-box',placementConfirmedByUser:true,
       location:'On the patio shelf',center:[wallX+.132,shelfTop,-13.38],
       localDimensions:[boxWidth,boxHeight,boxDepth],yaw:Math.PI/2,

@@ -71,8 +71,8 @@ export function buildTVRoomCorner(THREE,site,plan,{layout={}}={}){
   const green=kit.material('Photographed padded chair muted olive green vinyl',0x53634b,{roughness:.43,wood:false});
   const greenEdge=kit.material('Photographed chair narrow green vinyl piping',0x65745a,{roughness:.49,wood:false});
   const greenDark=kit.material('Photographed chair shaded green vinyl seams',0x3e4938,{roughness:.57,wood:false});
-  const blue=kit.material('Photographed chair small clear blue cushion',0x83bbc4,{roughness:.94,wood:false});
-  const blueEdge=kit.material('Photographed blue cushion sewn seam',0x6fa2ad,{roughness:.96,wood:false});
+  const blue=kit.material('Photographed chair small clear blue cushion',0x9fc7df,{roughness:.94,wood:false});
+  const blueEdge=kit.material('Photographed blue cushion sewn seam',0x84acc3,{roughness:.96,wood:false});
   const phoneCream=kit.material('Photographed compact telephone warm cream plastic',0xe0d6be,{roughness:.36,wood:false});
   const phoneInset=kit.material('Telephone concealed receiver recess',0x847b67,{roughness:.59,wood:false});
   const cordMaterial=kit.material('Photographed telephone ivory coiled cord',0xe4d6b6,{roughness:.49,wood:false});
@@ -230,8 +230,8 @@ export function buildTVRoomCorner(THREE,site,plan,{layout={}}={}){
   }
   rail(chair,'Chair narrow piped back outline',[[-.334,.450,-.210],[-.349,.796,-.255],[-.326,1.015,-.310],[0,1.026,-.317],[.326,1.015,-.310],[.349,.796,-.255],[.334,.450,-.210]],.0032,greenEdge,{segments:70,radial:5});
   rail(chair,'Chair seat cushion front piping',[[-.246,.3735,.333],[0,.3735,.346],[.246,.3735,.333]],.0026,greenEdge,{segments:24,radial:5});
-  const cushion=rounded(chair,'Small bright blue cushion nestled beside the seat',.300,.335,.108,-.201,.6015,.025,blue,.039);cushion.rotation.set(-.20,.16,-.16);
-  rail(chair,'Blue cushion short visible sewn edge',[[-.307,.4785,.075],[-.328,.6025,.084],[-.302,.7445,.022]],.0021,blueEdge,{segments:22,radial:4});
+  const cushion=rounded(chair,'Light blue cushion centered between the chair arms',.300,.335,.108,0,.600,.025,blue,.039);cushion.rotation.set(-.20,0,-.025);
+  rail(cushion,'Blue cushion short visible sewn edge',[[-.112,-.133,.046],[-.141,0,.054],[-.112,.133,.046]],.0021,blueEdge,{segments:22,radial:4});
 
   const maps=afghanTextures(THREE),afghanMat=kit.material('Photographed cream pink rust sage chevron crochet afghan',maps.color?0xffffff:0xa58f6c,{roughness:.99,side:THREE.DoubleSide,wood:false});
   if(maps.color){afghanMat.map=maps.color;afghanMat.color.setHex(0xffffff);afghanMat.needsUpdate=true;}

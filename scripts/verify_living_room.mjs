@@ -30,7 +30,11 @@ for(const year of [1981,1987]){
   assert(m.items.every(i=>i.active));
   assert(m.group.children.every(o=>o.visible));
   assert.deepEqual(new Set(m.colliders.filter(c=>c.enabled).map(c=>c.furnishingId)),
-    new Set([...furniture.map(k=>'living-'+k),'living-lincoln-desk','dining-decanter-table']));
+    new Set(['living-chest','living-buffet','living-round-cabinet']));
+  for(const id of ['living-accent-chair','living-serving-table','living-lincoln-desk','dining-decanter-table']){
+    assert.equal(m.items.find(i=>i.id===id).walkThrough,true,id+' stays visible but passable');
+    assert(!m.colliders.some(c=>c.furnishingId===id),id+' must not regain a collision box after an era change');
+  }
 }
 // The two restored pieces occupy the north corners on opposite sides of
 // the short divider; the decanter is supported by its own dining-room table.
@@ -64,8 +68,8 @@ for(const year of [1981,1987]){
   televisionFurniture.setEra(year);
   assert.equal(earlySofa.active,true);
   assert.equal(movedSofa.active,year===1987);
-  const sofaCollision=televisionFurniture.colliders.find(c=>c.furnishingId===movedSofa.id);
-  assert.equal(sofaCollision.enabled,year===1987);
+  assert.equal(movedSofa.walkThrough,true);
+  assert(!televisionFurniture.colliders.some(c=>c.furnishingId===movedSofa.id),'The relocated sofa remains passable in either era');
 }
 for(let i=1;i<furniture.length;i++){
   assert(bounds(furniture[i]).max[0]<bounds(furniture[i-1]).min[0],furniture[i]+' order and separation');

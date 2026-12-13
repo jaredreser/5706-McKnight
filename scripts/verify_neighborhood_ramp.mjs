@@ -4,6 +4,7 @@ import * as THREE from '../dist/vendor/three.module.min.js';
 import {site,surfaceHeight} from '../dist/js/site.js';
 import {buildNeighborhood} from '../dist/js/neighborhood.js';
 import {NEIGHBOR_MAILBOXES} from '../dist/js/neighborhood-details.js';
+import {applyPropertyColor} from '../dist/js/property-color.js';
 import {buildPhotoProps} from '../dist/js/photo-props.js';
 import {buildGarageContents} from '../dist/js/garage-contents.js';
 import {createCycleRidingController} from '../dist/js/cycle-riding.js';
@@ -16,7 +17,7 @@ let profile={role:'child',year:1987,eyeHeight:1.143};
 function fixture(kind='bicycle',options={}){
   profile={role:'child',year:1987,eyeHeight:1.143};neighborhood.setEra(1987);photoProps.setVisible(true);garage.setVisible(true);photoProps.setEra(1987);garage.setEra(1987);
   cycles.forEach((cycle,index)=>{cycle.setRiding(false);cycle.updatePose({x:60+index*8,y:site.yardHeight,z:70,yaw:0,pitch:0});});
-  const cycle=cycles.find(c=>c.kind===kind),x=options.x??ramp.x-ramp.length/2-4.5,z=options.z??ramp.z,yaw=options.yaw??ramp.yaw;
+  const cycle=cycles.find(c=>c.kind===kind),x=options.x??ramp.x+ramp.length/2+4.5,z=options.z??ramp.z,yaw=options.yaw??ramp.yaw;
   cycle.updatePose({x,y:surfaceHeight(x,z),z,yaw,pitch:0});
   const colliders=[...cycles.flatMap(c=>c.colliders),...neighborhood.colliders,...(options.extras||[])];
   const controller=createCycleRidingController({THREE,site,photoProps,garage,colliders,surfaceHeight,getProfile:()=>profile,ramps:neighborhood.ramps});
@@ -37,24 +38,28 @@ check('the four exact surnames occupy the confirmed north and south homes',()=>{
     const lot=site.neighborhood.lots.find(l=>l.id===mailbox.lotId),[x,y,z]=mailbox.anchor;
     close(x,lot.doorX+1.25);assert.equal(mailbox.displayText,mailbox.surname);
     assert(parts.includes(mailbox.surname+' rounded-top mailbox'));
-    assert(parts.filter(p=>p.startsWith('Surname '+mailbox.surname+':')).length>120,'lettering is real geometry on several faces');
+    assert(parts.filter(p=>p.startsWith('Surname '+mailbox.surname+':')).length>120,'lettering is real geometry on both sides');
+    assert.equal(parts.filter(p=>p===mailbox.surname+' dark surname plate').length,2,'only side plates remain');
     assert(z<site.street.z0||z>site.street.z1,'curbside box leaves the road clear');
     const post=neighborhood.colliders.find(c=>c.itemId===mailbox.id&&/post$/.test(c.name));
     close((post.minZ+post.maxZ)/2,z-.1*Math.cos(mailbox.yaw));close(post.minY,y);
   }
 });
 
-check('the timber ramp is an actual sloped deck on Clinky’s clear front lawn',()=>{
-  assert.equal(ramp.hostLotId,'north-west-2');close(ramp.x,-41.6);close(ramp.z,7.15);close(ramp.yaw,-Math.PI/2);
+check('the colored timber ramp slopes westward in the street beside Clinky’s curb',()=>{
+  assert.equal(ramp.hostLotId,'north-west-2');close(ramp.x,-41.6);close(ramp.z,site.street.z0+.88);close(ramp.y,site.roadY);close(ramp.yaw,Math.PI/2);
   const group=neighborhood.group.getObjectByName('Clinky wooden bicycle ramp in 1987');group.updateWorldMatrix(true,true);
   for(let i=0;i<10;i++){
-    const t=(i+.5)/10,x=ramp.x-ramp.length/2+t*ramp.length;
+    const t=(i+.5)/10,x=ramp.x+ramp.length/2-t*ramp.length;
     const hit=new THREE.Raycaster(new THREE.Vector3(x,4,ramp.z),new THREE.Vector3(0,-1,0)).intersectObject(group,true)[0];
     assert(hit,'each tread is solid rendered geometry');close(hit.point.y,ramp.y+ramp.startHeight+t*ramp.rise,.003);
   }
   const box=new THREE.Box3().setFromObject(group),lot=site.neighborhood.lots.find(l=>l.id===ramp.hostLotId);
-  assert(box.max.z<site.sidewalk.z0&&box.min.z>lot.frontZ+1,'ramp is between the house and sidewalk');
-  assert(box.min.x>lot.doorX+.6&&box.max.x<lot.driveX-2,'clear of the front walk and driveway');
+  assert(box.min.z>site.street.z0+.20&&box.max.z<site.street.z0+1.55,'ramp is in the road close to the north curb');
+  const materials=[];group.traverse(mesh=>{if(mesh.isMesh)materials.push([mesh,mesh.material]);});
+  const colors=applyPropertyColor(THREE,neighborhood.group,site.lot);
+  for(const [mesh,material]of materials){assert.equal(mesh.material,material,'all ramp surfaces retain original color materials');assert.equal(mesh.userData.keepColor,true);}
+  colors.dispose();
   const refs=neighborhood.colliders.filter(c=>c.rampId===ramp.id);assert.equal(refs.length,12);
   for(const year of [1981,2026,1987,1981,1987]){
     neighborhood.setEra(year);assert.equal(group.visible,year===1987);assert.equal(ramp.isAvailable(year),year===1987);
@@ -70,7 +75,7 @@ check('the bicycle climbs on its real wheels, launches without Space and lands w
     if(state.phase==='ramp'&&state.pitch>.15){
       slopeSamples++;
       for(const wheel of cycle.wheels){
-        const center=wheel.pivot.getWorldPosition(new THREE.Vector3()),t=(center.x-ramp.x+ramp.length/2)/ramp.length;
+        const center=wheel.pivot.getWorldPosition(new THREE.Vector3()),t=(ramp.x+ramp.length/2-center.x)/ramp.length;
         const tangentClearance=wheel.radius*(Math.hypot(1,ramp.rise/ramp.length)-1);
         if(t>.04&&t<.96)close(center.y-wheel.radius,ramp.y+ramp.startHeight+t*ramp.rise+tangentClearance,.006);
       }
@@ -85,13 +90,13 @@ check('the bicycle climbs on its real wheels, launches without Space and lands w
   for(let i=0;i<resources.length;i++){assert.equal(cycle.batches[i],resources[i][0]);assert.equal(resources[i][0].geometry,resources[i][1]);assert.equal(resources[i][0].material,resources[i][2]);}
   colliders.forEach((c,i)=>assert.equal(cycle.colliders[i],c));
   const actual=new THREE.Box3().setFromObject(cycle.group,true);assert(actual.min.y>=cycle.bounds.min.y-.001&&actual.max.y<=cycle.bounds.max.y+.001);
-  assert(cycle.group.position.x>ramp.x+ramp.length/2+.5);assert(controller.exit());
+  assert(cycle.group.position.x<ramp.x-ramp.length/2-.5);assert(controller.exit());
 });
 
 check('tricycles stop at the wedge and off-axis bicycles cannot use it as a launch',()=>{
   let run=fixture('tricycle');for(let i=0;i<1200;i++)run.controller.update(1/120,{forward:1});
   assert.equal(run.controller.getState().jumpCount,0);assert.equal(run.controller.getState().airborne,false);
-  assert.equal(run.controller.getState().lastObstacle,'Clinky wooden bicycle ramp');assert(run.cycle.group.position.x<ramp.x);
+  assert.equal(run.controller.getState().lastObstacle,'Clinky wooden bicycle ramp');assert(run.cycle.group.position.x>ramp.x);
   run.controller.release();
   run=fixture('bicycle',{x:ramp.x,z:ramp.z+3,yaw:0});for(let i=0;i<600;i++)run.controller.update(1/120,{forward:1});
   assert.equal(run.controller.getState().jumpCount,0);assert.equal(run.controller.getState().lastObstacle,'Clinky wooden bicycle ramp');
@@ -119,10 +124,10 @@ check('dismount, navigation and stale era or role changes do not leave floating 
 });
 
 check('a tall obstacle stops an airborne bike without tunneling or a suspended landing',()=>{
-  const wallX=ramp.x+ramp.length/2+1.60;
-  const wall={name:'Jump landing wall',minX:wallX,maxX:wallX+.025,minZ:ramp.z-2,maxZ:ramp.z+2,minY:0,maxY:3};
+  const wallX=ramp.x-ramp.length/2-1.60;
+  const wall={name:'Jump landing wall',minX:wallX-.025,maxX:wallX,minZ:ramp.z-2,maxZ:ramp.z+2,minY:0,maxY:3};
   const {controller,cycle}=fixture('bicycle',{extras:[wall]});until(controller,s=>s.jumpCount>0&&s.landingCount>0);
-  assert(cycle.bounds.max.x<=wall.minX+.001);close(cycle.group.position.y,surfaceHeight(cycle.group.position.x,cycle.group.position.z));
+  assert(cycle.bounds.min.x>=wall.maxX-.001);close(cycle.group.position.y,surfaceHeight(cycle.group.position.x,cycle.group.position.z));
   assert(controller.getState().jumpCount===1);assert(controller.exit());
 });
 

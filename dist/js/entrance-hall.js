@@ -168,6 +168,7 @@ export function buildEntranceHall(THREE,{plan,trim,wallsGroup,headerGroup,ceilin
     collider.maxX=hingeX+leafWidth*Math.cos(angle)+thick*Math.sin(angle);
     collider.minZ=hingeZ-leafWidth*Math.sin(angle);
     collider.maxZ=hingeZ+thick*Math.cos(angle);
+    collider.enabled=t===0;
   }
   function setOpen(value){
     open=!!value;pose(open?1:0);
@@ -176,8 +177,9 @@ export function buildEntranceHall(THREE,{plan,trim,wallsGroup,headerGroup,ceilin
     return walker&&walker.x>west&&walker.x<east&&walker.z>closetBack&&walker.z<end+.26;
   }
   function update(walker,dt){
-    if(!open&&t>0&&occupied(walker))open=true;
-    const next=Math.max(0,Math.min(1,t+(open?1:-1)*dt/.48));
+    if(occupied(walker))open=true;
+    const elapsed=Number.isFinite(dt)?Math.max(0,dt):0;
+    const next=Math.max(0,Math.min(1,t+(open?1:-1)*elapsed/.48));
     if(next!==t)pose(next);
   }
   setOpen(false);

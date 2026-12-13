@@ -485,19 +485,21 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
   // as a separate picture rather than moving it over the west-wall machines.
   const partition=plan.walls.find(wall=>wall.id==='utility-kitchen');
   const northSurface=partition.a[1]-(partition.thickness??plan.wallThickness)/2;
-  const inch=.0254,width=24*inch,height=32*inch,depth=.018;
+  const inch=.0254,posterScale=1.4,width=24*inch*posterScale,height=32*inch*posterScale,depth=.018;
+  const posterCenterY=1.30+16*inch;
   const poster=kit.item({
     id:'utility-big-city-four',name:'Framed Big City Four poster',
     roomId:'utility',category:'wall-art',symbol:'art',collide:false,
     x:(-7.34-6.53)/2,z:northSurface-depth/2-.001,
-    width,height,depth,bottom:1.30,yaw:Math.PI
+    width,height,depth,bottom:posterCenterY-height/2,yaw:Math.PI,
+    notes:'The original 24 by 32 inch poster is enlarged 40 percent in both dimensions around its existing center, preserving the photographed artwork ratio.'
   });
   const blackFrame=kit.material('Big City Four black frame',0x151515,{roughness:.67});
   kit.box(poster,'Thin black poster backing',width,height,depth,0,height/2,0,blackFrame);
   const print=kit.material('Big City Four printed face',0xffffff,{roughness:.94});
   print.map=assets.utilityPosterTexture??null;
   print.needsUpdate=true;
-  const faceWidth=width-.002,faceHeight=faceWidth*utilityPosterArtwork.height/utilityPosterArtwork.width;
+  const faceWidth=width-.002*posterScale,faceHeight=faceWidth*utilityPosterArtwork.height/utilityPosterArtwork.width;
   const face=kit.mesh(poster,'North-facing Big City Four print',new THREE.PlaneGeometry(faceWidth,faceHeight),
     print,0,height/2,depth/2+.0006);
   face.castShadow=false;

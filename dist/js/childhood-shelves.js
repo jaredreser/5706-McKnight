@@ -28,8 +28,12 @@ export function buildRedShelves(parts){
   box(shelf,'Box lid',.427,.022,.265,-.511,.57,-.02,cream);
   box(shelf,'Inset label',.159,.046,.005,-.511,.47,.111,cream);
   mesh(shelf,'Curved carry handle',new T.TorusGeometry(.093,.008,7,24,Math.PI),brown,-.51,.582,-.018);
+  const toy=(id,name,x,y,z,w,h,d,source='IMG_0168.jpeg')=>item({id:'child-'+id,name,x:2.63+z,z:-2.984-x,width:w,height:h,depth:d,yaw:Math.PI/2,
+    bottom:y,supportId:'child-shelf',sourcePhoto:source});
   // Motor and airplane pictures in the three upper bays. Original subjects
   // are indistinct, so these are simple period-style prints, without names.
+  // Alphie replaces the green car in the right upper bay; that framed car
+  // moves to his old lower position beside the rabbit.
   for(let j=0;j<3;j++){
     const x=(j-1)*.538,y=1.169;
     const picture=print('Toy transport print '+j,360,220,c=>{
@@ -51,11 +55,15 @@ export function buildRedShelves(parts){
         for(const x of [102,253]){oval(x,155,34,34,ink);oval(x,155,24,24,'#f8edd0');oval(x,155,15,15,paint);}
       }
     });
-    box(shelf,'Upper print surround',.42,.268,.024,x,y,-.084,j===0?dark:wood);
-    flat(shelf,'Framed toy transport art',picture,.397,.246,x,y,-.07);
+    if(j===2){
+      const car=toy('green-car-box','Green car box beside the rabbit',.201,.36,-.084,.42,.268,.028);
+      box(car,'Green car box surround',.42,.268,.024,0,.134,0,wood);
+      flat(car,'Green car picture on the box',picture,.397,.246,0,.134,.014);
+    }else{
+      box(shelf,'Upper print surround',.42,.268,.024,x,y,-.084,j===0?dark:wood);
+      flat(shelf,'Framed toy transport art',picture,.397,.246,x,y,-.07);
+    }
   }
-  const toy=(id,name,x,y,z,w,h,d,source='IMG_0168.jpeg')=>item({id:'child-'+id,name,x:2.63+z,z:-2.984-x,width:w,height:h,depth:d,yaw:Math.PI/2,
-    bottom:y,supportId:'child-shelf',sourcePhoto:source});
   makeDinosaur(parts,toy('brontosaurus','Plywood Brontosaurus skeleton',-.475,1.44,.002,.679,.276,.187,'IMG_0167.jpeg'));
   const b=toy('barn','Grandpa’s handmade red barn',.092,1.44,-.018,.399,.338,.293,'IMG_0167.jpeg');
   const roof=material('Barn roof stained wood',0x503729),barn=material('Barn painted wood',0xba2e2d);
@@ -147,7 +155,7 @@ function makeDinosaur({T,material,rod,oval,box,plaque,mesh,brown,dark},p){
 
 function makeLowerToys({T,box,cylinder,material,oval,group,rod,mesh,flat,print,plaque,cream,blue,black,white,red,pink,navy,yellow,brass},toy){
   const plush=material('Bunny fur',0xe5c3a2,{roughness:1});
-  const q=toy('bunny','Bunny beside Alphie',.568,.36,.023,.174,.293,.186);
+  const q=toy('bunny','Bunny beside the green car box',.568,.36,.023,.174,.293,.186);
   oval(q,'Stuffed bunny',plush,0,.082,-.01,.07,.079,.06,16);
   oval(q,'Soft tummy',cream,0,.084,.029,.05,.063,.036);
   oval(q,'Bunny head',plush,0,.17,.004,.068,.059,.063,18);
@@ -161,7 +169,7 @@ function makeLowerToys({T,box,cylinder,material,oval,group,rod,mesh,flat,print,p
     oval(q,'Bow loop',red,s*.015,.128,.064,.018,.011,.008);
   }
   oval(q,'Pink nose',pink,0,.161,.076,.009,.006,.005);
-  const f=toy('toy-airplane','Toy airplane below the rabbit and Alphie',.49,.09,.003,.479,.192,.349);
+  const f=toy('toy-airplane','Toy airplane below the rabbit and green car box',.49,.09,.003,.479,.192,.349);
   const plane=group(f,'Passenger plane',0,0,0,-.055);
   oval(plane,'White fuselage',white,0,.091,0,.068,.062,.163,20);
   oval(plane,'Cockpit glazing',navy,0,.115,.114,.058,.034,.048,16);

@@ -1,19 +1,17 @@
 // The double chain sets and pivoted center post follow IMG_0106/0107.
 // Coordinates on the glider use +Z toward the foot bars and +X along the beam.
 export function addPlaysetDetails(T,kit,h){
-  const {makeItem,box,rod,roundedBlock,curveRod,torus,cylinder,localCollision,materials:m,floorY}=h;
+  const {makeItem,box,rod,roundedBlock,curveRod,torus,cylinder,localCollision,materials:m,floorY,pendulumDefinitions}=h;
   const V=(...v)=>new T.Vector3(...v),v2=([y,z])=>new T.Vector2(y,z);
   const gold=kit.material('Yellow braided play rope',0xeabe38,{roughness:.84});
   const light=kit.material('Sunlit yellow braid',0xffdc69,{roughness:.9});
   const worn=kit.material('Weathered gray brown dowel wood',0x806b52,{roughness:.77});
   const yaw=.55;
   function point(x,z=.10){return [6+x*Math.cos(yaw)+z*Math.sin(yaw),-20.7-x*Math.sin(yaw)+z*Math.cos(yaw)];}
-  const [tx,tz]=point(-4.96);
+  const [tx,tz]=point(-2.02);
   const trap=makeItem('backyard-yellow-trapeze','Yellow rope trapeze',tx,tz,1.10,.19,2.44,{
     yaw,symbol:'swing',eras:[1987],sourcePhotos:['IMG_0108.jpeg','IMG_0107.jpeg'],
-    notes:'A turned wooden bar on looped yellow ropes. The short beam extension beside the A-frame is inferred.'});
-  box(trap,'Timber beam extension',.95,.14,.14,.035,2.36,0,m.fortFrame);
-  rod(trap,'Outer diagonal brace',[.616,1.97,-.14],[.358,2.30,0],.038,m.fortFrame,.038,8);
+    notes:'A turned wooden bar on looped yellow ropes replaces the regular belt swing in its original bay in 1987. It hangs from the existing beam, with no added extension; the separate glider is retained.'});
   const barY=1.014;
   rod(trap,'Turned wood trapeze bar',[-.35,barY,0],[.35,barY,0],.025,m.horseBrown,.025,24);
   for(const s of [-1,1]){
@@ -35,6 +33,9 @@ export function addPlaysetDetails(T,kit,h){
     for(const y of [barY+.106,2.29])torus(trap,'Small rope eye',.010,.006,x,y,0,gold,false,14).scale.y=1.36;
   }
   localCollision('backyard-yellow-trapeze','Wooden trapeze bar',trap,0,0,.70,.05,barY-.026,barY+.026);
+  trap.traverse(mesh=>{if(mesh.isMesh)mesh.userData.motion='play-trapeze';});
+  pendulumDefinitions.push({id:'playset-trapeze',itemId:'backyard-yellow-trapeze',name:'Yellow rope trapeze',motion:'play-trapeze',parent:trap,
+    pivot:[0,2.29,0],seat:[0,.42,0],eras:[1987],colliderName:'Wooden trapeze bar'});
 
   const [gx,gz]=point(-3.32);
   const horse=makeItem('backyard-horse-swing','Summer 1984 wooden glider',gx,gz,.725,1.02,2.34,{

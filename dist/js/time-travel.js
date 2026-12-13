@@ -1,7 +1,7 @@
 // Enter the photographed inner tube, then reveal the future at the same place.
 // The application owns era switching and safe placement after the world changes.
 export function createTimeTravelController({machine,getProfile,surfaceHeight,colliders=[],bounds,
-  reducedMotion=false,onTravel=()=>null,onFinish=()=>{}}){
+  reducedMotion=false,isSeated=()=>false,onTravel=()=>null,onFinish=()=>{}}){
   const clamp=(n,min=0,max=1)=>Math.max(min,Math.min(max,n));
   const ease=t=>{t=clamp(t);return t*t*(3-2*t);};
   const lerp=(a,b,t)=>a+(b-a)*t;
@@ -17,7 +17,7 @@ export function createTimeTravelController({machine,getProfile,surfaceHeight,col
       const t=i/count,x=lerp(player.x,machine.x,t),z=lerp(player.z,machine.z,t),bottom=floor(x,z);
       if(bounds&&(x<bounds.x0+r||x>bounds.x1-r||z<bounds.z0+r||z>bounds.z1-r))return false;
       if(Math.abs(bottom-floor(player.x,player.z))>.18)return false;
-      if(colliders.some(c=>c.enabled!==false&&!machine.furnishingIds?.includes(c.furnishingId)&&
+      if(colliders.some(c=>c.enabled!==false&&!machine.furnishingIds?.includes(c.furnishingId||c.itemId)&&
         (c.maxY??Infinity)>bottom+.055&&(c.minY??-Infinity)<bottom+(profile.bodyHeight??1.25)&&
         x>c.minX-r&&x<c.maxX+r&&z>c.minZ-r&&z<c.maxZ+r))return false;
     }
@@ -27,13 +27,13 @@ export function createTimeTravelController({machine,getProfile,surfaceHeight,col
     const profile=getProfile();
     return !state&&profile.role==='child'&&profile.year===1987&&machine.isAvailable()&&
       player&&[player.x,player.y,player.z,player.yaw??0,player.pitch??0].every(Number.isFinite)&&
-      Math.abs(player.y-profile.eyeHeight-floor(player.x,player.z))<.18&&
+      (isSeated()||Math.abs(player.y-profile.eyeHeight-floor(player.x,player.z))<.18)&&
       Math.hypot(player.x-machine.x,player.z-machine.z)<=machine.range&&clearPath(player);
   }
   function begin(player){
     if(!canEnter(player))return false;
     const from={...player,yaw:player.yaw??0,pitch:player.pitch??0};
-    const seated={x:machine.x,y:floor(machine.x,machine.z)+machine.seatedEyeHeight,z:machine.z,yaw:0,pitch:-.14};
+    const seated={x:machine.x,y:floor(machine.x,machine.z)+machine.seatedEyeHeight,z:machine.z,yaw:machine.yaw??0,pitch:-.14};
     state={phase:'entering',time:0,travelled:false,from,seated,pose:{...from},opacity:0};
     return true;
   }

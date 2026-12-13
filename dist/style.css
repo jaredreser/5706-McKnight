@@ -41,7 +41,7 @@ body[data-future-unlocked=true] .era-controls button{padding-inline:6px}
 .era-controls strong{font:700 23px/1 "McKnight Fraunces",Georgia,serif;letter-spacing:-.025em}
 .era-controls button.selected{background:#e9ddc0;color:#253f32;box-shadow:0 1px 5px #10271f33}
 .era-controls button:hover:not(.selected){background:#ffffff12}
-.walk-location,.room-panel{top:max(194px,calc(env(safe-area-inset-top,0px) + 174px))}
+.walk-location,.room-panel{top:max(267px,calc(env(safe-area-inset-top,0px) + 247px))}
 .room-panel{max-height:calc(100dvh - 300px);overflow:auto}
 @media(max-width:600px){
   .era-controls{top:max(94px,calc(env(safe-area-inset-top,0px) + 77px));left:12px;width:224px;padding:4px;gap:3px}
@@ -64,8 +64,8 @@ body[data-future-unlocked=true] .era-controls button{padding-inline:6px}
 :is(#office-details,#child-details,#hall-details,#living-details) button{flex:1 0 auto;min-height:36px;padding:5px 6px;font-size:13px;color:#294439;background:#efebda;border:1px solid #29443940;border-radius:7px}
 :is(#office-details,#child-details,#hall-details,#living-details) button:hover,:is(#office-details,#child-details,#hall-details,#living-details) button:focus-visible{background:#dedac6}
 
-/* The two first-person choices stay visible alongside the remembered year. */
-.perspective-controls{position:fixed;top:max(121px,calc(env(safe-area-inset-top,0px) + 101px));left:max(285px,calc(env(safe-area-inset-left,0px) + 260px));display:flex;gap:4px;width:min(248px,calc(100vw - 393px));padding:5px;border:1px solid #e7c98a59;border-radius:11px;background:#1c392ff2;box-shadow:0 4px 20px #142d251b}
+/* Parent and Child form a second row directly under the year buttons. */
+.perspective-controls{position:fixed;top:max(194px,calc(env(safe-area-inset-top,0px) + 174px));left:max(25px,env(safe-area-inset-left,0px));display:flex;gap:4px;width:248px;padding:5px;border:1px solid #e7c98a59;border-radius:11px;background:#1c392ff2;box-shadow:0 4px 20px #142d251b}
 .perspective-controls button{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:49px;padding:6px 7px;border:0;border-radius:7px;background:transparent;color:#d7dfcd;white-space:nowrap;touch-action:manipulation}
 .perspective-controls strong{font:700 17px/1.1 "McKnight Fraunces",Georgia,serif}
 .perspective-controls button span{font-size:11px;line-height:1.2;font-variant-numeric:tabular-nums}
@@ -92,19 +92,22 @@ body[data-future-unlocked=true] .era-controls button{padding-inline:6px}
   .compass{padding:4px;min-height:69px}
   .era-controls{width:var(--landscape-era-width)}
   .era-controls button{min-height:44px}
-  .perspective-controls{top:82px;left:calc(var(--landscape-left) + var(--landscape-era-width) + 12px);width:180px;padding:4px;gap:3px}
-  .perspective-controls button{min-height:48px;padding:6px 4px}
+  .perspective-controls{top:145px;left:var(--landscape-left);width:var(--landscape-era-width);padding:4px;gap:3px}
+  .perspective-controls button{min-height:44px;padding:6px 4px}
   .perspective-controls strong{font-size:16px}
   .perspective-controls button span{font-size:10px}
-  .walk-location{top:82px;left:calc(var(--landscape-left) + var(--landscape-era-width) + 204px);min-width:0;width:min(300px,calc(100vw - var(--landscape-left) - var(--landscape-right) - var(--landscape-era-width) - 204px));max-width:min(300px,calc(100vw - var(--landscape-left) - var(--landscape-right) - var(--landscape-era-width) - 204px));padding:9px 12px 11px}
+  .walk-location{top:82px;left:calc(var(--landscape-left) + var(--landscape-era-width) + 12px);min-width:0;width:min(300px,calc(100vw - var(--landscape-left) - var(--landscape-right) - var(--landscape-era-width) - 12px));max-width:min(300px,calc(100vw - var(--landscape-left) - var(--landscape-right) - var(--landscape-era-width) - 12px));padding:9px 12px 11px}
   #location-name{font-size:22px}
-  .room-panel{top:145px;left:var(--landscape-left);max-height:calc(100dvh - 215px)}
+  .room-panel{top:211px;left:var(--landscape-left);max-height:calc(100dvh - 281px)}
   #joystick{left:max(18px,env(safe-area-inset-left,0px))}
   .play-controls{right:max(18px,env(safe-area-inset-right,0px))}
 }
 @media(max-width:620px) and (max-height:550px) and (orientation:landscape){
-  body[data-future-unlocked=true] .walk-location{top:149px;left:calc(var(--landscape-left) + 126px);width:calc(100vw - var(--landscape-left) - var(--landscape-right) - 288px);max-width:calc(100vw - var(--landscape-left) - var(--landscape-right) - 288px);padding:8px 10px}
+  body[data-future-unlocked=true] .walk-location{padding:8px 10px}
   body[data-future-unlocked=true] #location-name{font-size:20px;overflow-wrap:anywhere}
+}
+@media(max-height:400px) and (orientation:landscape){
+  #joystick{left:calc(var(--landscape-left) + var(--landscape-era-width) + 16px)}
 }
 
 /* One steady fade accompanies entering the machine and arriving in 2026. */
@@ -132,6 +135,8 @@ body[data-future-unlocked=true] .era-controls button{padding-inline:6px}
 /* The speaker icon shows the setting even when compact controls hide labels. */
 [data-sound-toggle][aria-pressed=true] .sound-muted,
 [data-sound-toggle][aria-pressed=false] .sound-waves{display:none}
+.play-controls .time-machine-travel{min-height:44px;border:1px solid #f4ce8c;background:#e9ddc0;color:#253f32;border-radius:9px;padding:10px 12px;font-size:14px;font-weight:600}
+.time-machine-travel[hidden]{display:none}
 #sound-toggle{min-height:44px;min-width:44px;font-size:14px}
 .computer-arcade-heading{flex-wrap:wrap}
 .computer-arcade-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}

@@ -73,6 +73,54 @@ check('controls animate both directions and prevent closing onto a visitor',()=>
   }
 });
 
+check('a folded or moving leaf cannot grab an overlapping visitor or obstruct their exit',()=>{
+  const all=[...interior.colliders,...furnishings.colliders];
+  for(const year of [1981,1987])for(const door of doors){
+    furnishings.setEra(year);door.setOpen(false);
+    const outside=at(door,1.0),inside=at(door,-.20);
+    door.interactives[0].activate(outside);door.update(outside,.12);
+    assert(door.getState().phase>0&&door.getState().phase<1);
+    assert(door.colliders.every(c=>c.enabled===false),'Moving panels must not push or trap the visitor');
+    door.update(outside,1);
+    // Exercise points inside the old leaf AABBs, where the original bug pinned
+    // a visitor against the jamb despite the center of the opening being free.
+    for(const leaf of door.colliders){
+      const overlap={x:(leaf.minX+leaf.maxX)/2,z:(leaf.minZ+leaf.maxZ)/2};
+      assert(!blocked(overlap.x,overlap.z,door.colliders),'An open leaf regained collision at its own location');
+    }
+    const exit=at(door,.70);
+    for(let i=0;i<=36;i++){
+      const t=i/36,p={x:inside.x+(exit.x-inside.x)*t,z:inside.z+(exit.z-inside.z)*t};
+      door.update(p,1/60);
+      assert(!blocked(p.x,p.z,all),`${year} ${door.roomId}: the visitor cannot leave through the open aperture`);
+    }
+    door.setOpen(false);system.ensureExit(inside);
+    assert(door.colliders.every(c=>c.enabled===false),'Recovery from inside a closet must release every folded panel');
+    assert(!blocked(inside.x,inside.z,all));
+    door.setOpen(false);assert(door.colliders.every(c=>c.enabled===true),'Closed closet barriers remain solid');
+  }
+});
+
+check('hall and parents closet leaves also release visitors while preserving closed barriers',()=>{
+  for(const [door,normal]of [[interior.closet,[0,1]],[interior.bedroomCloset,[1,0]]]){
+    door.setOpen(false);
+    const c=door.collider,center={x:(c.minX+c.maxX)/2,z:(c.minZ+c.maxZ)/2};
+    const outside={x:center.x+normal[0],z:center.z+normal[1]},inside={x:center.x-normal[0]*.25,z:center.z-normal[1]*.25};
+    assert(door.occupied(inside),'The escape fixture must actually be inside this closet');
+    const closedRotation=door.door.rotation.y;
+    for(const dt of [-4,NaN,Infinity]){door.update(outside,dt);assert.equal(door.door.rotation.y,closedRotation);assert(c.enabled);}
+    door.interactives[0].activate(outside);door.update(outside,.12);
+    assert.equal(c.enabled,false,'A moving legacy closet leaf is still solid');
+    door.setOpen(true);
+    assert(!blocked((c.minX+c.maxX)/2,(c.minZ+c.maxZ)/2,[c]),'An open legacy leaf can capture a visitor');
+    assert.equal(typeof door.interactives[0].activate(inside),'string');
+    assert.equal(door.interactives[0].getPrompt(),'Close closet','A visitor inside must not be able to close the door on themselves');
+    door.setOpen(false);assert(c.enabled);
+    door.update(inside,.02);assert.equal(c.enabled,false,'An inside visitor must be released on the next valid update');
+    door.update(inside,1);assert.equal(c.enabled,false);
+  }
+});
+
 check('folding pulls move to their jambs and leave the central clothes interaction usable',()=>{
   for(const door of doors.filter(d=>d.kind==='folding')){
     door.setOpen(false);const closed=door.interactives.map(t=>[t.x,t.z,t.range]);

@@ -70,8 +70,9 @@ export function buildChildhoodPersonalItems(THREE,site,plan,anchors={},supports=
     object.position.y+=plan.floorY+surfaceY-bounds.min.y;
     object.updateWorldMatrix(true,true);bounds.setFromObject(object,true);
     const size=bounds.getSize(new THREE.Vector3()),actualCenter=bounds.getCenter(new THREE.Vector3());
+    const co=Math.abs(Math.cos(object.rotation.y)),si=Math.abs(Math.sin(object.rotation.y));
     fitted.push({id:object.userData.furnishingId,x:actualCenter.x,z:actualCenter.z,
-      width:size.z,depth:size.x,height:size.y,bottom:surfaceY,yaw:object.rotation.y,
+      width:size.x*co+size.z*si,depth:size.x*si+size.z*co,height:size.y,bottom:surfaceY,yaw:object.rotation.y,
       supportId,support,supportSurfaceY:surfaceY,facingDirection:facing,
       placementOrigin:{x:object.position.x,y:object.position.y,z:object.position.z},
       footprint:[[bounds.min.x,bounds.min.z],[bounds.max.x,bounds.min.z],[bounds.max.x,bounds.max.z],[bounds.min.x,bounds.max.z]],
@@ -142,12 +143,12 @@ export function buildChildhoodPersonalItems(THREE,site,plan,anchors={},supports=
   for(const [year,support,id]of [[1981,drawers,'child-astros-cap-1981'],[1987,desk,'child-astros-cap']]){
     const surfaceY=support.bottom+support.height;
     const cap=kit.item({id,name:'Navy Houston Astros mesh-back cap',roomId:'child',x:capCenter.x,z:capCenter.z,
-      width:.21,depth:.28,height:.13,bottom:surfaceY,yaw:Math.PI/2,eras:[year],category:'detail',symbol:'keepsake',collide:false,
+      width:.21,depth:.28,height:.13,bottom:surfaceY,yaw:0,eras:[year],category:'detail',symbol:'keepsake',collide:false,
       photoReference:'IMG_0262.webp',supportId:support.id,supportSurfaceY:surfaceY,
       appearance:'Navy solid front, open navy mesh back, curved stitched bill, orange star and white serif H',
       eraBasis:'The cap is requested as a childhood belonging; its exact date and resting place are inferred.',
-      notes:'On the clear front-left corner of the north furniture, with the bill facing east. Its navy fabric, mesh back and embroidered star/H follow the supplied cap photograph.'});
-    buildCap(cap);fit(cap,{...capCenter,surfaceY,supportId:support.id,support:year===1981?'north drawer chest top':'north walnut desk top',facing:'east'});
+      notes:'On the clear front-left corner of the north furniture, with the bill, H and orange star facing south into the room. Its navy fabric, mesh back and embroidered star/H follow the supplied cap photograph.'});
+    buildCap(cap);fit(cap,{...capCenter,surfaceY,supportId:support.id,support:year===1981?'north drawer chest top':'north walnut desk top',facing:'south'});
   }
 
   const plushCenter={x:bed.x-.27,z:bed.z+.16};

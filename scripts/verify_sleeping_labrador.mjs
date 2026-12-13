@@ -13,11 +13,13 @@ function check(name,test){test();checks.push(name);console.log(`PASS ${name}`);}
 function inside(x,z,points){let result=false;for(let i=0,j=points.length-1;i<points.length;j=i++){const [ax,az]=points[i],[bx,bz]=points[j];if((az>z)!==(bz>z)&&x<(bx-ax)*(z-az)/(bz-az)+ax)result=!result;}return result;}
 const actualBounds=()=>{const box=new THREE.Box3(),vertex=new THREE.Vector3();dog.updateWorldMatrix(true,true);for(const mesh of meshes){const p=mesh.geometry.attributes.position;for(let i=0;i<p.count;i++)box.expandByPoint(vertex.fromBufferAttribute(p,i).applyMatrix4(mesh.matrixWorld));}return box;};
 
-check('the resting dog belongs to the immediate western frontage and stays on its lawn',()=>{
+check('the smaller side-sleeping dog lies between the west neighbor’s house and shared fence',()=>{
   assert(dog&&metadata);assert.equal(metadata.hostLotId,'north-west-1');
   const host=site.neighborhood.lots.find(lot=>lot.id===metadata.hostLotId),nearest=site.neighborhood.lots.filter(lot=>lot.side==='north'&&lot.centerX<site.lot.x0).sort((a,b)=>b.centerX-a.centerX)[0];assert.equal(host,nearest);
-  assert.deepEqual(metadata.anchor,[-17.75,site.yardHeight,3.5]);
-  const bounds=actualBounds();assert(bounds.min.x>host.centerX-host.lotWidth/2&&bounds.max.x<host.centerX+host.lotWidth/2);assert(bounds.min.z>host.frontZ&&bounds.max.z<site.sidewalk.z0);
+  assert.deepEqual(metadata.anchor,[(host.houseX+host.width/2+site.lot.x0)/2,site.yardHeight,host.frontZ-4.35]);
+  assert.equal(metadata.scale,.6);assert.equal(metadata.pose,'sleeping-on-side');
+  const bounds=actualBounds();assert(bounds.min.x>host.centerX-host.lotWidth/2&&bounds.max.x<host.centerX+host.lotWidth/2);assert(bounds.min.z>host.frontZ-host.depth+.5&&bounds.max.z<host.frontZ-.5);
+  assert(bounds.min.x>host.houseX+host.width/2+.10,'body is beside the house, clear of its wall');
   assert(bounds.max.x<site.lot.x0,'The dog must be in the neighboring yard, not5706');
   const vertex=new THREE.Vector3();for(const mesh of meshes){const p=mesh.geometry.attributes.position;for(let i=0;i<p.count;i++){vertex.fromBufferAttribute(p,i).applyMatrix4(mesh.matrixWorld);assert(!inside(vertex.x,vertex.z,host.walkway.points));assert(!inside(vertex.x,vertex.z,host.driveway.points));}}
   for(const year of [1981,1987,2026]){model.setEra(year);for(const c of model.colliders)assert(bounds.max.x<=c.minX||bounds.min.x>=c.maxX||bounds.max.y<=c.minY||bounds.min.y>=c.maxY||bounds.max.z<=c.minZ||bounds.min.z>=c.maxZ,'The dog intersects an existing tree, building or street fixture');}
@@ -27,7 +29,7 @@ check('actual low resting geometry includes floppy ears, closed eyes, paws and a
   const parts=meshes.flatMap(mesh=>mesh.userData.parts),bounds=actualBounds(),extent=bounds.getSize(new THREE.Vector3());
   assert.equal(parts.filter(part=>part.includes('floppy rounded Labrador ear')).length,2);assert.equal(parts.filter(part=>part.includes('peacefully closed eyelid')).length,2);
   for(const part of ['Low relaxed Labrador rib cage','Broad Labrador head resting low','Near broad front paw','Far broad front paw','Relaxed tapered otter tail lying beside the body'])assert(parts.includes(part));
-  assert(extent.x>1.4&&extent.x<2.1);assert(extent.y>.3&&extent.y<.55);assert(bounds.min.y>=site.yardHeight&&bounds.min.y<site.yardHeight+.015);
+  assert(extent.x>.50&&extent.x<.85);assert(extent.z>.9&&extent.z<1.30);assert(extent.y>.20&&extent.y<.35);assert(bounds.min.y>=site.yardHeight&&bounds.min.y<site.yardHeight+.015);
   assert.deepEqual(metadata.bounds,{min:bounds.min.toArray(),max:bounds.max.toArray()});
   for(const mesh of meshes)for(const attribute of Object.values(mesh.geometry.attributes))for(const value of attribute.array)assert(Number.isFinite(value));
   assert.equal(meshes.length,3);assert(meshes.reduce((n,mesh)=>n+mesh.geometry.attributes.position.count/3,0)<10000);

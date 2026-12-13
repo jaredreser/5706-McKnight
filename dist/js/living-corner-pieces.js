@@ -1,43 +1,69 @@
 /* The two remembered pieces stand on opposite faces of the short room divider.
- * Jared supplies their names and positions. The new photograph supports the
- * curved wood cabinet form; the Lincoln desk's unseen joinery is provisional.
+ * Jared supplies their names and positions. IMG_0071(2) supplies the Lincoln
+ * desk's dark long top, scalloped apron and curved legs behind the chairs.
  * livingWorkshop builds these local details in millimetres.
  */
 import {buildRoundCabinet} from './living-furniture.js';
 
 export function buildFrontCornerPieces(w,plan){
-  const {part,box,pad,lathe,ball,tube,ring,material,wood,edge,dark,shadow,gold,T}=w;
+  const {part,box,pad,panel,lathe,ball,tube,ring,material,wood,edge,dark,shadow,gold,T}=w;
   const divider=plan.frontRoomLayout.dividerX,wallHalf=plan.wallThickness/2;
   const cornerZ=plan.frontRoomLayout.northZ+.67;
   // The desk's back meets the living face of the divider. Its writing side
   // faces east into the room; the long dimension follows the north-south wall.
   const deskPlace=[divider+wallHalf+.30,cornerZ,Math.PI/2];
   const desk=part('lincoln-desk','Lincoln desk',deskPlace,[1180,558,792],null,{
-    sourcePhoto:null,sourcePhotos:[],source:'Jared’s recollection and corrected room placement',
+    sourcePhoto:'IMG_0071(2).jpeg',sourcePhotos:['IMG_0071(2).jpeg'],source:'Jared’s supplied photograph and confirmed room placement',
     category:'furniture',symbol:'desk',collide:true,confirmedPlacement:true,
-    notes:'Jared places the Lincoln desk in the northwest corner of the living room, against the living face of the short dividing wall. The walnut writing top, drawers and turned legs are a restrained provisional interpretation because the supplied views do not show this desk clearly. Exact dimensions and joinery remain estimates.'
+    notes:'Jared places the Lincoln desk in the northwest corner of the living room, against the living face of the short dividing wall. IMG_0071(2) shows a dark polished long top, layered edge, hanging scalloped apron and curved legs behind the chairs. These replace the provisional three-drawer desk and cylindrical turned legs. Its established room position and 1.18 by .558 m footprint are retained; obscured joinery is interpreted.'
   });
-  for(const x of [-505,505])for(const z of [-201,201]){
-    lathe(desk,'Lincoln desk turned walnut leg',dark,x,0,z,
-      [[0,0],[23,0],[28,15],[23,34],[25,71],[20,108],[20,519],[31,549],[34,582],[27,617],[28,730],[0,730]],20);
-    for(const y of [75,543,594])ring(desk,'Desk leg turned collar',edge,x,y,z,y===75?25:32,3,20).rotation.x=Math.PI/2;
+  const deskWood=material('Lincoln desk deep reddish mahogany',0x48271d,{wood:true,roughness:.31});
+  const deskTop=material('Lincoln desk polished dark mahogany top',0x573225,{wood:true,roughness:.27});
+  const deskEdge=material('Lincoln desk carved edge highlights',0x69402d,{wood:true,roughness:.34});
+  // The exposed leg at the left of the reference bends at the knee and
+  // narrows toward a shaped foot. It is not a stack of turned cylinders.
+  const legShape=new T.Shape();
+  legShape.moveTo(-30,736);legShape.lineTo(30,736);
+  legShape.bezierCurveTo(47,710,51,678,35,645);
+  legShape.bezierCurveTo(4,591,-18,540,-12,473);
+  legShape.bezierCurveTo(-8,370,0,259,9,154);
+  legShape.bezierCurveTo(13,96,37,56,34,22);
+  legShape.bezierCurveTo(29,2,-14,-1,-29,13);
+  legShape.bezierCurveTo(-40,31,-29,54,-20,76);
+  legShape.bezierCurveTo(-8,110,-8,135,-13,176);
+  legShape.bezierCurveTo(-32,316,-43,461,-44,535);
+  legShape.bezierCurveTo(-44,599,-54,650,-38,693);
+  legShape.lineTo(-30,736);legShape.closePath();
+  for(const side of [-1,1])for(const z of [-201,201]){
+    const leg=panel(desk,'Lincoln desk curved mahogany leg',deskWood,legShape,side*502,0,z-28,56,3);
+    leg.scale.x=side;
+    tube(desk,'Lincoln desk carved knee curl',deskEdge,
+      [[side*513,710,z+31],[side*531,687,z+32],[side*526,664,z+32],[side*513,657,z+32],[side*509,670,z+32]],3.2,14);
   }
-  box(desk,'Lincoln desk rear apron',1058,155,23,0,665,-224,wood);
-  for(const x of [-532,532])box(desk,'Lincoln desk side apron',23,155,448,x,665,0,wood);
-  box(desk,'Desk drawer recess',1065,125,10,0,676,232,shadow);
-  for(const [x,width] of [[-382,287],[0,449],[382,287]]){
-    pad(desk,'Lincoln desk framed drawer front',wood,x,677,245,width,116,20,7,4);
-    pad(desk,'Desk drawer raised field',edge,x,677,257,width-31,83,5,2,3);
-    for(const pullX of (width>400?[-119,119]:[0])){
-      ball(desk,'Desk brass pull backplate',gold,x+pullX,678,262,21,12,3,12);
-      tube(desk,'Desk brass swing pull',gold,[[x+pullX-14,681,266],[x+pullX-15,671,271],[x+pullX,665,274],
-        [x+pullX+15,671,271],[x+pullX+14,681,266]],2.8,10);
-    }
+  const apron=new T.Shape();
+  apron.moveTo(-548,738);apron.lineTo(548,738);apron.lineTo(548,687);
+  apron.bezierCurveTo(548,665,527,645,505,653);
+  apron.bezierCurveTo(488,627,467,632,447,655);
+  apron.bezierCurveTo(422,678,365,679,331,669);
+  apron.bezierCurveTo(295,650,267,655,240,669);
+  apron.bezierCurveTo(184,685,100,679,68,661);
+  apron.bezierCurveTo(48,644,23,638,0,636);
+  apron.bezierCurveTo(-23,638,-48,644,-68,661);
+  apron.bezierCurveTo(-100,679,-184,685,-240,669);
+  apron.bezierCurveTo(-267,655,-295,650,-331,669);
+  apron.bezierCurveTo(-365,679,-422,678,-447,655);
+  apron.bezierCurveTo(-467,632,-488,627,-505,653);
+  apron.bezierCurveTo(-527,645,-548,665,-548,687);apron.closePath();
+  for(const z of [-249,231])panel(desk,'Lincoln desk broad scalloped apron',deskWood,apron,0,0,z,18,2);
+  for(const side of [-1,1]){
+    const end=panel(desk,'Lincoln desk shaped end apron',deskWood,apron,side*524,0,0,18,2);
+    end.scale.x=.40;end.rotation.y=side*Math.PI/2;
   }
-  pad(desk,'Lincoln desk lower top molding',dark,0,738,0,1153,22,528,8,4);
-  pad(desk,'Lincoln desk polished walnut writing top',wood,0,766,0,1180,48,550,11,5);
-  box(desk,'Desk narrow perimeter inlay',1140,.6,510,0,790.3,0,edge);
-  box(desk,'Desk inset walnut center',1127,.5,497,0,790.6,0,wood);
+  for(const side of [-1,1])tube(desk,'Lincoln desk subtle center apron carving',deskEdge,
+    [[0,655,252],[side*22,665,252],[side*44,687,252],[side*27,700,252],[side*12,688,252]],3.8,15);
+  pad(desk,'Lincoln desk layered lower top molding',deskWood,0,744,0,1153,18,528,7,4);
+  pad(desk,'Lincoln desk polished long top',deskTop,0,772,0,1180,38,550,9,5);
+  box(desk,'Lincoln desk fine dark edge bead',1167,5,539,0,754,0,deskEdge);
 
   // The small table stands directly across the divider, to the right of the
   // kitchen doorway when looking north. Its compact diameter leaves that

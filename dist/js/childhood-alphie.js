@@ -1,7 +1,7 @@
 // The front elevation uses the dimensions of IMG_0256. Only the three
 // printed inserts come from the photo. The plastic parts have real depth.
 export function buildAlphie({T,mesh,group,material,photo,oval,arc,flat,print},toy){
-  const parent=toy('alphie','Playskool Alphie learning robot',.201,.36,.023,.246,.312,.148,'IMG_0256.jpeg');
+  const parent=toy('alphie','Playskool Alphie learning robot',.538,1.035,.023,.246,.312,.148,'IMG_0256.jpeg');
   const a=group(parent,'Alphie molded casing');
   a.scale.setScalar(.000275);
   const plastic=(label,c,r=.34)=>material('Alphie '+label,c,{roughness:r});

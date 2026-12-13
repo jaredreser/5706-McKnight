@@ -84,8 +84,8 @@ export function buildGamesDisplay({T,item,box,mesh,cylinder,oval,rod,group,flat,
     [130,225],[121,221],[123,169],[117,160],[115,226],[114,284],[118,300],[115,310],[96,309],
     [93,277],[91,254],[87,231],[81,220],[73,218],[61,245],[50,285],[44,310],[41,318]];
   const w=.084,h=.191;
-  const card=item({id:'child-smu',roomId:'child-closet',name:'Dad in his SMU football uniform',x:4.97,z:-5.279,bottom:.201,
-    height:.198,width:.098,depth:.05,supportId:'child-games',sourcePhoto:'IMG_0164.jpeg',notes:'Direct sample of the photographed cutout. Only a mild channel balance and a traced outer contour are applied.'});
+  const card=item({id:'child-smu',roomId:'child-closet',name:'Dad in his SMU football uniform',x:4.64,z:-5.060,bottom:.201,
+    height:.198*1.5,width:.098*1.5,depth:.05,supportId:'child-games',sourcePhoto:'IMG_0164.jpeg',notes:'The original photographed cutout is 50 percent taller with its aspect ratio preserved. It stands on the front of the same low display board, clear of the soldiers and hanging clothes.'});
   box(card,'Photograph stand',.096,.005,.046,0,.0025,0,dark);
   box(card,'Rear photo support',.011,.015,.009,.02,.011,-.005,dark);
   const shape=new T.Shape(outline.map(([x,y])=>new T.Vector2((x/140-.5)*w,(1-y/321)*h)));
@@ -93,4 +93,6 @@ export function buildGamesDisplay({T,item,box,mesh,cylinder,oval,rod,group,flat,
   for(let i=0;i<uv.count;i++)uv.setXY(i,.5+pos.getX(i)/w,pos.getY(i)/h);
   mesh(card,'Original football photograph',geo,photo('SMU photo surface','footballArt'),0,.003,0);
   mesh(card,'Thin card backing',new T.ExtrudeGeometry(shape,{depth:.0015,bevelEnabled:false}),cream,0,.003,-.0018);
+  // Enlarge the photograph and stand together without thickening the card.
+  card.scale.set(1.5,1.5,1);
 }
