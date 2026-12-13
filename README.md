@@ -2,6 +2,14 @@
 
 A browser walkthrough reconstructing the Reser family home at 5706 McKnight in **1981 and 1987**.
 
+## Garage from the home movies
+
+[Enter the garage](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=garage&year=1987). The east-wall sequence follows Jared's recollection: hanging garden tools at the southeast end, two folded wooden chairs with blue fabric, then the northeast workbench. The bench has a thick timber top, hanging tools, small-parts drawers, an open middle shelf and a row of paint cans below. The existing saw, bicycles and blue tricycle complete the work area.
+
+A broad wooden storage platform hangs from the ceiling behind the garage-door tracks. A cream, navy and dark red rug with a spread-wing eagle and stars lies in front of the workbench. A horizontal aluminum ladder hangs on the west wall with its center about five feet above the floor. Its wall is provisional because the ladder was described but not pictured. These additions appear in both years, while the smaller green bicycle retains its 1987-only setting. The cars remain parked outside.
+
+[Workbench](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=garage-bench&year=1987) · [Eagle rug](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=garage-rug&year=1987) · [Ceiling storage](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=garage-storage&year=1987) · [Horizontal ladder](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=garage-ladder&year=1987) · [Garage references and layout decisions](docs/GARAGE.md)
+
 ## Utility room from the home movies
 
 [Enter the utility room](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=utility&year=1987), [look at the sewing machine](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=utility-sewing&year=1987), or [inspect the water heater](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=utility-heater&year=1987). Both years share Jared's corrected arrangement: cream Maytag washer and dryer along the **west wall**, facing east beneath an open cream cabinet; a dark brown sewing cabinet and brown machine in the **northeast corner**, with a wire shelf and football above; and a cream insulated cylindrical water heater in the **southeast corner**, with retaining bands and a metal flue.

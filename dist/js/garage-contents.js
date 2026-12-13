@@ -1,7 +1,9 @@
-/* Garage objects remembered in Jared's layout: tricycle, saw, workbench,
- * bicycles, broom, rake and mop. Original metre-scale geometry. The drawing
- * gives their relationships, while their designs and finishes are inferred. */
+/* Garage belongings from Jared's layout and home-movie stills. Compass
+ * placements follow his recollection; dimensions and concealed construction
+ * remain metre-scale interpretations of the supplied references. */
 import {createFurnishingKit} from './furnishing-kit.js';
+import {addGarageStorageDetails} from './garage-storage-details.js';
+import {addGarageEagleRug} from './garage-eagle-rug.js';
 
 export function buildGarageContents(THREE,site){
   const g=site.garage,gi=g.wallInset??.25;
@@ -22,6 +24,10 @@ export function buildGarageContents(THREE,site){
     cloth:kit.material('Garage cotton mop strands',0xbcbcb0,{roughness:1}),
     peg:kit.material('Garage brown pegboard',0x897252,{roughness:.94}),
     light:kit.material('Garage small clear lamp lens',0xcdd7cf,{roughness:.25,metalness:.12}),
+    paintLabel:kit.material('Garage paint can paper labels',0xe3dfcf,{roughness:.95,wood:false}),
+    paintBand:kit.material('Garage paint can blue label bands',0x535d89,{roughness:.89,wood:false}),
+    drawer:kit.material('Garage small parts drawer fronts',0xc1c6bc,{roughness:.64,wood:false}),
+    level:kit.material('Garage spirit level dark green enamel',0x465746,{roughness:.63,wood:false}),
   };
   const items=[];
   function item(id,name,x,z,width,depth,height,yaw=0,notes='',eras){
@@ -45,14 +51,19 @@ export function buildGarageContents(THREE,site){
 
   // Back-right workbench keeps its front edge and the central garage floor free.
   const bench=item('garage-workbench','Garage workbench',right-1.78,back+.49,2.95,.76,1.88,0,
-    'Back and east side of the garage, following the workbench label. Exact design is interpreted.');
+    'Northeast workbench, with a thick timber top, open middle shelf, paint cans below and tool storage above. Guided by IMG_0233 through IMG_0235; dimensions are estimated.');
   box(bench,'thick oak workbench top',0,.885,0,2.92,.075,.72,mat.wood);
   box(bench,'workbench front edge',0,.855,.355,2.94,.105,.045,mat.woodEdge);
   for(const x of [-1.30,1.30])for(const z of [-.25,.25])box(bench,'workbench square leg',x,.416,z,.095,.83,.095,mat.woodEdge);
-  box(bench,'workbench lower shelf',0,.24,0,2.70,.045,.53,mat.wood);
+  box(bench,'workbench bottom paint shelf',0,.11,0,2.70,.045,.53,mat.wood);
+  box(bench,'workbench open middle shelf',0,.46,0,2.70,.045,.53,mat.wood);
   box(bench,'workbench rear rail',0,.68,-.30,2.70,.12,.055,mat.woodEdge);
   box(bench,'workbench lower stretcher',0,.13,.25,2.70,.08,.055,mat.woodEdge);
   box(bench,'wall pegboard',0,1.38,-.365,2.68,.94,.024,mat.peg);
+  const pegboardMounts=kit.item({id:'garage-pegboard-wall-mounts',name:'Workbench pegboard wall mounting battens',roomId:'garage',category:'detail',
+    x:right-1.78,z:back+.063,width:2.30,depth:.104,height:.94,bottom:.91,collide:false,
+    notes:'Two narrow timber stand-offs connect the photographed-style tool board to the rear wall. Concealed mounting construction is inferred.'});
+  for(const x of [-1.12,1.12])box(pegboardMounts,'pegboard timber wall mounting batten',x,.47,0,.038,.94,.104,mat.woodEdge);
   for(let x=-1.20;x<=1.21;x+=.15)for(let y=1.02;y<=1.78;y+=.15){
     const hole=mesh(bench,'pegboard perforation',new THREE.CircleGeometry(.007,7),mat.dark,x,y,-.350);hole.castShadow=false;
   }
@@ -69,13 +80,49 @@ export function buildGarageContents(THREE,site){
   rod(bench,'toolbox carrying handle',[-.78,1.22,-.04],[-.62,1.22,-.04],.012,mat.black);
   rod(bench,'hammer wood shaft',[-.25,.935,.12],[-.25,.935,-.15],.013,mat.woodEdge);
   box(bench,'hammer steel head',-.25,.94,-.16,.12,.047,.043,mat.steel);
-  for(const [x,y]of [[-.91,1.52],[-.54,1.59],[.17,1.51],[.52,1.62]]){
+  for(const [x,y]of [[-1.10,1.63],[-.79,1.58],[-.48,1.65],[.19,1.61]]){
     rod(bench,'pegboard hanging tool',[x,y,-.337],[x,y-.24,-.337],.013,mat.steel);
     torus(bench,'hanging spanner ring',x,y+.015,-.337,.029,.007,mat.steel,'z');
     box(bench,'pegboard short peg',x,y+.06,-.322,.014,.014,.065,mat.dark);
   }
-  box(bench,'spare wood stack',.42,.303,-.02,.95,.08,.30,mat.wood);
-  for(let i=0;i<3;i++)box(bench,'stacked wood board',.43,.35+i*.036,-.02,1.02-i*.07,.026,.31,mat.woodEdge);
+  // Photographed rows of pale drawers, a vertical level and hanging drivers.
+  for(const [cx,cy] of [[.83,1.65],[.83,1.31]]){
+    box(bench,'small parts organizer dark case',cx,cy,-.294,.49,.265,.10,mat.dark);
+    for(let row=0;row<4;row++)for(let col=0;col<3;col++){
+      const x=cx+(col-1)*.15,y=cy+(1.5-row)*.06;
+      box(bench,'small parts pale drawer',x,y,-.235,.137,.047,.025,mat.drawer);
+      box(bench,'small parts drawer pull',x,y-.011,-.218,.055,.008,.012,mat.dark);
+    }
+  }
+  box(bench,'vertical spirit level',-.10,1.48,-.307,.065,.65,.065,mat.level);
+  for(const y of [1.27,1.48,1.69]){
+    box(bench,'spirit level pale vial surround',-.10,y,-.270,.055,.060,.012,mat.cream);
+    box(bench,'spirit level bubble window',-.10,y,-.262,.032,.020,.007,mat.dark);
+  }
+  box(bench,'screwdriver hanging rail',-.51,1.255,-.290,.55,.035,.064,mat.wood);
+  for(let i=0;i<6;i++){
+    const x=-.74+i*.088;
+    rod(bench,'hanging screwdriver steel shaft',[x,1.10,-.25],[x,1.30,-.25],.0055,mat.steel,7);
+    rod(bench,'hanging screwdriver handle',[x,1.30,-.25],[x,1.39,-.25],.015,i%2?mat.red:mat.dark,8);
+  }
+  // Two open levels beneath the top, as in the home-movie close views.
+  box(bench,'middle shelf dark toolbox',-.58,.585,.01,.64,.205,.34,mat.dark);
+  box(bench,'middle shelf toolbox lid',-.58,.693,.01,.66,.026,.36,mat.black);
+  rod(bench,'middle shelf toolbox handle',[-.68,.735,.01],[-.48,.735,.01],.012,mat.steel);
+  for(const x of [-.68,-.48])rod(bench,'middle shelf toolbox handle supports',[x,.706,.01],[x,.735,.01],.009,mat.steel);
+  for(const x of [-.79,-.37])box(bench,'middle shelf toolbox clasp',x,.635,.187,.032,.044,.015,mat.steel);
+  box(bench,'middle shelf storage box',.54,.59,-.015,.80,.215,.34,mat.dark);
+  box(bench,'middle shelf storage box lid',.54,.705,-.015,.82,.023,.36,mat.steel);
+  kit.cylinder(bench,'middle shelf pale canister',.103,.103,.24,-1.08,.604,.02,mat.cream,16);
+  kit.cylinder(bench,'middle shelf canister lid',.108,.108,.015,-1.08,.731,.02,mat.steel,16);
+  for(let i=0;i<6;i++){
+    const x=-1.10+i*.44,r=i===4?.115:.155,h=i===4?.205:.25,bottom=.134;
+    kit.cylinder(bench,'paint can metal body',r,r,h,x,bottom+h/2,.025,i===4?mat.dark:mat.steel,20);
+    kit.cylinder(bench,'paint can paper label',r+.0015,r+.0015,h*.62,x,bottom+h*.49,.025,mat.paintLabel,20);
+    for(const y of [bottom+h*.26,bottom+h*.71])kit.cylinder(bench,'paint can blue label stripe',r+.0025,r+.0025,.023,x,y,.025,mat.paintBand,20);
+    kit.cylinder(bench,'paint can fitted lid',r+.007,r+.007,.012,x,bottom+h+.006,.025,mat.steel,20);
+    if(i!==4)curve(bench,'paint can wire carrying handle',[[x-r,.27,.025],[x-r,.392,.038],[x,.417,.044],[x+r,.392,.038],[x+r,.27,.025]],.0045,mat.steel);
+  }
 
   // The sketch's separate saw is represented by a compact period table saw.
   const saw=item('garage-saw','Garage saw',left+2.51,back+.56,.78,.79,1.03,0,
@@ -142,7 +189,7 @@ export function buildGarageContents(THREE,site){
     return p;
   }
   bicycle('garage-adult-bicycle','Blue bicycle',right-.34,back+2.09,1,mat.blue);
-  bicycle('garage-child-bicycle','Small green bicycle',right-.36,back+4.12,.82,mat.green,[1987]);
+  bicycle('garage-child-bicycle','Small green bicycle',right-.62,back+4.12,.82,mat.green,[1987]);
 
   // A low three-wheeled toy stands at the opposite rear corner.
   const trike=item('garage-tricycle','Blue tricycle',left+.68,back+.68,.79,1.14,.82,Math.PI,
@@ -171,9 +218,9 @@ export function buildGarageContents(THREE,site){
   box(trike,'tricycle blue rear standing plate',0,.215,.34,.53,.025,.20,mat.trikeBlue);
   for(let k=-3;k<=3;k++)box(trike,'tricycle tread plate rib',k*.067,.231,.34,.012,.008,.17,mat.cream);
 
-  // Hang the tools by the workbench at the far end of the same wall.
-  const tools=item('garage-yard-tools','Broom, rake and mop',right-.139,back+.55,.29,.94,1.80,0,
-    'Broom, rake and mop along the east wall, as labeled in the drawing.');
+  // Southeast tools begin the east-wall sequence, north of the side doorway.
+  const tools=item('garage-yard-tools','Broom, rake and mop',right-.139,front-1.85,.29,.94,1.80,0,
+    'Southeast end of the east-wall storage sequence in IMG_0231, clear of the side door. The child bicycle is slightly inboard so it does not intersect the tool rack.');
   box(tools,'garden tool wall rack',.10,1.43,0,.045,.12,.85,mat.woodEdge);
   for(const z of [-.29,0,.29]){
     rod(tools,'wall rack retaining hook',[.055,1.45,z],[-.035,1.45,z],.010,mat.steel);
@@ -190,11 +237,15 @@ export function buildGarageContents(THREE,site){
     curve(tools,'cotton mop strand',[[x,.14,z],[x-.01,.07,z],[x-.045,.014,z+Math.sin(a)*.04]],.009,mat.cloth);
   }
 
+  const bounds={left,right,back,front};
+  const photoStorage=addGarageStorageDetails(THREE,kit,site,bounds);
+  const eagleRug=addGarageEagleRug(THREE,kit,site,bounds);
   const result=kit.finish();
-  result.group.userData.note='Garage belongings from Jared’s drawing, with the tricycle blue as he remembers. Other designs, tool type, colors and finishes are interpretations.';
+  result.group.userData.photoGarage={storage:photoStorage,rug:eagleRug,sourcePhotos:Array.from({length:10},(_,i)=>`IMG_${String(231+i).padStart(4,'0')}.jpeg`)};
+  result.group.userData.note='Garage layout follows Jared’s compass directions and home-movie references: southeast tools, two hanging chairs, northeast workbench and paint cans, adjacent saw, ceiling-hung timber storage and eagle rug. The unpictured ladder is provisionally on the west wall. Dimensions and concealed details are interpreted.';
   return {...result,notes:[
-    'Workbench, saw, tricycle, bicycles, broom, rake and mop follow the garage labels; vehicles remain outside.',
-    'The saw is represented as a compact static table saw. Bicycle sizes and colors, bench hardware and small tools are inferred.',
-    'Items are placed against the rear and east walls, keeping both front bays and the central walking aisle open.'
+    'The photo-informed workbench, hanging chairs, wooden ceiling storage, eagle rug and horizontal aluminum ladder appear in both years; vehicles remain outside.',
+    'The saw, blue tricycle and bicycles retain their established models. The smaller green bicycle remains exclusive to 1987.',
+    'The storage platform clears the moving garage doors. Both front bays, the central walking aisle and the southeast pedestrian doorway stay accessible.'
   ]};
 }

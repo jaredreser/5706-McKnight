@@ -429,6 +429,11 @@ const eraControls=createEraControls({document,initialYear,onChange:year=>applyYe
 applyYear(eraControls.getYear(),{announce:false});
 const initialView=new URL(location.href).searchParams.get('view');
 const interiorViews={
+  'garage':[-8.32,-23.80,-6.23,-26.60,-.02,{height:1.55,fov:77,frameAspect:1.43}],
+  'garage-bench':[-6.50,-25.00,-6.29,-27.10,-.18,{height:1.40,fov:66,frameAspect:1.43}],
+  'garage-rug':[-6.29,-25.30,-6.29,-26.53,-.88,{height:1.48,fov:62,frameAspect:1.43}],
+  'garage-storage':[-8.32,-23.70,-7.85,-26.15,.21,{height:1.58,fov:76,frameAspect:1.43}],
+  'garage-ladder':[-8.60,-25.10,-11.00,-25.10,0,{height:1.524,fov:70,frameAspect:1.43}],
   'utility':[-5.78,-13.23,-7.29,-13.40,-.12,{height:1.50,fov:76,frameAspect:1.43}],
   'utility-sewing':[-5.45,-13.20,-4.16,-13.87,-.07,{height:1.46,fov:67,frameAspect:1.30}],
   'utility-heater':[-5.00,-13.60,-3.94,-12.97,-.05,{height:1.20,fov:58,frameAspect:1.20}],
