@@ -174,11 +174,13 @@ export function buildServingTable(w,place){
 
 
 // IMG_0186 shows a circular top with a broad rim and curved paneled doors.
-export function buildRoundCabinet(w,place){
+export function buildRoundCabinet(w,place,options={}){
   const {part,lathe,pi,group,ball,tube,wood,edge,dark,gold,shadow,material,mesh,T}=w;
-  const p=part('round-cabinet','Round walnut cabinet',place,[610,610,765],'0186',{
-    roomId:'living',footprintShape:'ellipse',symbol:'cabinet',category:'storage',collide:true,
-    notes:'The bird belongs here. Diameter, height and location just beyond the mirrored dresser are estimates.'});
+  const {id='round-cabinet',recordId,name='Round walnut cabinet',roomId='living',horizontalScale=1,verticalScale=1,
+    notes='The bird belongs here. Diameter, height and location just beyond the mirrored dresser are estimates.',...extra}=options;
+  const p=part(id,name,place,[610*horizontalScale,610*horizontalScale,765*verticalScale],'0186',{
+    roomId,footprintShape:'ellipse',symbol:'cabinet',category:'storage',collide:true,notes,...(recordId?{id:recordId}:{}),...extra});
+  p.scale.set(.001*horizontalScale,.001*verticalScale,.001*horizontalScale);
   for(let i=0;i<4;i++){
     const a=pi*(i+.5)/2;
     lathe(p,'Bun foot',dark,221*Math.cos(a),0,221*Math.sin(a),[[0,0],[19,0],[23,10],[23,20],[34,49],[32,63],[0,67]],14);

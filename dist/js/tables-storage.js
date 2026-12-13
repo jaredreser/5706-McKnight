@@ -190,8 +190,9 @@ export function buildTablesStorage(THREE,site,plan,assets={}){
         doorWood.map.anisotropy=4;doorWood.color.setHex(0xffffff);
       }
     }
-    const cabinet=kit.item({id:'family-bookshelf',name:'East-wall oak cupboard with recessed bookshelves',roomId:'family',x:.20,z:-9.944,width:1.02,depth:.40,height:2.23,yaw:-Math.PI/2,category:'storage',symbol:'shelf',sourcePhoto:'IMG_0105.jpeg',sourcePhotos:['IMG_0105.jpeg','IMG_0027.jpeg','IMG_0118.jpeg'],
-      notes:'Flat paired oak doors with high brass knobs, a raised plinth and a thick ledge beneath the book row. IMG_0105 shows a matching set of slender volumes on the left. The home video adds three more rows of books, plates and ornaments above the first. Book titles and the exact dimensions are unknown. The east-wall footprint remains clear of the hall.'});
+    const cabinet=kit.item({id:'family-bookshelf',name:'East-wall oak cupboard with centered record player and recessed bookshelves',roomId:'family',x:.20,z:-9.944,width:1.02,depth:.42,height:2.23,yaw:-Math.PI/2,category:'storage',symbol:'shelf',sourcePhoto:'IMG_0105.jpeg',sourcePhotos:['IMG_0105.jpeg','IMG_0027.jpeg','IMG_0118.jpeg'],
+      playerBay:{center:0,width:.54,shelfHeight:.772,nextShelfBottom:1.134},
+      notes:'Flat paired oak doors with high brass knobs, a raised plinth and a thick ledge beneath the book row. Jared places the record player in the middle of this cabinet, replacing a few books. A clear central bay leaves books at either side, with the player fully supported behind the ledge edge. The home video adds three more rows of books, plates and ornaments above. Exact dimensions and book titles are unknown.'});
     const ledge=.772;
     kit.box(cabinet,'Cupboard shadow plinth',.934,.061,.335,0,.0305,-.022,inset);
     kit.box(cabinet,'Cupboard oak toe rail',.995,.054,.373,0,.078,-.008,cabinetWood);
@@ -207,19 +208,19 @@ export function buildTablesStorage(THREE,site,plan,assets={}){
       spindle.rotation.x=Math.PI/2;
       kit.mesh(cabinet,'Cupboard round brass knob',new THREE.SphereGeometry(.014,20,12),pulls,side*.070,.562,.193);
     }
-    board(cabinet,'Cupboard thick oak ledge',1.02,.40,.062,ledge-.062,cabinetWood,{radius:.007});
-    // Align both bays. The record console is deeper than the cupboards
-    // so the deck can slide out in front of a row of 12-inch LP jackets.
-    const left=kit.item({id:'family-record-console',name:'East wall LP shelves with a projecting player tray',roomId:'family',
-      x:.025,z:-10.814,width:.72,depth:.75,height:2.23,yaw:-Math.PI/2,category:'storage',symbol:'shelf',sourcePhoto:'IMG_0118.jpeg',
-      notes:'Left bay beneath the books. The lower storage is obscured in the home video. The player sits forward of the record sleeves.'});
-    const lp=new THREE.Group();lp.position.z=-.175;left.add(lp);
+    board(cabinet,'Cupboard thick oak ledge',1.02,.42,.062,ledge-.062,cabinetWood,{radius:.007});
+    // Both bays share one cabinet front. The player now occupies the middle
+    // of the main cupboard's lower book row instead of a projecting tray.
+    const left=kit.item({id:'family-record-console',name:'East wall LP shelves aligned with the oak cupboard',roomId:'family',
+      x:.20,z:-10.814,width:.72,depth:.42,height:2.23,yaw:-Math.PI/2,category:'storage',symbol:'shelf',sourcePhoto:'IMG_0118.jpeg',
+      notes:'Left record-storage bay aligned with the main oak cupboard. The lower storage is obscured in the home video. Jared requested removing the projecting player shelf; the record player now sits in the middle of the neighboring cupboard, in place of several books.'});
+    const lp=new THREE.Group();left.add(lp);
     kit.box(lp,'Record cabinet toe kick',.653,.080,.345,0,.04,-.019,inset);
     kit.box(lp,'Shadow inside record cabinet',.68,.64,.025,0,.395,-.177,inset);
     for(const x of [-.34,.34])kit.box(lp,'Record console side',.032,.64,.38,x,.395,0,cabinetWood);
     for(const y of [.078,.423])kit.box(lp,'Record console shelf',.682,.036,.378,0,y,0,cabinetWood);
-    board(lp,'Turntable oak pullout',.72,.75,.062,ledge-.062,cabinetWood,{radius:.008,z:.175});
-    buildStereo(THREE,kit,{trayX:-.14,trayZ:-10.814,trayTop:ledge});
+    board(lp,'Record-storage flush oak ledge',.72,.42,.062,ledge-.062,cabinetWood,{radius:.008});
+    buildStereo(THREE,kit,{trayX:.18,trayZ:-9.944,trayTop:ledge,supportId:'family-bookshelf'});
     for(const [p,w] of [[lp,.716],[cabinet,1.01]]){
       kit.box(p,'Bookshelf recessed oak back',w-.012,1.422,.016,0,1.483,-.185,cabinetEdge);
       for(const side of [-1,1])kit.box(p,'Bookshelf upright',.021,1.422,.334,side*(w/2-.013),1.483,-.026,cabinetWood);
@@ -239,10 +240,17 @@ export function buildTablesStorage(THREE,site,plan,assets={}){
       else for(let i=0;i<3;i++)kit.box(parent,'Stamped title line',w*(i===2?.32:.58),.0025,.001,center,y+h*.65-i*.007,z+.001,gilt);
       return x+w;
     }
+    // Remove the middle books while retaining the photographed left series
+    // and a short row at the right. The .54 m bay clears the player's .466 m body.
+    function lowerRowVolume(x,w,h,d,color,series=false){
+      const end=x+w;
+      if((end<=-.270||x>=.270)&&end<=.475)volume(x,ledge,w,h,d,color,series);
+      return end;
+    }
     let x=-.445;
-    for(let i=0;i<16;i++)x=volume(x,ledge,.0185,.331,.225,0,true);
+    for(let i=0;i<16;i++)x=lowerRowVolume(x,.0185,.331,.225,0,true);
     for(const [w,h,col] of [[34,340,4],[34,338,4],[65,335,3],[44,299,2],[43,304,2],[46,276,0],[30,262,4],[48,267,1],[48,264,6],[55,279,5],[22,268,4],[25,243,0],[28,218,3],[23,259,2],[19,297,5],[15,210,6]]){
-      x=volume(x,ledge,w/1000,h/1000,.195+w/2000,col);
+      x=lowerRowVolume(x,w/1000,h/1000,.195+w/2000,col);
     }
     function row(p,x,end,y,seed,h=.22){
       for(let i=0;x<end-.016;i++){

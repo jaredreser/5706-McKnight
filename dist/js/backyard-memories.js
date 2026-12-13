@@ -590,8 +590,8 @@ export function buildBackyardMemories(THREE,site,travelTo){
   {
     const x0=treeX,z0=treeZ,x1=cableTreeX,z1=cableTreeZ;
     const p=makeItem('backyard-cable-car','Yellow triangular cable car and two handles',(x0+x1)/2,(z0+z1)/2,x1-x0+.1,5.9,3.12,{
-      symbol:'cable',spatialScope:'cable-to-east-neighbor',confirmedPlacement:true,
-      notes:'Jared confirmed a yellow triangular hanging handhold with two handles and no seat. Its dedicated yellow material retains its original color across the property boundary; the support tree beyond the east fence stays monochrome. Cable height, trolley details and handle dimensions are provisional; the prop is static.'
+      symbol:'cable',spatialScope:'cable-to-east-neighbor',confirmedPlacement:true,eras:[1987],
+      notes:'Jared confirms the cable and yellow triangular handhold were absent in 1981. The later setting has two handles and no seat. Its dedicated yellow material retains its original color across the property boundary; the support tree beyond the east fence stays monochrome in both years. Cable height, trolley details and handle dimensions are provisional; the prop is static.'
     });
     const a=[x0-p.position.x,2.80,z0-p.position.z],b=[x1-p.position.x,3.02,z1-p.position.z];
     const mid=[(a[0]+b[0])/2,2.63,(a[2]+b[2])/2];
@@ -951,7 +951,7 @@ export function buildBackyardMemories(THREE,site,travelTo){
     'The fort keeps its established position, 2.0 m platform and 1.30 m deck. IMG_0247 and IMG_0250 through IMG_0253 refine its low pitched timber roof, open upper windows, broad vertical sides and straight blue slide with wooden rails. Jared confirms the sand bed below the deck and wooden ladder behind it. The new A-frame has broad timber legs and three crossboards from IMG_0245. The timber remains light in 1981 and darker in 1987, with the established black belt swing and era-specific toddler seat or glider. Roof dimensions, sand depth and concealed construction are estimates; elevated climbing is not enabled.',
     'The orange-and-yellow child table and low benches from IMG_0024 sit on the backyard lawn in both years. The tabletop color, thick rounded edge and orange ends are photo-supported; dimensions, hidden bench structure and placement are inferred. The matching food bowl and cup belong in the kitchen.',
     'Both basketball hoops face the street. The large hoop is mounted at the center of the garage; the other is a low plastic toy.',
-    'The yellow cable car is a triangular hanging handhold with two handles, without a seat. Yellow handhold and trolley pieces keep their original color even across the boundary; the east support tree in the neighboring yard stays monochrome.',
+    'The driveway Time Machine and the entire cable with its yellow triangular two-handled grip appear only in 1987, as Jared confirms they were absent in 1981. The Time Machine interaction is also unavailable in 1981. Yellow handhold and trolley pieces keep their original color across the boundary; the neighboring east support tree remains present and monochrome in both years.',
     'Red glass fragments lie behind the garage. Their scatter is decorative and does not block movement.',
     'Only solid trunks, pool water/sidewalls, play-structure parts and furniture block movement. The hammock, tree crowns, suspension ropes and cable allow walking through.',
     'The aerial-calibrated house, garage, paving and lot remain unchanged. Grounds separately applies Jared’s taller 1.3716 m front oak and fuller historical bushes; no palm is included.'

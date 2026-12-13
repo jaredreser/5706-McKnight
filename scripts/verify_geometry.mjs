@@ -1015,7 +1015,7 @@ check('the oxide-red woven north boundary and vertical east boundary stay distin
   assert(parts.includes('Flared bark and root collar'));
 });
 
-check('the oak cupboard and first shelf sit left of the striped chair looking east',()=>{
+check('the oak cupboard sits left of the striped chair with its player within the shelf',()=>{
   const get=id=>furnishings.items.find(i=>i.id===id);
   const unit=get('family-bookshelf'),chair=get('family-armchair-east');
   assert(unit.z+unit.width/2<chair.z-chair.width/2);
@@ -1023,7 +1023,15 @@ check('the oak cupboard and first shelf sit left of the striped chair looking ea
   const parts=[];furnishings.group.traverse(o=>{if(o.userData.parts)parts.push(...o.userData.parts);});
   const count=name=>parts.filter(s=>s===name).length;
   assert.equal(count('Cupboard round brass knob'),2);
-  assert.equal(count('Matching slim volume'),16);
+  assert.equal(count('Matching slim volume'),9,'Seven books give the player a clear center bay');
+  const player=get('family-yamaha');
+  assert.equal(player.supportId,unit.id);
+  close(player.z,unit.z,1e-8,'Player centered in the cupboard');
+  close(player.geometryBounds.min[1],floorPlan.floorY+.772,1e-6,'Player rests on the shelf');
+  for(const axis of [0,2]){
+    assert(player.geometryBounds.min[axis]>=unit.geometryBounds.min[axis]-1e-6,'Player overhangs its cupboard');
+    assert(player.geometryBounds.max[axis]<=unit.geometryBounds.max[axis]+1e-6,'Player overhangs its cupboard');
+  }
   assert.equal(count('Chair striped boxed cushion'),2);
   assert.equal(count('Knotted rug fringe'),292);
 });
@@ -1136,6 +1144,7 @@ const eraResults={};
 function verifyIndoorNavigation(year){
   interior.bedroomCloset.setOpen(true);
   interior.closet.setOpen(true);
+  interior.closetDoors.setAllOpen(true);
   setSceneEra(year);
   let reachableRoomCount=0,navigationNodeCount=0,reachableFixtureCount=0;
   // Restrict this search to the indoor footprint. Going outside through one
@@ -1228,6 +1237,7 @@ function verifyIndoorNavigation(year){
 for(const year of eraYears)check(`${year}: collision grid reaches every room, closet and active furnishing through the interior doorway network`,()=>verifyIndoorNavigation(year));
 interior.closet.setOpen(false);
 interior.bedroomCloset.setOpen(false);
+interior.closetDoors.setAllOpen(false);
 setSceneEra(defaultYear);
 
 console.log(JSON.stringify({result:'passed',checks:results.length,defaultYear,meshesAndLines:eraResults[defaultYear].meshesAndLines,vertices:eraResults[defaultYear].vertices,instances:eraResults[defaultYear].instances,

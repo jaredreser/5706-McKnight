@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import * as T from '../dist/vendor/three.module.min.js';
-import {floorPlan} from '../dist/js/floorplan.js';
+import {floorPlan,pointInPolygon} from '../dist/js/floorplan.js';
+import {site} from '../dist/js/site.js';
 import {buildLivingRoom} from '../dist/js/living-room.js';
+import {buildTVRoomFurniture} from '../dist/js/tv-room-furniture.js';
 import {livingMaterials,dresserGlass} from '../dist/js/living-dresser.js';
 import {projectMirror} from '../dist/js/bedroom-mirror.js';
 
@@ -18,7 +20,7 @@ const bounds=k=>item(k).geometryBounds;
 const mesh=name=>m.group.children.find(o=>o.material.name===name);
 const near=(a,b,e=.002)=>assert(Math.abs(a-b)<e,a+' should equal '+b);
 const furniture=['chest','accent-chair','serving-table','buffet','round-cabinet'];
-assert.equal(m.items.length,15);
+assert.equal(m.items.length,18);
 near(bounds('chest').max[1]-floorPlan.floorY,3*.3048);
 const hall=floorPlan.walls.find(w=>w.id==='living-entry-hall');
 const door=hall.openings.find(o=>o.id==='living-entry');
@@ -27,7 +29,43 @@ for(const year of [1981,1987]){
   m.setEra(year);
   assert(m.items.every(i=>i.active));
   assert(m.group.children.every(o=>o.visible));
-  assert.deepEqual(new Set(m.colliders.filter(c=>c.enabled).map(c=>c.furnishingId)),new Set(furniture.map(k=>'living-'+k)));
+  assert.deepEqual(new Set(m.colliders.filter(c=>c.enabled).map(c=>c.furnishingId)),
+    new Set([...furniture.map(k=>'living-'+k),'living-lincoln-desk','dining-decanter-table']));
+}
+// The two restored pieces occupy the north corners on opposite sides of
+// the short divider; the decanter is supported by its own dining-room table.
+const desk=item('lincoln-desk'),decanterTable=m.items.find(i=>i.id==='dining-decanter-table'),
+  diningDecanter=m.items.find(i=>i.id==='dining-corner-decanter');
+assert(desk&&decanterTable&&diningDecanter);
+near(desk.z,decanterTable.z);
+near(desk.yaw,Math.PI/2);near(decanterTable.yaw,-Math.PI/2);
+assert(desk.x<floorPlan.frontRoomLayout.livingCenterX&&desk.z<floorPlan.frontRoomLayout.northZ+1);
+assert(decanterTable.x>floorPlan.frontRoomLayout.diningCenterX&&decanterTable.z<floorPlan.frontRoomLayout.northZ+1);
+assert(desk.geometryBounds.min[0]>floorPlan.frontRoomLayout.dividerX+floorPlan.wallThickness/2);
+assert(decanterTable.geometryBounds.max[0]<floorPlan.frontRoomLayout.dividerX-floorPlan.wallThickness/2);
+assert.equal(diningDecanter.supportId,decanterTable.id);
+near(diningDecanter.geometryBounds.min[1],decanterTable.geometryBounds.max[1],.00001);
+for(const record of [desk,decanterTable,diningDecanter]){
+  const room=floorPlan.rooms.find(r=>r.id===record.roomId);
+  assert(record.footprint.every(([x,z])=>pointInPolygon(x,z,room.polygon)),record.id+' belongs inside its room');
+}
+const televisionFurniture=buildTVRoomFurniture(T,site,floorPlan,maps);
+const earlySofa=televisionFurniture.items.find(i=>i.id==='family-sofa'),
+  movedSofa=televisionFurniture.items.find(i=>i.id==='living-former-family-sofa');
+assert(earlySofa&&movedSofa);
+for(const dimension of ['width','height','depth'])near(movedSofa[dimension],earlySofa[dimension]);
+assert.equal(movedSofa.roomId,'living');near(movedSofa.yaw,0);
+assert(movedSofa.geometryBounds.min[2]>floorPlan.frontRoomLayout.northZ+floorPlan.wallThickness/2);
+assert(movedSofa.geometryBounds.min[2]<floorPlan.frontRoomLayout.northZ+.15);
+assert(movedSofa.geometryBounds.min[0]>desk.geometryBounds.max[0]+.50,'Relocated sofa clears the desk');
+assert(!televisionFurniture.items.some(i=>i.supportId==='family-end-table'),'Center table is completely empty');
+assert.deepEqual(televisionFurniture.group.userData.photoDetails.tableDetailIds,[]);
+for(const year of [1981,1987]){
+  televisionFurniture.setEra(year);
+  assert.equal(earlySofa.active,true);
+  assert.equal(movedSofa.active,year===1987);
+  const sofaCollision=televisionFurniture.colliders.find(c=>c.furnishingId===movedSofa.id);
+  assert.equal(sofaCollision.enabled,year===1987);
 }
 for(let i=1;i<furniture.length;i++){
   assert(bounds(furniture[i]).max[0]<bounds(furniture[i-1]).min[0],furniture[i]+' order and separation');

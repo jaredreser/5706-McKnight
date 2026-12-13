@@ -111,6 +111,9 @@ const explicitAerial=process.argv.includes('--aerial');
 const entryLink=process.argv.includes('--entry');
 const photoTargets={
   'living':[-1.67,-2.42],
+  'lincoln-desk':[-3.69,-6.08],
+  'decanter-table':[-4.40,-6.08],
+  'living-north':[-1.76,-6.13],
   'carving':[0.15,-2.702],
   'green-chair':[-0.607,-2.57],
   'silver':[-1.577,-2.252],
@@ -148,7 +151,7 @@ const photoTargets={
   'bath-picture':[7.295,-10.527],'bath-stool':[6.5,-10.807],parents:[5.68,-15.37],vanity:[7.50,-13.82],needlepoint:[4.292,-15.411],
   'lacquer-box':[7.391,-14.16],flacons:[7.40,-13.54],'tall-chest':[5.746,-12.64],
   'tv-east':[.05,-9.545],'front-brass':[1.35,-2.22],hammock:[-2.20,-22.55],
-  'window-shelf':[-3.118,-13.38],'tv-sofa':[-1.845,-7.39],'tv-window':[-2.17,-10.91],turntable:[-.14,-10.814],'tv-breakfast':[-5.81,-10.29]};
+  'window-shelf':[-3.118,-13.38],'tv-sofa':[-1.845,-7.39],'tv-window':[-2.17,-10.91],turntable:[.18,-9.944],'tv-breakfast':[-5.81,-10.29]};
 const photoView=Object.keys(photoTargets).find(id=>process.argv.includes('--'+id));
 const furnitureLink=['dining','lawn-chair','kitchen','breakfast'].find(id=>process.argv.includes('--'+id));
 const yardLink=['courtyard','garage-side'].find(id=>process.argv.includes('--'+id));
@@ -327,16 +330,17 @@ try{
       assert.equal(buttons.hidden,false);
       model.setYear(1981);tick(1);assert.equal(buttons.hidden,false);
       model.setYear(1987);tick(1);assert.equal(buttons.hidden,false);
-      for(const [id,lens,height] of [["living",53,1.45],["carving",39,1.409],["green-chair",50,1.055],["silver",36,1.229],["dresser",53,1.193],["carriage",35,1.157],["hatchling",23,0.977],["round-cabinet",47,0.957]]){
+      for(const [id,lens,height] of [["living",53,1.45],["lincoln-desk",56,1.20],["decanter-table",50,1.13],["living-north",58,1.22],["carving",39,1.409],["green-chair",50,1.055],["silver",36,1.229],["dresser",53,1.193],["carriage",35,1.157],["hatchling",23,0.977],["round-cabinet",47,0.957]]){
         model.chooseView('rooms');document.querySelector('#see-'+id).fire('click');tick(2);
         assert.equal(model.view,'walk',id+' enters walk mode');
+        assert(!blocked(model.player.x,model.player.z),id+' has a clear review position');
         near(model.camera.fov,lens);
         near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),height);
-        const subjects={"living":["woodcarving","lamp","accent-chair","buffet","dresser-mirror","serving-table","round-cabinet","chest"],"carving":["woodcarving","books","lamp"],"green-chair":["accent-chair"],"silver":["silver"],"dresser":["buffet","dresser-mirror"],"carriage":["carriage"],"hatchling":["hatchling"],"round-cabinet":["round-cabinet","hatchling"]}[id];
+        const subjects={"living":["woodcarving","lamp","accent-chair","buffet","dresser-mirror","serving-table","round-cabinet","chest"],"lincoln-desk":["lincoln-desk"],"decanter-table":["dining-decanter-table","dining-corner-decanter"],"living-north":["former-family-sofa"],"carving":["woodcarving","books","lamp"],"green-chair":["accent-chair"],"silver":["silver"],"dresser":["buffet","dresser-mirror"],"carriage":["carriage"],"hatchling":["hatchling"],"round-cabinet":["round-cabinet","hatchling"]}[id];
         for(const [w,h] of [[390,844],[768,768],[1280,800]]){
           resize(w,h);tick(2);model.camera.updateMatrixWorld(true);
           for(const key of subjects){
-            const target='living-'+key,b=model.furnishings.items.find(item=>item.id===target).geometryBounds;
+            const target=key.startsWith('dining-')?key:'living-'+key,b=model.furnishings.items.find(item=>item.id===target).geometryBounds;
             const v=model.camera.position.clone();
             let max=0;
             // A rotated chair and the round cabinet have empty bounding-box corners.
@@ -737,6 +741,41 @@ try{
     assert.equal(document.querySelector('#interact-label').textContent,label);
   };
   const space=()=>{key('Space');key('Space',false);};
+  const faceDirection=(dx,dz)=>{
+    const desired=Math.atan2(-dx,-dz),frames=Math.round(Math.abs(desired)/(1.85*.016));
+    if(frames){const code=desired>0?'ArrowLeft':'ArrowRight';key(code);tick(frames);key(code,false);}
+  };
+  // The three previously open closets now have real operating doors. Exercise
+  // their actual Space/touch handlers, movement, and the closet-detail links.
+  const additionalClosets=model.interior.closetDoors;
+  assert.equal(additionalClosets.doors.length,3);
+  for(const year of [1981,1987]){
+    clickYear(year);
+    for(const door of additionalClosets.doors){
+      const {center,normal}=door.getState();door.setOpen(false);
+      const start=[center[0]+normal[0]*.72,center[1]+normal[1]*.72];
+      promptAt(...start,'Open closet');assert(blocked(...center));
+      space();tick(44);near(door.getState().phase,1);assert(door.getState().open);
+      faceDirection(-normal[0],-normal[1]);key('ArrowUp');
+      for(let frame=0;frame<34;frame++){tick();assert(!blocked(model.player.x,model.player.z),`${year}: walking through ${door.roomId} crosses a solid`);}
+      key('ArrowUp',false);
+      const inward=(model.player.x-center[0])*normal[0]+(model.player.z-center[1])*normal[1];
+      assert(inward<-.18,`${year}: visitor could not enter ${door.roomId}`);
+      const pull=door.interactives[0];
+      const closingPoint=door.kind==='folding'?[pull.x+normal[0]*.40,pull.z+normal[1]*.40]:start;
+      promptAt(...closingPoint,'Close closet');
+      document.querySelector('#interact').fire('click');tick(44);
+      near(door.getState().phase,0);assert(!door.getState().open);assert(blocked(...center));
+    }
+  }
+  for(const id of ['closet-games','smu']){
+    additionalClosets.setOpen('child-closet',false);
+    document.querySelector('#see-'+id).fire('click');tick(2);
+    assert.equal(model.view,'walk');assert(additionalClosets.getState().find(d=>d.roomId==='child-closet').open,`${id} must open the closet doors`);
+    assert(!blocked(model.player.x,model.player.z));
+  }
+  additionalClosets.setOpen('child-closet',false);
+  promptAt(4.53,-4.105,'Open closet');space();tick(44);
   promptAt(4.53,-4.105,'Next outfit');
   assert.equal(rail.getState().center,'child-painted-shirt');
   const centers=new Set();
@@ -757,8 +796,12 @@ try{
   document.querySelector('#interact').fire('click');assert(!glide.getState().running);
   promptAt(-8.78,6.08,'Travel to 1981');space();tick(9);
   assertYearUI(1981);assert(!glide.isAvailable());
-  assert.equal(document.querySelector('#interact-label').textContent,'Travel to 1987');
-  document.querySelector('#interact').fire('click');tick(9);assertYearUI(1987);
+  const timeMachine=model.backyard.interactives.find(i=>i.id==='driveway-travel');
+  assert(!timeMachine.isAvailable(),'The Time Machine does not exist in 1981');
+  assert.equal(document.querySelector('#interact-label').textContent,'Interact');
+  assert(document.querySelector('#interact').disabled,'The absent Time Machine has no invisible return prompt');
+  space();document.querySelector('#interact').fire('click');tick(9);assertYearUI(1981);
+  clickYear(1987);assertYearUI(1987);assert(timeMachine.isAvailable());
   reachablePrompts.push(rail.id,glide.id,'driveway-travel');
   for(const target of model.furnishings.interactives.filter(item=>item.id.endsWith('-power'))){
     let point=null;
@@ -854,10 +897,6 @@ try{
   const closedDoorColliders=['closed front entrance','closed kitchen exterior door','closed utility exterior door','closed garageSide exterior door'].map(name=>{
     const collider=model.house.colliders.find(c=>c.name===name);assert(collider,`Missing ${name}`);return collider;
   });
-  const faceDirection=(dx,dz)=>{
-    const desired=Math.atan2(-dx,-dz),frames=Math.round(Math.abs(desired)/(1.85*.016));
-    if(frames){const code=desired>0?'ArrowLeft':'ArrowRight';key(code);tick(frames);key(code,false);}
-  };
   for(const year of [1981,1987]){
     clickYear(year);
     for(const view of ['front','rooms','yard','cutaway','walk']){
@@ -1035,6 +1074,7 @@ try{
     'both eras walk through the real kitchen and relocated utility doors with full avatar collision',
     'the paired front doors open from either side, close after passage and clear a boosted approach from the street',
     'the three cased hall passages enter the correct rooms and the closet can be opened and closed from the hall',
+    'child, office and upper closets have operating doors in both years, with clear walking passages and accessible closet detail links',
     'rear exterior doors and colliders follow Walk, orbit and cutaway transitions',
     'the old west utility opening and family-room window remain impassable in both eras',
     'live exterior shutter and double-door paint follow both corrected era buttons',

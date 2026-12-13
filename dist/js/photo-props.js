@@ -13,6 +13,9 @@ export function buildPhotoProps(THREE,site){
   const m={
     red:kit.material('Photographed bicycle red enamel',0xb82d26,{roughness:.42,metalness:.22}),
     redDark:kit.material('Photographed toy dark red trim',0x933a31,{roughness:.51,metalness:.08}),
+    pouch:kit.material('Child bicycle faded red fabric carrying pouch',0xab5140,{roughness:.94,side:THREE.DoubleSide,wood:false}),
+    pouchEdge:kit.material('Child bicycle tan pouch binding',0xb99570,{roughness:.96,wood:false}),
+    pouchStrap:kit.material('Child bicycle dark woven pouch straps',0x493b31,{roughness:1,side:THREE.DoubleSide,wood:false}),
     silver:kit.material('Photographed toy satin chrome',0xb4b9b5,{roughness:.30,metalness:.75}),
     steel:kit.material('Photographed toy suspension steel',0x747b76,{roughness:.38,metalness:.70}),
     dark:kit.material('Photographed toy dark chassis',0x303734,{roughness:.55,metalness:.40}),
@@ -69,20 +72,25 @@ export function buildPhotoProps(THREE,site){
     }
   }
 
-  // The front photo shows a small red bicycle with a blank red front shield,
-  // bright spokes and tall, swept chrome handlebars. No brand is legible.
+  // IMG_0230 resolves the item hanging from the high bars as a soft carrying
+  // pouch, as Jared confirms. The frame, black saddle and silver spokes are
+  // visible; the pouch's unseen seams and attachment construction are inferred.
   {
     const id='photo-red-bicycle';
     const p=item(id,'Jared’s red childhood bicycle',2.35,5.15,.61,1.37,.98,yardY,{
-      yaw:Math.PI/2,roomId:'front-yard',spatialScope:'lot',symbol:'bicycle',photoReference:'IMG_9964(1).jpeg',eras:[1987],
+      yaw:Math.PI/2,roomId:'front-yard',spatialScope:'lot',symbol:'bicycle',photoReference:'IMG_9964(1).jpeg',sourcePhotos:['IMG_9964(1).jpeg','IMG_0230.jpeg'],eras:[1987],
       eraBasis:'Jared confirms that the red bicycle belongs only in the 1987 view, on the front grass east of the walkway.',
       keepColor:true,
-      notes:'Red frame, front shield, high silver bars and bright spoked wheels follow the photo. Approximate 0.51 m wheel diameter; the 1987-only bicycle stands on its kickstand on the front grass east of the walkway, as Jared requested. Its original red enamel is retained.'
+      notes:'IMG_0230 refines the red diamond frame, high chrome bars with a padded crossbar, narrow black saddle, silver spokes and black tires. Jared confirms the red object is a carrying pouch: it has real depth, a dark top opening, sewn binding and two straps over the bar. Exact fabric shades, concealed attachment and dimensions remain estimates. Approximate 0.51 m wheel diameter; the 1987-only bicycle stands on the front grass east of the walkway at its established position.'
     });
     const r=.255,rear=[0,r,.42],front=[0,r,-.42],bottom=[0,.285,.045],seat=[0,.615,.16],head=[0,.655,-.29];
     for(const [label,w] of [['Red bicycle rear wheel',rear],['Red bicycle front wheel',front]]){
-      wheel(p,label,0,w[1],w[2],r,.022,24);
-      for(const s of [-1,1])torus(p,`${label} pale sidewall line`,s*.015,w[1],w[2],.238,.0045,m.cream);
+      wheel(p,label,0,w[1],w[2],r,.022,32);
+      // Small tire lugs remain inside the ground-touching outer radius.
+      for(let i=0;i<40;i++){
+        const a=i*Math.PI/20,tread=box(p,`${label} shallow rubber tread`,.049,.009,.017,0,w[1]+.250*Math.cos(a),w[2]+.250*Math.sin(a),m.tire);
+        tread.rotation.x=a;
+      }
     }
     for(const [a,b] of [[bottom,seat],[seat,head],[head,bottom]])rod(p,'Red bicycle main frame tube',a,b,.022,m.red,12);
     rod(p,'Red bicycle steering head',[0,.585,-.315],[0,.70,-.27],.027,m.red,12);
@@ -93,21 +101,62 @@ export function buildPhotoProps(THREE,site){
       for(const z of [-.42,.42])blob(p,'Red bicycle axle cap',s*.052,r,z,.018,.018,.018,m.silver);
     }
     rod(p,'Red bicycle seat post',[0,.59,.16],[0,.705,.16],.015,m.silver);
-    blob(p,'Red bicycle black saddle',0,.733,.17,.104,.030,.139,m.tire);
-    blob(p,'Red bicycle saddle nose',0,.725,.044,.043,.022,.071,m.tire);
+    const saddleShape=new THREE.Shape();saddleShape.moveTo(0,-.145);
+    saddleShape.bezierCurveTo(-.033,-.145,-.034,-.105,-.038,-.061);
+    saddleShape.bezierCurveTo(-.047,-.006,-.102,.015,-.102,.073);
+    saddleShape.bezierCurveTo(-.102,.132,.102,.132,.102,.073);
+    saddleShape.bezierCurveTo(.102,.015,.047,-.006,.038,-.061);
+    saddleShape.bezierCurveTo(.034,-.105,.033,-.145,0,-.145);saddleShape.closePath();
+    const saddle=mesh(p,'Red bicycle tapered black saddle',new THREE.ExtrudeGeometry(saddleShape,{depth:.030,bevelEnabled:true,bevelSize:.008,bevelThickness:.008,bevelSegments:3,curveSegments:14}),m.tire,0,.752,.17);saddle.rotation.x=Math.PI/2;
+    for(const x of [-.034,.034])tube(p,'Red bicycle saddle support rail',[[x,.702,.080],[x,.695,.17],[x,.711,.253]],.0045,m.silver,15);
     rod(p,'Red bicycle chrome handlebar stem',[0,.665,-.28],[0,.829,-.29],.016,m.silver);
     tube(p,'Red bicycle high chrome handlebars',[[-.275,.921,-.17],[-.244,.925,-.27],[-.177,.855,-.32],[0,.842,-.335],[.177,.855,-.32],[.244,.925,-.27],[.275,.921,-.17]],.014,m.silver,36);
     rod(p,'Red bicycle handlebar crossbar',[-.204,.890,-.303],[.204,.890,-.303],.009,m.silver);
+    rod(p,'Red bicycle orange-red crossbar pad',[-.151,.890,-.303],[.151,.890,-.303],.023,m.pouch,16);
+    for(const x of [-.112,.112])torus(p,'Crossbar pad dark retaining band',x,.890,-.303,.024,.003,m.pouchStrap,'x',20);
     for(const s of [-1,1]){
       rod(p,'Red bicycle dark hand grip',[s*.247,.924,-.263],[s*.277,.921,-.163],.022,m.tire);
       rod(p,'Red bicycle brake lever',[s*.233,.906,-.248],[s*.211,.892,-.166],.007,m.silver,8);
     }
-    const shield=new THREE.Shape();shield.moveTo(-.130,.918);shield.quadraticCurveTo(0,.944,.130,.918);shield.lineTo(.103,.781);shield.quadraticCurveTo(0,.721,-.103,.781);shield.closePath();
-    mesh(p,'Red bicycle blank red front shield',new THREE.ExtrudeGeometry(shield,{depth:.012,bevelEnabled:true,bevelSize:.006,bevelThickness:.004,bevelSegments:2,steps:1,curveSegments:10}),m.red,0,0,-.374);
-    for(const x of [-.075,.075]){
-      const b=mesh(p,'Front shield metal fastener',new THREE.CircleGeometry(.006,10),m.silver,x,.896,-.379);b.rotation.y=Math.PI;
+    // A softly bowed, rounded fabric bag replaces the former flat panel.
+    // Its forward face is toward -Z, with an opening visible from above.
+    const pouchShape=new THREE.Shape();pouchShape.moveTo(-.121,.125);pouchShape.quadraticCurveTo(0,.133,.121,.125);
+    pouchShape.bezierCurveTo(.142,.090,.145,-.080,.114,-.113);
+    pouchShape.quadraticCurveTo(0,-.139,-.114,-.113);pouchShape.bezierCurveTo(-.145,-.080,-.142,.090,-.121,.125);pouchShape.closePath();
+    const pouchSwell=(x,y)=>Math.max(0,1-(x/.15)**2)*Math.max(0,1-(y/.145)**2);
+    for(const frontFace of [true,false]){
+      const geometry=new THREE.ShapeGeometry(pouchShape,20),positions=geometry.attributes.position;
+      for(let i=0;i<positions.count;i++)positions.setZ(i,frontFace?-.014*pouchSwell(positions.getX(i),positions.getY(i)):.090);
+      geometry.computeVertexNormals();mesh(p,frontFace?'Red bicycle soft pouch bowed front':'Red bicycle soft pouch back',geometry,m.pouch,0,.748,-.474);
     }
-    tube(p,'Red bicycle brake cable',[[.205,.906,-.246],[.10,.775,-.46],[.015,.559,-.425]],.0033,m.dark,22);
+    const outline=pouchShape.getPoints(20),pouchSides=[];
+    for(let i=0;i<outline.length-1;i++){
+      const a=outline[i],b=outline[i+1];
+      if(a.y>.124&&b.y>.124)continue; // The mouth is genuinely open above the bag.
+      const af=[a.x,a.y,-.014*pouchSwell(a.x,a.y)],ab=[a.x,a.y,.090],bf=[b.x,b.y,-.014*pouchSwell(b.x,b.y)],bb=[b.x,b.y,.090];
+      pouchSides.push(...af,...ab,...bf,...ab,...bb,...bf);
+    }
+    const sideGeometry=new THREE.BufferGeometry();sideGeometry.setAttribute('position',new THREE.Float32BufferAttribute(pouchSides,3));sideGeometry.computeVertexNormals();
+    mesh(p,'Red bicycle pouch soft sides and closed bottom',sideGeometry,m.pouch,0,.748,-.474);
+    tube(p,'Pouch sewn tan front edge',[[0,.873,-.486],[-.118,.866,-.486],[-.135,.812,-.488],[-.132,.677,-.487],[-.108,.632,-.485],[0,.616,-.485],[.108,.632,-.485],[.132,.677,-.487],[.135,.812,-.488],[.118,.866,-.486],[0,.873,-.486]],.0035,m.pouchEdge,72,true);
+    box(p,'Dark bottom lining inside open bicycle pouch',.195,.003,.068,0,.634,-.430,m.pouchStrap);
+    for(const z of [-.478,-.384])tube(p,'Pouch softly rolled opening hem',[[-.121,.873,z],[0,.878,z],[.121,.873,z]],.005,m.pouchEdge,24);
+    // Flat ribbons run over the handlebar and continue down the bag front.
+    function pouchStrap(x){
+      const path=new THREE.CatmullRomCurve3([[x,.665,-.493],[x,.810,-.497],[x,.872,-.469],[x,.924,-.323],[x,.919,-.279],[x,.874,-.282],[x,.843,-.381]].map(v));
+      const positions=[],indices=[];
+      for(let i=0;i<=36;i++){
+        const q=path.getPoint(i/36);positions.push(q.x-.011,q.y,q.z,q.x+.011,q.y,q.z);
+        if(i){const k=i*2;indices.push(k-2,k-1,k,k-1,k+1,k);}
+      }
+      const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));geometry.setIndex(indices);geometry.computeVertexNormals();
+      mesh(p,'Pouch woven strap over handlebar',geometry,m.pouchStrap);
+      for(const y of [.685,.835])box(p,'Pouch strap tan reinforcement stitch',.018,.002,.002,x,y,-.499,m.pouchEdge);
+    }
+    for(const x of [-.075,.075])pouchStrap(x);
+    // The light unmarked patch is visible in the still, but its print is unreadable.
+    const patch=box(p,'Pouch small unmarked pale fabric patch',.067,.041,.003,0,.785,-.499,m.cream);patch.rotation.z=-.075;
+    tube(p,'Red bicycle brake cable',[[.205,.906,-.246],[.177,.773,-.481],[.168,.640,-.478],[.09,.569,-.435],[.015,.559,-.425]],.0033,m.dark,30);
     // The cable terminates at a small caliper that is physically attached to
     // both fork blades, with pads meeting the upper portion of the front rim.
     rod(p,'Red bicycle fork brake bridge',[-.048,.545,-.318],[.048,.545,-.318],.008,m.silver,9);
@@ -135,6 +184,7 @@ export function buildPhotoProps(THREE,site){
     localCollider(p,id,'Red bicycle front wheel',0,-.42,.065,.51,0,.51);
     localCollider(p,id,'Red bicycle frame and saddle',0,.045,.22,.79,.24,.77);
     localCollider(p,id,'Red bicycle handlebar',0,-.255,.61,.23,.80,.96);
+    localCollider(p,id,'Red bicycle soft handlebar carrying pouch',0,-.434,.30,.15,.60,.89);
     localCollider(p,id,'Red bicycle kickstand',-.139,.13,.145,.14,.01,.28);
   }
 
@@ -353,7 +403,7 @@ export function buildPhotoProps(THREE,site){
   applyColliderEra();
   result.group.userData.note='3D reconstructions of the photographed bicycles, spring horse, baby carriage, red plastic bat and Radio Flyer wagon, plus Jared’s requested white plastic ball. Dimensions and exact placement are estimated; no people or uploaded photo pixels are included. The wagon uses official vector logo outlines.';
   return {...result,colliders,setEra,setVisible,notes:[
-    'The red bicycle stands on the front lawn east of the walkway in 1987, supported by its kickstand and retaining its authored red enamel, chrome and tire colors. It is a static photo-based prop, separate from the drivable family cars.',
+    'The red bicycle stands on the front lawn east of the walkway in 1987. IMG_0230 refines its black saddle, silver spokes, tire treads and padded crossbar. Jared identifies the handlebar object as a fabric carrying pouch; its bowed panels, open top, bound edges and suspension straps replace the earlier mistaken flat shield. Bag construction and exact dimensions are inferred. The bicycle remains a static prop on its kickstand.',
     'The spring horse and baby carriage are separate backyard objects, matching their separate photographs.',
     mothersBicycle.notes,
     'The big red bat and white plastic ball lie together on the backyard grass in 1987. A red Radio Flyer wagon with pale wheels and readable white logos stands in the front yard west of the walkway. Their 1987 assignment and precise resting positions are inferred from the new patio request.',

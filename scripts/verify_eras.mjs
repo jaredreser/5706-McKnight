@@ -49,14 +49,20 @@ check('same-material meshes separate by era and neighbor ownership before batchi
   assert.equal(model.getEra(),1981);
 });
 
-check('playset alternates toddler and horse seats without hidden collision or extra slots',()=>{
-  const backyard=buildBackyardMemories(THREE,site),originalColliders=[...backyard.colliders];
+check('playset seats, Time Machine and zip line follow their years without invisible interactions',()=>{
+  const travelledYears=[],backyard=buildBackyardMemories(THREE,site,year=>travelledYears.push(year)),originalColliders=[...backyard.colliders];
+  const travel=backyard.interactives.find(control=>control.id==='driveway-travel');assert(travel);
   for(const year of [1987,1981,1987,1981]){
     backyard.setEra(year);eraState(backyard,year);
     visible(backyard,'backyard-fort-swings',true);
     visible(backyard,'backyard-toddler-swing',year===1981);
     visible(backyard,'backyard-horse-swing',year===1987);
     visible(backyard,'backyard-child-picnic-table',true);
+    visible(backyard,'driveway-time-machine',year===1987);
+    visible(backyard,'backyard-cable-car',year===1987);
+    visible(backyard,'backyard-cable-tree',true);
+    assert.equal(travel.isAvailable(),year===1987);
+    if(year===1981){assert.equal(travel.activate(),null);assert.deepEqual(travelledYears,[]);}
     for(const [id,expected] of [['backyard-toddler-swing',year===1981],['backyard-horse-swing',year===1987]]){
       const solids=backyard.colliders.filter(c=>c.itemId===id);assert(solids.length>0);
       assert(solids.every(c=>c.enabled===expected),`${id}: invisible seat must not obstruct the visitor`);
@@ -65,7 +71,9 @@ check('playset alternates toddler and horse seats without hidden collision or ex
     backyard.colliders.forEach((c,i)=>assert.equal(c,originalColliders[i]));
   }
   backyard.setVisible(false);backyard.setEra(1987);eraState(backyard,1987,false);
+  assert.equal(travel.isAvailable(),false,'A hidden Time Machine has no active prompt');
   backyard.setVisible(true);eraState(backyard,1987);
+  travel.activate();assert.deepEqual(travelledYears,[1981]);
   assert.throws(()=>backyard.setEra(1984),/1981 or 1987/);
   assert.equal(backyard.getEra(),1987);
 });
@@ -73,9 +81,9 @@ check('playset alternates toddler and horse seats without hidden collision or ex
 const tvTexture=new THREE.Texture(),powerCalls=[];
 const furnishings=buildFurnishings(THREE,site,floorPlan,{tvSlideshow:{texture:tvTexture},onTVPowerChange:on=>powerCalls.push(on)});
 const props=buildPhotoProps(THREE,site);
-const laterIds=['family-mcintosh','family-window-chair','family-remote-table','family-magazine-rack','kitchen-serving-ledge','family-green-padded-chair','family-chair-chevron-afghan','family-telephone-table','family-cream-corded-telephone','family-telephone-coiled-cord','family-glass-reading-lamp','family-telephone-table-stemmed-glass','family-drawing-portrait','family-drawing-landscape','family-drawing-abstract','child-bed','child-patchwork-quilt','child-headboard-shelves','child-yellow-drummer-lamp','child-shelf','child-blue-soldier-lamp','child-stuffed-tiger','child-red-yarn-rag-doll','child-yellow-cloth-animal','child-reser-shirt','child-painted-shirt','child-family-portraits','child-taekwondo-uniform','child-comic-stack','child-table-comic','child-slot-car-racing-set','child-racing-controller','child-racing-controller-cord','child-cream-upright-toy'];
+const laterIds=['living-former-family-sofa','family-mcintosh-right','family-mcintosh','family-window-chair','family-remote-table','family-magazine-rack','kitchen-serving-ledge','family-green-padded-chair','family-chair-chevron-afghan','family-telephone-table','family-cream-corded-telephone','family-telephone-coiled-cord','family-glass-reading-lamp','family-telephone-table-stemmed-glass','family-drawing-portrait','family-drawing-landscape','family-drawing-abstract','child-bed','child-patchwork-quilt','child-headboard-shelves','child-yellow-drummer-lamp','child-shelf','child-blue-soldier-lamp','child-stuffed-tiger','child-red-yarn-rag-doll','child-yellow-cloth-animal','child-reser-shirt','child-painted-shirt','child-family-portraits','child-taekwondo-uniform','child-comic-stack','child-table-comic','child-slot-car-racing-set','child-racing-controller','child-racing-controller-cord','child-cream-upright-toy'];
 const babyIds=['family-armchair-west','family-sofa-panda','family-wooden-crib-1981','family-crib-star-cloud-mobile-1981','child-crib-1982','child-yellow-drummer-lamp-1982','child-blue-soldier-lamp-1982','child-changing-dresser-1982','child-changing-top-cloth-1982','child-changing-pad-1982','child-baby-powder-1982','child-nursery-lamp-stand-1982','child-rainbow-mobile-1982','baby-woven-bassinet-1982','baby-walker-1982'];
-const sharedIds=['family-corner-hex-table','family-corner-brass-urn-lamp','child-photo-carpet','child-small-brown-plush','child-table','hall-bath-orange-cup','hall-bath-turquoise-container','family-yamaha','family-record-console','family-table-white-bowl','kitchen-buffet','kitchen-child-chair-west','kitchen-child-chair-south','breakfast-chair-north','breakfast-chair-south','breakfast-chair-east','kitchen-peninsula-upper-end'];
+const sharedIds=['family-corner-hex-table','family-corner-brass-urn-lamp','child-photo-carpet','child-small-brown-plush','child-table','hall-bath-orange-cup','hall-bath-turquoise-container','family-yamaha','family-record-console','living-lincoln-desk','dining-decanter-table','dining-corner-decanter','kitchen-buffet','kitchen-child-chair-west','kitchen-child-chair-south','breakfast-chair-north','breakfast-chair-south','breakfast-chair-east','kitchen-peninsula-upper-end'];
 
 check('photographed west kitchen surfaces and peninsula remain coherent across both eras',()=>{
   const batches=meshes(furnishings.group);
@@ -158,10 +166,10 @@ check('Home-video seating, original hi-fi and four book rows use the right years
     const late=year===1987;
     assert.equal(count('Pink end pillow soft front'),late?2:0);
     assert.equal(count('Loose powder blue back soft front'),late?3:0);
-    assert.equal(count('Original photographed fish throw pillow soft front'),late?0:1);
+    assert.equal(count('Original photographed fish throw pillow soft front'),1,'The original sofa stays in the house, moving to the living room in the later year');
     assert.equal(count('Handheld remote'),late?2:0);
     assert.equal(count('Splayed magazine rack spindle'),late?18:0);
-    assert.equal(count('Inset black loudspeaker cloth'),late?1:0);
+    assert.equal(count('Inset black loudspeaker cloth'),late?2:0);
     assert.equal(count('Oak shelf with rolled front edge'),6);
     assert.equal(count('Display plate'),2);
     assert.equal(count('Raised concentric textured ring'),3);
@@ -169,7 +177,9 @@ check('Home-video seating, original hi-fi and four book rows use the right years
     assert.equal(count('Power pushbutton'),1);
     assert(get('mcintosh').x<get('window-chair').x&&get('window-chair').x<get('console-tv').x);
     assert(get('sofa').x<get('remote-table').x&&get('remote-table').x<get('magazine-rack').x);
-    assert(get('yamaha').z<get('bookshelf').z);
+    close(get('yamaha').z,get('bookshelf').z);
+    assert.equal(get('yamaha').supportId,'family-bookshelf');
+    assert.equal(furnishings.items.filter(i=>i.supportId==='family-end-table').length,0,'The center table has no objects on it');
     assert(get('bookshelf').height>2.18);
     close(get('yamaha').geometryBounds.min[1],floorPlan.floorY+get('yamaha').supportTopAboveFloor);
   }

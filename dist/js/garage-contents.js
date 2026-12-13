@@ -16,7 +16,8 @@ export function buildGarageContents(THREE,site){
     dark:kit.material('Garage dark metal frames',0x3b4744,{roughness:.64,metalness:.28}),
     black:kit.material('Garage black tires and grips',0x202825,{roughness:.91}),
     red:kit.material('Garage red toolbox and saw enamel',0x9e3c2e,{roughness:.48,metalness:.16}),
-    trikeBlue:kit.material('Remembered blue tricycle enamel',0x326fa2,{roughness:.48,metalness:.16}),
+    trikeBlue:kit.material('Photographed dark blue tricycle enamel',0x244f68,{roughness:.48,metalness:.16}),
+    trikeChrome:kit.material('Tricycle bright curved handlebar chrome',0xb6bcb9,{roughness:.26,metalness:.78,wood:false}),
     blue:kit.material('Garage blue bicycle enamel',0x3d687c,{roughness:.46,metalness:.16}),
     green:kit.material('Garage green child bicycle enamel',0x66704a,{roughness:.48,metalness:.16}),
     cream:kit.material('Garage toy cream fittings',0xded5bc,{roughness:.72}),
@@ -191,32 +192,58 @@ export function buildGarageContents(THREE,site){
   bicycle('garage-adult-bicycle','Blue bicycle',right-.34,back+2.09,1,mat.blue);
   bicycle('garage-child-bicycle','Small green bicycle',right-.62,back+4.12,.82,mat.green,[1987]);
 
-  // A low three-wheeled toy stands at the opposite rear corner.
-  const trike=item('garage-tricycle','Blue tricycle',left+.68,back+.68,.79,1.14,.82,Math.PI,
-    'Rear-west corner beside the tricycle label. Jared confirmed the blue finish; wheel proportions and cream fittings remain interpreted.');
-  function trikeWheel(x,y,z,r){
-    torus(trike,'tricycle tire',x,y,z,r-.022,.022,mat.black);
-    torus(trike,'tricycle bright rim',x,y,z,r-.046,.013,mat.steel);
-    rod(trike,'tricycle axle',[x-.043,y,z],[x+.043,y,z],.020,mat.steel);
-    for(let k=0;k<10;k++){
-      const a=k*Math.PI/5;rod(trike,'tricycle wheel spoke',[x,y,z],[x,y+Math.cos(a)*(r-.05),z+Math.sin(a)*(r-.05)],.006,mat.steel,6);
+  // IMG_0241 shows the low, stretched tricycle with a broad black saddle,
+  // thick rear tires and high curved chrome bars. The video tint is not paint.
+  const trike=item('garage-tricycle','Low dark blue tricycle',left+.68,back+.68,.79,1.28,.92,Math.PI,
+    'IMG_0241 refines the dark blue curved frame, low black saddle, black grips, large front wheel and two smaller thick rear wheels. The established rear-west garage position and both-year presence remain. Wheel construction, hidden fittings and metre dimensions are interpreted.');
+  function trikeWheel(x,y,z,r,width,frontWheel=false){
+    const tire=mesh(trike,'Tricycle thick rounded black tire',new THREE.TorusGeometry(r-width*.35,width*.35,10,56),mat.black,x,y,z);tire.rotation.y=Math.PI/2;
+    const core=mesh(trike,'Tricycle dark wheel center',new THREE.CylinderGeometry(r-width*.55,r-width*.55,width*.70,32),mat.dark,x,y,z);core.rotation.z=Math.PI/2;
+    for(const side of [-1,1]){
+      const disc=mesh(trike,'Tricycle inset dark wheel side',new THREE.CircleGeometry(r-width*.64,32),mat.black,x+side*width*.36,y,z);disc.rotation.y=side*Math.PI/2;
+      torus(trike,'Tricycle subtle wheel side rim',x+side*width*.38,y,z,r-width*.72,.0065,mat.dark);
+      if(frontWheel)for(let k=0;k<6;k++){
+        const a=k*Math.PI/3;
+        rod(trike,'Tricycle broad molded wheel spoke',[x+side*width*.39,y+Math.cos(a)*.044,z+Math.sin(a)*.044],
+          [x+side*width*.39,y+Math.cos(a)*(r-width*.84),z+Math.sin(a)*(r-width*.84)],.014,mat.dark,7);
+      }
+      const cap=mesh(trike,'Tricycle small silver axle cap',new THREE.CylinderGeometry(.019,.019,.008,12),mat.steel,x+side*(width*.40+.005),y,z);cap.rotation.z=Math.PI/2;
+    }
+    rod(trike,'Tricycle steel wheel axle',[x-width*.48,y,z],[x+width*.48,y,z],.018,mat.steel);
+    for(let i=0;i<32;i++){
+      const a=i*Math.PI/16,tread=box(trike,'Tricycle shallow tire tread',x,y+(r-.005)*Math.cos(a),z+(r-.005)*Math.sin(a),width*.71,.008,.015,mat.black);tread.rotation.x=a;
     }
   }
-  trikeWheel(0,.242,-.32,.242);for(const s of [-1,1])trikeWheel(s*.29,.146,.39,.146);
-  rod(trike,'tricycle rear axle',[-.30,.146,.39],[.30,.146,.39],.026,mat.steel);
-  curve(trike,'tricycle curved blue frame',[[0,.17,.39],[0,.33,.27],[0,.40,.04],[0,.46,-.18],[0,.58,-.24]],.036,mat.trikeBlue);
-  for(const s of [-1,1])rod(trike,'tricycle blue front fork',[s*.052,.53,-.25],[s*.052,.242,-.32],.020,mat.trikeBlue);
-  rod(trike,'tricycle seat pedestal',[0,.35,.18],[0,.49,.18],.025,mat.steel);
-  sphere(trike,'tricycle cream saddle',0,.51,.17,.137,.036,.14,mat.cream);
-  rod(trike,'tricycle handlebar stem',[0,.52,-.24],[0,.73,-.20],.021,mat.steel);
-  curve(trike,'tricycle chrome handlebars',[[-.24,.74,-.12],[-.23,.76,-.23],[0,.76,-.26],[.23,.76,-.23],[.24,.74,-.12]],.016,mat.steel);
-  for(const s of [-1,1])rod(trike,'tricycle cream handgrip',[s*.24,.74,-.12],[s*.235,.75,-.20],.022,mat.cream);
+  const frontRadius=.278,rearRadius=.164,frontZ=-.350,rearZ=.410;
+  trikeWheel(0,frontRadius,frontZ,frontRadius,.112,true);
+  for(const s of [-1,1])trikeWheel(s*.29,rearRadius,rearZ,rearRadius,.105);
+  rod(trike,'Tricycle low rear axle',[-.31,rearRadius,rearZ],[.31,rearRadius,rearZ],.023,mat.steel);
+  curve(trike,'Tricycle long low curved blue frame',[[0,.192,.41],[0,.185,.26],[0,.230,.08],[0,.390,-.11],[0,.612,-.227]],.030,mat.trikeBlue);
+  rod(trike,'Tricycle blue steering head',[0,.580,-.241],[0,.704,-.200],.034,mat.trikeBlue);
   for(const s of [-1,1]){
-    rod(trike,'tricycle front pedal crank',[s*.05,.242,-.32],[s*.09,.242+s*.065,-.32],.011,mat.steel);
-    box(trike,'tricycle black pedal',s*.137,.242+s*.065,-.32,.10,.025,.057,mat.black);
+    curve(trike,'Tricycle curved blue front fork',[[s*.063,.620,-.228],[s*.065,.475,-.282],[s*.063,frontRadius,frontZ]],.018,mat.trikeBlue);
+    curve(trike,'Tricycle low blue rear frame stay',[[0,.235,.10],[s*.13,.205,.26],[s*.29,rearRadius,rearZ]],.020,mat.trikeBlue);
   }
-  box(trike,'tricycle blue rear standing plate',0,.215,.34,.53,.025,.20,mat.trikeBlue);
-  for(let k=-3;k<=3;k++)box(trike,'tricycle tread plate rib',k*.067,.231,.34,.012,.008,.17,mat.cream);
+  box(trike,'Tricycle low black rear foot platform',0,.217,.340,.51,.032,.205,mat.black);
+  for(let k=-3;k<=3;k++)box(trike,'Tricycle subtle dark footboard rib',k*.065,.236,.340,.009,.005,.165,mat.dark);
+  rod(trike,'Tricycle short black saddle support',[0,.221,.19],[0,.312,.20],.030,mat.dark);
+  const trikeSeatShape=new THREE.Shape();trikeSeatShape.moveTo(0,-.205);
+  trikeSeatShape.bezierCurveTo(-.063,-.205,-.080,-.120,-.123,-.035);
+  trikeSeatShape.bezierCurveTo(-.170,.046,-.171,.166,-.117,.196);
+  trikeSeatShape.quadraticCurveTo(0,.223,.117,.196);
+  trikeSeatShape.bezierCurveTo(.171,.166,.170,.046,.123,-.035);
+  trikeSeatShape.bezierCurveTo(.080,-.120,.063,-.205,0,-.205);trikeSeatShape.closePath();
+  const trikeSeat=mesh(trike,'Tricycle broad low black saddle',new THREE.ExtrudeGeometry(trikeSeatShape,{depth:.040,bevelEnabled:true,bevelSize:.012,bevelThickness:.010,bevelSegments:3,curveSegments:12}),mat.black,0,.355,.205);trikeSeat.rotation.x=Math.PI/2;
+  curve(trike,'Tricycle saddle raised rear edge',[[-.136,.360,.310],[-.129,.377,.382],[0,.388,.409],[.129,.377,.382],[.136,.360,.310]],.016,mat.black);
+  rod(trike,'Tricycle high chrome steering stem',[0,.671,-.211],[0,.824,-.160],.019,mat.trikeChrome);
+  curve(trike,'Tricycle curved high chrome handlebars',[[-.253,.851,-.051],[-.232,.882,-.146],[-.155,.861,-.195],[0,.829,-.167],[.155,.861,-.195],[.232,.882,-.146],[.253,.851,-.051]],.016,mat.trikeChrome);
+  for(const s of [-1,1]){
+    rod(trike,'Tricycle black rubber handgrip',[s*.239,.872,-.126],[s*.257,.844,-.030],.024,mat.black);
+    sphere(trike,'Tricycle black grip rounded end',s*.257,.844,-.030,.024,.024,.024,mat.black);
+    rod(trike,'Tricycle front pedal crank',[s*.061,frontRadius,frontZ],[s*.092,frontRadius+s*.063,frontZ+s*.051],.012,mat.trikeChrome);
+    box(trike,'Tricycle dark rubber pedal',s*.148,frontRadius+s*.063,frontZ+s*.051,.112,.030,.072,mat.black);
+    for(let j=-2;j<=2;j++)box(trike,'Tricycle pedal tread ridge',s*.148+j*.020,frontRadius+s*.063+.017,frontZ+s*.051,.007,.005,.066,mat.steel);
+  }
 
   // Southeast tools begin the east-wall sequence, north of the side doorway.
   const tools=item('garage-yard-tools','Broom, rake and mop',right-.139,front-1.85,.29,.94,1.80,0,
@@ -241,11 +268,15 @@ export function buildGarageContents(THREE,site){
   const photoStorage=addGarageStorageDetails(THREE,kit,site,bounds);
   const eagleRug=addGarageEagleRug(THREE,kit,site,bounds);
   const result=kit.finish();
-  result.group.userData.photoGarage={storage:photoStorage,rug:eagleRug,sourcePhotos:Array.from({length:10},(_,i)=>`IMG_${String(231+i).padStart(4,'0')}.jpeg`)};
+  Object.assign(result.items.find(entry=>entry.id==='garage-tricycle'),{
+    sourcePhotos:['IMG_0241.jpeg'],
+    photoRefinements:{frame:'Low, stretched dark-blue frame',seat:'Broad low black saddle',wheels:'Large front wheel and two smaller thick rear wheels',grips:'Black',dimensionsEstimated:true}
+  });
+  result.group.userData.photoGarage={storage:photoStorage,rug:eagleRug,sourcePhotos:[...Array.from({length:10},(_,i)=>`IMG_${String(231+i).padStart(4,'0')}.jpeg`),'IMG_0241.jpeg']};
   result.group.userData.note='Garage layout follows Jared’s compass directions and home-movie references: southeast tools, two hanging chairs, northeast workbench and paint cans, adjacent saw, ceiling-hung timber storage and eagle rug. The unpictured ladder is provisionally on the west wall. Dimensions and concealed details are interpreted.';
   return {...result,notes:[
     'The photo-informed workbench, hanging chairs, wooden ceiling storage, eagle rug and horizontal aluminum ladder appear in both years; vehicles remain outside.',
-    'The saw, blue tricycle and bicycles retain their established models. The smaller green bicycle remains exclusive to 1987.',
+    'IMG_0241 refines the tricycle into a low dark-blue frame with a broad black saddle, curved chrome bars, black grips and thick tires. Its garage position remains fixed. The smaller green bicycle remains exclusive to 1987.',
     'The storage platform clears the moving garage doors. Both front bays, the central walking aisle and the southeast pedestrian doorway stay accessible.'
   ]};
 }

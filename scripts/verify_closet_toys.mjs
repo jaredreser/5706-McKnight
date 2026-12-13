@@ -130,6 +130,7 @@ check('1981 shows the empty white backing and 1987 shows one stable unlit scene 
 });
 
 check('the continuous scene remains visible through the actual doorway at walking height',()=>{
+  interior.closetDoors.setOpen('child-closet',true);scene.updateMatrixWorld(true);
   const app=fs.readFileSync(new URL('../dist/js/app.js',import.meta.url),'utf8');
   const clamp=app.match(/walkPitch\s*=\s*THREE\.MathUtils\.clamp\([^,]+,\s*(-?[\d.]+),\s*([\d.]+)\)/);
   assert(clamp,'Could not read the current walking pitch limit');const maximumPitch=Number(clamp[2]);

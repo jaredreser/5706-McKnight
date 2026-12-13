@@ -1,5 +1,6 @@
 import {pointInPolygon} from './floorplan.js';
 import {buildEntranceHall} from './entrance-hall.js';
+import {buildClosetDoors} from './closet-doors.js';
 /* First-pass interior shell. Room locations come from floorplan.js, not this
  * builder. Plain finishes and cased, open doorways make the layout reviewable.
  * All dimensions are metres; Y is up and negative Z is toward the backyard.
@@ -190,11 +191,12 @@ export function buildInterior(THREE, site, plan) {
   }
   const closet=buildEntranceHall(THREE,{plan,trim,wallsGroup,headerGroup,ceilingGroup,colliders,addMesh,batchChildren});
   const bedroomCloset=westCloset(THREE,plan,colliders,closet.makeLeaf);
-  group.add(closet.door,bedroomCloset.door);
+  const closetDoors=buildClosetDoors(THREE,{plan,colliders,makeLeaf:closet.makeLeaf,batchChildren});
+  group.add(closet.door,bedroomCloset.door,closetDoors.group);
   batchChildren(wallsGroup);batchChildren(headerGroup);batchChildren(ceilingGroup);
   group.userData.note='First-pass room divisions interpreted from Jared’s sketch. Dimensions and neutral finishes are provisional.';
   group.userData.floorY=floorY;
-  return {group,colliders,ceilingGroup,labelsGroup,headerGroup,closet,bedroomCloset,
+  return {group,colliders,ceilingGroup,labelsGroup,headerGroup,closet,bedroomCloset,closetDoors,
     setCutaway(on){headerGroup.visible=!on;ceilingGroup.visible=!on;labelsGroup.visible=on;}
   };
 }

@@ -181,6 +181,7 @@ function chooseView(next,spawn=null){
   }
   if(next==='walk'&&interior.closet.occupied(walkPos))interior.closet.setOpen(true);
   if(next==='walk'&&interior.bedroomCloset.occupied(walkPos))interior.bedroomCloset.setOpen(true);
+  if(next==='walk')interior.closetDoors.ensureExit(walkPos);
   house.setDoorsOpen(cutaway||next==='walk',next==='walk'?walkPos:null);
   renderer.domElement.focus({preventScroll:true});
 }
@@ -208,6 +209,7 @@ $('#enter-room').onclick=()=>{
   house.setDoorsOpen(true);
   if(selectedRoom?.id==='master-closet')interior.bedroomCloset.setOpen(true);
   if(selectedRoom?.id==='linen')interior.closet.setOpen(true);
+  interior.closetDoors.setOpen(selectedRoom?.id,true);
   const viewId={...(furnishings.getEra()===1987?{child:'child-room','child-closet':'closet-games'}:{}),living:'living',dining:'dining',utility:'utility',master:'parents',ensuite:'parents-bath',office:'office'}[selectedRoom?.id];
   if(viewId&&openInteriorView(viewId))return;
   const p=findRoomWalkPoint(selectedRoom,colliders,floorPlan.floorY)||[1.35,-2.5];
@@ -284,7 +286,7 @@ function visibleInteraction(target){
   if(length<.05)return true;
   const ray=new THREE.Ray(walkPos,direction.normalize()),hit=new THREE.Vector3();
   for(const c of colliders){
-    if(c.enabled===false||target.furnishingIds?.includes(c.furnishingId))continue;
+    if(c.enabled===false||target.furnishingIds?.includes(c.furnishingId)||(target.doorId&&target.doorId===c.doorId))continue;
     const box=new THREE.Box3(new THREE.Vector3(c.minX,c.minY??-10,c.minZ),new THREE.Vector3(c.maxX,c.maxY??15,c.maxZ));
     if(ray.intersectBox(box,hit)&&walkPos.distanceTo(hit)<length-.08)return false;
   }
@@ -296,7 +298,7 @@ function interactionTarget(){
   const car=driving.nearestVehicle(walkPos);
   if(car)return {kind:'car',car,label:`Drive ${car.id==='mustang'?'Mustang':car.id==='volvo'?'Volvo':'Jeep'}`};
   let nearest=null,distance=Infinity;
-  const targets=[...(furnishings.group.visible?furnishings.interactives:[]),...interior.closet.interactives,...interior.bedroomCloset.interactives,...(backyard.group.visible?backyard.interactives:[]),...(house.garage?.interactives||[])];
+  const targets=[...(furnishings.group.visible?furnishings.interactives:[]),...interior.closet.interactives,...interior.bedroomCloset.interactives,...interior.closetDoors.interactives,...(backyard.group.visible?backyard.interactives:[]),...(house.garage?.interactives||[])];
   for(const target of targets){
     if(target.isAvailable&&!target.isAvailable())continue;
     const d=Math.hypot(target.x-walkPos.x,target.z-walkPos.z);
@@ -372,6 +374,7 @@ function animate(now){
       house.updateDoors(walkPos,dt);
       interior.closet.update(walkPos,dt);
       interior.bedroomCloset.update(walkPos,dt);
+      interior.closetDoors.update(walkPos,dt);
       const height=detailView?.height??walkView.eyeHeight;
       walkPos.y=THREE.MathUtils.lerp(walkPos.y,surfaceHeight(walkPos.x,walkPos.z)+height,Math.min(1,dt*12));
       perspective.position.copy(walkPos);perspective.rotation.order='YXZ';perspective.rotation.set(walkPitch,walkYaw,0);
@@ -447,7 +450,11 @@ const interiorViews={
   'breakfast-buffet':[-5.20,-10.65,-6.98,-12.205,-.10,{height:1.52,fov:47,frameAspect:1.5}],
   'child-table':[-4.42,-10.96,-5.02,-12.08,-.36,{height:1.20,fov:54,frameAspect:1.5}],
   'dining':[-4.61,-2.50,floorPlan.frontRoomLayout.diningCenterX,-4.25,-.20,{height:1.45,fov:64,frameAspect:1.43}],
-  'living':[-1.65,-6.283,-1.67,-2.42,-0.147,{height:1.45,fov:53,frameAspect:1.43}],
+  'living':[-.35,-6.28,-1.67,-2.42,-.147,{height:1.45,fov:53,frameAspect:1.43}],
+  'lincoln-desk':[-2.85,-4.80,-3.69,-6.08,-.43,{height:1.20,fov:56,frameAspect:1.43}],
+  'decanter-table':[-4.50,-4.87,-4.40,-6.08,-.42,{height:1.13,fov:50,frameAspect:1.25}],
+  'living-north':[-.10,-4.75,-1.76,-6.13,-.32,{height:1.22,fov:58,frameAspect:1.43}],
+  'turntable':[-.82,-9.944,.18,-9.944,-.332,{height:1.20,fov:36,frameAspect:1.43}],
   'carving':[-0.757,-3.477,0.15,-2.702,-0.217,{height:1.409,fov:39,frameAspect:1.44}],
   'green-chair':[-0.393,-4.15,-0.607,-2.57,-0.379,{height:1.055,fov:50,frameAspect:1.15}],
   'silver':[-1.501,-3.23,-1.577,-2.252,-0.343,{height:1.229,fov:36,frameAspect:1.45}],
@@ -494,13 +501,14 @@ const interiorViews={
   'tall-chest':[6.856,-14.597,5.746,-12.64,-.237],
 };
 function openInteriorView(id){
+  if(['closet-games','smu'].includes(id))interior.closetDoors.setOpen('child-closet',true);
   const [x,z,cx,cz,pitch,detail]=interiorViews[id];
   if(blocked(x,z))return false;
   chooseView('walk',[x,z]);walkYaw=Math.atan2(x-cx,z-cz);walkPitch=pitch;
   if(detail){detailView=detail;walkPos.y=surfaceHeight(x,z)+detail.height;updatePerspectiveLens();}
   return true;
 }
-for(const id of ["dining","living","carving","green-chair","silver","dresser","carriage","hatchling","round-cabinet","hall-desk","hall-keepsakes","centaur","crystal-bowl","birds-left","birds-right","child-room","bulletin","child-desk","dolls","red-shelves","barn","alphie","closet-games","smu","dinosaur","desk-toys","toy-plane"])$('#see-'+id).onclick=()=>openInteriorView(id);
+for(const id of ["dining","living","lincoln-desk","decanter-table","living-north","carving","green-chair","silver","dresser","carriage","hatchling","round-cabinet","hall-desk","hall-keepsakes","centaur","crystal-bowl","birds-left","birds-right","child-room","bulletin","child-desk","dolls","red-shelves","barn","alphie","closet-games","smu","dinosaur","desk-toys","toy-plane"])$('#see-'+id).onclick=()=>openInteriorView(id);
 for(const name of ['bowl','incense','desk','computer','printer','phone','hutch'])$('#see-'+name).onclick=()=>openInteriorView('office-'+name);
 if(Object.hasOwn(interiorViews,initialView)){
   if(!openInteriorView(initialView))chooseView('walk');
@@ -517,13 +525,12 @@ else if(initialView==='front-brass'){
   chooseView('walk',[-1.33,-10.23]);walkYaw=Math.atan2(1.788,3.15);walkPitch=-.062;
 }else if(initialView==='tv-sofa'){
   chooseView('walk',[-1.90,-10.24]);walkYaw=Math.atan2(-.055,-2.85);walkPitch=-.27;
-}else if(initialView==='turntable'){
-  chooseView('walk',[-1.015,-10.218]);walkYaw=Math.atan2(-.875,.596);walkPitch=-.555;
 }else if(initialView==='tv-breakfast'){
   chooseView('walk',[-2.24,-9.209]);walkYaw=Math.atan2(3.57,1.081);walkPitch=-.15;
 }else if(initialView==='courtyard'){
   chooseView('walk',[-.31,-16.45]);walkYaw=Math.PI-.12;walkPitch=-.035;
 }else if(initialView==='closet'){
+  interior.closetDoors.setOpen('child-closet',true);
   chooseView('walk',[4.53,-4.105]);walkYaw=-.065;walkPitch=-.168;
 }else if(initialView==='portraits'){
   chooseView('walk',[3.55,-3.355]);walkYaw=Math.atan2(.9,-.215);walkPitch=-.61;

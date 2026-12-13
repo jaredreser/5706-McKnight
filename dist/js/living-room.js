@@ -2,6 +2,7 @@ import {livingWorkshop} from './living-workshop.js';
 import {buildChest,buildClubChair,buildServingTable,buildRoundCabinet} from './living-furniture.js';
 import {buildDresser} from './living-dresser.js';
 import {buildBird,buildCarriage,buildCrystal} from './living-keepsakes.js';
+import {buildFrontCornerPieces} from './living-corner-pieces.js';
 
 export function buildLivingRoom(T,plan,assets={}){
   const w=livingWorkshop(T,plan);
@@ -18,5 +19,6 @@ export function buildLivingRoom(T,plan,assets={}){
   const drum=[-3.733,-2.285,0];
   buildRoundCabinet(w,drum);
   buildBird(w,[drum[0],drum[1]-.02,south,765]);
+  buildFrontCornerPieces(w,plan);
   return w.kit.finish();
 }

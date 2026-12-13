@@ -2,6 +2,16 @@
 
 A browser walkthrough reconstructing the Reser family home at 5706 McKnight in **1981 and 1987**.
 
+## Room, year and bicycle corrections
+
+The **Lincoln desk** now stands in the northwest living-room corner, opposite the **little decanter table** in the northeast dining-room corner. The desk's walnut writing top, drawers and turned legs are estimated because the supplied views do not resolve its design. In the later **1987** setting, the original ribbed teal sofa moves to the living-room north wall, facing south. Its original geometry is reused, while the family room keeps its later pale-blue sofa. The family-room center table is completely empty in both years.
+
+The Yamaha record player sits within the middle of the oak cupboard, replacing a few books. A matching second McIntosh speaker stands to the right of the TV in 1987. The child and office closets have working folding doors, and the upper hall closet has an inward-opening door. Use **Space** or **Interact** near a handle; child-closet detail links open the doors for inspection.
+
+The driveway Time Machine and yellow zip line appear only in **1987**. The red bicycle now has the photographed fabric carrying pouch, padded crossbar, black saddle and silver spokes. The garage tricycle has a lower dark-blue frame, broad black saddle and thick rear tires. [Correction record, source identities and estimated details](docs/ROOM_AND_ERA_CORRECTIONS.md).
+
+[Lincoln desk](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=lincoln-desk&year=1987) · [Dining decanter table](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=decanter-table&year=1987) · [Sofa on the north living-room wall](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=living-north&year=1987)
+
 ## Backyard fort and patio from the home movies
 
 [Visit the fort](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=fort&year=1987) or [look at the patio corner](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=patio-corner&year=1987). The fort now follows the later reference views: low pitched roof with separate horizontal wood courses, open upper sections, broad vertical wall boards, a straight blue slide with wooden side rails, a sandbox beneath the deck and a wooden ladder behind it. Broad timber legs and crossboards refine the swing frame. The existing position, swing arrangements and lighter-1981/darker-1987 wood remain.
@@ -10,7 +20,7 @@ A cascading fern hangs in the patio corner beside the pale shelf and its two cur
 
 ## Garage from the home movies
 
-[Enter the garage](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=garage&year=1987). The east-wall sequence follows Jared's recollection: hanging garden tools at the southeast end, two folded wooden chairs with blue fabric, then the northeast workbench. The bench has a thick timber top, hanging tools, small-parts drawers, an open middle shelf and a row of paint cans below. The existing saw, bicycles and blue tricycle complete the work area.
+[Enter the garage](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=garage&year=1987). The east-wall sequence follows Jared's recollection: hanging garden tools at the southeast end, two folded wooden chairs with blue fabric, then the northeast workbench. The bench has a thick timber top, hanging tools, small-parts drawers, an open middle shelf and a row of paint cans below. The existing saw and bicycles complete the work area. The tricycle follows IMG_0241: a low, stretched dark-blue frame, broad black saddle, high curved chrome bars, large front wheel and two smaller thick rear wheels.
 
 A broad wooden storage platform hangs from the ceiling behind the garage-door tracks. A cream, navy and dark red rug with a spread-wing eagle and stars lies in front of the workbench. A horizontal aluminum ladder hangs on the west wall with its center about five feet above the floor. Its wall is provisional because the ladder was described but not pictured. These additions appear in both years, while the smaller green bicycle retains its 1987-only setting. The cars remain parked outside.
 
@@ -42,11 +52,11 @@ The table has exactly the same **position, orientation and dimensions** in both 
 
 ![Tan dining room with white chair rail](dist/previews/oval-dining.webp)
 
-The return is provisionally 1.65 m long and the chair rail is 0.87 m above the floor. The exact wall length and paint shade await the new reference photographs. Jared places a Lincoln desk against the living side of the return and a small decanter table opposite it, near the kitchen entrance; those two pieces await their missing reference images. Both years share the corrected room arrangement.
+The return is provisionally 1.65 m long and the chair rail is 0.87 m above the floor. Its exact length and paint shade remain estimates. The Lincoln desk occupies the northwest living-room corner against the living side of the return. The small curved walnut decanter table occupies the northeast dining-room corner directly opposite it, clear of the kitchen approach. Both pieces appear in both years. The cabinet photo guides the table's form; the Lincoln desk's exact joinery and dimensions remain an interpretation.
 
 ## Front living room
 
-Turn left just inside the front door or choose **Rooms** and select **Living**. These eight views work in both 1981 and 1987. The dining table and six chairs are at the west end.
+Turn left just inside the front door or choose **Rooms** and select **Living**. The close views work in both 1981 and 1987; the relocated old sofa appears only in the later setting. The dining table and six chairs are at the west end.
 
 | [Living room](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=living&year=1987) | [Carving and lamp](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=carving&year=1987) |
 | --- | --- |
@@ -155,11 +165,13 @@ The same arrangement appears in both years. The indoor tree is visible beside th
 
 ## The TV room in the home movies
 
-[Face the TV](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=tv-window&year=1987) to see the McIntosh speaker, padded chair with a blue cushion and the CRT on its open stand. Space or Interact switches the family slideshow on and off. [Look through the window](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=window-shelf&year=1987) for a short shelf on curled iron brackets on the brick wall beyond the kitchen door.
+[Face the TV](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=tv-window&year=1987) to see matching McIntosh speakers on both sides of the CRT, the padded chair with a blue cushion and the open TV stand. Space or Interact switches the family slideshow on and off. [Look through the window](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=window-shelf&year=1987) for a short shelf on curled iron brackets on the brick wall beyond the kitchen door.
 
 [Turn toward the sofa](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=tv-sofa&year=1987) and change years to compare the ribbed blue upholstery and fish pillow in 1981 with the lighter blue replacement and pink pillows in 1987. The open table with remotes stands between the later sofa and the magazine rack. [Look into the kitchen](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=tv-breakfast&year=1987) to see the breakfast table beyond the cookie jar and bracketed return.
 
-[Look east](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=tv-east&year=1987) for the two bays of books, records, display plates and small ornaments. [Inspect the Yamaha YP-211](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=turntable&year=1987) on the left side. Its bare turntable mat, speed lever, S-shaped tonearm and headshell follow the photograph of the surviving player.
+The old teal sofa moves to the north wall of the front living room, facing south, in 1987. The small center table in the family room is completely empty in both years; the separate corner lamp and telephone tables retain their belongings.
+
+[Look east](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=tv-east&year=1987) for the two bays of books, records, display plates and small ornaments. [Inspect the Yamaha YP-211](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=turntable&year=1987) in the middle of the main cupboard's lower book row. The cleared 0.54 m bay accommodates the player within the aligned 0.42 m cabinet depths. Its bare mat, speed lever, S-shaped tonearm and headshell follow the photograph of the surviving player.
 
 The cupboard, turntable and TV appear in both years. The 1981 walker sits a little closer to the TV to clear the record shelves. The home movies guide the 1987 window chair and speaker placement. The fabric colors, pot on the speaker, shelf height, decorative pieces and cabinet below the turntable are estimates. All nine references informed the geometry. The existing 57-picture slideshow is unchanged.
 
@@ -188,7 +200,7 @@ In the [1987 closet](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?vi
 
 On the [red bedroom shelf](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=portraits&year=1987), the blue frame holds Jared’s great-grandmother. The red frames hold his paternal grandparents and maternal grandfather, in that order. The last photo uses the portion visible beside the shelf edge. A white **DM Reser** label floats above the swirls of color inside the glass ball.
 
-The [driveway Time Machine](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=time-machine) switches years in place. Use **Space** or tap **Travel** beside the clock. At the [1987 playset](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=glider&year=1987), use **Push glider** to set the wooden seat in motion. The Summer 1984 photograph guided the later playset, with the toddler seat retained in 1981. The yellow rope trapeze hangs from a short extension beside the A-frame. Its exact location is an estimate.
+The [driveway Time Machine](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=time-machine&year=1987) exists only in 1987. Use **Space** or tap **Travel** beside the clock to visit 1981; the year controls remain available to return. The yellow zip line, including its cable and triangular handhold, is also absent in 1981. At the [1987 playset](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=glider&year=1987), use **Push glider** to set the wooden seat in motion. The Summer 1984 photograph guided the later playset, with the toddler seat retained in 1981. The separate yellow rope trapeze hangs from a short extension beside the A-frame. Its exact location is an estimate.
 
 | Bedroom | Outdoors |
 | --- | --- |
@@ -447,7 +459,7 @@ The second playset slot uses a **wooden toddler swing in 1982** and the photogra
 
 The **1986 bedroom has a playable two-lane racing set** on the existing low wooden table. Walk near its yellow controller and press **Space**, or tap **Interact**, to start and stop the two miniature cars. White barriers, silver pickup rails, a raised crossing and the controller's loose lead follow the racing-set photograph. The Time Machine comic remains visible at the front edge. The entire set is absent in 1982, and changing years stops the cars.
 
-Other additions include the **sofa panda**, orange and turquoise bath cups, and two wooden kitchen counter stools with rounded pottery. The TV table has a fuller popcorn bowl, a second decorated bowl and more miniature figures. The rocking chair has curled arm ends, and the folk textile above the bed follows more of the visible figures and buildings. The partly visible cream/red/yellow bedside toy follows its photographed appearance without claiming an unconfirmed function or brand. The later-added pale-blue suspender outfit, navy tracksuit and cream fan-shaped hanging were removed in v24. The closet now keeps only the RESER shirt, striped bicycle shirt and taekwondo uniform. School-age clothes and the upright bedside toy belong to 1986; the shared household details remain in both years.
+Other additions in this historical pass included the **sofa panda**, orange and turquoise bath cups, and two wooden kitchen counter stools with rounded pottery. It also added popcorn bowls and miniature figures to the TV center table; the current correction removes all of those tabletop objects in both years. The rocking chair has curled arm ends, and the folk textile above the bed follows more of the visible figures and buildings. The partly visible cream/red/yellow bedside toy follows its photographed appearance without claiming an unconfirmed function or brand. The later-added pale-blue suspender outfit, navy tracksuit and cream fan-shaped hanging were removed in v24. This paragraph preserves the earlier 1982/1986 labels; [current year assignments](docs/ERAS.md) and [room corrections](docs/ROOM_AND_ERA_CORRECTIONS.md) supersede its inventory.
 
 [Racing set](dist/previews/child-racing-set.webp) · [1986 bedroom](dist/previews/childhood-1986.webp) · [Earlier wardrobe study, superseded in v24](dist/previews/child-wardrobe.webp) · [Panda and TV table](dist/previews/tv-room-photo-details.webp) · [Kitchen stools and pottery](dist/previews/kitchen-counter-details.webp) · [Photo evidence, era decisions and controls](docs/PHOTO_MEMORY_DETAILS.md)
 
@@ -545,7 +557,7 @@ The family photographs refine the pool to a white inflatable paddling pool about
 
 Six early family photographs now inform the warmer brick, brown roof shingles, creamy fascia and gutters, narrow metal rear-window frames, and broad cream garage siding with fine vertical grain. The rear boundary has reddish horizontal woven boards matching the hammock photograph. The east fence now follows the natural vertical boards and clipped tops in the newer backyard photographs; the west fence retains its earlier interpretation. The aerial calibration, building footprints and interior layout stay fixed; the photographs refine appearance and object construction without supplying survey measurements. Photo aging and warm color casts make exact paint and stain colors uncertain.
 
-The red child's bicycle stands on the street with silver handlebars, a red front shield, spokes, pedals and a kickstand. Its finished mesh batches retain the original red enamel and other authored materials through the ownership color exemption, so the street placement does not turn the bike gray. The separate white spring-mounted horse and dark navy/cream baby carriage reproduce their photographed silhouettes and small hardware. Their backyard positions are inferred within the remembered layout. A little hanging child swing, pale blue/cream patio-chair webbing, a planter on a slender stand and a terracotta pot with a red flower add details visible in the backyard photographs. The tall drooping plant is removed in v24. Compact full-frame copies of the supplied photographs appear in the television slideshow. The outdoor belongings are separate modeled geometry.
+The red child's bicycle now stands on the front grass east of the walkway in 1987. IMG_0230 and Jared's clarification identify the red handlebar object as a fabric carrying pouch. Its modeled depth, open top, binding and hanging straps supersede the earlier flat shield interpretation. The separate white spring-mounted horse and dark navy/cream baby carriage reproduce their photographed silhouettes and small hardware. Their backyard positions are inferred within the remembered layout. A little hanging child swing, pale blue/cream patio-chair webbing, a planter on a slender stand and a terracotta pot with a red flower add details visible in the backyard photographs. The tall drooping plant is removed in v24. Existing television reference images remain separate from the modeled belongings; the latest source photographs are not added to the site or slideshow.
 
 [Photo interpretation notes](docs/EXTERIOR_PHOTOS.md) · [Bicycle, spring horse and carriage](docs/PHOTO_PROPS.md)
 
@@ -573,7 +585,7 @@ Earlier refinement views: [front yard and darker roof](dist/previews/front.webp)
 
 ### Earlier television-room photographs, with layout superseded
 
-The v12 pass introduced the dusty blue ribbed sofa, two striped wooden chairs and small honey-colored table from `IMG_9944.jpeg`, `IMG_9946.jpeg`, `IMG_9947.jpeg`, `IMG_9960.jpeg` and `IMG_9961.jpeg`. Its two-chair layout and later angled-chair placements are superseded by v25. The photographed materials, plain blue cushion, sofa-arm remote, snack bowls and small toys remain, together with the cream/tan rug refined by a later photograph. Exact dimensions and placement remain inferred.
+The v12 pass introduced the dusty blue ribbed sofa, two striped wooden chairs and small honey-colored table from `IMG_9944.jpeg`, `IMG_9946.jpeg`, `IMG_9947.jpeg`, `IMG_9960.jpeg` and `IMG_9961.jpeg`. Its two-chair layout and later angled-chair placements are superseded by v25. The photographed materials, plain blue cushion, sofa-arm remote and cream/tan rug remain. The current correction removes every snack bowl and small toy from the center table, and moves the original teal sofa to the north living-room wall in the later setting. Exact dimensions and placement remain inferred.
 
 The fish pillow uses original pixels from the visible fabric in `IMG_9946.jpeg`, reduced to 208 × 200 pixels. The three drawings are individually cropped from `IMG_9961.jpeg` and displayed on separate unframed sheets in their photographed left-to-right order. These are the actual supplied artworks. Perspective correction and downsampling preserve the visible content; the pillow's partly hidden edge is not invented. The complete photographs are included separately in the television-only slideshow; these wall and pillow materials keep their isolated artwork crops. [Texture crops and provenance](docs/TV_ROOM_TEXTURES.md).
 
@@ -608,7 +620,7 @@ The dedicated slideshow verification runs with `node scripts/verify_tv_slideshow
 - **Driving:** Up/W accelerates, Down/S brakes then reverses, and Left/Right or A/D steers. A chase camera follows. Cars coast when released and stop against the house, fences, other cars, pool and equipment. A normal 6 m/s speed cap and 12 m/s boost suit the small site; these are arcade controls, not a simulation of each vehicle's real performance.
 - **Compass:** the Galleria-style green readout shows facing direction and degrees clockwise from north. It follows the viewing camera while walking, driving and orbiting; room plans remain north-up.
 - **Changing views:** pauses the car in its current position. Returning to Walk resumes that car. Choosing **Enter this room** parks the car and moves the visitor to clear floor inside the selected room. Losing focus or hiding the browser tab clears held controls and stops the car.
-- **Walk inside:** starts in the entrance hall. The front doors open as you approach. The rear entrances and room passages stay open. Use Space or Interact to open the hall closet.
+- **Walk inside:** starts in the entrance hall. The front doors open as you approach. The rear entrances and room passages stay open. Use Space or Interact near a closet handle to operate its doors. The child and office leaves fold outward; the upper hall leaf opens inward. Selecting the child closet or its detail views opens its doors.
 - **Dimensions:** show approximate metric dimensions and selected imperial equivalents.
 - **High detail / Lighter detail:** adjust graphics load.
 
@@ -649,6 +661,8 @@ node scripts/verify_app_dom.mjs
 node scripts/verify_app_dom.mjs --touch
 node scripts/verify_tv_slideshow.mjs
 node scripts/verify_eras.mjs
+node scripts/verify_living_room.mjs
+node scripts/verify_closet_doors.mjs
 node scripts/verify_property_color.mjs
 node scripts/verify_neighborhood.mjs
 ```
@@ -660,20 +674,22 @@ node scripts/verify_neighborhood.mjs
 | `dist/js/site.js` | Uniform calibration, traced plan geometry, dimensions, and ground heights |
 | `dist/js/neighborhood.js` | Generic surrounding ranch houses, mature oaks and street furniture |
 | `dist/js/property-color.js` | Final-output grayscale outside the property, with grass, streets, family cars and yellow grip exemptions |
-| `dist/js/era-controls.js` | Accessible 1982/1986 selector that retains the current view |
-| `dist/js/childhood-crib.js` | Inferred 1982 crib in the later bed's footprint |
-| `dist/js/childhood-changing-table.js` | Photo-based 1982 changing dresser, pad, powder container, mobile and pale lamp cabinet |
-| `dist/js/baby-photo-props.js` | Photo-based 1982 wicker bassinet and cream baby walker, with inferred room placements |
+| `dist/js/era-controls.js` | Accessible 1981/1987 selector that retains the current view |
+| `dist/js/childhood-crib.js` | Inferred 1981 crib in the later bed's footprint |
+| `dist/js/childhood-changing-table.js` | Photo-based 1981 changing dresser, pad, powder container, mobile and pale lamp cabinet |
+| `dist/js/baby-photo-props.js` | Photo-based 1981 wicker bassinet and cream baby walker, with inferred room placements |
 | `dist/js/house.js` | House, connected roofs, porch, windows, doors, and garage |
 | `dist/js/garage-contents.js` | Workbench, saw, bicycles, tricycle, broom, rake, mop, and garage object collisions |
 | `dist/js/floorplan.js` | Editable room polygons, shared partitions, openings, and interpretation notes |
 | `dist/js/interior.js` | Floors, wall segments, doorway headers, ceilings, labels, and collision geometry |
+| `dist/js/closet-doors.js` | Working child, office and upper hall closet doors with moving collision bounds |
 | `dist/js/furnishings.js` | Assembled furnishings, comparison visibility, and clear room-entry positions |
 | `dist/js/furnishing-kit.js` | Shared placement metadata, original wood texture, collision bounds, and material batching |
 | `dist/js/bathroom-fixtures.js` | Tub/shower, shower enclosure, hollow sinks and toilets, vanities, and tile |
 | `dist/js/kitchen-utility.js` | Kitchen cabinets and appliances, laundry, water heater, and sewing machine |
 | `dist/js/kitchen-snacks.js` | Photo-informed Goldfish bag, animal-cracker carton, Nilla Wafers box and small snack plate |
 | `dist/js/tables-storage.js` | Tables, chairs, buffets, desk, drawers, and shelves |
+| `dist/js/living-corner-pieces.js` | Northwest Lincoln desk and northeast dining table with its supported decanter |
 | `dist/js/office-workspace.js` | Desk chair, cabinet, computer case, phone, files and pinboard |
 | `dist/js/mothers-office.js` and `dist/js/office-enamel.js` | Office bookcases, blossom bowl, dragon burner and custom enamel patterns |
 | `dist/js/remembered-interior.js` | Master bed, seating, TV, office equipment, comics, and power interactions |

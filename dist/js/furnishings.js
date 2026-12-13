@@ -33,11 +33,13 @@ export const furnishingRoomSummaries={
   ensuite:'South wall mirror, light blue tiled counter, floral picture and plant. Use Interact by the sink to pull out the wicker stool.',
   kitchen:'A long pale peninsula and matching overhead cupboards separate the cooking area from the breakfast nook. A blue-and-white china buffet and trailing plant stand in the northwest corner, with a child’s wooden table in the northeast. The rectangular breakfast table keeps the same position in both years, with different tabletop belongings. Blue tile, a double sink, four-burner cooktop, diagonal microwave and separate wall oven complete the kitchen.',
   utility:'Maytag washer and dryer along the west wall beneath the open laundry cabinet. A brown sewing machine sits in the northeast corner, with a football on the shelf above. The cylindrical water heater stands in the southeast corner. The Big City Four poster remains on the south partition.',
-  dining:'Tan walls and a white chair rail surround the oval mahogany table and six carved chairs. The short dividing wall separates the living room; the doorway on the north wall leads into the kitchen.',
-  living:'A carving, two books and a lamp stand on the chest just inside the hall. Follow the green chair and silver service to the mirrored dresser. The hatching bird sits on its own round cabinet toward the dining room.',
-  family:'Light blue sofa with pink pillows, remotes and magazine rack. By the window are the McIntosh speaker, apricot chair and TV with a five-second slideshow. A Yamaha record player sits by the oak cupboard, books, LPs and striped chair. The green chair and telephone are by the kitchen.',
+  dining:'Tan walls and a white chair rail surround the oval mahogany table and six carved chairs. A little curved wooden table with a decanter stands in the northeast corner, opposite the Lincoln desk across the short divider. The north doorway leads into the kitchen.',
+  living:'A carving, two books and a lamp stand on the chest just inside the hall. Follow the green chair and silver service to the mirrored dresser and separate round cabinet with the hatching bird. The Lincoln desk stands in the northwest corner beside the short dining-room divider.',
+  family:'Light blue sofa with pink pillows, remotes and magazine rack. Two McIntosh speakers flank the window chair and TV, including the matching speaker to the right of the television. The center table is empty. The Yamaha record player sits in the middle of the oak cupboard, with books at either side. The green chair and telephone are by the kitchen.',
   child:'Yellow bed with a bulletin board above it. Pinocchio and the Kachina stand beside the soldier lamp on the north desk. Across the room, Grandpa’s barn sits on top of the red shelves.',
-  'child-closet':'Use Next outfit to move the rail. It holds the hand-painted T-shirt, mirrored RESER shirt, striped bicycle polo, patterned sweater and taekwondo uniform. Look below the outfits for the comics, board games, toy soldiers and Dad’s SMU football cutout. The toy collection is on the upper shelf.',
+  'child-closet':'Use Space or Interact to open the closet doors, then Next outfit to move the rail. It holds the hand-painted T-shirt, mirrored RESER shirt, striped bicycle polo, patterned sweater and taekwondo uniform. Look below the outfits for the comics, board games, toy soldiers and Dad’s SMU football cutout. The toy collection is on the upper shelf.',
+  'office-closet':'Use Space or Interact to open the folding closet doors from the office.',
+  'upper-closet':'Use Space or Interact to open the paneled closet door from the upper hall.',
   master:'An arched mirror, crystal bottles and Russian lacquer box sit above a bow-front dresser. The bed faces a tall chest. A needlepoint chair sits by the west closet. Use Space or Interact to open it.',
   office:'Find the blossom bowl on the third shelf down and the dragon burner on the low case. Press Space or tap Interact to turn the burner or power the computer at the corner desk.',
 };
@@ -46,10 +48,11 @@ export const furnishingEraRoomSummaries={
   1981:{
     kitchen:furnishingRoomSummaries.kitchen,
     child:'Cream and wood crib, white woven bassinet, dark changing dresser on the west wall with a pale pad and pink-lidded powder tub, hanging rainbow mobile, blue soldier lamp on a pale side cabinet, yellow drummer lamp on the drawer chest, rocking chair, low wooden table on colored bins, red curtains and airplane needlepoint.',
-    family:'Blue ribbed sofa, two striped wooden armchairs, six-sided wood table with the large brass urn lamp, natural wooden crib with blue bedding and a star/cloud mobile, cream and brown rug, oak bookcase with LPs and a Yamaha turntable, snack table, cream wheeled baby walker, polished wooden rocking horse, colorful donut rings on a red stacking cone, and the TV’s five-second family-photo slideshow.',
+    family:'Blue ribbed sofa, two striped wooden armchairs, six-sided wood table with the large brass urn lamp, natural wooden crib with blue bedding and a star/cloud mobile, cream and brown rug, oak bookcase with LPs and a centered Yamaha turntable, empty center table, cream wheeled baby walker, polished wooden rocking horse, colorful donut rings on a red stacking cone, and the TV’s five-second family-photo slideshow.',
     'child-closet':'Closet rail, drawer storage, low wooden shelf, and an empty upper display shelf with a white backing.',
   },
-  1987:{child:furnishingRoomSummaries.child,'child-closet':furnishingRoomSummaries['child-closet']},
+  1987:{child:furnishingRoomSummaries.child,'child-closet':furnishingRoomSummaries['child-closet'],
+    living:furnishingRoomSummaries.living+' The original teal family-room couch now sits on the north wall, facing south.'},
 };
 
 export function buildFurnishings(THREE,site,plan,assets={}){

@@ -6,6 +6,8 @@ Jared corrected the selected years from the earlier interface labels of 1982 and
 
 The two years describe the family home. The controls and year-change announcement display only 1981 or 1987, with no age labels. The normal starting camera is Walk; an explicit view link can still choose another view. The supplied photographs do not establish a complete inventory for either year. Objects without a clear date remain available in both years unless their support is itself specific to one year. Legacy item IDs such as `child-crib-1982` and `baby-walker-1982` remain stable for support references, saved audits and compatibility; their `eras` metadata is now `[1981]`. The ID suffix is not a selectable year.
 
+Jared's latest request calls the old-sofa move a 1986 change. It is represented in the established later **1987** setting, with no third selectable era. The [room and era correction record](ROOM_AND_ERA_CORRECTIONS.md) supersedes earlier descriptions of missing corner furniture, a projecting record player, a stocked center table, and the driveway Time Machine being available in both years.
+
 ## Object assignments and evidence
 
 | Object or group | 1981 | 1987 | Basis |
@@ -15,6 +17,16 @@ The two years describe the family home. The controls and year-change announcemen
 | Garage doors and curb address | Visible and operating | Visible and operating | IMG_0045 supplies the four glazed lights and the black 5706 on white curb paint. The door open/closed state is independent of the year. |
 | Front oak | Approved small sapling, 0.762 m high with a 0.52 m crown | Approved fuller juvenile oak, 1.9812 m high with a 1.30 m crown | The year correction preserves the two approved sizes. No additional growth or resizing is applied. These dimensions are visual reconstruction choices, not measured historical growth. |
 | Playset timber | Fresh pale natural wood | Darker weathered wood | Jared identifies the playset as new in 1981 and darker by 1987. Color changes on the existing materials. |
+| `driveway-time-machine` | Hidden; interaction unavailable | Visible and interactive | Jared explicitly removes the machine from 1981. Travel from the later scene selects 1981; the year controls remain available afterward. |
+| `backyard-cable-car` | Hidden, including its cable | Visible | Jared confirms the yellow zip line was absent in 1981. Its support trees remain in both years. |
+| `family-sofa` | Original ribbed teal upholstery and fish pillow | Replacement pale-blue upholstery with pink pillows | Shared family-room position and collider, with mutually exclusive upholstery geometry. |
+| `living-former-family-sofa` | Hidden | Visible on the living-room north wall, facing south | Jared's move of the old couch is represented by the same early-sofa builder and materials, including its cushions and skirt. |
+| `living-lincoln-desk`, `dining-decanter-table`, `dining-corner-decanter` | Visible | Visible | Confirmed northwest living-room and northeast dining-room corners on opposite sides of the divider. Precise desk design and furniture dimensions are estimated. |
+| `family-end-table` | Empty | Empty | Jared requests a clear center table. Both bowls, popcorn and every miniature horse and figure are removed. |
+| `family-yamaha` | Centered inside the cupboard | Centered inside the cupboard | A 0.54 m clear bay replaces middle books on `family-bookshelf`; both cabinet sections have aligned 0.42 m depths. |
+| `family-mcintosh`, `family-mcintosh-right` | Hidden | Visible on the TV's left and right | The right speaker is added at Jared's request and reuses the matching cabinet construction. |
+| Child, office and upper hall closet doors | Visible and operating | Visible and operating | Door poses are independent of the year. Child and office leaves fold outward; the upper hall leaf opens inward. |
+| `garage-tricycle` | Visible | Visible | IMG_0241 refines the low dark-blue frame, broad black saddle, curved chrome bars and thick tires. Its existing garage placement and year assignment remain. |
 | Natural wooden family-room crib and star/cloud mobile | Visible | Hidden | IMG_0049 and Jared’s explicit request. Distinct from the bedroom crib; occupies the later green-chair and phone-table corner. Blue fabric, natural slats, casters and a curved pale mobile stand follow the photo. Exact size and placement are inferred. |
 | Green padded chair, cushion, afghan and phone table with telephone/cord, small reading lamp and glass | Hidden | Visible | Jared explicitly removes this complete corner group from 1981. |
 | Hexagonal table and large brass urn lamp | Visible | Visible | The large lamp is visible in the new 1981 family-room photograph and is separate from the removed phone-table lamp. |
@@ -40,7 +52,7 @@ The two years describe the family home. The controls and year-change announcemen
 | `child-comic-stack`, `child-table-comic` | Hidden | Visible | Later-childhood inference. Their closet shelf and low table remain present in both years. |
 | `photo-baby-carriage`, `photo-spring-horse` | Visible | Hidden | The existing early-only assignment now selects 1981. The carriage album photograph retains its actual March 1982 caption and supplies a visual reference, not proof of an exact 1981 inventory. |
 | `photo-mothers-bicycle` | Visible | Hidden | Mom's dark green adult bicycle with the yellow rear child carrier follows `IMG_9950.jpeg` and Jared's baby-era request. Its dimensions and west-apron resting location are inferred. |
-| `photo-red-bicycle` | Hidden | Visible on front grass east of walkway | Jared explicitly confirms the 1987-only lawn placement. |
+| `photo-red-bicycle` | Hidden | Visible on front grass east of walkway | Jared confirms the 1987-only placement and identifies the handlebar carrying pouch. IMG_0230 refines the frame, bars, saddle and wheels. |
 | `garage-child-bicycle` | Hidden | Visible | Jared requests removal of the extra green bicycle from 1981. The blue garage bicycle and Mom's carrier bicycle keep their existing assignments. |
 | `backyard-child-swing` | Visible | Hidden | Jared confirms the small chair swing on the tree only in 1981. |
 | `backyard-tire-swing` | Hidden | Visible | Jared confirms the tire replaces the tree chair swing in 1987. |
@@ -49,7 +61,6 @@ The two years describe the family home. The controls and year-change announcemen
 | `backyard-child-picnic-table`, `kitchen-child-water-cup`, `kitchen-child-food-cup` | Visible | Visible | The new photo establishes their appearance but no exact dates. Cups are placed indoors as requested; the child table stays outdoors. |
 | `child-closet-toy-shelf` | Lower tray and blank white backing visible | Lower tray and white backing visible | Display placement is an estimate; the intermediate shelf is removed. |
 | `child-closet-toy-scene` | Hidden | Visible | One photographic scene holds all 17 requested collection members. Pretender Bumblebee is a 1989 exception; exact ownership dates are unknown. |
-| `family-green-padded-chair`, `family-corner-hex-table`, `family-telephone-table` and their supported details | Visible | Visible | The baby-era photos establish the corner's appearance. Retaining these household furnishings in 1987 is a continuity assumption. Jared requests walk-through small tables; the green chair stays solid, and the cream phone has a visibly connected coiled cord. |
 | Other furnishings, walls, curtains, rocking chair, low table, closet rail, drawer storage and room artwork | Visible | Visible | No unsupported date assignment is made. |
 
 The television's reference-photo slideshow is shared between both years, with five seconds per photograph by default. `dist/js/tv-photo-catalog.js` holds the current inventory, including the newly supplied family doorway photograph. The slideshow presents the reference collection rather than claiming that every photograph was taken in the selected year. Switching years leaves television power, playback and the current texture intact. Downloaded web references, isolated toy cutouts and the combined closet scene are excluded from that slideshow.
@@ -134,9 +145,11 @@ Run the focused deterministic checks with:
 
 ```sh
 node scripts/verify_eras.mjs
+node scripts/verify_living_room.mjs
+node scripts/verify_closet_doors.mjs
 ```
 
-The assembled v30 model passes **10 era groups**, **39 geometry groups**, **15 TV-room layout groups**, and **39 application checks for each of desktop and touch input** against the 1981/1987 contract. The geometry checks include both door colors, actual upper glazing, molded panels, centered numeral meshes and fixed-frame visibility. Both new year buttons update the live door paint in the application checks. The toy-asset and neighborhood checks also pass with the corrected years, and slideshow append verification confirms 50 photographs while preserving the earlier 49 images and records.
+The current checks include the later-only transferred sofa, both McIntosh speakers, the missing 1981 Time Machine and zip line, the empty center table, the player's supported cabinet placement, and closet operation in both years. Earlier version-specific totals and slideshow counts are historical results; the current catalog remains the source for the photo inventory.
 
 The checks cover era and neighbor batch separation, selected-year mesh and collision state, the crib's measured bounds and mattress, changing-furniture and lamp support, baby-prop bounds and clearance, comparison/cutaway composition, outdoor prop assignment, stable scene resources and collider references, preserved television power and texture identity, and the real east-neighbor cable tree's metadata. The separate application checks cover the actual year buttons, startup links, room-entry controls and navigation. Visual review addresses appearance separately from deterministic geometry checks.
 
