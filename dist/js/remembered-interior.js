@@ -106,8 +106,6 @@ export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,ti
     return p;
   }
 
-  upholsteredSeat({id:'living-accent-chair',name:'Living-room corner chair',roomId:'living',x:-.15,z:-2.46,width:.66,depth:.71,height:.86,yaw:-Math.PI*.75,
-    notes:'Angled chair in the front-right corner follows the sketch and leaves the living-room entrance open.'},{mat:woven});
   // IMG_0119 separates the tabletop CRT from its open two-tier stand.
   const tv=kit.item({id:'family-console-tv',name:'Curved CRT, low stand and planter',roomId:'family',x:-1.78,z:-10.91,width:.82,depth:.538,height:1.175,symbol:'television',sourcePhoto:'IMG_0119.jpeg',
     notes:'The dark set has a vertical control panel and a low open stand. The five-second photo slideshow and Space power control remain on the curved tube.'});

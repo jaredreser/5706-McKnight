@@ -1,5 +1,6 @@
 /** Export the actual browser model for offline Blender preview rendering. */
 import {bathPicture} from '../dist/js/parents-bathroom.js';
+import {livingMaterials} from '../dist/js/living-dresser.js';
 import {hallPrints} from '../dist/js/entrance-desk.js';
 import {keepsakeArt,lacquerBoxArt,bedroomVideoArt} from '../dist/js/bedroom-photo-assets.js';
 import fs from 'node:fs/promises';
@@ -45,7 +46,8 @@ const furnitureDetails=process.argv.includes('--with-patio');
 const bathView=process.argv.includes('--parents-bath');
 const officeView=process.argv.includes('--office');
 const childView=process.argv.includes('--child-details');
-const deskView=process.argv.includes('--hall-desk');
+const livingView=process.argv.includes('--living-details');
+const deskView=livingView||process.argv.includes('--hall-desk');
 const tvRoomView=deskView||childView||officeView||bathView||process.argv.includes('--tv-room');
 const propertyDetails=process.argv.includes('--property-details');
 const eastElevation=process.argv.includes('--east-elevation');
@@ -82,7 +84,7 @@ const photoAssets={airplaneTexture,airplaneAspect:airplaneArtwork.width/airplane
   const texture=new THREE.CanvasTexture(target);texture.colorSpace=THREE.SRGBColorSpace;texture.name=bedroomFolkPainting.name;
   photoAssets[bedroomFolkPainting.textureKey]=texture;photoAssets.folkPaintingAspect=image.width/image.height;
 }
-for(const art of [...Object.values(comicArtwork), ...bedroomVideoArt, ...hallPrints, ...keepsakeArt, lacquerBoxArt, bathPicture, utilityPosterArtwork]){
+for(const art of [...Object.values(comicArtwork), ...bedroomVideoArt, ...hallPrints, ...livingMaterials, ...keepsakeArt, lacquerBoxArt, bathPicture, utilityPosterArtwork]){
   const image=await canvas.loadImage(fileURLToPath(art.url));
   const target=canvas.createCanvas(image.width,image.height);target.getContext('2d').drawImage(image,0,0);
   const texture=new THREE.CanvasTexture(target);texture.colorSpace=THREE.SRGBColorSpace;texture.name=art.name ?? `Printed cover: ${art.title}`;
@@ -165,7 +167,7 @@ group.updateMatrixWorld(true);
 const payload={
   format:'three-mesh-preview-v1',
   description:'Actual scene geometry, transforms, UVs, instance colors and textures, including isolated original-pixel artwork, the reference-guided 1987 painting recreation and printed comic covers. Three Y-up converted to Blender Z-up at import.',
-  sceneMode:closetToysOnly?'closet-toy-display-details':wardrobeOnly?'wardrobe-details':hallView?'entrance-hall':frontEntryView?'front-entry-details':eastElevation?'east-elevation':rearWindowView?'rear-window-review':deskView?'desk-review':childView?'child-review':officeView?'office-review':bathView?'parents-bath-review':tvRoomView?'tv-room-photo-review':roomPhotoView?'room-photo-review':vehiclesOnly?'vehicle-details':garageView?'garage-cutaway':interiorView?'interior-cutaway':propertyDetails?'property-details':'exterior',includeLabels,
+  sceneMode:closetToysOnly?'closet-toy-display-details':wardrobeOnly?'wardrobe-details':hallView?'entrance-hall':frontEntryView?'front-entry-details':eastElevation?'east-elevation':rearWindowView?'rear-window-review':livingView?'living-review':deskView?'desk-review':childView?'child-review':officeView?'office-review':bathView?'parents-bath-review':tvRoomView?'tv-room-photo-review':roomPhotoView?'room-photo-review':vehiclesOnly?'vehicle-details':garageView?'garage-cutaway':interiorView?'interior-cutaway':propertyDetails?'property-details':'exterior',includeLabels,
   year,sky:daylightSky,garageDoors:house.garage?.controls.getState()||null,propertyColor:propertyColor?.getState()||null,neighborhood:neighborhood.metadata,
   calibration,site,floorPlan,furnishings:furnishings.items,backyard:backyard.items,photoProps:photoProps.items,televisionSlideshow:tvSlideshow.getState(),garage:house.garage?.items||[],materials:[],meshes:[],lines:[],sourceHashes:{},
 };
@@ -173,6 +175,7 @@ for(const name of (await fs.readdir(path.join(root,'dist/js'))).filter(name=>nam
   const data=await fs.readFile(path.join(root,'dist/js',name));payload.sourceHashes[name]=createHash('sha256').update(data).digest('hex');
 }
 payload.assetHashes={'assets/bedroom/airplane-needlepoint.webp':createHash('sha256').update(await fs.readFile(fileURLToPath(airplaneArtwork.url))).digest('hex')};
+for(const art of livingMaterials)payload.assetHashes['assets/living/'+art.filename]=createHash('sha256').update(await fs.readFile(fileURLToPath(art.url))).digest('hex');
 for(const art of hallPrints)payload.assetHashes['assets/hall/'+art.filename]=createHash('sha256').update(await fs.readFile(fileURLToPath(art.url))).digest('hex');
 for(const art of bedroomVideoArt)payload.assetHashes['assets/bedroom/'+art.filename]=createHash('sha256').update(await fs.readFile(fileURLToPath(art.url))).digest('hex');
 payload.assetHashes['assets/bedroom/bathroom-flowers.webp']=createHash('sha256').update(await fs.readFile(fileURLToPath(bathPicture.url))).digest('hex');
@@ -215,7 +218,7 @@ let triangleCount=0;
 for(const object of objects) {
   // A batch can span several rooms. Keep shared batches and the house shell.
   const owners=object.userData.furnishingIds;
-  if(deskView&&owners?.length&&!owners.some(id=>/^(entry-|living-|dining-)/.test(id)))continue;
+  if(deskView&&owners?.length&&!owners.some(id=>/^(entry-|living-|dining-|front-living-|front-dining-)/.test(id)))continue;
   if(childView&&owners?.length&&!owners.some(id=>id.startsWith("child-")))continue;
   if(officeView&&owners?.length&&!owners.some(id=>id.startsWith('office-')))continue;
   if(object.isLine){

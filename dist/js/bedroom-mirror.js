@@ -1,3 +1,4 @@
+import {dresserGlass} from './living-dresser.js';
 import {hallMirrorName} from './entrance-desk.js';
 import {bathMirrorName} from './parents-bathroom.js';
 import {mirrorName} from './parents-bedroom.js';
@@ -32,12 +33,15 @@ export function createBathroomMirror(T,renderer,scene,furnishings,plan){
 export function createHallMirror(T,renderer,scene,furnishings,plan){
   return createMirror(T,renderer,scene,furnishings,plan,false,true);
 }
-function createMirror(T,renderer,scene,furnishings,plan,south,hall=false){
+export function createDresserMirror(T,renderer,scene,furnishings,plan){
+  return createMirror(T,renderer,scene,furnishings,plan,true,false,true);
+}
+function createMirror(T,renderer,scene,furnishings,plan,south,hall=false,dresser=false){
   // The living room and entrance share an open sightline across the hall.
-  const ids=hall?['entry','living','dining']:[south?'ensuite':'master'];
+  const ids=(hall||dresser)?['entry','living','dining']:[south?'ensuite':'master'];
   const rooms=plan.rooms.filter(r=>ids.includes(r.id));
-  const name=hall?hallMirrorName:south?bathMirrorName:mirrorName;
-  const width=south?768:384,height=south?312:hall?608:512;
+  const name=dresser?dresserGlass:hall?hallMirrorName:south?bathMirrorName:mirrorName;
+  const width=dresser?512:south?768:384,height=dresser?320:south?312:hall?608:512;
   let glass;
   furnishings.group.traverse(o=>{if(o.isMesh&&o.material.name===name)glass=o;});
   if(!glass||!renderer.getRenderTarget||!renderer.setRenderTarget)return {update(){},dispose(){}};

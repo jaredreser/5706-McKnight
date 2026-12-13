@@ -58,6 +58,6 @@
   .room-panel{max-height:calc(100dvh - 215px);width:250px;padding:12px 14px}
 }
 
-:is(#office-details,#child-details,#hall-details):not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:12px}
-:is(#office-details,#child-details,#hall-details) button{flex:1 0 auto;min-height:36px;padding:5px 6px;font-size:13px;color:#294439;background:#efebda;border:1px solid #29443940;border-radius:7px}
-:is(#office-details,#child-details,#hall-details) button:hover,:is(#office-details,#child-details,#hall-details) button:focus-visible{background:#dedac6}
+:is(#office-details,#child-details,#hall-details,#living-details):not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:12px}
+:is(#office-details,#child-details,#hall-details,#living-details) button{flex:1 0 auto;min-height:36px;padding:5px 6px;font-size:13px;color:#294439;background:#efebda;border:1px solid #29443940;border-radius:7px}
+:is(#office-details,#child-details,#hall-details,#living-details) button:hover,:is(#office-details,#child-details,#hall-details,#living-details) button:focus-visible{background:#dedac6}

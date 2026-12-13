@@ -142,7 +142,6 @@ export function buildTablesStorage(THREE,site,plan,assets={}){
   // Photograph-informed formal 1981/1987 dining suite. Preserve original
   // centers, facing directions and furniture IDs for navigation/collision.
   buildFormalDiningSet(THREE,kit);
-  cabinet({id:'living-buffet',name:'Front-wall buffet',roomId:'living',x:-1.80,z:-2.14,width:1.85,depth:.44,height:.76,yaw:Math.PI,notes:'Buffet follows the front-wall position in the drawing.'});
   table({id:'living-coffee-table',name:'Living-room coffee table',roomId:'living',x:-1.50,z:-4.30,width:1.30,depth:.72,height:.44},{lowerShelf:true});
 
   // Compact kitchen tables are separate from the built-in cabinet/appliance

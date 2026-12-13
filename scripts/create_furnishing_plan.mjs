@@ -69,7 +69,36 @@ function itemSymbol(item){
   const l=(x0,y0,x1,y1,extra='')=>add(`<line x1="${n(x0)}" y1="${n(y0)}" x2="${n(x1)}" y2="${n(y1)}" ${extra}/>`);
   const e=(cx,cy,rx,ry,ef='none',extra='')=>add(`<ellipse cx="${n(cx)}" cy="${n(cy)}" rx="${n(rx)}" ry="${n(ry)}" fill="${ef}" ${extra}/>`);
   const label=(s,sz=.13)=>add(`<text x="0" y="${n(sz*.34)}" text-anchor="middle" font-size="${sz}" font-family="DejaVu Sans,Arial,sans-serif" fill="${stroke}" stroke="none">${esc(s)}</text>`);
-  if(item.id==='entry-desk'){
+  if(item.id==='living-accent-chair'){
+    r(-w/2,-d/2,w,d,'#798956',.11);
+    r(-w/2+.115,-d/2+.18,w-.23,d-.22,'#adba86',.085);
+    for(const sign of [-1,1])r(sign*(w/2-.07)-.055,-d/2+.1,.11,d-.15,'#91a368',.05);
+  }else if(item.id==='living-round-cabinet'){
+    e(0,0,w/2,d/2,'#875739');e(0,0,w/2-.046,d/2-.046,'#b28057');
+  }else if(item.id==='living-hatchling'){
+    e(0,0,.076,.066,'#fff7dd');e(-.056,0,.043,.035,'#6d9894');
+  }else if(item.id==='living-chest'){
+    r(-w/2,-d/2,w,d,'#a16e4e');r(-w/2+.026,-d/2+.026,w-.052,d-.052,'#ba8965');
+  }else if(item.id==='living-lamp'){
+    e(0,0,.165,.165,'#fff5d4');e(0,0,.08,.08,'#e9c895');
+  }else if(item.id==='living-woodcarving'){
+    e(0,0,.08,.066,'#73432c');
+  }else if(item.id==='living-books'){
+    for(const x of [-.03,.03])r(x-.027,-.105,.054,.21,'#386155',.004);
+  }else if(item.id==='living-serving-table'){
+    e(0,0,w/2,d/2,'#704631');
+  }else if(item.id==='living-silver'){
+    r(-.33,-.186,.66,.372,'#d0d6d3',.048);
+    for(const x of [-.16,.12])e(x,-.05,.078,.078,'#f5f7f6');
+    for(const x of [-.04,.19])e(x,.09,.044,.044,'#a8b6b9');
+  }else if(item.id==='living-buffet'){
+    r(-w/2,-d/2,w,d,'#c49b83');r(-.56,-.241,1.12,.1,'#77452e');
+    l(-.285,-.134,.285,-.134,'stroke="#d4dedc" stroke-width=".032"');
+  }else if(item.id==='living-carriage'){
+    e(0,0,.22,.094,'#f5ebda');e(-.125,0,.065,.035,'#bc8460');r(.012,-.066,.16,.132,'#79462d');
+  }else if(item.id.startsWith('living-crystal-')){
+    e(0,0,w*.39,d*.39,'#d3e2e1');
+  }else if(item.id==='entry-desk'){
     add('<path d="M-.43,-.222 H.43 V.12 C.21,.256 -.21,.256 -.43,.12 Z" fill="#886648"/>');
   }else if(item.id==='entry-stool'){
     e(0,0,.327,.184,'none','stroke-dasharray=".035 .02"');
@@ -406,7 +435,7 @@ text('2 m / 6.6 ft',71+scale,1576,12,palette.muted);
 text(`${activeItems.length} active ${year} assemblies · same coordinates as the 3D scene`,1380,1580,12,palette.muted,'end');
 text('Source: family layout and photographs + approved room geometry. Reconstruction study, not an architectural survey.',1380,1607,11,palette.muted,'end');
 
-const sourceFiles=['site.js','floorplan.js','furnishing-kit.js','furnishings.js','entrance-desk.js','hall-porcelain.js','childhood-displays.js','childhood-games.js','childhood-shelves.js','childhood-alphie.js','childhood-plush.js','mothers-office.js','office-enamel.js','office-workspace.js','parents-bedroom.js','bedroom-mirror.js','parents-bathroom.js','bathroom-fixtures.js','kitchen-utility.js','kitchen-photo-details.js','kitchen-snacks.js','tables-storage.js','formal-dining-set.js','remembered-interior.js','childhood-bedroom.js','bedroom-folk-textile.js','bedroom-racing-set.js','childhood-crib.js','childhood-changing-table.js','baby-photo-props.js','baby-playroom-toys.js','family-room-crib.js','childhood-keepsakes.js','childhood-wardrobe.js','family-shelf.js','closet-toy-shelf.js','closet-toy-assets.js','closet-toy-catalog.js','bedroom-photo-assets.js','tv-room-layout.js','tv-room-furniture.js','tv-room-stereo.js','tv-room-corner.js','tv-room-shell.js','tv-room-photo-assets.js','front-room-curtains.js'];
+const sourceFiles=['site.js','floorplan.js','furnishing-kit.js','furnishings.js','living-room.js','living-workshop.js','living-furniture.js','living-dresser.js','living-keepsakes.js','entrance-desk.js','hall-porcelain.js','childhood-displays.js','childhood-games.js','childhood-shelves.js','childhood-alphie.js','childhood-plush.js','mothers-office.js','office-enamel.js','office-workspace.js','parents-bedroom.js','bedroom-mirror.js','parents-bathroom.js','bathroom-fixtures.js','kitchen-utility.js','kitchen-photo-details.js','kitchen-snacks.js','tables-storage.js','formal-dining-set.js','remembered-interior.js','childhood-bedroom.js','bedroom-folk-textile.js','bedroom-racing-set.js','childhood-crib.js','childhood-changing-table.js','baby-photo-props.js','baby-playroom-toys.js','family-room-crib.js','childhood-keepsakes.js','childhood-wardrobe.js','family-shelf.js','closet-toy-shelf.js','closet-toy-assets.js','closet-toy-catalog.js','bedroom-photo-assets.js','tv-room-layout.js','tv-room-furniture.js','tv-room-stereo.js','tv-room-corner.js','tv-room-shell.js','tv-room-photo-assets.js','front-room-curtains.js'];
 const sourceHashes={};for(const file of sourceFiles)sourceHashes[file]=createHash('sha256').update(await fs.readFile(path.join(root,'dist/js',file))).digest('hex');
 const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title description"><title id="title">5706 McKnight furnished interior plan, ${year}</title><desc id="description">Scaled ${year} plan showing only this era's active furnishings: ${year===1981?'an inferred bedroom crib and the photographed natural wooden family-room crib':'the photographed yellow child bed'}, seating, television, office equipment, bathroom fixtures, kitchen appliances, utility equipment, tables and storage. Furniture footprints and door gaps match the 3D model. Separate exits connect the kitchen east to the courtyard and the utility north to the backyard; the former west utility opening is closed. The family-room opening remains a large window. Backyard is up and front porch down. Exact fixture choices and finishes are provisional.</desc><metadata>${esc(JSON.stringify({source:'IMG_9940.jpeg',year,floorPlanVersion:floorPlan.version,rearExteriorDoors:rearDoorDiagrams,scalePixelsPerMeter:scale,assemblies:activeItems.length,activeItemIds:activeItems.map(item=>item.id),sourceHashes}))}</metadata><g font-family="DejaVu Sans,Arial,Helvetica,sans-serif">${out.join('\n')}</g></svg>`;
 await fs.mkdir(path.join(root,'dist/previews'),{recursive:true});
@@ -427,7 +456,7 @@ The default 1987 view contains **${activeItems.length} active furnishing assembl
 
 ## What the drawing establishes
 
-The drawing establishes the broad arrangements: the west kitchen work area, the refrigerator/oven/pantry bank on the kitchen’s east side, the kitchen buffet and two small tables, utility equipment and sewing area, west-side oval mahogany dining table, front-wall buffet and living table, the child’s table/drawers/shelf, and the office desk and shelving. These relationships guide the furnishing placement within the already approved room shapes.
+The drawing establishes the broad arrangements: the west kitchen work area, the refrigerator/oven/pantry bank on the kitchen’s east side, the kitchen buffet and two small tables, utility equipment and sewing area, west-side oval mahogany dining table, living room dresser and coffee table, the child’s table/drawers/shelf, and the office desk and shelving. These relationships guide the furnishing placement within the already approved room shapes.
 
 The drawing does not provide furniture measurements, reliable cabinet dimensions, bathroom fixture positions, detailed appliance models, or exact materials. Those details remain interpretations. The photographs establish more specific shapes, colors and arrangements in the child’s room, television room, white tiled bathtub surround and navy kitchen counters. Furniture and fixtures use authored meshes. The airplane needlepoint, childhood drawings and fish-pillow fabric use isolated crops of the actual photographed artwork, with no family members included.
 
@@ -454,6 +483,12 @@ In 1981, a dark wooden changing dresser faces east from the bedroom’s west wal
 The bedroom walls are white in both years. Home video tends to exaggerate red, orange and dark shadows. Use neutral whites and normal daylight for future additions. The side window center is estimated 42 cm farther north to leave space for the board between the window and headboard. The room dimensions are unchanged.
 
 In 1987 the north desk replaces the earlier drawer chest. The bird rests on a box to the left of two shell groups, Pinocchio, a Kachina and the blue soldier lamp. The framed painting and airplane needlepoint hang above and to the right. The east bulletin board and north painting use their photographed surfaces. The closet holds three game boxes, painted soldiers and a traced standee using the visible SMU photograph from IMG_0164. The west shelves hold the family portraits, wood dinosaur, handmade barn, beaded moccasins, two purple birds, Alphie, the rabbit and an airplane. The three printed surfaces on Alphie come from IMG_0256. Two stuffed animals sit on the carpet against the desk by the closet opening, following IMG_0170. Dimensions and obscured details are estimates.
+
+## Front living room
+
+The first left from the entrance hall leads into the living room. Jared confirmed the order visible in IMG_0177 through IMG_0181. The three-foot chest stands against the short hall wall, with a wooden man in a hat holding a cane, two upright books and a shaded lamp. The green chair turns out of the corner. Two open tiers support the silver serving tray at the window. The mirrored dresser stands farther west. The dining table and its six chairs remain at the western end. The partial dividing wall awaits more detail.
+
+IMG_0183 supplies the dresser silhouette, drawer and door profiles, burl and stone. Only small material samples from the furniture are used. The original mirror reflects the walkthrough. The horse, carriage, couple and son from IMG_0184 stand on the marble beside a decanter, goblet and bowl. Jared confirmed that the bird in IMG_0185 sits on its own round cabinet from IMG_0186. Its position just west of the dresser is an estimate. Both years use the same arrangement. The surfaces use daylight colors, with white walls, to compensate for the red cast of the tape.
 
 ## Entrance hall
 
@@ -511,7 +546,7 @@ The washer and dryer face north from the south partition at X = −7.34 and −6
 
 ## Tables and storage interpretation
 
-The oval polished-mahogany dining table has six matching carved splat-back chairs with dark upholstered seats, based on the supplied IMG_0050.jpeg dining-room photograph and the approved furniture visualization. Original table/chair centers and access routes are retained. The kitchen breakfast table has two chairs, and the smaller kids table has a stool. The living room has a low coffee table and front-wall buffet. The child’s room has the photographed low wooden table and rocking chair, drawer chest and shelf. The office has an L-shaped desk, wooden fan-back chair and two north-wall bookcases. The family room has the photographed oak book cabinet along its east side. The large front living/dining room has the patterned curtains, cream sheers and dark poles from \`IMG_0026.jpeg\`, around its existing street-facing windows.
+The oval polished-mahogany dining table has six matching carved splat-back chairs with dark upholstered seats, based on the supplied IMG_0050.jpeg dining-room photograph and the approved furniture visualization. Original table/chair centers and access routes are retained. The kitchen breakfast table has two chairs, and the smaller kids table has a stool. The living room retains its low coffee table opposite the green chair. The child’s room has the photographed low wooden table and rocking chair, drawer chest and shelf. The office has an L-shaped desk, wooden fan-back chair and two north-wall bookcases. The family room has the photographed oak book cabinet along its east side. The two front rooms have the patterned curtains, cream sheers and dark poles from \`IMG_0026.jpeg\`, around its existing street-facing windows.
 
 The dining style and color are photo-guided; its exact furniture dimensions and any hidden construction remain estimated. Cabinet fronts and other furniture details not established by photographs remain assumptions. Office book spines use decorative markings because titles are unclear. The office desk is built from two touching rectangular segments so the empty working space inside the L remains open for walking.
 

@@ -2,11 +2,11 @@
 
 This pass fills the approved room layout using Jared’s drawing, `IMG_9940.jpeg`, and refines the child’s bedroom, closet clothes, hall bath, television room and kitchen counters using the supplied family photographs. The exterior footprint, room partitions and large family-room window are retained. IMG_0032 and Jared’s clarification establish separate kitchen and utility rear exits: the kitchen opens east into the courtyard and the utility opens north from the projecting west wing. The former inferred utility opening on the driveway side is closed; exact door coordinates and widths remain reconstruction estimates. Family vehicles retain their approved starting locations and driving controls.
 
-The default 1987 view contains **209 active furnishing assemblies**, including **72 solid furniture or fixture obstacles** and 137 nonblocking floor finishes and tabletop details. Each major assembly can contain many small parts: for example, a vanity includes its basin, faucet and mirror, and the preparation counter includes a toaster and blender. The separate 1981 view substitutes an inferred crib and hides later bed-supported keepsakes, child-sized outfits and comics; see `docs/ERAS.md`.
+The default 1987 view contains **222 active furnishing assemblies**, including **75 solid furniture or fixture obstacles** and 147 nonblocking floor finishes and tabletop details. Each major assembly can contain many small parts: for example, a vanity includes its basin, faucet and mirror, and the preparation counter includes a toaster and blender. The separate 1981 view substitutes an inferred crib and hides later bed-supported keepsakes, child-sized outfits and comics; see `docs/ERAS.md`.
 
 ## What the drawing establishes
 
-The drawing establishes the broad arrangements: the west kitchen work area, the refrigerator/oven/pantry bank on the kitchen’s east side, the kitchen buffet and two small tables, utility equipment and sewing area, west-side oval mahogany dining table, front-wall buffet and living table, the child’s table/drawers/shelf, and the office desk and shelving. These relationships guide the furnishing placement within the already approved room shapes.
+The drawing establishes the broad arrangements: the west kitchen work area, the refrigerator/oven/pantry bank on the kitchen’s east side, the kitchen buffet and two small tables, utility equipment and sewing area, west-side oval mahogany dining table, living room dresser and coffee table, the child’s table/drawers/shelf, and the office desk and shelving. These relationships guide the furnishing placement within the already approved room shapes.
 
 The drawing does not provide furniture measurements, reliable cabinet dimensions, bathroom fixture positions, detailed appliance models, or exact materials. Those details remain interpretations. The photographs establish more specific shapes, colors and arrangements in the child’s room, television room, white tiled bathtub surround and navy kitchen counters. Furniture and fixtures use authored meshes. The airplane needlepoint, childhood drawings and fish-pillow fabric use isolated crops of the actual photographed artwork, with no family members included.
 
@@ -14,8 +14,8 @@ The drawing does not provide furniture measurements, reliable cabinet dimensions
 
 | Room | Included in this pass | Assemblies |
 |---|---|---:|
-| Dining | Oval polished mahogany dining table and six carved splat-back chairs with dark upholstered seats, with the photographed taupe patterned curtains and cream sheers at the street-facing window. | 9 |
-| Living | Coffee table, front-wall buffet, corner armchair, and the photographed taupe patterned curtains and cream sheers at the street-facing window. | 4 |
+| Dining | Oval polished mahogany dining table and six carved splat-back chairs with dark upholstered seats, with the photographed taupe patterned curtains and cream sheers at the street-facing window. | 11 |
+| Living | A carving, two books and a lamp stand on the chest just inside the hall. Follow the green chair and silver service to the mirrored dresser. The hatching bird sits on its own round cabinet toward the dining room. | 15 |
 | Kitchen | Navy tile with cream joints, honey oak cabinets, a Quasar microwave, glass pasta jars and a double sink. Blue placemats and flowers dress the breakfast table by the shutters. | 34 |
 | Utility | Washer and dryer beneath the Big City Four poster, water heater, and sewing table. | 5 |
 | Family room | Light blue sofa with pink pillows, remotes and magazine rack. By the window are the McIntosh speaker, apricot chair and TV with a five-second slideshow. A Yamaha record player sits by the oak cupboard, books, LPs and striped chair. The green chair and telephone are by the kitchen. | 39 |
@@ -44,6 +44,12 @@ In 1981, a dark wooden changing dresser faces east from the bedroom’s west wal
 The bedroom walls are white in both years. Home video tends to exaggerate red, orange and dark shadows. Use neutral whites and normal daylight for future additions. The side window center is estimated 42 cm farther north to leave space for the board between the window and headboard. The room dimensions are unchanged.
 
 In 1987 the north desk replaces the earlier drawer chest. The bird rests on a box to the left of two shell groups, Pinocchio, a Kachina and the blue soldier lamp. The framed painting and airplane needlepoint hang above and to the right. The east bulletin board and north painting use their photographed surfaces. The closet holds three game boxes, painted soldiers and a traced standee using the visible SMU photograph from IMG_0164. The west shelves hold the family portraits, wood dinosaur, handmade barn, beaded moccasins, two purple birds, Alphie, the rabbit and an airplane. The three printed surfaces on Alphie come from IMG_0256. Two stuffed animals sit on the carpet against the desk by the closet opening, following IMG_0170. Dimensions and obscured details are estimates.
+
+## Front living room
+
+The first left from the entrance hall leads into the living room. Jared confirmed the order visible in IMG_0177 through IMG_0181. The three-foot chest stands against the short hall wall, with a wooden man in a hat holding a cane, two upright books and a shaded lamp. The green chair turns out of the corner. Two open tiers support the silver serving tray at the window. The mirrored dresser stands farther west. The dining table and its six chairs remain at the western end. The partial dividing wall awaits more detail.
+
+IMG_0183 supplies the dresser silhouette, drawer and door profiles, burl and stone. Only small material samples from the furniture are used. The original mirror reflects the walkthrough. The horse, carriage, couple and son from IMG_0184 stand on the marble beside a decanter, goblet and bowl. Jared confirmed that the bird in IMG_0185 sits on its own round cabinet from IMG_0186. Its position just west of the dresser is an estimate. Both years use the same arrangement. The surfaces use daylight colors, with white walls, to compensate for the red cast of the tape.
 
 ## Entrance hall
 
@@ -101,7 +107,7 @@ The washer and dryer face north from the south partition at X = −7.34 and −6
 
 ## Tables and storage interpretation
 
-The oval polished-mahogany dining table has six matching carved splat-back chairs with dark upholstered seats, based on the supplied IMG_0050.jpeg dining-room photograph and the approved furniture visualization. Original table/chair centers and access routes are retained. The kitchen breakfast table has two chairs, and the smaller kids table has a stool. The living room has a low coffee table and front-wall buffet. The child’s room has the photographed low wooden table and rocking chair, drawer chest and shelf. The office has an L-shaped desk, wooden fan-back chair and two north-wall bookcases. The family room has the photographed oak book cabinet along its east side. The large front living/dining room has the patterned curtains, cream sheers and dark poles from `IMG_0026.jpeg`, around its existing street-facing windows.
+The oval polished-mahogany dining table has six matching carved splat-back chairs with dark upholstered seats, based on the supplied IMG_0050.jpeg dining-room photograph and the approved furniture visualization. Original table/chair centers and access routes are retained. The kitchen breakfast table has two chairs, and the smaller kids table has a stool. The living room retains its low coffee table opposite the green chair. The child’s room has the photographed low wooden table and rocking chair, drawer chest and shelf. The office has an L-shaped desk, wooden fan-back chair and two north-wall bookcases. The family room has the photographed oak book cabinet along its east side. The two front rooms have the patterned curtains, cream sheers and dark poles from `IMG_0026.jpeg`, around its existing street-facing windows.
 
 The dining style and color are photo-guided; its exact furniture dimensions and any hidden construction remain estimated. Cabinet fronts and other furniture details not established by photographs remain assumptions. Office book spines use decorative markings because titles are unclear. The office desk is built from two touching rectangular segments so the empty working space inside the L remains open for walking.
 
@@ -122,10 +128,23 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 | Dining | Oval carved mahogany dining table | 1.08 × 2.08 × 0.78 | -6.25, -4.25 | 0° | Floor |
 | Dining | Front dining window patterned curtains and cream sheers | 2.02 × 0.12 × 2.27 | -5.77, -1.86 | 0° | Floor |
 | Dining | Front living window patterned curtains and cream sheers | 0.14 × 0.12 × 2.27 | -3.47, -1.86 | 0° | Floor |
+| Dining | Painted bird emerging from an egg | 0.21 × 0.15 × 0.19 | -3.80, -2.31 | 180° | 0.77 m |
+| Dining | Round walnut cabinet | 0.61 × 0.61 × 0.77 | -3.80, -2.29 | 0° | Floor |
 | Living | Front living window patterned curtains and cream sheers | 2.38 × 0.12 × 2.27 | -2.21, -1.86 | 0° | Floor |
-| Living | Living-room corner chair | 0.66 × 0.71 × 0.86 | -0.15, -2.46 | -135° | Floor |
-| Living | Front-wall buffet | 1.85 × 0.44 × 0.76 | -1.80, -2.14 | 180° | Floor |
+| Living | Olive green club chair | 0.88 × 0.92 × 1.02 | -0.63, -2.54 | -166° | Floor |
+| Living | Two upright volumes | 0.17 × 0.23 × 0.29 | 0.19, -2.71 | -90° | 0.91 m |
+| Living | Marble-top dresser | 1.28 × 0.54 × 0.90 | -2.68, -2.22 | 180° | Floor |
+| Living | Family with horse and carriage | 0.46 × 0.22 × 0.27 | -2.68, -2.32 | 180° | 0.90 m |
+| Living | Short-legged chest | 0.98 × 0.42 × 0.91 | 0.18, -2.65 | -90° | Floor |
 | Living | Living-room coffee table | 1.30 × 0.72 × 0.44 | -1.50, -4.30 | 0° | Floor |
+| Living | Crystal bowl | 0.15 × 0.15 × 0.08 | -3.15, -2.33 | 180° | 0.90 m |
+| Living | Crystal decanter | 0.13 × 0.12 × 0.29 | -2.20, -2.20 | 180° | 0.90 m |
+| Living | Crystal goblet | 0.13 × 0.12 × 0.15 | -2.33, -2.30 | 180° | 0.90 m |
+| Living | Carved overmantel and mirror | 1.17 × 0.20 × 1.06 | -2.68, -2.05 | 180° | 0.90 m |
+| Living | Small urn lamp | 0.34 × 0.34 × 0.52 | 0.20, -2.40 | -90° | 0.91 m |
+| Living | Two-tier oval serving table | 0.72 × 0.49 × 0.74 | -1.58, -2.28 | 180° | Floor |
+| Living | Handled silver tray and pouring service | 0.76 × 0.41 × 0.30 | -1.58, -2.28 | 180° | 0.74 m |
+| Living | Old man with hat and walking stick | 0.18 × 0.17 × 0.39 | 0.15, -2.95 | -90° | 0.91 m |
 | Kitchen | Kitchen chair | 0.48 × 0.50 × 0.92 | -5.85, -11.32 | 0° | Floor |
 | Kitchen | Kitchen chair | 0.48 × 0.50 × 0.92 | -5.85, -9.88 | 180° | Floor |
 | Kitchen | Red and yellow Barnums Animals wagon carton | 0.17 × 0.07 × 0.15 | -6.57, -12.25 | -2° | 0.90 m |
@@ -398,9 +417,12 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - **Oval carved mahogany dining table:** Jared remembers an oval top. The polished mahogany, carved apron and turned legs follow the dining suite photograph. Both axes are estimated from the original seating layout.
 - **Front dining window patterned curtains and cream sheers:** The photo belongs to the large front living/dining room. Taupe looping drapes, pleated cream sheers, rings and a dark finial-ended pole fit the unchanged street-facing window. Hidden hems, scale and use on both front-room windows are inferred. This thin furnishing has no walking collider.
 - **Front living window patterned curtains and cream sheers:** The photo belongs to the large front living/dining room. Taupe looping drapes, pleated cream sheers, rings and a dark finial-ended pole fit the unchanged street-facing window. Hidden hems, scale and use on both front-room windows are inferred. This thin furnishing has no walking collider.
+- **Round walnut cabinet:** The bird belongs here. Diameter, height and location just beyond the mirrored dresser are estimates.
 - **Front living window patterned curtains and cream sheers:** The photo belongs to the large front living/dining room. Taupe looping drapes, pleated cream sheers, rings and a dark finial-ended pole fit the unchanged street-facing window. Hidden hems, scale and use on both front-room windows are inferred. This thin furnishing has no walking collider.
-- **Living-room corner chair:** Angled chair in the front-right corner follows the sketch and leaves the living-room entrance open.
-- **Front-wall buffet:** Buffet follows the front-wall position in the drawing.
+- **Olive green club chair:** A high olive back, rolled arms and broad fitted seat. The sheen and exact green are inferred.
+- **Marble-top dresser:** The contemporary photograph supplies the dresser details alone. The room, placement and objects follow the family video.
+- **Short-legged chest:** About three feet tall. The drawer layout below the lamp is inferred from the visible side and top.
+- **Two-tier oval serving table:** A shallow drawer over two open compartments. The curved ends and shelves follow the home video.
 - **Red and yellow Barnums Animals wagon carton:** Barnum’s Animals is an inferred household brand. Red/yellow cage wagon, arched white title, small oval Nabisco mark, animals and spoked wheels follow a surviving 1970s carton scan. Exact 1981/1987 editions are unverified; the existing carry cord, size and placement are retained.
 - **Orange-red childhood food cup with pale base:** Rounded red-orange feeding dish and pale pedestal/base visible in IMG_0024. The low domed top is interpreted as a lid, with a small spoon beside it. The 172 mm dish diameter and exact base profile are estimates; the asymmetrical spoon is contained on the existing kids table. No product identity or contents are inferred.
 - **Silver handled childhood water cup:** The loop-handled cup in IMG_0024, with silver finish confirmed by Jared, placed on the existing kitchen kids table as requested. Hollow 86 mm body, rolled lip and small loop handle are modeled; dimensions, water level and indoor placement are estimates. No brand or metal alloy is assumed.

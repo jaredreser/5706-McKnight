@@ -1,6 +1,7 @@
+import {livingMaterials} from './living-dresser.js';
 import {hallPrints} from './entrance-desk.js';
 import {bathPicture} from './parents-bathroom.js';
-import {createBedroomMirror,createBathroomMirror,createHallMirror} from './bedroom-mirror.js';
+import {createBedroomMirror,createBathroomMirror,createHallMirror,createDresserMirror} from './bedroom-mirror.js';
 import * as THREE from '../vendor/three.module.min.js';
 import {site, calibration, surfaceHeight} from './site.js';
 import {makeMaterials} from './materials.js';
@@ -79,7 +80,7 @@ const grounds=buildGrounds(THREE,site,mats);
 const neighborhood=buildNeighborhood(THREE,site,mats);
 const interior=buildInterior(THREE,site,floorPlan);
 const vehicles=buildVehicles(THREE,site);
-const bedroomPhotoAssets=createBedroomPhotoAssets(THREE, [utilityPosterArtwork,bathPicture,...bedroomVideoArt,...hallPrints]);
+const bedroomPhotoAssets=createBedroomPhotoAssets(THREE, [utilityPosterArtwork,bathPicture,...bedroomVideoArt,...hallPrints,...livingMaterials]);
 const tvRoomPhotoAssets=createTVRoomPhotoAssets(THREE);
 const closetToyAssets=createClosetToyAssets(THREE);
 const tvSlideshow=createTVPhotoSlideshow(THREE,{slides:tvPhotoSlides});
@@ -94,6 +95,7 @@ scene.add(grounds.group,neighborhood.group,house.group,interior.group,vehicles.g
 // keepColor tags. The surrounding neighborhood still uses grayscale treatment.
 const propertyColor=applyPropertyColor(THREE,scene,site.lot,{keepColorObjects:[house.group,interior.group,furnishings.group]});
 const bathroomMirror=createBathroomMirror(THREE,renderer,scene,furnishings,floorPlan);
+const dresserMirror=createDresserMirror(THREE,renderer,scene,furnishings,floorPlan);
 const hallMirror=createHallMirror(THREE,renderer,scene,furnishings,floorPlan);
 const bedroomMirror=createBedroomMirror(THREE,renderer,scene,furnishings,floorPlan);
 const colliders=[...house.colliders,...grounds.colliders,...neighborhood.colliders,...interior.colliders,...vehicles.colliders,...furnishings.colliders,...backyard.colliders,...photoProps.colliders];
@@ -185,6 +187,7 @@ function chooseView(next,spawn=null){
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>chooseView(b.dataset.view)));
 function selectRoom(room){
   selectedRoom=room;
+  $('#living-details').hidden=room?.id!=='living'||!furnishings.group.visible;
   $('#hall-details').hidden=room?.id!=='entry'||!furnishings.group.visible;
   $('#child-details').hidden=!['child','child-closet'].includes(room?.id)||furnishings.getEra()!==1987||!furnishings.group.visible;
   $('#office-details').hidden=room?.id!=='office'||!furnishings.group.visible;
@@ -205,7 +208,7 @@ $('#enter-room').onclick=()=>{
   house.setDoorsOpen(true);
   if(selectedRoom?.id==='master-closet')interior.bedroomCloset.setOpen(true);
   if(selectedRoom?.id==='linen')interior.closet.setOpen(true);
-  const viewId={...(furnishings.getEra()===1987?{child:'child-room','child-closet':'closet-games'}:{}),master:'parents',ensuite:'parents-bath',office:'office'}[selectedRoom?.id];
+  const viewId={...(furnishings.getEra()===1987?{child:'child-room','child-closet':'closet-games'}:{}),living:'living',master:'parents',ensuite:'parents-bath',office:'office'}[selectedRoom?.id];
   if(viewId&&openInteriorView(viewId))return;
   const p=findRoomWalkPoint(selectedRoom,colliders,floorPlan.floorY)||[1.35,-2.5];
   if(!blocked(p[0],p[1]))chooseView('walk',p);
@@ -385,6 +388,7 @@ function animate(now){
   const reflectionState=furnishings.getEra()+interior.bedroomCloset.door.rotation.y+(frames===0?10:0);
   bedroomMirror.update(camera,reflecting,lowQuality,reflectionState);
   bathroomMirror.update(camera,reflecting,lowQuality,reflectionState);
+  dresserMirror.update(camera,reflecting,lowQuality,reflectionState);
   hallMirror.update(camera,reflecting,lowQuality,reflectionState);
   renderer.render(scene,camera);frames++;
   if(frames===3){$('#loading').classList.add('done');setTimeout(()=>$('#loading').remove(),800);}
@@ -425,6 +429,14 @@ const eraControls=createEraControls({document,initialYear,onChange:year=>applyYe
 applyYear(eraControls.getYear(),{announce:false});
 const initialView=new URL(location.href).searchParams.get('view');
 const interiorViews={
+  'living':[-1.65,-6.283,-1.67,-2.42,-0.147,{height:1.45,fov:53,frameAspect:1.43}],
+  'carving':[-0.757,-3.477,0.15,-2.702,-0.217,{height:1.409,fov:39,frameAspect:1.44}],
+  'green-chair':[-0.393,-4.15,-0.607,-2.57,-0.379,{height:1.055,fov:50,frameAspect:1.15}],
+  'silver':[-1.501,-3.23,-1.577,-2.252,-0.343,{height:1.229,fov:36,frameAspect:1.45}],
+  'dresser':[-2.757,-4.535,-2.679,-2.215,-0.109,{height:1.193,fov:53,frameAspect:1.1}],
+  'carriage':[-2.637,-2.89,-2.679,-2.319,-0.246,{height:1.157,fov:35,frameAspect:1.47}],
+  'hatchling':[-3.846,-2.87,-3.785,-2.305,-0.207,{height:0.977,fov:23,frameAspect:1.34}],
+  'round-cabinet':[-4.086,-3.56,-3.8,-2.28,-0.342,{height:0.957,fov:47,frameAspect:1.12}],
   'hall-desk':[0.125,-4.17,2.1,-4.17,-0.143,{height:1.179,fov:61}],
   'hall-keepsakes':[1.326,-4.114,2.025,-4.176,-0.295,{height:1.112,fov:36,frameAspect:1.49}],
   'centaur':[1.512,-4.16,2.047,-4.329,-0.078,{height:0.965,fov:42}],
@@ -470,7 +482,7 @@ function openInteriorView(id){
   if(detail){detailView=detail;walkPos.y=surfaceHeight(x,z)+detail.height;updatePerspectiveLens();}
   return true;
 }
-for(const id of ["hall-desk","hall-keepsakes","centaur","crystal-bowl","birds-left","birds-right","child-room","bulletin","child-desk","dolls","red-shelves","barn","alphie","closet-games","smu","dinosaur","desk-toys","toy-plane"])$('#see-'+id).onclick=()=>openInteriorView(id);
+for(const id of ["living","carving","green-chair","silver","dresser","carriage","hatchling","round-cabinet","hall-desk","hall-keepsakes","centaur","crystal-bowl","birds-left","birds-right","child-room","bulletin","child-desk","dolls","red-shelves","barn","alphie","closet-games","smu","dinosaur","desk-toys","toy-plane"])$('#see-'+id).onclick=()=>openInteriorView(id);
 for(const name of ['bowl','incense','desk','computer','printer','phone','hutch'])$('#see-'+name).onclick=()=>openInteriorView('office-'+name);
 if(Object.hasOwn(interiorViews,initialView)){
   if(!openInteriorView(initialView))chooseView('walk');

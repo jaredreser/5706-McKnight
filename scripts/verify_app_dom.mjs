@@ -110,6 +110,14 @@ globalThis.innerWidth=1280;globalThis.innerHeight=800;globalThis.devicePixelRati
 const explicitAerial=process.argv.includes('--aerial');
 const entryLink=process.argv.includes('--entry');
 const photoTargets={
+  'living':[-1.67,-2.42],
+  'carving':[0.15,-2.702],
+  'green-chair':[-0.607,-2.57],
+  'silver':[-1.577,-2.252],
+  'dresser':[-2.679,-2.215],
+  'carriage':[-2.679,-2.319],
+  'hatchling':[-3.785,-2.305],
+  'round-cabinet':[-3.8,-2.28],
   'hall-desk':[2.1,-4.17],
   'hall-keepsakes':[2.025,-4.176],
   'centaur':[2.047,-4.329],
@@ -252,7 +260,7 @@ try{
       if(photoView==='front-brass')near(model.house.group.getObjectByName('frontLeft').rotation.y,0);
       if(photoView==='hammock')near(model.house.group.getObjectByName('house-garageSideDoor').rotation.y,0);
     }
-    if(photoView==='hall-desk'||photoView==='vanity'||photoView==='parents-bath'){
+    if(photoView==='dresser'||photoView==='hall-desk'||photoView==='vanity'||photoView==='parents-bath'){
       const count=model.renderer.mirrorPasses;
       assert(count>=2,'The real app invokes the reflection camera in both years.');
       tick(5);assert.equal(model.renderer.mirrorPasses,count,'Idle reflection is cached.');
@@ -309,6 +317,43 @@ try{
         }
       }
     }
+    if(photoView==='living'){
+      const surface=model.renderer.domElement;
+      model.chooseView('rooms');tick(2);model.camera.updateMatrixWorld(true);
+      const point=model.camera.position.clone().set(-1.48,.465,-4.05).project(model.camera);
+      const event={clientX:(1+point.x)*innerWidth/2,clientY:(1-point.y)*innerHeight/2,pointerId:2};
+      surface.fire('pointerdown',event);surface.fire('pointerup',event);
+      const buttons=document.querySelector('#living-details');
+      assert.equal(buttons.hidden,false);
+      model.setYear(1981);tick(1);assert.equal(buttons.hidden,false);
+      model.setYear(1987);tick(1);assert.equal(buttons.hidden,false);
+      for(const [id,lens,height] of [["living",53,1.45],["carving",39,1.409],["green-chair",50,1.055],["silver",36,1.229],["dresser",53,1.193],["carriage",35,1.157],["hatchling",23,0.977],["round-cabinet",47,0.957]]){
+        model.chooseView('rooms');document.querySelector('#see-'+id).fire('click');tick(2);
+        assert.equal(model.view,'walk',id+' enters walk mode');
+        near(model.camera.fov,lens);
+        near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),height);
+        const subjects={"living":["woodcarving","lamp","accent-chair","buffet","dresser-mirror","serving-table","round-cabinet","chest"],"carving":["woodcarving","books","lamp"],"green-chair":["accent-chair"],"silver":["silver"],"dresser":["buffet","dresser-mirror"],"carriage":["carriage"],"hatchling":["hatchling"],"round-cabinet":["round-cabinet","hatchling"]}[id];
+        for(const [w,h] of [[390,844],[768,768],[1280,800]]){
+          resize(w,h);tick(2);model.camera.updateMatrixWorld(true);
+          for(const key of subjects){
+            const target='living-'+key,b=model.furnishings.items.find(item=>item.id===target).geometryBounds;
+            const v=model.camera.position.clone();
+            let max=0;
+            // A rotated chair and the round cabinet have empty bounding-box corners.
+            model.furnishings.group.traverse(o=>{
+              if(!o.isMesh||!o.userData.furnishingIds?.includes(target))return;
+              const pos=o.geometry.attributes.position;
+              for(let i=0;i<pos.count;i++){
+                v.fromBufferAttribute(pos,i);
+                if([0,1,2].some(j=>v.getComponent(j)<b.min[j]-.0001||v.getComponent(j)>b.max[j]+.0001))continue;
+                v.project(model.camera);max=Math.max(max,Math.abs(v.x),Math.abs(v.y));
+              }
+            });
+            assert(max>0&&max<1,key+' projection '+max+' at '+w+'x'+h);
+          }
+        }
+      }
+    }
     if(photoView==='hall-desk'){
       const surface=model.renderer.domElement;
       model.chooseView('rooms');tick(2);model.camera.updateMatrixWorld(true);
@@ -325,7 +370,15 @@ try{
         near(model.camera.fov,lens);
         near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),height);
         const subjects={
-          'hall-desk':['desk','stool','mirror','birds-left','birds-right'],
+          'living':[-1.67,-2.42],
+  'carving':[0.15,-2.702],
+  'green-chair':[-0.607,-2.57],
+  'silver':[-1.577,-2.252],
+  'dresser':[-2.679,-2.215],
+  'carriage':[-2.679,-2.319],
+  'hatchling':[-3.785,-2.305],
+  'round-cabinet':[-3.8,-2.28],
+  'hall-desk':['desk','stool','mirror','birds-left','birds-right'],
           'hall-keepsakes':['centaur','incense'],'centaur':['centaur'],'crystal-bowl':['incense'],
           'birds-left':['birds-left'],'birds-right':['birds-right']
         }[id];

@@ -133,7 +133,7 @@ for data in source['meshes']:
     faces=[indices[i:i+3] for i in range(0,len(indices),3)]
     mesh=bpy.data.meshes.new(data['name']); mesh.from_pydata(vertices,[],faces);mesh.update()
     obj=bpy.data.objects.new(data['name'],mesh);bpy.context.collection.objects.link(obj)
-    if source.get('sceneMode')in ('parents-bath-review','desk-review') and data['name'].endswith(' ceiling'):
+    if source.get('sceneMode')in ('parents-bath-review','desk-review','living-review') and data['name'].endswith(' ceiling'):
         # Admit the same overhead daylight as in the other interior previews,
         # while allowing the ceiling to appear in the mirror.
         obj.visible_shadow=False
@@ -214,11 +214,20 @@ fill=bpy.data.objects.new('Soft sky fill',fill_data);bpy.context.collection.obje
 camera_data=bpy.data.cameras.new('Preview camera');camera=bpy.data.objects.new('Preview camera',camera_data);bpy.context.collection.objects.link(camera);scene.camera=camera
 camera_data.clip_start=0.05;camera_data.clip_end=500;camera_data.lens=40;camera_data.sensor_width=36
 detail_fill=None
-if source.get('sceneMode') in ('room-photo-review','wardrobe-details','closet-toy-display-details','tv-room-photo-review','parents-bath-review','office-review','desk-review','child-review','property-details','front-entry-details','rear-window-review'):
+if source.get('sceneMode') in ('room-photo-review','wardrobe-details','closet-toy-display-details','tv-room-photo-review','parents-bath-review','office-review','desk-review','living-review','child-review','property-details','front-entry-details','rear-window-review'):
     # Soft photographic fill exposes the small interior details. This belongs
     # only to the offline review setup, not to the interactive scene geometry.
     detail_data=bpy.data.lights.new('Interior review soft fill','AREA');detail_data.energy=125;detail_data.shape='DISK';detail_data.size=2.4;detail_data.color=(1.0,.97,.91)
     detail_fill=bpy.data.objects.new('Interior review soft fill',detail_data);bpy.context.collection.objects.link(detail_fill)
+if source.get('sceneMode')=='living-review':
+    sun_data.energy=.48
+    scene.cycles.use_light_tree=True
+    for pos,target,power in [((-.42,2.6,-3.7),(-1.25,1.3,-2.2),52),((-3.68,2.48,-3.37),(-2.52,1.23,-2.16),68),((-2.54,2.48,-5.16),(-2,1,-6.5),77)]:
+        lamp=bpy.data.lights.new('Front room daylight','AREA');lamp.energy=power;lamp.shape='DISK';lamp.size=1.58
+        fixture=bpy.data.objects.new('Front room daylight',lamp);bpy.context.collection.objects.link(fixture)
+        fixture.location=xyz(pos);aim(fixture,xyz(target));fixture.visible_glossy=False
+    scene.cycles.diffuse_bounces=2
+    scene.cycles.sample_clamp_indirect=.55
 if source.get('sceneMode')=='desk-review':
     sun_data.energy=.38
     scene.cycles.use_light_tree=True
@@ -272,6 +281,14 @@ views={
     'brass-pulls':{'position':(1.49,1.49,-1.13),'target':(1.20,1.385,-2.22),'lens':38},
     'garage-hammock':{'position':(-.56,1.47,-17.76),'target':(-2.20,1.37,-22.55),'lens':29},
     'woven-cedar':{'position':(-.15,1.24,-26.32),'target':(1.45,1.0,-29.78),'lens':35},
+    'living':{'position':(-1.65,1.915,-6.283),'target':(-1.67,1.343,-2.42),'vfov':53},
+    'carving':{'position':(-0.757,1.874,-3.477),'target':(0.15,1.611,-2.702),'vfov':39},
+    'green-chair':{'position':(-0.393,1.52,-4.15),'target':(-0.607,0.885,-2.57),'vfov':50},
+    'silver':{'position':(-1.501,1.694,-3.23),'target':(-1.577,1.3437,-2.252),'vfov':36},
+    'dresser':{'position':(-2.757,1.658,-4.535),'target':(-2.679,1.404,-2.215),'vfov':53},
+    'carriage':{'position':(-2.637,1.622,-2.89),'target':(-2.679,1.4782,-2.319),'vfov':35},
+    'hatchling':{'position':(-3.846,1.442,-2.87),'target':(-3.785,1.3227,-2.305),'vfov':23},
+    'round-cabinet':{'position':(-4.086,1.422,-3.56),'target':(-3.8,0.9551,-2.28),'vfov':47},
     'hall-desk':{'position':(0.125,1.644,-4.17),'target':(2.1,1.3596,-4.17),'vfov':61},
     'hall-keepsakes':{'position':(1.326,1.577,-4.114),'target':(2.025,1.3638,-4.176),'vfov':36},
     'centaur':{'position':(1.512,1.43,-4.16),'target':(2.047,1.3861,-4.329),'vfov':42},
@@ -495,10 +512,10 @@ for name in args.views.split(','):
     camera.location=xyz(v['position'])
     if detail_fill is not None:
         # Avoid reflecting the preview light disk over the courtyard glazing.
-        detail_fill.visible_glossy=source.get('sceneMode')!='desk-review' and name not in ('office-bowl','parents-bath','bath-counter','bath-picture','bath-stool','vanity','flacons','lacquer-box','parents','tall-chest','needlepoint','yamaha','patio-shelf','tv-window','breakfast-view','courtyard-glazing','backyard-north','kitchen-1981','kitchen-1987','quasar','breakfast-1981')
+        detail_fill.visible_glossy=source.get('sceneMode') not in ('desk-review','living-review') and name not in ('office-bowl','parents-bath','bath-counter','bath-picture','bath-stool','vanity','flacons','lacquer-box','parents','tall-chest','needlepoint','yamaha','patio-shelf','tv-window','breakfast-view','courtyard-glazing','backyard-north','kitchen-1981','kitchen-1987','quasar','breakfast-1981')
         light_position=list(v['position']);light_position[1]+=.45
         detail_fill.location=xyz(light_position);aim(detail_fill,xyz(v['target']))
-        detail_fill.data.energy={'hall-desk':83,'hall-keepsakes':17,'centaur':15,'crystal-bowl':13,'birds-left':8,'birds-right':8,'child-room':78,'bulletin':38,'child-desk':56,'dolls':22,'red-shelves':48,'barn':34,'alphie':23,'closet-games':26,'smu':21,'dinosaur':22,'toy-plane':26,'desk-toys':21,'office-bowl':19,'office-desk':48,'office-computer':17,'office-phone':11,'office-hutch':38,'office-printer':12,'office-incense':18,'office':69,'parents-bath':31,'bath-counter':13,'bath-picture':13,'bath-stool':21,'parents':68,'vanity':58,'needlepoint':42,'lacquer-box':9,'flacons':10,'tall-chest':80,'yamaha':12,'mcintosh':46,'remotes':42,'patio-shelf':28,
+        detail_fill.data.energy={'living':122,'carving':24,'green-chair':46,'silver':19,'dresser':64,'carriage':10,'hatchling':8,'round-cabinet':33,'hall-desk':83,'hall-keepsakes':17,'centaur':15,'crystal-bowl':13,'birds-left':8,'birds-right':8,'child-room':78,'bulletin':38,'child-desk':56,'dolls':22,'red-shelves':48,'barn':34,'alphie':23,'closet-games':26,'smu':21,'dinosaur':22,'toy-plane':26,'desk-toys':21,'office-bowl':19,'office-desk':48,'office-computer':17,'office-phone':11,'office-hutch':38,'office-printer':12,'office-incense':18,'office':69,'parents-bath':31,'bath-counter':13,'bath-picture':13,'bath-stool':21,'parents':68,'vanity':58,'needlepoint':42,'lacquer-box':9,'flacons':10,'tall-chest':80,'yamaha':12,'mcintosh':46,'remotes':42,'patio-shelf':28,
                                  'tv-window':84,'pink-pillows':95,'stereo-wall':89,
                                  'family-frames':56,'painted-shirt':56,'closet-rail':56}.get(name,125)
     if name in ('plan','rooms'):
@@ -513,7 +530,7 @@ for name in args.views.split(','):
     start=time.time();bpy.ops.render.render(write_still=True)
     webp=out/(name+'.webp')
     # Reduce Monte Carlo noise on interior close-ups when OIDN is unavailable.
-    if (source.get('sceneMode') in ('entrance-hall','tv-room-photo-review','parents-bath-review','office-review','desk-review','child-review') or name=='front-entry-open') and shutil.which('ffmpeg'):
+    if (source.get('sceneMode') in ('entrance-hall','tv-room-photo-review','parents-bath-review','office-review','desk-review','living-review','child-review') or name=='front-entry-open') and shutil.which('ffmpeg'):
         cleanup='format=gbrp,nlmeans=s=5.8:p=3:r=7,format=yuv444p,unsharp=5:5:0.36,format=rgb24'
         if source.get('sceneMode')=='tv-room-photo-review':
             # Reduce path-tracing noise in the shadowed den without blurring
@@ -522,7 +539,7 @@ for name in args.views.split(','):
         if source.get('sceneMode')=='parents-bath-review':
             # Preserve the sunburst weave, brush bristles and thin grout.
             cleanup='format=gbrp,nlmeans=s=8:p=5:r=9,format=yuv444p,unsharp=5:5:0.60,format=rgb24'
-        if source.get('sceneMode') in ('child-review','desk-review','office-review'):
+        if source.get('sceneMode') in ('child-review','desk-review','living-review','office-review'):
             cleanup='format=gbrp,nlmeans=s=14:p=5:r=9,format=yuv444p,unsharp=5:5:0.47,format=rgb24'
         subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-filter_threads','3','-i',str(png),
                         '-vf',cleanup,'-frames:v','1','-c:v','libwebp',

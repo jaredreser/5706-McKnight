@@ -93,6 +93,15 @@ export function createFurnishingKit(THREE,plan,name='Interior furnishings'){
       const key=`${motion}:${eras.join(',')}:${Number(monochrome)}:${object.material.uuid}:${Number(object.castShadow)}:${Number(object.receiveShadow)}`;
       if(!batches.has(key))batches.set(key,{material:object.material,eras,monochrome,motion,furnishingIds:new Set(),cast:object.castShadow,receive:object.receiveShadow,positions:[],normals:[],uvs:[],parts:[]});
       const b=batches.get(key),g=object.geometry.index?object.geometry.toNonIndexed():object.geometry.clone();g.applyMatrix4(object.matrixWorld);
+      // Reflected joinery loses its negative scale when batched. Preserve the
+      // front of each triangle and keep position, normals and UVs together.
+      if(object.matrixWorld.determinant()<0){
+        for(const {array,itemSize:k,count} of Object.values(g.attributes)){
+          for(let i=0;i<count;i+=3)for(let j=i*k;j<(i+1)*k;j++){
+            const tmp=array[j];array[j]=array[j+k];array[j+k]=tmp;
+          }
+        }
+      }
       if(owner)b.furnishingIds.add(owner.id);
       const p=g.attributes.position,n=g.attributes.normal,uv=g.attributes.uv;
       for(let i=0;i<p.count;i++){b.positions.push(p.getX(i),p.getY(i),p.getZ(i));b.normals.push(n?.getX(i)??0,n?.getY(i)??1,n?.getZ(i)??0);b.uvs.push(uv?.getX(i)??0,uv?.getY(i)??0);}

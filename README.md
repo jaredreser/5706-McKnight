@@ -2,6 +2,28 @@
 
 A browser walkthrough reconstructing the Reser family home at 5706 McKnight in **1981 and 1987**.
 
+## Front living room
+
+Turn left just inside the front door or choose **Rooms** and select **Living**. These eight views work in both 1981 and 1987. The dining table and six chairs are at the west end.
+
+| [Living room](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=living&year=1987) | [Carving and lamp](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=carving&year=1987) |
+| --- | --- |
+| ![Living room](dist/previews/living.webp) | ![Carving and lamp](dist/previews/carving.webp) |
+
+| [Green chair](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=green-chair&year=1987) | [Silver service](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=silver&year=1987) |
+| --- | --- |
+| ![Green chair](dist/previews/green-chair.webp) | ![Silver service](dist/previews/silver.webp) |
+
+| [Mirrored dresser](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=dresser&year=1987) | [Horse and carriage](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=carriage&year=1987) |
+| --- | --- |
+| ![Mirrored dresser](dist/previews/dresser.webp) | ![Horse and carriage](dist/previews/carriage.webp) |
+
+| [Round cabinet](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=round-cabinet&year=1987) | [Hatching bird](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=hatchling&year=1987) |
+| --- | --- |
+| ![Round cabinet](dist/previews/round-cabinet.webp) | ![Hatching bird](dist/previews/hatchling.webp) |
+
+The carved man, two books and lamp sit on the three-foot chest. The chair faces into the room beside the silver service at the window. The dresser was modeled from a present-day photograph of the original piece. Its mirror reflects the house as you move. The family and carriage sit on the marble with three pieces of crystal. The bird has a separate round cabinet, provisionally placed just west of the dresser. The partial wall between living and dining is left for a later pass.
+
 ## Entrance hall
 
 [Look across from the living room](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=hall-desk&year=1987) or select **Rooms** and choose **Entrance hall**. The six views are available in both years. Walk sideways to see the room shift in the arched mirror.
