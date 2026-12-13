@@ -3,6 +3,7 @@
 export function createOfficeGameUI({document,computer,canOpen=()=>true,onOpen=()=>{},onClose=()=>{}}){
   const find=id=>document.querySelector('#'+id),panel=find('computer-arcade'),mount=find('computer-game-mount');
   const pauseButton=find('computer-game-pause'),restartButton=find('computer-game-restart'),closeButton=find('computer-game-close');
+  const soundButton=find('computer-sound-toggle');
   const left=find('computer-game-left'),right=find('computer-game-right'),fire=find('computer-game-fire');
   const status=find('computer-game-status'),game=computer?.game;
   const keys=new Set(),pointers=new Map();
@@ -52,7 +53,7 @@ export function createOfficeGameUI({document,computer,canOpen=()=>true,onOpen=()
     const {code}=event;
     if(code==='Escape'){event.preventDefault();close();return true;}
     if(code==='Tab'){
-      const focusables=[game.canvas,left,right,fire,pauseButton,restartButton,closeButton].filter(element=>element&&!element.disabled);
+      const focusables=[game.canvas,left,right,fire,pauseButton,restartButton,soundButton,closeButton].filter(element=>element&&!element.disabled);
       const index=focusables.indexOf(document.activeElement),step=event.shiftKey?-1:1;
       const next=index<0?(event.shiftKey?focusables.length-1:0):(index+step+focusables.length)%focusables.length;
       focusables[next].focus({preventScroll:true});event.preventDefault();return true;

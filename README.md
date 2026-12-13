@@ -2,6 +2,14 @@
 
 A browser walkthrough reconstructing the Reser family home at 5706 McKnight in **1981 and 1987**, with a discoverable visit to **2026**.
 
+## Soundtrack
+
+The two supplied songs, `5707 a(2).mp3` and `5706 b(2).mp3`, play in that order and repeat as a playlist. The original recordings are included unchanged as `dist/assets/audio/5707-a.mp3` and `dist/assets/audio/5706-b.mp3`.
+
+Sound starts **on** for each fresh visit. Use the speaker button in the upper-right settings to turn it off or back on. The same setting is available inside Space Invaders. Turning sound off pauses the current song; turning it back on resumes it. Changing rooms, years or perspectives does not restart the music. Leaving the tab pauses playback until the page is visible again.
+
+If a browser blocks automatic sound, the first tap, click or keypress starts playback. No extra Start screen is required.
+
 ## Discover 2026 through the Time Machine
 
 In **1987**, choose **Child**, walk to the Time Machine on the driveway, and press **Space** or tap **Enter Time Machine**. The first-person view moves down into the photographed inner tube, then reveals the future. The **2026** year button appears after this first trip and stays unlocked in that browser. The earlier years remain available, and either perspective can use the earned future button. A fresh browser cannot bypass discovery with a `?year=2026` link.
