@@ -1,6 +1,6 @@
 # 5706 McKnight: remembered interior furnishings, 1987
 
-This pass fills the approved room layout using Jared’s drawing, `IMG_9940.jpeg`, and refines the child’s bedroom, closet clothes, hall bath, television room and kitchen counters using the supplied family photographs. The exterior footprint, room partitions and large family-room window are retained. IMG_0032 and Jared’s clarification establish separate kitchen and utility rear exits: the kitchen opens east into the courtyard and the utility opens north from the projecting west wing. The former inferred utility opening on the driveway side is closed; exact door coordinates and widths remain reconstruction estimates. Family vehicles retain their approved starting locations and driving controls.
+This pass fills the approved room layout using Jared’s drawing, `IMG_9940.jpeg`, and refines the child’s bedroom, closet clothes, hall bath, television room and kitchen counters using the supplied family photographs. The exterior footprint and large family-room window are retained. The living/dining divider now aligns with the kitchen/family divider, following Jared’s clarification. IMG_0032 and Jared’s clarification establish separate kitchen and utility rear exits: the kitchen opens east into the courtyard and the utility opens north from the projecting west wing. The former inferred utility opening on the driveway side is closed; exact door coordinates and widths remain reconstruction estimates. Family vehicles retain their approved starting locations and driving controls.
 
 The default 1987 view contains **222 active furnishing assemblies**, including **75 solid furniture or fixture obstacles** and 147 nonblocking floor finishes and tabletop details. Each major assembly can contain many small parts: for example, a vanity includes its basin, faucet and mirror, and the preparation counter includes a toaster and blender. The separate 1981 view substitutes an inferred crib and hides later bed-supported keepsakes, child-sized outfits and comics; see `docs/ERAS.md`.
 
@@ -14,8 +14,8 @@ The drawing does not provide furniture measurements, reliable cabinet dimensions
 
 | Room | Included in this pass | Assemblies |
 |---|---|---:|
-| Dining | Oval polished mahogany dining table and six carved splat-back chairs with dark upholstered seats, with the photographed taupe patterned curtains and cream sheers at the street-facing window. | 11 |
-| Living | A carving, two books and a lamp stand on the chest just inside the hall. Follow the green chair and silver service to the mirrored dresser. The hatching bird sits on its own round cabinet toward the dining room. | 15 |
+| Dining | Tan walls and a white chair rail surround the oval mahogany table and six carved chairs. The short dividing wall separates the living room; the doorway on the north wall leads into the kitchen. | 9 |
+| Living | A carving, two books and a lamp stand on the chest just inside the hall. Follow the green chair and silver service to the mirrored dresser. The hatching bird sits on its own round cabinet toward the dining room. | 17 |
 | Kitchen | Navy tile with cream joints, honey oak cabinets, a Quasar microwave, glass pasta jars and a double sink. Blue placemats and flowers dress the breakfast table by the shutters. | 34 |
 | Utility | Washer and dryer beneath the Big City Four poster, water heater, and sewing table. | 5 |
 | Family room | Light blue sofa with pink pillows, remotes and magazine rack. By the window are the McIntosh speaker, apricot chair and TV with a five-second slideshow. A Yamaha record player sits by the oak cupboard, books, LPs and striped chair. The green chair and telephone are by the kitchen. | 39 |
@@ -47,9 +47,13 @@ In 1987 the north desk replaces the earlier drawer chest. The bird rests on a bo
 
 ## Front living room
 
-The first left from the entrance hall leads into the living room. Jared confirmed the order visible in IMG_0177 through IMG_0181. The three-foot chest stands against the short hall wall, with a wooden man in a hat holding a cane, two upright books and a shaded lamp. The green chair turns out of the corner. Two open tiers support the silver serving tray at the window. The mirrored dresser stands farther west. The dining table and its six chairs remain at the western end. The partial dividing wall awaits more detail.
+The first left from the entrance hall leads into the living room. Jared confirmed the order visible in IMG_0177 through IMG_0181. The three-foot chest stands against the short hall wall, with a wooden man in a hat holding a cane, two upright books and a shaded lamp. The green chair turns out of the corner. Two open tiers support the silver serving tray at the window. The mirrored dresser stands farther west. The dining table and its six chairs remain at the western end. The partial dividing wall now continues from the kitchen/family boundary, separating a 4.54 m wide living room from a 3.66 m wide dining room. Its 1.65 m length is provisional until the new wall photograph arrives.
 
 IMG_0183 supplies the dresser silhouette, drawer and door profiles, burl and stone. Only small material samples from the furniture are used. The original mirror reflects the walkthrough. The horse, carriage, couple and son from IMG_0184 stand on the marble beside a decanter, goblet and bowl. Jared confirmed that the bird in IMG_0185 sits on its own round cabinet from IMG_0186. Its position just west of the dresser is an estimate. Both years use the same arrangement. The surfaces use daylight colors, with white walls, to compensate for the red cast of the tape.
+
+## Dining room
+
+Tan paint and a white chair rail cover the dining-facing wall surfaces, with the north doorway leading to the kitchen. The paint shade, 87 cm rail height, and short dividing-wall length are estimates from Jared’s description. The living face remains neutral. All window and doorway apertures stay clear. The newly described Lincoln desk belongs on the living face of the divider, and the separate small decanter table belongs opposite it near the dining-to-kitchen doorway. Their reference photos have not arrived, so these pieces are not yet modeled.
 
 ## Entrance hall
 
@@ -107,7 +111,7 @@ The washer and dryer face north from the south partition at X = −7.34 and −6
 
 ## Tables and storage interpretation
 
-The oval polished-mahogany dining table has six matching carved splat-back chairs with dark upholstered seats, based on the supplied IMG_0050.jpeg dining-room photograph and the approved furniture visualization. Original table/chair centers and access routes are retained. The kitchen breakfast table has two chairs, and the smaller kids table has a stool. The living room retains its low coffee table opposite the green chair. The child’s room has the photographed low wooden table and rocking chair, drawer chest and shelf. The office has an L-shaped desk, wooden fan-back chair and two north-wall bookcases. The family room has the photographed oak book cabinet along its east side. The two front rooms have the patterned curtains, cream sheers and dark poles from `IMG_0026.jpeg`, around its existing street-facing windows.
+The oval polished-mahogany dining table has six matching carved splat-back chairs with dark upholstered seats, based on the supplied IMG_0050.jpeg dining-room photograph and the approved furniture visualization. The complete dining suite moves together to center on the corrected dining-room width, preserving its furniture sizes and chair spacing. The kitchen breakfast table has two chairs, and the smaller kids table has a stool. The living room retains its low coffee table opposite the green chair. The child’s room has the photographed low wooden table and rocking chair, drawer chest and shelf. The office has an L-shaped desk, wooden fan-back chair and two north-wall bookcases. The family room has the photographed oak book cabinet along its east side. The two front rooms have the patterned curtains, cream sheers and dark poles from `IMG_0026.jpeg`, around its existing street-facing windows.
 
 The dining style and color are photo-guided; its exact furniture dimensions and any hidden construction remain estimated. Cabinet fronts and other furniture details not established by photographs remain assumptions. Office book spines use decorative markings because titles are unclear. The office desk is built from two touching rectangular segments so the empty working space inside the L remains open for walking.
 
@@ -119,18 +123,16 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 
 | Room | Assembly | Width × depth × height, m | Center X, Z, m | Rotation | Bottom above floor |
 |---|---|---:|---:|---:|---:|
-| Dining | Photographed carved splat-back mahogany dining chair | 0.50 × 0.54 × 1.00 | -5.45, -4.77 | -90° | Floor |
-| Dining | Photographed carved splat-back mahogany dining chair | 0.50 × 0.54 × 1.00 | -5.45, -3.73 | -90° | Floor |
-| Dining | Photographed carved splat-back mahogany dining chair | 0.50 × 0.54 × 1.00 | -6.25, -5.62 | 0° | Floor |
-| Dining | Photographed carved splat-back mahogany dining chair | 0.50 × 0.54 × 1.00 | -6.25, -2.88 | 180° | Floor |
-| Dining | Photographed carved splat-back mahogany dining chair | 0.50 × 0.54 × 1.00 | -7.05, -4.77 | 90° | Floor |
-| Dining | Photographed carved splat-back mahogany dining chair | 0.50 × 0.54 × 1.00 | -7.05, -3.73 | 90° | Floor |
-| Dining | Oval carved mahogany dining table | 1.08 × 2.08 × 0.78 | -6.25, -4.25 | 0° | Floor |
+| Dining | Photographed carved splat-back mahogany dining chair | 0.50 × 0.54 × 1.00 | -5.08, -4.77 | -90° | Floor |
+| Dining | Photographed carved splat-back mahogany dining chair | 0.50 × 0.54 × 1.00 | -5.08, -3.73 | -90° | Floor |
+| Dining | Photographed carved splat-back mahogany dining chair | 0.50 × 0.54 × 1.00 | -5.88, -5.62 | 0° | Floor |
+| Dining | Photographed carved splat-back mahogany dining chair | 0.50 × 0.54 × 1.00 | -5.88, -2.88 | 180° | Floor |
+| Dining | Photographed carved splat-back mahogany dining chair | 0.50 × 0.54 × 1.00 | -6.68, -4.77 | 90° | Floor |
+| Dining | Photographed carved splat-back mahogany dining chair | 0.50 × 0.54 × 1.00 | -6.68, -3.73 | 90° | Floor |
+| Dining | Oval carved mahogany dining table | 1.08 × 2.08 × 0.78 | -5.88, -4.25 | 0° | Floor |
+| Dining | Tan dining room with white chair rail | 3.65 × 4.94 × 2.35 | -5.88, -4.28 | 0° | Floor |
 | Dining | Front dining window patterned curtains and cream sheers | 2.02 × 0.12 × 2.27 | -5.77, -1.86 | 0° | Floor |
-| Dining | Front living window patterned curtains and cream sheers | 0.14 × 0.12 × 2.27 | -3.47, -1.86 | 0° | Floor |
-| Dining | Painted bird emerging from an egg | 0.21 × 0.15 × 0.19 | -3.80, -2.31 | 180° | 0.77 m |
-| Dining | Round walnut cabinet | 0.61 × 0.61 × 0.77 | -3.80, -2.29 | 0° | Floor |
-| Living | Front living window patterned curtains and cream sheers | 2.38 × 0.12 × 2.27 | -2.21, -1.86 | 0° | Floor |
+| Living | Front living window patterned curtains and cream sheers | 2.52 × 0.12 × 2.27 | -2.28, -1.86 | 0° | Floor |
 | Living | Olive green club chair | 0.88 × 0.92 × 1.02 | -0.63, -2.54 | -166° | Floor |
 | Living | Two upright volumes | 0.17 × 0.23 × 0.29 | 0.19, -2.71 | -90° | 0.91 m |
 | Living | Marble-top dresser | 1.28 × 0.54 × 0.90 | -2.68, -2.22 | 180° | Floor |
@@ -141,7 +143,9 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 | Living | Crystal decanter | 0.13 × 0.12 × 0.29 | -2.20, -2.20 | 180° | 0.90 m |
 | Living | Crystal goblet | 0.13 × 0.12 × 0.15 | -2.33, -2.30 | 180° | 0.90 m |
 | Living | Carved overmantel and mirror | 1.17 × 0.20 × 1.06 | -2.68, -2.05 | 180° | 0.90 m |
+| Living | Painted bird emerging from an egg | 0.21 × 0.15 × 0.19 | -3.73, -2.31 | 180° | 0.77 m |
 | Living | Small urn lamp | 0.34 × 0.34 × 0.52 | 0.20, -2.40 | -90° | 0.91 m |
+| Living | Round walnut cabinet | 0.61 × 0.61 × 0.77 | -3.73, -2.29 | 0° | Floor |
 | Living | Two-tier oval serving table | 0.72 × 0.49 × 0.74 | -1.58, -2.28 | 180° | Floor |
 | Living | Handled silver tray and pouring service | 0.76 × 0.41 × 0.30 | -1.58, -2.28 | 180° | 0.74 m |
 | Living | Old man with hat and walking stick | 0.18 × 0.17 × 0.39 | 0.15, -2.95 | -90° | 0.91 m |
@@ -344,6 +348,9 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 
 ## Placement notes recorded in the model
 
+- The dining room has tan walls and a white chair rail. The warm tan color, 87 cm rail height and molding profile are estimates from Jared’s description pending the new reference photographs.
+- Thin finish skins cover only dining-facing wall surfaces. The kitchen doorway and all existing exterior windows remain open, and the living side of the partial wall retains its existing finish.
+- The finish is shared by 1981 and 1987, adds no walking obstacle, and hides in room-plan/cutaway views.
 - IMG_9954 establishes the hall tub’s white square glazed tiles and projecting ceramic soap holder centered along the long wall. The estimated tile module is 108 mm; the holder center is 1.12 m above the bathroom floor.
 - The orange beaker and pale turquoise pouring container from IMG_9954 are hollow plastic geometry resting on the back tub rim near the soap holder. Both remain in the two remembered years, add no collision, and contain no guessed handles or brands.
 - IMG_0133 to IMG_0137 establish the south vanity, light blue tiles, large mirror, plant, picture and wicker stool. The face of the floral frame is sampled from IMG_0133.
@@ -415,13 +422,13 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - **Photographed carved splat-back mahogany dining chair:** Deep brown padded seat, wavy carved crest and symmetrical openwork scroll splat; six pieces retain the photographed dining arrangement.
 - **Photographed carved splat-back mahogany dining chair:** Deep brown padded seat, wavy carved crest and symmetrical openwork scroll splat; six pieces retain the photographed dining arrangement.
 - **Oval carved mahogany dining table:** Jared remembers an oval top. The polished mahogany, carved apron and turned legs follow the dining suite photograph. Both axes are estimated from the original seating layout.
+- **Tan dining room with white chair rail:** Tan dining-facing walls and a white protective chair rail follow Jared’s recollection. Exact hue, rail profile and height are estimates. Existing door and window openings remain clear.
 - **Front dining window patterned curtains and cream sheers:** The photo belongs to the large front living/dining room. Taupe looping drapes, pleated cream sheers, rings and a dark finial-ended pole fit the unchanged street-facing window. Hidden hems, scale and use on both front-room windows are inferred. This thin furnishing has no walking collider.
-- **Front living window patterned curtains and cream sheers:** The photo belongs to the large front living/dining room. Taupe looping drapes, pleated cream sheers, rings and a dark finial-ended pole fit the unchanged street-facing window. Hidden hems, scale and use on both front-room windows are inferred. This thin furnishing has no walking collider.
-- **Round walnut cabinet:** The bird belongs here. Diameter, height and location just beyond the mirrored dresser are estimates.
 - **Front living window patterned curtains and cream sheers:** The photo belongs to the large front living/dining room. Taupe looping drapes, pleated cream sheers, rings and a dark finial-ended pole fit the unchanged street-facing window. Hidden hems, scale and use on both front-room windows are inferred. This thin furnishing has no walking collider.
 - **Olive green club chair:** A high olive back, rolled arms and broad fitted seat. The sheen and exact green are inferred.
 - **Marble-top dresser:** The contemporary photograph supplies the dresser details alone. The room, placement and objects follow the family video.
 - **Short-legged chest:** About three feet tall. The drawer layout below the lamp is inferred from the visible side and top.
+- **Round walnut cabinet:** The bird belongs here. Diameter, height and location just beyond the mirrored dresser are estimates.
 - **Two-tier oval serving table:** A shallow drawer over two open compartments. The curved ends and shelves follow the home video.
 - **Red and yellow Barnums Animals wagon carton:** Barnum’s Animals is an inferred household brand. Red/yellow cage wagon, arched white title, small oval Nabisco mark, animals and spoked wheels follow a surviving 1970s carton scan. Exact 1981/1987 editions are unverified; the existing carry cord, size and placement are retained.
 - **Orange-red childhood food cup with pale base:** Rounded red-orange feeding dish and pale pedestal/base visible in IMG_0024. The low domed top is interpreted as a lid, with a small spoon beside it. The 172 mm dish diameter and exact base profile are estimates; the asymmetrical spoon is contained on the existing kids table. No product identity or contents are inferred.

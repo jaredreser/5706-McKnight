@@ -19,6 +19,13 @@ export const kitchenFamilyLayout=Object.freeze({
   northReturnZ:B-p/2,northReturnEndX:W,
   kidsTableShiftX:-.25,
 });
+// The front pair shares the kitchen/family dividing axis. The return length
+// is an estimate from Jared's description, pending the new wall photograph.
+export const frontRoomLayout=Object.freeze({
+  dividerX:sharedWallX,previousDividerX:previousSharedWallX,
+  westX:L,eastX:.49,northZ:-6.75,southZ:F,returnEndZ:-5.10,
+  diningCenterX:(L+sharedWallX)/2,livingCenterX:(sharedWallX+.49)/2,
+});
 // The photo fixes the window location. This short return is an inferred
 // interior detail that lets the full window face into the bedroom.
 const closetReturnX=3.04, closetReturnZ=-15.49;
@@ -36,18 +43,18 @@ const entrance=Object.freeze({
 });
 
 export const floorPlan={
-  version:10,
+  version:11,
   source:'Floor sketch, furnishing plan and entrance views IMG_0081 and IMG_0097 through IMG_0099',
   status:'The hall openings follow the view through the front doors. Dimensions are estimates.',
   floorY:h.wallY+.035,
   wallTop:h.eaveY-.16,
   wallThickness:p,
   exteriorThickness:t,
-  kitchenFamilyLayout,entrance,
+  kitchenFamilyLayout,frontRoomLayout,entrance,
   footprint:[[L,F],[R,F],[R,EB],[E,EB],[E,B],[W,B],[W,WB],[L,WB]],
   rooms:[
-    room('dining','Dining',rect(L,-6.75,-3.4,F),[-5.63,-4.05],'living',2.7,'Open to living'),
-    room('living','Living',rect(-3.4,-6.75,.49,F),[-1.48,-4.05],'living',2.7),
+    room('dining','Dining',rect(L,-6.75,sharedWallX,F),[frontRoomLayout.diningCenterX,-4.05],'living',2.7),
+    room('living','Living',rect(sharedWallX,-6.75,.49,F),[frontRoomLayout.livingCenterX,-4.05],'living',2.7),
     room('kitchen','Kitchen',[[L,-12.55],[W,-12.55],[W,B],[sharedWallX,B],[sharedWallX,-6.75],[L,-6.75]],[(L+sharedWallX)/2,-9.3],'service',2.7),
     room('utility','Utility',rect(L,WB,W,-12.55),[-5.60,-13.40],'service',2.7),
     room('family','Family room',rect(sharedWallX,B,.49,-6.75),[kitchenFamilyLayout.centerX,-9.3],'living',3),
@@ -76,7 +83,7 @@ export const floorPlan={
     // north edge with a real wall whose south face meets the courtyard face B.
     horizontal('family-kitchen-north-return',kitchenFamilyLayout.northReturnZ,sharedWallX,W),
     horizontal('kitchen-dining',-6.75,L,sharedWallX,[['kitchen-dining-entry',-4.31+kitchenFamilyLayout.shiftX,1.10]]),
-    vertical('dining-return',-3.4,-6.75,-6.30),
+    vertical('dining-return',frontRoomLayout.dividerX,frontRoomLayout.northZ,frontRoomLayout.returnEndZ),
     horizontal('family-living',-6.75,sharedWallX,.49),
     vertical('living-entry-hall',.49,-6.75,F,[['living-entry',-4.17,1.94,'opening']]),
     // Preserve the confirmed full-height wall north of the bookcase.
@@ -113,7 +120,7 @@ export const floorPlan={
   ],
   reviewNotes:[
     'Room positions and connections follow the sketch; wall lines have been squared inside the existing exterior.',
-    'The front living and dining spaces are open to each other; the family room has a dividing wall and a separate hall entry.',
+    'The living room matches the family-room width, and the dining room matches the main kitchen width. Their shared dividing axis continues south as a short wall, with a broad passage around its tip. The kitchen doorway opens from the dining room. The return length is an estimate pending the new wall photograph.',
     'Jared confirmed a solid wall beside the television, north of the family-room bookcase. The family/hall partition now meets the courtyard wall, closing the extra 1.40 m northern bypass while retaining the hall doorway and the kitchen opening.',
     'The entrance ends at the six-panel closet door. A broad cased opening leads left to the living room. The far openings lead left to the family room and right to the bedrooms. The hidden closet depth and interior wall lengths are inferred.',
     'The parents’ closet door opens from the west side of the bedroom just south of the needlepoint chair. Its exact hinge position and swing into the closet are estimates.',

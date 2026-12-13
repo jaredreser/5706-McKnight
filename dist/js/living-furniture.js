@@ -177,7 +177,7 @@ export function buildServingTable(w,place){
 export function buildRoundCabinet(w,place){
   const {part,lathe,pi,group,ball,tube,wood,edge,dark,gold,shadow,material,mesh,T}=w;
   const p=part('round-cabinet','Round walnut cabinet',place,[610,610,765],'0186',{
-    roomId:'dining',footprintShape:'ellipse',symbol:'cabinet',category:'storage',collide:true,
+    roomId:'living',footprintShape:'ellipse',symbol:'cabinet',category:'storage',collide:true,
     notes:'The bird belongs here. Diameter, height and location just beyond the mirrored dresser are estimates.'});
   for(let i=0;i<4;i++){
     const a=pi*(i+.5)/2;

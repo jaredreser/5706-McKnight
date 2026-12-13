@@ -20,8 +20,8 @@ The front porch is at the bottom of the drawing, the backyard at the top. Coordi
 
 | Room or zone | Approximate width × depth, m | Approximate width × depth, ft | Interpretation |
 |---|---:|---:|---|
-| Dining | 4.31 × 4.95 | 14.1 × 16.2 | Open to living |
-| Living | 3.89 × 4.95 | 12.8 × 16.2 | Open to dining |
+| Dining | 3.66 × 4.95 | 12.0 × 16.2 | Matches main kitchen width; short divider |
+| Living | 4.54 × 4.95 | 14.9 × 16.2 | Matches family-room width; open passage |
 | Kitchen | 4.21 × 5.80 | 13.8 × 19.0 | Bounding extents; main body 3.66 m wide |
 | Utility | 4.21 × 1.71 | 13.8 × 5.6 |  |
 | Family room | 4.54 × 4.55 | 14.9 × 14.9 |  |
@@ -63,7 +63,7 @@ These widths are the actual clear intervals cut out of the modeled partition wal
 | Outside ↔ Entrance hall | 1.52 m / 5.0 ft | Recessed double doors, opening inward |
 | Outside ↔ Kitchen | 0.82 m / 2.7 ft | East-facing glazed door into the courtyard |
 | Outside ↔ Utility | 0.90 m / 3.0 ft | North-facing screen door into the backyard |
-| Living ↔ Dining | Broad open zone | No full dividing wall |
+| Living ↔ Dining | Broad passage around the short wall | Divider aligned with kitchen/family wall |
 
 ## Confirmed exterior correction
 
@@ -72,7 +72,7 @@ Jared identified the glass-paneled opening in `IMG_0032.jpeg` as the kitchen doo
 ## Interpretation of the sketch
 
 - Room positions and connections follow the sketch; wall lines have been squared inside the existing exterior.
-- The front living and dining spaces are open to each other; the family room has a dividing wall and a separate hall entry.
+- The living room matches the family-room width, and the dining room matches the main kitchen width. Their shared dividing axis continues south as a short wall, with a broad passage around its tip. The kitchen doorway opens from the dining room. The return length is an estimate pending the new wall photograph.
 - Jared confirmed a solid wall beside the television, north of the family-room bookcase. The family/hall partition now meets the courtyard wall, closing the extra 1.40 m northern bypass while retaining the hall doorway and the kitchen opening.
 - The entrance ends at the six-panel closet door. A broad cased opening leads left to the living room. The far openings lead left to the family room and right to the bedrooms. The hidden closet depth and interior wall lengths are inferred.
 - The parents’ closet door opens from the west side of the bedroom just south of the needlepoint chair. Its exact hinge position and swing into the closet are estimates.
@@ -87,7 +87,7 @@ Jared identified the glass-paneled opening in `IMG_0032.jpeg` as the kitchen doo
 
 A cased doorway in the right wall of the entrance hall leads to the private hall. The closet is now directly across from the double doors, with the family-room opening close to the left corner. The narrower private corridor reaches the child’s room through a doorway at its south end, the office through a west-facing door, and the rear rooms through a wider junction. The rear corridor shifts east to fit between the two bathroom zones inside the fixed rear wing. That shift regularizes the sketch’s proportions and is a first-pass assumption.
 
-The front living and dining rooms share an open area. Kitchen and dining have a conventional doorway. Kitchen and family connect through a 2.25 m opening. The family/living dividing wall is retained because the sketch depicts a continuous line behind the family-room sofa, while both rooms also have hall access.
+The front living and dining rooms have a short dividing wall and a broad opening around its south tip. Their widths match the family room and main kitchen respectively. Kitchen and dining have a conventional doorway; the living room has no direct opening to the kitchen. Kitchen and family connect through a 2.25 m opening. The family/living dividing wall is retained because the sketch depicts a continuous line behind the family-room sofa, while both rooms also have hall access.
 
 The west rear bathroom is read as the shared hall bathroom. The eastern bathroom below the master is read as the en suite because the sketch shows an apparent opening in its north wall into the master. The master’s northwest closet opens into the master. The small closet south of the hall bath opens into the circulation junction.
 

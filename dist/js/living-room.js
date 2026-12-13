@@ -15,7 +15,7 @@ export function buildLivingRoom(T,plan,assets={}){
   buildCrystal(w,dresser);
   buildCarriage(w,w.at(dresser,0,100,904));
   // Separate drum cabinet, just west of the dresser at the dining end.
-  const drum=[-3.802,-2.285,0];
+  const drum=[-3.733,-2.285,0];
   buildRoundCabinet(w,drum);
   buildBird(w,[drum[0],drum[1]-.02,south,765]);
   return w.kit.finish();

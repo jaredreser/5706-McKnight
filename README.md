@@ -2,6 +2,14 @@
 
 A browser walkthrough reconstructing the Reser family home at 5706 McKnight in **1981 and 1987**.
 
+## Dining room and its connection to the kitchen
+
+[Enter the dining room](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=dining&year=1987). Its width now follows the kitchen, while the living room follows the family room. A short wall continues from the kitchen/family divider. Tan walls and a white chair rail distinguish the dining room, with the oval table and six chairs centered inside it. The north doorway enters the kitchen from the dining room.
+
+![Tan dining room with white chair rail](dist/previews/oval-dining.webp)
+
+The return is provisionally 1.65 m long and the chair rail is 0.87 m above the floor. The exact wall length and paint shade await the new reference photographs. Jared places a Lincoln desk against the living side of the return and a small decanter table opposite it, near the kitchen entrance; those two pieces await their missing reference images. Both years share the corrected room arrangement.
+
 ## Front living room
 
 Turn left just inside the front door or choose **Rooms** and select **Living**. These eight views work in both 1981 and 1987. The dining table and six chairs are at the west end.
@@ -22,7 +30,7 @@ Turn left just inside the front door or choose **Rooms** and select **Living**. 
 | --- | --- |
 | ![Round cabinet](dist/previews/round-cabinet.webp) | ![Hatching bird](dist/previews/hatchling.webp) |
 
-The carved man, two books and lamp sit on the three-foot chest. The chair faces into the room beside the silver service at the window. The dresser was modeled from a present-day photograph of the original piece. Its mirror reflects the house as you move. The family and carriage sit on the marble with three pieces of crystal. The bird has a separate round cabinet, provisionally placed just west of the dresser. The partial wall between living and dining is left for a later pass.
+The carved man, two books and lamp sit on the three-foot chest. The chair faces into the room beside the silver service at the window. The dresser was modeled from a present-day photograph of the original piece. Its mirror reflects the house as you move. The family and carriage sit on the marble with three pieces of crystal. The bird has a separate round cabinet just west of the dresser, on the living side of the corrected room boundary. The dining room is beyond the short dividing wall.
 
 ## Entrance hall
 

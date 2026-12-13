@@ -118,7 +118,7 @@ export function buildCarriage(w,place){
 
 export function buildBird(w,place){
   const {part,T,pi,mesh,ball,pearl,tube,rod,material,group}=w;
-  const p=part('hatchling','Painted bird emerging from an egg',place,[213,146,193],'0185',{supportId:'living-round-cabinet',roomId:'dining'});
+  const p=part('hatchling','Painted bird emerging from an egg',place,[213,146,193],'0185',{supportId:'living-round-cabinet',roomId:'living'});
   const ivory=material('Eggshell glaze',0xf0e4c3,{roughness:.27,side:T.DoubleSide});
   const robin=material('Bird breast',0xb86539,{roughness:.31}),feather=material('Slate blue feathers',0x437080,{roughness:.29}),
     down=material('Blue green feathers',0x72a59e,{roughness:.31}),dark=material('Bird markings',0x24373c),beak=material('Honey beak',0xd0993f);

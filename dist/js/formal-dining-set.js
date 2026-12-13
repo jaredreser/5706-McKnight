@@ -1,8 +1,11 @@
+import {frontRoomLayout} from './floorplan.js';
+
 /* Photograph-guided dark mahogany dining suite for the front dining room.
  * Six ornate splat-back chairs surround a beveled oval table.
  * Geometry stays inside the established navigation footprints.
  */
 export function buildFormalDiningSet(THREE,kit){
+  const centerX=frontRoomLayout.diningCenterX,shiftX=centerX-(-6.25);
   const mahogany=kit.material('photographed glossy dark mahogany dining furniture',0x492819,{roughness:.30,metalness:.015,wood:true});
   const trim=kit.material('polished mahogany carved raised edges',0x61371f,{roughness:.28,metalness:.012,wood:true});
   const shadow=kit.material('dark mahogany recessed carving',0x301d17,{roughness:.47});
@@ -38,7 +41,7 @@ export function buildFormalDiningSet(THREE,kit){
   }
   const table=kit.item({
     id:'dining-table',name:'Oval carved mahogany dining table',
-    category:'furniture',symbol:'table',roomId:'dining',x:-6.25,z:-4.25,
+    category:'furniture',symbol:'table',roomId:'dining',x:centerX,z:-4.25,
     width:1.08,depth:2.08,height:.78,footprintShape:'ellipse',
     sourcePhoto:'IMG_0050.jpeg',
     notes:'Jared remembers an oval top. The polished mahogany, carved apron and turned legs follow the dining suite photograph. Both axes are estimated from the original seating layout.'
@@ -79,7 +82,7 @@ export function buildFormalDiningSet(THREE,kit){
   for(const [id,x,z,yaw] of chairs){
     const p=kit.item({
       id:'dining-chair-'+id,name:'Photographed carved splat-back mahogany dining chair',
-      category:'furniture',symbol:'chair',roomId:'dining',x,z,yaw,
+      category:'furniture',symbol:'chair',roomId:'dining',x:x+shiftX,z,yaw,
       width:.50,depth:.54,height:1.00,
       sourcePhoto:'IMG_0050.jpeg',
       notes:'Deep brown padded seat, wavy carved crest and symmetrical openwork scroll splat; six pieces retain the photographed dining arrangement.'

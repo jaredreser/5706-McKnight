@@ -208,7 +208,7 @@ $('#enter-room').onclick=()=>{
   house.setDoorsOpen(true);
   if(selectedRoom?.id==='master-closet')interior.bedroomCloset.setOpen(true);
   if(selectedRoom?.id==='linen')interior.closet.setOpen(true);
-  const viewId={...(furnishings.getEra()===1987?{child:'child-room','child-closet':'closet-games'}:{}),living:'living',master:'parents',ensuite:'parents-bath',office:'office'}[selectedRoom?.id];
+  const viewId={...(furnishings.getEra()===1987?{child:'child-room','child-closet':'closet-games'}:{}),living:'living',dining:'dining',master:'parents',ensuite:'parents-bath',office:'office'}[selectedRoom?.id];
   if(viewId&&openInteriorView(viewId))return;
   const p=findRoomWalkPoint(selectedRoom,colliders,floorPlan.floorY)||[1.35,-2.5];
   if(!blocked(p[0],p[1]))chooseView('walk',p);
@@ -429,14 +429,15 @@ const eraControls=createEraControls({document,initialYear,onChange:year=>applyYe
 applyYear(eraControls.getYear(),{announce:false});
 const initialView=new URL(location.href).searchParams.get('view');
 const interiorViews={
+  'dining':[-4.61,-2.50,floorPlan.frontRoomLayout.diningCenterX,-4.25,-.20,{height:1.45,fov:64,frameAspect:1.43}],
   'living':[-1.65,-6.283,-1.67,-2.42,-0.147,{height:1.45,fov:53,frameAspect:1.43}],
   'carving':[-0.757,-3.477,0.15,-2.702,-0.217,{height:1.409,fov:39,frameAspect:1.44}],
   'green-chair':[-0.393,-4.15,-0.607,-2.57,-0.379,{height:1.055,fov:50,frameAspect:1.15}],
   'silver':[-1.501,-3.23,-1.577,-2.252,-0.343,{height:1.229,fov:36,frameAspect:1.45}],
   'dresser':[-2.757,-4.535,-2.679,-2.215,-0.109,{height:1.193,fov:53,frameAspect:1.1}],
   'carriage':[-2.637,-2.89,-2.679,-2.319,-0.246,{height:1.157,fov:35,frameAspect:1.47}],
-  'hatchling':[-3.846,-2.87,-3.785,-2.305,-0.207,{height:0.977,fov:23,frameAspect:1.34}],
-  'round-cabinet':[-4.086,-3.56,-3.8,-2.28,-0.342,{height:0.957,fov:47,frameAspect:1.12}],
+  'hatchling':[-3.777,-2.87,-3.716,-2.305,-0.207,{height:0.977,fov:23,frameAspect:1.34}],
+  'round-cabinet':[-4.017,-3.56,-3.731,-2.28,-0.342,{height:0.957,fov:47,frameAspect:1.12}],
   'hall-desk':[0.125,-4.17,2.1,-4.17,-0.143,{height:1.179,fov:61}],
   'hall-keepsakes':[1.326,-4.114,2.025,-4.176,-0.295,{height:1.112,fov:36,frameAspect:1.49}],
   'centaur':[1.512,-4.16,2.047,-4.329,-0.078,{height:0.965,fov:42}],
@@ -482,7 +483,7 @@ function openInteriorView(id){
   if(detail){detailView=detail;walkPos.y=surfaceHeight(x,z)+detail.height;updatePerspectiveLens();}
   return true;
 }
-for(const id of ["living","carving","green-chair","silver","dresser","carriage","hatchling","round-cabinet","hall-desk","hall-keepsakes","centaur","crystal-bowl","birds-left","birds-right","child-room","bulletin","child-desk","dolls","red-shelves","barn","alphie","closet-games","smu","dinosaur","desk-toys","toy-plane"])$('#see-'+id).onclick=()=>openInteriorView(id);
+for(const id of ["dining","living","carving","green-chair","silver","dresser","carriage","hatchling","round-cabinet","hall-desk","hall-keepsakes","centaur","crystal-bowl","birds-left","birds-right","child-room","bulletin","child-desk","dolls","red-shelves","barn","alphie","closet-games","smu","dinosaur","desk-toys","toy-plane"])$('#see-'+id).onclick=()=>openInteriorView(id);
 for(const name of ['bowl','incense','desk','computer','printer','phone','hutch'])$('#see-'+name).onclick=()=>openInteriorView('office-'+name);
 if(Object.hasOwn(interiorViews,initialView)){
   if(!openInteriorView(initialView))chooseView('walk');
@@ -517,8 +518,6 @@ else if(initialView==='front-brass'){
   chooseView('walk',[-5.25,-8.51]);walkYaw=Math.atan2(2.09,-.23);walkPitch=-.235;
 }else if(initialView==='breakfast'){
   chooseView('walk',[-4.44,-10.13]);walkYaw=Math.atan2(1.41,.47);walkPitch=-.43;
-}else if(initialView==='dining'){
-  chooseView('walk',[-3.52,-2.25]);walkYaw=Math.atan2(2.73,2);walkPitch=-.27;
 }else if(initialView==='lawn-chair'){
   chooseView('walk',[1.20,-16.78]);walkYaw=Math.atan2(.50,-1.48);walkPitch=-.59;
 }else if(initialView==='garage-side'){

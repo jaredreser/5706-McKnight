@@ -283,7 +283,7 @@ check('actual room slabs meet the walking floor without missing or inverted surf
   }
 });
 
-check('the kitchen-family correction transfers floor area without changing the front rooms or exterior shell',()=>{
+check('front living and dining widths follow the kitchen-family divider inside the fixed exterior shell',()=>{
   const family=floorPlan.rooms.find(room=>room.id==='family');
   const kitchen=floorPlan.rooms.find(room=>room.id==='kitchen');
   const dining=floorPlan.rooms.find(room=>room.id==='dining');
@@ -293,8 +293,26 @@ check('the kitchen-family correction transfers floor area without changing the f
   close(roomArea(family),20.65048520179372,1e-7,'enlarged family-room area');
   close(roomArea(kitchen),21.92324042510434,1e-7,'remaining kitchen area');
   close(roomArea(family)+roomArea(kitchen),42.57372562689806,1e-7,'combined kitchen-family floor area');
-  close(roomArea(dining),21.34004932735425,1e-7,'unchanged dining-room area');
-  close(roomArea(living),19.2555,1e-7,'unchanged front living-room area');
+  const front=floorPlan.frontRoomLayout;
+  close(front.dividerX,layout.wallX,1e-9,'front and rear room pairs share a dividing axis');
+  close(Math.max(...dining.polygon.map(p=>p[0])),layout.wallX,1e-9,'dining east boundary matches the kitchen wall');
+  close(Math.min(...living.polygon.map(p=>p[0])),layout.wallX,1e-9,'living west boundary matches the family room');
+  close(roomArea(dining),(layout.wallX-front.westX)*(front.southZ-front.northZ),1e-7,'corrected dining-room area');
+  close(roomArea(living),(layout.eastX-layout.wallX)*(front.southZ-front.northZ),1e-7,'corrected front living-room area');
+  close(roomArea(dining)+roomArea(living),40.59554932735425,1e-7,'combined front-room area');
+  const returnWall=interior.colliders.find(c=>c.wallId==='dining-return');
+  assert.ok(returnWall,'Room divider needs visible and solid wall geometry');
+  close((returnWall.minX+returnWall.maxX)/2,layout.wallX,1e-9,'short wall aligns with the rear divider');
+  close(returnWall.minZ,front.northZ,1e-9,'short wall joins the kitchen-family junction');
+  close(returnWall.maxZ,front.returnEndZ,1e-9,'short wall ends before the open front passage');
+  assert.ok(front.southZ-returnWall.maxZ>2.5,'Keep a broad opening between the front rooms');
+  const doorwayWall=floorPlan.walls.find(w=>w.id==='kitchen-dining');
+  const doorway=doorwayWall.openings.find(o=>o.id==='kitchen-dining-entry');
+  const doorwayX=doorwayWall.a[0]+doorway.center;
+  assert.ok(doorwayX+doorway.width/2<layout.wallX-floorPlan.wallThickness/2,'Kitchen doorway stays completely on the dining side');
+  assert.ok(pointInPolygon(doorwayX,-6.40,dining.polygon),'Kitchen approach belongs to the dining room');
+  assert.ok(floorPlan.connections.some(([a,b,id])=>a==='dining'&&b==='kitchen'&&id===doorway.id));
+  assert.ok(!floorPlan.connections.some(([a,b])=>new Set([a,b]).has('living')&&new Set([a,b]).has('kitchen')),'There must be no direct living-kitchen opening');
   // Inspect the actual floor triangles in the transferred strip. Metadata
   // changes alone must not leave kitchen tiles or a gap in the larger room.
   const x=(layout.previousWallX+layout.wallX)/2,z=(layout.northZ+layout.southZ)/2;
