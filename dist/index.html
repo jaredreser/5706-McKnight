@@ -9,7 +9,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23203b32'/%3E%3Cpath d='M12 30 32 13 52 30v24H12Z' fill='%23e6d9b9'/%3E%3Cpath d='M28 37h9v17h-9Z' fill='%23203b32'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./style.css">
 </head>
-<body data-year="1987" data-mode="walk">
+<body data-year="1987" data-mode="walk" data-perspective="parent">
   <main id="world" aria-label="Interactive 3D reconstruction of 5706 McKnight"></main>
   <header class="identity">
     <span class="house-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 19 20 7 35 19M9 16v18h22V16M17 34V23h7v11"/></svg></span>
@@ -19,6 +19,11 @@
   <nav class="era-controls" aria-label="Choose a remembered year">
     <button data-year="1981" aria-pressed="false"><strong>1981</strong></button>
     <button data-year="1987" class="selected" aria-pressed="true"><strong>1987</strong></button>
+  </nav>
+
+  <nav class="perspective-controls" aria-label="Choose a first-person perspective">
+    <button type="button" data-perspective="parent" class="selected" aria-pressed="true"><strong>Parent</strong><span id="perspective-parent-detail">Father · 6′3″</span></button>
+    <button type="button" data-perspective="child" aria-pressed="false"><strong>Child</strong><span id="perspective-child-detail">Child · 45″</span></button>
   </nav>
 
   <nav class="views" aria-label="Choose a view">
@@ -91,7 +96,7 @@
   <div class="hint" id="hint"><span class="hint-dot"></span><span id="hint-text">Drag to orbit <b>·</b> Scroll to zoom</span></div>
   <div class="scale-bar" id="scale-bar"><span>5 m</span><div></div></div>
   <div id="joystick" aria-label="Move forward and back; turn left and right. Tap forward, then hold forward for double speed." hidden><div id="joystick-knob"></div></div>
-  <aside id="play-controls" class="play-controls" aria-label="Walk and drive actions" hidden>
+  <aside id="play-controls" class="play-controls" aria-label="Walk, drive, ride and play actions" hidden>
     <button id="interact" class="interact-button" disabled><span class="control-key">SPACE</span><span id="interact-label">Interact</span></button>
   </aside>
   <div id="interaction-message" class="interaction-message" role="status" hidden></div>

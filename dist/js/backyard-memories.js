@@ -13,6 +13,7 @@ export function buildBackyardMemories(THREE,site,travelTo){
   const floorY=site.yardHeight??.15;
   const kit=createFurnishingKit(THREE,{floorY},'Backyard memories');
   const colliders=[];
+  const pendulumDefinitions=[];
   const materials={
     timber:kit.material('Backyard weathered cedar wood',0x8b694a,{roughness:.9}),
     endgrain:kit.material('Backyard warm cedar trim wood',0xa88158,{roughness:.85}),
@@ -118,7 +119,8 @@ export function buildBackyardMemories(THREE,site,travelTo){
     }
     geometry.computeVertexNormals();return kit.mesh(parent,name,geometry,mat,x,y,z);
   }
-  function woodenToddlerSeat(parent,{seatY=.58,topY=2.70,prefix='Child swing'}={}){
+  function woodenToddlerSeat(parent,{seatY=.58,topY=2.70,prefix='Child swing',motion=''}={}){
+    const firstPart=parent.children.length;
     for(let j=0;j<4;j++)box(parent,`${prefix} seat slat`,.40,.032,.075,0,seatY,-.135+j*.09,materials.fortWood[j%4]);
     for(const xx of [-.175,.175]){
       box(parent,`${prefix} back upright`,.027,.36,.027,xx,seatY+.17,.184,materials.fortFrame);
@@ -133,6 +135,7 @@ export function buildBackyardMemories(THREE,site,travelTo){
     box(parent,`${prefix} front safety rail`,.39,.035,.035,0,seatY+.21,-.185,materials.fortFrame);
     // The light strap hanging from the front bar is visible in the new photograph.
     const strap=box(parent,`${prefix} ivory front strap`,.024,.235,.008,.015,seatY+.09,-.204,materials.chairCream);strap.rotation.z=.045;
+    if(motion)for(const part of parent.children.slice(firstPart))part.traverse(object=>{if(object.isMesh)object.userData.motion=motion;});
   }
   // Colliders represent actual solid parts, never tree canopies or hanging cable.
   function collision(id,name,x,z,w,d,y0,y1,yaw=0){
@@ -392,14 +395,14 @@ export function buildBackyardMemories(THREE,site,travelTo){
     collision('backyard-child-swing','Small suspended child seat',treeX+.8,treeZ-1.25,.43,.42,.55,.97);
   }
 
-  // The raised timber fort is a visible memory prop. Elevated movement is not
-  // enabled; the platform and ladder are solid instead of walk-through geometry.
+  // The child play controller follows these same deck, ladder and slide surfaces.
+  // Their solid parts remain intact for ordinary ground-level walking.
   const fort=makeItem('backyard-fort','Timber fort with blue slide and sandbox',6.0,-20.7,2.46,5.86,3.40,{
     yaw:.55,symbol:'fort',sourcePhotos:['IMG_0023.jpeg','IMG_0247.jpeg','IMG_0250.jpeg','IMG_0252.jpeg','IMG_0253.jpeg'],
     photoRefinements:{roof:'Low gable with overlapping horizontal timber courses and overhanging eaves',
       slide:'Straight flat blue bed between raised wooden side rails',sandbox:'Pale sand within a low timber border under the raised deck',
       ladder:'Wooden ladder at the rear, opposite the slide',dimensionsEstimated:true},
-    notes:'The new photographs establish the low pitched timber roof, broad boarded sides, open upper windows and straight blue slide with thick wooden rails. Jared confirms a sandbox below the deck and a ladder behind the fort. The established center, rotation, 2.0 m platform and 1.30 m deck are preserved; roof overhang, sand depth and concealed construction remain estimates. Timber is lighter in 1981 and darker in 1987. Elevated climbing is not enabled.'
+    notes:'The new photographs establish the low pitched timber roof, broad boarded sides, open upper windows and straight blue slide with thick wooden rails. Jared confirms a sandbox below the deck and a ladder behind the fort. The established center, rotation, 2.0 m platform and 1.30 m deck are preserved; roof overhang, sand depth and concealed construction remain estimates. Timber is lighter in 1981 and darker in 1987. In Child view, Space climbs the rear ladder; the child can move on the deck and separately choose the slide or climb down.'
   });
   {
     const p=fort,deck=1.3;
@@ -531,18 +534,22 @@ export function buildBackyardMemories(THREE,site,travelTo){
       for(let i=0;i<=32;i++){const xx=-half+i*half/16;i?shape.lineTo(xx,seatY(xx)):shape.moveTo(xx,seatY(xx));}
       for(let i=32;i>=0;i--){const xx=-half+i*half/16;shape.lineTo(xx,seatY(xx)-.015);}shape.closePath();
       const belt=new THREE.ExtrudeGeometry(shape,{depth:.205,bevelEnabled:true,bevelThickness:.002,bevelSize:.002,bevelSegments:2,curveSegments:24});
-      kit.mesh(p,'Photographed U-shaped black rubber belt seat',belt,materials.beltBlack,x,0,-.0025);
+      kit.mesh(p,'Photographed U-shaped black rubber belt seat',belt,materials.beltBlack,x,0,-.0025).userData.motion='play-belt-swing';
       for(const side of [-1,1]){
         const xx=x+side*.279;
         const clip=box(p,'Belt seat galvanized end clip',.060,.014,.212,xx,.754,.10,materials.metal);clip.rotation.z=side*.92;
+        clip.userData.motion='play-belt-swing';
         // Alternating oval links make the chains legible even close to the seat.
         for(let k=0;k<38;k++){
           const link=torus(p,'Alternating silver swing chain link',.012,.0029,xx,.792+k*.040,.10,materials.metal,false,10);
           link.scale.y=1.62;link.rotation.y=(k%2)*Math.PI/2;
+          link.userData.motion='play-belt-swing';
         }
         torus(p,'Swing beam eye bolt',.025,.007,xx,2.315,.10,materials.darkmetal,false,12);
       }
       localCollision('backyard-fort-swings','Curved black belt swing seat',p,x,.1,.60,.23,.50,.80);
+      pendulumDefinitions.push({id:'playset-belt',itemId:'backyard-fort-swings',name:'Black belt swing',motion:'play-belt-swing',parent:p,
+        pivot:[x,2.315,.10],seat:[x,.5275,.10],eras:[1981,1987],colliderName:'Curved black belt swing seat'});
     }
   }
   const secondSwingX=6.0-3.32*Math.cos(.55)+.10*Math.sin(.55);
@@ -552,9 +559,11 @@ export function buildBackyardMemories(THREE,site,travelTo){
       yaw:.55,symbol:'swing',sourcePhotos:['IMG_0023.jpeg'],eras:[1981],
       notes:'Wooden seat with broad back slats, side arms, pale ropes and a light front strap follows IMG_0023. The glider takes its place in 1987.'
     });
-    woodenToddlerSeat(p,{seatY:.49,topY:2.31,prefix:'Playset toddler swing'});
+    woodenToddlerSeat(p,{seatY:.49,topY:2.31,prefix:'Playset toddler swing',motion:'play-toddler-swing'});
     for(const xx of [-.175,.175])torus(p,'Toddler swing beam eye bolt',.024,.007,xx,2.31,0,materials.darkmetal,false,12);
     localCollision('backyard-toddler-swing','Wooden playset toddler seat',p,0,0,.43,.43,.46,.88);
+    pendulumDefinitions.push({id:'playset-toddler',itemId:'backyard-toddler-swing',name:'Wooden toddler swing',motion:'play-toddler-swing',parent:p,
+      pivot:[0,2.31,0],seat:[0,.506,0],eras:[1981],colliderName:'Wooden playset toddler seat'});
   }
   const helpers={makeItem,box,rod,roundedBlock,curveRod,torus,cylinder,localCollision,materials,floorY};
   const startGlider=addPlaysetDetails(THREE,kit,helpers);
@@ -909,6 +918,16 @@ export function buildBackyardMemories(THREE,site,travelTo){
   const patioGardenDetails=addPatioGardenDetails(THREE,kit,site);
   const result=kit.finish();
   const glider=startGlider(result,colliders);
+  const play={
+    fort:{id:'backyard-fort',x:6,z:-20.7,yaw:.55,floorY,deckY:floorY+1.3375,
+      deck:{minX:-.75,maxX:.75,minZ:-.73,maxZ:.73},
+      ladder:{ground:[0,0,2.55],foot:[0,.06,1.98],top:[0,1.3375,1.01],deck:[0,1.3375,.60]},
+      slide:{start:[0,1.35,-1.03],end:[0,.13,-3.70],ground:[0,0,-4.48]}},
+    swings:pendulumDefinitions.map(definition=>createSwingMotion(THREE,result,colliders,definition)),
+  };
+  play.swings.push({id:'playset-glider',itemId:'backyard-horse-swing',name:'Wooden glider',eras:[1987],yaw:.55,
+    restSeat:glider.seatPose(0),meshes:glider.meshes,colliders:glider.colliders,restColliders:glider.colliders.map(collider=>({...collider})),
+    setMotion:glider.setRidePose,seatPose:glider.seatPose,reset:glider.stop,isAvailable:()=>result.group.visible&&result.getEra()===1987});
   // Metadata stays useful after batching, including real geometry bounds and
   // an explicit confidence label instead of implying measurements from a sketch.
   for(const item of result.items){
@@ -941,14 +960,14 @@ export function buildBackyardMemories(THREE,site,travelTo){
   };
   const setVisible=on=>{outdoorVisible=Boolean(on);result.setVisible(on);applyColliderEra();};
   setEra(result.getEra());
-  return {...result,colliders,setEra,setVisible,update:glider.update,interactives:[glider.control,machine],notes:[
+  return {...result,colliders,setEra,setVisible,play,update:glider.update,interactives:[glider.control,machine],notes:[
     'Outdoor objects follow the hand-drawn layout, later recollections and family photographs. Dimensions and concealed placement details remain provisional.',
     'The white inflatable pool follows IMG_9949, with an estimated 1.80 m outside diameter, 0.20 m rim height and about 0.10 m of shallow water. Original little blue fish and boat marks evoke its printed vinyl.',
     'The photographed hammock is an open cotton rope net with wooden spreaders, anchored directly to the garage east wall and nearby tree. Jared requested that its bed allow walking through; the garage wall and tree trunk remain solid. A small slatted child swing hangs nearby as in the March 1982 image.',
     'The 1981 patio retains the earlier pale turquoise/cream web chairs and slatted table. In 1987, IMG_0053 replaces that set with blue metal armchairs, thick gray cushions with exactly four tuft buttons in a square on each backrest, a circular glass table, a large blue umbrella with white trim, and a flower planter surrounding its pole. The remembered table center stays fixed; exact dimensions, open canopy profile and concealed bracing remain estimates.',
     'IMG_0243 and IMG_0244 refine the corner fern, pale shelf with two curved brackets, blue container, tan plant pot and coiled patio hose. Jared confirms the small wooden mesh-sided bug box belongs on this shelf. Its exact dimensions and hidden structure are interpreted. The incorrect lantern near the garage hammock attachment is removed, following his correction and IMG_0246.',
     'IMG_0032 and IMG_0101 show a striped woven lawn chair with a tubular aluminum frame. Its lawn position, dimensions and presence in both years are inferred. It leaves existing patio furniture, wall planting and the 1981 spring horse clear.',
-    'The fort keeps its established position, 2.0 m platform and 1.30 m deck. IMG_0247 and IMG_0250 through IMG_0253 refine its low pitched timber roof, open upper windows, broad vertical sides and straight blue slide with wooden rails. Jared confirms the sand bed below the deck and wooden ladder behind it. The new A-frame has broad timber legs and three crossboards from IMG_0245. The timber remains light in 1981 and darker in 1987, with the established black belt swing and era-specific toddler seat or glider. Roof dimensions, sand depth and concealed construction are estimates; elevated climbing is not enabled.',
+    'The fort keeps its established position, 2.0 m platform and 1.30 m deck. IMG_0247 and IMG_0250 through IMG_0253 refine its low pitched timber roof, open upper windows, broad vertical sides and straight blue slide with wooden rails. Jared confirms the sand bed below the deck and wooden ladder behind it. The new A-frame has broad timber legs and three crossboards from IMG_0245. The timber remains light in 1981 and darker in 1987, with the established black belt swing and era-specific toddler seat or glider. Child view can climb the rear ladder, explore the deck, choose the blue slide and ride the era-appropriate swing seats. Roof dimensions, sand depth and concealed construction are estimates.',
     'The orange-and-yellow child table and low benches from IMG_0024 sit on the backyard lawn in both years. The tabletop color, thick rounded edge and orange ends are photo-supported; dimensions, hidden bench structure and placement are inferred. The matching food bowl and cup belong in the kitchen.',
     'Both basketball hoops face the street. The large hoop is mounted at the center of the garage; the other is a low plastic toy.',
     'The driveway Time Machine and the entire cable with its yellow triangular two-handled grip appear only in 1987, as Jared confirms they were absent in 1981. The Time Machine interaction is also unavailable in 1981. Yellow handhold and trolley pieces keep their original color across the boundary; the neighboring east support tree remains present and monochrome in both years.',
@@ -956,4 +975,38 @@ export function buildBackyardMemories(THREE,site,travelTo){
     'Only solid trunks, pool water/sidewalls, play-structure parts and furniture block movement. The hammock, tree crowns, suspension ropes and cable allow walking through.',
     'The aerial-calibrated house, garage, paving and lot remain unchanged. Grounds separately applies Jared’s taller 1.3716 m front oak and fuller historical bushes; no palm is included.'
   ]};
+}
+
+// Retain the exact authored seat, ropes and chains after the furnishing kit
+// batches them. World-space geometry is transformed around its real beam pivot;
+// no replacement seat, duplicate mesh or per-frame geometry is introduced.
+function createSwingMotion(THREE,model,colliders,definition){
+  const {parent,pivot,seat,motion,id,itemId,name,eras,colliderName}=definition;
+  const rest=parent.matrixWorld.clone(),inverse=rest.clone().invert();
+  const meshes=model.group.children.filter(mesh=>mesh.userData.motion===motion);
+  const solids=colliders.filter(collider=>collider.itemId===itemId&&collider.name===colliderName);
+  const bounds=solids.map(collider=>new THREE.Box3(new THREE.Vector3(collider.minX,collider.minY,collider.minZ),new THREE.Vector3(collider.maxX,collider.maxY,collider.maxZ)));
+  const local=new THREE.Matrix4(),world=new THREE.Matrix4(),seatTransform=rest.clone();
+  const rotation=new THREE.Matrix4(),movedBounds=new THREE.Box3();
+  const origin=new THREE.Vector3(...pivot),rotated=new THREE.Vector3();
+  for(const mesh of meshes)mesh.matrixAutoUpdate=false;
+  function setMotion(amount){
+    const angle=Math.max(-1,Math.min(1,Number.isFinite(amount)?amount:0))*.34;
+    rotation.makeRotationX(angle);rotated.copy(origin).applyMatrix4(rotation);
+    local.copy(rotation).setPosition(origin.x-rotated.x,origin.y-rotated.y,origin.z-rotated.z);
+    if(angle===0){world.identity();seatTransform.copy(rest);}
+    else{world.copy(rest).multiply(local).multiply(inverse);seatTransform.copy(rest).multiply(local);}
+    for(const mesh of meshes){mesh.matrix.copy(world);mesh.matrixWorldNeedsUpdate=true;}
+    for(let i=0;i<solids.length;i++){
+      movedBounds.copy(bounds[i]).applyMatrix4(world);
+      Object.assign(solids[i],{minX:movedBounds.min.x,maxX:movedBounds.max.x,minY:movedBounds.min.y,maxY:movedBounds.max.y,minZ:movedBounds.min.z,maxZ:movedBounds.max.z});
+    }
+  }
+  function seatPose(eyeOffset=0){
+    const point=new THREE.Vector3(seat[0],seat[1]+eyeOffset,seat[2]).applyMatrix4(seatTransform);
+    return {x:point.x,y:point.y,z:point.z};
+  }
+  const restSeat=seatPose(0);
+  return {id,itemId,name,eras:[...eras],yaw:parent.rotation.y,restSeat,meshes,colliders:solids,restColliders:solids.map(collider=>({...collider})),
+    setMotion,seatPose,reset:()=>setMotion(0),isAvailable:()=>model.group.visible&&eras.includes(model.getEra())};
 }

@@ -2,6 +2,12 @@
 
 A browser walkthrough reconstructing the Reser family home at 5706 McKnight in **1981 and 1987**.
 
+## Parent and Child perspectives
+
+The **Parent** and **Child** buttons switch the first-person view. In **1981**, the Parent is the mother at 5 ft 6 in and the Child crawls slowly at 12 inches above the floor. In **1987**, the Parent is 6 ft 3 in and the Child is 45 inches high. The selected role follows the year without changing the scale of the home.
+
+The Parent can drive the cars. The Child can ride the bicycle and tricycle, climb the rear fort ladder, move around on its platform, choose the blue slide, and swing. Use **Space** or touch **Interact** for the displayed action. Role changes safely leave the active activity before updating the perspective. [Controls, permissions, heights and transition details](docs/parent-child-play.md).
+
 ## Room, year and bicycle corrections
 
 The **Lincoln desk** now stands in the northwest living-room corner, opposite the **little decanter table** in the northeast dining-room corner. The desk's walnut writing top, drawers and turned legs are estimated because the supplied views do not resolve its design. In the later **1987** setting, the original ribbed teal sofa moves to the living-room north wall, facing south. Its original geometry is reused, while the family room keeps its later pale-blue sofa. The family-room center table is completely empty in both years.
@@ -615,11 +621,11 @@ The dedicated slideshow verification runs with `node scripts/verify_tv_slideshow
 - **Furnishings / Room names:** compare the furnished and empty layout or show room labels from the room panel. Names are initially hidden so they do not cover the furnishings.
 - **Front / Backyard:** inspect the exterior from ground-level viewpoints.
 - **Walk:** use W/Up and S/Down to move forward/backward. A/Left and D/Right turn. Drag to look. Touch users have a pad that moves forward/backward and turns.
-- **Double speed:** quickly tap forward, release, then press and hold forward again. The second held press enables 2× walking speed or boosted driving speed until released. Touch uses the same quick forward tap, release, then hold on the movement pad. Shift remains an optional keyboard shortcut. The separate speed button and walking arrow tutorial have been removed.
-- **Space / Interact:** enter a nearby car, safely exit a car, or switch the television/computer on and off. The action label changes with context.
-- **Driving:** Up/W accelerates, Down/S brakes then reverses, and Left/Right or A/D steers. A chase camera follows. Cars coast when released and stop against the house, fences, other cars, pool and equipment. A normal 6 m/s speed cap and 12 m/s boost suit the small site; these are arcade controls, not a simulation of each vehicle's real performance.
+- **Double speed:** quickly tap forward, release, then press and hold forward again. The second held press enables 2× walking speed or boosted driving speed until released. The 1981 crawling baby stays slow and does not boost. Touch uses the same quick forward tap, release, then hold on the movement pad. Shift remains an optional keyboard shortcut. The separate speed button and walking arrow tutorial have been removed.
+- **Space / Interact:** perform the displayed action. The Parent can enter and safely exit cars; the Child can ride cycles, climb the fort ladder, choose the slide, or swing. Both can use ordinary household interactions such as the television, computer and closet doors. See [Parent and Child controls](docs/parent-child-play.md).
+- **Driving, Parent only:** Up/W accelerates, Down/S brakes then reverses, and Left/Right or A/D steers. A chase camera follows. Cars coast when released and stop against the house, fences, other cars, pool and equipment. A normal 6 m/s speed cap and 12 m/s boost suit the small site; these are arcade controls, not a simulation of each vehicle's real performance.
 - **Compass:** the Galleria-style green readout shows facing direction and degrees clockwise from north. It follows the viewing camera while walking, driving and orbiting; room plans remain north-up.
-- **Changing views:** pauses the car in its current position. Returning to Walk resumes that car. Choosing **Enter this room** parks the car and moves the visitor to clear floor inside the selected room. Losing focus or hiding the browser tab clears held controls and stops the car.
+- **Changing views:** pauses the current car, cycle or play activity. Returning to Walk resumes it. Choosing **Enter this room** leaves the activity and moves the visitor to clear floor inside the selected room. Losing focus or hiding the browser tab clears held controls and pauses active motion.
 - **Walk inside:** starts in the entrance hall. The front doors open as you approach. The rear entrances and room passages stay open. Use Space or Interact near a closet handle to operate its doors. The child and office leaves fold outward; the upper hall leaf opens inward. Selecting the child closet or its detail views opens its doors.
 - **Dimensions:** show approximate metric dimensions and selected imperial equivalents.
 - **High detail / Lighter detail:** adjust graphics load.

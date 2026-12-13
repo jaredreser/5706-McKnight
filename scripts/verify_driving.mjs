@@ -46,6 +46,26 @@ function restoreParked(){
   }
 }
 
+check('Only a parent can discover, enter or move a family car',()=>{
+  const {controller:fixtureController,vehicle,colliders}=fixture();fixtureController.release();
+  let canDriveCars=false;
+  const controller=createDrivingController({THREE,site:flatSite,vehicles,colliders,surfaceHeight:()=>0,
+    getProfile:()=>({canDriveCars,bodyHeight:canDriveCars?2.005:.4048})});
+  const approach=sidePoint(vehicle);
+  assert.equal(controller.nearestVehicle(approach),null);
+  assert.equal(controller.enter(vehicle,approach),false);
+  assert.equal(controller.enter(vehicle.id,approach),false);
+  canDriveCars=true;
+  assert.equal(controller.nearestVehicle(approach),vehicle);
+  assert(controller.enter(vehicle,approach));run(controller,.3,{forward:1});
+  assert(controller.active.speed>0);
+  canDriveCars=false;
+  const position=vehicle.group.position.clone();run(controller,.3,{forward:1});
+  assert(vehicle.group.position.equals(position),'Revoked permission cannot keep moving a car');
+  assert.equal(controller.active.speed,0);
+  assert(controller.exit(),'A safe exit stays available even after permission is revoked');
+});
+
 check('Mustang, Volvo and Jeep all accelerate in the direction of their noses',()=>{
   for(const id of ['mustang','volvo','jeep']){
     const {controller,vehicle}=fixture(id);
@@ -248,11 +268,14 @@ check('the real backyard pool remains solid even though low street curbs are dri
 check('a car can pass through each open garage bay without a hidden volume barrier',()=>{
   for(const bay of house.garage.doorways){
     const controller=propertyController(),volvo=vehicles.instances.find(v=>v.id==='volvo');
-    vehicles.updatePose(volvo,{x:bay.centerX,z:house.garage.frontZ+3.1,y:site.yardHeight,yaw:0});
+    // The small green bicycle occupies the east edge of the east bay. Keep
+    // its real collision and use the clear approach through the same doorway.
+    const approachX=bay.centerX-(bay.id==='garage-east-bay'?.32:0);
+    vehicles.updatePose(volvo,{x:approachX,z:house.garage.frontZ+3.1,y:site.yardHeight,yaw:0});
     assert.equal(controller.enter(volvo,sidePoint(volvo)),true,'Driver can approach on the clear garage apron');
     run(controller,1.8,{forward:1});controller.stop();
     assert.ok(volvo.group.position.z<house.garage.frontZ-1,`${bay.id} remains blocked by an old garage volume`);
-    near(volvo.group.position.x,bay.centerX,.005);
+    near(volvo.group.position.x,approachX,.005);
     near(volvo.group.position.y,house.garage.floorY,.01);
     controller.release();
   }

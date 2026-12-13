@@ -1,7 +1,7 @@
 /** Two remembered years, switched without rebuilding the scene. */
 export const rememberedYears=Object.freeze([1981,1987]);
 
-export function createEraControls({document,initialYear=1987,onChange=()=>{},onActivate=()=>{}}){
+export function createEraControls({document,initialYear=1987,beforeChange=()=>true,onChange=()=>{},onActivate=()=>{}}){
   let year=rememberedYears.includes(Number(initialYear))?Number(initialYear):1987;
   const buttons=[...document.querySelectorAll('button[data-year]')];
   function paint(){
@@ -18,7 +18,9 @@ export function createEraControls({document,initialYear=1987,onChange=()=>{},onA
     const value=Number(next);
     if(!rememberedYears.includes(value))return false;
     if(value===year){paint();return false;}
-    const previous=year;year=value;paint();
+    const previous=year;
+    if(beforeChange(value,previous)===false){paint();return false;}
+    year=value;paint();
     if(notify)onChange(year,previous);
     return true;
   }

@@ -97,13 +97,16 @@ export function addPlaysetDetails(T,kit,h){
       batch.get(key).push(mesh);mesh.matrixAutoUpdate=false;
     }
     const solids=colliders.filter(c=>c.itemId==='backyard-horse-swing');
+    const restSolids=solids.map(solid=>({minX:solid.minX,maxX:solid.maxX,minY:solid.minY,maxY:solid.maxY,minZ:solid.minZ,maxZ:solid.maxZ}));
     const pivot=new T.Vector3(),rot=new T.Matrix4(),world=new T.Matrix4();
+    const seatTransform=rest.clone();
     function pose(name,from,to,angle,bounds){
       // The kit bakes world coordinates, so conjugate local motion into world space.
       pivot.set(0,...from).applyAxisAngle(V(1,0,0),angle);
       rot.makeRotationX(angle).setPosition(0,to[0]-pivot.y,to[1]-pivot.z);
       world.copy(rest).multiply(rot).multiply(inverse);
       for(const mesh of batch.get(name)){mesh.matrix.copy(world);mesh.matrixWorldNeedsUpdate=true;}
+      if(name==='glider-seat')seatTransform.copy(world).multiply(rest);
       if(bounds){
         const [solid,lo,hi]=bounds;
         const box=new T.Box3(V(...lo),V(...hi)).applyMatrix4(world.multiply(rest));
@@ -125,15 +128,31 @@ export function addPlaysetDetails(T,kit,h){
       pose('glider-seat',B,b.toArray(),angle(tail,b),[solids[0],[-.105,.47,-.491],[.105,.80,.319]]);
       pose('glider-post',A,a.toArray(),angle(handle,a),[solids[1],[-.358,.102,.147],[.358,1.014,.348]]);
     }
-    let elapsed=0,running=false;
+    let elapsed=0,running=false,riding=false;
     const isAvailable=()=>model.group.visible&&model.getEra()===1987;
     const control={id:'glider-push',x:gx,y:floorY+1.02,z:gz,range:1.95,isAvailable,
       getPrompt:()=>running?'Stop glider':'Push glider',
       getState:()=>({running,elapsed}),
-      activate(){if(!isAvailable())return;running=!running;elapsed=0;move(0);}};
-    return {control,update(dt){
+      activate(){if(!isAvailable()||riding)return;running=!running;elapsed=0;move(0);}};
+    function restPose(){
+      for(const meshes of batch.values())for(const mesh of meshes){mesh.matrix.identity();mesh.matrixWorldNeedsUpdate=true;}
+      seatTransform.copy(rest);solids.forEach((solid,i)=>Object.assign(solid,restSolids[i]));
+    }
+    function stop(){elapsed=0;running=false;riding=false;restPose();}
+    function setRidePose(amount){
+      if(!isAvailable()){stop();return;}
+      running=false;riding=true;elapsed=0;
+      const value=Math.max(-1,Math.min(1,Number.isFinite(amount)?amount:0));
+      if(value===0)restPose();else move(value);
+    }
+    function seatPose(eyeOffset=0){
+      const point=V(0,.64+eyeOffset,-.12).applyMatrix4(seatTransform);
+      return {x:point.x,y:point.y,z:point.z};
+    }
+    return {control,stop,setRidePose,seatPose,meshes:[...batch.values()].flat(),colliders:solids,update(dt){
+      if(riding){if(!isAvailable())stop();return;}
       if(!running)return;
-      elapsed+=dt;
+      elapsed+=Math.max(0,Math.min(.05,Number.isFinite(dt)?dt:0));
       if(!isAvailable()||elapsed>=12){elapsed=0;running=false;}
       move(Math.sin(elapsed*Math.PI*.84)*Math.exp(-elapsed*.26)*Math.min(1,12-elapsed));
     }};

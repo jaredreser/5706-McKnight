@@ -23,9 +23,12 @@ import {createClosetToyAssets} from './closet-toy-assets.js';
 import {createTVPhotoSlideshow} from './tv-photo-slideshow.js';
 import {tvPhotoSlides} from './tv-photo-catalog.js';
 import {createDrivingController} from './driving.js';
+import {createCycleRidingController} from './cycle-riding.js';
+import {createBackyardPlayController} from './backyard-play.js';
+import {createPerspectiveControls} from './perspective-controls.js';
 import {createGameInput} from './game-input.js';
 import {createCompass} from './compass.js';
-import {walkView,walkingFov} from './walk-view.js';
+import {walkView,walkingFov,getPerspectiveProfile} from './walk-view.js';
 import {daylightSky,buildDaylightSky} from './sky.js';
 
 const $=s=>document.querySelector(s);
@@ -99,7 +102,12 @@ const dresserMirror=createDresserMirror(THREE,renderer,scene,furnishings,floorPl
 const hallMirror=createHallMirror(THREE,renderer,scene,furnishings,floorPlan);
 const bedroomMirror=createBedroomMirror(THREE,renderer,scene,furnishings,floorPlan);
 const colliders=[...house.colliders,...grounds.colliders,...neighborhood.colliders,...interior.colliders,...vehicles.colliders,...furnishings.colliders,...backyard.colliders,...photoProps.colliders];
-const driving=createDrivingController({THREE,site,vehicles,colliders,surfaceHeight});
+const initialPerspective=new URL(location.href).searchParams.get('perspective')==='child'?'child':'parent';
+let perspectiveControls;
+const currentProfile=()=>getPerspectiveProfile(furnishings.getEra(),perspectiveControls?.getPerspective()??initialPerspective);
+const driving=createDrivingController({THREE,site,vehicles,colliders,surfaceHeight,getProfile:currentProfile});
+const cycles=createCycleRidingController({THREE,site,photoProps,garage:house.garage,colliders,surfaceHeight,getProfile:currentProfile});
+const play=createBackyardPlayController({THREE,site,backyard,colliders,surfaceHeight,getProfile:currentProfile});
 const input=createGameInput();
 scene.add(new THREE.AmbientLight(0xfff1de,.20));
 const selectedOutline=new THREE.Group();selectedOutline.name='Selected room';scene.add(selectedOutline);
@@ -133,7 +141,7 @@ let view='walk',yaw=.40,pitch=.63,distance=55,target=new THREE.Vector3(-1,0,-8),
 const startX=site.house.frontDoorX,startZ=(site.sidewalk.z0+site.sidewalk.z1)/2;
 // Detail links use a lower eye and a tighter field until the first step.
 let detailView=null;
-let walkYaw=0,walkPitch=0,walkPos=new THREE.Vector3(startX,surfaceHeight(startX,startZ)+walkView.eyeHeight,startZ);
+let walkYaw=0,walkPitch=0,walkPos=new THREE.Vector3(startX,surfaceHeight(startX,startZ)+currentProfile().eyeHeight,startZ);
 let selectedRoom=null,showRoomNames=false,hasWalked=false;
 const keys=input.keys;const touches=new Map();let drag=null,pinchDistance=0;
 function orbitCamera(){const horizontal=distance*Math.cos(pitch);perspective.position.set(target.x+Math.sin(yaw)*horizontal,target.y+distance*Math.sin(pitch),target.z+Math.cos(yaw)*horizontal);perspective.lookAt(target);}
@@ -141,7 +149,7 @@ const isPlan=()=>view==='plan'||view==='rooms';
 function resizePlan(){const aspect=innerWidth/innerHeight;const halfHeight=view==='rooms'?Math.max(10.8,9.4/aspect):Math.max(27,15/aspect);ortho.left=-halfHeight*aspect;ortho.right=halfHeight*aspect;ortho.top=halfHeight;ortho.bottom=-halfHeight;ortho.updateProjectionMatrix();}
 function updatePerspectiveLens(force=false){
   let fov=view==='walk'&&!driving.active?walkingFov(perspective.aspect):walkView.orbitFov;
-  if(view==='walk'&&!driving.active&&detailView?.fov){
+  if(view==='walk'&&!driving.active&&!cycles.active&&!play.active&&detailView?.fov){
     const halfAngle=detailView.fov*Math.PI/360;
     // Keep paired toys together even when a phone is turned upright.
     const fit=Math.min(1,perspective.aspect/(detailView.frameAspect||1));
@@ -150,8 +158,8 @@ function updatePerspectiveLens(force=false){
   if(force||Math.abs(perspective.fov-fov)>1e-8){perspective.fov=fov;perspective.updateProjectionMatrix();}
 }
 function chooseView(next,spawn=null){
-  resetControls();driving.pause();view=next;
-  if(spawn){driving.release();detailView=null;}
+  resetControls();driving.pause();cycles.pause();play.pause();view=next;
+  if(spawn){driving.release();cycles.release();play.release();detailView=null;}
   updatePerspectiveLens();
   document.body.dataset.mode=next==='walk'?(driving.active?'drive':'walk'):next;
   for(const btn of document.querySelectorAll('[data-view]')){const active=btn.dataset.view===next;btn.classList.toggle('selected',active);btn.setAttribute('aria-pressed',active);}
@@ -171,7 +179,7 @@ function chooseView(next,spawn=null){
   } else {
     camera=perspective;perspective.up.set(0,1,0);
     if(next==='walk'){
-      if(spawn||!hasWalked){detailView=null;const [x,z]=spawn||[startX,startZ];walkPos.set(x,surfaceHeight(x,z)+walkView.eyeHeight,z);walkYaw=0;walkPitch=0;}
+      if(spawn||!hasWalked){detailView=null;const [x,z]=spawn||[startX,startZ];walkPos.set(x,surfaceHeight(x,z)+currentProfile().eyeHeight,z);walkYaw=0;walkPitch=0;}
       hasWalked=true;updatePlayHUD();
     }
     else if(next==='front'){target.set(0,1.85,-1.3);yaw=0;pitch=.015;distance=25.5;orbitCamera();}
@@ -239,7 +247,7 @@ function pointerMove(e){
   if(touches.size===2){if(tapStart)tapStart.moved=true;const p=[...touches.values()],d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);if(pinchDistance>0){const f=pinchDistance/d;if(isPlan()){ortho.zoom=THREE.MathUtils.clamp(ortho.zoom/f,.45,6);ortho.updateProjectionMatrix();}else distance=THREE.MathUtils.clamp(distance*f,6,110);}pinchDistance=d;drag=null;return;}
   if(!drag){drag={id:e.pointerId,x:e.clientX,y:e.clientY,button:e.button};return;}
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;
-  if(view==='walk'){if(!driving.active){walkYaw-=dx*.004;walkPitch=THREE.MathUtils.clamp(walkPitch-dy*.003,-1.15,1.15);}}
+  if(view==='walk'){if(!driving.active&&!cycles.active){walkYaw-=dx*.004;walkPitch=THREE.MathUtils.clamp(walkPitch-dy*.003,-1.15,1.15);}}
   else if(isPlan()){const scale=(ortho.top-ortho.bottom)/(innerHeight*ortho.zoom);ortho.position.x-=dx*scale;ortho.position.z-=dy*scale;}
   else if(drag.button===2||keys.has('ShiftLeft')){const s=distance*.0012;target.x-=dx*s*Math.cos(yaw);target.z+=dx*s*Math.sin(yaw);target.y=THREE.MathUtils.clamp(target.y+dy*s,-.1,7);}
   else{yaw-=dx*.005;pitch=THREE.MathUtils.clamp(pitch+dy*.004,.015,1.47);}
@@ -252,7 +260,7 @@ function pointerUp(e){
   touches.delete(e.pointerId);drag=null;pinchDistance=0;tapStart=null;
 }
 canvas.addEventListener('pointerdown',pointerDown);canvas.addEventListener('pointermove',pointerMove);canvas.addEventListener('pointerup',pointerUp);canvas.addEventListener('pointercancel',pointerUp);canvas.addEventListener('contextmenu',e=>e.preventDefault());
-canvas.addEventListener('wheel',e=>{e.preventDefault();const f=Math.exp(e.deltaY*.001);if(isPlan()){ortho.zoom=THREE.MathUtils.clamp(ortho.zoom/f,.45,6);ortho.updateProjectionMatrix();}else if(view==='walk'){if(!driving.active)moveWalk(0,-Math.sign(e.deltaY)*.20);}else distance=THREE.MathUtils.clamp(distance*f,6,110);},{passive:false});
+canvas.addEventListener('wheel',e=>{e.preventDefault();const f=Math.exp(e.deltaY*.001);if(isPlan()){ortho.zoom=THREE.MathUtils.clamp(ortho.zoom/f,.45,6);ortho.updateProjectionMatrix();}else if(view==='walk'){if(!driving.active&&!cycles.active&&!play.active)moveWalk(0,-Math.sign(e.deltaY)*.20*(currentProfile().isCrawling?.2:1));}else distance=THREE.MathUtils.clamp(distance*f,6,110);},{passive:false});
 const gameKeys=new Set(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD','Space','ShiftLeft','ShiftRight']);
 window.addEventListener('keydown',e=>{
   const focusedUI=e.target instanceof Element?e.target.closest('button,input,select,textarea,a,[contenteditable="true"]'):null;
@@ -264,8 +272,8 @@ window.addEventListener('keydown',e=>{
   if(fresh&&e.code==='KeyR')chooseView('front');
 });
 window.addEventListener('keyup',e=>input.setKey(e.code,false,performance.now()));
-window.addEventListener('blur',()=>{resetControls();driving.pause();});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){resetControls();driving.pause();}});
+window.addEventListener('blur',()=>{resetControls();driving.pause();cycles.pause();play.pause();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){resetControls();driving.pause();cycles.pause();play.pause();}});
 let joyId=null;
 function resetControls(){
   input.clear();joyId=null;touches.clear();drag=null;pinchDistance=0;
@@ -280,6 +288,25 @@ $('#interact').addEventListener('click',()=>{interact();canvas.focus({preventScr
 
 let messageUntil=0;
 function notifyPlayer(message){$('#interaction-message').textContent=message;$('#interaction-message').hidden=false;messageUntil=performance.now()+3100;}
+function playerPose(){return {x:walkPos.x,y:walkPos.y,z:walkPos.z,yaw:walkYaw,pitch:walkPitch};}
+function placeWalker(point,profile=currentProfile()){
+  walkPos.set(point.x,surfaceHeight(point.x,point.z)+profile.eyeHeight,point.z);
+  if(Number.isFinite(point.yaw))walkYaw=point.yaw;
+  walkPitch=0;detailView=null;
+}
+function adoptPlayPose(pose){
+  if(!pose)return;
+  walkPos.set(pose.x,pose.y,pose.z);
+  if(Number.isFinite(pose.yaw))walkYaw=pose.yaw;
+  if(Number.isFinite(pose.pitch))walkPitch=pose.pitch;
+}
+function leaveActivity(){
+  const controller=driving.active?driving:cycles.active?cycles:play.active?play:null;
+  if(!controller)return true;
+  const point=controller.exit();
+  if(!point){controller.pause();notifyPlayer('Move to a clear spot to get off first.');return false;}
+  placeWalker(point);resetControls();return true;
+}
 // An interaction must be reachable in this room, not through a wall or window.
 function visibleInteraction(target){
   const end=new THREE.Vector3(target.x,target.y??1.35,target.z),direction=end.clone().sub(walkPos),length=direction.length();
@@ -295,12 +322,17 @@ function visibleInteraction(target){
 function interactionTarget(){
   if(view!=='walk')return null;
   if(driving.active)return {kind:'exit',label:'Get out'};
+  if(cycles.active){const target=cycles.interactionTarget(playerPose());return target?{kind:'cycle',target,label:target.label}:null;}
+  if(play.active){const target=play.interactionTarget(playerPose());return target?{kind:'play',target,label:target.label}:null;}
   const car=driving.nearestVehicle(walkPos);
   if(car)return {kind:'car',car,label:`Drive ${car.id==='mustang'?'Mustang':car.id==='volvo'?'Volvo':'Jeep'}`};
+  if(currentProfile().canRideCycles){const target=cycles.interactionTarget(playerPose());if(target)return {kind:'cycle',target,label:target.label};}
+  if(currentProfile().canPlay){const target=play.interactionTarget(playerPose());if(target)return {kind:'play',target,label:target.label};}
   let nearest=null,distance=Infinity;
   const targets=[...(furnishings.group.visible?furnishings.interactives:[]),...interior.closet.interactives,...interior.bedroomCloset.interactives,...interior.closetDoors.interactives,...(backyard.group.visible?backyard.interactives:[]),...(house.garage?.interactives||[])];
   for(const target of targets){
     if(target.isAvailable&&!target.isAvailable())continue;
+    if(target.id==='glider-push'&&!currentProfile().canPlay)continue;
     const d=Math.hypot(target.x-walkPos.x,target.z-walkPos.z);
     if(d<distance&&d<=(target.range??1.8)&&visibleInteraction(target)){nearest=target;distance=d;}
   }
@@ -311,10 +343,19 @@ function interact(){
   if(choice.kind==='exit'){
     const point=driving.exit();
     if(!point){driving.stop();notifyPlayer('Move to a clear spot to get out.');return;}
-    walkPos.set(point.x,surfaceHeight(point.x,point.z)+walkView.eyeHeight,point.z);walkYaw=point.yaw;walkPitch=0;
+    placeWalker(point);
     resetControls();
   }else if(choice.kind==='car'){
-    if(driving.enter(choice.car,walkPos)){resetControls();notifyPlayer('Up to drive · Left / right to steer · Down to brake');}
+    if(driving.enter(choice.car,walkPos)){detailView=null;resetControls();notifyPlayer('Up to drive · Left / right to steer · Down to brake');}
+  }else if(choice.kind==='cycle'||choice.kind==='play'){
+    const controller=choice.kind==='cycle'?cycles:play,wasActive=Boolean(controller.active);
+    const result=choice.target.activate(playerPose());
+    if(result&&Number.isFinite(result.x)&&Number.isFinite(result.z))placeWalker(result);
+    if(result!==false&&result!==null){
+      detailView=null;resetControls();
+      if(!wasActive&&controller.active)notifyPlayer(choice.kind==='cycle'?'Up to pedal · Left / right to steer · Space to get off':'Space or Interact to choose your next action');
+      else if(typeof result==='string')notifyPlayer(result);
+    }else if(wasActive&&controller.active)notifyPlayer('Move to a clear spot to get off.');
   }else{
     const result=choice.target.activate(walkPos);
     if(typeof result==='string')notifyPlayer(result);
@@ -324,22 +365,22 @@ function interact(){
 function updatePlayHUD(){
   if(view!=='walk')return;
   updatePerspectiveLens();
-  const active=driving.active,command=input.sample(),choice=interactionTarget();
-  document.body.dataset.mode=active?'drive':'walk';
+  const active=driving.active,cycle=cycles.active,playing=play.active,profile=currentProfile(),command=input.sample(),choice=interactionTarget();
+  document.body.dataset.mode=active?'drive':cycle?'cycle':playing?'play':'walk';
   $('#interact').disabled=!choice;$('#interact-label').textContent=choice?.label||'Interact';
   const onOurLot=walkPos.x>=site.lot.x0&&walkPos.x<=site.lot.x1&&walkPos.z>=site.lot.z0&&walkPos.z<=site.lot.z1;
   const onFrontWalk=walkPos.x>=site.lot.x0&&walkPos.x<=site.lot.x1&&walkPos.z>=site.sidewalk.z0&&walkPos.z<=site.sidewalk.z1;
   const onStreet=walkPos.z>=site.street.z0&&walkPos.z<=site.street.z1;
-  $('#location-name').textContent=active?active.vehicle.name:roomAt(walkPos.x,walkPos.z)?.name||(onFrontWalk?'Front sidewalk':onOurLot?'House and yard':onStreet?'McKnight Street':'The neighborhood');
-  $('#location-eyebrow').textContent=`${active?'Out for a drive':'Coming home'} · ${eraControls.getYear()}`;
-  $('#location-detail').hidden=!active;
-  if(active)$('#location-detail').textContent=`${Math.round(Math.abs(active.speed)*2.23694)} mph`;
-  $('#walk-location').classList.toggle('boosting',command.boost);
+  $('#location-name').textContent=active?active.vehicle.name:cycle?cycle.cycle.name:playing?(playing.name||'Backyard play'):roomAt(walkPos.x,walkPos.z)?.name||(onFrontWalk?'Front sidewalk':onOurLot?'House and yard':onStreet?'McKnight Street':'The neighborhood');
+  $('#location-eyebrow').textContent=`${profile.isCrawling&&!cycle&&!playing?'Baby crawling':profile.label+' view'} · ${eraControls.getYear()}`;
+  $('#location-detail').hidden=!active&&!cycle;
+  if(active||cycle)$('#location-detail').textContent=`${Math.round(Math.abs((active||cycle).speed)*2.23694)} mph`;
+  $('#walk-location').classList.toggle('boosting',command.boost&&profile.boostMultiplier>1);
 }
-function blocked(x,z){
-  const r=.22,floor=surfaceHeight(x,z);
+function blocked(x,z,profile=currentProfile()){
+  const r=profile.radius,floor=surfaceHeight(x,z);
   if(x<site.bounds.x0||x>site.bounds.x1||z<site.bounds.z0||z>site.bounds.z1)return true;
-  return colliders.some(c=>c.enabled!==false&&(c.maxY??Infinity)>floor+.06&&(c.minY??-Infinity)<floor+1.85&&x>c.minX-r&&x<c.maxX+r&&z>c.minZ-r&&z<c.maxZ+r);
+  return colliders.some(c=>c.enabled!==false&&(c.maxY??Infinity)>floor+.06&&(c.minY??-Infinity)<floor+profile.bodyHeight&&x>c.minX-r&&x<c.maxX+r&&z>c.minZ-r&&z<c.maxZ+r);
 }
 function moveWalk(strafe,forward){
   if(forward||strafe)detailView=null;
@@ -355,7 +396,7 @@ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();$('#error').hi
 let previous=performance.now(),frames=0;
 function garageOpeningOccupied(zone){
   if(view==='walk'&&!driving.active&&walkPos.x>zone.minX-.22&&walkPos.x<zone.maxX+.22&&walkPos.z>zone.minZ-.22&&walkPos.z<zone.maxZ+.22)return true;
-  return vehicles.colliders.some(c=>c.enabled!==false&&c.maxX>zone.minX&&c.minX<zone.maxX&&c.maxZ>zone.minZ&&c.minZ<zone.maxZ);
+  return colliders.some(c=>(c.vehicleId||c.cycleId)&&c.enabled!==false&&c.maxX>zone.minX&&c.minX<zone.maxX&&c.maxZ>zone.minZ&&c.minZ<zone.maxZ);
 }
 function animate(now){
   requestAnimationFrame(animate);const dt=Math.min((now-previous)/1000,.04);previous=now;
@@ -364,30 +405,41 @@ function animate(now){
     furnishings.update(dt);backyard.update(dt);
     house.garage?.controls.update(dt,{occupied:garageOpeningOccupied});
   }
-  if(view==='walk'){
+  if(view==='walk'&&!document.hidden){
     const command=input.sample();
     if(driving.active){
       driving.update(dt,command);const pose=driving.cameraPose();perspective.position.copy(pose.position);perspective.lookAt(pose.target);
+    }else if(cycles.active){
+      cycles.update(dt,command);const pose=cycles.cameraPose();
+      if(pose){walkPos.copy(pose.position);walkYaw=pose.yaw;walkPitch=pose.pitch;perspective.position.copy(pose.position);perspective.lookAt(pose.target);}
+    }else if(play.active){
+      const previousPhase=play.active.phase;
+      adoptPlayPose(play.update(dt,{...command,yaw:walkYaw,pitch:walkPitch},playerPose()));
+      if(previousPhase==='climbing'&&play.active?.phase==='fort')notifyPlayer('Walk to the slide or ladder, then use Space or Interact.');
+      perspective.position.copy(walkPos);perspective.rotation.order='YXZ';perspective.rotation.set(walkPitch,walkYaw,0);
     }else{
-      walkYaw-=command.steer*1.85*dt;const speed=1.75*(command.boost?2:1);
+      const profile=currentProfile();
+      walkYaw-=command.steer*profile.turnSpeed*dt;const speed=profile.walkSpeed*(command.boost?profile.boostMultiplier:1);
       moveWalk(0,command.forward*dt*speed);
+      const height=detailView?.height??profile.eyeHeight;
+      walkPos.y=THREE.MathUtils.lerp(walkPos.y,surfaceHeight(walkPos.x,walkPos.z)+height,Math.min(1,dt*12));
+      perspective.position.copy(walkPos);perspective.rotation.order='YXZ';perspective.rotation.set(walkPitch,walkYaw,0);
+    }
+    if(!driving.active){
       house.updateDoors(walkPos,dt);
       interior.closet.update(walkPos,dt);
       interior.bedroomCloset.update(walkPos,dt);
       interior.closetDoors.update(walkPos,dt);
-      const height=detailView?.height??walkView.eyeHeight;
-      walkPos.y=THREE.MathUtils.lerp(walkPos.y,surfaceHeight(walkPos.x,walkPos.z)+height,Math.min(1,dt*12));
-      perspective.position.copy(walkPos);perspective.rotation.order='YXZ';perspective.rotation.set(walkPitch,walkYaw,0);
     }
     if(frames%8===0)updatePlayHUD();
-  }else if(!isPlan())orbitCamera();
+  }else if(view!=='walk'&&!isPlan())orbitCamera();
   if(!$('#interaction-message').hidden&&now>messageUntil)$('#interaction-message').hidden=true;
   // A plan is north-up. Other views report the actual viewing direction,
   // avoiding opposite yaw conventions between walking and a car chase camera.
   if(isPlan())compass.update(0);
   else{camera.getWorldDirection(compassDirection);compass.update(Math.atan2(compassDirection.x,-compassDirection.z));}
   if(isPlan())$('#scale-bar div').style.width=`${5*innerHeight/(ortho.top-ortho.bottom)*ortho.zoom}px`;
-  const reflecting=view==='walk'&&!driving.active&&!document.hidden;
+  const reflecting=view==='walk'&&!driving.active&&!cycles.active&&!play.active&&!document.hidden;
   const reflectionState=furnishings.getEra()+interior.bedroomCloset.door.rotation.y+(frames===0?10:0);
   bedroomMirror.update(camera,reflecting,lowQuality,reflectionState);
   bathroomMirror.update(camera,reflecting,lowQuality,reflectionState);
@@ -396,18 +448,36 @@ function animate(now){
   renderer.render(scene,camera);frames++;
   if(frames===3){$('#loading').classList.add('done');setTimeout(()=>$('#loading').remove(),800);}
 }
-function clearWalkingPosition(){
-  if(driving.active||!blocked(walkPos.x,walkPos.z))return;
+function clearWalkingPoint(profile=currentProfile(),requireWalkablePath=false){
+  if(!blocked(walkPos.x,walkPos.z,profile))return {x:walkPos.x,z:walkPos.z,yaw:walkYaw};
   const currentRoom=roomAt(walkPos.x,walkPos.z),floor=surfaceHeight(walkPos.x,walkPos.z);
   for(let radius=.08;radius<=6;radius+=.08){
     const steps=Math.max(16,Math.ceil(radius*Math.PI*2/.12));
     for(let i=0;i<steps;i++){
       const angle=i/steps*Math.PI*2,x=walkPos.x+Math.cos(angle)*radius,z=walkPos.z+Math.sin(angle)*radius;
       if(currentRoom&&roomAt(x,z)?.id!==currentRoom.id)continue;
-      if(Math.abs(surfaceHeight(x,z)-floor)>.36||blocked(x,z))continue;
-      walkPos.set(x,surfaceHeight(x,z)+walkView.eyeHeight,z);return;
+      if(Math.abs(surfaceHeight(x,z)-floor)>.36||blocked(x,z,profile))continue;
+      if(requireWalkablePath){
+        const count=Math.ceil(radius/.06);let clear=true;
+        for(let j=1;j<=count;j++)if(blocked(walkPos.x+(x-walkPos.x)*j/count,walkPos.z+(z-walkPos.z)*j/count)){clear=false;break;}
+        if(!clear)continue;
+      }
+      return {x,z,yaw:walkYaw};
     }
   }
+  return null;
+}
+function clearWalkingPosition(){
+  if(driving.active||cycles.active||play.active)return;
+  if(!blocked(walkPos.x,walkPos.z)){
+    walkPos.y=surfaceHeight(walkPos.x,walkPos.z)+(detailView?.height??currentProfile().eyeHeight);return;
+  }
+  const point=clearWalkingPoint();if(point)placeWalker(point);
+}
+function prepareYearChange(){
+  resetControls();driving.pause();
+  if((cycles.active||play.active)&&!leaveActivity())return false;
+  return true;
 }
 function applyYear(year,{announce=true}={}){
   const disabled=new Set(colliders.filter(c=>c.enabled===false));
@@ -416,7 +486,9 @@ function applyYear(year,{announce=true}={}){
   $('#room-drawing').setAttribute('href',year===1981?'./previews/furnished-plan-1981.svg':'./previews/furnished-plan.svg');
   // A newly visible crib or outdoor toy must not trap a visitor or parked car.
   driving.clearNewObstacles(colliders.filter(c=>disabled.has(c)&&c.enabled!==false));
+  cycles.clearNewObstacles(colliders.filter(c=>disabled.has(c)&&c.enabled!==false));
   clearWalkingPosition();
+  perspectiveControls?.refresh();
   updateMeasures(year);if(selectedRoom)selectRoom(selectedRoom);updatePlayHUD();
   if(announce){
     notifyPlayer(String(year));
@@ -428,7 +500,22 @@ const requestedYear=Number(new URL(location.href).searchParams.get('year'));
 // Runtime year controls and model setters accept only the corrected years.
 const legacyYearAliases={1982:1981,1986:1987};
 const initialYear=legacyYearAliases[requestedYear]??requestedYear;
-const eraControls=createEraControls({document,initialYear,onChange:year=>applyYear(year),onActivate:()=>renderer.domElement.focus({preventScroll:true})});
+const eraControls=createEraControls({document,initialYear,beforeChange:prepareYearChange,onChange:year=>applyYear(year),onActivate:()=>renderer.domElement.focus({preventScroll:true})});
+perspectiveControls=createPerspectiveControls({
+  document,initialPerspective,getYear:()=>eraControls.getYear(),
+  beforeChange:next=>{
+    if(!leaveActivity())return false;
+    const profile=getPerspectiveProfile(eraControls.getYear(),next),point=clearWalkingPoint(profile,true);
+    if(!point){notifyPlayer('Move into an open space to change views.');return false;}
+    placeWalker(point,profile);resetControls();return true;
+  },
+  onChange:()=>{detailView=null;chooseView('walk');updatePlayHUD();},
+  onActivate:(_role,{accepted=true}={})=>{
+    if(!accepted){renderer.domElement.focus({preventScroll:true});return;}
+    if(!driving.active&&!cycles.active&&!play.active)placeWalker({x:walkPos.x,z:walkPos.z,yaw:walkYaw});
+    chooseView('walk');
+  },
+});
 applyYear(eraControls.getYear(),{announce:false});
 const initialView=new URL(location.href).searchParams.get('view');
 const interiorViews={
@@ -550,4 +637,8 @@ else if(initialView==='front-brass'){
 requestAnimationFrame(animate);
 
 // Small read-only inspection surface for verifying the geometry and running view checks.
-window.mcknight={site,calibration,floorPlan,scene,renderer,house,grounds,neighborhood,propertyColor,interior,vehicles,furnishings,backyard,photoProps,driving,tvSlideshow,get year(){return eraControls.getYear();},setYear:eraControls.setYear,get camera(){return camera;},get view(){return view;},get player(){return {x:walkPos.x,z:walkPos.z,yaw:walkYaw};},chooseView,get statistics(){return{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries};}};
+window.mcknight={site,calibration,floorPlan,scene,renderer,house,grounds,neighborhood,propertyColor,interior,vehicles,furnishings,backyard,photoProps,driving,cycles,play,tvSlideshow,
+  get year(){return eraControls.getYear();},setYear:eraControls.setYear,
+  get perspective(){return perspectiveControls.getPerspective();},get profile(){return currentProfile();},setPerspective:perspectiveControls.setPerspective,
+  get camera(){return camera;},get view(){return view;},get player(){return {x:walkPos.x,z:walkPos.z,yaw:walkYaw};},get pose(){return playerPose();},chooseView,
+  get statistics(){return{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries};}};

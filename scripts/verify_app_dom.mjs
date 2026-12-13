@@ -87,6 +87,9 @@ const views=[...html.matchAll(/<button[^>]+data-view="([^"]+)"[^>]*>/g)].map(mat
 const years=[...html.matchAll(/<button[^>]+data-year="([^"]+)"[^>]*>([\s\S]*?)<\/button>/g)].map(match=>{
   const element=new ElementMock('button');element.dataset.year=match[1];element.textContent=match[2].replace(/<[^>]+>/g,'').trim();return element;
 });
+const perspectives=[...html.matchAll(/<button[^>]+data-perspective="([^"]+)"[^>]*>/g)].map(match=>{
+  const element=new ElementMock('button');element.dataset.perspective=match[1];return element;
+});
 elements.set('#scale-bar div',new ElementMock('div'));
 globalThis.Element=ElementMock;
 globalThis.document={
@@ -96,6 +99,7 @@ globalThis.document={
   querySelectorAll(selector){
     if(selector==='[data-view]')return views;
     if(selector==='button[data-year]')return years;
+    if(selector==='button[data-perspective]')return perspectives;
     if(selector==='[data-year]')return this.body.dataset.year?[this.body,...years]:years;
     return [];
   },
@@ -251,7 +255,7 @@ try{
   const solid=[...model.house.colliders,...model.grounds.colliders,...model.neighborhood.colliders,...model.interior.colliders,...model.vehicles.colliders,...model.furnishings.colliders,...model.backyard.colliders,...model.photoProps.colliders];
   const occupiesAvatar=(c,x,z)=>{
     const floor=surfaceHeight(x,z);
-    return(c.maxY??Infinity)>floor+.06&&(c.minY??-Infinity)<floor+1.85&&x>c.minX-.22&&x<c.maxX+.22&&z>c.minZ-.22&&z<c.maxZ+.22;
+    return(c.maxY??Infinity)>floor+.06&&(c.minY??-Infinity)<floor+model.profile.bodyHeight&&x>c.minX-.22&&x<c.maxX+.22&&z>c.minZ-.22&&z<c.maxZ+.22;
   };
   const blocked=(x,z)=>solid.some(c=>c.enabled!==false&&occupiesAvatar(c,x,z));
   if(photoView){
@@ -409,7 +413,7 @@ try{
       assert.equal(buttons.hidden,false);
       model.setYear(1981);tick(1);assert.equal(buttons.hidden,true);
       model.setYear(1987);tick(1);assert.equal(buttons.hidden,false);
-      for(const [id,lens,height] of [["child-room",60,1.5],["bulletin",37,1.61],["child-desk",56,1.407],["dolls",32,1.114],["red-shelves",68,1.2],["barn",48,1.685],["alphie",32,0.6],["closet-games",29,0.416],["smu",23,0.349],["dinosaur",28,1.704],["toy-plane",28,0.275],["desk-toys",42,0.409]]){
+      for(const [id,lens,height] of [["child-room",60,model.profile.eyeHeight],["bulletin",37,1.61],["child-desk",56,1.407],["dolls",32,1.114],["red-shelves",68,1.2],["barn",48,1.685],["alphie",32,0.6],["closet-games",29,0.416],["smu",23,0.349],["dinosaur",28,1.704],["toy-plane",28,0.275],["desk-toys",42,0.409]]){
         model.chooseView('rooms');document.querySelector('#see-'+id).fire('click');tick(2);
         assert.equal(model.view,'walk',id+' enters walk mode');
         near(model.camera.fov,lens);
@@ -428,7 +432,7 @@ try{
       assert.equal(document.querySelector('#office-details').hidden,false);
       document.querySelector('#enter-room').fire('click');tick(2);
       near(model.player.x,x);near(model.player.z,z);
-      for(const [id,lens,height] of [['bowl',42,1.255],['desk',60,1.5],['computer',42,1.225],['phone',36,1.226],['hutch',48,1.465],['printer',30,1.218],['incense',28,0.956]]){
+      for(const [id,lens,height] of [['bowl',42,1.255],['desk',60,model.profile.eyeHeight],['computer',42,1.225],['phone',36,1.226],['hutch',48,1.465],['printer',30,1.218],['incense',28,0.956]]){
         model.chooseView('rooms');document.querySelector('#see-'+id).fire('click');tick(2);
         assert.equal(model.view,'walk');near(model.camera.fov,lens);
         near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),height);
@@ -436,7 +440,7 @@ try{
           if(id==='bowl')roomCanvas.fire('wheel',{deltaY:120});
           else{key('ArrowDown');tick(3);key('ArrowDown',false);}
           tick(75);near(model.camera.fov,60);
-          near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),1.50);
+          near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),model.profile.eyeHeight);
         }
       }
     }
@@ -759,10 +763,16 @@ try{
       faceDirection(-normal[0],-normal[1]);key('ArrowUp');
       for(let frame=0;frame<34;frame++){tick();assert(!blocked(model.player.x,model.player.z),`${year}: walking through ${door.roomId} crosses a solid`);}
       key('ArrowUp',false);
-      const inward=(model.player.x-center[0])*normal[0]+(model.player.z-center[1])*normal[1];
+      let inward=(model.player.x-center[0])*normal[0]+(model.player.z-center[1])*normal[1];
+      if(year===1987&&door.roomId==='child-closet'){
+        assert(inward>-.18&&inward<.05,'The taller father stops at the low toy shelf inside the closet');
+        model.setPerspective('child');key('ArrowUp');tick(28);key('ArrowUp',false);
+        inward=(model.player.x-center[0])*normal[0]+(model.player.z-center[1])*normal[1];
+      }
       assert(inward<-.18,`${year}: visitor could not enter ${door.roomId}`);
       const pull=door.interactives[0];
       const closingPoint=door.kind==='folding'?[pull.x+normal[0]*.40,pull.z+normal[1]*.40]:start;
+      model.chooseView('walk',closingPoint);model.setPerspective('parent');
       promptAt(...closingPoint,'Close closet');
       document.querySelector('#interact').fire('click');tick(44);
       near(door.getState().phase,0);assert(!door.getState().open);assert(blocked(...center));
@@ -789,11 +799,16 @@ try{
   clickYear(1987);assert.equal(visibleHangers().size,3);
   assert(!blocked(3.55,-3.355),'Clear approach to portrait shelf');
   const glide=model.backyard.interactives.find(i=>i.id==='glider-push');
-  promptAt(3.11,-20.56,'Push glider');
+  model.chooseView('walk',[3.11,-20.56]);tick(9);
+  assert(!/glider/i.test(document.querySelector('#interact-label').textContent),'The parent cannot use the glider');
+  model.setPerspective('child');
+  // Approach beside the glider, clear of its projecting handle/foot bars.
+  promptAt(3.0747026091,-17.9019436059,'Ride wooden glider');
   const post=model.backyard.group.children.find(o=>o.userData.motion==='glider-post');
-  const rest=post.matrix.clone();space();tick(30);
-  assert(glide.getState().running&&!rest.equals(post.matrix));
-  document.querySelector('#interact').fire('click');assert(!glide.getState().running);
+  const rest=post.matrix.clone();space();tick(90);
+  assert.equal(model.play.active?.id,'playset-glider');assert(!rest.equals(post.matrix),'Riding animates the actual glider');
+  document.querySelector('#interact').fire('click');tick(2);assert(!model.play.active);assert(!glide.getState().running);
+  assert(!blocked(model.player.x,model.player.z));model.setPerspective('parent');
   promptAt(-8.78,6.08,'Travel to 1981');space();tick(9);
   assertYearUI(1981);assert(!glide.isAvailable());
   const timeMachine=model.backyard.interactives.find(i=>i.id==='driveway-travel');
@@ -1027,7 +1042,7 @@ try{
   // These are camera/projection checks, not a claim of live-browser rendering.
   const horizontalFov=()=>2*Math.atan(Math.tan(model.camera.fov*Math.PI/360)*model.camera.aspect)*180/Math.PI;
   model.chooseView('walk',[1.35,-2.5]);tick(2);
-  near(model.camera.position.y-surfaceHeight(1.35,-2.5),1.50);
+  near(model.camera.position.y-surfaceHeight(1.35,-2.5),model.profile.eyeHeight);
   near(model.camera.fov,60);
   const roomPose=model.camera.position.clone();
   resize(390,844);
@@ -1043,7 +1058,89 @@ try{
   assert(model.driving.active);near(model.camera.fov,47);
   key('Space');key('Space',false);tick(2);
   assert.equal(model.driving.active,null);near(model.camera.fov,60);
-  near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),1.50);
+  near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),model.profile.eyeHeight);
+
+  // Exercise the new perspectives through the actual buttons, input handlers,
+  // scene controllers and RAF. Heights are relative to the current floor.
+  const selectPerspective=role=>{
+    perspectives.find(button=>button.dataset.perspective===role).fire('click');tick(2);
+    assert.equal(model.perspective,role);assert.equal(document.body.dataset.perspective,role);
+    assert.equal(document.activeElement,model.renderer.domElement,'Role buttons return keyboard control to the scene');
+    for(const button of perspectives)assert.equal(button.getAttribute('aria-pressed'),String(button.dataset.perspective===role));
+  };
+  for(const [year,role,height,label]of [[1981,'child',.3048,'Baby'],[1981,'parent',1.6764,'Mother'],[1987,'child',1.143,'Child'],[1987,'parent',1.905,'Father']]){
+    spawn();clickYear(year);selectPerspective(role);
+    near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),height);
+    assert(document.querySelector('#perspective-'+role+'-detail').textContent.includes(label));
+    assert.equal(model.profile.canDriveCars,role==='parent');assert.equal(model.profile.canPlay,role==='child');
+  }
+  spawn();clickYear(1981);selectPerspective('child');
+  const crawlStart=player();key('ArrowUp');tick(30);key('ArrowUp',false);
+  const crawlDistance=crawlStart.z-model.player.z;near(crawlDistance,.35*.016*30);
+  spawn();key('ShiftLeft');key('ArrowUp');tick(30);key('ArrowUp',false);key('ShiftLeft',false);
+  near(sidewalkZ-model.player.z,crawlDistance);assert(!document.querySelector('#walk-location').classList.contains('boosting'));
+  selectPerspective('parent');const parentStart=player();key('ArrowUp');tick(30);key('ArrowUp',false);
+  assert(parentStart.z-model.player.z>crawlDistance*4,'The mother walks substantially faster than the baby crawls');
+
+  selectPerspective('parent');approachCar('mustang');selectPerspective('child');
+  assert.equal(model.driving.nearestVehicle(model.pose),null);space();tick(2);assert.equal(model.driving.active,null,'Child Space cannot enter a car');
+  selectPerspective('parent');space();tick(2);assert(model.driving.active,'Parent Space can enter the same car');
+  selectPerspective('child');assert.equal(model.driving.active,null,'Choosing Child safely leaves the parent car');assert(!blocked(model.player.x,model.player.z));
+  near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),.3048);
+
+  clickYear(1987);selectPerspective('child');
+  const approachCycle=kind=>{
+    const cycle=model.cycles.cycles.find(item=>item.kind===kind),b=cycle.bounds;
+    const candidates=[[b.min.x-.36,(b.min.z+b.max.z)/2],[b.max.x+.36,(b.min.z+b.max.z)/2],[(b.min.x+b.max.x)/2,b.min.z-.36],[(b.min.x+b.max.x)/2,b.max.z+.36]];
+    for(const point of candidates){
+      if(blocked(...point))continue;
+      model.chooseView('walk',point);tick(2);
+      if(model.cycles.nearestCycle(model.pose)===cycle){assert.equal(document.querySelector('#interact-label').textContent,'Ride the '+kind);return cycle;}
+    }
+    assert.fail('No grounded clear approach to '+kind);
+  };
+  const bicycle=approachCycle('bicycle');space();tick(3);assert.equal(model.cycles.active?.cycle,bicycle);
+  assert(model.camera.position.distanceTo(bicycle.group.position)<1.8,'The cycle camera sits with the rider rather than behind the bicycle');
+  const parkedBike=bicycle.group.position.clone(),wheelAngle=bicycle.wheels[0].angle;
+  key('ArrowUp');tick(40);key('ArrowUp',false);
+  assert(bicycle.group.position.distanceTo(parkedBike)>.05,'The original bicycle moves under keyboard control');assert.notEqual(bicycle.wheels[0].angle,wheelAngle);
+  const movingBike=bicycle.group.position.clone();setHidden(true);tick(25);assert(bicycle.group.position.equals(movingBike));setHidden(false);
+  model.chooseView('aerial');tick(10);assert(bicycle.group.position.equals(movingBike));model.chooseView('walk');
+  document.querySelector('#interact').fire('click');tick(3);assert.equal(model.cycles.active,null);assert(!blocked(model.player.x,model.player.z));
+  near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),1.143);
+  approachCycle('bicycle');document.querySelector('#interact').fire('click');tick(3);assert(model.cycles.active);
+  clickYear(1981);tick(3);assert.equal(model.cycles.active,null);assert.equal(bicycle.isAvailable(1981),false);
+  near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),.3048);
+  const tricycle=approachCycle('tricycle');document.querySelector('#interact').fire('click');tick(3);assert.equal(model.cycles.active?.cycle,tricycle);
+  key('ShiftLeft');key('ArrowUp');tick(70);key('ArrowUp',false);key('ShiftLeft',false);assert(model.cycles.active.speed<=.42);
+  selectPerspective('parent');assert.equal(model.cycles.active,null);assert(!blocked(model.player.x,model.player.z));
+  assert.equal(model.cycles.nearestCycle(model.pose),null,'Parent cannot remount the tricycle');
+
+  clickYear(1987);selectPerspective('parent');
+  const fort=model.backyard.play.fort,fortCos=Math.cos(fort.yaw),fortSin=Math.sin(fort.yaw),[lx,,lz]=fort.ladder.ground;
+  const ladderPoint=[fort.x+lx*fortCos+lz*fortSin,fort.z-lx*fortSin+lz*fortCos];
+  model.chooseView('walk',ladderPoint);tick(9);assert(!/ladder|swing|glider/i.test(document.querySelector('#interact-label').textContent));
+  selectPerspective('child');assert.equal(document.querySelector('#interact-label').textContent,'Climb the fort ladder');
+  space();tick(205);assert.equal(model.play.active?.kind,'fort');
+  near(model.camera.position.y,fort.deckY+1.143);
+  const deckPosition=model.camera.position.clone();tick(80);assert.equal(model.play.active?.kind,'fort');assert(model.camera.position.equals(deckPosition),'Climbing waits for a separate decision at the top');
+  setHidden(true);const playClock=model.play.getState().time;tick(25);near(model.play.getState().time,playClock);setHidden(false);
+  key('ArrowUp');tick(65);key('ArrowUp',false);tick(9);assert.equal(document.querySelector('#interact-label').textContent,'Slide down the blue slide');
+  document.querySelector('#interact').fire('click');tick(185);assert.equal(model.play.active,null);
+  assert(!blocked(model.player.x,model.player.z));near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),1.143);
+  model.chooseView('walk',ladderPoint);space();tick(40);assert.equal(model.play.active?.kind,'climbing');
+  selectPerspective('parent');assert.equal(model.play.active,null);assert(!blocked(model.player.x,model.player.z));
+  near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),1.905);
+  selectPerspective('child');model.chooseView('walk',ladderPoint);space();tick(205);assert.equal(model.play.active?.kind,'fort');
+  clickYear(1981);tick(3);assert.equal(model.play.active,null);assert(!blocked(model.player.x,model.player.z));
+  near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),.3048);
+
+  model.chooseView('walk',[2.7514688036,-19.6466980176]);
+  tick(9);assert.match(document.querySelector('#interact-label').textContent,/Swing on wooden toddler/);
+  space();tick(90);assert.equal(model.play.active?.id,'playset-toddler');
+  const swingPose=model.camera.position.clone();tick(25);assert(!model.camera.position.equals(swingPose),'The first-person child moves with the swing');
+  selectPerspective('parent');assert.equal(model.play.active,null);assert(!blocked(model.player.x,model.player.z));
+  near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),1.6764);
 
   assert.equal(tvProbe.updateTimes.at(-1),clock,'The slideshow stays wired to the app RAF through all view transitions');
   const checks=[
@@ -1069,7 +1166,14 @@ try{
     'bedroom wall cutaway visibility respects active-year props and restores walking walls',
     'reachable TV and computer Space prompts with independent power','window blocks interaction','walk through the hammock',
     'Galleria compass across walking, driving, plans and orbit views',
-    'lower walking eye, responsive portrait/landscape lens, and unchanged orbit/driving lens',
+    'four exact Parent/Child eye heights, responsive portrait/landscape lens, and unchanged orbit/driving lens',
+    'actual Parent/Child button handlers, live era labels, canvas focus and slow baby crawling with no boost',
+    'parent-only cars and safe role switching from a car to the child view',
+    'Space/touch riding of the actual bicycle and tricycle, moving wheels, hidden/view pause and safe dismounts',
+    'era changes dismount the child before hiding the bicycle, and baby tricycle speed stays slow',
+    'Space climbs the real rear ladder and waits on the platform for a separate slide decision',
+    'touch starts the blue slide and returns the child to clear ground at the correct eye height',
+    'Parent or year changes from the ladder, fort or toddler swing return to safe ground',
     'both eras allow actual walking through the TV-room central floor beside all three chairs and tables',
     'both eras walk through the real kitchen and relocated utility doors with full avatar collision',
     'the paired front doors open from either side, close after passage and clear a boosted approach from the street',

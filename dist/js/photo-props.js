@@ -6,6 +6,7 @@
 import {createFurnishingKit} from './furnishing-kit.js';
 import {addMothersBicycle} from './mothers-bicycle.js';
 import {addYardToys} from './yard-toys.js';
+import {prepareCycleModel} from './cycle-model.js';
 
 export function buildPhotoProps(THREE,site){
   const kit=createFurnishingKit(THREE,{floorY:0},'Childhood photograph objects');
@@ -78,19 +79,21 @@ export function buildPhotoProps(THREE,site){
   {
     const id='photo-red-bicycle';
     const p=item(id,'Jared’s red childhood bicycle',2.35,5.15,.61,1.37,.98,yardY,{
-      yaw:Math.PI/2,roomId:'front-yard',spatialScope:'lot',symbol:'bicycle',photoReference:'IMG_9964(1).jpeg',sourcePhotos:['IMG_9964(1).jpeg','IMG_0230.jpeg'],eras:[1987],
+      yaw:Math.PI/2,roomId:'front-yard',spatialScope:'lot',symbol:'bicycle',photoReference:'IMG_9964(1).jpeg',sourcePhotos:['IMG_9964(1).jpeg','IMG_0230.jpeg'],eras:[1987],motion:'cycle-red-bicycle-body',
       eraBasis:'Jared confirms that the red bicycle belongs only in the 1987 view, on the front grass east of the walkway.',
       keepColor:true,
       notes:'IMG_0230 refines the red diamond frame, high chrome bars with a padded crossbar, narrow black saddle, silver spokes and black tires. Jared confirms the red object is a carrying pouch: it has real depth, a dark top opening, sewn binding and two straps over the bar. Exact fabric shades, concealed attachment and dimensions remain estimates. Approximate 0.51 m wheel diameter; the 1987-only bicycle stands on the front grass east of the walkway at its established position.'
     });
     const r=.255,rear=[0,r,.42],front=[0,r,-.42],bottom=[0,.285,.045],seat=[0,.615,.16],head=[0,.655,-.29];
     for(const [label,w] of [['Red bicycle rear wheel',rear],['Red bicycle front wheel',front]]){
+      const firstPart=p.children.length;
       wheel(p,label,0,w[1],w[2],r,.022,32);
       // Small tire lugs remain inside the ground-touching outer radius.
       for(let i=0;i<40;i++){
         const a=i*Math.PI/20,tread=box(p,`${label} shallow rubber tread`,.049,.009,.017,0,w[1]+.250*Math.cos(a),w[2]+.250*Math.sin(a),m.tire);
         tread.rotation.x=a;
       }
+      for(const part of p.children.slice(firstPart))part.userData.motion=w===front?'cycle-red-bicycle-front-wheel':'cycle-red-bicycle-rear-wheel';
     }
     for(const [a,b] of [[bottom,seat],[seat,head],[head,bottom]])rod(p,'Red bicycle main frame tube',a,b,.022,m.red,12);
     rod(p,'Red bicycle steering head',[0,.585,-.315],[0,.70,-.27],.027,m.red,12);
@@ -175,7 +178,7 @@ export function buildPhotoProps(THREE,site){
       box(p,'Red bicycle rubber pedal',.11,.029,.065,s*.126,.285+s*.061,.045+s*.071,m.tire);
       box(p,'Red bicycle pedal reflector',.075,.013,.004,s*.126,.285+s*.061,.080+s*.071,m.cream);
     }
-    tube(p,'Red bicycle kickstand',[[-.052,.285,.065],[-.105,.16,.11],[-.205,.010,.18]],.010,m.dark,16);
+    tube(p,'Red bicycle kickstand',[[-.052,.285,.065],[-.105,.16,.11],[-.205,.010,.18]],.010,m.dark,16).userData.motion='cycle-red-bicycle-kickstand';
     torus(p,'Red bicycle rear reflector seat-post clamp',0,.663,.16,.018,.004,m.silver,'y',20);
     rod(p,'Red bicycle rear reflector silver stalk',[0,.663,.16],[0,.603,.295],.006,m.silver,9);
     box(p,'Red bicycle rear reflector bracket',.065,.035,.018,0,.603,.30,m.silver);
@@ -388,12 +391,16 @@ export function buildPhotoProps(THREE,site){
   const mothersBicycle=addMothersBicycle(THREE,kit,site,localCollider);
   const yardToys=addYardToys(THREE,kit,site,localCollider);
   const result=kit.finish();
+  const rideables=[prepareCycleModel(THREE,{source:result,id:'photo-red-bicycle',colliders,kind:'bicycle',wheelbase:.84,
+    wheels:[
+      {name:'Red bicycle front wheel rotation',motion:'cycle-red-bicycle-front-wheel',center:[0,.255,-.42],radius:.255},
+      {name:'Red bicycle rear wheel rotation',motion:'cycle-red-bicycle-rear-wheel',center:[0,.255,.42],radius:.255}
+    ],foldingParts:[{name:'Red bicycle folding kickstand',motion:'cycle-red-bicycle-kickstand',center:[-.052,.285,.065],axis:'x',ridingAngle:-1.17}]
+  })];
   // The family's red bike keeps its authored paint on the front lawn. Tag the
   // finished batches because the furnishing kit replaces the original groups.
   // Its 1987-only batches are separate from the other 1981 photograph objects.
-  for(const batch of result.group.children){
-    if(batch.isMesh&&batch.userData.furnishingIds?.includes('photo-red-bicycle'))batch.userData.keepColor=true;
-  }
+  result.group.traverse(batch=>{if(batch.isMesh&&batch.userData.furnishingIds?.includes('photo-red-bicycle'))batch.userData.keepColor=true;});
   Object.assign(result.items.find(item=>item.id===mothersBicycle.id),mothersBicycle.measurements);
   for(const details of yardToys)Object.assign(result.items.find(item=>item.id===details.id),details);
   let visible=true;
@@ -402,8 +409,8 @@ export function buildPhotoProps(THREE,site){
   function setVisible(on){visible=Boolean(on);result.setVisible(visible);applyColliderEra();}
   applyColliderEra();
   result.group.userData.note='3D reconstructions of the photographed bicycles, spring horse, baby carriage, red plastic bat and Radio Flyer wagon, plus Jared’s requested white plastic ball. Dimensions and exact placement are estimated; no people or uploaded photo pixels are included. The wagon uses official vector logo outlines.';
-  return {...result,colliders,setEra,setVisible,notes:[
-    'The red bicycle stands on the front lawn east of the walkway in 1987. IMG_0230 refines its black saddle, silver spokes, tire treads and padded crossbar. Jared identifies the handlebar object as a fabric carrying pouch; its bowed panels, open top, bound edges and suspension straps replace the earlier mistaken flat shield. Bag construction and exact dimensions are inferred. The bicycle remains a static prop on its kickstand.',
+  return {...result,colliders,rideables,setEra,setVisible,notes:[
+    'The red bicycle starts on the front lawn east of the walkway in 1987 and can be ridden by the child. Its existing geometry, rolling wheels and collision parts move together; it stays where the rider parks it. IMG_0230 refines its black saddle, silver spokes, tire treads and padded crossbar. Jared identifies the handlebar object as a fabric carrying pouch; its bowed panels, open top, bound edges and suspension straps replace the earlier mistaken flat shield. Bag construction and exact dimensions are inferred.',
     'The spring horse and baby carriage are separate backyard objects, matching their separate photographs.',
     mothersBicycle.notes,
     'The big red bat and white plastic ball lie together on the backyard grass in 1987. A red Radio Flyer wagon with pale wheels and readable white logos stands in the front yard west of the walkway. Their 1987 assignment and precise resting positions are inferred from the new patio request.',

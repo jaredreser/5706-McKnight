@@ -4,6 +4,7 @@
 import {createFurnishingKit} from './furnishing-kit.js';
 import {addGarageStorageDetails} from './garage-storage-details.js';
 import {addGarageEagleRug} from './garage-eagle-rug.js';
+import {prepareCycleModel} from './cycle-model.js';
 
 export function buildGarageContents(THREE,site){
   const g=site.garage,gi=g.wallInset??.25;
@@ -197,6 +198,7 @@ export function buildGarageContents(THREE,site){
   const trike=item('garage-tricycle','Low dark blue tricycle',left+.68,back+.68,.79,1.28,.92,Math.PI,
     'IMG_0241 refines the dark blue curved frame, low black saddle, black grips, large front wheel and two smaller thick rear wheels. The established rear-west garage position and both-year presence remain. Wheel construction, hidden fittings and metre dimensions are interpreted.');
   function trikeWheel(x,y,z,r,width,frontWheel=false){
+    const firstPart=trike.children.length;
     const tire=mesh(trike,'Tricycle thick rounded black tire',new THREE.TorusGeometry(r-width*.35,width*.35,10,56),mat.black,x,y,z);tire.rotation.y=Math.PI/2;
     const core=mesh(trike,'Tricycle dark wheel center',new THREE.CylinderGeometry(r-width*.55,r-width*.55,width*.70,32),mat.dark,x,y,z);core.rotation.z=Math.PI/2;
     for(const side of [-1,1]){
@@ -213,6 +215,8 @@ export function buildGarageContents(THREE,site){
     for(let i=0;i<32;i++){
       const a=i*Math.PI/16,tread=box(trike,'Tricycle shallow tire tread',x,y+(r-.005)*Math.cos(a),z+(r-.005)*Math.sin(a),width*.71,.008,.015,mat.black);tread.rotation.x=a;
     }
+    const motion=frontWheel?'cycle-tricycle-front-wheel':x<0?'cycle-tricycle-left-wheel':'cycle-tricycle-right-wheel';
+    for(const part of trike.children.slice(firstPart))part.userData.motion=motion;
   }
   const frontRadius=.278,rearRadius=.164,frontZ=-.350,rearZ=.410;
   trikeWheel(0,frontRadius,frontZ,frontRadius,.112,true);
@@ -240,10 +244,13 @@ export function buildGarageContents(THREE,site){
   for(const s of [-1,1]){
     rod(trike,'Tricycle black rubber handgrip',[s*.239,.872,-.126],[s*.257,.844,-.030],.024,mat.black);
     sphere(trike,'Tricycle black grip rounded end',s*.257,.844,-.030,.024,.024,.024,mat.black);
+    const firstCrankPart=trike.children.length;
     rod(trike,'Tricycle front pedal crank',[s*.061,frontRadius,frontZ],[s*.092,frontRadius+s*.063,frontZ+s*.051],.012,mat.trikeChrome);
     box(trike,'Tricycle dark rubber pedal',s*.148,frontRadius+s*.063,frontZ+s*.051,.112,.030,.072,mat.black);
     for(let j=-2;j<=2;j++)box(trike,'Tricycle pedal tread ridge',s*.148+j*.020,frontRadius+s*.063+.017,frontZ+s*.051,.007,.005,.066,mat.steel);
+    for(const part of trike.children.slice(firstCrankPart))part.userData.motion='cycle-tricycle-front-wheel';
   }
+  trike.traverse(part=>{if(part.isMesh&&!part.userData.motion)part.userData.motion='cycle-tricycle-body';});
 
   // Southeast tools begin the east-wall sequence, north of the side doorway.
   const tools=item('garage-yard-tools','Broom, rake and mop',right-.139,front-1.85,.29,.94,1.80,0,
@@ -268,15 +275,22 @@ export function buildGarageContents(THREE,site){
   const photoStorage=addGarageStorageDetails(THREE,kit,site,bounds);
   const eagleRug=addGarageEagleRug(THREE,kit,site,bounds);
   const result=kit.finish();
+  const rideables=[prepareCycleModel(THREE,{source:result,id:'garage-tricycle',colliders:result.colliders,kind:'tricycle',wheelbase:rearZ-frontZ,
+    wheels:[
+      {name:'Tricycle front wheel rotation',motion:'cycle-tricycle-front-wheel',center:[0,frontRadius,frontZ],radius:frontRadius},
+      {name:'Tricycle left rear wheel rotation',motion:'cycle-tricycle-left-wheel',center:[-.29,rearRadius,rearZ],radius:rearRadius},
+      {name:'Tricycle right rear wheel rotation',motion:'cycle-tricycle-right-wheel',center:[.29,rearRadius,rearZ],radius:rearRadius}
+    ]
+  })];
   Object.assign(result.items.find(entry=>entry.id==='garage-tricycle'),{
     sourcePhotos:['IMG_0241.jpeg'],
     photoRefinements:{frame:'Low, stretched dark-blue frame',seat:'Broad low black saddle',wheels:'Large front wheel and two smaller thick rear wheels',grips:'Black',dimensionsEstimated:true}
   });
   result.group.userData.photoGarage={storage:photoStorage,rug:eagleRug,sourcePhotos:[...Array.from({length:10},(_,i)=>`IMG_${String(231+i).padStart(4,'0')}.jpeg`),'IMG_0241.jpeg']};
   result.group.userData.note='Garage layout follows Jared’s compass directions and home-movie references: southeast tools, two hanging chairs, northeast workbench and paint cans, adjacent saw, ceiling-hung timber storage and eagle rug. The unpictured ladder is provisionally on the west wall. Dimensions and concealed details are interpreted.';
-  return {...result,notes:[
+  return {...result,rideables,notes:[
     'The photo-informed workbench, hanging chairs, wooden ceiling storage, eagle rug and horizontal aluminum ladder appear in both years; vehicles remain outside.',
-    'IMG_0241 refines the tricycle into a low dark-blue frame with a broad black saddle, curved chrome bars, black grips and thick tires. Its garage position remains fixed. The smaller green bicycle remains exclusive to 1987.',
+    'IMG_0241 refines the tricycle into a low dark-blue frame with a broad black saddle, curved chrome bars, black grips and thick tires. It starts in its established garage position in both years and the child can ride and park it. The smaller green bicycle remains exclusive to 1987.',
     'The storage platform clears the moving garage doors. Both front bays, the central walking aisle and the southeast pedestrian doorway stay accessible.'
   ]};
 }

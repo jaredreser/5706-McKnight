@@ -57,7 +57,7 @@ function overlaps(shape,box,margin=0){
     Math.abs(dx*shape.s+dz*shape.c)<shape.hl+bx*s+bz*c+margin;
 }
 
-export function createDrivingController({THREE,site,vehicles,colliders,surfaceHeight}){
+export function createDrivingController({THREE,site,vehicles,colliders,surfaceHeight,getProfile=()=>({canDriveCars:true,bodyHeight:1.75})}){
   const tuning=drivingTuning,instances=vehicles.instances;
   let active=null;
   const cameraPosition=new THREE.Vector3(),cameraTarget=new THREE.Vector3();
@@ -89,7 +89,7 @@ export function createDrivingController({THREE,site,vehicles,colliders,surfaceHe
   function pathClear(a,b,vehicle,radius=tuning.avatarRadius){
     const fa=surfaceHeight(a.x,a.z),fb=surfaceHeight(b.x,b.z);
     if(!Number.isFinite(fa)||!Number.isFinite(fb)||Math.abs(fb-fa)>.36)return false;
-    const floor=Math.min(fa,fb),ceiling=Math.max(fa,fb)+1.75;
+    const floor=Math.min(fa,fb),ceiling=Math.max(fa,fb)+(getProfile().bodyHeight??1.75);
     for(const box of colliders){
       if(!usable(box,vehicle)||(box.maxY??Infinity)<=floor+.07||(box.minY??-Infinity)>=ceiling)continue;
       if(segmentHit(a,b,box,radius)!==null)return false;
@@ -124,7 +124,7 @@ export function createDrivingController({THREE,site,vehicles,colliders,surfaceHe
     return null;
   }
   function nearestVehicle(player,maxDistance=tuning.entryDistance){
-    if(active)return null;
+    if(active||!getProfile().canDriveCars)return null;
     let nearest=null,distance=maxDistance;
     for(const vehicle of instances){
       const d=entryDistance(vehicle,player,maxDistance);
@@ -133,7 +133,7 @@ export function createDrivingController({THREE,site,vehicles,colliders,surfaceHe
     return nearest;
   }
   function enter(carOrId,player){
-    if(active)return false;
+    if(active||!getProfile().canDriveCars)return false;
     const vehicle=typeof carOrId==='string'?instances.find(v=>v.id===carOrId):carOrId;
     if(!vehicle||!instances.includes(vehicle)||!Number.isFinite(entryDistance(vehicle,player,tuning.entryDistance)))return false;
     const side=toLocal(vehicle,player.x,player.z).x>=0?1:-1;
@@ -143,6 +143,7 @@ export function createDrivingController({THREE,site,vehicles,colliders,surfaceHe
   }
   function update(dt,input={}){
     if(!active||!Number.isFinite(dt)||dt<=0)return;
+    if(!getProfile().canDriveCars){stop();return;}
     const state=active,vehicle=state.vehicle,car=vehicle.group;
     const throttle=finiteInput(input.forward),steer=finiteInput(input.steer),boost=Boolean(input.boost);
     const wheelbase=vehicle.dimensions.wheelbase||2.4;
