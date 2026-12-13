@@ -208,7 +208,7 @@ $('#enter-room').onclick=()=>{
   house.setDoorsOpen(true);
   if(selectedRoom?.id==='master-closet')interior.bedroomCloset.setOpen(true);
   if(selectedRoom?.id==='linen')interior.closet.setOpen(true);
-  const viewId={...(furnishings.getEra()===1987?{child:'child-room','child-closet':'closet-games'}:{}),living:'living',dining:'dining',master:'parents',ensuite:'parents-bath',office:'office'}[selectedRoom?.id];
+  const viewId={...(furnishings.getEra()===1987?{child:'child-room','child-closet':'closet-games'}:{}),living:'living',dining:'dining',utility:'utility',master:'parents',ensuite:'parents-bath',office:'office'}[selectedRoom?.id];
   if(viewId&&openInteriorView(viewId))return;
   const p=findRoomWalkPoint(selectedRoom,colliders,floorPlan.floorY)||[1.35,-2.5];
   if(!blocked(p[0],p[1]))chooseView('walk',p);
@@ -429,6 +429,9 @@ const eraControls=createEraControls({document,initialYear,onChange:year=>applyYe
 applyYear(eraControls.getYear(),{announce:false});
 const initialView=new URL(location.href).searchParams.get('view');
 const interiorViews={
+  'utility':[-5.78,-13.23,-7.29,-13.40,-.12,{height:1.50,fov:76,frameAspect:1.43}],
+  'utility-sewing':[-5.45,-13.20,-4.16,-13.87,-.07,{height:1.46,fov:67,frameAspect:1.30}],
+  'utility-heater':[-5.00,-13.60,-3.94,-12.97,-.05,{height:1.20,fov:58,frameAspect:1.20}],
   'kitchen-overview':[-5.27,-7.23,-6.90,-8.65,-.214,{height:1.585,fov:69,frameAspect:1.5}],
   'kitchen-peninsula':[-5.32,-7.92,-6.32,-9.96,-.12,{height:1.515,fov:59,frameAspect:1.5}],
   'breakfast-nook':[-4.92,-10.53,-6.45,-11.82,-.20,{height:1.53,fov:68,frameAspect:1.5}],

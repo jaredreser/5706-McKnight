@@ -2,6 +2,12 @@
 
 A browser walkthrough reconstructing the Reser family home at 5706 McKnight in **1981 and 1987**.
 
+## Utility room from the home movies
+
+[Enter the utility room](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=utility&year=1987), [look at the sewing machine](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=utility-sewing&year=1987), or [inspect the water heater](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=utility-heater&year=1987). Both years share Jared's corrected arrangement: cream Maytag washer and dryer along the **west wall**, facing east beneath an open cream cabinet; a dark brown sewing cabinet and brown machine in the **northeast corner**, with a wire shelf and football above; and a cream insulated cylindrical water heater in the **southeast corner**, with retaining bands and a metal flue.
+
+The recently shifted kitchen-to-utility doorway and the separate north yard exit are preserved. The photographs guide the recognizable details, while exact dimensions, colors and obscured construction remain reconstructions. [Utility room references and layout decisions](docs/UTILITY_ROOM.md).
+
 ## Extended peninsula and photographed breakfast nook
 
 [View the longer peninsula](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=kitchen-peninsula&year=1987) or [enter the breakfast nook](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=breakfast-nook&year=1987). Jared's correction adds another cabinet length to the west-attached peninsula, bringing its projection into the room to about **2.53 times** the previous length. A separate matching upper cabinet covers the added section, with an open gap above the worktop.
@@ -235,9 +241,9 @@ The two north-facing bedroom windows follow the proportions and spacing in the b
 
 ## Dining room and utility room
 
-In both 1981 and 1987, the dining room has an oval mahogany table and six carved chairs. A framed 24 × 32 inch *Big City Four* poster hangs above the washer and dryer on the utility room’s south wall, facing north.
+In both 1981 and 1987, the dining room has an oval mahogany table and six carved chairs. A framed 24 × 32 inch *Big City Four* poster remains on the utility room's south wall, facing north. The photo-guided Maytag pair now stands on the west wall beneath its open cabinet, separate from the poster.
 
-[See the poster above the washer and dryer](dist/previews/utility-laundry-poster.webp)
+[See the current utility room](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=utility&year=1987)
 
 ## The family home in 1981 and 1987
 
@@ -381,7 +387,7 @@ That update brought the television to 39 photographs. Four later toy references 
 
 The backyard photograph, `IMG_0032.jpeg`, adds a striped woven folding lawn chair, pale gathered side curtains behind the large family-room window, and a narrow concrete margin along the rear walls. The roof has a ribbed silver turbine ventilator, a weathered capped vent and a short dark pipe. A round electricity meter, gray cabinet, conduits and service loop follow the photographed utility fittings. Sizes and exact positions remain interpretations. The tall plant initially modeled from this photograph was removed at Jared's request in v24.
 
-Jared identifies the photo's left glass-paneled door as the **kitchen door** and the farther-right screened door as the **utility door**. The kitchen opens through the west courtyard return, and the utility opens through the north wall of the projecting west wing. The old inferred driveway-facing utility aperture is closed. The family room retains its broad window. Washer and dryer remain at the west end of the utility room but now face north from the opposite partition, and the sewing table sits beneath the north window west of the entrance. The raised planter moves beneath the broad window to clear the kitchen landing.
+Jared identifies the photo's left glass-paneled door as the **kitchen door** and the farther-right screened door as the **utility door**. The kitchen opens through the west courtyard return, and the utility opens through the north wall of the projecting west wing. The old inferred driveway-facing utility aperture is closed. The family room retains its broad window. Later utility-room photographs and Jared's directions place the washer and dryer on the west wall facing east, the sewing cabinet in the northeast corner, and the water heater in the southeast corner. The raised planter moves beneath the broad window to clear the kitchen landing.
 
 These shared architectural and garden details appear in both years. That update expanded the TV to 37 photographs. The later object, family and street photographs bring the current total to 49.
 
@@ -489,7 +495,7 @@ Jared's correction replaces the family room's inferred exterior door with a larg
 
 The hall bathroom has a tub/shower, sink vanity and toilet. The master bathroom has a separate shower, vanity and toilet. Both include recessed basins, chrome fittings and mirrors. The childhood bath photograph now supplies the hall tub's white square wall tiles and central ceramic soap holder. Other finishes and precise fixture positions remain inferred because the sketch locates the rooms without resolving their fittings.
 
-The kitchen follows the drawing's west-side sink and stove, east-side refrigerator/oven/pantry and cookie-jar counter, rear buffet, breakfast table and smaller children's table. The utility room contains a washer, dryer, cylindrical water heater, and sewing table with a sewing machine. Laundry appliances sit against the south partition at the room's west end, leaving a route from the photographed north exterior door past the sewing table to the kitchen connection.
+The kitchen follows the drawing's west-side sink and stove, east-side refrigerator/oven/pantry and cookie-jar counter, rear buffet, breakfast table and smaller children's table. The utility room has cream Maytag laundry appliances facing east from the west wall, an open cabinet above them, a brown sewing cabinet and machine in the northeast corner with a football shelf above, and an insulated cylindrical water heater in the southeast corner. The corrected arrangement retains the recently shifted kitchen connection and the photographed north exterior door in both years.
 
 The dining table and chairs, living coffee table and front buffet, child's table and storage, office L-shaped desk and shelves, and family bookcase follow the indicated furniture relationships. Beds occupy the master and child's rooms. The blue family couch faces a wood console television. Two striped wooden chairs occupy the north and east sides; the green chair and its two side tables occupy the west side. The small snack table remains in front of the sofa, with the central floor and hall route clear. The office includes a low beige CRT, keyboard, Toshiba printer, corkboard and corded telephone. A corner chair and comics add smaller details from the drawing. The child's drawer chest retains its earlier 0.72 m shift along its original wall to keep the bed and drawers accessible.
 

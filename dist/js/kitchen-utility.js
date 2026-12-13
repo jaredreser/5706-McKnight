@@ -422,7 +422,7 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
       id,name,roomId:'utility',x:-7.29,z,
       width:.705,depth:.65,height:1.12,yaw:Math.PI/2,
       category:'appliance',symbol:isDryer?'dryer':'washer',
-      sourcePhoto:'IMG_0219(2).jpeg, IMG_0220(2).jpeg',
+      sourcePhoto:'IMG_0219(3).jpeg, IMG_0220(3).jpeg',
       notes:'Period Maytag machine along the WEST utility wall, facing east. Appliance sizes and the exact north-to-south order are fitted estimates.'
     });
     enamelBody(item,'Maytag ivory steel body',.67,.89,.605,0,.47,-.015,ivory);
@@ -457,9 +457,9 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
   // of IMG_0221. The shelving is intentionally open, not a solid cabinet block.
   const laundryCabinet=kit.item({
     id:'utility-laundry-upper',name:'Open laundry storage cabinet above Maytag pair',
-    roomId:'utility',x:-7.505,z:-13.355,width:1.620,depth:.300,height:.900,
+    roomId:'utility',x:-7.505,z:-13.425,width:1.620,depth:.300,height:.900,
     bottom:1.425,yaw:Math.PI/2,collide:false,category:'cabinet',symbol:'shelf',
-    sourcePhoto:'IMG_0221(2).jpeg',
+    sourcePhoto:'IMG_0221(3).jpeg',
     notes:'Two open storage levels above the west-wall Maytag pair. Cabinet depth and item shapes are photo-based estimates.'
   });
   B(laundryCabinet,'Laundry cabinet back board',1.620,.900,.017,0,.450,-.139,utilityShelfWhite);
@@ -478,7 +478,7 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
     [-.253,.109,.169,storedBlue],[-.066,.130,.123,utilityShelfWhite],
     [.157,.170,.133,storedOchre],[.440,.148,.165,storedGreen]
   ]){
-    B(laundryCabinet,'Lower laundry shelf household supply',w,h,.150,x,.463+h/2,-.016,mat);
+    B(laundryCabinet,'Lower laundry shelf household supply',w,h,.150,x,.052+h/2,-.016,mat);
   }
 
   // Big City Four was already placed on the south partition. Preserve it
@@ -508,7 +508,7 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
   const sewing=kit.item({
     id:'utility-sewing-table',name:'Brown sewing machine on northeast wooden cabinet',
     roomId:'utility',x:-4.155,z:-13.870,width:1.040,depth:.530,height:1.22,
-    yaw:0,category:'table',symbol:'table',sourcePhoto:'IMG_0222(2).jpeg, IMG_0223(2).jpeg',
+    yaw:0,category:'table',symbol:'table',sourcePhoto:'IMG_0224(3).jpeg, IMG_0225(3).jpeg',
     notes:'Sewing table at the NORTH-EAST side, facing south. Dark brown wood cabinet and brown metal machine follow the supplied video. Exact size is estimated.'
   });
   B(sewing,'Brown sewing tabletop',1.030,.043,.525,0,.755,0,utilityBrown);
@@ -535,17 +535,21 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
   pipe(machine,'Needle thread',[[.060,.372,-.005],[-.159,.327,.045],[-.159,.090,.025]],.0014,ivory);
   B(sewing,'Sewing-machine foot pedal',.140,.025,.190,-.17,.018,.180,dark);
   pipe(sewing,'Sewing pedal cord',[[-.18,.042,.17],[.03,.04,-.11],[.09,.68,-.20]],.005,dark);
+  for(let i=0;i<3;i++)
+    B(sewing,'Folded sewing papers on the brown cabinet',.265,.004,.180,.310,.780+i*.005,.090-i*.007,utilityShelfWhite).rotation.y=i*.035;
 
   // The narrow metal wall shelf sits directly above the sewing machine.
   // Football placement, small dark boxes and the open brackets follow
   // IMG_0225–0227, leaving the outside doorway unobstructed.
-  const sewShelf=kit.item({
+  const sewShelfItem=kit.item({
     id:'utility-sewing-football-shelf',name:'Open shelf with football above the sewing machine',
-    roomId:'utility',x:-4.140,z:-14.105,width:1.160,depth:.260,height:.400,
-    bottom:1.735,yaw:0,category:'shelf',symbol:'shelf',collide:false,
-    sourcePhoto:'IMG_0225(2).jpeg, IMG_0226(2).jpeg, IMG_0227(2).jpeg',
+    roomId:'utility',x:-4.140,z:-14.105,width:1.160,depth:.260,height:.560,
+    bottom:1.575,yaw:0,category:'shelf',symbol:'shelf',collide:false,
+    sourcePhoto:'IMG_0224(3).jpeg, IMG_0226(3).jpeg, IMG_0227(3).jpeg',
     notes:'Northeast wall wire shelf above the sewing machine with the remembered brown football. Other stored contents are approximated from the blurry stills.'
   });
+  // Include the brackets in the item's vertical extent without moving the shelf.
+  const sewShelf=group(sewShelfItem,'Wire shelf and its mounting brackets',0,.160,0);
   for(const z of [-.102,.102])B(sewShelf,'Sewing wall shelf front/back rail',1.160,.016,.016,0,.076,z,utilityShelfWhite);
   for(let k=-5;k<=5;k++)B(sewShelf,'Sewing shelf thin wire',.008,.014,.240,k*.102,.076,0,utilityShelfWhite);
   for(const x of [-.47,.47]){
@@ -572,19 +576,25 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
   const heater=kit.item({
     id:'utility-water-heater',name:'Southeast corner cylindrical water heater',
     roomId:'utility',x:-3.940,z:-12.967,width:.640,depth:.680,height:2.22,
-    category:'utility',symbol:'water-heater',sourcePhoto:'IMG_0224(2).jpeg',
-    notes:'Cylindrical utility water heater in the SOUTHEAST corner with metal flue, copper lines and lower access panel. Size and label are approximate.'
+    yaw:-Math.PI/2,category:'utility',symbol:'water-heater',sourcePhoto:'IMG_0222(3).jpeg, IMG_0223(3).jpeg',
+    notes:'Cylindrical utility water heater in the SOUTHEAST corner with a cream insulation jacket, two bands, metal flue and service pipes. Its access cover faces west into the room. Size and label are approximate.'
   });
   for(const angle of [0,Math.PI*2/3,Math.PI*4/3])
     C(heater,'Water heater support foot',.032,.032,.050,Math.sin(angle)*.21,.025,Math.cos(angle)*.21,almond,12);
   C(heater,'Water heater cylindrical tank',.270,.270,1.48,0,.80,0,ivory,40);
+  const blanket=kit.material('Cream padded water-heater insulation jacket',0xe3d5b7,{roughness:.89,wood:false});
+  const blanketBand=kit.material('Water-heater insulation retaining bands',0xb9aa88,{roughness:.81,wood:false});
+  const jacketProfile=[[.270,.12],[.285,.16],[.299,.25],[.302,.50],[.288,.58],[.301,.65],[.303,.98],[.288,1.075],[.302,1.15],[.301,1.43],[.286,1.53],[.270,1.55]];
+  M(heater,'Soft insulated tank jacket',new THREE.LatheGeometry(jacketProfile.map(([r,y])=>new THREE.Vector2(r,y)),40),blanket);
+  for(const y of [.58,1.075])C(heater,'Horizontal insulation retaining band',.291,.291,.018,0,y,0,blanketBand,40);
+  pipe(heater,'Insulation jacket vertical closing seam',[[.087,.17,.278],[.089,.53,.281],[.086,.59,.275],[.089,1.02,.282],[.086,1.08,.275],[.089,1.45,.280]],.004,blanketBand);
   C(heater,'Water heater top cap',.272,.266,.070,0,1.565,0,almond,40);
   C(heater,'Water heater base ring',.277,.277,.055,0,.065,0,almond,40);
-  B(heater,'Water heater access cover',.14,.12,.040,0,.29,.272,almond);
-  knob(heater,0,.29,.302,.025);
-  B(heater,'Water heater information panel',.118,.19,.004,0,1.11,.271,laminate);
+  B(heater,'Water heater access cover',.14,.12,.040,0,.29,.300,almond);
+  knob(heater,0,.29,.330,.025);
+  B(heater,'Water heater information panel',.118,.19,.004,0,1.28,.304,laminate);
   for(const y of [1.06,1.09,1.12,1.15])
-    B(heater,'Water heater printed label rule',.085,.003,.003,0,y,.275,dark);
+    B(heater,'Water heater printed label rule',.085,.003,.003,0,y+.17,.308,dark);
   C(heater,'Water heater flue collar',.087,.12,.08,0,1.64,0,chrome,24);
   C(heater,'Water heater vertical vent',.067,.067,.45,0,1.89,0,chrome,24);
   pipe(heater,'Water heater vent elbow',[[0,2.09,0],[0,2.14,-.08],[0,2.14,-.20]],.067,chrome);

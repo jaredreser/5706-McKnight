@@ -2,7 +2,7 @@
 
 This pass fills the approved room layout using Jared’s drawing, `IMG_9940.jpeg`, and refines the child’s bedroom, closet clothes, hall bath, television room and kitchen counters using the supplied family photographs. The exterior footprint and large family-room window are retained. The living/dining divider now aligns with the kitchen/family divider, following Jared’s clarification. IMG_0032 and Jared’s clarification establish separate kitchen and utility rear exits: the kitchen opens east into the courtyard and the utility opens north from the projecting west wing. The former inferred utility opening on the driveway side is closed; exact door coordinates and widths remain reconstruction estimates. Family vehicles retain their approved starting locations and driving controls.
 
-The default 1987 view contains **220 active furnishing assemblies**, including **78 solid furniture or fixture obstacles** and 142 nonblocking floor finishes and tabletop details. Each major assembly can contain many small parts: for example, a vanity includes its basin, faucet and mirror, and the preparation counter includes a toaster and blender. The separate 1981 view substitutes an inferred crib and hides later bed-supported keepsakes, child-sized outfits and comics; see `docs/ERAS.md`.
+The default 1987 view contains **222 active furnishing assemblies**, including **78 solid furniture or fixture obstacles** and 144 nonblocking floor finishes and tabletop details. Each major assembly can contain many small parts: for example, a vanity includes its basin, faucet and mirror, and the preparation counter includes a toaster and blender. The separate 1981 view substitutes an inferred crib and hides later bed-supported keepsakes, child-sized outfits and comics; see `docs/ERAS.md`.
 
 ## What the drawing establishes
 
@@ -17,7 +17,7 @@ The drawing does not provide furniture measurements, reliable cabinet dimensions
 | Dining | Tan walls and a white chair rail surround the oval mahogany table and six carved chairs. The short dividing wall separates the living room; the doorway on the north wall leads into the kitchen. | 9 |
 | Living | A carving, two books and a lamp stand on the chest just inside the hall. Follow the green chair and silver service to the mirrored dresser. The hatching bird sits on its own round cabinet toward the dining room. | 17 |
 | Kitchen | A long pale peninsula and matching overhead cupboards separate the cooking area from the breakfast nook. A blue-and-white china buffet and trailing plant stand in the northwest corner, with a child’s wooden table in the northeast. The rectangular breakfast table keeps the same position in both years, with different tabletop belongings. Blue tile, a double sink, four-burner cooktop, diagonal microwave and separate wall oven complete the kitchen. | 32 |
-| Utility | Washer and dryer beneath the Big City Four poster, water heater, and sewing table. | 5 |
+| Utility | Maytag washer and dryer along the west wall beneath the open laundry cabinet. A brown sewing machine sits in the northeast corner, with a football on the shelf above. The cylindrical water heater stands in the southeast corner. The Big City Four poster remains on the south partition. | 7 |
 | Family room | Light blue sofa with pink pillows, remotes and magazine rack. By the window are the McIntosh speaker, apricot chair and TV with a five-second slideshow. A Yamaha record player sits by the oak cupboard, books, LPs and striped chair. The green chair and telephone are by the kitchen. | 39 |
 | Entrance hall | The desk and stool face the living room. Two partridge paintings flank the arched mirror. The kneeling centaur holds flowers beside a crystal bowl of incense. | 9 |
 | Child’s room | Yellow bed with a bulletin board above it. Pinocchio and the Kachina stand beside the soldier lamp on the north desk. Across the room, Grandpa’s barn sits on top of the red shelves. | 48 |
@@ -107,7 +107,7 @@ The backyard photo supplies a small handled water cup, whose silver finish Jared
 
 Jared identifies the photograph’s white multi-light door as the **kitchen exit** and the separate screened door as the **utility exit**. Within the fixed room footprint, the kitchen door is placed in the east-facing courtyard return at X = -3.30, Z = -12.00, with width 0.82 m. The utility door is placed in the west wing’s north wall at X = -5.20, Z = -14.46, with width 0.90 m. Room identities and the distinct doors are confirmed; these positions, widths, landings and step depths are estimates. The family room retains its large courtyard-facing window.
 
-The washer and dryer face north from the south partition at X = −7.34 and −6.53, Z = −12.94. The utility exit in IMG_0080 occupies the former sewing-table position. The table now sits under the estimated north window west of the door. Its 48 cm depth allows passage beside the laundry machines. The water heater occupies the eastern end of the room.
+In both 1981 and 1987, Jared's corrected utility arrangement places the cream Maytag washer and dryer along the west wall facing east, beneath an open cream storage cabinet. Their raised black controls and silver trim follow IMG_0219 and IMG_0220; the open cabinet follows IMG_0221. A dark brown sewing cabinet and brown modeled machine occupy the northeast corner, with a white wire shelf and football above as Jared explicitly requested. IMG_0224 and IMG_0225 guide the cabinet, while IMG_0226 and IMG_0227 guide the shelving. A cream insulated cylindrical water heater occupies the southeast corner, with two retaining bands, a metal flue and service pipes based on IMG_0222 and IMG_0223. Exact dimensions, shades and obscured machine details are reconstructions. The recently shifted internal utility doorway at X = −5.82 and the separate north yard exit are preserved. The existing Big City Four poster remains on the south partition, separate from the west-wall laundry cabinet. See `docs/UTILITY_ROOM.md` for the photo mapping and placement decisions.
 
 ## Tables and storage interpretation
 
@@ -182,10 +182,12 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 | Kitchen | Paper towel roll beneath upper kitchen cabinet | 0.39 × 0.14 × 0.15 | -7.49, -9.72 | 90° | 1.33 m |
 | Kitchen | Wall oven in wood cabinet | 0.65 × 0.74 × 2.14 | -4.49, -7.72 | -90° | Floor |
 | Utility | Framed Big City Four poster | 0.61 × 0.02 × 0.81 | -6.94, -12.62 | 180° | 1.30 m |
-| Utility | Clothes dryer | 0.70 × 0.66 × 1.10 | -6.53, -12.94 | 180° | Floor |
-| Utility | Sewing table and sewing machine | 1.06 × 0.48 × 1.18 | -6.99, -13.99 | 0° | Floor |
-| Utility | Top loading washing machine | 0.70 × 0.66 × 1.10 | -7.34, -12.94 | 180° | Floor |
-| Utility | Cylindrical water heater | 0.64 × 0.68 × 2.22 | -3.94, -13.88 | 0° | Floor |
+| Utility | West-wall Maytag clothes dryer | 0.70 × 0.65 × 1.12 | -7.29, -13.74 | 90° | Floor |
+| Utility | Open laundry storage cabinet above Maytag pair | 1.62 × 0.30 × 0.90 | -7.50, -13.43 | 90° | 1.43 m |
+| Utility | Open shelf with football above the sewing machine | 1.16 × 0.26 × 0.56 | -4.14, -14.11 | 0° | 1.57 m |
+| Utility | Brown sewing machine on northeast wooden cabinet | 1.04 × 0.53 × 1.22 | -4.16, -13.87 | 0° | Floor |
+| Utility | West-wall Maytag top-loading washer | 0.70 × 0.65 × 1.12 | -7.29, -12.98 | 90° | Floor |
+| Utility | Southeast corner cylindrical water heater | 0.64 × 0.68 × 2.22 | -3.94, -12.97 | -90° | Floor |
 | Family room | East-wall striped wooden armchair | 0.70 × 0.74 × 1.07 | 0.00, -9.00 | -90° | Floor |
 | Family room | East-wall oak cupboard with recessed bookshelves | 1.02 × 0.40 × 2.23 | 0.20, -9.94 | -90° | Floor |
 | Family room | Photographed chevron afghan draped over the green chair | 0.64 × 0.32 × 0.59 | -3.76, -8.25 | 90° | 0.49 m |
@@ -451,9 +453,12 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - **Kitchen tiled backsplash and sink blind:** The kitchen video shows square blue wall tiles above a smooth pale worktop. The shared finish does not assign a new remodel date.
 - **Four-coil electric cooktop in oak base cabinet:** Four electric coil burners and four controls on the horizontal cooktop follow IMG_0187. The south-wall cooktop is separate from the east wall oven. Its unseen lower cabinet and exact dimensions are reconstructed estimates.
 - **Paper towel roll beneath upper kitchen cabinet:** Horizontal paper-towel roll visible beneath the upper cabinet beside the blender. Size and unseen mounting are estimates.
-- **Clothes dryer:** Placed at the west end against the south utility partition, facing north, to keep the photo-confirmed north exterior door usable. The equipment remains at the west end shown in the sketch; exact positions are inferred.
-- **Sewing table and sewing machine:** Estimated position beneath the utility window, west of the north entrance.
-- **Top loading washing machine:** Placed at the west end against the south utility partition, facing north, to keep the photo-confirmed north exterior door usable. The equipment remains at the west end shown in the sketch; exact positions are inferred.
+- **West-wall Maytag clothes dryer:** Period Maytag machine along the WEST utility wall, facing east. Appliance sizes and the exact north-to-south order are fitted estimates.
+- **Open laundry storage cabinet above Maytag pair:** Two open storage levels above the west-wall Maytag pair. Cabinet depth and item shapes are photo-based estimates.
+- **Open shelf with football above the sewing machine:** Northeast wall wire shelf above the sewing machine with the remembered brown football. Other stored contents are approximated from the blurry stills.
+- **Brown sewing machine on northeast wooden cabinet:** Sewing table at the NORTH-EAST side, facing south. Dark brown wood cabinet and brown metal machine follow the supplied video. Exact size is estimated.
+- **West-wall Maytag top-loading washer:** Period Maytag machine along the WEST utility wall, facing east. Appliance sizes and the exact north-to-south order are fitted estimates.
+- **Southeast corner cylindrical water heater:** Cylindrical utility water heater in the SOUTHEAST corner with a cream insulation jacket, two bands, metal flue and service pipes. Its access cover faces west into the room. Size and label are approximate.
 - **East-wall striped wooden armchair:** The existing photo-scaled chair is squared against the east wall and faces across the open floor. Its former diagonal collision envelope took up excess circulation space. The book cabinet and hall doorway remain clear; exact placement is inferred.
 - **East-wall oak cupboard with recessed bookshelves:** Flat paired oak doors with high brass knobs, a raised plinth and a thick ledge beneath the book row. IMG_0105 shows a matching set of slender volumes on the left. The home video adds three more rows of books, plates and ornaments above the first. Book titles and the exact dimensions are unknown. The east-wall footprint remains clear of the hall.
 - **Photographed chevron afghan draped over the green chair:** Cream, pale pink, faded rust and sage/olive broad chevrons follow the clear repeat in IMG_0041. The knit texture is procedural and follows the chair surface. Hidden reverse and exact physical measurements remain estimates.
