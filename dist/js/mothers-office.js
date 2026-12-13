@@ -1,7 +1,8 @@
+import {buildOfficeWorkspace} from './office-workspace.js';
 import {createFurnishingKit} from './furnishing-kit.js';
 import {officeEnamel} from './office-enamel.js';
 
-const TAU=2*Math.PI, burnerX=4.08,burnerZ=-7.13;
+const TAU=2*Math.PI, burnerX=5.241,burnerZ=-8.547;
 export function buildMothersOffice(T,site,plan){
   const kit=createFurnishingKit(T,plan,'Mother’s office');
   const {box,cylinder,mesh,material}=kit;
@@ -72,13 +73,13 @@ export function buildMothersOffice(T,site,plan){
     box(p,'Stand brace',.1,.009,.012,0,.013,.007,ink);
   }
   function incense(){
-    const tray=object({id:'office-stand',name:'Polished tray and spare ring stand',x:burnerX,z:-7.045,bottom:.75,width:.445,depth:.313,height:.051,yaw:Math.PI/2});
-    box(tray,'Polished tray',.443,.008,.31,0,.004,0,ink);
-    box(tray,'Inlaid edge',.444,.0016,.311,0,.005,0,gilt);
-    ring(tray,'Empty dark wood ring',.057,.009,.038,ink).position.x=-.116;
-    for(let j=0;j<4;j++)cylinder(tray,'Stand foot',.008,.012,.024,-.116+.05*Math.sin(j*TAU/4),.02,.05*Math.cos(j*TAU/4),ink,12);
-    const p=object({id:'office-incense',name:'Tripod Chinese dragon incense burner',motion:'office-incense',x:burnerX,z:burnerZ,width:.18,depth:.18,height:.218,bottom:.758,yaw:1.86,
-      notes:'The close-ups show three feet, a red body and a bronze vented lid. The spot on the return is inferred.'});
+    const tray=object({id:'office-stand',name:'Polished tray and spare ring stand',x:5.167,z:burnerZ,bottom:.727,width:.319,depth:.226,height:.051});
+    box(tray,'Polished tray',.319,.008,.226,0,.004,0,ink);
+    box(tray,'Inlaid edge',.32,.0016,.227,0,.005,0,gilt);
+    ring(tray,'Empty dark wood ring',.057,.009,.038,ink).position.x=-.086;
+    for(let j=0;j<4;j++)cylinder(tray,'Stand foot',.008,.012,.024,-.086+.05*Math.sin(j*TAU/4),.02,.05*Math.cos(j*TAU/4),ink,12);
+    const p=object({id:'office-incense',name:'Tripod Chinese dragon incense burner',motion:'office-incense',x:burnerX,z:burnerZ,width:.18,depth:.18,height:.218,bottom:.735,yaw:.04,
+      notes:'The close-ups show three feet, a red body and a bronze vented lid. The red-and-gold vessel in the low bookcase looks like this piece.'});
     lathe(p,'Oxblood vessel with a gilded dragon',[[0,49],[38,53],[56,59],[69,68],[78,80],[84,95],[85,108],[83,117],[78,124],[70,130],[57,132],[0,133]],officeEnamel(T,kit,'dragon'),80);
     for(let i=0;i<3;i++){
       const a=(i+.5)*TAU/3,leg=new T.Group();p.add(leg);leg.rotation.y=a;
@@ -206,15 +207,6 @@ export function buildMothersOffice(T,site,plan){
       for(let j=0;j<4;j++)box(low,'Folio spine print',.05*rand()+.013,.006,.002,x-.095+j*.057,y+h/2,.132,i>6?paper:ink);
       y+=h+.001;
     }
-    const pot=new T.Group();low.add(pot);pot.position.set(-.245,.727,.014);
-    lathe(pot,'Round dark pottery',[[52,0],[78,20],[99,72],[93,120],[60,146],[56,161],[49,161],[47,135]],material('Forest glaze',0x26332e,{roughness:.2,side:T.DoubleSide}));
-    cylinder(pot,'Vessel interior',.05,.04,.008,0,.132,0,ink);
-    ring(pot,'Glazed lip',.054,.003,.161,bronze);
-    for(let k=0;k<13;k++){
-      const a=(k-6)*.09,drop=.022+.052*rand();
-      const m=mesh(pot,'Glaze splash',new T.SphereGeometry(1,10,8),k%3===0?paper:covers[4],.095*Math.sin(a),.104-drop*.32,.095*Math.cos(a));
-      m.scale.set(.01,drop*.65,.009);m.rotation.y=a;
-    }
     const top=1.052;
     box(low,'Pink book',.25,.043,.289,-.273,top+.0215,0,covers[0]);
     box(low,'White pages',.245,.035,.289,-.273,top+.0215,.002,paper);
@@ -244,18 +236,11 @@ export function buildMothersOffice(T,site,plan){
     }
   }
   function deskDetails(){
-    const p=object({id:'office-pinboard',category:'wall-art',name:'Wood-framed corkboard',x:4.755,z:-5.65,width:1.42,height:.83,depth:.066,bottom:1.103,yaw:Math.PI});
-    box(p,'Corkboard frame',1.42,.83,.03,0,.415,0,material('Teak corkboard frame',0x9b572d));
-    box(p,'Cork',1.36,.77,.012,0,.415,.017,material('Burnt sienna cork',0xb57647));
-    for(const [x,y,w,h,r] of [[-.47,.5,.182,.216,.07],[.012,.571,.197,.288,-.05],[.395,.354,.258,.32,.018],[-.213,.293,.128,.10,-.13]]){
-      box(p,'Pinned note',w,h,.002,x,y,.026,paper).rotation.z=r;
-      cylinder(p,'Thumbtack',.007,.007,.007,x,y+h/2-.012,.03,red,8).rotation.x=Math.PI/2;
-    }
-    const pencil=object({id:'office-pencil',name:'Yellow pencil by the keyboard',x:4.607,z:-6.086,width:.02,height:.016,depth:.174,bottom:.75,yaw:.13});
+    const pencil=object({id:'office-pencil',name:'Yellow pencil by the keyboard',x:4.24,z:-7.075,width:.02,height:.016,depth:.174,bottom:.75,yaw:Math.PI/2+.1});
     for(const [y,len,r,r0,m] of [[0,.14,.0046,.0046,material('Pencil paint',0xefaa23)],[.073,.009,.0047,.0047,silver],[.08,.006,.0045,.0045,red],[-.076,.012,.0046,.001,paper],[-.083,.003,.001,0,dark]]){
       cylinder(pencil,'Sharpened pencil',r,r0,len,0,.005,y,m,6).rotation.x=Math.PI/2;
     }
-    const bin=object({id:'office-basket',name:'Cream wastebasket',x:4.708,z:-5.865,width:.272,height:.34,depth:.245});
+    const bin=object({id:'office-basket',name:'Cream wastebasket',x:3.91,z:-6.69,width:.272,height:.34,depth:.245});
     for(const s of [-1,1]){
       box(bin,'Wastebasket side',.007,.34,.235,s*.124,.17,0,paper).rotation.z=-s*.064;
       box(bin,'Wastebasket front',.248,.34,.007,0,.17,s*.115,paper).rotation.x=s*.065;
@@ -263,6 +248,7 @@ export function buildMothersOffice(T,site,plan){
     box(bin,'Wastebasket bottom',.24,.009,.22,0,.0045,0,paper);
   }
   bookcases();bowl();incense();deskDetails();windowPlant();
+  buildOfficeWorkspace(T,kit);
   const result=kit.finish();
   // Batches are in world coordinates. Only the vessel turns on the tray.
   const pivot=new T.Group();pivot.position.set(burnerX,0,burnerZ);pivot.name='Turn the Chinese incense burner';
@@ -276,8 +262,8 @@ export function buildMothersOffice(T,site,plan){
     const delta=target-pivot.rotation.y;
     pivot.rotation.y+=Math.sign(delta)*Math.min(Math.abs(delta),dt*Math.PI*1.6);
   };
-  result.interactives=[{id:'office-incense-turn',name:'Chinese incense burner',roomId:'office',x:burnerX,z:burnerZ,y:plan.floorY+.866,
-    range:1.08,furnishingIds:['office-desk-return','office-stand','office-incense'],
+  result.interactives=[{id:'office-incense-turn',name:'Chinese incense burner',roomId:'office',x:burnerX,z:burnerZ,y:plan.floorY+.843,
+    range:1.08,furnishingIds:['office-low-shelf','office-stand','office-incense'],
     getPrompt:()=> 'Turn incense burner',getState:()=>({angle:pivot.rotation.y}),
     activate(){target=target===0?Math.PI:0;return 'Turning the incense burner.';}
   }];

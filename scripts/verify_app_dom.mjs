@@ -108,7 +108,14 @@ globalThis.matchMedia=()=>({matches:!touchMode});
 globalThis.innerWidth=1280;globalThis.innerHeight=800;globalThis.devicePixelRatio=1;
 const explicitAerial=process.argv.includes('--aerial');
 const entryLink=process.argv.includes('--entry');
-const photoTargets={office:[6.024,-8.58],'office-desk':[4.795,-5.89],'office-bowl':[6.317,-8.535],'office-incense':[4.08,-7.13],
+const photoTargets={'office-bowl':[6.317,-8.535],
+  'office-desk':[4.56,-6.288],
+  'office-computer':[4.04,-6.715],
+  'office-phone':[5.328,-6.023],
+  'office-hutch':[4.923,-5.869],
+  'office-printer':[3.99,-7.36],
+  'office-incense':[5.241,-8.547],
+  'office':[6.024,-8.58],
   'parents-bath':[6.514,-10.5],'bath-counter':[6.709,-10.494],
   'bath-picture':[7.295,-10.527],'bath-stool':[6.5,-10.807],parents:[5.68,-15.37],vanity:[7.50,-13.82],needlepoint:[4.292,-15.411],
   'lacquer-box':[7.391,-14.16],flacons:[7.40,-13.54],'tall-chest':[5.746,-12.64],
@@ -239,6 +246,16 @@ try{
       assert.equal(document.querySelector('#interact-label').textContent,'Tuck stool back');
       document.querySelector('#interact').fire('click');tick(42);near(stool.getState().offset,0);
     }
+    if(photoView==='office-computer'){
+      assert.equal(document.querySelector('#interact-label').textContent,'Turn computer on');
+      key('Space');key('Space',false);tick(3);
+      assert(computer.getState().on&&computerMaterial.map);
+      const [r,g,b]=computerMaterial.map.image.getContext('2d').getImageData(192,144,1,1).data;
+      assert(b>g&&b>r,'CRT lights up blue-violet');
+      document.querySelector('#interact').fire('click');tick(3);
+      assert.equal(computer.getState().on,false);
+      assert.equal(computerMaterial.map,null);
+    }
     if(photoView==='office-incense'){
       const burner=model.furnishings.interactives.find(i=>i.id==='office-incense-turn');
       assert.equal(document.querySelector('#interact-label').textContent,'Turn incense burner');
@@ -271,7 +288,7 @@ try{
       assert.equal(document.querySelector('#office-details').hidden,false);
       document.querySelector('#enter-room').fire('click');tick(2);
       near(model.player.x,x);near(model.player.z,z);
-      for(const [id,lens,height] of [['bowl',42,1.255],['incense',28,.996],['desk',60,1.50]]){
+      for(const [id,lens,height] of [['bowl',42,1.255],['desk',60,1.5],['computer',42,1.225],['phone',36,1.226],['hutch',48,1.465],['printer',30,1.218],['incense',28,0.956]]){
         model.chooseView('rooms');document.querySelector('#see-'+id).fire('click');tick(2);
         assert.equal(model.view,'walk');near(model.camera.fov,lens);
         near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),height);

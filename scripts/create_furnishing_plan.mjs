@@ -74,7 +74,26 @@ function itemSymbol(item){
   }else if(item.id==='office-bowl'){
     e(0,0,.114,.037,'#e9a49b');e(0,.005,.073,.017,'#fff5e3');
   }else if(item.id==='office-stand'){
-    r(-w/2,-d/2,w,d,'#473536',.008);e(-.116,0,.056,.056,'#241819');
+    r(-w/2,-d/2,w,d,'#473536',.008);e(-.086,0,.056,.056,'#241819');
+  }else if(item.id==='office-hutch'){
+    r(-w/2,-d/2,w,d,'none',.003,'stroke-dasharray=".035 .023"');
+    l(0,-d/2,0,d/2,'stroke-dasharray=".035 .023"');
+  }else if(item.id==='office-reference-books'){
+    for(let j=0;j<13;j++)r(-.32+j*.049,-.15,.047,.196,j%2?'#6a5043':'#dbc098',.002);
+    r(-.047,.093,.237,.055,'#c65d56',.003);
+  }else if(item.id==='office-files'||item.id==='office-mail'){
+    r(-.126,-.151,.252,.302,'#d39752',.003);r(-.113,-.14,.232,.28,'#fbf7ed',.004);
+  }else if(item.id==='office-desk-objects'){
+    e(-.136,-.045,.04,.04,'#233756');r(.265,-.07,.091,.153,'#d79b51',.006);
+  }else if(item.id==='office-reading-lamp'||item.id==='office-desk-bust'){
+    e(0,0,.076,.07,'#6d5c48');
+  }else if(item.id==='office-answering-machine'){
+    r(-.126,-.185,.252,.241,'#343231',.016);
+    r(-.123,-.19,.08,.26,'#f2ead7',.02);e(.032,.093,.057,.072,'none');
+    r(-.087,-.17,.174,.109,'#ffc3a4',.004);
+  }else if(item.id==='office-system-unit'){
+    r(-w/2,-d/2,w,d,palette.cream,.01);r(-w/2,.16,w,.048,'#424448',.001);
+    r(.006,-.05,.151,.152,'#cf7139',.003);
   }else if(item.id==='office-plant'){
     e(0,0,.14,.14,'#9c704b');
     for(let j=0;j<9;j++){
@@ -377,7 +396,7 @@ text('2 m / 6.6 ft',71+scale,1576,12,palette.muted);
 text(`${activeItems.length} active ${year} assemblies · same coordinates as the 3D scene`,1380,1580,12,palette.muted,'end');
 text('Source: family layout and photographs + approved room geometry. Reconstruction study, not an architectural survey.',1380,1607,11,palette.muted,'end');
 
-const sourceFiles=['site.js','floorplan.js','furnishing-kit.js','furnishings.js','mothers-office.js','office-enamel.js','parents-bedroom.js','bedroom-mirror.js','parents-bathroom.js','bathroom-fixtures.js','kitchen-utility.js','kitchen-photo-details.js','kitchen-snacks.js','tables-storage.js','formal-dining-set.js','remembered-interior.js','childhood-bedroom.js','bedroom-folk-textile.js','bedroom-racing-set.js','childhood-crib.js','childhood-changing-table.js','baby-photo-props.js','baby-playroom-toys.js','family-room-crib.js','childhood-keepsakes.js','childhood-wardrobe.js','family-shelf.js','closet-toy-shelf.js','closet-toy-assets.js','closet-toy-catalog.js','bedroom-photo-assets.js','tv-room-layout.js','tv-room-furniture.js','tv-room-stereo.js','tv-room-corner.js','tv-room-shell.js','tv-room-photo-assets.js','front-room-curtains.js'];
+const sourceFiles=['site.js','floorplan.js','furnishing-kit.js','furnishings.js','mothers-office.js','office-enamel.js','office-workspace.js','parents-bedroom.js','bedroom-mirror.js','parents-bathroom.js','bathroom-fixtures.js','kitchen-utility.js','kitchen-photo-details.js','kitchen-snacks.js','tables-storage.js','formal-dining-set.js','remembered-interior.js','childhood-bedroom.js','bedroom-folk-textile.js','bedroom-racing-set.js','childhood-crib.js','childhood-changing-table.js','baby-photo-props.js','baby-playroom-toys.js','family-room-crib.js','childhood-keepsakes.js','childhood-wardrobe.js','family-shelf.js','closet-toy-shelf.js','closet-toy-assets.js','closet-toy-catalog.js','bedroom-photo-assets.js','tv-room-layout.js','tv-room-furniture.js','tv-room-stereo.js','tv-room-corner.js','tv-room-shell.js','tv-room-photo-assets.js','front-room-curtains.js'];
 const sourceHashes={};for(const file of sourceFiles)sourceHashes[file]=createHash('sha256').update(await fs.readFile(path.join(root,'dist/js',file))).digest('hex');
 const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title description"><title id="title">5706 McKnight furnished interior plan, ${year}</title><desc id="description">Scaled ${year} plan showing only this era's active furnishings: ${year===1981?'an inferred bedroom crib and the photographed natural wooden family-room crib':'the photographed yellow child bed'}, seating, television, office equipment, bathroom fixtures, kitchen appliances, utility equipment, tables and storage. Furniture footprints and door gaps match the 3D model. Separate exits connect the kitchen east to the courtyard and the utility north to the backyard; the former west utility opening is closed. The family-room opening remains a large window. Backyard is up and front porch down. Exact fixture choices and finishes are provisional.</desc><metadata>${esc(JSON.stringify({source:'IMG_9940.jpeg',year,floorPlanVersion:floorPlan.version,rearExteriorDoors:rearDoorDiagrams,scalePixelsPerMeter:scale,assemblies:activeItems.length,activeItemIds:activeItems.map(item=>item.id),sourceHashes}))}</metadata><g font-family="DejaVu Sans,Arial,Helvetica,sans-serif">${out.join('\n')}</g></svg>`;
 await fs.mkdir(path.join(root,'dist/previews'),{recursive:true});
@@ -408,7 +427,7 @@ The drawing does not provide furniture measurements, reliable cabinet dimensions
 |---|---|---:|
 ${roomSummaryRows}
 
-The furnished model includes the master and child beds, family-room couch and three armchairs, McIntosh speaker, Yamaha turntable, small remote table, magazine rack, television on an open stand, small rectangular table, hexagonal lamp table, compact telephone table, living corner chair, office computer and printer, keyboard, answering machine and comics. The TV and computer can be switched on and off with Space or the touch Interact button. The TV starts on and loops through all ${tvPhotoSlides.length} unique supplied pictures at five seconds each. Space pauses the sequence by switching the TV off and resumes it when switched back on. The computer starts off with its generic green text display. Both displays are silent. Backyard objects are documented separately in \`docs/BACKYARD_MEMORIES.md\`.
+The furnished model includes the master and child beds, family-room couch and three armchairs, McIntosh speaker, Yamaha turntable, small remote table, magazine rack, television on an open stand, small rectangular table, hexagonal lamp table, compact telephone table, living corner chair, office computer and printer, keyboard, corded telephone and comics. The TV and computer can be switched on and off with Space or the touch Interact button. The TV starts on and loops through all ${tvPhotoSlides.length} unique supplied pictures at five seconds each. Space pauses the sequence by switching the TV off and resumes it when switched back on. The computer starts off. Power turns the CRT blue-violet. Both displays are silent. Backyard objects are documented separately in \`docs/BACKYARD_MEMORIES.md\`.
 
 ## Bedroom photographs
 
@@ -442,9 +461,11 @@ The photographs establish the furniture finishes and shapes, but they do not est
 
 ## Mother’s office
 
-The low case stands to the left of the taller two-bay bookcase on the north wall. The third shelf down in its left bay holds the bowl. The twelve scallops, plum branches and pink blossoms follow the close-up. The Chinese incense burner has a single gilded dragon around the body, a pierced bronze lid and three feet. Its position on the desk return is an estimate. Space or Interact turns the burner to show the other side.
+The low case stands to the left of the taller two-bay bookcase on the north wall. The third shelf down in its left bay holds the bowl. The twelve scallops, plum branches and pink blossoms follow the close-up. The Chinese incense burner has a single gilded dragon around the body, a pierced bronze lid and three feet. The small vessel visible on the low shelf is interpreted as this burner. Space or Interact turns the burner to show the other side.
 
-The computer has a low base, with the keyboard directly in front. A yellow pencil lies between the keyboard and the dot-matrix printer. The corkboard holds several pinned sheets. The answering machine remains on the desk. The same arrangement appears in both years pending earlier photographs. Exact measurements, equipment makes, spines and hidden ornament are interpretations.
+The two connected worktops occupy the southwest corner. The computer case faces diagonally toward the wooden fan-back chair. The west side has a low cream CRT, keyboard, yellow pencil and Toshiba printer with perforated paper. Seven notes hang on the corkboard. The south return has the telephone, two stacks of papers, a lamp, books, a bust, a calculator and a blue tumbler. The wall cabinet carries an angled envelope and has a row of framed miniatures above its doors.
+
+The arrangement in both years follows the home video. Dimensions and compass alignment are inferred. The printed portraits, notes, spine decoration and disk prompt are illustrative. The Toshiba badge is readable, while the exact models of the equipment are unclear.
 
 ## Bathroom interpretation
 
@@ -474,7 +495,7 @@ The washer and dryer face north from the south partition at X = −7.34 and −6
 
 ## Tables and storage interpretation
 
-The oval polished-mahogany dining table has six matching carved splat-back chairs with dark upholstered seats, based on the supplied IMG_0050.jpeg dining-room photograph and the approved furniture visualization. Original table/chair centers and access routes are retained. The kitchen breakfast table has two chairs, and the smaller kids table has a stool. The living room has a low coffee table and front-wall buffet. The child’s room has the photographed low wooden table and rocking chair, drawer chest and shelf. The office has an L-shaped desk, swivel chair and two north-wall bookcases. The family room has the photographed oak book cabinet along its east side. The large front living/dining room has the patterned curtains, cream sheers and dark poles from \`IMG_0026.jpeg\`, around its existing street-facing windows.
+The oval polished-mahogany dining table has six matching carved splat-back chairs with dark upholstered seats, based on the supplied IMG_0050.jpeg dining-room photograph and the approved furniture visualization. Original table/chair centers and access routes are retained. The kitchen breakfast table has two chairs, and the smaller kids table has a stool. The living room has a low coffee table and front-wall buffet. The child’s room has the photographed low wooden table and rocking chair, drawer chest and shelf. The office has an L-shaped desk, wooden fan-back chair and two north-wall bookcases. The family room has the photographed oak book cabinet along its east side. The large front living/dining room has the patterned curtains, cream sheers and dark poles from \`IMG_0026.jpeg\`, around its existing street-facing windows.
 
 The dining style and color are photo-guided; its exact furniture dimensions and any hidden construction remain estimated. Cabinet fronts and other furniture details not established by photographs remain assumptions. Office book spines use decorative markings because titles are unclear. The office desk is built from two touching rectangular segments so the empty working space inside the L remains open for walking.
 

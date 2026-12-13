@@ -2,7 +2,7 @@
 
 This pass fills the approved room layout using Jared’s drawing, `IMG_9940.jpeg`, and refines the child’s bedroom, closet clothes, hall bath, television room and kitchen counters using the supplied family photographs. The exterior footprint, room partitions and large family-room window are retained. IMG_0032 and Jared’s clarification establish separate kitchen and utility rear exits: the kitchen opens east into the courtyard and the utility opens north from the projecting west wing. The former inferred utility opening on the driveway side is closed; exact door coordinates and widths remain reconstruction estimates. Family vehicles retain their approved starting locations and driving controls.
 
-The default 1987 view contains **173 active furnishing assemblies**, including **71 solid furniture or fixture obstacles** and 102 nonblocking floor finishes and tabletop details. Each major assembly can contain many small parts: for example, a vanity includes its basin, faucet and mirror, and the preparation counter includes a toaster and blender. The separate 1981 view substitutes an inferred crib and hides later bed-supported keepsakes, child-sized outfits and comics; see `docs/ERAS.md`.
+The default 1987 view contains **181 active furnishing assemblies**, including **71 solid furniture or fixture obstacles** and 110 nonblocking floor finishes and tabletop details. Each major assembly can contain many small parts: for example, a vanity includes its basin, faucet and mirror, and the preparation counter includes a toaster and blender. The separate 1981 view substitutes an inferred crib and hides later bed-supported keepsakes, child-sized outfits and comics; see `docs/ERAS.md`.
 
 ## What the drawing establishes
 
@@ -21,12 +21,12 @@ The drawing does not provide furniture measurements, reliable cabinet dimensions
 | Family room | Light blue sofa with pink pillows, remotes and magazine rack. By the window are the McIntosh speaker, apricot chair and TV with a five-second slideshow. A Yamaha record player sits by the oak cupboard, books, LPs and striped chair. The green chair and telephone are by the kitchen. | 39 |
 | Child’s room | Yellow bed, ribboned bolster, village painting, headboard boats and keepsakes, soldier lamps, stuffed animals, playable racing set and The Time Machine facing the room door on a low wooden table supported by four red/yellow/blue bin stacks, curled rocking chair, red curtains and airplane needlepoint. | 32 |
 | Child closet | Use Next outfit to move the rail. It holds the hand-painted T-shirt, mirrored RESER shirt, striped bicycle polo, patterned sweater and taekwondo uniform. Below are comics topped by Off on a Comet, and all 17 remembered toys together in one photographic scene on a white-backed shelf. | 10 |
-| Office | The pink blossom bowl sits on the third shelf from the top. Turn the Chinese incense burner on the desk return with Space or Interact. The printer sits beside the computer. | 16 |
+| Office | Find the blossom bowl on the third shelf down and the dragon burner on the low case. Press Space or tap Interact to turn the burner or power the computer at the corner desk. | 24 |
 | Master bath | South wall mirror, light blue tiled counter, floral picture and plant. Use Interact by the sink to pull out the wicker stool. | 6 |
 | Master bedroom | An arched mirror, crystal bottles and Russian lacquer box sit above a bow-front dresser. The bed faces a tall chest. A needlepoint chair sits by the west closet. Use Space or Interact to open it. | 12 |
 | Hall bath | White tiled tub and shower with the photographed ceramic soap holder, orange bath cup and turquoise pouring cup, toilet, and sink vanity. | 6 |
 
-The furnished model includes the master and child beds, family-room couch and three armchairs, McIntosh speaker, Yamaha turntable, small remote table, magazine rack, television on an open stand, small rectangular table, hexagonal lamp table, compact telephone table, living corner chair, office computer and printer, keyboard, answering machine and comics. The TV and computer can be switched on and off with Space or the touch Interact button. The TV starts on and loops through all 57 unique supplied pictures at five seconds each. Space pauses the sequence by switching the TV off and resumes it when switched back on. The computer starts off with its generic green text display. Both displays are silent. Backyard objects are documented separately in `docs/BACKYARD_MEMORIES.md`.
+The furnished model includes the master and child beds, family-room couch and three armchairs, McIntosh speaker, Yamaha turntable, small remote table, magazine rack, television on an open stand, small rectangular table, hexagonal lamp table, compact telephone table, living corner chair, office computer and printer, keyboard, corded telephone and comics. The TV and computer can be switched on and off with Space or the touch Interact button. The TV starts on and loops through all 57 unique supplied pictures at five seconds each. Space pauses the sequence by switching the TV off and resumes it when switched back on. The computer starts off. Power turns the CRT blue-violet. Both displays are silent. Backyard objects are documented separately in `docs/BACKYARD_MEMORIES.md`.
 
 ## Bedroom photographs
 
@@ -60,9 +60,11 @@ The photographs establish the furniture finishes and shapes, but they do not est
 
 ## Mother’s office
 
-The low case stands to the left of the taller two-bay bookcase on the north wall. The third shelf down in its left bay holds the bowl. The twelve scallops, plum branches and pink blossoms follow the close-up. The Chinese incense burner has a single gilded dragon around the body, a pierced bronze lid and three feet. Its position on the desk return is an estimate. Space or Interact turns the burner to show the other side.
+The low case stands to the left of the taller two-bay bookcase on the north wall. The third shelf down in its left bay holds the bowl. The twelve scallops, plum branches and pink blossoms follow the close-up. The Chinese incense burner has a single gilded dragon around the body, a pierced bronze lid and three feet. The small vessel visible on the low shelf is interpreted as this burner. Space or Interact turns the burner to show the other side.
 
-The computer has a low base, with the keyboard directly in front. A yellow pencil lies between the keyboard and the dot-matrix printer. The corkboard holds several pinned sheets. The answering machine remains on the desk. The same arrangement appears in both years pending earlier photographs. Exact measurements, equipment makes, spines and hidden ornament are interpretations.
+The two connected worktops occupy the southwest corner. The computer case faces diagonally toward the wooden fan-back chair. The west side has a low cream CRT, keyboard, yellow pencil and Toshiba printer with perforated paper. Seven notes hang on the corkboard. The south return has the telephone, two stacks of papers, a lamp, books, a bust, a calculator and a blue tumbler. The wall cabinet carries an angled envelope and has a row of framed miniatures above its doors.
+
+The arrangement in both years follows the home video. Dimensions and compass alignment are inferred. The printed portraits, notes, spine decoration and disk prompt are illustrative. The Toshiba badge is readable, while the exact models of the equipment are unclear.
 
 ## Bathroom interpretation
 
@@ -92,7 +94,7 @@ The washer and dryer face north from the south partition at X = −7.34 and −6
 
 ## Tables and storage interpretation
 
-The oval polished-mahogany dining table has six matching carved splat-back chairs with dark upholstered seats, based on the supplied IMG_0050.jpeg dining-room photograph and the approved furniture visualization. Original table/chair centers and access routes are retained. The kitchen breakfast table has two chairs, and the smaller kids table has a stool. The living room has a low coffee table and front-wall buffet. The child’s room has the photographed low wooden table and rocking chair, drawer chest and shelf. The office has an L-shaped desk, swivel chair and two north-wall bookcases. The family room has the photographed oak book cabinet along its east side. The large front living/dining room has the patterned curtains, cream sheers and dark poles from `IMG_0026.jpeg`, around its existing street-facing windows.
+The oval polished-mahogany dining table has six matching carved splat-back chairs with dark upholstered seats, based on the supplied IMG_0050.jpeg dining-room photograph and the approved furniture visualization. Original table/chair centers and access routes are retained. The kitchen breakfast table has two chairs, and the smaller kids table has a stool. The living room has a low coffee table and front-wall buffet. The child’s room has the photographed low wooden table and rocking chair, drawer chest and shelf. The office has an L-shaped desk, wooden fan-back chair and two north-wall bookcases. The family room has the photographed oak book cabinet along its east side. The large front living/dining room has the patterned curtains, cream sheers and dark poles from `IMG_0026.jpeg`, around its existing street-facing windows.
 
 The dining style and color are photo-guided; its exact furniture dimensions and any hidden construction remain estimated. Cabinet fronts and other furniture details not established by photographs remain assumptions. Office book spines use decorative markings because titles are unclear. The office desk is built from two touching rectangular segments so the empty working space inside the L remains open for walking.
 
@@ -237,22 +239,30 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 | Child closet | Red striped bicycle polo shirt | 0.58 × 0.13 × 0.78 | 4.60, -5.19 | 50° | 1.03 m |
 | Child closet | Mirrored RESER ringer shirt | 0.59 × 0.13 × 0.78 | 4.14, -5.19 | 50° | 1.03 m |
 | Child closet | White taekwondo uniform with yin-yang patches | 0.64 × 0.13 × 1.40 | 5.06, -5.19 | 50° | 0.41 m |
-| Office | Office answering machine | 0.34 × 0.25 × 0.12 | 4.08, -6.51 | 90° | 0.75 m |
-| Office | Cream wastebasket | 0.27 × 0.24 × 0.34 | 4.71, -5.87 | 0° | Floor |
+| Office | Cream corded phone with peach memo | 0.29 × 0.39 × 0.18 | 5.35, -6.05 | 180° | 0.75 m |
+| Office | Cream wastebasket | 0.27 × 0.24 × 0.34 | 3.91, -6.69 | 0° | Floor |
 | Office | Scalloped blossom bowl on a carved stand | 0.24 × 0.16 × 0.26 | 6.32, -8.54 | 0° | 1.05 m |
-| Office | Office swivel chair | 0.59 × 0.59 × 0.98 | 5.21, -6.89 | 0° | Floor |
-| Office | Office CRT computer | 0.46 × 0.43 × 0.40 | 4.95, -5.86 | 180° | 0.75 m |
-| Office | Office desk main worktop | 1.90 × 0.60 × 0.75 | 4.75, -5.94 | 180° | Floor |
-| Office | Office desk return | 0.55 × 1.18 × 0.75 | 4.08, -6.83 | 0° | Floor |
-| Office | Tripod Chinese dragon incense burner | 0.18 × 0.18 × 0.22 | 4.08, -7.13 | 107° | 0.76 m |
-| Office | Office keyboard | 0.54 × 0.15 × 0.05 | 4.95, -6.16 | 180° | 0.75 m |
+| Office | Fan-back wood desk chair | 0.49 × 0.51 × 0.96 | 4.93, -6.83 | -61° | Floor |
+| Office | Office CRT computer | 0.46 × 0.43 × 0.40 | 3.90, -6.77 | 90° | 0.75 m |
+| Office | Small dark bronze portrait bust | 0.20 × 0.19 × 0.31 | 4.34, -5.76 | 180° | 0.75 m |
+| Office | Computer and printer desk | 2.02 × 0.73 × 0.75 | 4.01, -6.64 | 90° | Floor |
+| Office | Tumbler, calculator and desk notes | 0.72 × 0.33 × 0.20 | 4.80, -6.13 | 180° | 0.75 m |
+| Office | Writing desk and telephone return | 1.50 × 0.68 × 0.75 | 5.13, -5.97 | 180° | Floor |
+| Office | Manila files and loose papers | 0.31 × 0.32 × 0.09 | 4.73, -6.15 | 182° | 0.75 m |
+| Office | Teak wall cabinet and open picture shelf | 1.18 × 0.36 × 0.94 | 4.91, -5.81 | 180° | 1.18 m |
+| Office | Tripod Chinese dragon incense burner | 0.18 × 0.18 × 0.22 | 5.24, -8.55 | 2° | 0.73 m |
+| Office | Office keyboard | 0.54 × 0.15 × 0.05 | 4.24, -6.77 | 90° | 0.75 m |
 | Office | Three-tier office bookcase by door | 0.89 × 0.31 × 1.05 | 5.42, -8.59 | 0° | Floor |
-| Office | Yellow pencil by the keyboard | 0.02 × 0.17 × 0.02 | 4.61, -6.09 | 7° | 0.75 m |
-| Office | Wood-framed corkboard | 1.42 × 0.07 × 0.83 | 4.75, -5.65 | 180° | 1.10 m |
+| Office | Manila files and loose papers | 0.31 × 0.32 × 0.09 | 5.70, -6.01 | 176° | 0.75 m |
+| Office | Yellow pencil by the keyboard | 0.02 × 0.17 × 0.02 | 4.24, -7.08 | 96° | 0.75 m |
+| Office | Seven notes on a corkboard | 1.29 × 0.07 × 1.11 | 3.65, -6.93 | 90° | 1.02 m |
 | Office | Long leaves by the bookcases | 0.64 × 0.65 × 1.32 | 7.36, -8.10 | 0° | Floor |
-| Office | Office dot-matrix printer | 0.53 × 0.42 × 0.24 | 4.29, -5.97 | 180° | 0.75 m |
+| Office | Toshiba dot-matrix printer | 0.55 × 0.42 × 0.30 | 3.99, -7.36 | 90° | 0.75 m |
+| Office | Adjustable chrome desk lamp | 0.37 × 0.35 × 0.60 | 5.68, -5.82 | 180° | 0.75 m |
+| Office | Desk reference books and files | 0.68 × 0.37 × 0.35 | 4.81, -5.83 | 180° | 0.75 m |
 | Office | Six-tier double office bookcase | 1.22 × 0.31 × 2.03 | 6.48, -8.59 | 0° | Floor |
-| Office | Polished tray and spare ring stand | 0.45 × 0.31 × 0.05 | 4.08, -7.04 | 90° | 0.75 m |
+| Office | Polished tray and spare ring stand | 0.32 × 0.23 × 0.05 | 5.17, -8.55 | 0° | 0.73 m |
+| Office | Desktop computer with two disk drives | 0.52 × 0.42 × 0.19 | 4.04, -6.08 | 129° | 0.75 m |
 | Master bath | Master bathroom tile floor | 2.67 × 2.01 × 0.01 | 6.35, -11.22 | 0° | 0.00 m |
 | Master bath | Master bathroom shower | 0.94 × 0.95 × 2.14 | 5.50, -11.75 | 0° | Floor |
 | Master bath | Master bathroom toilet | 0.44 × 0.72 × 0.96 | 6.29, -11.87 | 0° | Floor |
@@ -292,7 +302,7 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - IMG_9960 supplies two tall dark wooden stools and partially visible brown pottery/dark lidded counter objects. The stools use a 0.665 m seat height for the existing 0.900 m buffet; this counter placement is inferred to preserve the approved kitchen-family passage. All remain in both eras, and the snack packages are unchanged.
 - IMG_0024 supplies a loop-handled water cup and a rounded red-orange food dish with a light base. Jared confirms that the water cup is silver. Both sit on the existing 0.520 m-high kitchen kids table in both eras, with a small pale spoon. Their broad silhouettes follow the photo; size, hidden surfaces, water level and the lid interpretation are estimates.
 - The family couch and paired armchairs, console TV, and comics follow IMG_9940.jpeg. Office equipment follows the home video. The photographed child bedroom and closet have dedicated builders.
-- Furniture models and textiles are authored interpretations. The television alone displays the full reference photographs; the office computer keeps its generic green text screen.
+- Furniture models and textiles are authored interpretations. The television alone displays the full reference photographs; the office monitor lights blue-violet with an illustrative disk prompt.
 - The child drawer chest moves 0.72 m west along the same wall to provide access beside the east-wall bed. No room geometry changes.
 - The television starts on with a silent, five-second looping photo slideshow. Space pauses it by turning the TV off, and resumes it when switched back on. The office computer starts off and retains its separate Space power switch.
 - North-facing seated portrait establishes the headboard and keepsakes to the south. Photo-left corresponds to east.
@@ -451,11 +461,10 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - **Red striped bicycle polo shirt:** Bicycle photograph: rust-red, cream, muted slate-blue, cream bands repeat in a 14:5:7:5 width ratio. A compact cream collar, short placket and bound cuffs finish the polo.
 - **Mirrored RESER ringer shirt:** White cotton shirt with blue-gray collar and sleeve bands. Small rounded heavy RESER glyphs follow the photographed ink shapes, mirrored and about 54% of the torso width.
 - **White taekwondo uniform with yin-yang patches:** White jacket, trousers and unranked white belt. Neutral black/white yin-yang and red/blue Taegeuk circles recall the requested basic patches without adding a school or rank.
-- **Office answering machine:** Compact cassette-style answering machine on the office desk return.
 - **Scalloped blossom bowl on a carved stand:** Upright in the left bay, third shelf from the top. Branches and pink flowers are redrawn from the close-up.
-- **Office CRT computer:** Ivory CRT on the low base seen in the office footage. Space switches its green screen on and off.
-- **Office desk main worktop:** L-shaped desk follows the southwest office corner of the sketch.
-- **Tripod Chinese dragon incense burner:** The close-ups show three feet, a red body and a bronze vented lid. The spot on the return is inferred.
+- **Office CRT computer:** Ivory CRT on the low base seen in the office footage. Space lights the screen blue-violet.
+- **Computer and printer desk:** The computer faces east. The printer sits to its right, short of the hall door.
+- **Tripod Chinese dragon incense burner:** The close-ups show three feet, a red body and a bronze vented lid. The red-and-gold vessel in the low bookcase looks like this piece.
 - **Master bathroom shower:** Compact stand-alone shower in the northwest corner, with a glass door facing south. Position estimated.
 - **Master bathroom toilet:** Conventional tank toilet, provisional position.
 - **Blue tiled vanity and wall mirror:** South wall. Diagonal tile, two straight courses of blue backsplash, framed picture, plant, powder jar, brushes and an open stool bay.

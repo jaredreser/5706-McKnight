@@ -4,16 +4,23 @@ A browser walkthrough reconstructing the Reser family home at 5706 McKnight in *
 
 ## Mother’s office
 
-[Enter the office](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=office&year=1987) facing the two bookcases. The [blossom bowl](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=office-bowl&year=1987) stands in the left half of the tall case, three shelves down. Its pale scalloped rim surrounds sprays of pink flowers above blue rocks.
+[Stand at the corner desk](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=office-desk&year=1987) or select **Rooms** and choose **Office** for close-ups. From the chair, the telephone and files are on the left. The horizontal computer case sits diagonally in the corner. The monitor and printer are on the right.
 
-[Look closely at the Chinese incense burner](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=office-incense&year=1987). Press **Space** or tap **Interact** to turn the burner and see the dragon’s tail. Repeat to bring the head back into view. The first step returns the camera to standing height. The [desk view](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=office-desk&year=1987) shows the low CRT, keyboard, pencil and printer below the corkboard. Select the office in **Rooms** for shortcuts to the objects.
+[Approach the computer](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=office-computer&year=1987) and press **Space** or tap **Interact** to switch on the blue-violet screen. Movement returns you to standing height. You can also inspect the [Toshiba printer](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=office-printer&year=1987), [corded phone](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=office-phone&year=1987) and [wall cabinet](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=office-hutch&year=1987).
 
-Both years share this arrangement. The burner’s location on the side of the desk, the dimensions and the fine painted details are estimates based on the video. The previews use the 3D model with offline lighting.
+| The corner desk | Writing area |
+| --- | --- |
+| ![The L-shaped desk with a wooden chair](dist/previews/office-desk.webp) | ![Overhead cabinet, picture shelf and angled envelope](dist/previews/office-hutch.webp) |
+| ![Low CRT and separate disk drives](dist/previews/office-computer.webp) | ![Cream telephone and coiled cord](dist/previews/office-phone.webp) |
+| ![The Toshiba printer and its paper feed](dist/previews/office-printer.webp) | ![Two bookcases on the north wall](dist/previews/office.webp) |
+
+[Face the bookcases](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=office&year=1987). The [blossom bowl](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=office-bowl&year=1987) stands three shelves down in the left bay of the tall case. On the low case, press **Space** or tap **Interact** to turn the [Chinese incense burner](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=office-incense&year=1987) and see the dragon’s tail. Repeat to bring its head back into view.
 
 | Blossom bowl | Chinese incense burner |
 | --- | --- |
 | ![Scalloped dish on its stand](dist/previews/office-bowl.webp) | ![Dragon and pierced lid](dist/previews/office-incense.webp) |
-| ![Low case and tall bookcase](dist/previews/office.webp) | ![The computer desk](dist/previews/office-desk.webp) |
+
+Both years share this arrangement. The worktops follow the southwest corner of the sketch, with the monitor on the west wall. The burner’s position is inferred from the red and gold vessel beside the books. The framed portraits, pinned drawings, disk prompt and fine ornament are illustrative. Previews use the 3D model with offline lighting.
 
 ## Parents’ bathroom
 
@@ -400,9 +407,9 @@ The hall bathroom has a tub/shower, sink vanity and toilet. The master bathroom 
 
 The kitchen follows the drawing's west-side sink and stove, east-side refrigerator/oven/pantry and cookie-jar counter, rear buffet, breakfast table and smaller children's table. The utility room contains a washer, dryer, cylindrical water heater, and sewing table with a sewing machine. Laundry appliances sit against the south partition at the room's west end, leaving a route from the photographed north exterior door past the sewing table to the kitchen connection.
 
-The dining table and chairs, living coffee table and front buffet, child's table and storage, office L-shaped desk and shelves, and family bookcase follow the indicated furniture relationships. Beds occupy the master and child's rooms. The blue family couch faces a wood console television. Two striped wooden chairs occupy the north and east sides; the green chair and its two side tables occupy the west side. The small snack table remains in front of the sofa, with the central floor and hall route clear. The office includes a low beige CRT, keyboard, dot-matrix printer, corkboard and answering machine. A corner chair and comics add smaller details from the drawing. The child's drawer chest retains its earlier 0.72 m shift along its original wall to keep the bed and drawers accessible.
+The dining table and chairs, living coffee table and front buffet, child's table and storage, office L-shaped desk and shelves, and family bookcase follow the indicated furniture relationships. Beds occupy the master and child's rooms. The blue family couch faces a wood console television. Two striped wooden chairs occupy the north and east sides; the green chair and its two side tables occupy the west side. The small snack table remains in front of the sofa, with the central floor and hall route clear. The office includes a low beige CRT, keyboard, Toshiba printer, corkboard and corded telephone. A corner chair and comics add smaller details from the drawing. The child's drawer chest retains its earlier 0.72 m shift along its original wall to keep the bed and drawers accessible.
 
-Space or the touch action button switches the TV and computer on and off when nearby. The TV starts on with all 48 unique supplied pictures in a silent, five-second slideshow with a nominal four-minute loop. The computer starts off and retains its generic green text display. Finishes without photographic evidence remain provisional. The models are original Three.js geometry with common metric scale and walking collision bounds.
+Space or the touch action button switches the TV and computer on and off when nearby. The TV starts on with all 48 unique supplied pictures in a silent, five-second slideshow with a nominal four-minute loop. The computer starts off and lights up blue-violet when switched on. Finishes without photographic evidence remain provisional. The models are original Three.js geometry with common metric scale and walking collision bounds.
 
 ### Childhood bedroom, closet and bath photographs
 
@@ -563,6 +570,7 @@ node scripts/verify_neighborhood.mjs
 | `dist/js/kitchen-utility.js` | Kitchen cabinets and appliances, laundry, water heater, and sewing machine |
 | `dist/js/kitchen-snacks.js` | Photo-informed Goldfish bag, animal-cracker carton, Nilla Wafers box and small snack plate |
 | `dist/js/tables-storage.js` | Tables, chairs, buffets, desk, drawers, and shelves |
+| `dist/js/office-workspace.js` | Desk chair, cabinet, computer case, phone, files and pinboard |
 | `dist/js/mothers-office.js` and `dist/js/office-enamel.js` | Office bookcases, blossom bowl, dragon burner and custom enamel patterns |
 | `dist/js/remembered-interior.js` | Master bed, seating, TV, office equipment, comics, and power interactions |
 | `dist/js/childhood-bedroom.js` | Photo-based child's bed, bolster, quilt, headboard, low table, rocker, wall finishes, curtains and frame |

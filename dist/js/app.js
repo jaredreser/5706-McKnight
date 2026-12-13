@@ -418,10 +418,14 @@ const eraControls=createEraControls({document,initialYear,onChange:year=>applyYe
 applyYear(eraControls.getYear(),{announce:false});
 const initialView=new URL(location.href).searchParams.get('view');
 const interiorViews={
-  office:[5.953,-6.06,6.024,-8.58,-.184],
   'office-bowl':[6.35,-8.141,6.317,-8.535,-.178,{height:1.255,fov:42}],
-  'office-incense':[4.646,-7.30,4.08,-7.13,-.213,{height:.996,fov:28}],
-  'office-desk':[4.25,-7.769,4.795,-5.89,-.275],
+  'office-desk':[6.058,-8.041,4.56,-6.288,-0.164],
+  'office-computer':[4.885,-7.49,4.04,-6.715,-0.256,{height:1.225,fov:42}],
+  'office-phone':[5.77,-6.63,5.328,-6.023,-0.52,{height:1.226,fov:36}],
+  'office-hutch':[5.62,-7.474,4.923,-5.869,-0.022,{height:1.465,fov:48}],
+  'office-printer':[4.82,-7.685,3.99,-7.36,-0.362,{height:1.218,fov:30}],
+  'office-incense':[5.244,-8.031,5.241,-8.547,-0.216,{height:0.956,fov:28}],
+  'office':[6.2,-6.04,6.024,-8.58,-0.184],
   'parents-bath':[6.785,-11.742,6.514,-10.5,-.345],
   'bath-counter':[6.986,-11.33,6.709,-10.494,-.59],
   'bath-picture':[7.21,-11.076,7.295,-10.527,-.747],
@@ -440,7 +444,7 @@ function openInteriorView(id){
   if(detail){detailView=detail;walkPos.y=surfaceHeight(x,z)+detail.height;updatePerspectiveLens();}
   return true;
 }
-for(const name of ['bowl','incense','desk'])$('#see-'+name).onclick=()=>openInteriorView('office-'+name);
+for(const name of ['bowl','incense','desk','computer','printer','phone','hutch'])$('#see-'+name).onclick=()=>openInteriorView('office-'+name);
 if(Object.hasOwn(interiorViews,initialView)){
   if(!openInteriorView(initialView))chooseView('walk');
 }else if(initialView==='entry')chooseView('walk',[floorPlan.entrance.axis,house.group.userData.frontDoor.z-.28]);

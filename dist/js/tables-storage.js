@@ -18,7 +18,6 @@ export function buildTablesStorage(THREE,site,plan,assets={}){
   const inset=kit.material('cabinet inset shadows',0x3d3025,{roughness:.90});
   const brass=kit.material('small aged brass furniture pulls',0x998158,{roughness:.35,metalness:.68});
   const upholstery=kit.material('plain oatmeal chair upholstery',0xb6a48a,{roughness:.96});
-  const vinyl=kit.material('brown desk chair upholstery',0x665039,{roughness:.83});
   const chrome=kit.material('brushed chair chrome',0x8c9291,{roughness:.35,metalness:.76});
   const dark=kit.material('desk chair casters',0x292a28,{roughness:.85});
   const chestnut=kit.material('Polished chestnut wood breakfast table',0x9e5435,{roughness:.29});
@@ -129,7 +128,7 @@ export function buildTablesStorage(THREE,site,plan,assets={}){
     kit.box(p,'desk rear modesty panel',w-.10,.36,.024,0,h-.245,-d/2+.045,edge);
     for(const sx of [-1,1])for(const sz of [-1,1])kit.box(p,'desk square leg',.045,h-.045,.045,sx*(w/2-.075),(h-.045)/2,sz*(d/2-.07),wood);
     if(pedestal){
-      const x=w/2-.276;
+      const x=(pedestal==='left'?-1:1)*(w/2-.276);
       kit.box(p,'desk drawer pedestal',.524,h-.125,d-.095,x,(h-.125)/2+.06,-.015,wood);
       for(let row=0;row<3;row++){
         const dh=(h-.19)/3,y=.07+(row+.5)*dh;
@@ -140,22 +139,6 @@ export function buildTablesStorage(THREE,site,plan,assets={}){
     }
     return p;
   }
-  function officeChair(def){
-    const p=kit.item({category:'furniture',symbol:'chair',width:.59,depth:.59,height:.98,...def});
-    kit.cylinder(p,'desk chair central column',.03,.037,.36,0,.25,0,chrome,12);
-    for(let i=0;i<5;i++){
-      const angle=i*Math.PI*2/5,x=Math.sin(angle)*.23,z=Math.cos(angle)*.23;
-      const spoke=kit.box(p,'desk chair base spoke',.035,.027,.25,x*.50,.095,z*.50,chrome);spoke.rotation.y=angle;
-      kit.cylinder(p,'caster swivel stem',.012,.012,.035,x,.078,z,chrome,8);
-      const wheel=kit.cylinder(p,'small chair caster',.035,.035,.036,x,.035,z,dark,10);wheel.rotation.z=Math.PI/2;
-    }
-    board(p,'padded desk chair seat',.46,.46,.065,.43,vinyl,{radius:.08});
-    kit.box(p,'desk chair back support',.045,.37,.026,0,.65,-.225,chrome);
-    const back=kit.mesh(p,'rounded desk chair back',new THREE.ExtrudeGeometry(roundedShape(.44,.34,.065),{depth:.048,bevelEnabled:false,curveSegments:4}),vinyl,0,.775,-.25);
-    back.rotation.z=Math.PI;
-    return p;
-  }
-
   // Photograph-informed formal 1981/1987 dining suite. Preserve original
   // centers, facing directions and furniture IDs for navigation/collision.
   buildFormalDiningSet(THREE,kit);
@@ -185,9 +168,8 @@ export function buildTablesStorage(THREE,site,plan,assets={}){
 
   // Two touching desk segments form the L without reserving the empty inside
   // of the L as a solid collision box. Closet access stays clear to the east.
-  deskSegment({id:'office-desk-main',name:'Office desk main worktop',roomId:'office',x:4.75,z:-5.94,width:1.90,depth:.60,height:.75,yaw:Math.PI,notes:'L-shaped desk follows the southwest office corner of the sketch.'},{pedestal:true});
-  deskSegment({id:'office-desk-return',name:'Office desk return',roomId:'office',x:4.075,z:-6.83,width:.55,depth:1.18,height:.75});
-  officeChair({id:'office-chair',name:'Office swivel chair',roomId:'office',x:5.21,z:-6.895});
+  deskSegment({id:'office-desk-main',name:'Computer and printer desk',roomId:'office',x:4.015,z:-6.645,width:2.02,depth:.73,height:.75,yaw:Math.PI/2,notes:'The computer faces east. The printer sits to its right, short of the hall door.'},{pedestal:true});
+  deskSegment({id:'office-desk-return',name:'Writing desk and telephone return',roomId:'office',x:5.13,z:-5.975,width:1.50,depth:.68,height:.75,yaw:Math.PI},{pedestal:'left'});
   // IMG_0027 resolves this same remembered storage piece as an oak lower
   // two-door cabinet with books above. Reuse its ID and the east wall rather
   // than crowding the room with an additional cabinet. The northward shift

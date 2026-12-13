@@ -219,6 +219,18 @@ if source.get('sceneMode') in ('room-photo-review','wardrobe-details','closet-to
     # only to the offline review setup, not to the interactive scene geometry.
     detail_data=bpy.data.lights.new('Interior review soft fill','AREA');detail_data.energy=125;detail_data.shape='DISK';detail_data.size=2.4;detail_data.color=(1.0,.97,.91)
     detail_fill=bpy.data.objects.new('Interior review soft fill',detail_data);bpy.context.collection.objects.link(detail_fill)
+if source.get('sceneMode')=='office-review':
+    # Diffuse light from the east window and a broad, warm ceiling bounce.
+    for label,loc,target,diameter,energy,tint in [
+        ('east window',(7.52,1.94,-7.16),(4.48,1.48,-6.23),1.74,56,(.83,.92,1)),
+        ('office ceiling',(5.29,2.67,-7.28),(4.73,1.18,-6.54),1.58,22,(1,.87,.71)),
+        ('floor bounce',(5.43,.65,-7.46),(4.31,1.42,-6.05),1.31,9,(1,.79,.66))
+    ]:
+        light=bpy.data.lights.new(label,'AREA');light.energy=energy;light.shape='DISK';light.size=diameter;light.color=tint
+        soft=bpy.data.objects.new(label,light);bpy.context.collection.objects.link(soft)
+        soft.location=xyz(loc);aim(soft,xyz(target));soft.visible_glossy=False
+    scene.cycles.diffuse_bounces=1
+    scene.cycles.sample_clamp_indirect=.6
 if source.get('sceneMode')=='entrance-hall':
     # The narrow hall gets diffuse daylight from the porch and two rooms.
     # Approximate that bounce for the offline camera with broad soft sources.
@@ -243,9 +255,13 @@ views={
     'garage-hammock':{'position':(-.56,1.47,-17.76),'target':(-2.20,1.37,-22.55),'lens':29},
     'woven-cedar':{'position':(-.15,1.24,-26.32),'target':(1.45,1.0,-29.78),'lens':35},
     'office-bowl':{'position':(6.35,1.72,-8.141),'target':(6.317,1.649,-8.535),'lens':31},
-    'office-incense':{'position':(4.646,1.461,-7.30),'target':(4.08,1.333,-7.13),'lens':49},
-    'office':{'position':(5.953,1.964,-6.06),'target':(6.024,1.5,-8.58),'lens':23},
-    'office-desk':{'position':(4.25,1.965,-7.769),'target':(4.795,1.413,-5.89),'lens':32},
+    'office-desk':{'position':(6.058,1.965,-8.041),'target':(4.56,1.583,-6.288),'lens':21},
+    'office-computer':{'position':(4.885,1.69,-7.49),'target':(4.04,1.39,-6.715),'lens':29},
+    'office-phone':{'position':(5.77,1.691,-6.63),'target':(5.328,1.261,-6.023),'lens':40},
+    'office-hutch':{'position':(5.62,1.93,-7.474),'target':(4.923,1.891,-5.869),'lens':22.6},
+    'office-printer':{'position':(4.82,1.683,-7.685),'target':(3.99,1.345,-7.36),'lens':42},
+    'office-incense':{'position':(5.244,1.421,-8.031),'target':(5.241,1.308,-8.547),'lens':41},
+    'office':{'position':(6.2,1.965,-6.04),'target':(6.024,1.491,-8.58),'lens':23},
     'parents-bath':{'position':(6.525,1.483,-11.593),'target':(6.444,1.390,-10.527),'lens':12.8},
     'bath-counter':{'position':(6.963,1.940,-11.43),'target':(6.778,1.371,-10.495),'lens':23.5},
     'bath-picture':{'position':(6.897,1.626,-11.122),'target':(7.288,1.491,-10.556),'lens':29},
@@ -446,7 +462,7 @@ for name in args.views.split(','):
         detail_fill.visible_glossy=name not in ('office-bowl','parents-bath','bath-counter','bath-picture','bath-stool','vanity','flacons','lacquer-box','parents','tall-chest','needlepoint','yamaha','patio-shelf','tv-window','breakfast-view','courtyard-glazing','backyard-north','kitchen-1981','kitchen-1987','quasar','breakfast-1981')
         light_position=list(v['position']);light_position[1]+=.45
         detail_fill.location=xyz(light_position);aim(detail_fill,xyz(v['target']))
-        detail_fill.data.energy={'office-bowl':19,'office-incense':19,'office':69,'office-desk':62,'parents-bath':31,'bath-counter':13,'bath-picture':13,'bath-stool':21,'parents':68,'vanity':58,'needlepoint':42,'lacquer-box':9,'flacons':10,'tall-chest':80,'yamaha':12,'mcintosh':46,'remotes':42,'patio-shelf':28,
+        detail_fill.data.energy={'office-bowl':19,'office-desk':48,'office-computer':17,'office-phone':11,'office-hutch':38,'office-printer':12,'office-incense':18,'office':69,'parents-bath':31,'bath-counter':13,'bath-picture':13,'bath-stool':21,'parents':68,'vanity':58,'needlepoint':42,'lacquer-box':9,'flacons':10,'tall-chest':80,'yamaha':12,'mcintosh':46,'remotes':42,'patio-shelf':28,
                                  'tv-window':84,'pink-pillows':95,'stereo-wall':89,
                                  'family-frames':56,'painted-shirt':56,'closet-rail':56}.get(name,125)
     if name in ('plan','rooms'):

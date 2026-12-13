@@ -24,7 +24,7 @@ export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,ti
   // A single mutable canvas texture stays on this existing curved CRT surface.
   const tvScreen=new THREE.MeshBasicMaterial({color:0x283632,toneMapped:false});
   tvScreen.name='remembered television curved glass';
-  const computerScreen=kit.material('remembered computer curved phosphor glass',0x1d3027,{roughness:.24,metalness:.05,emissive:0x000000});
+  const computerScreen=kit.material('remembered computer curved phosphor glass',0x373c46,{roughness:.24,metalness:.05,emissive:0x000000});
   const tvLamp=kit.material('remembered television power lamp',0x493b2b,{roughness:.38,emissive:0x000000});
   const computerLamp=kit.material('remembered computer power lamp',0x38492b,{roughness:.38,emissive:0x000000});
 
@@ -149,26 +149,30 @@ export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,ti
     }
   }
 
-  const computer=kit.item({id:'office-computer',name:'Office CRT computer',roomId:'office',x:4.95,z:-5.86,width:.46,depth:.43,height:.397,bottom:.75,yaw:Math.PI,collide:false,symbol:'computer',
-    notes:'Ivory CRT on the low base seen in the office footage. Space switches its green screen on and off.'});
+  const computer=kit.item({id:'office-computer',name:'Office CRT computer',roomId:'office',x:3.90,z:-6.767,width:.46,depth:.43,height:.397,bottom:.75,yaw:Math.PI/2,collide:false,symbol:'computer',
+    notes:'Ivory CRT on the low base seen in the office footage. Space lights the screen blue-violet.'});
   roundedBox(computer,'CRT swivel pedestal',.325,.026,.274,0,.013,-.015,cream,.012);
   kit.cylinder(computer,'Swivel joint',.122,.132,.021,0,.035,0,keyDark);
-  kit.box(computer,'CRT power indicator',.012,.005,.004,-.18,.085,.184,computerLamp);
-  const crtCase=new THREE.BoxGeometry(.45,.345,.325);
+  const bezel=kit.material('Graphite bezel and drive fronts',0x25272a,{roughness:.54});
+  roundedBox(computer,'CRT tilted base',.366,.032,.31,0,.061,.017,cream,.01);
+  roundedBox(computer,'Stepped tube cover',.34,.22,.22,0,.172,-.092,cream,.018);
+  const crtCase=new THREE.BoxGeometry(.443,.329,.205);
   const cp=crtCase.attributes.position;
-  for(let i=0;i<cp.count;i++)if(cp.getZ(i)<0){cp.setX(i,cp.getX(i)*.73);cp.setY(i,cp.getY(i)*.78);}
-  crtCase.computeVertexNormals();kit.mesh(computer,'tapered ivory monitor housing',crtCase,cream,0,.215,-.008);
-  roundedBox(computer,'CRT face frame',.44,.337,.035,0,.215,.165,cream,.028);
-  roundedBox(computer,'CRT dark face recess',.364,.278,.013,-.013,.224,.188,dark,.031);
-  curvedScreen(computer,'convex green-phosphor CRT',.326,.239,.012,-.013,.224,.195,computerScreen);
-  kit.box(computer,'CRT brightness switch',.023,.012,.008,.160,.079,.189,keyDark);
-  for(const side of [-1,1])for(let i=0;i<10;i++){
-    const z=-.047+i*.014,slope=(.225-.225*.73)/.325;
-    const x=.225-slope*(.1545-z);
-    kit.box(computer,'CRT side cooling vent',.002,.051,.006,side*x,.215,z,dark).rotation.y=side*Math.atan(slope);
+  for(let i=0;i<cp.count;i++)if(cp.getZ(i)<0){
+    cp.setX(i,cp.getX(i)*.79);cp.setY(i,cp.getY(i)*.74-.037);
   }
+  crtCase.computeVertexNormals();kit.mesh(computer,'Tapered ivory monitor housing',crtCase,cream,0,.228,.055);
+  roundedBox(computer,'CRT face frame',.447,.334,.035,0,.228,.166,cream,.015);
+  roundedBox(computer,'CRT dark face recess',.427,.313,.013,0,.229,.184,bezel,.009);
+  roundedBox(computer,'Glass reveal',.38,.279,.005,0,.235,.191,dark,.025);
+  curvedScreen(computer,'Convex CRT glass',.368,.269,.014,0,.235,.194,computerScreen);
+  kit.box(computer,'CRT power indicator',.011,.004,.004,-.182,.086,.192,computerLamp);
+  kit.box(computer,'Badge',.025,.004,.002,-.161,.086,.192,keycaps);
+  kit.box(computer,'CRT brightness switch',.024,.009,.008,.177,.085,.193,keyDark);
+  for(const side of [-1,1])for(let i=0;i<11;i++)
+    kit.box(computer,'CRT side cooling vent',.002,.058,.005,side*.17,.222,-.18+i*.011,metal);
 
-  const keyboard=kit.item({id:'office-keyboard',name:'Office keyboard',roomId:'office',x:4.95,z:-6.155,width:.54,depth:.15,height:.048,bottom:.75,yaw:Math.PI,collide:false,symbol:'computer'});
+  const keyboard=kit.item({id:'office-keyboard',name:'Office keyboard',roomId:'office',x:4.24,z:-6.767,width:.54,depth:.15,height:.048,bottom:.75,yaw:Math.PI/2,collide:false,symbol:'computer'});
   roundedBox(keyboard,'ivory keyboard case',.54,.027,.15,0,.0135,0,cream,.012);
   // Separate the numeric pad and reserve an uninterrupted space-bar slot.
   for(const [x,w] of [[-.06,.388],[.199,.11]])kit.box(keyboard,'Key well',w,.002,.131,x,.027,0,metal);
@@ -189,19 +193,31 @@ export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,ti
   roundedBox(keyboard,'Keyboard space bar',.2,.012,.022,-.07275,.034,.051,keycaps,.003);
 
   const chrome=kit.material('Printer trim',0xb9babc,{roughness:.29,metalness:.65});
-  const printer=kit.item({id:'office-printer',name:'Office dot-matrix printer',roomId:'office',x:4.286,z:-5.968,width:.527,depth:.424,height:.242,bottom:.75,yaw:Math.PI,collide:false,symbol:'computer'});
+  const printer=kit.item({id:'office-printer',name:'Toshiba dot-matrix printer',roomId:'office',x:3.991,z:-7.36,width:.548,depth:.424,height:.299,bottom:.75,yaw:Math.PI/2,collide:false,symbol:'computer'});
   roundedBox(printer,'Dot-matrix printer housing',.488,.158,.396,0,.086,.005,cream,.014);
   for(const x of [-.201,.201])for(const z of [-.14,.14])kit.cylinder(printer,'Rubber pad',.021,.021,.011,x,.0055,z,keyDark,10);
   kit.box(printer,'Carriage well',.403,.008,.161,0,.166,-.034,dark);
   kit.cylinder(printer,'Black platen',.02,.02,.383,0,.179,-.074,dark,24).rotation.z=Math.PI/2;
   kit.cylinder(printer,'Print-head rail',.005,.005,.378,0,.18,.003,chrome,12).rotation.z=Math.PI/2;
   kit.box(printer,'Print head',.046,.026,.033,-.127,.179,-.013,keyDark);
-  kit.box(printer,'Continuous paper entering platen',.344,.097,.002,0,.211,-.137,paper).rotation.x=-.8;
-  for(let i=0;i<7;i++)for(const sx of [-1,1]){
-    const t=i*.014-.042;
-    const hole=kit.cylinder(printer,'Tractor feed hole',.0023,.0023,.001,sx*.164,.212+t*Math.cos(.8),-.136-t*Math.sin(.8),keyDark,8);
-    hole.rotation.x=Math.PI/2-.8;
+  kit.box(printer,'Continuous paper entering platen',.344,.131,.002,0,.24,-.133,paper).rotation.x=-.525;
+  for(let i=0;i<9;i++)for(const sx of [-1,1]){
+    const t=i*.014-.056;
+    const hole=kit.cylinder(printer,'Tractor feed hole',.0023,.0023,.001,sx*.164,.241+t*Math.cos(.525),-.1318-t*Math.sin(.525),keyDark,8);
+    hole.rotation.x=Math.PI/2-.525;
   }
+  roundedBox(printer,'Carriage hood',.409,.015,.069,0,.204,-.08,cream,.006);
+  kit.box(printer,'Paper release lever',.008,.031,.012,-.211,.18,-.062,dark);
+  kit.box(printer,'Cover seam',.484,.002,.002,0,.135,.203,metal);
+  const badge=kit.material('Printed Toshiba nameplate',0x292b2c);
+  if(!badge.map){
+    const label=canvasTexture(256,48,(c,w,h)=>{
+      c.fillStyle='#c7be9e';c.fillRect(0,0,w,h);
+      c.fillStyle='#303337';c.font='bold 42px sans-serif';c.fillText('TOSHIBA',5,39,245);
+    });
+    if(label){badge.map=label;badge.color.setHex(0xffffff);}
+  }
+  kit.mesh(printer,'TOSHIBA',new THREE.PlaneGeometry(.084,.016),badge,-.169,.113,.204);
   kit.box(printer,'Recessed printer controls',.107,.072,.006,.141,.077,.205,dark);
   for(let j=0;j<4;j++){
     kit.box(printer,'Printer key',.016,.025,.007,.108+j*.022,.064,.21,keycaps);
@@ -210,17 +226,6 @@ export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,ti
   kit.cylinder(printer,'Printer platen knob',.027,.027,.028,.252,.116,-.076,keyDark,18).rotation.z=Math.PI/2;
   kit.cylinder(printer,'Silver knob center',.013,.013,.007,.268,.116,-.076,chrome,16).rotation.z=Math.PI/2;
   for(let i=0;i<9;i++)kit.box(printer,'Printer ventilation',.002,.034,.004,.244,.087,.021+i*.011,keyDark);
-
-  const answer=kit.item({id:'office-answering-machine',name:'Office answering machine',roomId:'office',x:4.08,z:-6.513,width:.34,depth:.25,height:.115,bottom:.75,yaw:Math.PI/2,collide:false,symbol:'computer',
-    notes:'Compact cassette-style answering machine on the office desk return.'});
-  roundedBox(answer,'answering-machine case',.34,.09,.25,0,.045,0,cream,.022);
-  kit.box(answer,'answering-machine cassette window',.14,.008,.105,-.055,.094,-.027,dark);
-  for(const x of [-.092,-.018]){
-    kit.cylinder(answer,'visible cassette reel',.025,.025,.005,x,.101,-.027,paper,14);
-    kit.cylinder(answer,'cassette spindle',.008,.008,.006,x,.105,-.027,dark,8);
-  }
-  for(let i=0;i<6;i++)kit.box(answer,'answering-machine speaker grille',.066,.004,.003,.103,.094,-.069+i*.016,dark);
-  for(let i=0;i<4;i++)roundedBox(answer,'answering-machine transport key',.039,.014,.036,-.092+i*.057,.101,.083,i===3?keyDark:keycaps,.004);
 
   // Small local textures preserve the printed artwork without scan margins.
   // The artwork occupies only the top face, leaving visible paper and spines.
@@ -278,8 +283,10 @@ export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,ti
 
   const televisionImage=tvSlideshow?.texture||null;
   const computerImage=canvasTexture(384,288,(c,w,h)=>{
-    c.fillStyle='#07160d';c.fillRect(0,0,w,h);c.fillStyle='#67cf76';c.font='20px monospace';
-    for(const [i,text] of ['5706 MCKNIGHT','PERSONAL COMPUTER','','READY.','> _'].entries())c.fillText(text,24,42+i*35);
+    const glow=c.createRadialGradient(w*.48,h*.47,1,w*.5,h*.5,w*.65);
+    glow.addColorStop(0,'#7664e6');glow.addColorStop(.70,'#5346c2');glow.addColorStop(1,'#272769');
+    c.fillStyle=glow;c.fillRect(0,0,w,h);
+    c.fillStyle='#c7bfea';c.font='17px monospace';c.fillText('A>_',27,34);
     c.fillStyle='rgba(0,0,0,.17)';for(let y=0;y<h;y+=3)c.fillRect(0,y,w,1);
   });
   function powerSwitch({id,name,roomId,x,z,y,range,furnishingIds,screen,lamp,texture,offColor,onColor,label,initialOn=false,onPowerChange=null}){
@@ -296,11 +303,11 @@ export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,ti
   }
   const interactives=[
     powerSwitch({id:'family-tv-power',name:'Family-room television',label:'TV',roomId:'family',x:-1.858,z:-10.63,y:plan.floorY+.54,range:2.2,furnishingIds:['family-console-tv'],screen:tvScreen,lamp:tvLamp,texture:televisionImage,offColor:0x283632,onColor:0x101512,initialOn:true,onPowerChange:onTVPowerChange||((on)=>tvSlideshow?.setPlaying(on))}),
-    powerSwitch({id:'office-computer-power',name:'Office computer',label:'computer',roomId:'office',x:4.963,z:-6.07,y:plan.floorY+.974,range:1.65,furnishingIds:['office-computer','office-desk-main','office-keyboard'],screen:computerScreen,lamp:computerLamp,texture:computerImage,offColor:0x1d3027,onColor:0x54b769}),
+    powerSwitch({id:'office-computer-power',name:'Office computer',label:'computer',roomId:'office',x:4.108,z:-6.767,y:plan.floorY+.974,range:1.65,furnishingIds:['office-computer','office-desk-main','office-keyboard'],screen:computerScreen,lamp:computerLamp,texture:computerImage,offColor:0x373c46,onColor:0x6255dd}),
   ];
   return {...kit.finish(),interactives,notes:[
     'The family couch and paired armchairs, console TV, and comics follow IMG_9940.jpeg. Office equipment follows the home video. The photographed child bedroom and closet have dedicated builders.',
-    'Furniture models and textiles are authored interpretations. The television alone displays the full reference photographs; the office computer keeps its generic green text screen.',
+    'Furniture models and textiles are authored interpretations. The television alone displays the full reference photographs; the office monitor lights blue-violet with an illustrative disk prompt.',
     'The child drawer chest moves 0.72 m west along the same wall to provide access beside the east-wall bed. No room geometry changes.',
     'The television starts on with a silent, five-second looping photo slideshow. Space pauses it by turning the TV off, and resumes it when switched back on. The office computer starts off and retains its separate Space power switch.',
   ]};
