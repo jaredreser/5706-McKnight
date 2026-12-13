@@ -16,7 +16,7 @@ The wider view in `IMG_0080.webp` shows a second, much smaller window to the lef
 
 ## Garage side entrance
 
-The white two-panel door in `IMG_0096.webp` sits on the east wall near the driveway. The modeled doorway is 0.86 × 2.04 m and its center is 0.94 m from the south corner. The knob is on the right from the yard. A short concrete landing and a wall lantern follow the photo. The leaf swings outward to keep the east vehicle bay clear. The same 10-foot approach rule applies. The overhead doors retain their push buttons.
+The white two-panel door in `IMG_0096.webp` sits on the east wall near the driveway. The modeled doorway is 0.86 × 2.04 m and its center is 0.94 m from the south corner. The knob is on the right from the yard. A short concrete landing supports the entrance. Jared's later correction and `IMG_0246.jpeg` establish that there was no lantern beside this hammock attachment, so the formerly inferred lantern has been removed. The leaf swings outward to keep the east vehicle bay clear. The same 10-foot approach rule applies. The overhead doors retain their push buttons.
 
 ## Utility room clearance
 

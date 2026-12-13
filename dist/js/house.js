@@ -760,17 +760,26 @@ export function buildHouse(THREE, site, mats) {
       const curl=new THREE.CatmullRomCurve3([[.016,-.27],[.048,-.29],[.071,-.262],[.027,-.208],[.04,-.15],[.122,-.135],[.196,-.098],[.209,-.034]].map(([dx,dy])=>new THREE.Vector3(x+dx,y+dy,zz)));
       addMesh('Curled wrought iron shelf bracket',new THREE.TubeGeometry(curl,26,.008,7),iron);
     }
-    const clay=fallback(0x96563d),foliage=fallback(0x46673e);
-    for(const [offset,r] of [[-.29,.096],[.035,.076],[.335,.087]]){
-      const pot=addMesh('Small patio shelf pot',new THREE.CylinderGeometry(r,r*.71,.134,18),clay);
-      pot.position.set(x+.124,y+.0875,z+offset);
-      for(let j=0;j<10;j++){
-        const a=j*2.4,leaf=addMesh('Plant on courtyard shelf',new THREE.SphereGeometry(1,7,5),foliage);
-        leaf.scale.set(.028,.080,.041);leaf.rotation.set(.5*Math.cos(a),0,-.75*Math.sin(a));
-        leaf.position.set(x+.124+.058*Math.sin(a),y+.182+.019*(j%3),z+offset+.07*Math.cos(a));
-      }
+    // IMG_0244 resolves a blue container and one small plant. The remembered
+    // screened bug box joins the middle of this ledge from the backyard kit.
+    const blueContainer=fallback(0x315c9d,.67),clay=fallback(0xb3a06b,.92),foliage=fallback(0x46673e,.95);
+    blueContainer.name='Patio shelf cobalt blue container';clay.name='Patio shelf warm tan plant pot';
+    const container=addMesh('Small blue container on patio shelf',new THREE.CylinderGeometry(.079,.083,.132,20),blueContainer);
+    container.position.set(x+.124,y+.0875,z-.34);
+    const blueLid=addMesh('Rounded blue shelf container lid',new THREE.SphereGeometry(1,14,8),blueContainer);
+    blueLid.scale.set(.082,.026,.082);blueLid.position.set(x+.124,y+.157,z-.34);
+    const pot=addMesh('Small tan patio shelf plant pot',new THREE.CylinderGeometry(.094,.071,.134,18),clay);
+    pot.position.set(x+.124,y+.0875,z+.335);
+    const potRim=addMesh('Tan patio plant pot rolled rim',new THREE.TorusGeometry(.089,.009,5,20),clay);
+    potRim.rotation.x=Math.PI/2;potRim.position.set(x+.124,y+.157,z+.335);
+    for(let j=0;j<12;j++){
+      const a=j*2.4,leaf=addMesh('Small leafy plant on courtyard shelf',new THREE.SphereGeometry(1,7,5),foliage);
+      leaf.scale.set(.029,.079,.039);leaf.rotation.set(.5*Math.cos(a),0,-.75*Math.sin(a));
+      leaf.position.set(x+.124+.048*Math.sin(a),y+.182+.018*(j%3),z+.335+.055*Math.cos(a));
     }
-    rearPhotoDetails.windowShelf={wallX:x,centerZ:z,height:y,width:1.09,reference:'IMG_0115.jpeg'};
+    rearPhotoDetails.windowShelf={wallX:x,centerZ:z,height:y,topY:y+.0205,width:1.09,depth:.254,
+      references:['IMG_0115.jpeg','IMG_0243.jpeg','IMG_0244.jpeg'],contents:['blue container','wooden mesh-sided bug box','small plant in a tan pot'],
+      bugBoxPlacement:'Jared confirmed the bug box belonged on this patio shelf.',estimated:true};
   }
   windowUnit('small courtyard hall window',hallWindow.x,porchY+hallWindow.sillAboveFloor,rear-.016,
     hallWindow.width,hallWindow.height,Math.PI,1,1,
@@ -931,14 +940,8 @@ export function buildHouse(THREE, site, mats) {
           }
         }
       }
-      const lightX=width/2+.115;
-      box('garage side lantern mount',lightX,1.58,.038,.072,.17,.065,m.dark,frame);
-      box('garage side lantern glass',lightX,1.57,.115,.105,.132,.094,bulbMaterial,frame);
-      for(const dx of [-.052,.052])for(const dz of [-.047,.047])
-        box('garage side lantern corner',lightX+dx,1.57,.115+dz,.008,.14,.008,warmMetal,frame);
-      const cap=addMesh('garage side lantern cap',new THREE.ConeGeometry(.112,.085,4),warmMetal,frame);
-      cap.rotation.y=Math.PI/4;cap.position.set(lightX,1.677,.115);
-      box('garage side lantern foot',lightX,1.5,.115,.126,.014,.12,warmMetal,frame);
+      // Jared confirms there was no lantern by the garage hammock attachment.
+      // IMG_0246 supports the plain siding and small hammock fixture here.
     }else if(screenDoor){
       const meshScreen=new THREE.MeshStandardMaterial({color:0x39413e,roughness:.94,transparent:true,opacity:.58,depthWrite:false});
       meshScreen.name='Photographed utility dark insect screen';

@@ -2,6 +2,12 @@
 
 A browser walkthrough reconstructing the Reser family home at 5706 McKnight in **1981 and 1987**.
 
+## Backyard fort and patio from the home movies
+
+[Visit the fort](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=fort&year=1987) or [look at the patio corner](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=patio-corner&year=1987). The fort now follows the later reference views: low pitched roof with separate horizontal wood courses, open upper sections, broad vertical wall boards, a straight blue slide with wooden side rails, a sandbox beneath the deck and a wooden ladder behind it. Broad timber legs and crossboards refine the swing frame. The existing position, swing arrangements and lighter-1981/darker-1987 wood remain.
+
+A cascading fern hangs in the patio corner beside the pale shelf and its two curved brackets. Jared confirms that the small wooden bug box belongs on this shelf; its mesh viewing wall sits alongside the blue container and potted plant. The incorrect lantern beside the garage hammock attachment has been removed. [Sandbox close view](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=fort-sandbox&year=1987) · [Bug box](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=bug-box&year=1987) · [Reference details](docs/BACKYARD_VIDEO_REFINEMENTS.md)
+
 ## Garage from the home movies
 
 [Enter the garage](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=garage&year=1987). The east-wall sequence follows Jared's recollection: hanging garden tools at the southeast end, two folded wooden chairs with blue fabric, then the northeast workbench. The bench has a thick timber top, hanging tools, small-parts drawers, an open middle shelf and a row of paint cans below. The existing saw, bicycles and blue tricycle complete the work area.

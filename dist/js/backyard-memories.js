@@ -7,6 +7,7 @@ import {addPlaysetDetails} from './playset-details.js';
 import {drivewayTimeMachine} from './driveway-time-machine.js';
 import {createFurnishingKit} from './furnishing-kit.js';
 import {buildPhotographedPatio} from './patio-photo-set.js';
+import {addPatioGardenDetails} from './patio-garden-details.js';
 
 export function buildBackyardMemories(THREE,site,travelTo){
   const floorY=site.yardHeight??.15;
@@ -19,6 +20,9 @@ export function buildBackyardMemories(THREE,site,travelTo){
     fortWood:[0xb9946a,0xc3a078,0xad835d,0xcaae88].map((color,i)=>kit.material(`Photographed natural fort wood ${i}`,color,{roughness:.93})),
     fortFrame:kit.material('Photographed pale rough timber frame wood',0xb59168,{roughness:.94}),
     fortKnot:kit.material('Fort small dark timber knots',0x79593c,{roughness:1,wood:false}),
+    fortRoof:[0x9f805d,0xab8962,0x937452].map((color,i)=>kit.material(`Fort overlapping timber roof course ${i}`,color,{roughness:.98})),
+    fortSlideBlue:kit.material('Photographed fort flat blue slide surface',0x3449bb,{roughness:.4,metalness:.05,wood:false}),
+    fortSand:kit.material('Remembered under-fort pale sandbox sand',0xd2bd8d,{roughness:1,wood:false}),
     childTableYellow:kit.material('Photographed child table warm yellow plastic',0xefbd22,{roughness:.5,wood:false}),
     childTableOrange:kit.material('Photographed child table orange red plastic',0xcf4c27,{roughness:.53,wood:false}),
     beltBlack:kit.material('Photographed black flexible belt swing',0x20231f,{roughness:.87,wood:false}),
@@ -69,6 +73,9 @@ export function buildBackyardMemories(THREE,site,travelTo){
     [materials.fortWood[3],0xcaae88,0xac8d66],
     [materials.fortFrame,0xb59168,0x92704d],
     [materials.fortKnot,0x79593c,0x6f5037],
+    [materials.fortRoof[0],0x9f805d,0x6f5c48],
+    [materials.fortRoof[1],0xab8962,0x7b654d],
+    [materials.fortRoof[2],0x937452,0x67533f],
   ];
   for(const [material] of playsetFinishes)material.userData.keepColor=true;
   let seed=57061984;
@@ -83,6 +90,12 @@ export function buildBackyardMemories(THREE,site,travelTo){
     mesh.position.copy(av.add(bv).multiplyScalar(.5));
     mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),direction.normalize());
     return mesh;
+  }
+  function timberBeam(parent,name,a,b,width,depth,mat){
+    const av=v(a),bv=v(b),direction=bv.clone().sub(av);
+    const mesh=box(parent,name,width,direction.length(),depth,0,0,0,mat);
+    mesh.position.copy(av.add(bv).multiplyScalar(.5));
+    mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),direction.normalize());return mesh;
   }
   function sphere(parent,name,r,x,y,z,mat,sx=1,sy=1,sz=1){
     const mesh=kit.mesh(parent,name,new THREE.SphereGeometry(r,10,7),mat,x,y,z);mesh.scale.set(sx,sy,sz);return mesh;
@@ -381,7 +394,13 @@ export function buildBackyardMemories(THREE,site,travelTo){
 
   // The raised timber fort is a visible memory prop. Elevated movement is not
   // enabled; the platform and ladder are solid instead of walk-through geometry.
-  const fort=makeItem('backyard-fort','Natural timber fort with slide',6.0,-20.7,2.16,5.12,3.20,{yaw:.55,symbol:'fort',sourcePhotos:['IMG_0023.jpeg'],notes:'Natural light tan vertical-board sides, visible posts, slatted platform and lower open entrance follow the new backyard photograph. The existing 2.0 m footprint, 1.30 m deck, north-facing slide and partly open canopy are retained estimates. Hidden construction is inferred; elevated climbing is not enabled.'});
+  const fort=makeItem('backyard-fort','Timber fort with blue slide and sandbox',6.0,-20.7,2.46,5.86,3.40,{
+    yaw:.55,symbol:'fort',sourcePhotos:['IMG_0023.jpeg','IMG_0247.jpeg','IMG_0250.jpeg','IMG_0252.jpeg','IMG_0253.jpeg'],
+    photoRefinements:{roof:'Low gable with overlapping horizontal timber courses and overhanging eaves',
+      slide:'Straight flat blue bed between raised wooden side rails',sandbox:'Pale sand within a low timber border under the raised deck',
+      ladder:'Wooden ladder at the rear, opposite the slide',dimensionsEstimated:true},
+    notes:'The new photographs establish the low pitched timber roof, broad boarded sides, open upper windows and straight blue slide with thick wooden rails. Jared confirms a sandbox below the deck and a ladder behind the fort. The established center, rotation, 2.0 m platform and 1.30 m deck are preserved; roof overhang, sand depth and concealed construction remain estimates. Timber is lighter in 1981 and darker in 1987. Elevated climbing is not enabled.'
+  });
   {
     const p=fort,deck=1.3;
     for(const x of [-.91,.91])for(const z of [-.91,.91]){
@@ -391,9 +410,8 @@ export function buildBackyardMemories(THREE,site,travelTo){
     for(let i=0;i<13;i++)box(p,'Fort upper deck plank',1.98,.075,.145,0,deck,-.90+i*.15,materials.fortWood[i%4]);
     for(const x of [-.84,.84])box(p,'Fort deck bearer',.12,.18,2.04,x,deck-.12,0,materials.fortFrame);
     for(const z of [-.84,.84])box(p,'Fort deck cross bearer',2.03,.18,.12,0,deck-.20,z,materials.fortFrame);
-    // Broad long boards replace the earlier thin picket interpretation. The
-    // photographed side is enclosed, while the ends still open onto the ladder
-    // and slide. Narrow uneven gaps keep individual pieces of lumber readable.
+    // Long, broad boards enclose the two sides below wide open upper windows.
+    // The front and rear stay open below the deck, making the sand bed visible.
     for(const x of [-1.0,1.0]){
       for(let i=0;i<12;i++){
         const z=-.913+i*.166,height=2.08+(i%3)*.019;
@@ -407,57 +425,107 @@ export function buildBackyardMemories(THREE,site,travelTo){
       }
       for(const y of [.38,1.20,2.08])box(p,'Fort visible inner wall rail',.065,.10,2.04,x-Math.sign(x)*.050,y,0,materials.fortFrame);
       box(p,'Fort side top rail',.09,.085,2.09,x,2.23,0,materials.fortWood[1]);
+      box(p,'Fort open upper window lintel',.11,.12,2.07,x,2.955,0,materials.fortFrame);
       localCollision('backyard-fort','Fort solid boarded side',p,x,0,.055,2.04,.10,2.24);
     }
-    // A small low slatted landing at the open end echoes the platform visible
-    // next to the adult in IMG_0023; its hidden depth is an interpretation.
-    for(let i=0;i<7;i++)box(p,'Fort lower open entrance landing',1.78,.055,.145,0,.115,.06+i*.15,materials.fortWood[(i+1)%4]);
-    // Both slide and ladder have a real gap in the front/back handrail.
-    for(const z of [-1,1])for(const x of [-.73,.73]){
-      box(p,'Fort short end handrail',.55,.09,.08,x,2.13,z,materials.fortWood[1]);
-      for(const dx of [-.18,0,.18])box(p,'Fort end rail picket',.055,.74,.045,x+dx,1.72,z,materials.fortFrame);
+    // The low rectangular frame under the deck contains sand rather than a
+    // second timber floor. Only the four real border boards have colliders.
+    for(const x of [-.84,.84]){
+      box(p,'Fort sandbox timber side border',.10,.18,1.78,x,.09,0,materials.fortWood[1]);
+      localCollision('backyard-fort','Sandbox timber side border',p,x,0,.10,1.78,0,.18);
     }
-    // A light slatted roof supplies shade without hiding the platform in aerial view.
-    for(let i=0;i<14;i++){
-      const x=-1.06+i*.163,y=3.05+.18*(1-Math.abs(x)/1.14);
-      box(p,'Fort slatted timber canopy',.13,.045,2.24,x,y,0,materials.fortWood[1]);
+    for(const z of [-.84,.84]){
+      box(p,'Fort sandbox timber end border',1.58,.18,.10,0,.09,z,materials.fortWood[2]);
+      localCollision('backyard-fort','Sandbox timber end border',p,0,z,1.58,.10,0,.18);
     }
-    for(const z of [-1.04,1.04]){
-      rod(p,'Fort roof frame',[-1.12,3.04,z],[0,3.24,z],.04,materials.fortFrame,.04,5);
-      rod(p,'Fort roof frame',[0,3.24,z],[1.12,3.04,z],.04,materials.fortFrame,.04,5);
+    const sandGeometry=new THREE.PlaneGeometry(1.58,1.58,14,14);sandGeometry.rotateX(-Math.PI/2);
+    const sandPositions=sandGeometry.attributes.position;
+    for(let i=0;i<sandPositions.count;i++){
+      const xx=sandPositions.getX(i),zz=sandPositions.getZ(i);
+      sandPositions.setY(i,.068+.006*Math.sin(xx*11+zz*5)*Math.cos(zz*13)+.012*Math.exp(-((xx+.30)**2+(zz-.20)**2)*13));
     }
-    // Five shallow wooden ladder treads lean toward the south opening.
-    for(const x of [-.37,.37])rod(p,'Fort ladder stringer',[x,.06,2.02],[x,1.32,1.01],.044,materials.fortFrame,.044,6);
-    for(let i=0;i<5;i++){const t=(i+1)/5;box(p,'Fort ladder tread',.78,.055,.18,0,.06+t*1.24,2.02-t*1.01,materials.fortWood[1]);}
+    sandGeometry.computeVertexNormals();kit.mesh(p,'Visible pale sand bed beneath fort deck',sandGeometry,materials.fortSand);
+    // Broad end rails frame the upper openings, with central gaps for the
+    // slide and rear ladder. The lower openings remain visibly empty.
+    for(const z of [-1,1])for(const x of [-.71,.71]){
+      box(p,'Fort broad upper end guard rail',.58,.14,.075,x,2.12,z,materials.fortWood[1]);
+      box(p,'Fort broad lower end guard rail',.58,.12,.075,x,1.48,z,materials.fortWood[2]);
+      for(const offset of [-.255,.255])box(p,'Fort end opening square rail upright',.065,.69,.068,x+offset,1.80,z,materials.fortFrame);
+      localCollision('backyard-fort','Fort end guard frame',p,x,z,.58,.08,1.42,2.19);
+    }
+    // IMG_0252 shows a low pitched roof, not a pergola. Its horizontal wood
+    // courses overlap, and its open underside retains visible square rafters.
+    const roofRidge=3.32,roofPitch=Math.atan(.32/1.20);
+    for(const z of [-.91,.91])box(p,'Fort roof eave support beam',2.13,.14,.11,0,2.994,z,materials.fortFrame);
+    box(p,'Fort timber roof ridge beam',2.42,.085,.09,0,3.285,0,materials.fortFrame);
+    for(const x of [-1.18,-.60,0,.60,1.18])for(const side of [-1,1]){
+      timberBeam(p,'Fort exposed rectangular roof rafter',[x,roofRidge-.04,0],[x,2.96,side*1.20],.065,.09,materials.fortFrame);
+    }
+    for(const side of [-1,1])for(let row=0;row<6;row++){
+      const zz=side*(.11+row*.196),yy=roofRidge-Math.abs(zz)*.32/1.20+(5-row)*.003;
+      const course=box(p,'Fort overlapping horizontal timber roof course',2.40,.033,.233,0,yy,zz,materials.fortRoof[(row+(side>0?1:0))%3]);
+      course.rotation.x=side*roofPitch;
+    }
+    for(const side of [-1,1]){
+      const cap=box(p,'Fort timber ridge cap',2.44,.035,.13,0,3.34,side*.038,materials.fortRoof[1]);cap.rotation.x=side*roofPitch;
+      box(p,'Fort low roof eave fascia',2.44,.09,.05,0,2.987,side*1.20,materials.fortRoof[2]);
+    }
+    for(const x of [-1.195,1.195])for(const side of [-1,1]){
+      timberBeam(p,'Fort gable verge timber trim',[x,3.335,0],[x,3.007,side*1.22],.055,.055,materials.fortRoof[0]);
+    }
+    // Five broad treads climb the rear face, opposite the slide. The square
+    // wooden stringers extend just above deck level as visible handholds.
+    for(const x of [-.38,.38]){
+      timberBeam(p,'Fort rear ladder rectangular wooden stringer',[x,.05,2.02],[x,1.56,.83],.075,.10,materials.fortFrame);
+      for(let i=0;i<6;i++){
+        const t0=i/6,t1=(i+1)/6,z0=2.02-1.19*t0,z1=2.02-1.19*t1;
+        localCollision('backyard-fort','Rear ladder wooden stringer segment',p,x,(z0+z1)/2,.085,Math.abs(z1-z0)+.10,.05+1.51*t0-.04,.05+1.51*t1+.04);
+      }
+    }
+    for(let i=0;i<5;i++){
+      const t=(i+1)/5,yy=.06+t*1.24,zz=2.02-t*1.01;
+      box(p,'Fort rear wooden ladder tread',.78,.065,.18,0,yy,zz,materials.fortWood[1]);
+      localCollision('backyard-fort','Rear ladder timber tread',p,0,zz,.78,.18,yy-.033,yy+.033);
+    }
     localCollision('backyard-fort','Raised fort platform',p,0,0,2.03,2.03,1.18,1.4);
-    localCollision('backyard-fort','Fort ladder',p,0,1.52,.84,1.15,0,1.36);
-    // A galvanized slide has a rolled bottom, turned-up sides and top handles.
-    const slidePoints=[[0,1.32,-1.02],[0,1.26,-1.28],[0,.75,-2.12],[0,.17,-3.12],[0,.12,-3.7]];
-    for(let i=0;i<slidePoints.length-1;i++){
-      const a=slidePoints[i],b=slidePoints[i+1],length=v(b).sub(v(a)).length();
-      const panel=box(p,'Galvanized slide bed',.59,.035,length,0,(a[1]+b[1])/2,(a[2]+b[2])/2,materials.metal);
-      panel.rotation.x=-Math.atan2(b[1]-a[1],b[2]-a[2]);
+    // The photographed slide is one straight blue surface, edged with thick
+    // raised timber rails. It has neither a molded curve nor metal grab hoops.
+    const slideStart=[0,1.33,-1.03],slideEnd=[0,.11,-3.70],slideLength=v(slideEnd).sub(v(slideStart)).length();
+    const slideBed=box(p,'Photographed uninterrupted flat blue slide bed',.62,.032,slideLength,0,.72,-2.365,materials.fortSlideBlue);
+    slideBed.rotation.x=-Math.atan2(slideEnd[1]-slideStart[1],slideEnd[2]-slideStart[2]);
+    for(const x of [-.35,.35]){
+      timberBeam(p,'Photographed raised wooden slide side rail',[x,1.38,-1.03],[x,.16,-3.70],.075,.14,materials.fortWood[1]);
     }
-    for(const x of [-.315,.315]){
-      curveRod(p,'Raised slide side',slidePoints.map(q=>[x,q[1]+.055,q[2]]),.035,materials.metal,28);
-      curveRod(p,'Slide hand grip',[[x,1.3,-1.35],[x,1.9,-1.25],[x,2.05,-.90],[x,1.75,-.67]],.018,materials.metal,18);
+    for(const x of [-.29,.29]){
+      box(p,'Slide short timber ground support',.07,.255,.08,x,.1275,-3.36,materials.fortFrame);
+      localCollision('backyard-fort','Slide timber ground support',p,x,-3.36,.07,.08,0,.255);
     }
-    rod(p,'Slide lower support',[-.26,.02,-2.85],[-.26,.33,-2.85],.022,materials.metal);
-    rod(p,'Slide lower support',[.26,.02,-2.85],[.26,.33,-2.85],.022,materials.metal);
-    localCollision('backyard-fort','Fort slide upper half',p,0,-1.73,.73,1.47,.2,1.38);
-    localCollision('backyard-fort','Fort slide runout',p,0,-3.12,.73,1.32,0,.62);
+    for(let i=0;i<8;i++){
+      const t0=i/8,t1=(i+1)/8,y0=1.33-1.22*t0,y1=1.33-1.22*t1,z0=-1.03-2.67*t0,z1=-1.03-2.67*t1;
+      localCollision('backyard-fort','Flat blue slide and timber rail segment',p,0,(z0+z1)/2,.78,Math.abs(z1-z0)+.04,y1-.028,y0+.12);
+    }
   }
   {
     const p=makeItem('backyard-fort-swings','Two-place playset frame and black belt swing',6.0,-20.7,4.70,1.82,2.47,{
-      yaw:.55,symbol:'swing',confirmedPlacement:true,sourcePhotos:['IMG_0023.jpeg'],
-      notes:'The regular seat is a deeply curved black belt on silver chains, as photographed. The existing two-place beam and footprint are preserved. Its other slot has the photographed wood toddler seat in 1981 and the remembered brown horse glider in 1987; the Summer 1984 photograph falls between the two walkthrough years.'
+      yaw:.55,symbol:'swing',confirmedPlacement:true,sourcePhotos:['IMG_0023.jpeg','IMG_0245.jpeg','IMG_0247.jpeg','IMG_0251.jpeg'],
+      notes:'Broad rectangular timber A-frame legs, three horizontal tie boards and the high beam follow the new photographs. The regular seat remains a deeply curved black belt on silver chains. The established beam and swing anchors are preserved. Its other slot has the photographed wood toddler seat in 1981 and the remembered brown horse glider in 1987; the Summer 1984 photograph falls between the two walkthrough years.'
     });
     box(p,'Swing beam',3.56,.14,.14,-2.65,2.36,.1,materials.fortFrame);
     for(const z of [-.70,.90]){
-      rod(p,'Swing end A-frame',[-4.34,.03,z],[-4.34,2.38,.1],.065,materials.fortFrame,.065,8);
-      localCollision('backyard-fort-swings','Swing A-frame foot',p,-4.34,z,.18,.18,0,.55);
+      timberBeam(p,'Photographed broad rectangular swing A-frame leg',[-4.34,.04,z],[-4.34,2.38,.1],.075,.17,materials.fortFrame);
+      for(let i=0;i<6;i++){
+        const t0=i/6,t1=(i+1)/6,z0=z+(.1-z)*t0,z1=z+(.1-z)*t1;
+        localCollision('backyard-fort-swings','Swing A-frame timber leg segment',p,-4.34,(z0+z1)/2,.085,Math.abs(z1-z0)+.17,Math.max(0,.04+2.34*t0-.03),.04+2.34*t1+.03);
+      }
     }
-    rod(p,'Swing A-frame brace',[-4.34,.85,-.42],[-4.34,.85,.62],.035,materials.fortWood[1],.035,6);
+    for(const [y,height,length] of [[.85,.15,1.18],[1.83,.15,.61],[2.22,.19,.42]]){
+      box(p,'Photographed broad swing A-frame crossboard',.065,height,length,-4.40,y,.1,materials.fortWood[1]);
+      localCollision('backyard-fort-swings','Swing A-frame solid timber crossboard',p,-4.40,.1,.065,length,y-height/2,y+height/2);
+      for(const side of [-1,1]){
+        const bolt=cylinder(p,'Swing A-frame crossboard fixing',.012,.012,.012,-4.438,y,.1+side*length*.34,materials.darkmetal,8);
+        bolt.rotation.z=Math.PI/2;
+      }
+    }
     {
       const x=-2.02,half=.285,seatY=xx=>.52+.24*Math.pow(Math.abs(xx)/half,2.35),shape=new THREE.Shape();
       for(let i=0;i<=32;i++){const xx=-half+i*half/16;i?shape.lineTo(xx,seatY(xx)):shape.moveTo(xx,seatY(xx));}
@@ -838,6 +906,7 @@ export function buildBackyardMemories(THREE,site,travelTo){
     }
   }
 
+  const patioGardenDetails=addPatioGardenDetails(THREE,kit,site);
   const result=kit.finish();
   const glider=startGlider(result,colliders);
   // Metadata stays useful after batching, including real geometry bounds and
@@ -860,7 +929,7 @@ export function buildBackyardMemories(THREE,site,travelTo){
     item.nominalFootprint=item.footprint;
     item.footprint=actualFootprint;
   }
-  result.group.userData={...result.group.userData,source:'Jared’s childhood layout and family photographs',drivewayTimeMachine:true,patioPhotoSet};
+  result.group.userData={...result.group.userData,source:'Jared’s childhood layout and family photographs',drivewayTimeMachine:true,patioPhotoSet,patioGardenDetails};
   let outdoorVisible=true;
   for(const collider of colliders)collider.eras=[...result.items.find(item=>item.id===collider.itemId).eras];
   const applyColliderEra=()=>{for(const collider of colliders)collider.enabled=outdoorVisible&&collider.eras.includes(result.getEra());};
@@ -877,8 +946,9 @@ export function buildBackyardMemories(THREE,site,travelTo){
     'The white inflatable pool follows IMG_9949, with an estimated 1.80 m outside diameter, 0.20 m rim height and about 0.10 m of shallow water. Original little blue fish and boat marks evoke its printed vinyl.',
     'The photographed hammock is an open cotton rope net with wooden spreaders, anchored directly to the garage east wall and nearby tree. Jared requested that its bed allow walking through; the garage wall and tree trunk remain solid. A small slatted child swing hangs nearby as in the March 1982 image.',
     'The 1981 patio retains the earlier pale turquoise/cream web chairs and slatted table. In 1987, IMG_0053 replaces that set with blue metal armchairs, thick gray cushions with exactly four tuft buttons in a square on each backrest, a circular glass table, a large blue umbrella with white trim, and a flower planter surrounding its pole. The remembered table center stays fixed; exact dimensions, open canopy profile and concealed bracing remain estimates.',
+    'IMG_0243 and IMG_0244 refine the corner fern, pale shelf with two curved brackets, blue container, tan plant pot and coiled patio hose. Jared confirms the small wooden mesh-sided bug box belongs on this shelf. Its exact dimensions and hidden structure are interpreted. The incorrect lantern near the garage hammock attachment is removed, following his correction and IMG_0246.',
     'IMG_0032 and IMG_0101 show a striped woven lawn chair with a tubular aluminum frame. Its lawn position, dimensions and presence in both years are inferred. It leaves existing patio furniture, wall planting and the 1981 spring horse clear.',
-    'The fort keeps its established 2.0 m footprint and 1.30 m deck, with light natural vertical-board sides and an open lower entrance from IMG_0023. Its regular swing is a black curved belt on silver chains. The other slot has a wooden toddler seat in 1981 and the chain-suspended glider and yellow trapeze from the Summer 84 photographs in the later playset. Elevated climbing is not enabled.',
+    'The fort keeps its established position, 2.0 m platform and 1.30 m deck. IMG_0247 and IMG_0250 through IMG_0253 refine its low pitched timber roof, open upper windows, broad vertical sides and straight blue slide with wooden rails. Jared confirms the sand bed below the deck and wooden ladder behind it. The new A-frame has broad timber legs and three crossboards from IMG_0245. The timber remains light in 1981 and darker in 1987, with the established black belt swing and era-specific toddler seat or glider. Roof dimensions, sand depth and concealed construction are estimates; elevated climbing is not enabled.',
     'The orange-and-yellow child table and low benches from IMG_0024 sit on the backyard lawn in both years. The tabletop color, thick rounded edge and orange ends are photo-supported; dimensions, hidden bench structure and placement are inferred. The matching food bowl and cup belong in the kitchen.',
     'Both basketball hoops face the street. The large hoop is mounted at the center of the garage; the other is a low plastic toy.',
     'The yellow cable car is a triangular hanging handhold with two handles, without a seat. Yellow handhold and trolley pieces keep their original color even across the boundary; the east support tree in the neighboring yard stays monochrome.',

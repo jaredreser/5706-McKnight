@@ -429,6 +429,10 @@ const eraControls=createEraControls({document,initialYear,onChange:year=>applyYe
 applyYear(eraControls.getYear(),{announce:false});
 const initialView=new URL(location.href).searchParams.get('view');
 const interiorViews={
+  'fort':[2.85,-25.65,6.00,-20.70,0,{height:1.55,fov:70,frameAspect:1.43}],
+  'fort-sandbox':[5.49,-23.43,6.56,-21.16,-.16,{height:.60,fov:60,frameAspect:1.43}],
+  'patio-corner':[-1.90,-15.20,-3.13,-13.55,.18,{height:1.45,fov:68,frameAspect:1.43}],
+  'bug-box':[-2.60,-13.38,-3.17,-13.38,-.02,{height:1.86,fov:42,frameAspect:1.43}],
   'garage':[-8.32,-23.80,-6.23,-26.60,-.02,{height:1.55,fov:77,frameAspect:1.43}],
   'garage-bench':[-6.50,-25.00,-6.29,-27.10,-.18,{height:1.40,fov:66,frameAspect:1.43}],
   'garage-rug':[-6.29,-25.30,-6.29,-26.53,-.88,{height:1.48,fov:62,frameAspect:1.43}],

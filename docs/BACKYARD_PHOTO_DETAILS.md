@@ -1,5 +1,7 @@
 # Backyard photograph details (v17, with v18 correction)
 
+This page records the original pass. The [later home-movie refinement](BACKYARD_VIDEO_REFINEMENTS.md) supersedes its metal slide, open canopy and lower landing with the blue wood-sided chute, pitched roof and sandbox. The application now uses the corrected 1981 and 1987 year labels.
+
 This pass uses Jared's `IMG_0023.jpeg` and `IMG_0024.jpeg`. Coordinates below are world metres: positive x is east, positive z is south toward the street. The photographs establish colors and visible forms; exact measurements, concealed construction, and some placements remain estimates. No product brand is assigned.
 
 ## East fence and playset

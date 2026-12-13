@@ -980,6 +980,14 @@ check('backyard placement respects the confirmed neighbor tree and garage hoop a
         assert.ok(max[2]<=building.z0+h.wallInset-.04&&max[1]<h.eaveY,'Planter must stand outside the rear wall under its eave');
         continue;
       }
+      if(item.spatialScope==='patio-under-eave'&&building===h.westWing){
+        // The new hanging fern and shelf details belong beneath this roof's
+        // overhang. Check the actual brick face and soffit clearance in 3D.
+        assert.ok(min[0]>=building.x1-h.wallInset+.02,`${item.id} enters the courtyard brick wall`);
+        assert.ok(max[1]<=h.eaveY-.225+.0001,`${item.id} enters the roof or soffit`);
+        assert.ok(min[2]>=building.z0&&max[2]<=building.z1,`${item.id} leaves the documented patio corner`);
+        continue;
+      }
       assert.ok(max[0]<=building.x0||min[0]>=building.x1||max[2]<=building.z0||min[2]>=building.z1,`${item.id} overlaps a building roof`);
     }
   }
