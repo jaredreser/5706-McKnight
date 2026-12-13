@@ -1,3 +1,4 @@
+import {hallMirrorName} from './entrance-desk.js';
 import {bathMirrorName} from './parents-bathroom.js';
 import {mirrorName} from './parents-bedroom.js';
 import {pointInPolygon} from './floorplan.js';
@@ -28,10 +29,15 @@ export function createBedroomMirror(T,renderer,scene,furnishings,plan){
 export function createBathroomMirror(T,renderer,scene,furnishings,plan){
   return createMirror(T,renderer,scene,furnishings,plan,true);
 }
-function createMirror(T,renderer,scene,furnishings,plan,south){
-  const room=plan.rooms.find(r=>r.id===(south?'ensuite':'master'));
-  const name=south?bathMirrorName:mirrorName;
-  const width=south?768:384,height=south?312:512;
+export function createHallMirror(T,renderer,scene,furnishings,plan){
+  return createMirror(T,renderer,scene,furnishings,plan,false,true);
+}
+function createMirror(T,renderer,scene,furnishings,plan,south,hall=false){
+  // The living room and entrance share an open sightline across the hall.
+  const ids=hall?['entry','living','dining']:[south?'ensuite':'master'];
+  const rooms=plan.rooms.filter(r=>ids.includes(r.id));
+  const name=hall?hallMirrorName:south?bathMirrorName:mirrorName;
+  const width=south?768:384,height=south?312:hall?608:512;
   let glass;
   furnishings.group.traverse(o=>{if(o.isMesh&&o.material.name===name)glass=o;});
   if(!glass||!renderer.getRenderTarget||!renderer.setRenderTarget)return {update(){},dispose(){}};
@@ -41,7 +47,7 @@ function createMirror(T,renderer,scene,furnishings,plan,south){
   let target,reflective,lastState,quality,valid=false;
   function update(observer,walking,lowQuality,state){
     const eye=observer.position;
-    if(!walking||!furnishings.group.visible||!glass.visible||!pointInPolygon(eye.x,eye.z,room.polygon)){
+    if(!walking||!furnishings.group.visible||!glass.visible||!rooms.some(room=>pointInPolygon(eye.x,eye.z,room.polygon))){
       if(reflective)glass.material=silver;
       valid=false;return;
     }

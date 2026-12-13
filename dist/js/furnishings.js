@@ -1,3 +1,4 @@
+import {buildEntranceDesk} from './entrance-desk.js';
 import {buildChildhoodDisplays} from './childhood-displays.js';
 import {buildMothersOffice} from './mothers-office.js';
 import {buildParentsBedroom} from './parents-bedroom.js';
@@ -24,7 +25,7 @@ import {airplaneArtwork} from './bedroom-photo-assets.js';
 import {pointInPolygon} from './floorplan.js';
 
 export const furnishingRoomSummaries={
-  entry:'The wide opening on the left leads to the living room. Near the closet, turn left for the family room or right for the bedrooms.',
+  entry:'The desk and stool face the living room. Two partridge paintings flank the arched mirror. The kneeling centaur holds flowers beside a crystal bowl of incense.',
   linen:'Six-panel hall closet opposite the front doors. Use Space or Interact at the knob to open it.',
   'hall-bath':'White tiled tub and shower with the photographed ceramic soap holder, orange bath cup and turquoise pouring cup, toilet, and sink vanity.',
   ensuite:'South wall mirror, light blue tiled counter, floral picture and plant. Use Interact by the sink to pull out the wicker stool.',
@@ -53,7 +54,7 @@ export function buildFurnishings(THREE,site,plan,assets={}){
   const bedroom=buildChildhoodBedroom(THREE,site,plan,{airplaneAspect:airplaneArtwork.width/airplaneArtwork.height,...assets});
   const nursery=buildChildhoodChangingTable(THREE,site,plan);
   const babyProps=buildBabyPhotoProps(THREE,site,plan);
-  const parts=[buildChildhoodDisplays(THREE,site,plan,assets),buildParentsBedroom(THREE,site,plan,assets),buildBathrooms(THREE,site,plan,assets),buildKitchenUtility(THREE,site,plan,assets),buildTablesStorage(THREE,site,plan,assets),buildMothersOffice(THREE,site,plan),buildRememberedInterior(THREE,site,plan,{...assets,childTableHeight:bedroom.anchors.table.topY}),bedroom,buildBedroomRacingSet(THREE,site,plan,bedroom.anchors),buildChildhoodCrib(THREE,site,plan,bedroom.anchors),nursery,babyProps,buildBabyPlayroomToys(THREE,site,plan),buildFamilyRoomCrib(THREE,site,plan),buildChildhoodKeepsakes(THREE,site,plan,{...bedroom.anchors,nursery:nursery.anchors}),buildChildhoodWardrobe(THREE,site,plan,assets),buildClosetToyShelf(THREE,site,plan,assets),buildTVRoomFurniture(THREE,site,plan,assets),buildTVRoomCorner(THREE,site,plan,{layout:tvRoomLayout.corner}),buildTVRoomShell(THREE,site,plan,assets),buildFrontRoomCurtains(THREE,site,plan)];
+  const parts=[buildEntranceDesk(THREE,plan,assets),buildChildhoodDisplays(THREE,site,plan,assets),buildParentsBedroom(THREE,site,plan,assets),buildBathrooms(THREE,site,plan,assets),buildKitchenUtility(THREE,site,plan,assets),buildTablesStorage(THREE,site,plan,assets),buildMothersOffice(THREE,site,plan),buildRememberedInterior(THREE,site,plan,{...assets,childTableHeight:bedroom.anchors.table.topY}),bedroom,buildBedroomRacingSet(THREE,site,plan,bedroom.anchors),buildChildhoodCrib(THREE,site,plan,bedroom.anchors),nursery,babyProps,buildBabyPlayroomToys(THREE,site,plan),buildFamilyRoomCrib(THREE,site,plan),buildChildhoodKeepsakes(THREE,site,plan,{...bedroom.anchors,nursery:nursery.anchors}),buildChildhoodWardrobe(THREE,site,plan,assets),buildClosetToyShelf(THREE,site,plan,assets),buildTVRoomFurniture(THREE,site,plan,assets),buildTVRoomCorner(THREE,site,plan,{layout:tvRoomLayout.corner}),buildTVRoomShell(THREE,site,plan,assets),buildFrontRoomCurtains(THREE,site,plan)];
   const group=new THREE.Group();group.name='Remembered interior furnishings';
   group.add(...parts.map(part=>part.group));
   const items=parts.flatMap(part=>part.items),colliders=parts.flatMap(part=>part.colliders);

@@ -6,6 +6,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createRequire} from 'node:module';
+import {homography} from './print-projection.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const inputDirectory=process.argv[2];
@@ -28,22 +29,6 @@ const crops=[
   {file:'north-painting.webp',source:'IMG_0162.jpeg',corners:[[489,71],[737,76],[749,463],[503,496]],width:250,height:404,gain:[.99,1.04,1.11]},
   {file:'smu-standee.webp',source:'IMG_0164.jpeg',corners:[[1020,230],[1160,230],[1160,551],[1020,551]],width:141,height:322,gain:[1.10,1.23,1.41]},
 ];
-function homography(corners){
-  const equations=[];
-  for(const [[u,v],[x,y]] of [[[0,0],corners[0]],[[1,0],corners[1]],[[1,1],corners[2]],[[0,1],corners[3]]]){
-    equations.push([u,v,1,0,0,0,-x*u,-x*v,x]);
-    equations.push([0,0,0,u,v,1,-y*u,-y*v,y]);
-  }
-  for(let i=0;i<8;i++){
-    let pivot=i;for(let r=i+1;r<8;r++)if(Math.abs(equations[r][i])>Math.abs(equations[pivot][i]))pivot=r;
-    [equations[i],equations[pivot]]=[equations[pivot],equations[i]];
-    const divisor=equations[i][i];
-    if(Math.abs(divisor)<1e-12)throw new Error('Degenerate crop quadrilateral.');
-    for(let c=i;c<=8;c++)equations[i][c]/=divisor;
-    for(let r=0;r<8;r++)if(r!==i){const factor=equations[r][i];for(let c=i;c<=8;c++)equations[r][c]-=factor*equations[i][c];}
-  }
-  return equations.map(row=>row[8]);
-}
 
 const loaded=new Map();
 await fs.mkdir(outputDirectory,{recursive:true});

@@ -69,7 +69,17 @@ function itemSymbol(item){
   const l=(x0,y0,x1,y1,extra='')=>add(`<line x1="${n(x0)}" y1="${n(y0)}" x2="${n(x1)}" y2="${n(y1)}" ${extra}/>`);
   const e=(cx,cy,rx,ry,ef='none',extra='')=>add(`<ellipse cx="${n(cx)}" cy="${n(cy)}" rx="${n(rx)}" ry="${n(ry)}" fill="${ef}" ${extra}/>`);
   const label=(s,sz=.13)=>add(`<text x="0" y="${n(sz*.34)}" text-anchor="middle" font-size="${sz}" font-family="DejaVu Sans,Arial,sans-serif" fill="${stroke}" stroke="none">${esc(s)}</text>`);
-  if(item.id==='office-incense'){
+  if(item.id==='entry-desk'){
+    add('<path d="M-.43,-.222 H.43 V.12 C.21,.256 -.21,.256 -.43,.12 Z" fill="#886648"/>');
+  }else if(item.id==='entry-stool'){
+    e(0,0,.327,.184,'none','stroke-dasharray=".035 .02"');
+  }else if(item.id==='entry-incense'){
+    e(0,.025,.108,.108,'#cfdae0');r(-.139,-.133,.278,.041,'#883939',.006);
+  }else if(item.id==='entry-centaur'){
+    r(-.123,-.071,.24,.142,'#f7f1e4');e(-.032,0,.072,.047,'#c59865');e(.07,.016,.044,.044,'#bd6c66');
+  }else if(item.id==='entry-stone'){
+    r(-w/2,-d/2,w,d,'#dddad2',0,'stroke="none"');
+  }else if(item.id==='office-incense'){
     e(0,0,.085,.085,'#852318');e(0,0,.057,.057,'#6d5832');e(0,0,.017,.017,'#f6c266');
   }else if(item.id==='office-bowl'){
     e(0,0,.114,.037,'#e9a49b');e(0,.005,.073,.017,'#fff5e3');
@@ -396,7 +406,7 @@ text('2 m / 6.6 ft',71+scale,1576,12,palette.muted);
 text(`${activeItems.length} active ${year} assemblies · same coordinates as the 3D scene`,1380,1580,12,palette.muted,'end');
 text('Source: family layout and photographs + approved room geometry. Reconstruction study, not an architectural survey.',1380,1607,11,palette.muted,'end');
 
-const sourceFiles=['site.js','floorplan.js','furnishing-kit.js','furnishings.js','childhood-displays.js','childhood-games.js','childhood-shelves.js','childhood-alphie.js','childhood-plush.js','mothers-office.js','office-enamel.js','office-workspace.js','parents-bedroom.js','bedroom-mirror.js','parents-bathroom.js','bathroom-fixtures.js','kitchen-utility.js','kitchen-photo-details.js','kitchen-snacks.js','tables-storage.js','formal-dining-set.js','remembered-interior.js','childhood-bedroom.js','bedroom-folk-textile.js','bedroom-racing-set.js','childhood-crib.js','childhood-changing-table.js','baby-photo-props.js','baby-playroom-toys.js','family-room-crib.js','childhood-keepsakes.js','childhood-wardrobe.js','family-shelf.js','closet-toy-shelf.js','closet-toy-assets.js','closet-toy-catalog.js','bedroom-photo-assets.js','tv-room-layout.js','tv-room-furniture.js','tv-room-stereo.js','tv-room-corner.js','tv-room-shell.js','tv-room-photo-assets.js','front-room-curtains.js'];
+const sourceFiles=['site.js','floorplan.js','furnishing-kit.js','furnishings.js','entrance-desk.js','hall-porcelain.js','childhood-displays.js','childhood-games.js','childhood-shelves.js','childhood-alphie.js','childhood-plush.js','mothers-office.js','office-enamel.js','office-workspace.js','parents-bedroom.js','bedroom-mirror.js','parents-bathroom.js','bathroom-fixtures.js','kitchen-utility.js','kitchen-photo-details.js','kitchen-snacks.js','tables-storage.js','formal-dining-set.js','remembered-interior.js','childhood-bedroom.js','bedroom-folk-textile.js','bedroom-racing-set.js','childhood-crib.js','childhood-changing-table.js','baby-photo-props.js','baby-playroom-toys.js','family-room-crib.js','childhood-keepsakes.js','childhood-wardrobe.js','family-shelf.js','closet-toy-shelf.js','closet-toy-assets.js','closet-toy-catalog.js','bedroom-photo-assets.js','tv-room-layout.js','tv-room-furniture.js','tv-room-stereo.js','tv-room-corner.js','tv-room-shell.js','tv-room-photo-assets.js','front-room-curtains.js'];
 const sourceHashes={};for(const file of sourceFiles)sourceHashes[file]=createHash('sha256').update(await fs.readFile(path.join(root,'dist/js',file))).digest('hex');
 const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title description"><title id="title">5706 McKnight furnished interior plan, ${year}</title><desc id="description">Scaled ${year} plan showing only this era's active furnishings: ${year===1981?'an inferred bedroom crib and the photographed natural wooden family-room crib':'the photographed yellow child bed'}, seating, television, office equipment, bathroom fixtures, kitchen appliances, utility equipment, tables and storage. Furniture footprints and door gaps match the 3D model. Separate exits connect the kitchen east to the courtyard and the utility north to the backyard; the former west utility opening is closed. The family-room opening remains a large window. Backyard is up and front porch down. Exact fixture choices and finishes are provisional.</desc><metadata>${esc(JSON.stringify({source:'IMG_9940.jpeg',year,floorPlanVersion:floorPlan.version,rearExteriorDoors:rearDoorDiagrams,scalePixelsPerMeter:scale,assemblies:activeItems.length,activeItemIds:activeItems.map(item=>item.id),sourceHashes}))}</metadata><g font-family="DejaVu Sans,Arial,Helvetica,sans-serif">${out.join('\n')}</g></svg>`;
 await fs.mkdir(path.join(root,'dist/previews'),{recursive:true});
@@ -444,6 +454,10 @@ In 1981, a dark wooden changing dresser faces east from the bedroom’s west wal
 The bedroom walls are white in both years. Home video tends to exaggerate red, orange and dark shadows. Use neutral whites and normal daylight for future additions. The side window center is estimated 42 cm farther north to leave space for the board between the window and headboard. The room dimensions are unchanged.
 
 In 1987 the north desk replaces the earlier drawer chest. The bird rests on a box to the left of two shell groups, Pinocchio, a Kachina and the blue soldier lamp. The framed painting and airplane needlepoint hang above and to the right. The east bulletin board and north painting use their photographed surfaces. The closet holds three game boxes, painted soldiers and a traced standee using the visible SMU photograph from IMG_0164. The west shelves hold the family portraits, wood dinosaur, handmade barn, beaded moccasins, two purple birds, Alphie, the rabbit and an airplane. The three printed surfaces on Alphie come from IMG_0256. Two stuffed animals sit on the carpet against the desk by the closet opening, following IMG_0170. Dimensions and obscured details are estimates.
+
+## Entrance hall
+
+The desk stands on the east wall opposite the living room opening, as Jared confirmed. The little stool fits under its curved apron. The mirror is centered between two partridge paintings. The kneeling centaur and crystal incense bowl sit on the polished top. The arrangement is shared between both years. The measurements, stone pattern, materials and small decorative details are estimated from IMG_0171 through IMG_0176.
 
 ## Television-room photographs
 

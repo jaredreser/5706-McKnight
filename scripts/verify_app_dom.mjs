@@ -110,6 +110,12 @@ globalThis.innerWidth=1280;globalThis.innerHeight=800;globalThis.devicePixelRati
 const explicitAerial=process.argv.includes('--aerial');
 const entryLink=process.argv.includes('--entry');
 const photoTargets={
+  'hall-desk':[2.1,-4.17],
+  'hall-keepsakes':[2.025,-4.176],
+  'centaur':[2.047,-4.329],
+  'crystal-bowl':[2.05,-4.027],
+  'birds-left':[2.256,-5.001],
+  'birds-right':[2.256,-3.339],
   'child-room':[7.4,-3.31],
   'bulletin':[7.735,-2.8],
   'child-desk':[6.26,-4.54],
@@ -246,7 +252,7 @@ try{
       if(photoView==='front-brass')near(model.house.group.getObjectByName('frontLeft').rotation.y,0);
       if(photoView==='hammock')near(model.house.group.getObjectByName('house-garageSideDoor').rotation.y,0);
     }
-    if(photoView==='vanity'||photoView==='parents-bath'){
+    if(photoView==='hall-desk'||photoView==='vanity'||photoView==='parents-bath'){
       const count=model.renderer.mirrorPasses;
       assert(count>=2,'The real app invokes the reflection camera in both years.');
       tick(5);assert.equal(model.renderer.mirrorPasses,count,'Idle reflection is cached.');
@@ -299,6 +305,39 @@ try{
           for(const xx of [b.min[0],b.max[0]])for(const zz of [b.min[2],b.max[2]])for(const yy of [b.min[1],b.max[1]]){
             const v=model.camera.position.clone().set(xx,yy,zz).project(model.camera);
             assert(Math.abs(v.x)<1,key+' stays in frame at '+w+'x'+h+' (x = '+v.x+')');
+          }
+        }
+      }
+    }
+    if(photoView==='hall-desk'){
+      const surface=model.renderer.domElement;
+      model.chooseView('rooms');tick(2);model.camera.updateMatrixWorld(true);
+      const point=model.camera.position.clone().set(1.35,.465,-4.17).project(model.camera);
+      const event={clientX:(1+point.x)*innerWidth/2,clientY:(1-point.y)*innerHeight/2,pointerId:2};
+      surface.fire('pointerdown',event);surface.fire('pointerup',event);
+      const buttons=document.querySelector('#hall-details');
+      assert.equal(buttons.hidden,false);
+      model.setYear(1981);tick(1);assert.equal(buttons.hidden,false);
+      model.setYear(1987);tick(1);assert.equal(buttons.hidden,false);
+      for(const [id,lens,height] of [["hall-desk",61,1.179],["hall-keepsakes",36,1.112],["centaur",42,0.965],["crystal-bowl",29,1.047],["birds-left",33,1.544],["birds-right",33,1.544]]){
+        model.chooseView('rooms');document.querySelector('#see-'+id).fire('click');tick(2);
+        assert.equal(model.view,'walk',id+' enters walk mode');
+        near(model.camera.fov,lens);
+        near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),height);
+        const subjects={
+          'hall-desk':['desk','stool','mirror','birds-left','birds-right'],
+          'hall-keepsakes':['centaur','incense'],'centaur':['centaur'],'crystal-bowl':['incense'],
+          'birds-left':['birds-left'],'birds-right':['birds-right']
+        }[id];
+        for(const [w,h] of [[390,844],[768,768],[1280,800]]){
+          resize(w,h);tick(2);model.camera.updateMatrixWorld(true);
+          for(const key of subjects){
+            const bounds=model.furnishings.items.find(item=>item.id==='entry-'+key).geometryBounds;
+            for(let i=0;i<8;i++){
+              const corner=[0,1,2].map(d=>(i&(1<<d)?bounds.max:bounds.min)[d]);
+              const pt=model.camera.position.clone().set(...corner).project(model.camera);
+              assert(Math.max(Math.abs(pt.x),Math.abs(pt.y))<1,key+' in '+id+' at '+w+'x'+h+' ('+pt.x+', '+pt.y+')');
+            }
           }
         }
       }

@@ -2,7 +2,7 @@
 
 This pass fills the approved room layout using Jared’s drawing, `IMG_9940.jpeg`, and refines the child’s bedroom, closet clothes, hall bath, television room and kitchen counters using the supplied family photographs. The exterior footprint, room partitions and large family-room window are retained. IMG_0032 and Jared’s clarification establish separate kitchen and utility rear exits: the kitchen opens east into the courtyard and the utility opens north from the projecting west wing. The former inferred utility opening on the driveway side is closed; exact door coordinates and widths remain reconstruction estimates. Family vehicles retain their approved starting locations and driving controls.
 
-The default 1987 view contains **200 active furnishing assemblies**, including **71 solid furniture or fixture obstacles** and 129 nonblocking floor finishes and tabletop details. Each major assembly can contain many small parts: for example, a vanity includes its basin, faucet and mirror, and the preparation counter includes a toaster and blender. The separate 1981 view substitutes an inferred crib and hides later bed-supported keepsakes, child-sized outfits and comics; see `docs/ERAS.md`.
+The default 1987 view contains **209 active furnishing assemblies**, including **72 solid furniture or fixture obstacles** and 137 nonblocking floor finishes and tabletop details. Each major assembly can contain many small parts: for example, a vanity includes its basin, faucet and mirror, and the preparation counter includes a toaster and blender. The separate 1981 view substitutes an inferred crib and hides later bed-supported keepsakes, child-sized outfits and comics; see `docs/ERAS.md`.
 
 ## What the drawing establishes
 
@@ -19,6 +19,7 @@ The drawing does not provide furniture measurements, reliable cabinet dimensions
 | Kitchen | Navy tile with cream joints, honey oak cabinets, a Quasar microwave, glass pasta jars and a double sink. Blue placemats and flowers dress the breakfast table by the shutters. | 34 |
 | Utility | Washer and dryer beneath the Big City Four poster, water heater, and sewing table. | 5 |
 | Family room | Light blue sofa with pink pillows, remotes and magazine rack. By the window are the McIntosh speaker, apricot chair and TV with a five-second slideshow. A Yamaha record player sits by the oak cupboard, books, LPs and striped chair. The green chair and telephone are by the kitchen. | 39 |
+| Entrance hall | The desk and stool face the living room. Two partridge paintings flank the arched mirror. The kneeling centaur holds flowers beside a crystal bowl of incense. | 9 |
 | Child’s room | Yellow bed with a bulletin board above it. Pinocchio and the Kachina stand beside the soldier lamp on the north desk. Across the room, Grandpa’s barn sits on top of the red shelves. | 48 |
 | Child closet | Use Next outfit to move the rail. It holds the hand-painted T-shirt, mirrored RESER shirt, striped bicycle polo, patterned sweater and taekwondo uniform. Look below the outfits for the comics, board games, toy soldiers and Dad’s SMU football cutout. The toy collection is on the upper shelf. | 13 |
 | Office | Find the blossom bowl on the third shelf down and the dragon burner on the low case. Press Space or tap Interact to turn the burner or power the computer at the corner desk. | 24 |
@@ -43,6 +44,10 @@ In 1981, a dark wooden changing dresser faces east from the bedroom’s west wal
 The bedroom walls are white in both years. Home video tends to exaggerate red, orange and dark shadows. Use neutral whites and normal daylight for future additions. The side window center is estimated 42 cm farther north to leave space for the board between the window and headboard. The room dimensions are unchanged.
 
 In 1987 the north desk replaces the earlier drawer chest. The bird rests on a box to the left of two shell groups, Pinocchio, a Kachina and the blue soldier lamp. The framed painting and airplane needlepoint hang above and to the right. The east bulletin board and north painting use their photographed surfaces. The closet holds three game boxes, painted soldiers and a traced standee using the visible SMU photograph from IMG_0164. The west shelves hold the family portraits, wood dinosaur, handmade barn, beaded moccasins, two purple birds, Alphie, the rabbit and an airplane. The three printed surfaces on Alphie come from IMG_0256. Two stuffed animals sit on the carpet against the desk by the closet opening, following IMG_0170. Dimensions and obscured details are estimates.
+
+## Entrance hall
+
+The desk stands on the east wall opposite the living room opening, as Jared confirmed. The little stool fits under its curved apron. The mirror is centered between two partridge paintings. The kneeling centaur and crystal incense bowl sit on the polished top. The arrangement is shared between both years. The measurements, stone pattern, materials and small decorative details are estimated from IMG_0171 through IMG_0176.
 
 ## Television-room photographs
 
@@ -199,6 +204,15 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 | Family room | Small clear stemmed glass beside the telephone | 0.07 × 0.07 × 0.15 | -3.57, -9.08 | 0° | 0.55 m |
 | Family room | Apricot upholstered window chair with blue cushion | 0.79 × 0.71 × 0.88 | -2.75, -10.85 | 6° | Floor |
 | Family room | Yamaha YP-211 record player | 0.47 × 0.38 × 0.16 | -0.14, -10.81 | -90° | 0.77 m |
+| Entrance hall | Partridges, standing bird on right | 0.46 × 0.05 × 0.34 | 2.26, -5.00 | -90° | 1.36 m |
+| Entrance hall | Partridges, standing bird on left | 0.46 × 0.05 × 0.34 | 2.26, -3.34 | -90° | 1.36 m |
+| Entrance hall | Kneeling centaur with flowers | 0.29 × 0.17 × 0.30 | 2.04, -4.33 | -90° | 0.77 m |
+| Entrance hall | Bow-front hall desk | 0.86 × 0.45 × 0.76 | 2.05, -4.17 | -90° | 0.00 m |
+| Entrance hall | White wall opposite living room | 0.00 × 5.31 × 2.25 | 2.29, -4.45 | 0° | 0.10 m |
+| Entrance hall | Cut crystal bowl with incense | 0.34 × 0.31 × 0.09 | 2.07, -4.03 | -90° | 0.77 m |
+| Entrance hall | Arched hall mirror | 0.69 × 0.06 × 1.02 | 2.25, -4.17 | -90° | 0.89 m |
+| Entrance hall | Irregular stone entry floor | 1.74 × 6.39 × 0.00 | 1.42, -5.00 | 0° | 0.00 m |
+| Entrance hall | Upholstered oval stool | 0.66 × 0.37 × 0.48 | 2.02, -4.17 | -90° | 0.00 m |
 | Child’s room | Framed airplane needlepoint | 0.48 × 0.04 × 1.46 | 7.43, -4.76 | 180° | 0.55 m |
 | Child’s room | Playskool Alphie learning robot | 0.25 × 0.15 × 0.31 | 2.65, -3.19 | 90° | 0.36 m |
 | Child’s room | Grandpa’s handmade red barn | 0.40 × 0.29 × 0.34 | 2.61, -3.08 | 90° | 1.44 m |
@@ -444,6 +458,8 @@ Heights describe each complete assembly and may include faucets, mirrors, shower
 - **Small clear stemmed glass beside the telephone:** A small stemmed glass is visible near the front edge of the telephone table in IMG_0041. Its contents and exact cut pattern cannot be resolved; the reconstructed glass remains unlabelled.
 - **Apricot upholstered window chair with blue cushion:** The curved padded sides wrap around the loose blue back pillow. The home video gives the fabric a strong warm cast, so the apricot tone is approximate.
 - **Yamaha YP-211 record player:** The walnut plinth, pale concentric mat, 33/45 lever, S-arm and black Technics headshell follow the surviving player. The projecting shelf and the hidden hookup are inferred.
+- **Bow-front hall desk:** Opposite the living room. The drawer depth and the turned profile follow the proportions of IMG_0173 through IMG_0176.
+- **Irregular stone entry floor:** The color mix and joints are estimated from the strip beneath the desk.
 - **Framed airplane needlepoint:** Photo texture supplied by the root artwork extraction. Placement follows IMG_0161. Tall red frame follows IMG_9963(1).jpeg; exact hidden portions are not invented by this model.
 - **Child’s yellow bed:** Head and pillow face south. Yellow cover, navy skirt, ivory pillow and dark yellow-tied bolster follow the photographs; size remains twin-scale.
 - **Low red-brown bedside radio:** Low red-brown rounded case with a long dark front and a pale rectangle at photo-right. Fine grille, tuning marks and unseen controls remain restrained interpretations; no brand or display text is invented.

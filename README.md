@@ -2,6 +2,20 @@
 
 A browser walkthrough reconstructing the Reser family home at 5706 McKnight in **1981 and 1987**.
 
+## Entrance hall
+
+[Look across from the living room](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=hall-desk&year=1987) or select **Rooms** and choose **Entrance hall**. The six views are available in both years. Walk sideways to see the room shift in the arched mirror.
+
+| [Desk and stool](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=hall-desk&year=1987) | [On the desk](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=hall-keepsakes&year=1987) |
+| --- | --- |
+| ![Bow-front desk and stool opposite the living room](dist/previews/hall-desk.webp) | ![Centaur and crystal incense bowl](dist/previews/hall-keepsakes.webp) |
+| [Kneeling centaur](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=centaur&year=1987) | [Crystal bowl](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=crystal-bowl&year=1987) |
+| ![Figurine holding a bouquet](dist/previews/centaur.webp) | ![Incense resting on the rim of the bowl](dist/previews/crystal-bowl.webp) |
+| [Left painting](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=birds-left&year=1987) | [Right painting](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=birds-right&year=1987) |
+| ![Pair of partridges with the standing bird on the right](dist/previews/birds-left.webp) | ![Pair of partridges with the standing bird on the left](dist/previews/birds-right.webp) |
+
+The placement and subject of the figurine come from Jared’s recollection. Each painting uses its own close-up from the tape. The paper and pigments are color estimates, with the walls kept white. The dimensions, stone joints, upholstery and small details on the figurine and incense bowl are interpretations of the wider shots.
+
 ## Jared’s bedroom in 1987
 
 [Stand by the play table](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=child-room&year=1987). Select **Rooms** and choose **Child’s room** or **Child closet** for twelve viewpoints. Moving forward or backward returns the camera to standing height.

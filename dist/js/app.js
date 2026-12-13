@@ -1,5 +1,6 @@
+import {hallPrints} from './entrance-desk.js';
 import {bathPicture} from './parents-bathroom.js';
-import {createBedroomMirror,createBathroomMirror} from './bedroom-mirror.js';
+import {createBedroomMirror,createBathroomMirror,createHallMirror} from './bedroom-mirror.js';
 import * as THREE from '../vendor/three.module.min.js';
 import {site, calibration, surfaceHeight} from './site.js';
 import {makeMaterials} from './materials.js';
@@ -78,7 +79,7 @@ const grounds=buildGrounds(THREE,site,mats);
 const neighborhood=buildNeighborhood(THREE,site,mats);
 const interior=buildInterior(THREE,site,floorPlan);
 const vehicles=buildVehicles(THREE,site);
-const bedroomPhotoAssets=createBedroomPhotoAssets(THREE, [utilityPosterArtwork,bathPicture,...bedroomVideoArt]);
+const bedroomPhotoAssets=createBedroomPhotoAssets(THREE, [utilityPosterArtwork,bathPicture,...bedroomVideoArt,...hallPrints]);
 const tvRoomPhotoAssets=createTVRoomPhotoAssets(THREE);
 const closetToyAssets=createClosetToyAssets(THREE);
 const tvSlideshow=createTVPhotoSlideshow(THREE,{slides:tvPhotoSlides});
@@ -93,6 +94,7 @@ scene.add(grounds.group,neighborhood.group,house.group,interior.group,vehicles.g
 // keepColor tags. The surrounding neighborhood still uses grayscale treatment.
 const propertyColor=applyPropertyColor(THREE,scene,site.lot,{keepColorObjects:[house.group,interior.group,furnishings.group]});
 const bathroomMirror=createBathroomMirror(THREE,renderer,scene,furnishings,floorPlan);
+const hallMirror=createHallMirror(THREE,renderer,scene,furnishings,floorPlan);
 const bedroomMirror=createBedroomMirror(THREE,renderer,scene,furnishings,floorPlan);
 const colliders=[...house.colliders,...grounds.colliders,...neighborhood.colliders,...interior.colliders,...vehicles.colliders,...furnishings.colliders,...backyard.colliders,...photoProps.colliders];
 const driving=createDrivingController({THREE,site,vehicles,colliders,surfaceHeight});
@@ -183,6 +185,7 @@ function chooseView(next,spawn=null){
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>chooseView(b.dataset.view)));
 function selectRoom(room){
   selectedRoom=room;
+  $('#hall-details').hidden=room?.id!=='entry'||!furnishings.group.visible;
   $('#child-details').hidden=!['child','child-closet'].includes(room?.id)||furnishings.getEra()!==1987||!furnishings.group.visible;
   $('#office-details').hidden=room?.id!=='office'||!furnishings.group.visible;
   while(selectedOutline.children.length){const o=selectedOutline.children[0];selectedOutline.remove(o);o.geometry.dispose();o.material.dispose();}
@@ -382,6 +385,7 @@ function animate(now){
   const reflectionState=furnishings.getEra()+interior.bedroomCloset.door.rotation.y+(frames===0?10:0);
   bedroomMirror.update(camera,reflecting,lowQuality,reflectionState);
   bathroomMirror.update(camera,reflecting,lowQuality,reflectionState);
+  hallMirror.update(camera,reflecting,lowQuality,reflectionState);
   renderer.render(scene,camera);frames++;
   if(frames===3){$('#loading').classList.add('done');setTimeout(()=>$('#loading').remove(),800);}
 }
@@ -421,6 +425,12 @@ const eraControls=createEraControls({document,initialYear,onChange:year=>applyYe
 applyYear(eraControls.getYear(),{announce:false});
 const initialView=new URL(location.href).searchParams.get('view');
 const interiorViews={
+  'hall-desk':[0.125,-4.17,2.1,-4.17,-0.143,{height:1.179,fov:61}],
+  'hall-keepsakes':[1.326,-4.114,2.025,-4.176,-0.295,{height:1.112,fov:36,frameAspect:1.49}],
+  'centaur':[1.512,-4.16,2.047,-4.329,-0.078,{height:0.965,fov:42}],
+  'crystal-bowl':[1.528,-3.935,2.05,-4.027,-0.454,{height:1.047,fov:29,frameAspect:1.41}],
+  'birds-left':[1.507,-5.001,2.256,-5.001,-0.018,{height:1.544,fov:33,frameAspect:1.22}],
+  'birds-right':[1.507,-3.339,2.256,-3.339,-0.018,{height:1.544,fov:33,frameAspect:1.22}],
   'child-room':[4.135,-3.54,7.4,-3.31,-0.12],
   'bulletin':[5.99,-2.799,7.735,-2.8,-0.078,{height:1.61,fov:37}],
   'child-desk':[5.94,-2.764,6.26,-4.54,-0.194,{height:1.407,fov:56}],
@@ -460,7 +470,7 @@ function openInteriorView(id){
   if(detail){detailView=detail;walkPos.y=surfaceHeight(x,z)+detail.height;updatePerspectiveLens();}
   return true;
 }
-for(const id of ["child-room","bulletin","child-desk","dolls","red-shelves","barn","alphie","closet-games","smu","dinosaur","desk-toys","toy-plane"])$('#see-'+id).onclick=()=>openInteriorView(id);
+for(const id of ["hall-desk","hall-keepsakes","centaur","crystal-bowl","birds-left","birds-right","child-room","bulletin","child-desk","dolls","red-shelves","barn","alphie","closet-games","smu","dinosaur","desk-toys","toy-plane"])$('#see-'+id).onclick=()=>openInteriorView(id);
 for(const name of ['bowl','incense','desk','computer','printer','phone','hutch'])$('#see-'+name).onclick=()=>openInteriorView('office-'+name);
 if(Object.hasOwn(interiorViews,initialView)){
   if(!openInteriorView(initialView))chooseView('walk');
