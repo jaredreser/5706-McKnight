@@ -16,6 +16,7 @@ import {buildBabyPhotoProps} from './baby-photo-props.js';
 import {buildBabyPlayroomToys} from './baby-playroom-toys.js';
 import {buildFamilyRoomCrib} from './family-room-crib.js';
 import {buildChildhoodKeepsakes} from './childhood-keepsakes.js';
+import {buildChildhoodPersonalItems} from './childhood-personal-items.js';
 import {buildChildhoodWardrobe} from './childhood-wardrobe.js';
 import {buildClosetToyShelf} from './closet-toy-shelf.js';
 import {buildTVRoomFurniture} from './tv-room-furniture.js';
@@ -36,18 +37,18 @@ export const furnishingRoomSummaries={
   dining:'Tan walls and a white chair rail surround the oval mahogany table and six carved chairs. A little curved wooden table with a decanter stands in the northeast corner, opposite the Lincoln desk across the short divider. The north doorway leads into the kitchen.',
   living:'A carving, two books and a lamp stand on the chest just inside the hall. Follow the green chair and silver service to the mirrored dresser and separate round cabinet with the hatching bird. The Lincoln desk stands in the northwest corner beside the short dining-room divider.',
   family:'Light blue sofa with pink pillows, remotes and magazine rack. Two McIntosh speakers flank the window chair and TV, including the matching speaker to the right of the television. The center table is empty. The Yamaha record player sits in the middle of the oak cupboard, with books at either side. The green chair and telephone are by the kitchen.',
-  child:'Yellow bed with a bulletin board above it. Pinocchio and the Kachina stand beside the soldier lamp on the north desk. Across the room, Grandpa’s barn sits on top of the red shelves.',
+  child:'A little Mickey Mouse sits on the yellow bed beneath the bulletin board. The navy Astros cap is on the north desk, along with Pinocchio, the Kachina and the soldier lamp. Across the room, Grandpa’s barn sits on top of the red shelves.',
   'child-closet':'Use Space or Interact to open the closet doors, then Next outfit to move the rail. It holds the hand-painted T-shirt, mirrored RESER shirt, striped bicycle polo, patterned sweater and taekwondo uniform. Look below the outfits for the comics, board games, toy soldiers and Dad’s SMU football cutout. The toy collection is on the upper shelf.',
   'office-closet':'Use Space or Interact to open the folding closet doors from the office.',
   'upper-closet':'Use Space or Interact to open the paneled closet door from the upper hall.',
   master:'An arched mirror, crystal bottles and Russian lacquer box sit above a bow-front dresser. The bed faces a tall chest. A needlepoint chair sits by the west closet. Use Space or Interact to open it.',
-  office:'Find the blossom bowl on the third shelf down and the dragon burner on the low case. Press Space or tap Interact to turn the burner or power the computer at the corner desk.',
+  office:'Find the blossom bowl on the third shelf down and the dragon burner on the low case. Press Space or tap Interact to turn the burner. At the corner computer, choose Play Space Invaders for the blue screen with white characters.',
 };
 
 export const furnishingEraRoomSummaries={
   1981:{
     kitchen:furnishingRoomSummaries.kitchen,
-    child:'Cream and wood crib, white woven bassinet, dark changing dresser on the west wall with a pale pad and pink-lidded powder tub, hanging rainbow mobile, blue soldier lamp on a pale side cabinet, yellow drummer lamp on the drawer chest, rocking chair, low wooden table on colored bins, red curtains and airplane needlepoint.',
+    child:'Cream and wood crib, white woven bassinet, dark changing dresser on the west wall with a pale pad and pink-lidded powder tub, hanging rainbow mobile, blue soldier lamp on a pale side cabinet, yellow drummer lamp and navy Astros cap on the drawer chest, rocking chair, low wooden table on colored bins, red curtains and airplane needlepoint.',
     family:'Blue ribbed sofa, two striped wooden armchairs, six-sided wood table with the large brass urn lamp, natural wooden crib with blue bedding and a star/cloud mobile, cream and brown rug, oak bookcase with LPs and a centered Yamaha turntable, empty center table, cream wheeled baby walker, polished wooden rocking horse, colorful donut rings on a red stacking cone, and the TV’s five-second family-photo slideshow.',
     'child-closet':'Closet rail, drawer storage, low wooden shelf, and an empty upper display shelf with a white backing.',
   },
@@ -60,6 +61,7 @@ export function buildFurnishings(THREE,site,plan,assets={}){
   const nursery=buildChildhoodChangingTable(THREE,site,plan);
   const babyProps=buildBabyPhotoProps(THREE,site,plan);
   const parts=[buildLivingRoom(THREE,plan,assets),buildDiningRoomShell(THREE,site,plan),buildEntranceDesk(THREE,plan,assets),buildChildhoodDisplays(THREE,site,plan,assets),buildParentsBedroom(THREE,site,plan,assets),buildBathrooms(THREE,site,plan,assets),buildKitchenUtility(THREE,site,plan,assets),buildTablesStorage(THREE,site,plan,assets),buildMothersOffice(THREE,site,plan),buildRememberedInterior(THREE,site,plan,{...assets,childTableHeight:bedroom.anchors.table.topY}),bedroom,buildBedroomRacingSet(THREE,site,plan,bedroom.anchors),buildChildhoodCrib(THREE,site,plan,bedroom.anchors),nursery,babyProps,buildBabyPlayroomToys(THREE,site,plan),buildFamilyRoomCrib(THREE,site,plan),buildChildhoodKeepsakes(THREE,site,plan,{...bedroom.anchors,nursery:nursery.anchors}),buildChildhoodWardrobe(THREE,site,plan,assets),buildClosetToyShelf(THREE,site,plan,assets),buildTVRoomFurniture(THREE,site,plan,assets),buildTVRoomCorner(THREE,site,plan,{layout:tvRoomLayout.corner}),buildTVRoomShell(THREE,site,plan,assets),buildFrontRoomCurtains(THREE,site,plan)];
+  parts.push(buildChildhoodPersonalItems(THREE,site,plan,bedroom.anchors,parts.flatMap(part=>part.items)));
   const group=new THREE.Group();group.name='Remembered interior furnishings';
   group.add(...parts.map(part=>part.group));
   const items=parts.flatMap(part=>part.items),colliders=parts.flatMap(part=>part.colliders);

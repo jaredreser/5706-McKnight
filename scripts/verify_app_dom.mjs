@@ -297,14 +297,13 @@ try{
       document.querySelector('#interact').fire('click');tick(42);near(stool.getState().offset,0);
     }
     if(photoView==='office-computer'){
-      assert.equal(document.querySelector('#interact-label').textContent,'Turn computer on');
+      assert.equal(document.querySelector('#interact-label').textContent,'Play Space Invaders');
       key('Space');key('Space',false);tick(3);
-      assert(computer.getState().on&&computerMaterial.map);
-      const [r,g,b]=computerMaterial.map.image.getContext('2d').getImageData(192,144,1,1).data;
-      assert(b>g&&b>r,'CRT lights up blue-violet');
-      document.querySelector('#interact').fire('click');tick(3);
-      assert.equal(computer.getState().on,false);
-      assert.equal(computerMaterial.map,null);
+      assert(computer.getState().on&&computerMaterial.map&&model.computerArcade.active);
+      assert.equal(computerMaterial.map,computer.game.texture);
+      assert.deepEqual([...computer.game.canvas.getContext('2d').getImageData(0,0,1,1).data],[16,45,204,255]);
+      document.querySelector('#computer-game-close').fire('click');tick(3);
+      assert.equal(model.computerArcade.active,false);assert.equal(computer.game.getState().status,'paused');
     }
     if(photoView==='office-incense'){
       const burner=model.furnishings.interactives.find(i=>i.id==='office-incense-turn');
@@ -883,7 +882,7 @@ try{
   space();document.querySelector('#interact').fire('click');tick(9);assertYearUI(1981);
   clickYear(1987);assertYearUI(1987);assert(timeMachine.isAvailable());
   reachablePrompts.push(rail.id,glide.id,'driveway-travel');
-  for(const target of model.furnishings.interactives.filter(item=>item.id.endsWith('-power'))){
+  for(const target of model.furnishings.interactives.filter(item=>item.id==='family-tv-power')){
     let point=null;
     for(let x=target.x-target.range;!point&&x<=target.x+target.range;x+=.30){
       for(let z=target.z-target.range;z<=target.z+target.range;z+=.30){
@@ -922,7 +921,71 @@ try{
     }else assert.equal(computerMaterial.map,null);
     reachablePrompts.push(target.id);
   }
+  const openComputer=()=>{
+    document.querySelector('#see-computer').onclick();tick(9);
+    assert.equal(document.querySelector('#interact-label').textContent,'Play Space Invaders');
+    if(touchMode)document.querySelector('#interact').fire('click');else space();tick(2);
+    assert(model.computerArcade.active);assert(!document.querySelector('#computer-arcade').hidden);
+    assert.equal(document.activeElement,computer.game.canvas,'The game receives focus instead of the house controls');
+  };
+  openComputer();
+  assert(computer.getState().on);assert.equal(computer.game.getState().status,'playing');
+  assert(computerMaterial.isMeshBasicMaterial);assert.equal(computerMaterial.map,computer.game.texture);
+  assert.equal(computer.game.texture.image,computer.game.canvas,'Physical CRT and playable close view use one live canvas');
+  assert.notEqual(computerMaterial.map,tvProbe.controller.texture);
+  assert.equal(model.tvSlideshow.getState().playing,true,'The computer has no effect on TV playback');
+  const seatedPose=model.pose,shipStart=computer.game.getState().player.x;
+  key('ArrowRight');tick(15);key('ArrowRight',false);
+  assert(computer.game.getState().player.x>shipStart);
+  const fired=computer.game.getState().shotsFired;key('Space');tick(30);key('Space',false);
+  assert(computer.game.getState().shotsFired>fired,'Space fires within the game');
+  key('KeyW');tick(15);key('KeyW',false);assert.deepEqual(model.pose,seatedPose,'Game keys cannot walk or turn the visitor');
+  const pixels=computer.game.canvas.getContext('2d').getImageData(0,0,512,384).data;
+  let whitePixels=0;
+  for(let i=0;i<pixels.length;i+=4){
+    const white=pixels[i]===255&&pixels[i+1]===255&&pixels[i+2]===255;
+    assert(white||(pixels[i]===16&&pixels[i+1]===45&&pixels[i+2]===204),'The remembered screen uses only blue and white');
+    if(white)whitePixels++;
+  }
+  assert(whitePixels>500,'White invaders, player and score are drawn');
+  document.querySelector('#computer-game-pause').fire('click');const pausedGame=computer.game.getState();tick(30);
+  assert.equal(pausedGame.status,'paused');assert.deepEqual(computer.game.getState(),pausedGame);
+  document.querySelector('#computer-game-pause').fire('click');assert.equal(computer.game.getState().status,'playing');
+  const leftButton=document.querySelector('#computer-game-left'),fireButton=document.querySelector('#computer-game-fire'),beforeTouch=computer.game.getState();
+  leftButton.fire('pointerdown',{pointerId:201});fireButton.fire('pointerdown',{pointerId:202});tick(20);
+  leftButton.fire('pointerup',{pointerId:201});fireButton.fire('pointerup',{pointerId:202});
+  assert(computer.game.getState().player.x<beforeTouch.player.x);assert(computer.game.getState().shotsFired>beforeTouch.shotsFired);
+  const releasedGame=computer.game.getState();
+  leftButton.fire('click',{detail:1});fireButton.fire('click',{detail:1});
+  assert.equal(computer.game.getState().player.x,releasedGame.player.x,'The native click after pointerup adds no extra movement');
+  tick(20);assert.equal(computer.game.getState().shotsFired,releasedGame.shotsFired,'The native click after pointerup adds no extra firing');
+  fireButton.fire('pointerdown',{pointerId:203});tick(10);fireButton.fire('pointercancel',{pointerId:203});
+  const cancelledShots=computer.game.getState().shotsFired;tick(20);assert.equal(computer.game.getState().shotsFired,cancelledShots);
+  setHidden(true);const hiddenGame=computer.game.getState();tick(80);assert.deepEqual(computer.game.getState(),hiddenGame);
+  setHidden(false);tick(5);assert.equal(computer.game.getState().status,'paused','Returning to the tab waits for Resume');
+  document.querySelector('#computer-game-restart').fire('click');assert.equal(computer.game.getState().score,0);assert.equal(computer.game.getState().lives,3);
+  key('Tab');assert.equal(document.activeElement,leftButton,'Tab stays within the computer activity');
+  key('Escape');key('Escape',true,true);assert.equal(model.view,'walk','Holding Escape closes the game without changing the world view');
+  key('Escape',false);assert.equal(model.computerArcade.active,false);assert.equal(model.view,'walk');
+  assert.equal(document.activeElement,model.renderer.domElement);assert.deepEqual(model.pose,seatedPose);
+  openComputer();key('KeyD');tick(4);document.querySelector('#computer-game-close').fire('click');
+  const mouseExitPose={...model.pose};key('KeyD',true,true);tick(20);assert.deepEqual(model.pose,mouseExitPose,'Held game movement cannot restart world movement after a pointer exit');key('KeyD',false);
+  openComputer();clickYear(1981);assert(!model.computerArcade.active);assert.equal(computer.game.getState().status,'paused');
+  openComputer();assert(model.setPerspective('child'));assert(!model.computerArcade.active,'A role change leaves the computer safely');
+  openComputer();clickYear(2026);assert(!model.computerArcade.active);assert(!computer.isAvailable());assert.equal(model.computerArcade.open(),false);
+  clickYear(1987);model.setPerspective('parent');computer.setOn(false);assert.equal(computerMaterial.map,null);
+  reachablePrompts.push('office-computer-power');
   assert(reachablePrompts.includes('family-tv-power')&&reachablePrompts.includes('office-computer-power'));
+
+  const onyx=model.neighborhood.interactives.find(target=>target.id==='neighbor-onyx');assert(onyx);
+  for(const year of [1981,1987,2026]){
+    clickYear(year);model.setPerspective('child');model.chooseView('walk',[onyx.x+1.2,onyx.z]);tick(9);
+    assert.equal(document.querySelector('#interact-label').textContent,'Check on Onyx');
+    if(touchMode)document.querySelector('#interact').fire('click');else space();tick(1);
+    assert.equal(document.querySelector('#interaction-message').textContent,'Onyx is sleeping.');assert(!document.querySelector('#interaction-message').hidden);
+    model.setPerspective('parent');tick(9);assert.notEqual(document.querySelector('#interact-label').textContent,'Check on Onyx');
+  }
+  clickYear(1987);spawn();reachablePrompts.push(onyx.id);
   const racing=model.furnishings.interactives.find(target=>target.id==='child-racing-control');
   assert(racing&&racing.isAvailable(),'1987 racing controller is enabled');
   let racingPoint=null;
@@ -1183,6 +1246,26 @@ try{
   model.chooseView('aerial');tick(10);assert(bicycle.group.position.equals(movingBike));model.chooseView('walk');
   document.querySelector('#interact').fire('click');tick(3);assert.equal(model.cycles.active,null);assert(!blocked(model.player.x,model.player.z));
   near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),1.143);
+
+  const clinkyRamp=model.neighborhood.ramps.find(item=>item.id==='clinky-bicycle-ramp');
+  assert(clinkyRamp?.isAvailable(1987),'The actual neighborhood exposes Clinky’s later-era ramp to cycling');
+  const restoredBikePose={x:bicycle.group.position.x,y:bicycle.group.position.y,z:bicycle.group.position.z,yaw:bicycle.group.rotation.y,pitch:0};
+  bicycle.updatePose({x:clinkyRamp.x-3.8,y:surfaceHeight(clinkyRamp.x-3.8,clinkyRamp.z),z:clinkyRamp.z,yaw:-Math.PI/2,pitch:0});
+  approachCycle('bicycle');if(touchMode)document.querySelector('#interact').fire('click');else space();tick(2);
+  assert.equal(model.cycles.active?.cycle,bicycle);
+  let sawRampSlope=false,sawBicycleAirborne=false;
+  key('ArrowUp');
+  for(let frame=0;frame<480&&model.cycles.active.landingCount===0;frame++){
+    tick(1);sawRampSlope ||= bicycle.group.rotation.x>.12;sawBicycleAirborne ||= model.cycles.active.phase==='airborne';
+  }
+  key('ArrowUp',false);
+  assert(sawRampSlope&&sawBicycleAirborne,'The actual app raises the wheels onto the slope and launches at its lip');
+  assert.equal(model.cycles.active.jumpCount,1);assert.equal(model.cycles.active.landingCount,1);
+  assert(bicycle.group.position.x>clinkyRamp.x+clinkyRamp.length/2,'The jump lands beyond the wooden lip');
+  if(touchMode)document.querySelector('#interact').fire('click');else space();tick(2);
+  assert.equal(model.cycles.active,null);assert(!blocked(model.player.x,model.player.z));
+  bicycle.updatePose(restoredBikePose);
+
   approachCycle('bicycle');document.querySelector('#interact').fire('click');tick(3);assert(model.cycles.active);
   clickYear(1981);tick(3);assert.equal(model.cycles.active,null);assert.equal(bicycle.isAvailable(1981),false);
   near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),.3048);
@@ -1223,6 +1306,8 @@ try{
     'year-only button text and switch announcement, with blue sky and haze in every direction',
     '1987 default and real year-button handlers with exclusive aria/header/drawing states and canvas focus',
     'child-only red glass, Jeep turret and sleeping western-neighbor Labrador follow real role buttons, year changes and camera views',
+    'Onyx offers his exact sleeping message only to a nearby child, across both remembered years and the future',
+    'playable blue-and-white Space Invaders shares the physical CRT canvas, captures keyboard/touch input, pauses safely and exits on role/year changes',
     'child-only Space/touch Time Machine entry, camera lowering, hidden-tab pause and cancellation before discovery',
     '2026 stays locked until arrival, persists its unlock and retains the later child or parent eye height',
     'future furniture, garage contents, cycles and historical cars are invisible and non-colliding while only backyard vegetation remains',
@@ -1251,6 +1336,7 @@ try{
     'actual Parent/Child button handlers, live era labels, canvas focus and slow baby crawling with no boost',
     'parent-only cars and safe role switching from a car to the child view',
     'Space/touch riding of the actual bicycle and tricycle, moving wheels, hidden/view pause and safe dismounts',
+    'the actual bicycle climbs Clinky’s wooden ramp, jumps from its lip and lands through the application animation loop',
     'era changes dismount the child before hiding the bicycle, and baby tricycle speed stays slow',
     'Space climbs the real rear ladder and waits on the platform for a separate slide decision',
     'touch starts the blue slide and returns the child to clear ground at the correct eye height',

@@ -21,7 +21,7 @@ The red glass fragments behind the garage and the Jeep's complete decorative mac
 
 A black Labrador sleeps on the front lawn of the neighbor immediately **west** of 5706. It has a resting head, closed eyes, floppy ears, folded legs and a relaxed tail. Only the Child can see it. The dog appears in all three years, since no year restriction was requested; it is outside the future home's empty backyard. Its exact size and resting position are interpreted from the description.
 
-Role visibility changes immediately with the Parent and Child buttons, including at initial load and after switching years. The dog and glass are visual details without collision or interaction targets.
+Role visibility changes immediately with the Parent and Child buttons, including at initial load and after switching years. Neither the dog nor the glass blocks movement. Approach Onyx in Child view and press **Space** or tap **Check on Onyx** to see **“Onyx is sleeping.”** Parent view has no hidden dog interaction.
 
 ## Controls and activities
 
@@ -40,7 +40,17 @@ Role visibility changes immediately with the Parent and Child buttons, including
 
 Approach the bicycle or tricycle, press **Space**, and use the same movement controls to pedal and steer. Press **Space** again to get off at a clear position beside it. The bike and tricycle keep their modeled wheels, frame, and photographic details as they move; the bicycle has a carrying pouch by its handlebars.
 
+In **1987**, a wooden ramp stands on **Clinky’s front lawn, two houses west of 5706 on the north side of the street**. Ride the bicycle onto its low western end and pedal east toward the raised lip. The wheels follow the slope, then the bicycle launches, falls under gravity and lands back on the lawn. Forward boost gives a longer jump. The tricycle cannot use this bicycle jump. The ramp is absent in 1981 and 2026.
+
 Approach the ladder **behind the fort** and press **Space** to climb. At the top, the child remains on the platform until choosing an action. Move toward the blue slide entrance and press **Space** to slide down, or move toward the ladder opening and press **Space** to climb back down. Approach an available swing and press **Space** to start swinging; another press gets off. Equipment availability continues to follow the selected year.
+
+## Space Invaders on Mother’s computer
+
+Both perspectives can approach the office computer in either childhood year and press **Space** or tap **Play Space Invaders**. The computer starts powered off; starting the game turns it on. The physical CRT and the larger play view show the same blue screen with white pixel characters.
+
+Use **Left / Right** or **A / D** to move, and hold **Space** to fire. On a phone, hold the arrow and **Fire** buttons, including two fingers at once. **P** or **Pause** pauses; **Enter** resumes a paused game or starts again after game over. **New game** resets the score, three lives and wave number. Aliens advance and descend, fire back, and become faster as the formation shrinks. Clearing a formation starts the next wave.
+
+**Escape** or **Return to room** leaves the game and restores the room controls. The character remains at the computer while playing. Switching role, year or view closes the play view. Hiding the page pauses the game and clears held controls; it stays paused when the page returns. The computer and its interaction are absent in 2026.
 
 ## Safe transitions
 

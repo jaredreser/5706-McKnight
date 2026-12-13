@@ -102,6 +102,21 @@
     <button id="interact" class="interact-button" disabled><span class="control-key">SPACE</span><span id="interact-label">Interact</span></button>
   </aside>
   <div id="interaction-message" class="interaction-message" role="status" hidden></div>
+  <section id="computer-arcade" class="computer-arcade" role="dialog" aria-modal="true" aria-labelledby="computer-arcade-title" aria-describedby="computer-game-help" hidden>
+    <div class="computer-arcade-panel">
+      <header class="computer-arcade-heading"><div><p>Mother’s computer</p><h2 id="computer-arcade-title">Space Invaders</h2></div><button type="button" id="computer-game-close" aria-label="Close game and return to the office">Return to room</button></header>
+      <div id="computer-game-mount" class="computer-game-screen"></div>
+      <p id="computer-game-help">← → or A / D to move · Space to fire · Esc to return</p>
+      <div class="computer-game-controls" role="group" aria-label="Space Invaders controls">
+        <button type="button" id="computer-game-left" aria-label="Move left">◀</button>
+        <button type="button" id="computer-game-right" aria-label="Move right">▶</button>
+        <button type="button" id="computer-game-fire">Fire</button>
+        <button type="button" id="computer-game-pause">Pause</button>
+        <button type="button" id="computer-game-restart">New game</button>
+      </div>
+      <p id="computer-game-status" class="computer-game-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
   <div id="walk-reticle" hidden aria-hidden="true"></div>
   <div id="loading" class="loading"><div class="loading-house">5706</div><p>Coming home</p><span>Preparing the house and neighborhood</span></div>
   <div id="error" class="error" hidden><h2>The 3D view could not start</h2><p id="error-message"></p><button onclick="location.reload()">Try again</button><a href="./previews/furnished-plan.svg" target="_blank" rel="noopener">Open the furnished room drawing</a></div>

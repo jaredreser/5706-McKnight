@@ -14,7 +14,7 @@ export function prepareCycleModel(THREE,{source,id,colliders,kind,wheelbase,whee
   for(const box of ownColliders)box.cycleId=id;
   const home={x:item.x,y:Math.min(...ownColliders.map(box=>box.minY)),z:item.z,yaw:item.yaw};
   const group=new THREE.Group();group.name=item.name;
-  group.position.set(home.x,home.y,home.z);group.rotation.y=home.yaw;
+  group.position.set(home.x,home.y,home.z);group.rotation.order='YXZ';group.rotation.y=home.yaw;
   group.userData={furnishingId:id,cycleId:id,kind,keepColor:true,parked:true,riding:false,
     eras:[...item.eras],parts:batches.flatMap(mesh=>mesh.userData.parts||[])};
   source.group.add(group);group.updateMatrixWorld(true);
@@ -66,9 +66,9 @@ export function prepareCycleModel(THREE,{source,id,colliders,kind,wheelbase,whee
     }
     bounds.min.toArray(item.geometryBounds.min);bounds.max.toArray(item.geometryBounds.max);
   }
-  function updatePose({x=group.position.x,y=group.position.y,z=group.position.z,yaw=group.rotation.y,distance=0}={}){
-    if(![x,y,z,yaw,distance].every(Number.isFinite))throw new TypeError('Cycle pose must be finite.');
-    group.position.set(x,y,z);group.rotation.y=yaw;
+  function updatePose({x=group.position.x,y=group.position.y,z=group.position.z,yaw=group.rotation.y,pitch=group.rotation.x,distance=0}={}){
+    if(![x,y,z,yaw,pitch,distance].every(Number.isFinite))throw new TypeError('Cycle pose must be finite.');
+    group.position.set(x,y,z);group.rotation.set(pitch,yaw,0,'YXZ');
     for(const wheel of wheelPivots){
       wheel.angle=(wheel.angle-distance/wheel.radius)%(Math.PI*2);wheel.pivot.rotation.x=wheel.angle;
     }

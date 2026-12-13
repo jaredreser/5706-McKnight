@@ -72,10 +72,10 @@ export function buildSleepingLabrador(THREE,{x,y,z,yaw=-.30,hostLotId}){
   group.updateMatrixWorld(true);const bounds=new THREE.Box3(),vertex=new THREE.Vector3();
   for(const mesh of group.children){const position=mesh.geometry.attributes.position;for(let i=0;i<position.count;i++)bounds.expandByPoint(vertex.fromBufferAttribute(position,i).applyMatrix4(mesh.matrixWorld));}
   const extent=bounds.getSize(new THREE.Vector3());
-  const metadata={id:'west-neighbor-sleeping-labrador',hostLotId,anchor:[x,y,z],yaw,visibleTo:'child',perspective:'parent',active:false,
+  const metadata={id:'west-neighbor-sleeping-labrador',name:'Onyx',hostLotId,anchor:[x,y,z],yaw,visibleTo:'child',perspective:'parent',active:false,
     eras:[1981,1987,2026],pose:'sleeping-on-ground',features:['soft black coat','floppy ears','closed eyes','head resting on extended front paws','tucked hind legs','relaxed tapered otter tail'],
     dimensions:{width:extent.x,height:extent.y,depth:extent.z},bounds:{min:bounds.min.toArray(),max:bounds.max.toArray()},drawMeshes:group.children.length,
-    estimated:true,source:'User request; original procedural Labrador anatomy and sleeping pose. No particular dog photograph was supplied.',collision:false,interaction:false};
+    estimated:true,source:'User request; original procedural Labrador anatomy and sleeping pose. No particular dog photograph was supplied.',collision:false,interaction:true};
   group.userData.metadata=metadata;
   let perspective='parent';
   function setPerspective(role){
@@ -83,5 +83,12 @@ export function buildSleepingLabrador(THREE,{x,y,z,yaw=-.30,hostLotId}){
     perspective=role;group.visible=role==='child';metadata.perspective=role;metadata.active=group.visible;return perspective;
   }
   setPerspective('parent');
-  return {group,metadata,setPerspective,getPerspective:()=>perspective,colliders:[]};
+  const isAvailable=()=>{
+    if(perspective!=='child')return false;
+    for(let node=group;node;node=node.parent)if(!node.visible)return false;
+    return true;
+  };
+  const interactives=[{id:'neighbor-onyx',name:'Onyx',x,y:y+.22,z,range:1.8,
+    getPrompt:()=> 'Check on Onyx',isAvailable,activate:()=>isAvailable()?'Onyx is sleeping.':null}];
+  return {group,metadata,setPerspective,getPerspective:()=>perspective,colliders:[],interactives};
 }

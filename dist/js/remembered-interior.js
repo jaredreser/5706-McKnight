@@ -5,8 +5,9 @@
  */
 import {createFurnishingKit} from './furnishing-kit.js';
 import {comicArtwork} from './bedroom-photo-assets.js';
+import {createSpaceInvaders} from './space-invaders.js';
 
-export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,timeMachineTexture=null,offOnACometTexture=null,tvSlideshow=null,onTVPowerChange=null}={}){
+export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,timeMachineTexture=null,offOnACometTexture=null,tvSlideshow=null,onTVPowerChange=null,spaceInvadersOptions={}}={}){
   const kit=createFurnishingKit(THREE,plan,'Remembered furniture and electronics');
   const wood=kit.material('remembered walnut furniture',0x79563c,{roughness:.53});
   const trim=kit.material('remembered dark walnut edges',0x4c3829,{roughness:.57});
@@ -24,7 +25,8 @@ export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,ti
   // A single mutable canvas texture stays on this existing curved CRT surface.
   const tvScreen=new THREE.MeshBasicMaterial({color:0x283632,toneMapped:false});
   tvScreen.name='remembered television curved glass';
-  const computerScreen=kit.material('remembered computer curved phosphor glass',0x373c46,{roughness:.24,metalness:.05,emissive:0x000000});
+  const computerScreen=new THREE.MeshBasicMaterial({color:0x373c46,toneMapped:false,fog:false});
+  computerScreen.name='remembered computer curved phosphor glass';
   const tvLamp=kit.material('remembered television power lamp',0x493b2b,{roughness:.38,emissive:0x000000});
   const computerLamp=kit.material('remembered computer power lamp',0x38492b,{roughness:.38,emissive:0x000000});
 
@@ -148,7 +150,7 @@ export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,ti
   }
 
   const computer=kit.item({id:'office-computer',name:'Office CRT computer',roomId:'office',x:3.90,z:-6.767,width:.46,depth:.43,height:.397,bottom:.75,yaw:Math.PI/2,collide:false,symbol:'computer',
-    notes:'Ivory CRT on the low base seen in the office footage. Space lights the screen blue-violet.'});
+    notes:'Ivory CRT on the low base seen in the office footage. Space launches the remembered blue-screen Space Invaders with white characters.'});
   roundedBox(computer,'CRT swivel pedestal',.325,.026,.274,0,.013,-.015,cream,.012);
   kit.cylinder(computer,'Swivel joint',.122,.132,.021,0,.035,0,keyDark);
   const bezel=kit.material('Graphite bezel and drive fronts',0x25272a,{roughness:.54});
@@ -280,13 +282,8 @@ export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,ti
   // The photographed wardrobe is built in childhood-wardrobe.js.
 
   const televisionImage=tvSlideshow?.texture||null;
-  const computerImage=canvasTexture(384,288,(c,w,h)=>{
-    const glow=c.createRadialGradient(w*.48,h*.47,1,w*.5,h*.5,w*.65);
-    glow.addColorStop(0,'#7664e6');glow.addColorStop(.70,'#5346c2');glow.addColorStop(1,'#272769');
-    c.fillStyle=glow;c.fillRect(0,0,w,h);
-    c.fillStyle='#c7bfea';c.font='17px monospace';c.fillText('A>_',27,34);
-    c.fillStyle='rgba(0,0,0,.17)';for(let y=0;y<h;y+=3)c.fillRect(0,y,w,1);
-  });
+  const computerGame=createSpaceInvaders(THREE,spaceInvadersOptions);
+  const computerImage=computerGame.texture;
   function powerSwitch({id,name,roomId,x,z,y,range,furnishingIds,screen,lamp,texture,offColor,onColor,label,initialOn=false,onPowerChange=null}){
     let on=Boolean(initialOn);
     function apply(){
@@ -297,16 +294,26 @@ export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,ti
       onPowerChange?.(on);
     }
     apply();
-    return {id,name,roomId,x,z,y,range,furnishingIds,actionLabel:'Power',getPrompt(){return `Turn ${label} ${on?'off':'on'}`;},getState(){return {on};},activate(){on=!on;apply();return `${name} ${on?'on':'off'}.`;}};
+    function setOn(value){const next=Boolean(value);if(next!==on){on=next;apply();}return on;}
+    return {id,name,roomId,x,z,y,range,furnishingIds,actionLabel:'Power',getPrompt(){return `Turn ${label} ${on?'off':'on'}`;},getState(){return {on};},setOn,activate(){setOn(!on);return `${name} ${on?'on':'off'}.`;}};
   }
   const interactives=[
     powerSwitch({id:'family-tv-power',name:'Family-room television',label:'TV',roomId:'family',x:-1.858,z:-10.63,y:plan.floorY+.54,range:2.2,furnishingIds:['family-console-tv'],screen:tvScreen,lamp:tvLamp,texture:televisionImage,offColor:0x283632,onColor:0x101512,initialOn:true,onPowerChange:onTVPowerChange||((on)=>tvSlideshow?.setPlaying(on))}),
-    powerSwitch({id:'office-computer-power',name:'Office computer',label:'computer',roomId:'office',x:4.108,z:-6.767,y:plan.floorY+.974,range:1.65,furnishingIds:['office-computer','office-desk-main','office-keyboard'],screen:computerScreen,lamp:computerLamp,texture:computerImage,offColor:0x373c46,onColor:0x6255dd}),
+    powerSwitch({id:'office-computer-power',name:'Office computer',label:'computer',roomId:'office',x:4.108,z:-6.767,y:plan.floorY+.974,range:1.65,furnishingIds:['office-computer','office-desk-main','office-keyboard'],screen:computerScreen,lamp:computerLamp,texture:computerImage,offColor:0x373c46,onColor:0x102dcc,onPowerChange:on=>{if(!on)computerGame.pause();}}),
   ];
-  return {...kit.finish(),interactives,notes:[
+  const model=kit.finish(),officePower=interactives.find(target=>target.id==='office-computer-power');
+  officePower.game=computerGame;
+  officePower.isAvailable=()=>model.group.visible&&[1981,1987].includes(model.getEra());
+  function setEra(year){
+    const previous=model.getEra(),result=model.setEra(year);
+    if(year!==previous||year===2026)computerGame.pause();
+    return result;
+  }
+  function setVisible(on){model.setVisible(on);if(!on)computerGame.pause();}
+  return {...model,setEra,setVisible,interactives,notes:[
     'The family couch and paired armchairs, console TV, and comics follow IMG_9940.jpeg. Office equipment follows the home video. The photographed child bedroom and closet have dedicated builders.',
-    'Furniture models and textiles are authored interpretations. The television alone displays the full reference photographs; the office monitor lights blue-violet with an illustrative disk prompt.',
+    'Furniture models and textiles are authored interpretations. The television alone displays the full reference photographs. The office CRT shows a playable original Space Invaders interpretation with white pixel characters on saturated blue.',
     'The child drawer chest moves 0.72 m west along the same wall to provide access beside the east-wall bed. No room geometry changes.',
-    'The television starts on with a silent, five-second looping photo slideshow. Space pauses it by turning the TV off, and resumes it when switched back on. The office computer starts off and retains its separate Space power switch.',
+    'The television starts on with a silent, five-second looping photo slideshow. Space pauses it by turning the TV off, and resumes it when switched back on. The office computer starts off. Its game and the enlarged player share one canvas texture, and leaving the game pauses it.',
   ]};
 }

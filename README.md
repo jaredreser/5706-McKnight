@@ -20,6 +20,25 @@ The Parent can drive the cars. The Child can ride the bicycle and tricycle, clim
 
 Only the **Child** sees the red glass behind the garage, the Jeep's decorative machine-gun turret, and a sleeping black Labrador on the front lawn immediately west of 5706. Switching to **Parent** hides these details while keeping the Jeep itself available. The dog remains a child-only detail in all three years; the glass and family Jeep remain absent in 2026.
 
+## Neighbors, keepsakes and Space Invaders
+
+The remembered neighbor names appear on curbside mailboxes:
+
+| Name | House |
+| --- | --- |
+| Cluckman | Directly across from 5706, south side |
+| Christman | Two houses west of Cluckman, south side |
+| Clinky | Two houses west of 5706, north side |
+| Gold | Two more houses west of Clinky, north side |
+
+In **1987 Child** view, ride the red bicycle to the wooden ramp on **Clinky’s front lawn**. Approach from its low western end, pedal east up the slope and ride off the lip to jump. The modeled wheels follow the boards and the airborne bicycle lands under gravity. The ramp is absent in 1981 and 2026, and the tricycle does not jump from it.
+
+The sleeping black Labrador is **Onyx**. In Child view, approach him and press **Space** or tap **Check on Onyx** to see **“Onyx is sleeping.”**
+
+A navy **Houston Astros cap**, with a mesh back, curved stitched bill, orange star and white H, rests on the north drawer chest in 1981 and the north desk in 1987. A small seated **Mickey Mouse** sits on the yellow bed in 1987. Both are absent in the empty 2026 house.
+
+Mother’s computer now plays **Space Invaders**, with a blue background and white pixel characters. Approach it and press **Space** or tap **Play Space Invaders**. Use **Left / Right** or **A / D** to move and **Space** to fire; touch controls support simultaneous movement and firing. **Pause**, **New game** and **Return to room** are available, and **Esc** returns to the office. The game has scores, three lives, enemy shots, successive waves and game over. Its actual CRT and the play view share the same game screen. Both perspectives can play in 1981 and 1987. [Full controls](docs/parent-child-play.md#space-invaders-on-mothers-computer).
+
 ## Room, year and bicycle corrections
 
 The **Lincoln desk** now stands in the northwest living-room corner, opposite the **little decanter table** in the northeast dining-room corner. The desk's walnut writing top, drawers and turned legs are estimated because the supplied views do not resolve its design. In the later **1987** setting, the original ribbed teal sofa moves to the living-room north wall, facing south. Its original geometry is reused, while the family room keeps its later pale-blue sofa. The family-room center table is completely empty in both years.
@@ -138,7 +157,7 @@ The walls are white in both years. The curtains, bookcases and barn keep their o
 
 [Stand at the corner desk](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=office-desk&year=1987) or select **Rooms** and choose **Office** for close-ups. From the chair, the telephone and files are on the left. The horizontal computer case sits diagonally in the corner. The monitor and printer are on the right.
 
-[Approach the computer](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=office-computer&year=1987) and press **Space** or tap **Interact** to switch on the blue-violet screen. Movement returns you to standing height. You can also inspect the [Toshiba printer](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=office-printer&year=1987), [corded phone](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=office-phone&year=1987) and [wall cabinet](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=office-hutch&year=1987).
+[Approach the computer](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=office-computer&year=1987) and press **Space** or tap **Play Space Invaders**. The computer displays white pixel characters on blue, with the same running game on its CRT and the larger play view. Use the arrow keys or touch controls to move, **Space** or **Fire** to shoot, and **Esc** or **Return to room** to leave. You can also inspect the [Toshiba printer](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=office-printer&year=1987), [corded phone](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=office-phone&year=1987) and [wall cabinet](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=office-hutch&year=1987).
 
 | The corner desk | Writing area |
 | --- | --- |
@@ -543,7 +562,7 @@ The kitchen follows the drawing's west-side sink and stove, east-side refrigerat
 
 The dining table and chairs, living coffee table and front buffet, child's table and storage, office L-shaped desk and shelves, and family bookcase follow the indicated furniture relationships. Beds occupy the master and child's rooms. The blue family couch faces a wood console television. Two striped wooden chairs occupy the north and east sides; the green chair and its two side tables occupy the west side. The small snack table remains in front of the sofa, with the central floor and hall route clear. The office includes a low beige CRT, keyboard, Toshiba printer, corkboard and corded telephone. A corner chair and comics add smaller details from the drawing. The child's drawer chest retains its earlier 0.72 m shift along its original wall to keep the bed and drawers accessible.
 
-Space or the touch action button switches the TV and computer on and off when nearby. The TV starts on with all 48 unique supplied pictures in a silent, five-second slideshow with a nominal four-minute loop. The computer starts off and lights up blue-violet when switched on. Finishes without photographic evidence remain provisional. The models are original Three.js geometry with common metric scale and walking collision bounds.
+Space or the touch action button switches the nearby TV on and off, or starts Space Invaders at the computer. The TV starts on with all 48 unique supplied pictures in a silent, five-second slideshow with a nominal four-minute loop. The computer starts off and shows the blue-and-white game when played. Finishes without photographic evidence remain provisional. The models are original Three.js geometry with common metric scale and walking collision bounds.
 
 ### Childhood bedroom, closet and bath photographs
 
@@ -713,8 +732,11 @@ node scripts/verify_neighborhood.mjs
 | `dist/js/office-workspace.js` | Desk chair, cabinet, computer case, phone, files and pinboard |
 | `dist/js/mothers-office.js` and `dist/js/office-enamel.js` | Office bookcases, blossom bowl, dragon burner and custom enamel patterns |
 | `dist/js/remembered-interior.js` | Master bed, seating, TV, office equipment, comics, and power interactions |
+| `dist/js/space-invaders.js` | Deterministic blue-and-white arcade game shared by the CRT and play view |
+| `dist/js/office-game-ui.js` | Computer-game keyboard, multitouch, pause, focus and room-return controls |
 | `dist/js/childhood-bedroom.js` | Photo-based child's bed, bolster, quilt, headboard, low table, rocker, wall finishes, curtains and frame |
 | `dist/js/childhood-keepsakes.js` | Two soldier lamps, shelf keepsakes, boats, radio, globe toy and stuffed animals |
+| `dist/js/childhood-personal-items.js` | Supported Astros cap and seated Mickey Mouse, with matching era visibility |
 | `dist/js/childhood-wardrobe.js` | Mirrored RESER shirt, red striped bicycle polo and patched taekwondo uniform |
 | `dist/js/bedroom-photo-assets.js` | Loading and attribution for the bedroom photo textures |
 | `dist/js/front-room-curtains.js` | Photo-based drapes and sheers in the large street-facing living/dining room |
@@ -744,6 +766,8 @@ node scripts/verify_neighborhood.mjs
 | `dist/js/volvo-240.js` | Detailed Volvo 240 bodywork, glazing, lights, trim, and badges |
 | `dist/js/army-jeep.js` | Original WWII-style Jeep and decorative gun geometry |
 | `dist/js/grounds.js` | Pavement, yards, fences, low shrubs, and sapling |
+| `dist/js/neighborhood-details.js` | Four named curbside mailboxes and Clinky’s wooden bicycle ramp |
+| `dist/js/sleeping-labrador.js` | Child-only Onyx model and exact sleeping-message interaction |
 | `dist/js/materials.js` | Original procedural surface textures |
 | `dist/js/app.js` | Lighting, cameras, navigation, measurements, and interface |
 | `docs/REFERENCE_MEASUREMENTS.md` | Source interpretation and uncertainty |

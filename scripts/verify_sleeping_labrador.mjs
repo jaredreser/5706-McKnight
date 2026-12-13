@@ -43,12 +43,22 @@ check('only Child perspective exposes the entire dog and its shadows in every er
   assert.throws(()=>model.setPerspective('visitor'),/parent or child/);assert.equal(model.getPerspective(),'child');assert(visible(dog));
 });
 
-check('era and role changes preserve geometry and add no animal collisions or interactions',()=>{
+check('era and role changes preserve geometry and add no animal collisions',()=>{
   const resources=meshes.map(mesh=>({mesh,geometry:mesh.geometry,material:mesh.material,positions:new Float32Array(mesh.geometry.attributes.position.array)})),colliders=[...model.colliders],bounds=actualBounds();
   for(let cycle=0;cycle<6;cycle++)for(const role of ['parent','child'])for(const year of [1981,1987,2026]){model.setPerspective(role);model.setEra(year);}
   resources.forEach(({mesh,geometry,material,positions},i)=>{assert.equal(meshes[i],mesh);assert.equal(mesh.geometry,geometry);assert.equal(mesh.material,material);assert.deepEqual(mesh.geometry.attributes.position.array,positions);});
   assert.deepEqual(actualBounds(),bounds);assert.equal(model.colliders.length,colliders.length);model.colliders.forEach((collider,i)=>assert.equal(collider,colliders[i]));
-  assert(!model.colliders.some(c=>/dog|labrador/i.test(`${c.name} ${c.itemId}`)));assert.equal(metadata.collision,false);assert.equal(metadata.interaction,false);assert(!model.interactives);
+  assert(!model.colliders.some(c=>/dog|labrador/i.test(`${c.name} ${c.itemId}`)));assert.equal(metadata.collision,false);assert.equal(metadata.interaction,true);
+});
+
+check('only a visible child-view Onyx offers the exact sleeping message',()=>{
+  const target=model.interactives.find(target=>target.id==='neighbor-onyx');assert(target);assert.equal(metadata.name,'Onyx');
+  for(const year of [1981,1987,2026])for(const role of ['parent','child']){
+    model.setEra(year);model.setPerspective(role);assert.equal(target.isAvailable(),role==='child');
+    assert.equal(target.activate(),role==='child'?'Onyx is sleeping.':null);
+  }
+  model.setPerspective('child');assert.equal(target.getPrompt(),'Check on Onyx');
+  model.group.visible=false;assert(!target.isAvailable());assert.equal(target.activate(),null);model.group.visible=true;
 });
 
 check('neighbor ownership remains compatible with historical grayscale and full future color',()=>{

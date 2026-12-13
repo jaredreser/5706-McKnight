@@ -5,6 +5,7 @@
  */
 import {landscapeEra} from './landscape-growth.js';
 import {buildSleepingLabrador} from './sleeping-labrador.js';
+import {buildNeighborhoodDetails} from './neighborhood-details.js';
 export function buildNeighborhood(THREE,site,mats={}){
   const group=new THREE.Group();group.name='McKnight neighborhood context';group.userData.monochrome=true;
   const Y=site.yardHeight??.15,config=site.neighborhood,colliders=[],buildings=[],trees=[],shrubs=[],vegetation=[];
@@ -266,9 +267,10 @@ export function buildNeighborhood(THREE,site,mats={}){
   const westNeighbor=config.lots.filter(lot=>lot.side==='north'&&lot.centerX<site.lot.x0).sort((a,b)=>b.centerX-a.centerX)[0];
   const sleepingLabrador=westNeighbor?buildSleepingLabrador(THREE,{x:westNeighbor.houseX+4.69,y:Y,z:westNeighbor.frontZ+3.75,yaw:-.30,hostLotId:westNeighbor.id}):null;
   if(sleepingLabrador)group.add(sleepingLabrador.group);
+  const details=buildNeighborhoodDetails(THREE,site);group.add(details.group);colliders.push(...details.colliders);
   let stableMeshCount=0;group.traverse(object=>{if(object.isMesh)stableMeshCount++;});
   group.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(group);
-  const metadata={status:config.status,buildings,trees,houseCount:config.lots.length,treeCount:trees.length,shrubCount:shrubs.length,sleepingLabrador:sleepingLabrador?.metadata??null,
+  const metadata={status:config.status,buildings,trees,houseCount:config.lots.length,treeCount:trees.length,shrubCount:shrubs.length,sleepingLabrador:sleepingLabrador?.metadata??null,mailboxes:details.metadata.mailboxes,bicycleRamp:details.metadata.ramp,
     references:['IMG_9923.webp','IMG_9924.webp','IMG_9925.webp','IMG_9926.webp','IMG_9927.webp','IMG_9928.webp','IMG_9929.webp','IMG_0031.jpeg','IMG_0033.jpeg'],
     bounds:{min:bounds.min.toArray(),max:bounds.max.toArray()},junction:config.junction,
     protectedParcel:{...site.lot},protectedNeighborTree:{x:site.lot.x1+1.31,z:-25.35},
@@ -284,6 +286,7 @@ export function buildNeighborhood(THREE,site,mats={}){
   const rootMatrix=new THREE.Matrix4(),scaledMatrix=new THREE.Matrix4(),normal=new THREE.Vector3();
   function setEra(value){
     era=landscapeEra(value);
+    details.setEra(era);
     for(const root of vegetation){
       const scale=root.kind==='shrub'?(era===1981?[.77,.74,.77]:era===2026?[1.70,2.1,1.70]:[1,1,1]):(era===1981?[.87,.89,.87]:era===2026?[1.28,1.19,1.28]:[1,1,1]);
       root.scale=scale;root.dimensions={width:root.width*scale[0],height:root.height*scale[1],depth:root.depth*scale[2]};
@@ -310,5 +313,5 @@ export function buildNeighborhood(THREE,site,mats={}){
   }
   setEra(1987);
   setPerspective('parent');
-  return{group,colliders,metadata,setEra,getEra:()=>era,setPerspective,getPerspective:()=>perspective};
+  return{group,colliders,metadata,setEra,getEra:()=>era,setPerspective,getPerspective:()=>perspective,ramps:details.ramps,interactives:sleepingLabrador?.interactives??[]};
 }

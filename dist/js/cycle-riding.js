@@ -6,7 +6,7 @@ export const cycleRidingTuning=Object.freeze({
   entryDistance:.92,avatarRadius:.22,collisionMargin:.014,maxFrameTime:.25,
   maxStep:.18,bicycleSpeed:2.8,bicycleBoost:3.6,tricycleSpeed:1.45,tricycleBoost:1.95,
   babySpeed:.42,babyReverse:.20,bicycleReverse:.75,tricycleReverse:.50,
-  lowSpeedSteer:.64,highSpeedSteer:.36,steerResponse:2.9,
+  lowSpeedSteer:.64,highSpeedSteer:.36,steerResponse:2.9,gravity:9.81,
 });
 const clamp=(value,lo,hi)=>Math.max(lo,Math.min(hi,value));
 const toward=(value,target,amount)=>value<target?Math.min(value+amount,target):Math.max(value-amount,target);
@@ -23,9 +23,10 @@ function segmentHit(a,b,box,pad=0){
   }
   return near<=1&&far>=0;
 }
-function shapeAt(cycle,x,z,yaw){
-  const b=cycle.localBounds,c=Math.cos(yaw),s=Math.sin(yaw),cx=(b.min.x+b.max.x)/2,cz=(b.min.z+b.max.z)/2;
-  const hw=Math.max(.20,(b.max.x-b.min.x)/2),hl=(b.max.z-b.min.z)/2;
+function shapeAt(cycle,x,z,yaw,pitch=0){
+  const b=cycle.localBounds,c=Math.cos(yaw),s=Math.sin(yaw),cx=(b.min.x+b.max.x)/2;
+  const cy=(b.min.y+b.max.y)/2,localZ=(b.min.z+b.max.z)/2,cp=Math.cos(pitch),sp=Math.sin(pitch),cz=cy*sp+localZ*cp;
+  const hw=Math.max(.20,(b.max.x-b.min.x)/2),hl=(b.max.z-b.min.z)/2*Math.abs(cp)+(b.max.y-b.min.y)/2*Math.abs(sp);
   const centerX=x+c*cx+s*cz,centerZ=z-s*cx+c*cz,ex=Math.abs(c)*hw+Math.abs(s)*hl,ez=Math.abs(s)*hw+Math.abs(c)*hl;
   return {x:centerX,z:centerZ,c,s,hw,hl,minX:centerX-ex,maxX:centerX+ex,minZ:centerZ-ez,maxZ:centerZ+ez};
 }
@@ -41,7 +42,7 @@ function insidePolygon(x,z,points){
   return inside;
 }
 
-export function createCycleRidingController({THREE,site,photoProps,garage,colliders,surfaceHeight,getProfile}){
+export function createCycleRidingController({THREE,site,photoProps,garage,colliders,surfaceHeight,getProfile,ramps=[]}){
   if(typeof getProfile!=='function')throw new TypeError('Cycle riding requires the current visitor profile.');
   const cycles=[...(photoProps?.rideables||[]),...(garage?.rideables||[])],tuning=cycleRidingTuning;
   const bounds=site.bounds||site.lot,cameraPosition=new THREE.Vector3(),cameraTarget=new THREE.Vector3();
@@ -91,17 +92,76 @@ export function createCycleRidingController({THREE,site,photoProps,garage,collid
     }
     return true;
   }
-  function obstacleAt(cycle,x,z,yaw,y){
+  function obstacleAt(cycle,x,z,yaw,y,pitch=0,ignoreRampId=null){
     if(!Number.isFinite(y))return 'Ground edge';
-    const shape=shapeAt(cycle,x,z,yaw);
+    const shape=shapeAt(cycle,x,z,yaw,pitch);
     if(shape.minX<bounds.x0||shape.maxX>bounds.x1||shape.minZ<bounds.z0||shape.maxZ>bounds.z1)return 'Site boundary';
     for(const box of buildingVolumes)if(overlaps(shape,box,tuning.collisionMargin))return box.name;
-    const low=y+.055,high=y+Math.max(cycle.localBounds.max.y,eyeHeight(cycle)+.12);
+    const b=cycle.localBounds,cp=Math.cos(pitch),sp=Math.sin(pitch);
+    const low=y+b.min.y*cp-Math.max(b.min.z*sp,b.max.z*sp)+.055;
+    const high=y+Math.max(b.max.y*cp-Math.min(b.min.z*sp,b.max.z*sp),eyeHeight(cycle)+.12);
     for(const box of colliders){
-      if(!usable(box,cycle)||(box.maxY??Infinity)<=low||(box.minY??-Infinity)>=high)continue;
+      if(!usable(box,cycle)||(ignoreRampId&&box.rampId===ignoreRampId)||(box.maxY??Infinity)<=low||(box.minY??-Infinity)>=high)continue;
       if(overlaps(shape,box,tuning.collisionMargin))return box.name||box.type||'Obstacle';
     }
     return null;
+  }
+  function rampLocal(ramp,x,z){
+    const dx=x-ramp.x,dz=z-ramp.z,c=Math.cos(ramp.yaw),s=Math.sin(ramp.yaw);
+    return {across:dx*c-dz*s,progress:ramp.length/2-dx*s-dz*c};
+  }
+  function rampAvailable(ramp){
+    const year=Number(profile().year);
+    return (!ramp.eras||ramp.eras.includes(year))&&(!ramp.isAvailable||ramp.isAvailable(year));
+  }
+  function rampSupport(cycle,x,z,yaw,previousId=null){
+    if(cycle.kind!=='bicycle')return null;
+    for(const ramp of ramps){
+      if(!rampAvailable(ramp)||![ramp.x,ramp.z,ramp.y,ramp.yaw,ramp.length,ramp.width,ramp.rise].every(Number.isFinite)||ramp.length<=0)continue;
+      const alignment=Math.cos(yaw-ramp.yaw),center=rampLocal(ramp,x,z),half=cycle.wheelbase/2;
+      const halfWidth=Math.max(.20,(cycle.localBounds.max.x-cycle.localBounds.min.x)/2);
+      if(alignment<.78||Math.abs(center.across)>ramp.width/2-halfWidth-.025)continue;
+      const forward=-Math.sin(yaw),ahead=-Math.cos(yaw),radius=cycle.wheels[0]?.radius||.255;
+      const slope=ramp.rise/ramp.length*alignment,tangentClearance=radius*(Math.hypot(1,slope)-1);
+      let pitch=0,front,rear,frontY,rearY;
+      for(let iteration=0;iteration<5;iteration++){
+        const span=half*Math.cos(pitch),shift=-radius*Math.sin(pitch);
+        const fx=x+forward*(shift+span),fz=z+ahead*(shift+span),rx=x+forward*(shift-span),rz=z+ahead*(shift-span);
+        front=rampLocal(ramp,fx,fz);rear=rampLocal(ramp,rx,rz);
+        if(Math.abs(front.across)>ramp.width/2-.08||Math.abs(rear.across)>ramp.width/2-.08)break;
+        const height=(point,px,pz)=>point.progress<0?ground(px,pz):ramp.y+(ramp.startHeight||0)+ramp.rise*point.progress/ramp.length+tangentClearance;
+        // The front wheel follows the takeoff tangent while the rear wheel
+        // still supports the bike. It must not dip down after passing the lip.
+        frontY=height(front,fx,fz);rearY=height(rear,rx,rz);
+        pitch=Math.asin(clamp((frontY-rearY)/cycle.wheelbase,-.65,.65));
+      }
+      if(!Number.isFinite(frontY)||front.progress<-.30||rear.progress>ramp.length+.12)continue;
+      if(rear.progress>ramp.length&&previousId!==ramp.id)continue;
+      return {ramp,pitch,y:(frontY+rearY)/2+radius*(1-Math.cos(pitch)),
+        onSlope:front.progress>=0,takeoff:rear.progress>ramp.length,slope};
+    }
+    return null;
+  }
+  function launch(state,speed,yaw,verticalVelocity){
+    state.phase='airborne';state.verticalVelocity=verticalVelocity;
+    state.airVelocityX=-Math.sin(yaw)*speed;state.airVelocityZ=-Math.cos(yaw)*speed;
+    state.departureRampId=state.rampId;state.rampId=null;state.jumpCount++;
+  }
+  function rememberGround(state,x,y,z,yaw){
+    if(!obstacleAt(state.cycle,x,z,yaw,y,0))state.lastGroundedPose={x,y,z,yaw,pitch:0};
+  }
+  function settle(state){
+    const cycle=state.cycle,p=cycle.group.position,yaw=cycle.group.rotation.y;
+    if(state.phase==='ground'&&Math.abs(p.y-ground(p.x,p.z))<.05&&Math.abs(cycle.group.rotation.x)<.001)return true;
+    let destination=null;
+    const consider=(x,z)=>{const y=ground(x,z);if(!obstacleAt(cycle,x,z,yaw,y,0))destination={x,y,z,yaw,pitch:0};};
+    consider(p.x,p.z);
+    for(let radius=.20;radius<=3&&!destination;radius+=.20)for(let i=0;i<24&&!destination;i++)consider(p.x+Math.cos(i/24*Math.PI*2)*radius,p.z+Math.sin(i/24*Math.PI*2)*radius);
+    if(!destination&&state.lastGroundedPose){const pose=state.lastGroundedPose;if(!obstacleAt(cycle,pose.x,pose.z,pose.yaw,pose.y,0))destination={...pose};}
+    if(!destination)return false;
+    cycle.updatePose(destination);state.phase='ground';state.pitch=0;state.rampId=null;state.departureRampId=null;
+    state.verticalVelocity=0;state.airVelocityX=0;state.airVelocityZ=0;state.speed=0;state.steering=0;
+    state.lastGroundedPose={...destination};return true;
   }
   function entryDistance(cycle,player){
     if(!allowed(cycle)||!player||![player.x,player.z].every(Number.isFinite)||!inWorld(player.x,player.z,tuning.avatarRadius))return Infinity;
@@ -123,7 +183,9 @@ export function createCycleRidingController({THREE,site,photoProps,garage,collid
     if(active||profile().role!=='child')return false;
     const cycle=typeof cycleOrId==='string'?cycles.find(entry=>entry.id===cycleOrId):cycleOrId;
     if(!cycle||!cycles.includes(cycle)||!allowed(cycle)||!Number.isFinite(entryDistance(cycle,player)))return false;
-    active={cycle,vehicle:cycle,speed:0,steering:0,distance:0,blocked:false,lastObstacle:null,entrySide:toLocal(cycle,player.x,player.z).x>=0?1:-1};
+    active={cycle,vehicle:cycle,speed:0,steering:0,distance:0,blocked:false,lastObstacle:null,entrySide:toLocal(cycle,player.x,player.z).x>=0?1:-1,
+      phase:'ground',rampId:null,departureRampId:null,pitch:0,verticalVelocity:0,airVelocityX:0,airVelocityZ:0,
+      paused:false,pausedSpeed:0,jumpCount:0,landingCount:0,lastGroundedPose:{x:cycle.group.position.x,y:cycle.group.position.y,z:cycle.group.position.z,yaw:cycle.group.rotation.y,pitch:0}};
     lastExit=null;cycle.setRiding(true);return true;
   }
   function update(dt,input={}){
@@ -136,14 +198,49 @@ export function createCycleRidingController({THREE,site,photoProps,garage,collid
     if(!Number.isFinite(dt)||dt<=0)return;
     const state=active,cycle=state.cycle,p=cycle.group.position,baby=profile().year===1981;
     const bike=cycle.kind==='bicycle',throttle=finiteInput(input.forward),steer=finiteInput(input.steer);
+    if(state.paused){
+      if(!throttle&&!steer&&!input.boost)return;
+      state.paused=false;if(state.phase==='airborne')state.speed=state.pausedSpeed;
+    }
     const maxSpeed=baby?tuning.babySpeed:bike?(input.boost?tuning.bicycleBoost:tuning.bicycleSpeed):(input.boost?tuning.tricycleBoost:tuning.tricycleSpeed);
     const reverse=baby?tuning.babyReverse:bike?tuning.bicycleReverse:tuning.tricycleReverse;
     if(baby)state.speed=clamp(state.speed,-reverse,maxSpeed);
     const acceleration=baby?.32:bike?1.5:.95,braking=baby?1.0:bike?3.7:2.5,coasting=baby?.38:bike?.68:.72;
-    let remaining=Math.min(dt,tuning.maxFrameTime),x=p.x,y=p.y,z=p.z,yaw=cycle.group.rotation.y,distance=0;
+    let remaining=Math.min(dt,tuning.maxFrameTime),x=p.x,y=p.y,z=p.z,yaw=cycle.group.rotation.y,pitch=cycle.group.rotation.x,distance=0;
     state.blocked=false;state.lastObstacle=null;
     while(remaining>1e-7){
       const step=Math.min(remaining,1/90,.025/Math.max(1,Math.abs(state.speed)*1.7));remaining-=step;
+      if(state.phase==='airborne'){
+        let nextX=x+state.airVelocityX*step,nextZ=z+state.airVelocityZ*step;
+        let nextY=y+state.verticalVelocity*step-tuning.gravity*step*step/2;
+        state.verticalVelocity-=tuning.gravity*step;
+        const airSpeed=Math.hypot(state.airVelocityX,state.airVelocityZ);
+        const desiredPitch=clamp(Math.atan2(state.verticalVelocity,Math.max(.4,airSpeed)),-.35,.35);
+        const nextPitch=toward(pitch,desiredPitch,1.8*step),floor=ground(nextX,nextZ),landing=nextY<=floor;
+        if(landing)nextY=floor;
+        const obstacle=obstacleAt(cycle,nextX,nextZ,yaw,nextY,landing?0:nextPitch,landing?null:state.departureRampId);
+        if(obstacle){
+          state.speed=0;state.airVelocityX=0;state.airVelocityZ=0;state.blocked=true;state.lastObstacle=obstacle;
+          nextX=x;nextZ=z;
+          nextY=Math.max(ground(x,z),nextY);
+          if(obstacleAt(cycle,x,z,yaw,nextY,landing?0:nextPitch,landing?null:state.departureRampId)){
+            // A low obstacle under a descending wheel is not a landing pad.
+            // Recover to the last clear grounded pose instead of parking
+            // inside its collider or leaving the bicycle suspended.
+            const safe=state.lastGroundedPose;
+            x=safe.x;y=safe.y;z=safe.z;yaw=safe.yaw;pitch=0;
+            state.phase='ground';state.rampId=null;state.departureRampId=null;state.verticalVelocity=0;state.landingCount++;break;
+          }
+        }
+        const traveled=Math.hypot(nextX-x,nextZ-z);distance+=traveled;state.distance+=traveled;
+        x=nextX;y=nextY;z=nextZ;pitch=nextPitch;
+        const floorHere=ground(x,z);rememberGround(state,x,floorHere,z,yaw);
+        if(y<=floorHere+.0001){
+          y=floorHere;pitch=0;state.phase='ground';state.rampId=null;state.departureRampId=null;
+          state.verticalVelocity=0;state.airVelocityX=0;state.airVelocityZ=0;state.landingCount++;
+        }
+        continue;
+      }
       const before=state.speed;
       if(throttle>0)state.speed=state.speed<0?toward(state.speed,0,braking*step):toward(state.speed,maxSpeed*throttle,acceleration*step);
       else if(throttle<0)state.speed=state.speed>0?toward(state.speed,0,braking*step):toward(state.speed,reverse*throttle,acceleration*.8*step);
@@ -151,16 +248,27 @@ export function createCycleRidingController({THREE,site,photoProps,garage,collid
       const speed=(before+state.speed)/2,steerLimit=tuning.lowSpeedSteer+(tuning.highSpeedSteer-tuning.lowSpeedSteer)*clamp(Math.abs(speed)/Math.max(maxSpeed,1),0,1);
       state.steering=toward(state.steering,steer*steerLimit,tuning.steerResponse*step);
       const dyaw=-speed/cycle.wheelbase*Math.tan(state.steering)*step,mid=yaw+dyaw/2,nextYaw=yaw+dyaw;
-      const nextX=x-Math.sin(mid)*speed*step,nextZ=z-Math.cos(mid)*speed*step,nextY=ground(nextX,nextZ);
-      const obstacle=Math.abs(nextY-y)>tuning.maxStep?'Step is too high':obstacleAt(cycle,nextX,nextZ,nextYaw,nextY);
+      const nextX=x-Math.sin(mid)*speed*step,nextZ=z-Math.cos(mid)*speed*step;
+      const support=rampSupport(cycle,nextX,nextZ,nextYaw,state.rampId);
+      if(!support&&state.phase==='ramp'&&y-ground(x,z)>.07){
+        launch(state,speed,yaw,0);remaining+=step;continue;
+      }
+      const nextY=support?support.y:ground(nextX,nextZ),nextPitch=support?support.pitch:0;
+      const obstacle=Math.abs(nextY-y)>tuning.maxStep?'Step is too high':obstacleAt(cycle,nextX,nextZ,nextYaw,nextY,nextPitch,support?.ramp.id);
       if(obstacle){state.speed=0;state.blocked=true;state.lastObstacle=obstacle;break;}
-      x=nextX;y=nextY;z=nextZ;yaw=nextYaw;distance+=speed*step;state.distance+=Math.abs(speed*step);
+      x=nextX;y=nextY;z=nextZ;yaw=nextYaw;pitch=nextPitch;distance+=speed*step;state.distance+=Math.abs(speed*step);
+      if(support?.onSlope){
+        state.phase='ramp';state.rampId=support.ramp.id;
+        if(support.takeoff&&speed>0)launch(state,speed,yaw,speed*support.slope);
+      }else {state.phase='ground';state.rampId=null;rememberGround(state,x,y,z,yaw);}
     }
-    cycle.updatePose({x,y,z,yaw:Math.atan2(Math.sin(yaw),Math.cos(yaw)),distance});
+    state.pitch=pitch;
+    cycle.updatePose({x,y,z,yaw:Math.atan2(Math.sin(yaw),Math.cos(yaw)),pitch,distance});
   }
   function exit(){
     if(!active)return null;
     const state=active,cycle=state.cycle,b=cycle.localBounds,r=tuning.avatarRadius,candidates=[];
+    if(!settle(state)){pause();return null;}
     for(const side of [state.entrySide,-state.entrySide])for(const z of [.12,.35,-.25]){
       const edgeX=side<0?b.min.x:b.max.x,localZ=clamp(z,b.min.z,b.max.z);
       candidates.push({edge:{x:edgeX,z:localZ},point:{x:edgeX+side*(r+.10),z:localZ}});
@@ -184,10 +292,10 @@ export function createCycleRidingController({THREE,site,photoProps,garage,collid
     }
     pause();return null;
   }
-  function pause(){if(active){active.speed=0;active.steering=0;}return Boolean(active);}
+  function pause(){if(active){if(!active.paused)active.pausedSpeed=active.speed;active.paused=true;active.speed=0;active.steering=0;}return Boolean(active);}
   function release(){
     if(!active)return null;
-    const cycle=active.cycle;pause();cycle.setRiding(false);active=null;return cycle;
+    const cycle=active.cycle;if(!settle(active)){pause();return null;}pause();cycle.setRiding(false);active=null;return cycle;
   }
   function interactionTarget(player){
     if(active)return {id:'cycle-dismount',label:`Get off the ${active.cycle.kind}`,activate:exit};
@@ -197,8 +305,8 @@ export function createCycleRidingController({THREE,site,photoProps,garage,collid
   function cameraPose(){
     if(!active||!allowed(active.cycle))return null;
     const cycle=active.cycle,p=cycle.group.position,yaw=cycle.group.rotation.y,c=Math.cos(yaw),s=Math.sin(yaw),localZ=cycle.kind==='bicycle'?.09:.17;
-    cameraPosition.set(p.x+s*localZ,p.y+eyeHeight(cycle),p.z+c*localZ);
-    const pitch=-.14;
+    cameraPosition.set(0,eyeHeight(cycle),localZ).applyQuaternion(cycle.group.quaternion).add(p);
+    const pitch=-.14+cycle.group.rotation.x*.65;
     cameraTarget.set(cameraPosition.x-s*3,cameraPosition.y+Math.tan(pitch)*3,cameraPosition.z-c*3);
     return {position:cameraPosition,target:cameraTarget,yaw,pitch};
   }
@@ -216,7 +324,7 @@ export function createCycleRidingController({THREE,site,photoProps,garage,collid
           if(!obstacleAt(cycle,x,z,yaw,y)){destination={x,y,z,yaw};break;}
         }
       }
-      if(destination){cycle.updatePose(destination);moved.push(cycle.id);}
+      if(destination){cycle.updatePose({...destination,pitch:0});moved.push(cycle.id);}
     }
     return moved;
   }
@@ -224,7 +332,11 @@ export function createCycleRidingController({THREE,site,photoProps,garage,collid
     return {active:Boolean(active),id:active?.cycle.id||null,kind:active?.cycle.kind||null,
       speed:active?.speed||0,steering:active?.steering||0,distance:active?.distance||0,blocked:active?.blocked||false,
       lastObstacle:active?.lastObstacle||null,lastExit:lastExit?{...lastExit}:null,
-      position:active?active.cycle.group.position.toArray():null,yaw:active?.cycle.group.rotation.y??null};
+      position:active?active.cycle.group.position.toArray():null,yaw:active?.cycle.group.rotation.y??null,
+      phase:active?.phase??null,airborne:active?.phase==='airborne',rampId:active?.rampId??null,
+      pitch:active?.cycle.group.rotation.x??0,verticalVelocity:active?.verticalVelocity??0,
+      jumpCount:active?.jumpCount??0,landingCount:active?.landingCount??0,paused:active?.paused??false,
+      groundClearance:active?active.cycle.group.position.y-ground(active.cycle.group.position.x,active.cycle.group.position.z):0};
   }
   return {get active(){return active;},cycles,nearestCycle,enter,interactionTarget,update,cameraPose,exit,pause,release,clearNewObstacles,getState};
 }
