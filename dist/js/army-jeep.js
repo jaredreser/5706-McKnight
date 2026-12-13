@@ -494,8 +494,8 @@ export function buildJeep(THREE) {
   group.userData.decorativeGunVisibility='child';
   let perspective='parent';
   function setPerspective(role){
-    if(role!=='parent'&&role!=='child')throw new RangeError('Choose the parent or child perspective.');
-    perspective=role;turretGroup.visible=role==='child';group.userData.perspective=role;
+    if(!['baby','child','parent'].includes(role))throw new RangeError('Choose Baby, Child or Parent.');
+    perspective=role;turretGroup.visible=role!=='parent';group.userData.perspective=role;
     return role;
   }
   setPerspective(perspective);

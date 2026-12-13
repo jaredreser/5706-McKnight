@@ -984,13 +984,13 @@ export function buildBackyardMemories(THREE,site,travelTo){
   const childOnlyMeshes=result.group.children.filter(mesh=>mesh.userData.motion==='child-only-red-glass');
   for(const mesh of childOnlyMeshes)mesh.userData.visibleTo='child';
   const applyPerspective=()=>{
-    const child=perspective==='child',year=result.getEra();
+    const child=perspective!=='parent',year=result.getEra();
     for(const mesh of childOnlyMeshes)mesh.visible=outdoorVisible&&child&&mesh.userData.eras.includes(year);
     for(const item of childOnlyItems)item.active=child&&item.eras.includes(year);
     result.group.userData.perspective=perspective;
   };
   const setPerspective=role=>{
-    if(role!=='parent'&&role!=='child')return false;
+    if(!['baby','child','parent'].includes(role))return false;
     perspective=role;applyPerspective();return true;
   };
   for(const collider of colliders)collider.eras=[...(collider.eras??result.items.find(item=>item.id===collider.itemId).eras)];

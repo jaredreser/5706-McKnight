@@ -152,14 +152,25 @@ check('the rear ladder ends on the fort deck and waits for a separate slide deci
   }
 });
 
-check('walking stays on the deck, respects slow crawling and supports a separate ladder descent',()=>{
-  fixture(1981);climb();const babyStart={...player};tick(.5,{forward:1});const babyDistance=Math.hypot(player.x-babyStart.x,player.z-babyStart.z);near(babyDistance,getPerspectiveProfile(1981,'child').walkSpeed*.5,.002);
-  fixture(1987);climb();const childStart={...player};tick(.5,{forward:1});assert(Math.hypot(player.x-childStart.x,player.z-childStart.z)>babyDistance*2);
+check('Child keeps the same deck walking speed across eras and supports a separate descent',()=>{
+  fixture(1981);climb();const earlyStart={...player};tick(.5,{forward:1});const earlyDistance=Math.hypot(player.x-earlyStart.x,player.z-earlyStart.z);near(earlyDistance,getPerspectiveProfile(1981,'child').walkSpeed*.5,.002);
+  fixture(1987);climb();const childStart={...player};tick(.5,{forward:1});near(Math.hypot(player.x-childStart.x,player.z-childStart.z),earlyDistance,.002);
   for(const yaw of [fort.yaw,fort.yaw+Math.PI/2,fort.yaw+Math.PI,fort.yaw-Math.PI/2]){
     player.yaw=yaw;tick(8,{forward:1});const p=local(player);assert(Math.abs(p.x)<.70&&Math.abs(p.z)<.70);near(player.y,fort.deckY+person.eyeHeight);
   }
   player={...world(0,fort.deckY-fort.floorY+person.eyeHeight,.60),yaw:fort.yaw,pitch:0};
   assert.equal(target(/Climb down/).activate(player),true);tick(3.1);assert.equal(controller.active,null);assert(clear(player));near(player.y,fort.floorY+person.eyeHeight);
+});
+
+check('Baby can use the 1981 toddler seat but cannot mount the fort or the later swings',()=>{
+  for(const year of [1981,1987]){
+    fixture(year,'baby');assert.equal(controller.interactionTarget(player),null,'Baby has no fort climb prompt');
+  }
+  fixture(1981,'baby');atSwing('playset-toddler');assert(target(/Swing on wooden toddler/).activate(player));tick(1.2);
+  assert.equal(controller.active?.id,'playset-toddler');const exit=controller.exit(player);assert(exit&&clear(exit));
+  fixture(1987);atSwing('playset-glider');const oldMount=target(/Ride wooden glider/);
+  person=getPerspectiveProfile(1987,'baby');player.y=surfaceHeight(player.x,player.z)+person.eyeHeight;
+  assert.equal(controller.interactionTarget(player),null);assert.equal(oldMount.activate(player),false,'A stale child prompt cannot let Baby mount the glider');
 });
 
 check('both swing years move existing seats, suspension and eye position together, then dismount clearly',()=>{
@@ -207,10 +218,10 @@ check('a failed exit leaves the moving seat and its rider in the same pose',()=>
 
 check('role changes, era changes and explicit navigation release play safely',()=>{
   fixture();climb();person=getPerspectiveProfile(1987,'parent');
-  const parentPose=controller.update(.016,{},player);assert(parentPose);assert.equal(controller.active,null);near(parentPose.y,surfaceHeight(parentPose.x,parentPose.z)+1.905);assert(clear(parentPose));
+  const parentPose=controller.update(.016,{},player);assert(parentPose);assert.equal(controller.active,null);near(parentPose.y,surfaceHeight(parentPose.x,parentPose.z)+1.397);assert(clear(parentPose));
   fixture(1987);const swing=atSwing('playset-glider');target(/Ride/).activate(player);tick(1.2);
   for(const model of models)model.setEra?.(1981);person=getPerspectiveProfile(1981,'child');
-  const babyPose=controller.update(.016,{},player);assert(babyPose);assert.equal(controller.active,null);assert(clear(babyPose));near(babyPose.y,surfaceHeight(babyPose.x,babyPose.z)+.3048);
+  const childPose=controller.update(.016,{},player);assert(childPose);assert.equal(controller.active,null);assert(clear(childPose));near(childPose.y,surfaceHeight(childPose.x,childPose.z)+1.016);
   assert(swing.meshes.every(mesh=>!mesh.visible),'No glider remains visible in 1981');
   fixture(1981);atSwing('playset-toddler');target(/Swing/).activate(player);tick(1.2);controller.release();assert.equal(controller.active,null);assert.equal(controller.update(.016,{},player),null);
 });

@@ -38,8 +38,9 @@ export function buildNeighborhood(THREE,site,mats={}){
   const pineNeedles=material('Neighbor fine green pine needle sprays',0x688151,{roughness:1,side:THREE.DoubleSide});
   const metal=material('Neighbor gray street furniture',0x9a9a9a,{roughness:.52,metalness:.4});
   const stopSign=material('Neighbor muted red stop sign',0x9e463a);
+  const rearFenceWood=material('Neighbor weathered cedar garden fences',0x92795e,{roughness:.96});
   const batches=new Map(),matrix=new THREE.Matrix4(),dummy=new THREE.Object3D(),growthBatches=[],growthInstances=[];
-  let activeVegetation=null;
+  let activeVegetation=null,activeRearContext=null;
   function addGeometry(geometry,mat,label,transform=null){
     let g=geometry.index?geometry.toNonIndexed():geometry.clone();if(transform)g.applyMatrix4(transform);
     if(!g.attributes.normal)g.computeVertexNormals();
@@ -48,8 +49,9 @@ export function buildNeighborhood(THREE,site,mats={}){
       const nx=Math.abs(n.getX(i)),ny=Math.abs(n.getY(i)),nz=Math.abs(n.getZ(i));
       uv.push((nx>nz?p.getZ(i):p.getX(i))/(mat===brick?.92:1),ny>.8?p.getZ(i):(p.getY(i)/(mat===brick?.60:1)));
     }
-    if(!batches.has(mat))batches.set(mat,{positions:[],normals:[],uvs:[],parts:[],growthRanges:[]});
+    if(!batches.has(mat))batches.set(mat,{positions:[],normals:[],uvs:[],parts:[],growthRanges:[],rearContextRanges:[]});
     const b=batches.get(mat);if(activeVegetation)b.growthRanges.push({start:b.positions.length/3,count:p.count,root:activeVegetation});
+    if(activeRearContext)b.rearContextRanges.push({id:activeRearContext,start:b.positions.length/3,count:p.count});
     b.positions.push(...p.array);b.normals.push(...n.array);b.uvs.push(...uv);b.parts.push(label);g.dispose();geometry.dispose();
   }
   function box(name,w,h,d,x,y,z,mat=trim,yaw=0){
@@ -108,14 +110,15 @@ export function buildNeighborhood(THREE,site,mats={}){
       activeVegetation=null;
     }
   }
-  for(const lot of config.lots){
+  for(const lot of [...config.lots,...(config.rearLots??[])]){
+    activeRearContext=lot.row==='rear'?lot.id:null;
     const f=lot.facing,back=lot.frontZ-f*lot.depth,z=(lot.frontZ+back)/2,eave=Y+2.70+(lot.variant%3)*.09,rise=1.48+(lot.variant%4)*.11;
     box(lot.id+' brick ranch shell',lot.width,eave-Y,lot.depth,lot.houseX,(eave+Y)/2,z,brick);
     box(lot.id+' foundation',lot.width+.05,.16,lot.depth+.05,lot.houseX,Y+.08,z,concrete);
     roofShape(lot.id+' main roof',lot.houseX,z,lot.width+.75,lot.depth+.94,eave,rise,lot.roof);
     const bounds={x0:lot.houseX-lot.width/2,x1:lot.houseX+lot.width/2,z0:Math.min(back,lot.frontZ),z1:Math.max(back,lot.frontZ)};
     collider(lot.id,'Generic neighboring ranch house',bounds.x0,bounds.x1,bounds.z0,bounds.z1,Y,eave,'neighborhood-building');
-    buildings.push({id:lot.id,type:'ranch',side:lot.side,roof:lot.roof,frontGable:lot.frontGable,bounds,frontZ:lot.frontZ,estimated:true});
+    buildings.push({id:lot.id,type:'ranch',side:lot.side,row:lot.row??'street',roof:lot.roof,frontGable:lot.frontGable,bounds,frontZ:lot.frontZ,eras:[1981,1987,2026],estimated:true});
     const dz=lot.frontZ+f*.028;
     box('Neighbor entry recess',.98,2.04,.04,lot.doorX,Y+1.02,dz,dark);
     box('Neighbor entry door',.82,1.97,.025,lot.doorX,Y+.985,dz+f*.025,siding);
@@ -132,7 +135,18 @@ export function buildNeighborhood(THREE,site,mats={}){
       box('Neighbor shallow porch slab',6.6,.025,1.14,lot.doorX-.3,Y+.016,lot.frontZ+f*.50,concrete);
       for(const xx of [lot.doorX-3.2,lot.doorX+2.8])box('Neighbor slender porch post',.095,2.55,.095,xx,Y+1.275,lot.frontZ+f*.82,trim);
     }
-    for(const offset of [-5.2,4.5])if(!(lot.garageType==='attached'&&Math.sign(offset)===lot.driveSide))hedge(lot.houseX+offset,lot.frontZ+f*1.05,2.9,f);
+    // No new random planting is inserted here, preserving every established
+    // tree's geometry, growth and collider when the rear row is added.
+    if(lot.row!=='rear')for(const offset of [-5.2,4.5])if(!(lot.garageType==='attached'&&Math.sign(offset)===lot.driveSide))hedge(lot.houseX+offset,lot.frontZ+f*1.05,2.9,f);
+    if(lot.row==='rear'){
+      const rearFacing=-f,rearZ=back+rearFacing*.028;
+      for(const offset of [-4.65,3.85])windowUnit(lot.houseX+offset,Y+1.43,rearZ,1.74,1.22,rearFacing,lot.variant%2===0);
+      box('Rear neighbor garden door',.88,2.02,.035,lot.doorX,Y+1.01,rearZ,siding);
+      box('Rear neighbor garden door glass',.59,.74,.018,lot.doorX,Y+1.38,rearZ+rearFacing*.024,glass);
+      for(const side of [-1,1])box('Rear neighbor garden door casing',.055,2.10,.065,lot.doorX+side*.47,Y+1.05,rearZ+rearFacing*.025,trim);
+      box('Rear neighbor garden door lintel',1.0,.055,.065,lot.doorX,Y+2.07,rearZ+rearFacing*.025,trim);
+      box('Rear neighbor modest garden stoop',1.48,.11,.72,lot.doorX,Y+.055,back+rearFacing*.36,concrete);
+    }
     if(lot.garageType==='attached'){
       const gx=lot.driveX;box('Neighbor attached garage door',5.10,2.12,.045,gx,Y+1.06,dz+f*.035,siding);
       for(let row=1;row<5;row++)box('Neighbor garage door horizontal seam',5.08,.018,.012,gx,Y+row*.424,dz+f*.063,dark);
@@ -149,6 +163,21 @@ export function buildNeighborhood(THREE,site,mats={}){
       collider(lot.id+'-garage','Generic detached neighboring garage',b.x0,b.x1,b.z0,b.z1,Y,ge,'neighborhood-building');buildings.push({id:lot.id+'-garage',type:'detached-garage',bounds:b,estimated:true});
     }
     if(lot.variant%3===0)box('Neighbor modest brick chimney',.62,1.45,.70,lot.houseX-lot.width*.26,eave+rise-.15,z,brick);
+    activeRearContext=null;
+  }
+
+  for(const fence of config.rearFences??[]){
+    activeRearContext=fence.id;
+    const [x0,z0]=fence.from,[x1,z1]=fence.to,dx=x1-x0,dz=z1-z0,length=Math.hypot(dx,dz),yaw=Math.atan2(-dz,dx),height=fence.height;
+    const count=Math.ceil(length/.132),step=length/count;
+    for(let i=0;i<count;i++){
+      const t=(i+.5)/count;box('Rear neighbor vertical cedar fence board',step-.008,height,.035,x0+dx*t,Y+height/2,z0+dz*t,rearFenceWood,yaw);
+    }
+    for(const y of [.28,1.18])box('Rear neighbor fence horizontal rail',length,.07,.055,(x0+x1)/2,Y+y,(z0+z1)/2,rearFenceWood,yaw);
+    const posts=Math.ceil(length/2.15);
+    for(let i=0;i<=posts;i++){const t=i/posts;box('Rear neighbor square fence post',.09,height+.10,.09,x0+dx*t,Y+(height+.10)/2,z0+dz*t,rearFenceWood);}
+    collider(fence.id,'Rear neighboring garden fence',Math.min(x0,x1)-.045,Math.max(x0,x1)+.045,Math.min(z0,z1)-.045,Math.max(z0,z1)+.045,Y,Y+height+.10,'neighborhood-fence');
+    activeRearContext=null;
   }
 
   function oak(id,x,z,scale=1,distant=false){
@@ -236,7 +265,7 @@ export function buildNeighborhood(THREE,site,mats={}){
 
   for(const [mat,b]of batches){
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(b.positions,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(b.normals,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(b.uvs,2));g.computeBoundingBox();g.computeBoundingSphere();
-    const mesh=new THREE.Mesh(g,mat);mesh.name=mat.name;mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData={monochrome:true,parts:b.parts};group.add(mesh);
+    const mesh=new THREE.Mesh(g,mat);mesh.name=mat.name;mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData={monochrome:true,parts:b.parts,rearContextRanges:b.rearContextRanges};group.add(mesh);
     if(b.growthRanges.length)growthBatches.push({mesh,positions:new Float32Array(g.attributes.position.array),normals:new Float32Array(g.attributes.normal.array),ranges:b.growthRanges});
   }
   const clusterGeometry=new THREE.IcosahedronGeometry(1,1),cp=clusterGeometry.attributes.position;
@@ -271,17 +300,17 @@ export function buildNeighborhood(THREE,site,mats={}){
   const details=buildNeighborhoodDetails(THREE,site);group.add(details.group);colliders.push(...details.colliders);
   let stableMeshCount=0;group.traverse(object=>{if(object.isMesh)stableMeshCount++;});
   group.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(group);
-  const metadata={status:config.status,buildings,trees,houseCount:config.lots.length,treeCount:trees.length,shrubCount:shrubs.length,sleepingLabrador:sleepingLabrador?.metadata??null,mailboxes:details.metadata.mailboxes,bicycleRamp:details.metadata.ramp,
+  const metadata={status:config.status,buildings,trees,houseCount:config.lots.length+(config.rearLots?.length??0),rearHouseCount:config.rearLots?.length??0,rearFences:(config.rearFences??[]).map(fence=>({...fence,from:[...fence.from],to:[...fence.to]})),treeCount:trees.length,shrubCount:shrubs.length,sleepingLabrador:sleepingLabrador?.metadata??null,mailboxes:details.metadata.mailboxes,bicycleRamp:details.metadata.ramp,
     references:['IMG_9923.webp','IMG_9924.webp','IMG_9925.webp','IMG_9926.webp','IMG_9927.webp','IMG_9928.webp','IMG_9929.webp','IMG_0031.jpeg','IMG_0033.jpeg'],
     bounds:{min:bounds.min.toArray(),max:bounds.max.toArray()},junction:config.junction,
     protectedParcel:{...site.lot},protectedNeighborTree:{x:site.lot.x1+1.31,z:-25.35},
     streetViews:{west:{position:[0,1.95,9.0],target:[-80,2.8,15.5]},east:{position:[0,1.95,9.0],target:[39,2.5,16.5]},blockAerial:{position:[-48,100,115],target:[-48,0,14]}},
-    interpretation:'Nearby gabled ranch massing, low roof rhythm, mature spreading trees and street lamps follow the photos. Exact neighboring plans, tree species/positions and historical details are generic approximations. No historical address numbers are authored.'};
+    interpretation:'Nearby gabled ranch massing, low roof rhythm, mature spreading trees and street lamps follow the photos. Three rear-row houses and garden fences provide the requested north, northwest and northeast context. Their plans, rear gardens, tree species/positions and historical details are generic approximations. No historical rear addresses or family signs are authored.'};
   group.userData={...group.userData,metadata};
   const treeSolids=colliders.filter(c=>c.type==='neighborhood-tree').map(c=>({collider:c,base:{...c},root:vegetation.find(root=>root.id===c.itemId)}));
   let era=1987,perspective='parent';
   function setPerspective(role){
-    if(!['parent','child'].includes(role))throw new Error('Choose the parent or child perspective.');
+    if(!['parent','child','baby'].includes(role))throw new Error('Choose the parent, child or baby perspective.');
     perspective=role;sleepingLabrador?.setPerspective(role);metadata.perspective=role;return perspective;
   }
   const rootMatrix=new THREE.Matrix4(),scaledMatrix=new THREE.Matrix4(),normal=new THREE.Vector3();

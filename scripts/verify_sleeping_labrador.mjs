@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Real geometry and state checks for the Child-only neighbor Labrador.
+// Real geometry and state checks for the Baby/Child-visible neighbor Labrador.
 import assert from 'node:assert/strict';
 import * as THREE from '../dist/vendor/three.module.min.js';
 import {site} from '../dist/js/site.js';
@@ -35,29 +35,29 @@ check('actual low resting geometry includes floppy ears, closed eyes, paws and a
   assert.equal(meshes.length,3);assert(meshes.reduce((n,mesh)=>n+mesh.geometry.attributes.position.count/3,0)<10000);
 });
 
-check('only Child perspective exposes the entire dog and its shadows in every era',()=>{
+check('Baby and Child perspectives expose the entire dog and its shadows in every era',()=>{
   assert.equal(model.getPerspective(),'parent');assert.equal(dog.userData.visibleTo,'child');assert(!visible(dog));
-  for(const role of ['child','parent','child']){
+  for(const role of ['baby','child','parent','baby','child']){
     assert.equal(model.setPerspective(role),role);
-    for(const year of [1981,1987,2026]){model.setEra(year);assert.equal(model.getPerspective(),role);assert.equal(visible(dog),role==='child');assert.equal(metadata.active,role==='child');for(const mesh of meshes){assert.equal(visible(mesh),role==='child');assert(mesh.castShadow&&mesh.receiveShadow);}}
+    for(const year of [1981,1987,2026]){model.setEra(year);assert.equal(model.getPerspective(),role);assert.equal(visible(dog),role!=='parent');assert.equal(metadata.active,role!=='parent');for(const mesh of meshes){assert.equal(visible(mesh),role!=='parent');assert(mesh.castShadow&&mesh.receiveShadow);}}
   }
   model.group.visible=false;assert(meshes.every(mesh=>!visible(mesh)));model.group.visible=true;
-  assert.throws(()=>model.setPerspective('visitor'),/parent or child/);assert.equal(model.getPerspective(),'child');assert(visible(dog));
+  assert.throws(()=>model.setPerspective('visitor'),/Choose the .*perspective/);assert.equal(model.getPerspective(),'child');assert(visible(dog));
 });
 
 check('era and role changes preserve geometry and add no animal collisions',()=>{
   const resources=meshes.map(mesh=>({mesh,geometry:mesh.geometry,material:mesh.material,positions:new Float32Array(mesh.geometry.attributes.position.array)})),colliders=[...model.colliders],bounds=actualBounds();
-  for(let cycle=0;cycle<6;cycle++)for(const role of ['parent','child'])for(const year of [1981,1987,2026]){model.setPerspective(role);model.setEra(year);}
+  for(let cycle=0;cycle<6;cycle++)for(const role of ['parent','baby','child'])for(const year of [1981,1987,2026]){model.setPerspective(role);model.setEra(year);}
   resources.forEach(({mesh,geometry,material,positions},i)=>{assert.equal(meshes[i],mesh);assert.equal(mesh.geometry,geometry);assert.equal(mesh.material,material);assert.deepEqual(mesh.geometry.attributes.position.array,positions);});
   assert.deepEqual(actualBounds(),bounds);assert.equal(model.colliders.length,colliders.length);model.colliders.forEach((collider,i)=>assert.equal(collider,colliders[i]));
   assert(!model.colliders.some(c=>/dog|labrador/i.test(`${c.name} ${c.itemId}`)));assert.equal(metadata.collision,false);assert.equal(metadata.interaction,true);
 });
 
-check('only a visible child-view Onyx offers the exact sleeping message',()=>{
+check('a visible Baby/Child-view Onyx offers the exact sleeping message',()=>{
   const target=model.interactives.find(target=>target.id==='neighbor-onyx');assert(target);assert.equal(metadata.name,'Onyx');
-  for(const year of [1981,1987,2026])for(const role of ['parent','child']){
-    model.setEra(year);model.setPerspective(role);assert.equal(target.isAvailable(),role==='child');
-    assert.equal(target.activate(),role==='child'?'Onyx is sleeping.':null);
+  for(const year of [1981,1987,2026])for(const role of ['parent','baby','child']){
+    model.setEra(year);model.setPerspective(role);assert.equal(target.isAvailable(),role!=='parent');
+    assert.equal(target.activate(),role!=='parent'?'Onyx is sleeping.':null);
   }
   model.setPerspective('child');assert.equal(target.getPrompt(),'Check on Onyx');
   model.group.visible=false;assert(!target.isAvailable());assert.equal(target.activate(),null);model.group.visible=true;

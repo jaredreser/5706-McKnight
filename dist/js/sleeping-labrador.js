@@ -82,12 +82,12 @@ export function buildSleepingLabrador(THREE,{x,y,z,yaw=-.30,hostLotId}){
   group.userData.metadata=metadata;
   let perspective='parent';
   function setPerspective(role){
-    if(!['parent','child'].includes(role))throw new Error('Choose the parent or child perspective.');
-    perspective=role;group.visible=role==='child';metadata.perspective=role;metadata.active=group.visible;return perspective;
+    if(!['baby','child','parent'].includes(role))throw new Error('Choose Baby, Child or Parent.');
+    perspective=role;group.visible=role!=='parent';metadata.perspective=role;metadata.active=group.visible;return perspective;
   }
   setPerspective('parent');
   const isAvailable=()=>{
-    if(perspective!=='child')return false;
+    if(perspective==='parent')return false;
     for(let node=group;node;node=node.parent)if(!node.visible)return false;
     return true;
   };

@@ -26,17 +26,17 @@ check('all turret components are isolated from the ordinary body despite shared 
   assert(meshes(turret).length<=5,'A static decorative assembly should require only its five material batches');
 });
 
-check('Parent removes the actual gun surfaces and their shadows while Child reveals them',()=>{
+check('Parent removes the actual gun surfaces and their shadows while Baby and Child reveal them',()=>{
   const ray=new THREE.Raycaster(new THREE.Vector3(0,3,.62),new THREE.Vector3(0,-1,0),0,1.05);
   const originalBody=meshes(body),bodyResources=originalBody.map(mesh=>[mesh,mesh.geometry,mesh.material]);
-  for(const role of ['parent','child','parent','child']){
-    model.setPerspective(role);model.group.updateMatrixWorld(true);
+  for(const role of ['parent','baby','child','parent','baby']){
+    model.setPerspective(role);model.group.updateMatrixWorld(true);assert.equal(model.getPerspective(),role);
     assert(originalBody.every(visible));
-    assert(meshes(turret).every(mesh=>visible(mesh)===(role==='child')));
+    assert(meshes(turret).every(mesh=>visible(mesh)===(role!=='parent')));
     const hits=ray.intersectObject(model.group,true).filter(hit=>visible(hit.object));
-    assert.equal(hits.length>0,role==='child','Ray through the overhead receiver sees it only in Child view');
+    assert.equal(hits.length>0,role!=='parent','Ray through the overhead receiver sees it in Baby and Child views');
     const casting=meshes(model.group).filter(mesh=>visible(mesh)&&mesh.castShadow);
-    assert.equal(casting.some(mesh=>mesh.userData.vehicleAssembly==='turret'),role==='child');
+    assert.equal(casting.some(mesh=>mesh.userData.vehicleAssembly==='turret'),role!=='parent');
     assert.deepEqual(originalBody.map(mesh=>[mesh,mesh.geometry,mesh.material]),bodyResources);
   }
 });
@@ -47,9 +47,9 @@ const references=vehicles.instances.map(instance=>({instance,collider:instance.c
 
 check('perspective changes preserve all cached bounds, colliders, vehicle poses and sibling cars',()=>{
   assert.equal(vehicles.getPerspective(),'parent');assert.equal(jeep.turretGroup.visible,false);
-  for(const role of ['child','parent','child','parent']){
+  for(const role of ['baby','child','parent','baby','parent']){
     assert.equal(vehicles.setPerspective(role),role);assert.equal(vehicles.getPerspective(),role);
-    assert.equal(jeep.turretGroup.visible,role==='child');
+    assert.equal(jeep.turretGroup.visible,role!=='parent');
     for(const saved of references){
       const car=saved.instance;
       assert.equal(car.collider,saved.collider);assert.equal(car.bounds,saved.bounds);assert.equal(car.localBounds,saved.localBounds);
@@ -59,16 +59,16 @@ check('perspective changes preserve all cached bounds, colliders, vehicle poses 
       if(car!==jeep)assert(saved.meshes.every(visible),'Mustang and Volvo remain complete in either perspective');
     }
   }
-  assert.throws(()=>vehicles.setPerspective('baby'),RangeError);assert.equal(vehicles.getPerspective(),'parent');
+  assert.throws(()=>vehicles.setPerspective('driver'),RangeError);assert.equal(vehicles.getPerspective(),'parent');
 });
 
 check('era changes retain the selected perspective and 2026 keeps every car and shadow hidden',()=>{
-  for(const role of ['child','parent']){
+  for(const role of ['baby','child','parent']){
     vehicles.setPerspective(role);
     for(const year of [1981,2026,1987,2026,1981]){
       vehicles.setEra(year);assert.equal(vehicles.getPerspective(),role);
-      assert.equal(jeep.turretGroup.visible,role==='child');
-      assert.equal(visible(jeep.turretGroup),role==='child'&&year!==2026);
+      assert.equal(jeep.turretGroup.visible,role!=='parent');
+      assert.equal(visible(jeep.turretGroup),role!=='parent'&&year!==2026);
       for(const car of vehicles.instances)assert.equal(car.collider.enabled,year!==2026);
       if(year===2026)assert(meshes(vehicles.group).every(mesh=>!visible(mesh)));
     }
@@ -87,8 +87,9 @@ check('moving the Jeep carries the isolated turret without changing its collisio
   // conservative compared with a union of individually rotated material boxes.
   assert(bounds.clone().expandByScalar(1e-6).containsBox(actual));
   const parent=jeep.turretGroup.parent;assert.equal(parent,jeep.group);
-  vehicles.setPerspective('parent');assert(jeep.bounds.equals(bounds));assert.deepEqual(jeep.collider,solid);
-  vehicles.setPerspective('child');assert(jeep.bounds.equals(bounds));assert.deepEqual(jeep.collider,solid);
+  for(const role of ['parent','baby','child']){
+    vehicles.setPerspective(role);assert(jeep.bounds.equals(bounds));assert.deepEqual(jeep.collider,solid);
+  }
   assert(visible(jeep.turretGroup));
 });
 

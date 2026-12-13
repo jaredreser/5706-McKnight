@@ -30,7 +30,7 @@ import {createPerspectiveControls} from './perspective-controls.js';
 import {createGameInput} from './game-input.js';
 import {createOfficeGameUI} from './office-game-ui.js';
 import {createCompass} from './compass.js';
-import {walkView,walkingFov,getPerspectiveProfile} from './walk-view.js';
+import {walkView,walkingFov,getPerspectiveProfile,perspectiveRoles} from './walk-view.js';
 import {daylightSky,buildDaylightSky} from './sky.js';
 
 const $=s=>document.querySelector(s);
@@ -102,7 +102,8 @@ scene.add(grounds.group,neighborhood.group,house.group,interior.group,vehicles.g
 const propertyColor=applyPropertyColor(THREE,scene,site.lot,{keepColorObjects:[house.group,interior.group,furnishings.group]});
 // Keep the framed silver mirror surfaces without extra scene-camera renders.
 const colliders=[...house.colliders,...grounds.colliders,...neighborhood.colliders,...interior.colliders,...vehicles.colliders,...furnishings.colliders,...backyard.colliders,...photoProps.colliders];
-const initialPerspective=new URL(location.href).searchParams.get('perspective')==='child'?'child':'parent';
+const requestedPerspective=new URL(location.href).searchParams.get('perspective');
+const initialPerspective=perspectiveRoles.includes(requestedPerspective)?requestedPerspective:'parent';
 let perspectiveControls;
 const currentProfile=()=>getPerspectiveProfile(furnishings.getEra(),perspectiveControls?.getPerspective()??initialPerspective);
 const driving=createDrivingController({THREE,site,vehicles,colliders,surfaceHeight,getProfile:currentProfile});
@@ -377,7 +378,7 @@ function interactionTarget(){
   for(const target of targets){
     if(target.id==='driveway-travel')continue;
     if(target.isAvailable&&!target.isAvailable())continue;
-    if(target.id==='glider-push'&&!currentProfile().canPlay)continue;
+    if(target.id==='glider-push'&&currentProfile().role!=='child')continue;
     const d=Math.hypot(target.x-walkPos.x,target.z-walkPos.z);
     if(d<distance&&d<=(target.range??1.8)&&visibleInteraction(target)){nearest=target;distance=d;}
   }

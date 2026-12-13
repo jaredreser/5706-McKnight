@@ -21,7 +21,7 @@ const results=[];
 function check(name,fn){fn();results.push(name);console.log('PASS '+name);}
 
 check('only the later child can enter the visible machine from reachable ground',()=>{
-  for(const [year,role] of [[1981,'child'],[1981,'parent'],[1987,'parent'],[2026,'child'],[2026,'parent']]){
+  for(const [year,role] of [[1981,'baby'],[1987,'baby'],[2026,'baby'],[1981,'child'],[1981,'parent'],[1987,'parent'],[2026,'child'],[2026,'parent']]){
     profile=getPerspectiveProfile(year,role);assert.equal(controller.begin(player()),false);
   }
   profile=getPerspectiveProfile(1987,'child');visible=false;assert.equal(controller.begin(player()),false);visible=true;
@@ -41,7 +41,7 @@ check('entry moves into the actual ring before a single future commit',()=>{
   assert.equal(controller.getState().pose.x,source.x);assert.equal(controller.getState().pose.z,source.z);
   assert.equal(controller.getState().pose.y,floor+machine.seatedEyeHeight);
   step(.6);assert.equal(arrivals,1);assert.equal(profile.year,2026);assert.equal(controller.getState().phase,'arriving');
-  assert.equal(controller.getState().pose.y,floor+1.143);
+  assert.equal(controller.getState().pose.y,floor+1.016);
   step(1.2);assert.equal(arrivals,1);assert.equal(controller.active,false);assert.deepEqual(finishes,[true]);
 });
 check('zero or invalid time does not advance a paused trip',()=>{
@@ -59,7 +59,7 @@ check('leaving the view before crossing restores the approach without unlocking'
 });
 check('cancelling after crossing keeps the new world and safe standing pose',()=>{
   assert(controller.begin(player()));step(2.0);assert.equal(profile.year,2026);
-  const pose=controller.cancel();assert.equal(pose.y,floor+1.143);assert.equal(pose.x,source.x);
+  const pose=controller.cancel();assert.equal(pose.y,floor+1.016);assert.equal(pose.x,source.x);
   assert.equal(controller.active,false);assert.equal(controller.getState().opacity,0);
 });
 check('reduced motion reveals the same destination without a long camera move',()=>{

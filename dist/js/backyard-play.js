@@ -7,11 +7,11 @@ export function createBackyardPlayController({THREE,site,backyard,colliders=[],s
   const lerp=(a,b,t)=>a+(b-a)*t;
   const ease=t=>t*t*(3-2*t);
   const c=Math.cos(fort.yaw),s=Math.sin(fort.yaw);
-  const profile=()=>getProfile?.()||{role:'parent',year:backyard.getEra(),eyeHeight:1.6764};
+  const profile=()=>getProfile?.()||{role:'parent',year:backyard.getEra(),eyeHeight:1.397};
   const floor=(x,z)=>surfaceHeight?.(x,z)??site.yardHeight??fort.floorY;
   const world=([x,y,z])=>({x:fort.x+x*c+z*s,y:fort.floorY+y,z:fort.z-x*s+z*c});
   const local=point=>({x:(point.x-fort.x)*c-(point.z-fort.z)*s,z:(point.x-fort.x)*s+(point.z-fort.z)*c});
-  const eyeHeight=()=>Math.max(.1,finite(profile().eyeHeight,1.143));
+  const eyeHeight=()=>Math.max(.1,finite(profile().eyeHeight,1.016));
   const seatedHeight=()=>clamp(eyeHeight()*.68,.25,.72);
   const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
   const copyPose=(point,yaw=fort.yaw)=>({x:point.x,y:point.y,z:point.z,yaw:finite(point.yaw,yaw),pitch:finite(point.pitch)});
@@ -24,7 +24,8 @@ export function createBackyardPlayController({THREE,site,backyard,colliders=[],s
 
   function allowed(){
     const p=profile();
-    return p.role==='child'&&[1981,1987].includes(p.year)&&backyard.group.visible&&p.year===backyard.getEra();
+    if(p.role==='baby'&&state&&state.swing?.id!=='playset-toddler')return false;
+    return ['baby','child'].includes(p.role)&&[1981,1987].includes(p.year)&&backyard.group.visible&&p.year===backyard.getEra();
   }
   function clearGround(point,ignored=new Set(),replacement=[]){
     const p=profile(),radius=Math.max(.12,finite(p.radius,.18));
@@ -85,10 +86,12 @@ export function createBackyardPlayController({THREE,site,backyard,colliders=[],s
     });
   }
   function canClimb(player){
+    if(profile().role!=='child')return false;
     const at=local(player);
     return distance(player,ladderGround)<=.90&&at.z>=1.30&&Math.abs(at.x)<=.85&&clearApproach(player,world(fort.ladder.foot),ladderSolids);
   }
   function canMount(swing,player){
+    if(profile().role==='baby'&&swing.id!=='playset-toddler')return false;
     return swing.isAvailable()&&swing.eras.includes(profile().year)&&distance(player,swing.restSeat)<=1.18&&
       clearApproach(player,swing.restSeat,new Set(swing.colliders));
   }

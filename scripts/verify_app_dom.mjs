@@ -87,8 +87,8 @@ const views=[...html.matchAll(/<button[^>]+data-view="([^"]+)"[^>]*>/g)].map(mat
 const years=[...html.matchAll(/<button[^>]+data-year="([^"]+)"[^>]*>([\s\S]*?)<\/button>/g)].map(match=>{
   const element=new ElementMock('button');element.dataset.year=match[1];element.textContent=match[2].replace(/<[^>]+>/g,'').trim();return element;
 });
-const perspectives=[...html.matchAll(/<button[^>]+data-perspective="([^"]+)"[^>]*>/g)].map(match=>{
-  const element=new ElementMock('button');element.dataset.perspective=match[1];return element;
+const perspectives=[...html.matchAll(/<button[^>]+data-perspective="([^"]+)"[^>]*>([\s\S]*?)<\/button>/g)].map(match=>{
+  const element=new ElementMock('button');element.dataset.perspective=match[1];element.textContent=match[2].replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();return element;
 });
 elements.set('#scale-bar div',new ElementMock('div'));
 globalThis.Element=ElementMock;
@@ -208,6 +208,8 @@ try{
   assert.deepEqual(views.filter(button=>button.getAttribute('aria-pressed')==='true').map(button=>button.dataset.view),[explicitAerial?'aerial':'walk']);
   assert(/data-view="walk" class="selected" aria-pressed="true"/.test(html),'The initial HTML also selects Walk');
   assert.deepEqual(years.map(button=>button.textContent),['1981','1987','2026'],'Year buttons show the year alone');
+  assert.deepEqual(perspectives.map(button=>[button.dataset.perspective,button.textContent]),[['baby','Baby'],['child','Child'],['parent','Parent']],
+    'The three role buttons have exactly the requested plain labels');
   assert.equal(model.futureUnlocked,false);assert.equal(model.setYear(2026),false);
   const futureButton=years.find(button=>button.dataset.year==='2026');
   assert(futureButton.hidden&&futureButton.disabled,'The future button stays unavailable until the actual child visit.');
@@ -261,7 +263,8 @@ try{
       const detailMeshes=new Set();
       collection.group.traverse(object=>{if(object.userData.visibleTo==='child')object.traverse(part=>{if(part.isMesh)detailMeshes.add(part);});});
       assert(detailMeshes.size>0,`${name} has actual isolated scene geometry`);
-      const expected=model.perspective==='child'&&(!historical||model.year!==2026);
+      const expected=model.perspective!=='parent'&&(!historical||model.year!==2026);
+      assert.equal(collection.getPerspective(),model.perspective,'Scene controllers retain the actual selected role');
       for(const mesh of detailMeshes)assert.equal(visibleInScene(mesh),expected,`${name} follows the accepted role and era`);
     }
   };
@@ -778,11 +781,6 @@ try{
       for(let frame=0;frame<34;frame++){tick();assert(!blocked(model.player.x,model.player.z),`${year}: walking through ${door.roomId} crosses a solid`);}
       key('ArrowUp',false);
       let inward=(model.player.x-center[0])*normal[0]+(model.player.z-center[1])*normal[1];
-      if(year===1987&&door.roomId==='child-closet'){
-        assert(inward>-.18&&inward<.05,'The taller father stops at the low toy shelf inside the closet');
-        model.setPerspective('child');key('ArrowUp');tick(28);key('ArrowUp',false);
-        inward=(model.player.x-center[0])*normal[0]+(model.player.z-center[1])*normal[1];
-      }
       assert(inward<-.18,`${year}: visitor could not enter ${door.roomId}`);
       const pull=door.interactives[0];
       const closingPoint=door.kind==='folding'?[pull.x+normal[0]*.40,pull.z+normal[1]*.40]:start;
@@ -847,7 +845,7 @@ try{
   travelControl.fire('click');tick(30);assert(model.timeTravel.active);assert(!model.futureUnlocked);assertYearUI(1987);
   assert(travelControl.hidden,'The separate travel action hides while the trip runs');
   assert(model.pose.y<surfaceHeight(model.pose.x,model.pose.z)+model.profile.eyeHeight,'Entry lowers the actual first-person camera into the tube.');
-  assert.equal(model.setPerspective('parent'),false,'Role switching cannot interrupt the entry pose.');
+  for(const role of ['baby','parent'])assert.equal(model.setPerspective(role),false,'Role switching cannot interrupt the entry pose.');
   assert.equal(model.setYear(1981),false,'A manual era switch cannot interrupt the trip.');
   const pausedTrip=model.timeTravel.getState();
   document.hidden=true;for(const fn of document.events.visibilitychange||[])fn({type:'visibilitychange'});tick(40);
@@ -864,7 +862,7 @@ try{
   assert(travelControl.hidden);
   assert.equal(savedState.get('mcknight.future2026.unlocked.v1'),'1','The completed discovery persists.');
   assert(!futureButton.hidden&&!futureButton.disabled);assert(document.querySelector('#time-travel-transition').hidden);
-  assert.equal(model.perspective,'child');near(model.pose.y-surfaceHeight(model.pose.x,model.pose.z),1.143);
+  assert.equal(model.perspective,'child');near(model.pose.y-surfaceHeight(model.pose.x,model.pose.z),1.016);
   assertChildDetails();
   assert(!blocked(model.player.x,model.player.z),'The future arrival is clear ground.');
   near(model.player.x,timeMachine.x);near(model.player.z,timeMachine.z);
@@ -886,7 +884,7 @@ try{
   document.hidden=true;for(const fn of document.events.visibilitychange||[])fn({type:'visibilitychange'});
   document.hidden=false;for(const fn of document.events.visibilitychange||[])fn({type:'visibilitychange'});
   assert.equal(model.tvSlideshow.getState().playing,false,'Tab visibility cannot revive the absent TV.');
-  assert(model.setPerspective('parent'));near(model.pose.y-surfaceHeight(model.pose.x,model.pose.z),1.905);
+  assert(model.setPerspective('parent'));near(model.pose.y-surfaceHeight(model.pose.x,model.pose.z),1.397);
   assertChildDetails();
   assert.equal(model.driving.nearestVehicle(model.pose),null,'The future has no invisible historical cars to drive.');
   clickYear(1987);assertYearUI(1987);assert(timeMachine.isAvailable());assert.equal(model.propertyColor.getState().enabled,true);
@@ -990,15 +988,18 @@ try{
   openComputer();key('KeyD');tick(4);document.querySelector('#computer-game-close').fire('click');
   const mouseExitPose={...model.pose};key('KeyD',true,true);tick(20);assert.deepEqual(model.pose,mouseExitPose,'Held game movement cannot restart world movement after a pointer exit');key('KeyD',false);
   openComputer();clickYear(1981);assert(!model.computerArcade.active);assert.equal(computer.game.getState().status,'paused');
-  openComputer();assert(model.setPerspective('child'));assert(!model.computerArcade.active,'A role change leaves the computer safely');
+  for(const role of ['child','baby']){
+    openComputer();assert(model.setPerspective(role));assert(!model.computerArcade.active,'A role change leaves the computer safely');
+    assert(!blocked(model.player.x,model.player.z));near(model.pose.y-surfaceHeight(model.pose.x,model.pose.z),model.profile.eyeHeight);
+  }
   openComputer();clickYear(2026);assert(!model.computerArcade.active);assert(!computer.isAvailable());assert.equal(model.computerArcade.open(),false);
   clickYear(1987);model.setPerspective('parent');computer.setOn(false);assert.equal(computerMaterial.map,null);
   reachablePrompts.push('office-computer-power');
   assert(reachablePrompts.includes('family-tv-power')&&reachablePrompts.includes('office-computer-power'));
 
   const onyx=model.neighborhood.interactives.find(target=>target.id==='neighbor-onyx');assert(onyx);
-  for(const year of [1981,1987,2026]){
-    clickYear(year);model.setPerspective('child');model.chooseView('walk',[onyx.x,onyx.z+1.2]);tick(9);
+  for(const year of [1981,1987,2026])for(const role of ['baby','child']){
+    clickYear(year);model.setPerspective(role);model.chooseView('walk',[onyx.x,onyx.z+1.2]);tick(9);
     assert.equal(document.querySelector('#interact-label').textContent,'Check on Onyx');
     if(touchMode)document.querySelector('#interact').fire('click');else space();tick(1);
     assert.equal(document.querySelector('#interaction-message').textContent,'Onyx is sleeping.');assert(!document.querySelector('#interaction-message').hidden);
@@ -1216,34 +1217,39 @@ try{
     assert.equal(document.activeElement,model.renderer.domElement,'Role buttons return keyboard control to the scene');
     for(const button of perspectives)assert.equal(button.getAttribute('aria-pressed'),String(button.dataset.perspective===role));
   };
-  for(const [year,role,height,label]of [[1981,'child',.3048,'Baby'],[1981,'parent',1.6764,'Mother'],[1987,'child',1.143,'Child'],[1987,'parent',1.905,'Father']]){
+  const roleProfiles={baby:{height:.3048,speed:.35},child:{height:1.016,speed:1.25},parent:{height:1.397,speed:1.75}};
+  for(const year of [1981,1987,2026])for(const [role,{height,speed}]of Object.entries(roleProfiles)){
     spawn();clickYear(year);selectPerspective(role);
     near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),height);
-    assert(document.querySelector('#perspective-'+role+'-detail').textContent.includes(label));
-    assert.equal(model.profile.canDriveCars,role==='parent');assert.equal(model.profile.canPlay,role==='child');
+    assert.equal(model.profile.canDriveCars,role==='parent');assert.equal(model.profile.canPlay,role!=='parent');
+    const walkStart=player();key('ArrowUp');tick(30);key('ArrowUp',false);
+    near(walkStart.z-model.player.z,speed*.016*30);
+    if(role==='baby'){
+      spawn();key('ShiftLeft');key('ArrowUp');tick(30);key('ArrowUp',false);key('ShiftLeft',false);
+      near(sidewalkZ-model.player.z,speed*.016*30);
+      assert(!document.querySelector('#walk-location').classList.contains('boosting'));
+    }
   }
-  for(const role of ['child','parent']){
+  for(const [role,{height}]of Object.entries(roleProfiles)){
     spawn();selectPerspective(role);
-    for(const year of [1981,1987,2026,1987]){clickYear(year);assertChildDetails();}
+    for(const year of [1981,1987,2026,1987]){
+      clickYear(year);assertChildDetails();near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),height);
+      assert.equal(model.perspective,role,'An era switch keeps the selected role');
+    }
     for(const view of ['aerial','front','walk']){model.chooseView(view);tick(2);assertChildDetails();}
   }
-  // Public scene controls cannot use the lower-level silent-notification option
-  // to change the role while leaving its old child-only meshes visible.
+  // Public controls keep role-dependent meshes synchronized even with a silent option.
   spawn();selectPerspective('child');
   assert(model.setPerspective('parent',{notify:false}));assertChildDetails();
-  spawn();clickYear(1981);selectPerspective('child');
-  const crawlStart=player();key('ArrowUp');tick(30);key('ArrowUp',false);
-  const crawlDistance=crawlStart.z-model.player.z;near(crawlDistance,.35*.016*30);
-  spawn();key('ShiftLeft');key('ArrowUp');tick(30);key('ArrowUp',false);key('ShiftLeft',false);
-  near(sidewalkZ-model.player.z,crawlDistance);assert(!document.querySelector('#walk-location').classList.contains('boosting'));
-  selectPerspective('parent');const parentStart=player();key('ArrowUp');tick(30);key('ArrowUp',false);
-  assert(parentStart.z-model.player.z>crawlDistance*4,'The mother walks substantially faster than the baby crawls');
-
-  selectPerspective('parent');approachCar('mustang');selectPerspective('child');
-  assert.equal(model.driving.nearestVehicle(model.pose),null);space();tick(2);assert.equal(model.driving.active,null,'Child Space cannot enter a car');
-  selectPerspective('parent');space();tick(2);assert(model.driving.active,'Parent Space can enter the same car');
-  selectPerspective('child');assert.equal(model.driving.active,null,'Choosing Child safely leaves the parent car');assert(!blocked(model.player.x,model.player.z));
-  near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),.3048);
+  clickYear(1981);
+  for(const role of ['baby','child']){
+    selectPerspective('parent');approachCar('mustang');selectPerspective(role);
+    assert.equal(model.driving.nearestVehicle(model.pose),null);space();tick(2);assert.equal(model.driving.active,null,role+' cannot enter a car');
+    selectPerspective('parent');space();tick(2);assert(model.driving.active,'Parent can enter the same car');
+    selectPerspective(role);assert.equal(model.driving.active,null,'Changing role safely leaves the parent car');
+    assert(!blocked(model.player.x,model.player.z));
+    near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),roleProfiles[role].height);
+  }
 
   clickYear(1987);selectPerspective('child');
   const approachCycle=kind=>{
@@ -1264,7 +1270,12 @@ try{
   const movingBike=bicycle.group.position.clone();setHidden(true);tick(25);assert(bicycle.group.position.equals(movingBike));setHidden(false);
   model.chooseView('aerial');tick(10);assert(bicycle.group.position.equals(movingBike));model.chooseView('walk');
   document.querySelector('#interact').fire('click');tick(3);assert.equal(model.cycles.active,null);assert(!blocked(model.player.x,model.player.z));
-  near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),1.143);
+  near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),1.016);
+  approachCycle('bicycle');space();tick(2);assert.equal(model.cycles.active?.cycle,bicycle);
+  selectPerspective('baby');assert.equal(model.cycles.active,null);assert(!blocked(model.player.x,model.player.z));
+  near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),.3048);
+  assert.equal(model.cycles.nearestCycle(model.pose),null,'Baby cannot remount the bicycle');
+  selectPerspective('child');
 
   const clinkyRamp=model.neighborhood.ramps.find(item=>item.id==='clinky-bicycle-ramp');
   assert(clinkyRamp?.isAvailable(1987),'The actual neighborhood exposes Clinky’s later-era ramp to cycling');
@@ -1287,11 +1298,15 @@ try{
 
   approachCycle('bicycle');document.querySelector('#interact').fire('click');tick(3);assert(model.cycles.active);
   clickYear(1981);tick(3);assert.equal(model.cycles.active,null);assert.equal(bicycle.isAvailable(1981),false);
-  near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),.3048);
-  const tricycle=approachCycle('tricycle');document.querySelector('#interact').fire('click');tick(3);assert.equal(model.cycles.active?.cycle,tricycle);
-  key('ShiftLeft');key('ArrowUp');tick(70);key('ArrowUp',false);key('ShiftLeft',false);assert(model.cycles.active.speed<=.42);
-  selectPerspective('parent');assert.equal(model.cycles.active,null);assert(!blocked(model.player.x,model.player.z));
-  assert.equal(model.cycles.nearestCycle(model.pose),null,'Parent cannot remount the tricycle');
+  near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),1.016);
+  selectPerspective('baby');
+  for(const year of [1981,1987]){
+    clickYear(year);near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),.3048);
+    const tricycle=approachCycle('tricycle');document.querySelector('#interact').fire('click');tick(3);assert.equal(model.cycles.active?.cycle,tricycle);
+    key('ShiftLeft');key('ArrowUp');tick(70);key('ArrowUp',false);key('ShiftLeft',false);assert(model.cycles.active.speed<=.42,'Baby tricycle speed remains slow in either era');
+    selectPerspective('parent');assert.equal(model.cycles.active,null);assert(!blocked(model.player.x,model.player.z));
+    assert.equal(model.cycles.nearestCycle(model.pose),null,'Parent cannot remount the tricycle');selectPerspective('baby');
+  }
 
   clickYear(1987);selectPerspective('parent');
   const fort=model.backyard.play.fort,fortCos=Math.cos(fort.yaw),fortSin=Math.sin(fort.yaw),[lx,,lz]=fort.ladder.ground;
@@ -1299,36 +1314,38 @@ try{
   model.chooseView('walk',ladderPoint);tick(9);assert(!/ladder|swing|glider/i.test(document.querySelector('#interact-label').textContent));
   selectPerspective('child');assert.equal(document.querySelector('#interact-label').textContent,'Climb the fort ladder');
   space();tick(205);assert.equal(model.play.active?.kind,'fort');
-  near(model.camera.position.y,fort.deckY+1.143);
+  near(model.camera.position.y,fort.deckY+1.016);
   const deckPosition=model.camera.position.clone();tick(80);assert.equal(model.play.active?.kind,'fort');assert(model.camera.position.equals(deckPosition),'Climbing waits for a separate decision at the top');
   setHidden(true);const playClock=model.play.getState().time;tick(25);near(model.play.getState().time,playClock);setHidden(false);
   key('ArrowUp');tick(65);key('ArrowUp',false);tick(9);assert.equal(document.querySelector('#interact-label').textContent,'Slide down the blue slide');
   document.querySelector('#interact').fire('click');tick(185);assert.equal(model.play.active,null);
-  assert(!blocked(model.player.x,model.player.z));near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),1.143);
+  assert(!blocked(model.player.x,model.player.z));near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),1.016);
   model.chooseView('walk',ladderPoint);space();tick(40);assert.equal(model.play.active?.kind,'climbing');
   selectPerspective('parent');assert.equal(model.play.active,null);assert(!blocked(model.player.x,model.player.z));
-  near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),1.905);
+  near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),1.397);
   selectPerspective('child');model.chooseView('walk',ladderPoint);space();tick(205);assert.equal(model.play.active?.kind,'fort');
   clickYear(1981);tick(3);assert.equal(model.play.active,null);assert(!blocked(model.player.x,model.player.z));
-  near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),.3048);
+  near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),1.016);
+  selectPerspective('baby');model.chooseView('walk',ladderPoint);tick(9);
+  assert.notEqual(document.querySelector('#interact-label').textContent,'Climb the fort ladder','Baby cannot climb the fort');
 
   model.chooseView('walk',[2.7514688036,-19.6466980176]);
   tick(9);assert.match(document.querySelector('#interact-label').textContent,/Swing on wooden toddler/);
   space();tick(90);assert.equal(model.play.active?.id,'playset-toddler');
-  const swingPose=model.camera.position.clone();tick(25);assert(!model.camera.position.equals(swingPose),'The first-person child moves with the swing');
+  const swingPose=model.camera.position.clone();tick(25);assert(!model.camera.position.equals(swingPose),'The first-person baby moves with the toddler swing');
   selectPerspective('parent');assert.equal(model.play.active,null);assert(!blocked(model.player.x,model.player.z));
-  near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),1.6764);
+  near(model.camera.position.y-surfaceHeight(model.player.x,model.player.z),1.397);
 
   assert.equal(tvProbe.updateTimes.at(-1),clock,'The slideshow stays wired to the app RAF through all view transitions');
   const checks=[
     'default Walk startup, explicit aerial link, simplified HUD and live location title',
     'year-only button text and switch announcement, with blue sky and haze in every direction',
     '1987 default and real year-button handlers with exclusive aria/header/drawing states and canvas focus',
-    'child-only red glass, Jeep turret and sleeping western-neighbor Labrador follow real role buttons, year changes and camera views',
-    'Onyx offers his exact sleeping message only to a nearby child, across both remembered years and the future',
+    'Baby and Child see red glass, Jeep turret and sleeping western-neighbor Labrador; Parent remains distinct across eras and views',
+    'Onyx offers his sleeping message to nearby Baby and Child across both remembered years and the future',
     'playable blue-and-white Space Invaders shares the physical CRT canvas, captures keyboard/touch input, pauses safely and exits on role/year changes',
     'child-only Time Machine driving and steering, separate travel control, camera lowering, hidden-tab pause and cancellation before discovery',
-    '2026 stays locked until arrival, persists its unlock and retains the later child or parent eye height',
+    '2026 stays locked until arrival, persists its unlock and retains each selected role and height',
     'future furniture, garage contents, cycles and historical cars are invisible and non-colliding while only backyard vegetation remains',
     'full neighborhood color in2026, original oak anchor, mature vegetation and reversible childhood restoration',
     'the absent future television remains paused through tab visibility changes',
@@ -1351,12 +1368,12 @@ try{
     'bedroom wall cutaway visibility respects active-year props and restores walking walls',
     'reachable TV and computer Space prompts with independent power','window blocks interaction','walk through the hammock',
     'Galleria compass across walking, driving, plans and orbit views',
-    'four exact Parent/Child eye heights, responsive portrait/landscape lens, and unchanged orbit/driving lens',
-    'actual Parent/Child button handlers, live era labels, canvas focus and slow baby crawling with no boost',
-    'parent-only cars and safe role switching from a car to the child view',
+    'three exact role heights across all nine role/era combinations, responsive walking lens and unchanged orbit/driving lens',
+    'plain Baby/Child/Parent button labels, canvas focus, fixed walking speeds and Baby crawling without boost in every era',
+    'parent-only cars and safe role switching from a car to Baby or Child',
     'Space/touch riding of the actual bicycle and tricycle, moving wheels, hidden/view pause and safe dismounts',
     'the actual bicycle climbs Clinky’s wooden ramp, jumps from its lip and lands through the application animation loop',
-    'era changes dismount the child before hiding the bicycle, and baby tricycle speed stays slow',
+    'era changes dismount the child before hiding the bicycle; Baby cannot ride bicycles and rides tricycles slowly in both historical years',
     'Space climbs the real rear ladder and waits on the platform for a separate slide decision',
     'touch starts the blue slide and returns the child to clear ground at the correct eye height',
     'Parent or year changes from the ladder, fort or toddler swing return to safe ground',

@@ -54,7 +54,7 @@ export function buildVehicles(THREE,site){
   }
   let year=1987,perspective='parent';
   function setPerspective(role){
-    if(role!=='parent'&&role!=='child')throw new RangeError('Choose the parent or child perspective.');
+    if(!['baby','child','parent'].includes(role))throw new RangeError('Choose Baby, Child or Parent.');
     for(const instance of instances)instance.setPerspective?.(role);
     perspective=role;group.userData.perspective=role;return role;
   }
@@ -65,6 +65,6 @@ export function buildVehicles(THREE,site){
     return year;
   }
   setPerspective(perspective);
-  group.userData.note='Drivable recollection-based family vehicles retain their original colors on and off the property in the childhood years. The Jeep turret appears only in Child view; its complete body and collision envelope are unchanged between perspectives. Family vehicles are absent in 2026. Mustang and Volvo body styles are first-pass interpretations pending confirmation.';
+  group.userData.note='Drivable recollection-based family vehicles retain their original colors on and off the property in the childhood years. The Jeep turret appears in Baby and Child views; its complete body and collision envelope are unchanged between perspectives. Family vehicles are absent in 2026. Mustang and Volvo body styles are first-pass interpretations pending confirmation.';
   return {group,colliders,instances,updatePose,setEra,getEra:()=>year,setPerspective,getPerspective:()=>perspective};
 }

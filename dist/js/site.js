@@ -50,6 +50,21 @@ const contextLots=[
   contextLot('beyond-junction-north','north',64.0,5,{garageType:'none'}),
   contextLot('beyond-junction-south','south',64.0,6,{garageType:'attached'})
 ];
+// Rear neighbors are approximate context requested by Jared. They face north,
+// with their back gardens beyond the established family fence. Keeping them
+// separate from the street lots prevents an invented driveway across 5706.
+const rearContextLots=[
+  {id:'rear-north',centerX:-1.57,houseX:-1.57,frontZ:-47.5,width:15.4,depth:10.4,variant:3,roof:'gable'},
+  {id:'rear-northwest',centerX:-23.19,houseX:-23.19,frontZ:-47.9,width:15.75,depth:10.4,variant:4,roof:'gable'},
+  {id:'rear-northeast',centerX:20.05,houseX:18.4,frontZ:-47.2,width:14.8,depth:10.1,variant:5,roof:'hip'},
+].map(lot=>({...lot,side:'rear',row:'rear',lotWidth:21.62,facing:-1,driveSide:-1,
+  garageType:'none',frontGable:false,porch:false,doorX:lot.houseX+.5,
+  eras:[1981,1987,2026],estimated:true}));
+const rearContextFences=[
+  {id:'rear-northwest-back-fence',from:[-34,-30.04],to:[-12.50,-30.04]},
+  {id:'rear-northeast-back-fence',from:[9.36,-30.04],to:[30.86,-30.04]},
+  ...[-34,-12.50,9.36,30.86].map((x,i)=>({id:`rear-garden-side-fence-${i+1}`,from:[x,-30.04],to:[x,-37.55]})),
+].map(fence=>({...fence,height:1.52,eras:[1981,1987,2026],estimated:true}));
 const contextJunction={x:39.3,width:7.6,z0:-60,z1:85,cornerRadius:3.2,status:'Approximate Landsdowne junction from the supplied aerial; not a surveyed intersection.'};
 function cornerRoadCut(cx,cz,start,end){
   const radius=contextJunction.cornerRadius,points=[];
@@ -84,9 +99,10 @@ export const site = {
   berm: { x0: -186, x1: 86, z0: 10.31, z1: 12.65 },
   neighborhood: {
     lots:contextLots,paving:contextLots.flatMap(lot=>[lot.driveway,lot.walkway]),
+    rearLots:rearContextLots,rearFences:rearContextFences,
     oppositeSidewalk:{z0:22.59,z1:23.66,width:1.07},oppositeBerm:{z0:20.25,z1:22.59},
     junction:contextJunction,junctionPaving,junctionLawnCut,
-    status:'Photographed street character with generic neighboring ranch houses; positions and trees are approximate.'
+    status:'Photographed street character with generic neighboring ranch houses, plus three rear-row houses requested by Jared. Positions, rear gardens and trees are approximate; no historical rear addresses or owners are asserted.'
   },
   house: {
     main: boxFromPixels(185, 700, 554, 964),

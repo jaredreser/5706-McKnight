@@ -8,6 +8,7 @@ import {breakfastDetails} from './kitchen-photo-details.js';
 import {addBreakfastTables} from './breakfast-tables.js';
 import {breakfastNookLayout} from './breakfast-layout.js';
 import {buildFormalDiningSet} from './formal-dining-set.js';
+import {tvRoomArtwork} from './tv-room-photo-assets.js';
 
 import {familyShelf} from './family-shelf.js';
 
@@ -190,9 +191,9 @@ export function buildTablesStorage(THREE,site,plan,assets={}){
         doorWood.map.anisotropy=4;doorWood.color.setHex(0xffffff);
       }
     }
-    const cabinet=kit.item({id:'family-bookshelf',name:'East-wall oak cupboard with centered record player and recessed bookshelves',roomId:'family',x:.20,z:-9.944,width:1.02,depth:.42,height:2.23,yaw:-Math.PI/2,category:'storage',symbol:'shelf',sourcePhoto:'IMG_0105.jpeg',sourcePhotos:['IMG_0105.jpeg','IMG_0027.jpeg','IMG_0118.jpeg'],
+    const cabinet=kit.item({id:'family-bookshelf',name:'East-wall oak cupboard with centered record player and recessed bookshelves',roomId:'family',x:.20,z:-9.944,width:1.02,depth:.42,height:2.23,yaw:-Math.PI/2,category:'storage',symbol:'shelf',sourcePhoto:'IMG_0105.jpeg',sourcePhotos:['IMG_0105.jpeg','IMG_0027.jpeg','IMG_0118.jpeg',tvRoomArtwork.herculesPlate.reference],
       playerBay:{center:0,width:.54,shelfHeight:.772,nextShelfBottom:1.134},
-      notes:'Flat paired oak doors with high brass knobs, a raised plinth and a thick ledge beneath the book row. Jared places the record player in the middle of this cabinet, replacing a few books. A clear central bay leaves books at either side, with the player fully supported behind the ledge edge. The home video adds three more rows of books, plates and ornaments above. Exact dimensions and book titles are unknown.'});
+      notes:'Flat paired oak doors with high brass knobs, a raised plinth and a thick ledge beneath the book row. Jared places the record player in the middle of this cabinet, replacing a few books. A clear central bay leaves books at either side, with the player fully supported behind the ledge edge. The home video adds three more rows of books, plates and ornaments above. The middle display plate uses Jared’s exact supplied Hercules-and-lion image on its circular face. Exact dimensions and book titles are unknown.'});
     const ledge=.772;
     kit.box(cabinet,'Cupboard shadow plinth',.934,.061,.335,0,.0305,-.022,inset);
     kit.box(cabinet,'Cupboard oak toe rail',.995,.054,.373,0,.078,-.008,cabinetWood);
@@ -284,14 +285,23 @@ export function buildTablesStorage(THREE,site,plan,assets={}){
     for(let i=0;i<30;i++)kit.box(lp,'Receiver scale',.002,i%5?.007:.016,.002,-.206+i*.0104,.534,.181,paper);
     for(const x of [-.20,-.15,-.10,.075,.166])kit.cylinder(lp,'Receiver knob',x>.1?.035:.014,x>.1?.035:.014,.022,x,x>.1?.510:.477,.185,chrome,16).rotation.x=Math.PI/2;
     const ivory=kit.material('Glazed white display plates',0xf5eedb,{roughness:.25}),jade=kit.material('Willow green plate decoration',0x35655b);
-    for(const [x,y,r] of [[-.286,1.516,.109],[.279,1.872,.129]]){
+    const clay=kit.material('Hercules display plate warm clay edge',0xa87844,{wood:false,roughness:.78});
+    const plateImage=kit.material('Hercules and lion plate original image',0xffffff,{wood:false,roughness:.78});
+    plateImage.map=assets.herculesPlateTexture??null;plateImage.needsUpdate=true;
+    for(const [x,y,r,originalImage] of [[-.286,1.516,.109,true],[.279,1.872,.129,false]]){
       const plate=new THREE.Group();cabinet.add(plate);plate.position.set(x,y+r+.009,.024);plate.rotation.x=-.18;
-      kit.cylinder(plate,'Display plate',r,r,.015,0,0,0,ivory,40).rotation.x=Math.PI/2;
-      for(const frac of [.69,.88,.979])kit.mesh(plate,'Painted plate rings',new THREE.TorusGeometry(r*frac,.0026,5,36),frac>.9?gilt:jade,0,0,.009);
-      for(let k=0;k<8;k++){
-        const a=k*Math.PI/4;
-        const leaf=kit.mesh(plate,'Painted rosette',new THREE.SphereGeometry(.011,8,5),jade,Math.sin(a)*.032,Math.cos(a)*.032,.009);
-        leaf.scale.set(.66,1.8,.20);leaf.rotation.z=-a;
+      kit.cylinder(plate,'Display plate',r,r,.015,0,0,0,originalImage?clay:ivory,originalImage?96:40).rotation.x=Math.PI/2;
+      if(originalImage){
+        // Native square UVs preserve the supplied image's proportions and
+        // orientation. Its photographed rim replaces the invented decoration.
+        kit.mesh(plate,'Hercules and lion plate photographic face',new THREE.CircleGeometry(r,96),plateImage,0,0,.008);
+      }else{
+        for(const frac of [.69,.88,.979])kit.mesh(plate,'Painted plate rings',new THREE.TorusGeometry(r*frac,.0026,5,36),frac>.9?gilt:jade,0,0,.009);
+        for(let k=0;k<8;k++){
+          const a=k*Math.PI/4;
+          const leaf=kit.mesh(plate,'Painted rosette',new THREE.SphereGeometry(.011,8,5),jade,Math.sin(a)*.032,Math.cos(a)*.032,.009);
+          leaf.scale.set(.66,1.8,.20);leaf.rotation.z=-a;
+        }
       }
       for(const side of [-1,1])kit.box(cabinet,'Brass display easel',.009,.027,.066,x+side*.037,y+.0135,.041,pulls);
     }

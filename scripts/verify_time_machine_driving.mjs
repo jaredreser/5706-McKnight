@@ -70,7 +70,7 @@ check('only the 1987 child can mount the visible machine from reachable ground',
   const {controller}=fixture([],{mount:false});
   const approach=side(),prompt=controller.interactionTarget(approach);
   assert(prompt&&/Drive Time Machine/.test(prompt.label));
-  for(const [year,role]of [[1981,'child'],[1981,'parent'],[1987,'parent'],[2026,'child'],[2026,'parent']]){
+  for(const [year,role]of [[1981,'baby'],[1987,'baby'],[2026,'baby'],[1981,'child'],[1981,'parent'],[1987,'parent'],[2026,'child'],[2026,'parent']]){
     profile=getPerspectiveProfile(year,role);yard.setEra(year);
     assert.equal(controller.enter(cart,{...approach,y:profile.eyeHeight}),false);
     assert.equal(prompt.activate(),false,'a stale prompt cannot bypass the current visitor profile');
@@ -178,14 +178,14 @@ check('shared walking colliders follow the cart and restore only after a clear e
 });
 
 check('hiding the yard or changing role or era stops the ride and preserves its parking place',()=>{
-  for(const change of ['hidden','parent','1981','2026']){
+  for(const change of ['hidden','baby','parent','1981','2026']){
     const {controller}=fixture();run(controller,.9,{forward:1,steer:.5});const parked=machine.getPose();
     if(change==='hidden')yard.setVisible(false);
-    else if(change==='parent')profile=getPerspectiveProfile(1987,'parent');
+    else if(change==='baby'||change==='parent')profile=getPerspectiveProfile(1987,change);
     else {profile=getPerspectiveProfile(Number(change),'child');yard.setEra(profile.year);}
     controller.update(.2,{forward:1});
     assert.equal(controller.active,null);assert.deepEqual(machine.getPose(),parked);
-    if(change==='parent')assert(cart.colliders.every(box=>box.enabled));
+    if(change==='baby'||change==='parent')assert(cart.colliders.every(box=>box.enabled));
     else {assert.equal(cart.group.visible,false);assert(cart.colliders.every(box=>box.enabled===false));}
     profile=getPerspectiveProfile(1987,'child');yard.setEra(1987);yard.setVisible(true);
     assert(cart.group.visible);assert(cart.colliders.every(box=>box.enabled));assert.deepEqual(machine.getPose(),parked);

@@ -54,7 +54,7 @@ export function createCycleRidingController({THREE,site,photoProps,garage,collid
     for(const wing of [h.westWing,h.eastWing])if(wing)buildingVolumes.push({name:'House rear wing',minX:wing.x0+inset,maxX:wing.x1-inset,minZ:wing.z0+inset,maxZ:rear+.02});
   }
   const profile=()=>getProfile()||{};
-  const allowed=cycle=>profile().role==='child'&&cycle.isAvailable(profile().year);
+  const allowed=cycle=>(profile().role==='child'||(profile().role==='baby'&&cycle.kind==='tricycle'))&&cycle.isAvailable(profile().year);
   const own=(box,cycle)=>box.furnishingId===cycle.id||box.itemId===cycle.id||box.cycleId===cycle.id;
   const usable=(box,cycle)=>box.enabled!==false&&!own(box,cycle);
   function inWorld(x,z,radius=0){return x-radius>=bounds.x0&&x+radius<=bounds.x1&&z-radius>=bounds.z0&&z+radius<=bounds.z1;}
@@ -73,13 +73,13 @@ export function createCycleRidingController({THREE,site,photoProps,garage,collid
   }
   function eyeHeight(cycle){
     if(Number.isFinite(cycle.seatedEyeHeight))return cycle.seatedEyeHeight;
-    const eye=Number.isFinite(profile().eyeHeight)?profile().eyeHeight:1.143;
+    const eye=Number.isFinite(profile().eyeHeight)?profile().eyeHeight:1.016;
     return cycle.kind==='bicycle'?.72+eye*.40:.33+eye*.50;
   }
   function pathClear(a,b,cycle,radius=tuning.avatarRadius){
     const fa=surfaceHeight(a.x,a.z),fb=surfaceHeight(b.x,b.z);
     if(!Number.isFinite(fa)||!Number.isFinite(fb)||Math.abs(fb-fa)>tuning.maxStep)return false;
-    const floor=Math.min(fa,fb),top=Math.max(fa,fb)+Math.max(.40,profile().eyeHeight||1.143)+.12;
+    const floor=Math.min(fa,fb),top=Math.max(fa,fb)+Math.max(.40,profile().eyeHeight||1.016)+.12;
     for(const box of colliders){
       if(!usable(box,cycle)||(box.maxY??Infinity)<=floor+.045||(box.minY??-Infinity)>=top)continue;
       if(segmentHit(a,b,box,radius))return false;
@@ -167,7 +167,7 @@ export function createCycleRidingController({THREE,site,photoProps,garage,collid
   function entryDistance(cycle,player){
     if(!allowed(cycle)||!player||![player.x,player.z].every(Number.isFinite)||!inWorld(player.x,player.z,tuning.avatarRadius))return Infinity;
     const floor=surfaceHeight(player.x,player.z);
-    if(Number.isFinite(player.y)&&Math.abs(player.y-(profile().eyeHeight||1.143)-floor)>.42)return Infinity;
+    if(Number.isFinite(player.y)&&Math.abs(player.y-(profile().eyeHeight||1.016)-floor)>.42)return Infinity;
     const local=toLocal(cycle,player.x,player.z),b=cycle.localBounds;
     const edge=toWorld(cycle,clamp(local.x,b.min.x,b.max.x),clamp(local.z,b.min.z,b.max.z));
     const distance=Math.hypot(player.x-edge.x,player.z-edge.z);
@@ -175,13 +175,13 @@ export function createCycleRidingController({THREE,site,photoProps,garage,collid
     return distance;
   }
   function nearestCycle(player){
-    if(active||profile().role!=='child')return null;
+    if(active||!['baby','child'].includes(profile().role))return null;
     let nearest=null,distance=tuning.entryDistance;
     for(const cycle of cycles){const d=entryDistance(cycle,player);if(d<=distance){nearest=cycle;distance=d;}}
     return nearest;
   }
   function enter(cycleOrId,player){
-    if(active||profile().role!=='child')return false;
+    if(active||!['baby','child'].includes(profile().role))return false;
     const cycle=typeof cycleOrId==='string'?cycles.find(entry=>entry.id===cycleOrId):cycleOrId;
     if(!cycle||!cycles.includes(cycle)||!allowed(cycle)||!Number.isFinite(entryDistance(cycle,player)))return false;
     active={cycle,vehicle:cycle,speed:0,steering:0,distance:0,blocked:false,lastObstacle:null,entrySide:toLocal(cycle,player.x,player.z).x>=0?1:-1,
@@ -197,7 +197,7 @@ export function createCycleRidingController({THREE,site,photoProps,garage,collid
       lastExit=exit();if(active)release();return;
     }
     if(!Number.isFinite(dt)||dt<=0)return;
-    const state=active,cycle=state.cycle,p=cycle.group.position,baby=profile().year===1981;
+    const state=active,cycle=state.cycle,p=cycle.group.position,baby=profile().role==='baby';
     const bike=cycle.kind==='bicycle',throttle=finiteInput(input.forward),steer=finiteInput(input.steer);
     if(state.paused){
       if(!throttle&&!steer&&!input.boost)return;

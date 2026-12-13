@@ -9,11 +9,13 @@ grounds.group.updateMatrixWorld(true);neighborhood.group.updateMatrixWorld(true)
 const hit=(x,z)=>new THREE.Raycaster(new THREE.Vector3(x,30,z),new THREE.Vector3(0,-1,0)).intersectObject(grounds.group,true).filter(h=>h.object.isMesh)[0];
 assert.equal(site.street.z1-site.street.z0,7.6);
 assert.deepEqual(site.lot,{x0:-12.38,x1:9.24,z0:-29.78,z1:9.24});
-assert.equal(neighborhood.metadata.houseCount,19);
+assert.equal(neighborhood.metadata.houseCount,22);
+assert.equal(neighborhood.metadata.rearHouseCount,3);
 let triangles=0;
 const neighborhoodMeshes=[];neighborhood.group.traverse(object=>{if(object.isMesh)neighborhoodMeshes.push(object);});
 for(const mesh of neighborhoodMeshes){
-  assert.equal(mesh.userData.monochrome,true);
+  if(mesh.userData.keepColor)assert.equal(mesh.parent.name,'Clinky wooden bicycle ramp in 1987');
+  else assert.equal(mesh.userData.monochrome,true);
   triangles+=(mesh.geometry.index?.count??mesh.geometry.attributes.position.count)/3*(mesh.isInstancedMesh?mesh.count:1);
   for(const attr of Object.values(mesh.geometry.attributes))for(const value of attr.array)assert.ok(Number.isFinite(value));
 }

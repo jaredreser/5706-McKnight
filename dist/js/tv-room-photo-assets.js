@@ -1,10 +1,12 @@
-// These small textures contain only the photographed drawings and visible
-// fish-pillow fabric. Full photographs use the separate television slideshow.
+// The drawings and visible fish-pillow fabric use their documented crops.
+// The middle shelf plate uses the complete supplied WebP at native resolution.
+// Other full photographs use the separate television slideshow.
 export const tvRoomArtwork={
   portrait:{filename:'drawing-portrait.webp',width:192,height:272,textureKey:'drawingPortraitTexture',aspectKey:'drawingPortraitAspect',name:'Original childhood portrait drawing',reference:'IMG_9961.jpeg'},
   landscape:{filename:'drawing-landscape.webp',width:384,height:272,textureKey:'drawingLandscapeTexture',aspectKey:'drawingLandscapeAspect',name:'Original childhood landscape drawing',reference:'IMG_9961.jpeg'},
   abstract:{filename:'drawing-abstract.webp',width:256,height:200,textureKey:'drawingAbstractTexture',aspectKey:'drawingAbstractAspect',name:'Original childhood abstract drawing',reference:'IMG_9961.jpeg'},
   fishPillow:{filename:'fish-pillow.webp',width:208,height:200,textureKey:'fishPillowTexture',aspectKey:'fishPillowAspect',name:'Photographed fish-pillow fabric',reference:'IMG_9946.jpeg'},
+  herculesPlate:{filename:'hercules-lion-plate.webp',width:1254,height:1254,textureKey:'herculesPlateTexture',aspectKey:'herculesPlateAspect',name:'Original Hercules and lion display plate image',reference:'7B13DB9D-CE4E-4A3A-9DE3-5701322BE587.webp'},
 };
 for(const entry of Object.values(tvRoomArtwork))entry.url=new URL(`../assets/tv-room/${entry.filename}`,import.meta.url);
 

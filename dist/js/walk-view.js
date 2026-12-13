@@ -1,10 +1,10 @@
 /* Perspective heights are measured from the current walking surface in metres.
  * They change the viewer, never the scale of the house or its belongings.
  */
-export const perspectiveRoles = Object.freeze(['parent', 'child']);
+export const perspectiveRoles = Object.freeze(['baby', 'child', 'parent']);
 
 function makeProfile(year, role, eyeHeight, label, heightLabel, heightDescription, walkSpeed) {
-  const isCrawling = year === 1981 && role === 'child';
+  const isCrawling = role === 'baby';
   const isVisitor = year === 2026;
   return Object.freeze({
     role,
@@ -20,29 +20,23 @@ function makeProfile(year, role, eyeHeight, label, heightLabel, heightDescriptio
     label,
     heightLabel,
     heightDescription,
-    description: `${isVisitor ? 'Visitor' : label} · ${heightLabel}`,
+    description: label,
     isCrawling,
     canDriveCars: role === 'parent',
-    canRideCycles: role === 'child',
-    canPlay: role === 'child',
+    canRideCycles: role === 'baby' || role === 'child',
+    canPlay: role === 'baby' || role === 'child',
   });
 }
 
-const profiles = Object.freeze({
-  1981: Object.freeze({
-    parent: makeProfile(1981, 'parent', 1.6764, 'Mother', '5′6″', '5 feet 6 inches', 1.75),
-    child: makeProfile(1981, 'child', .3048, 'Baby', '12″', '12 inches', .35),
+// Each viewpoint keeps its requested height in every era. The year selects
+// the remembered surroundings, independently of the visitor's viewpoint.
+const profiles = Object.freeze(Object.fromEntries([1981, 1987, 2026].map(year => [
+  year, Object.freeze({
+    baby: makeProfile(year, 'baby', .3048, 'Baby', '12″', '12 inches', .35),
+    child: makeProfile(year, 'child', 1.016, 'Child', '40″', '40 inches', 1.25),
+    parent: makeProfile(year, 'parent', 1.397, 'Parent', '55″', '55 inches', 1.75),
   }),
-  1987: Object.freeze({
-    parent: makeProfile(1987, 'parent', 1.905, 'Father', '6′3″', '6 feet 3 inches', 1.75),
-    child: makeProfile(1987, 'child', 1.143, 'Child', '45″', '45 inches', 1.25),
-  }),
-  // Time travel changes the surroundings, not the visitor's age or stature.
-  2026: Object.freeze({
-    parent: makeProfile(2026, 'parent', 1.905, 'Father', '6′3″', '6 feet 3 inches', 1.75),
-    child: makeProfile(2026, 'child', 1.143, 'Child', '45″', '45 inches', 1.25),
-  }),
-});
+])));
 
 export function getPerspectiveProfile(year = 1987, role = 'parent') {
   const viewYear = Number(year);

@@ -9,6 +9,7 @@ import {buildHouse} from '../dist/js/house.js';
 import {buildGrounds} from '../dist/js/grounds.js';
 import {buildVehicles} from '../dist/js/vehicles.js';
 import {createCycleRidingController,cycleRidingTuning} from '../dist/js/cycle-riding.js';
+import {getPerspectiveProfile} from '../dist/js/walk-view.js';
 
 const close=(actual,expected,tolerance=.001)=>assert.ok(Math.abs(actual-expected)<tolerance,`${actual} is not within ${tolerance} of ${expected}`);
 let passed=0;
@@ -16,11 +17,11 @@ function check(name,test){test();passed++;console.log(`PASS ${name}`);}
 const photoProps=buildPhotoProps(THREE,site),garage=buildGarageContents(THREE,site);
 const cycles=[...photoProps.rideables,...garage.rideables];
 const flatSite={bounds:{x0:-200,x1:200,z0:-200,z1:200},yardHeight:0};
-let profile={role:'child',year:1987,eyeHeight:1.143};
+let profile=getPerspectiveProfile(1987,'child');
 function run(controller,seconds,input={forward:1}){for(let index=0;index<Math.ceil(seconds*120);index++)controller.update(1/120,input);}
 function side(cycle,offset=.32){return {x:cycle.bounds.min.x-offset,z:cycle.group.position.z,y:profile.eyeHeight};}
 function fixture(kind='bicycle',extras=[],options={}){
-  profile={role:'child',year:options.year||1987,eyeHeight:options.year===1981?.3048:1.143};
+  profile=getPerspectiveProfile(options.year||1987,options.role||'child');
   photoProps.setVisible(true);garage.setVisible(true);photoProps.setEra(profile.year);garage.setEra(profile.year);
   cycles.forEach((cycle,index)=>{cycle.setRiding(false);cycle.updatePose({x:100+index*10,y:0,z:100,yaw:0});});
   const cycle=cycles.find(entry=>entry.kind===kind);cycle.updatePose({x:0,y:0,z:0,yaw:0});
@@ -62,15 +63,22 @@ check('both cycles accelerate, steer, coast, brake and reverse at child-sized sp
   run(controller,.25,{forward:-1});assert(controller.active.speed>0&&controller.active.speed<3,'reverse input initially brakes');
 });
 
-check('the 1981 baby tricycle stays slow even while boost is held',()=>{
-  const {controller,cycle}=fixture('tricycle',[],{year:1981});
-  run(controller,4,{forward:1,boost:true});close(controller.active.speed,cycleRidingTuning.babySpeed);
-  assert(cycle.group.position.z> -1.5&&cycle.group.position.z<-.9);
-  run(controller,2,{forward:-1});close(controller.active.speed,-cycleRidingTuning.babyReverse);
-  const camera=controller.cameraPose();assert(camera.position.y<.55&&camera.position.y>.40);
-  const later=fixture('tricycle');run(later.controller,3,{forward:1,boost:true});
-  profile={...profile,year:1981,eyeHeight:.3048};garage.setEra(1981);
-  later.controller.update(.01,{forward:1,boost:true});assert(later.controller.active.speed<=cycleRidingTuning.babySpeed);
+check('Baby rides the tricycle slowly in either era while Child keeps ordinary riding speed',()=>{
+  for(const year of [1981,1987]){
+    const {controller,cycle}=fixture('tricycle',[],{year,role:'baby'});
+    run(controller,4,{forward:1,boost:true});close(controller.active.speed,cycleRidingTuning.babySpeed);
+    assert(cycle.group.position.z> -1.5&&cycle.group.position.z<-.9);
+    run(controller,2,{forward:-1});close(controller.active.speed,-cycleRidingTuning.babyReverse);
+    const camera=controller.cameraPose();assert(camera.position.y<.55&&camera.position.y>.40);
+    controller.release();
+    const child=fixture('tricycle',[],{year,role:'child'});run(child.controller,3,{forward:1,boost:true});
+    close(child.controller.active.speed,cycleRidingTuning.tricycleBoost);
+    profile=getPerspectiveProfile(year,'baby');child.controller.update(.01,{forward:1,boost:true});
+    assert(child.controller.active.speed<=cycleRidingTuning.babySpeed);child.controller.release();
+  }
+  const bicycle=fixture('bicycle',[],{role:'baby',mount:false});
+  assert.equal(bicycle.controller.interactionTarget(side(bicycle.cycle)),null);
+  assert.equal(bicycle.controller.enter(bicycle.cycle,side(bicycle.cycle)),false,'Baby cannot ride the child bicycle');
 });
 
 check('parents, hidden cycles, stale actions and absent eras cannot authorize a ride',()=>{
@@ -79,9 +87,9 @@ check('parents, hidden cycles, stale actions and absent eras cannot authorize a 
   profile={...profile,role:'parent'};
   assert.equal(controller.interactionTarget(side(cycle)),null);assert.equal(prompt.activate(),false);assert.equal(controller.enter(cycle,side(cycle)),false);
   profile={...profile,role:'child'};photoProps.setVisible(false);assert.equal(controller.enter(cycle,side(cycle)),false);
-  photoProps.setVisible(true);photoProps.setEra(1981);profile={...profile,year:1981,eyeHeight:.3048};
+  photoProps.setVisible(true);photoProps.setEra(1981);profile=getPerspectiveProfile(1981,'child');
   assert.equal(controller.enter(cycle,side(cycle)),false);
-  photoProps.setEra(1987);profile={...profile,year:1987,eyeHeight:1.143};assert(controller.enter(cycle,side(cycle)));
+  photoProps.setEra(1987);profile=getPerspectiveProfile(1987,'child');assert(controller.enter(cycle,side(cycle)));
   run(controller,.5);const before=cycle.group.position.clone();profile={...profile,role:'parent'};
   controller.update(.2,{forward:1});assert.equal(controller.active,null);assert(cycle.group.position.equals(before));
   profile={...profile,role:'child'};assert(controller.enter(cycle,{...side(cycle),z:cycle.group.position.z}));
@@ -170,9 +178,9 @@ check('new era obstacles relocate a parked cycle while retaining stable collisio
   const {controller,cycle,colliders}=fixture('bicycle');controller.release();
   const obstruction={name:'New era furniture',minX:-.4,maxX:.4,minZ:-.8,maxZ:.8,minY:0,maxY:2};colliders.push(obstruction);
   const refs=[...cycle.colliders],parked=cycle.group.position.clone();
-  photoProps.setEra(1981);profile={...profile,year:1981,eyeHeight:.3048};
+  photoProps.setEra(1981);profile=getPerspectiveProfile(1981,'child');
   assert.deepEqual(controller.clearNewObstacles([obstruction]),[]);assert(cycle.group.position.equals(parked),'hidden 1987 bicycle keeps its parking location');
-  photoProps.setEra(1987);profile={...profile,year:1987,eyeHeight:1.143};
+  photoProps.setEra(1987);profile=getPerspectiveProfile(1987,'child');
   assert.deepEqual(controller.clearNewObstacles([obstruction]),[cycle.id]);
   assert(cycle.bounds.max.x<obstruction.minX||cycle.bounds.min.x>obstruction.maxX||cycle.bounds.max.z<obstruction.minZ||cycle.bounds.min.z>obstruction.maxZ);
   refs.forEach((record,index)=>assert.strictEqual(cycle.colliders[index],record));
@@ -181,7 +189,7 @@ check('new era obstacles relocate a parked cycle while retaining stable collisio
 check('the real garage tricycle stops at its closed door and rides outside when it opens',()=>{
   const house=buildHouse(THREE,site,{}),grounds=buildGrounds(THREE,site),vehicles=buildVehicles(THREE,site);
   const cycle=house.garage.rideables[0],actualPhoto=buildPhotoProps(THREE,site);
-  profile={role:'child',year:1987,eyeHeight:1.143};
+  profile=getPerspectiveProfile(1987,'child');
   const controller=createCycleRidingController({THREE,site,photoProps:actualPhoto,garage:house.garage,
     colliders:[...house.colliders,...grounds.colliders,...vehicles.colliders,...actualPhoto.colliders],surfaceHeight,getProfile:()=>profile});
   const access={x:cycle.group.position.x+.70,z:cycle.group.position.z,y:site.garage.wallY+profile.eyeHeight};

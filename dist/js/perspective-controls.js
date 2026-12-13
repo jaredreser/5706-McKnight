@@ -1,7 +1,7 @@
 import { getPerspectiveProfile, perspectiveRoles } from './walk-view.js';
 
 /* Role changes are guarded before painting or notifying the walking controller.
- * Reading the year afresh keeps both buttons correct when the era changes.
+ * All three viewpoints keep their height when the era changes.
  */
 export function createPerspectiveControls({
   document,
@@ -26,13 +26,9 @@ export function createPerspectiveControls({
       if (!perspectiveRoles.includes(role)) continue;
       const profile = getPerspectiveProfile(year, role);
       const selected = role === perspective;
-      const roleLabel = role === 'parent' ? 'Parent' : 'Child';
-      const posture = profile.isCrawling ? 'Baby crawling' : profile.isVisitor ? `${profile.label} visiting from ${profile.originYear}` : profile.label;
       button.classList.toggle('selected', selected);
       button.setAttribute('aria-pressed', String(selected));
-      button.setAttribute('aria-label', `${roleLabel} view, ${posture}, ${profile.heightDescription} above the floor, ${year}`);
-      const detail = document.querySelector(`#perspective-${role}-detail`);
-      if (detail) detail.textContent = profile.description;
+      button.setAttribute('aria-label', `${profile.label} view`);
     }
     return getPerspectiveProfile(year, perspective);
   }

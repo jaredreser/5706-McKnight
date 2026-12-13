@@ -13,33 +13,36 @@ If a browser blocks automatic sound, the first tap, click or keypress starts pla
 ## Latest reference and movement corrections
 
 - **Reference colors and furniture:** the parents' bed now has pale blue bedding, salmon shams with a broad red-orange stripe, and a salmon-peach blanket from `IMG_0127(2).jpeg`. `IMG_0071(2).jpeg` guides the reddish tan dining walls, long white chair rail three feet above the floor, and the northwest living-room Lincoln desk's dark top, scalloped apron and curved legs.
-- **Movement and doors:** tables and chairs throughout the game allow walking through, including desks, stools, benches, sofas and couches. Entrance doors stay stable when the game starts, and the child's closet doors no longer trap the visitor. Parent and Child controls sit below the other buttons.
+- **Movement and doors:** tables and chairs throughout the game allow walking through, including desks, stools, benches, sofas and couches. Entrance doors stay stable when the game starts, and the child's closet doors no longer trap the visitor. The Baby, Child and Parent buttons show their names only and sit together below the year buttons.
 - **Sizes:** the utility-room Big City 4 poster is 40% larger, the father's football cutout is 50% taller, and the garage rug is half its previous width and depth. Onyx is 40% smaller and sleeps on his side in the passage beside the west neighbor's house.
 - **Placement:** paper towels moved two feet left. The light blue cushion sits between the green chair's arms. The Astros cap's H and star face into the room. Alphie takes the green car box's upper position; that box moves down beside the rabbit. The hanging fern occupies the southeast patio corner beside the small window.
 - **Outdoor details:** the 1981 belt swing becomes the yellow-rope trapeze in the same bay in 1987, without a beam extension. Fixed rear planks provide the fort climb. Clinky's wood-colored ramp sits near the curb in the street and launches westward. Mailbox names remain on their two sides only.
+- **Middle bookcase plate:** the TV-room bookcase's middle display plate uses the exact supplied Hercules and lion image, copied unchanged and shown upright on its circular face at the existing shelf position.
 - **Sound and graphics:** both songs remain in the repeating playlist, with sound on at each fresh visit and a visible off toggle. Mirrors retain polished silver surfaces; live reflection passes are disabled to reduce rendering work.
 
 ## Discover 2026 through the Time Machine
 
-In **1987**, choose **Child**, walk to the Time Machine on the driveway, and press **Space** or tap **Drive Time Machine** to get in. Use the **arrow keys**, **WASD** or the **touch joystick** to drive and steer. Its bicycle handlebars, fork and front wheel turn together, and the sign uses uneven white chalk lettering in a child's handwriting. Press **Space** or tap **Get out** to leave the cart.
+In **1987**, choose **Child**, walk to the Time Machine on the driveway, and press **Space** or tap **Drive Time Machine** to get in. Use the **arrow keys**, **WASD** or the **touch joystick** to drive and steer. Its bicycle handlebars, fork and front wheel turn together, and the sign uses uneven white chalk lettering in a child's handwriting. Press **Space** or tap **Get out of Time Machine** to leave the cart.
 
-While riding, select the separate **Travel to 2026** button when ready. The first-person view settles into the inner tube, then reveals the future with the **garage doors automatically closed**. The **2026** year button appears after this first trip and stays unlocked in that browser. The earlier years remain available, and either perspective can use the earned future button. A fresh browser cannot bypass discovery with a `?year=2026` link.
+While riding, select the separate **Travel to 2026** button when ready. The first-person view settles into the inner tube, then reveals the future with the **garage doors automatically closed**. The **2026** year button appears after this first trip and stays unlocked in that browser. The earlier years remain available, and all three perspectives can use the earned future button. A fresh browser cannot bypass discovery with a `?year=2026` link.
 
 The future has the modern reference photographs' cool gray roof, pale exterior finishes, a huge spreading oak at the exact childhood oak's root, a low palm-like plant across the front walkway, and much fuller shrubs. The whole surrounding neighborhood appears in color. Its trees and bushes also grow between eras. The approved 1981 and 1987 front-oak sizes remain, and the backyard trees and shrubs are visibly larger in the later childhood setting.
 
 In 2026, the house and garage have **no childhood furniture or belongings**. The backyard contains only the larger trees and overgrown bushes, with permanent paving, fences, and buildings retained. The fort, swings, sandbox, hammock, pool, patio furniture, hanging fern, shelf, bug box, bicycles, tricycle, Time Machine, and old family cars are absent. Hidden objects also lose their collision and interaction targets. Returning to a childhood year restores that year's scene.
 
-The child visiting 2026 remains **45 inches** high and the parent remains **6 ft 3 in**. They are visitors from the later childhood setting. [Future controls, photo interpretation and verification](docs/FUTURE_2026.md).
+The three perspectives keep the same heights in 2026 as in both childhood years: **Baby, 12 inches (0.3048 m)**; **Child, 40 inches (1.016 m)**; and **Parent, 55 inches (1.397 m)**. [Future controls, photo interpretation and verification](docs/FUTURE_2026.md).
 
-## Parent and Child perspectives
+## Baby, Child and Parent perspectives
 
-The **Parent** and **Child** buttons sit beneath the other controls and switch the first-person view. In **1981**, the Parent is the mother at 5 ft 6 in and the Child crawls slowly at 12 inches above the floor. In **1987**, the Parent is 6 ft 3 in and the Child is 45 inches high. The selected role follows the year without changing the scale of the home.
+The **Baby**, **Child** and **Parent** buttons sit together underneath the year buttons and display only those names. They select fixed first-person heights above the current floor: **12 inches (0.3048 m)** for Baby, **40 inches (1.016 m)** for Child and **55 inches (1.397 m)** for Parent. Each role keeps its height and movement speed in **1981, 1987 and 2026**. Baby crawls slowly; the default is 1987 Parent. The home and belongings retain their existing scale.
 
-The Parent can drive the cars. The Child can ride the bicycle and tricycle, drive the Time Machine in 1987, climb the fixed planks on the back of the fort, move around on its platform, choose the blue slide, and swing. Use **Space** or touch **Interact** for the displayed action. Role changes safely leave the active activity before updating the perspective. [Controls, permissions, heights and transition details](docs/parent-child-play.md).
+All three roles can explore and use the available ordinary household interactions. Parent can drive the cars. Child can ride the bicycle and tricycle, drive the Time Machine in 1987, climb the fixed planks on the back of the fort, move around on its platform, choose the blue slide, and swing. Baby can ride the tricycle slowly and use the toddler swing in 1981. Use **Space** or touch **Interact** for the displayed action. Role changes safely leave the active activity before updating the perspective. [Controls, permissions, heights and transition details](docs/parent-child-play.md).
 
-Only the **Child** sees the red glass behind the garage, the Jeep's decorative machine-gun turret, and a sleeping black Labrador in the passage between the west neighbor’s house and the shared fence. Switching to **Parent** hides these details while keeping the Jeep itself available. The dog remains a child-only detail in all three years; the glass and family Jeep remain absent in 2026.
+**Baby and Child** see the red glass behind the garage, the Jeep's decorative machine-gun turret, and a sleeping black Labrador in the passage between the west neighbor’s house and the shared fence. Switching to **Parent** hides these memories while keeping the Jeep itself available in the childhood years. The dog appears for Baby and Child in all three years; the glass and family Jeep remain absent in 2026.
 
 ## Neighbors, keepsakes and Space Invaders
+
+Three background houses stand beyond the property fence to the **north, northwest and northeast**, with rear gardens and fences. Their designs provide approximate neighborhood context.
 
 The remembered neighbor names appear on both sides of the curbside mailboxes. Their street-facing fronts have no name signs:
 
@@ -52,11 +55,11 @@ The remembered neighbor names appear on both sides of the curbside mailboxes. Th
 
 In **1987 Child** view, ride the red bicycle to the wooden ramp **in the street beside Clinky’s curb**. Approach from its low eastern end, pedal west up the slope and ride off the lip to jump. The ramp keeps its natural wood color in the historical neighborhood. The modeled wheels follow the boards and the airborne bicycle lands under gravity. The ramp is absent in 1981 and 2026, and the tricycle does not jump from it.
 
-The sleeping black Labrador is **Onyx**, now 40% smaller and resting on his side farther back between the neighbor’s house and the shared fence. In Child view, approach him and press **Space** or tap **Check on Onyx** to see **“Onyx is sleeping.”**
+The sleeping black Labrador is **Onyx**, now 40% smaller and resting on his side farther back between the neighbor’s house and the shared fence. In Baby or Child view, approach him and press **Space** or tap **Check on Onyx** to see **“Onyx is sleeping.”**
 
 A navy **Houston Astros cap**, with a mesh back, curved stitched bill, orange star and white H, rests on the north drawer chest in 1981 and the north desk in 1987. A small seated **Mickey Mouse** sits on the yellow bed in 1987. Both are absent in the empty 2026 house.
 
-Mother’s computer now plays **Space Invaders**, with a blue background and white pixel characters. Approach it and press **Space** or tap **Play Space Invaders**. Use **Left / Right** or **A / D** to move and **Space** to fire; touch controls support simultaneous movement and firing. **Pause**, **New game** and **Return to room** are available, and **Esc** returns to the office. The game has scores, three lives, enemy shots, successive waves and game over. Its actual CRT and the play view share the same game screen. Both perspectives can play in 1981 and 1987. [Full controls](docs/parent-child-play.md#space-invaders-on-mothers-computer).
+Mother’s computer now plays **Space Invaders**, with a blue background and white pixel characters. Approach it and press **Space** or tap **Play Space Invaders**. Use **Left / Right** or **A / D** to move and **Space** to fire; touch controls support simultaneous movement and firing. **Pause**, **New game** and **Return to room** are available, and **Esc** returns to the office. The game has scores, three lives, enemy shots, successive waves and game over. Its actual CRT and the play view share the same game screen. All three perspectives can play in 1981 and 1987. [Full controls](docs/parent-child-play.md#space-invaders-on-mothers-computer).
 
 ## Room, year and bicycle corrections
 
@@ -733,7 +736,7 @@ node scripts/verify_neighborhood.mjs
 | `dist/js/neighborhood.js` | Generic surrounding ranch houses, mature oaks and street furniture |
 | `dist/js/property-color.js` | Historical final-output grayscale outside the property, original color everywhere in 2026, with existing childhood exemptions |
 | `dist/js/era-controls.js` | Accessible year selector, guarded 2026 discovery, and persisted future unlock |
-| `dist/js/time-travel.js` | Child-only Time Machine entry, future reveal, cancellation and reduced-motion behavior |
+| `dist/js/time-travel.js` | Child's separate Travel to 2026 sequence, future reveal, cancellation and reduced-motion behavior |
 | `dist/js/landscape-growth.js` | Mature oak, low radial palm-like plant and reversible vegetation growth |
 | `dist/js/childhood-crib.js` | Inferred 1981 crib in the later bed's footprint |
 | `dist/js/childhood-changing-table.js` | Photo-based 1981 changing dresser, pad, powder container, mobile and pale lamp cabinet |
@@ -788,7 +791,7 @@ node scripts/verify_neighborhood.mjs
 | `dist/js/army-jeep.js` | Original WWII-style Jeep and decorative gun geometry |
 | `dist/js/grounds.js` | Pavement, yards, fences, low shrubs, and sapling |
 | `dist/js/neighborhood-details.js` | Four named curbside mailboxes and Clinky’s wooden bicycle ramp |
-| `dist/js/sleeping-labrador.js` | Child-only Onyx model and exact sleeping-message interaction |
+| `dist/js/sleeping-labrador.js` | Onyx model and sleeping-message interaction visible to Baby and Child |
 | `dist/js/materials.js` | Original procedural surface textures |
 | `dist/js/app.js` | Lighting, cameras, navigation, measurements, and interface |
 | `docs/REFERENCE_MEASUREMENTS.md` | Source interpretation and uncertainty |

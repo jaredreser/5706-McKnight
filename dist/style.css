@@ -64,11 +64,10 @@ body[data-future-unlocked=true] .era-controls button{padding-inline:6px}
 :is(#office-details,#child-details,#hall-details,#living-details) button{flex:1 0 auto;min-height:36px;padding:5px 6px;font-size:13px;color:#294439;background:#efebda;border:1px solid #29443940;border-radius:7px}
 :is(#office-details,#child-details,#hall-details,#living-details) button:hover,:is(#office-details,#child-details,#hall-details,#living-details) button:focus-visible{background:#dedac6}
 
-/* Parent and Child form a second row directly under the year buttons. */
+/* Baby, Child and Parent form a second row directly under the year buttons. */
 .perspective-controls{position:fixed;top:max(194px,calc(env(safe-area-inset-top,0px) + 174px));left:max(25px,env(safe-area-inset-left,0px));display:flex;gap:4px;width:248px;padding:5px;border:1px solid #e7c98a59;border-radius:11px;background:#1c392ff2;box-shadow:0 4px 20px #142d251b}
 .perspective-controls button{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:49px;padding:6px 7px;border:0;border-radius:7px;background:transparent;color:#d7dfcd;white-space:nowrap;touch-action:manipulation}
 .perspective-controls strong{font:700 17px/1.1 "McKnight Fraunces",Georgia,serif}
-.perspective-controls button span{font-size:11px;line-height:1.2;font-variant-numeric:tabular-nums}
 .perspective-controls button.selected{background:#e9ddc0;color:#253f32;box-shadow:0 1px 5px #10271f33}
 .perspective-controls button:hover:not(.selected){background:#ffffff12}
 .perspective-controls button:focus-visible{outline:2px solid #f4ce8c;outline-offset:2px}
@@ -85,8 +84,7 @@ body[data-future-unlocked=true] .era-controls button{padding-inline:6px}
   #joystick,.play-controls{bottom:115px}
 }
 @media(max-height:550px) and (orientation:landscape){
-  body{--landscape-left:max(12px,env(safe-area-inset-left,0px));--landscape-right:max(12px,env(safe-area-inset-right,0px));--landscape-era-width:160px}
-  body[data-future-unlocked=true]{--landscape-era-width:224px}
+  body{--landscape-left:max(12px,env(safe-area-inset-left,0px));--landscape-right:max(12px,env(safe-area-inset-right,0px));--landscape-era-width:224px}
   .identity,.era-controls{left:var(--landscape-left)}
   .tools{right:var(--landscape-right)}
   .compass{padding:4px;min-height:69px}
@@ -95,7 +93,6 @@ body[data-future-unlocked=true] .era-controls button{padding-inline:6px}
   .perspective-controls{top:145px;left:var(--landscape-left);width:var(--landscape-era-width);padding:4px;gap:3px}
   .perspective-controls button{min-height:44px;padding:6px 4px}
   .perspective-controls strong{font-size:16px}
-  .perspective-controls button span{font-size:10px}
   .walk-location{top:82px;left:calc(var(--landscape-left) + var(--landscape-era-width) + 12px);min-width:0;width:min(300px,calc(100vw - var(--landscape-left) - var(--landscape-right) - var(--landscape-era-width) - 12px));max-width:min(300px,calc(100vw - var(--landscape-left) - var(--landscape-right) - var(--landscape-era-width) - 12px));padding:9px 12px 11px}
   #location-name{font-size:22px}
   .room-panel{top:211px;left:var(--landscape-left);max-height:calc(100dvh - 281px)}
