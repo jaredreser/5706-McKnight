@@ -122,7 +122,7 @@ export const site = {
       // the sink, and the deeper two-light opening fits beyond the wall cabinets.
       westWindows: [
         {room:'kitchen', location:'sink', z:-8.28, width:.86, height:1.10, sillAboveFloor:1.04, panels:1, shutterWidth:.34},
-        {room:'kitchen', location:'buffet', z:-11.52, width:1.60, height:1.43, sillAboveFloor:.71, panels:2, shutterWidth:.35},
+        {room:'kitchen', location:'buffet', z:-11.08, width:1.60, height:1.43, sillAboveFloor:.71, panels:2, shutterWidth:.35},
       ],
       // IMG_0074/75 look north; IMG_0078 looks south from the northeast corner.
       // Street-to-yard order is visible. Room identities and dimensions are inferred.

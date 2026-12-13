@@ -31,7 +31,7 @@ export const furnishingRoomSummaries={
   linen:'Six-panel hall closet opposite the front doors. Use Space or Interact at the knob to open it.',
   'hall-bath':'White tiled tub and shower with the photographed ceramic soap holder, orange bath cup and turquoise pouring cup, toilet, and sink vanity.',
   ensuite:'South wall mirror, light blue tiled counter, floral picture and plant. Use Interact by the sink to pull out the wicker stool.',
-  kitchen:'A pale peninsula and overhead wood cupboards separate the cooking area from the breakfast nook. Blue tile backs the double sink and four-burner cooktop. A diagonal microwave, hanging pans, chrome blender and separate wall oven complete the kitchen.',
+  kitchen:'A long pale peninsula and matching overhead cupboards separate the cooking area from the breakfast nook. A blue-and-white china buffet and trailing plant stand in the northwest corner, with a child’s wooden table in the northeast. The rectangular breakfast table keeps the same position in both years, with different tabletop belongings. Blue tile, a double sink, four-burner cooktop, diagonal microwave and separate wall oven complete the kitchen.',
   utility:'Washer and dryer beneath the Big City Four poster, water heater, and sewing table.',
   dining:'Tan walls and a white chair rail surround the oval mahogany table and six carved chairs. The short dividing wall separates the living room; the doorway on the north wall leads into the kitchen.',
   living:'A carving, two books and a lamp stand on the chest just inside the hall. Follow the green chair and silver service to the mirrored dresser. The hatching bird sits on its own round cabinet toward the dining room.',

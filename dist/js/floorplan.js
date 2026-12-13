@@ -4,6 +4,7 @@
  * All coordinates are metres. Front/porch is +Z; backyard is -Z.
  */
 import {site} from './site.js';
+import {breakfastNookLayout} from './breakfast-layout.js';
 
 const h=site.house,t=.20,p=.12;
 const L=h.main.x0+h.wallInset+t,R=h.main.x1-h.wallInset-t;
@@ -75,7 +76,9 @@ export const floorPlan={
     room('linen','Hall closet',rect(.49,closetBack,2.35,entryEnd),[entrance.axis,(entryEnd+closetBack)/2],'closet',1.54),
   ],
   walls:[
-    horizontal('utility-kitchen',-12.55,L,W,[['utility-entry',-4.12,.90]]),
+    // Both north-up kitchen sketches place this door west of the child's
+    // northeast table. The earlier inferred doorway occupied that corner.
+    horizontal('utility-kitchen',-12.55,L,W,[['utility-entry',breakfastNookLayout.utilityDoorX,.90]]),
     // Keep the north jamb, but extend the opening 0.50 m toward the cookie
     // counter so its navy tiles and jar are visible from the TV-room center.
     vertical('kitchen-family',sharedWallX,kitchenFamilyLayout.northReturnZ,-6.75,[['kitchen-family-opening',-10.00,2.25,'opening']]),
@@ -119,6 +122,7 @@ export const floorPlan={
     ['entry','linen','linen-entry'],
   ],
   reviewNotes:[
+    'The breakfast-nook photographs and both north-up sketches place the child table in the northeast corner, east of the utility doorway. That internal opening is fitted farther west along the same wall; exterior doors and the room outlines remain fixed. The northwest china hutch and breakfast table use photo-based furniture, with the main table sharing one footprint in both years.',
     'Room positions and connections follow the sketch; wall lines have been squared inside the existing exterior.',
     'The living room matches the family-room width, and the dining room matches the main kitchen width. Their shared dividing axis continues south as a short wall, with a broad passage around its tip. The kitchen doorway opens from the dining room. The return length is an estimate pending the new wall photograph.',
     'Jared confirmed a solid wall beside the television, north of the family-room bookcase. The family/hall partition now meets the courtyard wall, closing the extra 1.40 m northern bypass while retaining the hall doorway and the kitchen opening.',

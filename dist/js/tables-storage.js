@@ -5,6 +5,8 @@ import {buildStereo} from './tv-room-stereo.js';
  */
 import {createFurnishingKit} from './furnishing-kit.js';
 import {breakfastDetails} from './kitchen-photo-details.js';
+import {addBreakfastTables} from './breakfast-tables.js';
+import {breakfastNookLayout} from './breakfast-layout.js';
 import {buildFormalDiningSet} from './formal-dining-set.js';
 
 import {familyShelf} from './family-shelf.js';
@@ -144,23 +146,7 @@ export function buildTablesStorage(THREE,site,plan,assets={}){
   buildFormalDiningSet(THREE,kit);
   table({id:'living-coffee-table',name:'Living-room coffee table',roomId:'living',x:-1.50,z:-4.30,width:1.30,depth:.72,height:.44},{lowerShelf:true});
 
-  // Compact kitchen tables are separate from the built-in cabinet/appliance
-  // module. Chair positions preserve the route toward both utility doors.
-  // Clearance only for the new photographed peninsula. Nook detailing is
-  // deferred; keep the north chair clear of the existing child's stool.
-  const breakfastClearanceX=.40;
-  const breakfast=table({id:'kitchen-breakfast-table',sourcePhoto:'IMG_0102.jpeg',name:'Polished kitchen table with blue placemats and a brass flower vase',roomId:'kitchen',x:-5.85+breakfastClearanceX,z:-10.60,width:1.05,depth:.85,height:.75},{top:chestnut,legs:oak});
-  breakfastDetails(THREE,kit,breakfast,board);
-  chair({id:'breakfast-chair-north',name:'Kitchen chair',roomId:'kitchen',x:-5.85,z:-11.32,yaw:0},{mat:oak});
-  chair({id:'breakfast-chair-south',name:'Kitchen chair',roomId:'kitchen',x:-5.85+breakfastClearanceX,z:-9.88,yaw:Math.PI},{mat:oak});
-  // A small westward move keeps the turn to both rear entrances open after
-  // the shared kitchen/TV-room divider moves. The table and stool keep size.
-  const kidsTableShiftX=plan.kitchenFamilyLayout?.kidsTableShiftX??0;
-  table({id:'kitchen-kids-table',name:'Small kitchen kids table',roomId:'kitchen',x:-5.00+kidsTableShiftX,z:-12.05,width:.80,depth:.48,height:.52},{top:lightWood,legs:oak});
-  const stool=kit.item({id:'kitchen-child-stool',name:'Small kitchen stool',roomId:'kitchen',x:-5.00+kidsTableShiftX,z:-11.48,width:.33,depth:.33,height:.335,category:'furniture',symbol:'chair'});
-  board(stool,'small stool seat',.33,.33,.035,.30,oak,{radius:.035});
-  for(const sx of [-1,1])for(const sz of [-1,1])kit.box(stool,'small stool leg',.028,.30,.028,sx*.115,.15,sz*.115,oak);
-  for(const sx of [-1,1])kit.box(stool,'stool side stretcher',.022,.022,.23,sx*.115,.125,0,oak);
+  const breakfastNook=addBreakfastTables(THREE,kit,{board,breakfastDetails,layout:breakfastNookLayout});
 
   // The low photographed play table and rocking chair are built in childhood-bedroom.js.
   cabinet({id:'child-drawers',eras:[1981],name:'Child’s drawer chest',roomId:'child',x:5.98,z:-4.45,width:1.40,depth:.46,height:.82,notes:'Drawer chest stays beneath the paired closets; shifted 0.72 m west to keep drawers approachable beside the east-wall bed.'},{drawers:3,mat:oak,drawerOnly:true});
@@ -307,5 +293,7 @@ export function buildTablesStorage(THREE,site,plan,assets={}){
     }
   }
 
-  return kit.finish();
+  const result=kit.finish();
+  result.group.userData.breakfastNook=breakfastNook;
+  return result;
 }

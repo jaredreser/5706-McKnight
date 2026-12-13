@@ -3,6 +3,8 @@
  * No new remodel date is inferred from those frames. Measurements in metres.
  * Cabinet fronts look down local +Z. No photograph is mapped onto the room.
  */
+import {site} from './site.js';
+
 export function kitchenDetails(T,kit,{B,C,M,group,pipe,chrome,dark,wood,glass,navyTiles,tileGrout,blue}){
   const iron=kit.material('Blackened iron cabinet hinges and pulls',0x241c19,{roughness:.43,metalness:.37});
   const copper=kit.material('Copper canister lid bands',0xaf6d3e,{roughness:.27,metalness:.53});
@@ -152,6 +154,11 @@ export function kitchenDetails(T,kit,{B,C,M,group,pipe,chrome,dark,wood,glass,na
     const cord=kit.material('Reed shade binding thread',0x624126,{roughness:.85});
     const west=kit.item({id:'kitchen-sink-wall',name:'Kitchen tiled backsplash and sink blind',roomId:'kitchen',x:westX+.032,z:-8.73,width:3.82,depth:.064,height:2.18,yaw:Math.PI/2,collide:false,category:'wall-finish',symbol:'wall-trim',sourcePhoto:'IMG_0188.jpeg, IMG_0192.jpeg, IMG_0197.jpeg',notes:'The kitchen video shows square blue wall tiles above a smooth pale worktop. The shared finish does not assign a new remodel date.'});
     const south=kit.item({id:'kitchen-range-wall',name:'Cooktop tiled backsplash and light switch',roomId:'kitchen',x:-6.78,z:-6.845,width:1.80,depth:.07,height:1.52,yaw:Math.PI,collide:false,category:'wall-finish',symbol:'wall-trim',sourcePhoto:'IMG_0187.jpeg, IMG_0190.jpeg'});
+    // West-wall local +X points north. Stop the counter-height wall finish at
+    // the breakfast opening's south jamb, derived from the real exterior hole.
+    // This also leaves the original, higher sink-window cutout unchanged.
+    const breakfastOpening=site.house.exteriorOpenings.westWindows.find(w=>w.location==='buffet');
+    const breakfastJamb=west.position.z-(breakfastOpening.z+breakfastOpening.width/2);
     // Local Z=0 at the finished face, with the lowest row sitting on the counter.
     function splash(p,left,right,top){
       const low=.898,w=right-left,h=top-low,x=(right+left)/2,y=low+h/2;
@@ -162,13 +169,14 @@ export function kitchenDetails(T,kit,{B,C,M,group,pipe,chrome,dark,wood,glass,na
         B(p,'Blue square backsplash tile',b-a-.004,dy-.004,.005,(a+b)/2,low+j/10+dy/2,-.002,navyTiles[Math.abs(i+j*5)%3]);
       }
     }
-    splash(west,-1.91,-.88,1.50);splash(west,-.88,-.02,1.04);splash(west,-.02,1.65,1.50);
+    splash(west,-1.91,-.88,1.50);splash(west,-.88,-.02,1.04);splash(west,-.02,Math.min(1.65,breakfastJamb),1.50);
     splash(south,-.90,.90,1.52);
     // Bridge the shallow service gap between the counter backs and the wall.
-    for(const [p,w,depth,x] of [[west,3.58,.033,-.12],[south,1.79,.024,0]]){
+    const returnEnd=Math.min(1.67,breakfastJamb);
+    for(const [p,w,depth,x] of [[west,returnEnd+1.91,.033,(returnEnd-1.91)/2],[south,1.79,.024,0]]){
       B(p,'Smooth pale counter back return',w,.032,depth,x,.883,depth/2-.006,blue);
     }
-    for(const [wall,x] of [[south,.242],[west,1.53]]){
+    for(const [wall,x] of [[south,.242],[west,Math.min(1.53,breakfastJamb-.060)]]){
       B(wall,'Amber single gang plate',.076,.122,.008,x,1.188,.006,brown);
       B(wall,'Toggle slot',.018,.034,.007,x,1.188,.012,iron);
       B(wall,'Porcelain light switch',.012,.011,.023,x,1.19,.024,pale).rotation.x=-.35;
@@ -198,7 +206,7 @@ export function kitchenDetails(T,kit,{B,C,M,group,pipe,chrome,dark,wood,glass,na
     for(let i=0;i<6;i++)B(west,'Woven blind binding',.004,.391,.016,-.835+i*.154,1.963,.03,cord);
     C(west,'Rolled bamboo blind',.030,.030,.865,-.45,1.756,.033,trim).rotation.z=Math.PI/2;
     B(west,'Window sill',.898,.024,.064,-.45,1.03,.016,wood);
-    const windowTrim=kit.item({id:'kitchen-breakfast-window',name:'Open louvered breakfast shutters and paneling',roomId:'kitchen',x:westX+.185,z:-11.42,width:2.12,depth:.37,height:2.17,yaw:Math.PI/2,collide:false,category:'wall-finish',symbol:'wall-trim'});
+    const windowTrim=kit.item({id:'kitchen-breakfast-window',name:'Open louvered breakfast shutters and paneling',roomId:'kitchen',x:westX+.185,z:-10.98,width:2.12,depth:.37,height:2.17,yaw:Math.PI/2,collide:false,category:'wall-finish',symbol:'wall-trim',notes:'The northwest china buffet stands beside this window in the 1986 video. The opening and its trim shift south together to keep the display cabinet beside the glass.'});
     // The footprint extends farther south to include the open leaf.
     const nook=group(windowTrim,'Shutter jamb',.10,0,-.14);
     B(nook,'Breakfast window oak apron',1.88,.685,.028,0,.354,-.021,wood);
@@ -208,7 +216,7 @@ export function kitchenDetails(T,kit,{B,C,M,group,pipe,chrome,dark,wood,glass,na
       const shutter=group(nook,'Open folding shutter',s*.847,1.434,.01);
       // The south leaf folds back beside the upper cabinets. The north
       // return is much shorter so its leaf opens into the room.
-      shutter.rotation.y=s<0?.14:-1.34;
+      shutter.rotation.y=s<0?.14:-Math.PI/2;
       for(const k of [-1,1]){
         B(shutter,'Louver stile',.034,1.39,.028,s*(.152+.136*k),0,0,boards[0]);
         B(shutter,'Louver rail',.244,.053,.028,s*.152,k*.666,0,wood);

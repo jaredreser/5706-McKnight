@@ -71,6 +71,7 @@ Jared identified the glass-paneled opening in `IMG_0032.jpeg` as the kitchen doo
 
 ## Interpretation of the sketch
 
+- The breakfast-nook photographs and both north-up sketches place the child table in the northeast corner, east of the utility doorway. That internal opening is fitted farther west along the same wall; exterior doors and the room outlines remain fixed. The northwest china hutch and breakfast table use photo-based furniture, with the main table sharing one footprint in both years.
 - Room positions and connections follow the sketch; wall lines have been squared inside the existing exterior.
 - The living room matches the family-room width, and the dining room matches the main kitchen width. Their shared dividing axis continues south as a short wall, with a broad passage around its tip. The kitchen doorway opens from the dining room. The return length is an estimate pending the new wall photograph.
 - Jared confirmed a solid wall beside the television, north of the family-room bookcase. The family/hall partition now meets the courtyard wall, closing the extra 1.40 m northern bypass while retaining the hall doorway and the kitchen opening.

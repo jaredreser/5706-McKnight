@@ -27,8 +27,8 @@
 <polygon points="664.347,239.392 731.32,239.392 731.32,261.58 781.2,261.58 781.2,350.9 664.347,350.9" fill="#e8e4d7" stroke="none" stroke-width="0"/>
 <polygon points="664.347,350.9 781.2,350.9 781.2,507.5 664.347,507.5" fill="#efe5cd" stroke="none" stroke-width="0"/>
 <polygon points="583.42,626.98 691.3,626.98 691.3,681.5 583.42,681.5" fill="#e8e4d7" stroke="none" stroke-width="0"/>
-<line x1="107.755" y1="432.1" x2="289.94" y2="432.1" stroke="#3f5d4b" stroke-width="6.96" stroke-linecap="butt"/>
-<line x1="342.14" y1="432.1" x2="352.021" y2="432.1" stroke="#3f5d4b" stroke-width="6.96" stroke-linecap="butt"/>
+<line x1="107.755" y1="432.1" x2="191.34" y2="432.1" stroke="#3f5d4b" stroke-width="6.96" stroke-linecap="butt"/>
+<line x1="243.54" y1="432.1" x2="352.021" y2="432.1" stroke="#3f5d4b" stroke-width="6.96" stroke-linecap="butt"/>
 <line x1="320.1" y1="501.203" x2="320.1" y2="514.75" stroke="#3f5d4b" stroke-width="6.96" stroke-linecap="butt"/>
 <line x1="320.1" y1="645.25" x2="320.1" y2="768.5" stroke="#3f5d4b" stroke-width="6.96" stroke-linecap="butt"/>
 <line x1="320.1" y1="501.203" x2="352.021" y2="501.203" stroke="#3f5d4b" stroke-width="6.96" stroke-linecap="butt"/>
@@ -144,12 +144,12 @@
 <line x1="104.275" y1="654.82" x2="104.275" y2="704.7" stroke="#6b9287" stroke-width="1.4" />
 <line x1="96.155" y1="654.82" x2="107.755" y2="654.82" stroke="#6b9287" stroke-width="1.2" />
 <line x1="96.155" y1="704.7" x2="107.755" y2="704.7" stroke="#6b9287" stroke-width="1.2" />
-<rect x="95.981" y="445.44" width="11.948" height="92.8" fill="#e1eeea" stroke="none" stroke-width="0"/>
-<line x1="99.635" y1="445.44" x2="99.635" y2="538.24" stroke="#6b9287" stroke-width="1.4" />
-<line x1="104.275" y1="445.44" x2="104.275" y2="538.24" stroke="#6b9287" stroke-width="1.4" />
-<line x1="96.155" y1="445.44" x2="107.755" y2="445.44" stroke="#6b9287" stroke-width="1.2" />
-<line x1="96.155" y1="491.84" x2="107.755" y2="491.84" stroke="#6b9287" stroke-width="1.2" />
-<line x1="96.155" y1="538.24" x2="107.755" y2="538.24" stroke="#6b9287" stroke-width="1.2" />
+<rect x="95.981" y="470.96" width="11.948" height="92.8" fill="#e1eeea" stroke="none" stroke-width="0"/>
+<line x1="99.635" y1="470.96" x2="99.635" y2="563.76" stroke="#6b9287" stroke-width="1.4" />
+<line x1="104.275" y1="470.96" x2="104.275" y2="563.76" stroke="#6b9287" stroke-width="1.4" />
+<line x1="96.155" y1="470.96" x2="107.755" y2="470.96" stroke="#6b9287" stroke-width="1.2" />
+<line x1="96.155" y1="517.36" x2="107.755" y2="517.36" stroke="#6b9287" stroke-width="1.2" />
+<line x1="96.155" y1="563.76" x2="107.755" y2="563.76" stroke="#6b9287" stroke-width="1.2" />
 <rect x="1021.55" y="605.23" width="35.38" height="44.66" fill="#c8c6b8" stroke="#777768" stroke-width="1"/>
 <text x="1039.24" y="631.04" font-size="10" fill="#264b3a" text-anchor="middle" >AC</text>
 <circle cx="100.795" cy="1143.76" r="4.8" fill="#3f5d4b"/>

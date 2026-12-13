@@ -2,6 +2,20 @@
 
 A browser walkthrough reconstructing the Reser family home at 5706 McKnight in **1981 and 1987**.
 
+## Extended peninsula and photographed breakfast nook
+
+[View the longer peninsula](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=kitchen-peninsula&year=1987) or [enter the breakfast nook](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=breakfast-nook&year=1987). Jared's correction adds another cabinet length to the west-attached peninsula, bringing its projection into the room to about **2.53 times** the previous length. A separate matching upper cabinet covers the added section, with an open gap above the worktop.
+
+The northwest china buffet follows the new video views: pale wood, lower storage, two display levels of white china with blue floral decoration, a trailing green plant and a smaller pot. A light wooden child's table and two ladder-back chairs occupy the northeast part of the nook. The breakfast table has a plain rectangular top, broad-backed chairs, two woven plant baskets, a handled caddy, papers and small shakers.
+
+The table has exactly the same **position, orientation and dimensions** in both supported years. The 1981 setting retains the blue placemats, condiment tray and brass bud vase, while the later view uses the photographed tabletop objects and the child's books and art supplies. These particular video stills are described as 1986 references; the application's established year choices remain 1981 and 1987.
+
+| Extended peninsula | Breakfast nook |
+| --- | --- |
+| ![Extended kitchen peninsula and its overhead cupboards](dist/previews/kitchen-peninsula.webp) | ![Breakfast table and northwest china buffet](dist/previews/breakfast-nook.webp) |
+
+[China buffet close view](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=breakfast-buffet&year=1987) · [Child's table](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=child-table&year=1987) · [1981 table setting](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=breakfast-nook&year=1981) · [Reference and layout decisions](docs/BREAKFAST_NOOK.md)
+
 ## Dining room and its connection to the kitchen
 
 [Enter the dining room](https://mcknight-childhood-home.scalykiwi8.chatgpt.site/?view=dining&year=1987). Its width now follows the kitchen, while the living room follows the family room. A short wall continues from the kitchen/family divider. Tan walls and a white chair rail distinguish the dining room, with the oval table and six chairs centered inside it. The north doorway enters the kitchen from the dining room.

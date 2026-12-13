@@ -75,7 +75,7 @@ const furnishings=buildFurnishings(THREE,site,floorPlan,{tvSlideshow:{texture:tv
 const props=buildPhotoProps(THREE,site);
 const laterIds=['family-mcintosh','family-window-chair','family-remote-table','family-magazine-rack','kitchen-serving-ledge','family-green-padded-chair','family-chair-chevron-afghan','family-telephone-table','family-cream-corded-telephone','family-telephone-coiled-cord','family-glass-reading-lamp','family-telephone-table-stemmed-glass','family-drawing-portrait','family-drawing-landscape','family-drawing-abstract','child-bed','child-patchwork-quilt','child-headboard-shelves','child-yellow-drummer-lamp','child-shelf','child-blue-soldier-lamp','child-stuffed-tiger','child-red-yarn-rag-doll','child-yellow-cloth-animal','child-reser-shirt','child-painted-shirt','child-family-portraits','child-taekwondo-uniform','child-comic-stack','child-table-comic','child-slot-car-racing-set','child-racing-controller','child-racing-controller-cord','child-cream-upright-toy'];
 const babyIds=['family-armchair-west','family-sofa-panda','family-wooden-crib-1981','family-crib-star-cloud-mobile-1981','child-crib-1982','child-yellow-drummer-lamp-1982','child-blue-soldier-lamp-1982','child-changing-dresser-1982','child-changing-top-cloth-1982','child-changing-pad-1982','child-baby-powder-1982','child-nursery-lamp-stand-1982','child-rainbow-mobile-1982','baby-woven-bassinet-1982','baby-walker-1982'];
-const sharedIds=['family-corner-hex-table','family-corner-brass-urn-lamp','child-photo-carpet','child-small-brown-plush','child-table','hall-bath-orange-cup','hall-bath-turquoise-container','family-yamaha','family-record-console','family-table-white-bowl','kitchen-counter-stool-west','kitchen-counter-stool-east','kitchen-counter-brown-crock','kitchen-counter-small-lidded-jar','kitchen-counter-dark-lidded-dish'];
+const sharedIds=['family-corner-hex-table','family-corner-brass-urn-lamp','child-photo-carpet','child-small-brown-plush','child-table','hall-bath-orange-cup','hall-bath-turquoise-container','family-yamaha','family-record-console','family-table-white-bowl','kitchen-buffet','kitchen-child-chair-west','kitchen-child-chair-south','breakfast-chair-north','breakfast-chair-south','breakfast-chair-east','kitchen-peninsula-upper-end'];
 
 check('photographed west kitchen surfaces and peninsula remain coherent across both eras',()=>{
   const batches=meshes(furnishings.group);
@@ -87,15 +87,49 @@ check('photographed west kitchen surfaces and peninsula remain coherent across b
     for(const part of ['smooth pale surface','Blue square backsplash tile'])assert(count(part)>0,part);
     assert.equal(count('Unbroken blue backsplash'),0,'Video references show square vertical tiles');
     assert.equal(count('raised stove control panel'),0,'Cooktop controls sit on the horizontal surface');
-    for(const part of ['Quasar nameplate','White faucet aerator','Slender auxiliary tap','Brass bud vase','Tall coral key'])assert.equal(count(part),1,part);
+    for(const part of ['Quasar nameplate','White faucet aerator','Slender auxiliary tap','Tall coral key'])assert.equal(count(part),1,part);
     assert.equal(count('Clear glass with rolled shoulder'),3);
-    assert.equal(count('Blue placemat'),4);
+    assert.equal(count('Blue placemat'),year===1981?4:0);
+    assert.equal(count('Brass bud vase'),year===1981?1:0);
     assert(count('H hinge leaf')>20&&count('Curved iron grip')>10);
     const sink=item(furnishings,'kitchen-sink');
     assert(item(furnishings,'kitchen-microwave-counter').z>sink.z);
     assert(item(furnishings,'kitchen-dishwasher').z<sink.z);
     assert.match(furnishings.getRoomSummary('kitchen'),/peninsula/);
   }
+});
+
+check('breakfast table footprint is identical in both years and the full peninsula clears the nook',()=>{
+  const table=item(furnishings,'kitchen-breakfast-table');
+  const reference={x:table.x,z:table.z,width:table.width,depth:table.depth,height:table.height,yaw:table.yaw};
+  assert.deepEqual(table.eras,[1981,1987]);
+  for(const year of [1981,1987]){
+    furnishings.setEra(year);
+    const now=item(furnishings,'kitchen-breakfast-table');
+    for(const [key,value] of Object.entries(reference))close(now[key],value);
+    assert(now.active);
+    for(const id of ['kitchen-breakfast-table','kitchen-kids-table']){
+      const batches=batchesFor(furnishings,id);
+      assert(batches.some(mesh=>mesh.userData.eras.length===2),`${id}: shared furniture geometry`);
+      for(const mesh of batches)assert.equal(effectiveVisible(mesh),mesh.userData.eras.includes(year),`${id}: tabletop era visibility`);
+    }
+    const parts=meshes(furnishings.group).filter(effectiveVisible).flatMap(mesh=>mesh.userData.parts??[]);
+    for(const name of ['Basket horizontal woven strand','Caddy pale raised hand grip','Magazine cover pale ground','Pencil cup hollow pale ceramic body'])assert.equal(parts.includes(name),year===1987,`${name}: later tabletop only`);
+    for(const id of ['kitchen-child-water-cup','kitchen-child-food-cup'])visible(furnishings,id,year===1981);
+    const peninsula=item(furnishings,'kitchen-peninsula');
+    assert(!horizontalOverlap(footprintBounds(now),footprintBounds(peninsula)),'Table must sit north of the full peninsula');
+    assert(peninsula.geometryBounds.max[0]>floorPlan.rooms.find(r=>r.id==='kitchen').label[0],'Peninsula reaches the room center');
+    const prep=item(furnishings,'kitchen-prep-counter');
+    assert(peninsula.geometryBounds.max[0]-prep.geometryBounds.max[0]>1.085,'Projecting part exceeds twice the prior 0.5425 m');
+    const upper=item(furnishings,'kitchen-peninsula-upper-end');
+    assert(upper.bottom>peninsula.height+.45,'Added upper cabinet leaves an open gap');
+    assert(upper.geometryBounds.max[0]>=peninsula.geometryBounds.max[0]-.03,'Own upper cabinet reaches the extended tip');
+    const child=item(furnishings,'kitchen-kids-table'),buffet=item(furnishings,'kitchen-buffet');
+    assert(child.x>now.x&&child.z<now.z&&buffet.x<now.x&&buffet.z<now.z,'NE child table and NW buffet');
+    const wall=floorPlan.walls.find(w=>w.id==='utility-kitchen'),door=wall.openings.find(o=>o.id==='utility-entry');
+    assert(wall.a[0]+door.center+door.width/2<child.x-child.width/2,'Utility entry stays west of the child table');
+  }
+  furnishings.setEra(1987);
 });
 
 check('1987 defaults and 1981 substitutions show exactly the intended bedroom and family-room furniture, drawings and outfits',()=>{

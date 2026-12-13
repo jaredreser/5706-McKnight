@@ -430,7 +430,10 @@ applyYear(eraControls.getYear(),{announce:false});
 const initialView=new URL(location.href).searchParams.get('view');
 const interiorViews={
   'kitchen-overview':[-5.27,-7.23,-6.90,-8.65,-.214,{height:1.585,fov:69,frameAspect:1.5}],
-  'kitchen-peninsula':[-5.16,-8.65,-6.72,-9.96,-.16,{height:1.515,fov:49,frameAspect:1.5}],
+  'kitchen-peninsula':[-5.32,-7.92,-6.32,-9.96,-.12,{height:1.515,fov:59,frameAspect:1.5}],
+  'breakfast-nook':[-4.92,-10.53,-6.45,-11.82,-.20,{height:1.53,fov:68,frameAspect:1.5}],
+  'breakfast-buffet':[-5.20,-10.65,-6.98,-12.205,-.10,{height:1.52,fov:47,frameAspect:1.5}],
+  'child-table':[-4.42,-10.96,-5.02,-12.08,-.36,{height:1.20,fov:54,frameAspect:1.5}],
   'dining':[-4.61,-2.50,floorPlan.frontRoomLayout.diningCenterX,-4.25,-.20,{height:1.45,fov:64,frameAspect:1.43}],
   'living':[-1.65,-6.283,-1.67,-2.42,-0.147,{height:1.45,fov:53,frameAspect:1.43}],
   'carving':[-0.757,-3.477,0.15,-2.702,-0.217,{height:1.409,fov:39,frameAspect:1.44}],
@@ -519,7 +522,7 @@ else if(initialView==='front-brass'){
 }else if(initialView==='kitchen'){
   chooseView('walk',[-5.25,-8.51]);walkYaw=Math.atan2(2.09,-.23);walkPitch=-.235;
 }else if(initialView==='breakfast'){
-  chooseView('walk',[-4.44,-10.13]);walkYaw=Math.atan2(1.01,.47);walkPitch=-.43;
+  chooseView('walk',[-4.92,-10.53]);walkYaw=Math.atan2(1.86,.71);walkPitch=-.28;
 }else if(initialView==='lawn-chair'){
   chooseView('walk',[1.20,-16.78]);walkYaw=Math.atan2(.50,-1.48);walkPitch=-.59;
 }else if(initialView==='garage-side'){

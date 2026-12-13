@@ -5,7 +5,8 @@
  */
 import {kitchenDetails} from './kitchen-photo-details.js';
 import {createFurnishingKit} from './furnishing-kit.js';
-import {addKitchenSnacks} from './kitchen-snacks.js';
+import {addBreakfastBuffet} from './breakfast-buffet.js';
+import {breakfastNookLayout} from './breakfast-layout.js';
 import {addKitchenVideoProps} from './kitchen-video-props.js';
 import {addKitchenPeninsula} from './kitchen-peninsula.js';
 
@@ -339,63 +340,10 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
     M(jar,'Cookie jar small molded ceramic lug handle',geometry,jarBody,side*.145,.131,0);
   }
 
-  const buffet=kit.item({id:'kitchen-buffet',name:'Kitchen buffet',roomId:'kitchen',x:-6.55,z:-12.175,width:1.50,depth:.62,height:.96,category:'cabinet',symbol:'buffet'});
-  cabinet(buffet,1.47,.865,.49,3,true);
-  B(buffet,'buffet back upstand',1.49,.055,.025,0,.920,-.255,edge);
-  const snackDetails=addKitchenSnacks(THREE,kit,{x:buffet.position.x,z:buffet.position.z,top:.900,rimMaterial:navyTiles[0]});
-
-  // IMG_9960 shows a pair of tall dark wooden stools and several rounded
-  // brown counter objects. The approved plan has no bar across its family
-  // room opening, so the stools tuck beside the existing buffet instead.
-  // No counter, appliance, doorway or snack package is moved for this detail.
-  const stoolWood=kit.material('Photographed dark brown wooden counter stools',0x4c3525,{roughness:.47});
-  function stoolRod(parent,name,a,b,r0=.016,r1=.016){
-    const p0=new THREE.Vector3(...a),p1=new THREE.Vector3(...b),delta=p1.clone().sub(p0);
-    const object=C(parent,name,r1,r0,delta.length(),...p0.add(p1).multiplyScalar(.5).toArray(),stoolWood,10);
-    object.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());return object;
-  }
-  const counterStoolIds=['kitchen-counter-stool-west','kitchen-counter-stool-east'];
-  for(const [index,x] of [-7.04,-6.47].entries()){
-    const stool=kit.item({id:counterStoolIds[index],name:index?'East dark wooden kitchen counter stool':'West dark wooden kitchen counter stool',roomId:'kitchen',x,z:-11.66,width:.43,depth:.39,height:1.035,yaw:Math.PI,category:'furniture',symbol:'chair',collide:true,
-      notes:'Pair of tall dark wooden stools visible at the counter in IMG_9960. Seat height is 0.665 m for the existing 0.900 m buffet. Their placement along this buffet is inferred so the remembered kitchen-family passage stays open.'});
-    enamelBody(stool,'Dark wooden counter stool rounded square seat',.366,.034,.340,0,.641,0,stoolWood);
-    for(const sideX of [-1,1])for(const sideZ of [-1,1]){
-      const foot=[sideX*.186,.003,sideZ*.166],top=[sideX*.147,.618,sideZ*.126];
-      stoolRod(stool,'Counter stool slightly splayed dark wooden leg',foot,top,.016,.020);
-      C(stool,'Counter stool foot in contact with floor',.016,.016,.004,sideX*.186,.002,sideZ*.166,stoolWood,10);
-      // Modest collars suggest the turned wood visible in the photograph.
-      C(stool,'Counter stool turned leg collar',.021,.021,.025,sideX*.157,.475,sideZ*.136,stoolWood,12);
-    }
-    for(const side of [-1,1]){
-      stoolRod(stool,'Counter stool low side foot stretcher',[side*.170,.245,-.148],[side*.170,.245,.148],.014,.014);
-      stoolRod(stool,'Counter stool front and rear foot stretcher',[-.170,.290,side*.148],[.170,.290,side*.148],.014,.014);
-      stoolRod(stool,'Counter stool tall back upright',[side*.158,.610,-.140],[side*.169,1.010,-.167],.019,.018);
-    }
-    B(stool,'Counter stool dark seat apron',.320,.074,.022,0,.580,.140,stoolWood);
-    for(const y of [.824,.981])enamelBody(stool,'Counter stool broad wooden back rail',.334,.044,.032,0,y,-.162,stoolWood);
-  }
-  const potteryBrown=kit.material('Photographed rounded brown kitchen pottery',0x795d45,{roughness:.40,wood:false});
-  const potteryDark=kit.material('Photographed dark brown glazed pottery lids',0x382e24,{roughness:.29,wood:false});
-  function potteryItem(def){return kit.item({roomId:'kitchen',bottom:.900,category:'detail',symbol:'bowl',collide:false,supportId:'kitchen-buffet',supportTopAboveFloor:.900,sourcePhoto:'IMG_9960.jpeg',...def});}
+  // The newly supplied nook views replace the earlier inferred buffet/bar
+  // arrangement with the northwest china hutch in its photographed location.
+  const breakfastBuffet=addBreakfastBuffet(THREE,kit,breakfastNookLayout);
   function potteryShell(parent,name,profile,mat){return M(parent,name,new THREE.LatheGeometry(profile.map(p=>new THREE.Vector2(...p)),28),mat);}
-  const crock=potteryItem({id:'kitchen-counter-brown-crock',name:'Rounded brown pottery crock on the kitchen counter',x:-6.80,z:-12.305,width:.214,depth:.214,height:.257,
-    notes:'Rounded brown pottery silhouette partly visible on the counter in IMG_9960. Its size, rim, unseen reverse and buffet placement are estimates; no maker or contents are assumed.'});
-  potteryShell(crock,'Brown pottery broad rounded body',[[0,0],[.061,0],[.070,.008],[.092,.042],[.104,.102],[.102,.160],[.086,.209],[.071,.230],[.074,.243],[.078,.247],[.076,.253],[.068,.253],[.065,.242],[.067,.232],[.079,.209],[.094,.158],[.096,.104],[.084,.046],[.062,.012],[0,.012]],potteryBrown);
-  const crockLip=M(crock,'Brown pottery softly rolled rim',new THREE.TorusGeometry(.072,.005,6,32),potteryBrown,0,.251,0);crockLip.rotation.x=Math.PI/2;
-  C(crock,'Brown crock shaded inner base',.061,.061,.003,0,.014,0,potteryDark,24);
-
-  const smallJar=potteryItem({id:'kitchen-counter-small-lidded-jar',name:'Small rounded brown jar with a dark lid',x:-6.33,z:-12.325,width:.148,depth:.148,height:.215,
-    notes:'The small rounded brown counter object and dark top in IMG_9960 guide this plain glazed vessel. Exact lid profile, dimensions and placement are inferred.'});
-  potteryShell(smallJar,'Small brown jar rounded body',[[0,0],[.045,0],[.052,.009],[.070,.039],[.073,.100],[.062,.158],[.046,.176],[.044,.181],[0,.181]],potteryBrown);
-  potteryShell(smallJar,'Small jar dark domed lid',[[0,.178],[.048,.178],[.052,.182],[.050,.188],[.036,.195],[0,.199]],potteryDark);
-  M(smallJar,'Small dark pottery lid knob',new THREE.SphereGeometry(.011,12,8),potteryDark,0,.203,0);
-
-  const liddedDish=potteryItem({id:'kitchen-counter-dark-lidded-dish',name:'Low dark lidded dish on the kitchen counter',x:-7.05,z:-12.040,width:.190,depth:.190,height:.078,
-    notes:'A low dark lid-like counter object appears between the rounded vessels in IMG_9960. This small covered dish is an estimated interpretation, with no assumed brand or function.'});
-  potteryShell(liddedDish,'Low dark rounded covered dish',[[0,0],[.058,0],[.068,.005],[.084,.018],[.090,.033],[.093,.039],[0,.039]],potteryDark);
-  potteryShell(liddedDish,'Low dish shallow domed lid',[[0,.039],[.092,.039],[.094,.042],[.087,.047],[.060,.056],[.020,.062],[0,.062]],potteryDark);
-  C(liddedDish,'Dark dish small lid handle stem',.007,.009,.010,0,.065,0,potteryDark,10);
-  const lidKnob=M(liddedDish,'Dark dish oval lid knob',new THREE.SphereGeometry(1,12,8),potteryDark,0,.072,0);lidKnob.scale.set(.015,.006,.011);
 
   // IMG_0024 resolves Jared's two small feeding pieces: a handled cup
   // and a rounded orange-red dish on a light base. They move indoors at his
@@ -410,9 +358,10 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
   const childDishSeam=kit.material('Child food dish fine lid seam',0xb73723,{roughness:.43,wood:false});
   const childDishBase=kit.material('Photographed pale food dish base',0xeee7d4,{roughness:.41,wood:false});
   const childSpoon=kit.material('Small pale feeding spoon',0xe8dfca,{roughness:.36,wood:false});
-  const childTableTop=.520,childTableShiftX=plan.kitchenFamilyLayout?.kidsTableShiftX??0;
-  function feedingPiece(def){return kit.item({roomId:'kitchen',bottom:childTableTop,category:'detail',symbol:'bowl',collide:false,eras:[1981,1987],supportId:'kitchen-kids-table',supportTopAboveFloor:childTableTop,sourcePhoto:'IMG_0024.jpeg',...def});}
-  const waterCup=feedingPiece({id:'kitchen-child-water-cup',name:'Silver handled childhood water cup',x:-5.19+childTableShiftX,z:-12.030,width:.130,depth:.092,height:.091,
+  const childTableTop=breakfastNookLayout.childTable.height;
+  const childTableX=breakfastNookLayout.childTable.x,childTableZ=breakfastNookLayout.childTable.z;
+  function feedingPiece(def){return kit.item({roomId:'kitchen',bottom:childTableTop,category:'detail',symbol:'bowl',collide:false,eras:[1981],supportId:'kitchen-kids-table',supportTopAboveFloor:childTableTop,sourcePhoto:'IMG_0024.jpeg',...def});}
+  const waterCup=feedingPiece({id:'kitchen-child-water-cup',name:'Silver handled childhood water cup',x:childTableX-.19,z:childTableZ+.03,width:.130,depth:.092,height:.091,
     notes:'The loop-handled cup in IMG_0024, with silver finish confirmed by Jared, placed on the existing kitchen kids table as requested. Hollow 86 mm body, rolled lip and small loop handle are modeled; dimensions, water level and indoor placement are estimates. No brand or metal alloy is assumed.'});
   const cupBodyX=.017;
   const cupProfile=[[0,0],[.027,0],[.032,.003],[.034,.014],[.039,.065],[.042,.078],[.044,.082],[.043,.087],[.038,.087],[.036,.082],[.035,.074],[.030,.019],[.027,.010],[0,.010]];
@@ -421,7 +370,7 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
   pipe(waterCup,'Child water cup curved silver loop handle',[[-.036+cupBodyX,.068,0],[-.061+cupBodyX,.072,0],[-.073+cupBodyX,.055,0],[-.069+cupBodyX,.034,0],[-.040+cupBodyX,.024,0]],.0045,childCupSilver);
   const waterSurface=M(waterCup,'Child water cup still water surface',new THREE.CircleGeometry(.0342,32),childCupWater,cupBodyX,.062,0);waterSurface.rotation.x=-Math.PI/2;
 
-  const foodCup=feedingPiece({id:'kitchen-child-food-cup',name:'Orange-red childhood food cup with pale base',x:-4.96+childTableShiftX,z:-12.030,width:.290,depth:.182,height:.118,
+  const foodCup=feedingPiece({id:'kitchen-child-food-cup',name:'Orange-red childhood food cup with pale base',x:childTableX+.085,z:childTableZ+.03,width:.290,depth:.182,height:.118,
     notes:'Rounded red-orange feeding dish and pale pedestal/base visible in IMG_0024. The low domed top is interpreted as a lid, with a small spoon beside it. The 172 mm dish diameter and exact base profile are estimates; the asymmetrical spoon is contained on the existing kids table. No product identity or contents are inferred.'});
   potteryShell(foodCup,'Child food dish broad pale resting base',[[0,0],[.047,0],[.060,.0015],[.066,.004],[.064,.010],[.049,.014],[.042,.021],[.043,.028],[0,.028]],childDishBase);
   potteryShell(foodCup,'Child food dish rounded orange red bowl',[[0,.022],[.045,.022],[.050,.028],[.065,.036],[.078,.052],[.083,.071],[.084,.078],[.081,.083],[0,.083]],childDishRed);
@@ -536,25 +485,21 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
     backsplash:'Blue square vertical tiles on the west and south cooking walls in both reconstruction eras',
     separateCounter:'Dark horizontal tiles confirmed by IMG_0205–0206; established eastern counter placement and existing era treatment retained because the cropped photographs do not establish a remodel date',
     tilePitchMetres:.10,groutWidthMetres:.0024,floorChanged:false};
-  result.group.userData.layoutAdjustment={eastBankShiftX,kidsTableShiftX:childTableShiftX,cooktopOnSouthReturn:true,separateEastWallOven:true,microwaveYaw:3*Math.PI/4,tableDimensionsChanged:false,westWorkRunMoved:false,northBuffetMoved:false};
+  result.group.userData.layoutAdjustment={eastBankShiftX,childTableCenter:[childTableX,childTableZ],cooktopOnSouthReturn:true,separateEastWallOven:true,microwaveYaw:3*Math.PI/4,breakfastNookFromPhotos:true};
   result.group.userData.peninsula=peninsulaDetails;
   result.group.userData.videoProps=videoDetails;
-  result.group.userData.snacks=snackDetails;
-  result.group.userData.photoCounterDetails={sourcePhoto:'IMG_9960.jpeg',eras:[1981,1987],stoolIds:counterStoolIds,stoolSeatAboveFloor:.665,counterTopAboveFloor:.900,supportId:'kitchen-buffet',
-    potteryIds:['kitchen-counter-brown-crock','kitchen-counter-small-lidded-jar','kitchen-counter-dark-lidded-dish'],
-    placement:'Two stools along the south edge of the existing north buffet and pottery in unused counter space. Placement is inferred; the approved floor plan and wide kitchen-family opening are retained.',
-    collisions:'Stools have their own compact floor colliders. Pottery is nonblocking on the already-solid buffet.'};
-  result.group.userData.childFeedingPieces={sourcePhoto:'IMG_0024.jpeg',eras:[1981,1987],itemIds:['kitchen-child-water-cup','kitchen-child-food-cup'],supportId:'kitchen-kids-table',supportTopAboveFloor:childTableTop,
-    placement:'Silver handled water cup to the left of the red food dish on the existing low kitchen kids table, as requested. Jared confirms the cup finish; their indoor location and dimensions are inferred from the backyard photograph.',
+  result.group.userData.breakfastBuffet=breakfastBuffet;
+  result.group.userData.supersededNookPlacement={sourcePhoto:'IMG_9960.jpeg',reason:'The new 1986 nook views establish a china hutch here, replacing the inferred counter, tall stools, pottery and snack placement in this corner.'};
+  result.group.userData.childFeedingPieces={sourcePhoto:'IMG_0024.jpeg',eras:[1981],itemIds:['kitchen-child-water-cup','kitchen-child-food-cup'],supportId:'kitchen-kids-table',supportTopAboveFloor:childTableTop,
+    placement:'The earlier-year child table keeps the silver handled water cup and red food dish. The later-year table uses the books and art supplies visible in IMG_0207 and IMG_0216. Both use the same northeast table location.',
     collisions:'Nonblocking tabletop details use the existing kids table collider. The outside orange-and-yellow table/bench is built separately in the backyard.'};
   return {...result,notes:[
     'The twenty kitchen stills IMG_0187–0206 resolve smooth pale worktops along the west cooking/sink run and peninsula, with blue square tiles on the vertical backsplash. IMG_0205–0206 confirm a separate tiled horizontal counter; assigning that cropped view to the established east bank remains an inference. The images do not establish new dates or exact colors.',
-    'The west-attached peninsula and overhead cupboard return follow both north-up sketches and IMG_0198–0202. Their open gap preserves the view toward the breakfast area. The free eastern tip leaves the kitchen-family circulation route open. Dimensions and concealed construction are estimates; the breakfast furniture is reserved for a separate pass.',
+    'Jared corrected the peninsula to project more than twice as far toward the room center. Its projecting length is now 1.3725 m, with an added 0.83 m overhead cabinet and a clear eastern route. The photo-based breakfast nook is fitted north of this full-length peninsula, with a common main-table footprint across both years.',
     'IMG_0187 resolves the south cooking unit as a four-coil electric cooktop with four small surface controls, separate from the east wall oven. IMG_0188 guides the diagonal microwave, and IMG_0189–0191 guide the broad wooden canopy and hanging pans. Both reconstruction eras use these geometry corrections.',
     'Simple wood doors, dark bow handles and exposed hinges, the double sink, pasta jars and the earlier Quasar interpretation are retained. Added details include the ribbed chrome blender, toaster, pale appliance base, paper-towel roll, wire sink rack with utensil cup, soap pump, cutting board and pale lidded canister. Their proportions follow the photographs; exact brands and concealed surfaces are not inferred.',
     'IMG_0035 resolves the cookie jar as rounded tan glazed pottery with a dark reddish-brown rim, stepped lid, broad disk-topped knob and small side lugs. It replaces the ochre cylinder and cream label on the same counter. Its approximately 0.296 m body diameter and 0.309 m height are estimates; the foot rests directly on the unchanged counter top in both eras.',
-    'Cream/red/black Goldfish packaging follows the family photograph; yellow Nilla packaging follows a print ad attributed to 1983; the red/yellow Barnum’s Animals wagon is an inferred household brand based on older carton artwork. Shared period reconstructions serve both years; exact 1981/1987 editions are unverified.',
-    'IMG_9960 supplies two tall dark wooden stools and partially visible brown pottery/dark lidded counter objects. The stools use a 0.665 m seat height for the existing 0.900 m buffet; this counter placement is inferred to preserve the approved kitchen-family passage. All remain in both eras, and the snack packages are unchanged.',
-    'IMG_0024 supplies a loop-handled water cup and a rounded red-orange food dish with a light base. Jared confirms that the water cup is silver. Both sit on the existing 0.520 m-high kitchen kids table in both eras, with a small pale spoon. Their broad silhouettes follow the photo; size, hidden surfaces, water level and the lid interpretation are estimates.'
+    'IMG_0208–0210 and IMG_0215 establish a northwest china hutch with lower storage, white china with blue floral motifs, and trailing plants. This new evidence supersedes the provisional counter-and-stool placement formerly assigned to that corner. Original photo-based details remain recoverable in the project history.',
+    'IMG_0024 supplies a loop-handled water cup and a rounded red-orange food dish with a light base. Jared confirms that the water cup is silver. They sit on the 0.520 m-high northeast child table in 1981, with a small pale spoon; the later-year table holds the photographed art supplies. Their broad silhouettes follow the photo; size, hidden surfaces, water level and the lid interpretation are estimates.'
   ]};
 }
