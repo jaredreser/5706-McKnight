@@ -1,0 +1,64 @@
+#!/usr/bin/env node
+// Real geometry and state checks for the Child-only neighbor Labrador.
+import assert from 'node:assert/strict';
+import * as THREE from '../dist/vendor/three.module.min.js';
+import {site} from '../dist/js/site.js';
+import {buildNeighborhood} from '../dist/js/neighborhood.js';
+import {applyPropertyColor} from '../dist/js/property-color.js';
+
+const model=buildNeighborhood(THREE,site),dog=model.group.getObjectByName('Sleeping black Labrador on west neighbor lawn'),metadata=model.metadata.sleepingLabrador;
+const checks=[],meshes=[];dog.traverse(object=>{if(object.isMesh)meshes.push(object);});
+const visible=object=>{for(let parent=object;parent;parent=parent.parent)if(!parent.visible)return false;return true;};
+function check(name,test){test();checks.push(name);console.log(`PASS ${name}`);}
+function inside(x,z,points){let result=false;for(let i=0,j=points.length-1;i<points.length;j=i++){const [ax,az]=points[i],[bx,bz]=points[j];if((az>z)!==(bz>z)&&x<(bx-ax)*(z-az)/(bz-az)+ax)result=!result;}return result;}
+const actualBounds=()=>{const box=new THREE.Box3(),vertex=new THREE.Vector3();dog.updateWorldMatrix(true,true);for(const mesh of meshes){const p=mesh.geometry.attributes.position;for(let i=0;i<p.count;i++)box.expandByPoint(vertex.fromBufferAttribute(p,i).applyMatrix4(mesh.matrixWorld));}return box;};
+
+check('the resting dog belongs to the immediate western frontage and stays on its lawn',()=>{
+  assert(dog&&metadata);assert.equal(metadata.hostLotId,'north-west-1');
+  const host=site.neighborhood.lots.find(lot=>lot.id===metadata.hostLotId),nearest=site.neighborhood.lots.filter(lot=>lot.side==='north'&&lot.centerX<site.lot.x0).sort((a,b)=>b.centerX-a.centerX)[0];assert.equal(host,nearest);
+  assert.deepEqual(metadata.anchor,[-17.75,site.yardHeight,3.5]);
+  const bounds=actualBounds();assert(bounds.min.x>host.centerX-host.lotWidth/2&&bounds.max.x<host.centerX+host.lotWidth/2);assert(bounds.min.z>host.frontZ&&bounds.max.z<site.sidewalk.z0);
+  assert(bounds.max.x<site.lot.x0,'The dog must be in the neighboring yard, not5706');
+  const vertex=new THREE.Vector3();for(const mesh of meshes){const p=mesh.geometry.attributes.position;for(let i=0;i<p.count;i++){vertex.fromBufferAttribute(p,i).applyMatrix4(mesh.matrixWorld);assert(!inside(vertex.x,vertex.z,host.walkway.points));assert(!inside(vertex.x,vertex.z,host.driveway.points));}}
+  for(const year of [1981,1987,2026]){model.setEra(year);for(const c of model.colliders)assert(bounds.max.x<=c.minX||bounds.min.x>=c.maxX||bounds.max.y<=c.minY||bounds.min.y>=c.maxY||bounds.max.z<=c.minZ||bounds.min.z>=c.maxZ,'The dog intersects an existing tree, building or street fixture');}
+});
+
+check('actual low resting geometry includes floppy ears, closed eyes, paws and a tapered tail',()=>{
+  const parts=meshes.flatMap(mesh=>mesh.userData.parts),bounds=actualBounds(),extent=bounds.getSize(new THREE.Vector3());
+  assert.equal(parts.filter(part=>part.includes('floppy rounded Labrador ear')).length,2);assert.equal(parts.filter(part=>part.includes('peacefully closed eyelid')).length,2);
+  for(const part of ['Low relaxed Labrador rib cage','Broad Labrador head resting low','Near broad front paw','Far broad front paw','Relaxed tapered otter tail lying beside the body'])assert(parts.includes(part));
+  assert(extent.x>1.4&&extent.x<2.1);assert(extent.y>.3&&extent.y<.55);assert(bounds.min.y>=site.yardHeight&&bounds.min.y<site.yardHeight+.015);
+  assert.deepEqual(metadata.bounds,{min:bounds.min.toArray(),max:bounds.max.toArray()});
+  for(const mesh of meshes)for(const attribute of Object.values(mesh.geometry.attributes))for(const value of attribute.array)assert(Number.isFinite(value));
+  assert.equal(meshes.length,3);assert(meshes.reduce((n,mesh)=>n+mesh.geometry.attributes.position.count/3,0)<10000);
+});
+
+check('only Child perspective exposes the entire dog and its shadows in every era',()=>{
+  assert.equal(model.getPerspective(),'parent');assert.equal(dog.userData.visibleTo,'child');assert(!visible(dog));
+  for(const role of ['child','parent','child']){
+    assert.equal(model.setPerspective(role),role);
+    for(const year of [1981,1987,2026]){model.setEra(year);assert.equal(model.getPerspective(),role);assert.equal(visible(dog),role==='child');assert.equal(metadata.active,role==='child');for(const mesh of meshes){assert.equal(visible(mesh),role==='child');assert(mesh.castShadow&&mesh.receiveShadow);}}
+  }
+  model.group.visible=false;assert(meshes.every(mesh=>!visible(mesh)));model.group.visible=true;
+  assert.throws(()=>model.setPerspective('visitor'),/parent or child/);assert.equal(model.getPerspective(),'child');assert(visible(dog));
+});
+
+check('era and role changes preserve geometry and add no animal collisions or interactions',()=>{
+  const resources=meshes.map(mesh=>({mesh,geometry:mesh.geometry,material:mesh.material,positions:new Float32Array(mesh.geometry.attributes.position.array)})),colliders=[...model.colliders],bounds=actualBounds();
+  for(let cycle=0;cycle<6;cycle++)for(const role of ['parent','child'])for(const year of [1981,1987,2026]){model.setPerspective(role);model.setEra(year);}
+  resources.forEach(({mesh,geometry,material,positions},i)=>{assert.equal(meshes[i],mesh);assert.equal(mesh.geometry,geometry);assert.equal(mesh.material,material);assert.deepEqual(mesh.geometry.attributes.position.array,positions);});
+  assert.deepEqual(actualBounds(),bounds);assert.equal(model.colliders.length,colliders.length);model.colliders.forEach((collider,i)=>assert.equal(collider,colliders[i]));
+  assert(!model.colliders.some(c=>/dog|labrador/i.test(`${c.name} ${c.itemId}`)));assert.equal(metadata.collision,false);assert.equal(metadata.interaction,false);assert(!model.interactives);
+});
+
+check('neighbor ownership remains compatible with historical grayscale and full future color',()=>{
+  for(const mesh of meshes){assert.equal(mesh.userData.monochrome,true);assert.equal(mesh.material.userData.monochrome,true);assert.equal(mesh.userData.visibleTo,'child');}
+  const effect=applyPropertyColor(THREE,model.group,site.lot);
+  for(const mesh of meshes)assert.equal(mesh.material.userData.propertyColor.mode,'always-gray');
+  const sample=[.08,.095,.10,1],location=metadata.anchor;
+  const historical=effect.sampleColor(sample,location,{mode:'always-gray'});assert.equal(historical[0],historical[1]);assert.equal(historical[1],historical[2]);
+  effect.setEra(2026);assert.deepEqual(effect.sampleColor(sample,location,{mode:'always-gray'}),sample);
+  effect.setEra(1987);assert.notDeepEqual(effect.sampleColor(sample,location,{mode:'always-gray'}),sample);effect.dispose();
+});
+
+console.log(JSON.stringify({passed:true,groups:checks.length,hostLotId:metadata.hostLotId,anchor:metadata.anchor,dimensions:metadata.dimensions,drawMeshes:metadata.drawMeshes,triangleCount:meshes.reduce((n,mesh)=>n+mesh.geometry.attributes.position.count/3,0)}));

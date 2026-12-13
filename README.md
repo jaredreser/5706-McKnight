@@ -18,6 +18,8 @@ The **Parent** and **Child** buttons switch the first-person view. In **1981**, 
 
 The Parent can drive the cars. The Child can ride the bicycle and tricycle, climb the rear fort ladder, move around on its platform, choose the blue slide, and swing. Use **Space** or touch **Interact** for the displayed action. Role changes safely leave the active activity before updating the perspective. [Controls, permissions, heights and transition details](docs/parent-child-play.md).
 
+Only the **Child** sees the red glass behind the garage, the Jeep's decorative machine-gun turret, and a sleeping black Labrador on the front lawn immediately west of 5706. Switching to **Parent** hides these details while keeping the Jeep itself available. The dog remains a child-only detail in all three years; the glass and family Jeep remain absent in 2026.
+
 ## Room, year and bicycle corrections
 
 The **Lincoln desk** now stands in the northwest living-room corner, opposite the **little decanter table** in the northeast dining-room corner. The desk's walnut writing top, drawers and turned legs are estimated because the supplied views do not resolve its design. In the later **1987** setting, the original ribbed teal sofa moves to the living-room north wall, facing south. Its original geometry is reused, while the family room keeps its later pale-blue sofa. The family-room center table is completely empty in both years.

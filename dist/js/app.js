@@ -517,12 +517,16 @@ function prepareYearChange(next){
   if((cycles.active||play.active||(driving.active&&next===2026))&&!leaveActivity())return false;
   return true;
 }
+function applyPerspectiveVisibility(role=perspectiveControls?.getPerspective()??initialPerspective){
+  backyard.setPerspective(role);vehicles.setPerspective(role);neighborhood.setPerspective(role);
+}
 function applyYear(year,{announce=true}={}){
   const disabled=new Set(colliders.filter(c=>c.enabled===false));
   resetControls();driving.pause();
   detailView=null;
   house.setEra(year);furnishings.setEra(year);photoProps.setEra(year);grounds.setEra(year);backyard.setEra(year);
   neighborhood.setEra(year);vehicles.setEra(year);propertyColor.setEra(year);refreshTVPlayback();
+  applyPerspectiveVisibility();
   $('#room-drawing').setAttribute('href',year===2026?'./previews/interior-plan.svg':year===1981?'./previews/furnished-plan-1981.svg':'./previews/furnished-plan.svg');
   $('#show-furnishings').disabled=year===2026;
   // A newly visible crib or outdoor toy must not trap a visitor or parked car.
@@ -551,7 +555,7 @@ perspectiveControls=createPerspectiveControls({
     if(!point){notifyPlayer('Move into an open space to change views.');return false;}
     placeWalker(point,profile);resetControls();return true;
   },
-  onChange:()=>{detailView=null;chooseView('walk');updatePlayHUD();},
+  onChange:role=>{applyPerspectiveVisibility(role);detailView=null;chooseView('walk');updatePlayHUD();},
   onActivate:(_role,{accepted=true}={})=>{
     if(!accepted){renderer.domElement.focus({preventScroll:true});return;}
     if(timeTravel.active)return;
@@ -683,6 +687,6 @@ requestAnimationFrame(animate);
 window.mcknight={site,calibration,floorPlan,scene,renderer,house,grounds,neighborhood,propertyColor,interior,vehicles,furnishings,backyard,photoProps,driving,cycles,play,timeTravel,tvSlideshow,
   get year(){return eraControls.getYear();},setYear:eraControls.setYear,
   get futureUnlocked(){return eraControls.getFutureUnlocked();},
-  get perspective(){return perspectiveControls.getPerspective();},get profile(){return currentProfile();},setPerspective:perspectiveControls.setPerspective,
+  get perspective(){return perspectiveControls.getPerspective();},get profile(){return currentProfile();},setPerspective:role=>perspectiveControls.setPerspective(role),
   get camera(){return camera;},get view(){return view;},get player(){return {x:walkPos.x,z:walkPos.z,yaw:walkYaw};},get pose(){return playerPose();},chooseView,
   get statistics(){return{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries};}};

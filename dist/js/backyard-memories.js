@@ -901,8 +901,8 @@ export function buildBackyardMemories(THREE,site,travelTo){
   {
     const garage=site.garage,x=(garage.x0+garage.x1)/2,z=(site.lot.z0+garage.z0)/2;
     const p=makeItem('backyard-red-glass','Broken red glass behind the garage',x,z,4.10,.72,.065,{
-      symbol:'glass',confirmedPlacement:true,spatialScope:'behind-garage',
-      notes:'Jared remembers broken red shards of glass behind the garage. The angular translucent pieces are placed north of its rear wall; quantity, size and exact scatter are interpreted.'
+      symbol:'glass',confirmedPlacement:true,spatialScope:'behind-garage',visibleTo:'child',motion:'child-only-red-glass',
+      notes:'Jared remembers broken red shards of glass behind the garage, visible only through the Child perspective. The angular translucent pieces are placed north of its rear wall; quantity, size and exact scatter are interpreted.'
     });
     for(let i=0;i<34;i++){
       const xx=(random()-.5)*3.90,zz=(random()-.5)*.60,size=.035+random()*.095;
@@ -973,7 +973,22 @@ export function buildBackyardMemories(THREE,site,travelTo){
   result.group.userData={...result.group.userData,source:'Jared’s childhood layout and family photographs',drivewayTimeMachine:true,patioPhotoSet,patioGardenDetails};
   const vegetation=vegetationRoots.map(root=>anchoredBatchGrowth(THREE,result,root.id,root.anchor,colliders,root.scales));
   const stableMeshCount=(()=>{let count=0;result.group.traverse(object=>{if(object.isMesh)count++;});return count;})();
-  let outdoorVisible=true;
+  let outdoorVisible=true,perspective='parent';
+  // Isolated batches keep the shards out of every Parent view, including their
+  // reflections and shadows, without affecting other objects sharing a finish.
+  const childOnlyItems=result.items.filter(item=>item.visibleTo==='child');
+  const childOnlyMeshes=result.group.children.filter(mesh=>mesh.userData.motion==='child-only-red-glass');
+  for(const mesh of childOnlyMeshes)mesh.userData.visibleTo='child';
+  const applyPerspective=()=>{
+    const child=perspective==='child',year=result.getEra();
+    for(const mesh of childOnlyMeshes)mesh.visible=outdoorVisible&&child&&mesh.userData.eras.includes(year);
+    for(const item of childOnlyItems)item.active=child&&item.eras.includes(year);
+    result.group.userData.perspective=perspective;
+  };
+  const setPerspective=role=>{
+    if(role!=='parent'&&role!=='child')return false;
+    perspective=role;applyPerspective();return true;
+  };
   for(const collider of colliders)collider.eras=[...result.items.find(item=>item.id===collider.itemId).eras];
   const applyColliderEra=()=>{for(const collider of colliders)collider.enabled=outdoorVisible&&collider.eras.includes(result.getEra());};
   const setEra=year=>{
@@ -984,11 +999,11 @@ export function buildBackyardMemories(THREE,site,travelTo){
       stableMeshCount,stableColliderCount:colliders.length,dimensionsEstimated:true};
     for(const [material,fresh,weathered] of playsetFinishes)material.color.setHex(activeYear===1981?fresh:weathered);
     result.group.userData.playsetFinish=activeYear===1981?'Fresh light natural wood':'Darker weathered wood in the later view';
-    glider.update(0);applyColliderEra();return activeYear;
+    glider.update(0);applyColliderEra();applyPerspective();return activeYear;
   };
-  const setVisible=on=>{outdoorVisible=Boolean(on);result.setVisible(on);applyColliderEra();};
+  const setVisible=on=>{outdoorVisible=Boolean(on);result.setVisible(on);applyColliderEra();applyPerspective();};
   setEra(result.getEra());
-  return {...result,colliders,setEra,setVisible,play,update:glider.update,interactives:[glider.control,machine],notes:[
+  return {...result,colliders,setEra,setVisible,setPerspective,getPerspective:()=>perspective,play,update:glider.update,interactives:[glider.control,machine],notes:[
     'Outdoor objects follow the hand-drawn layout, later recollections and family photographs. Dimensions and concealed placement details remain provisional.',
     'The white inflatable pool follows IMG_9949, with an estimated 1.80 m outside diameter, 0.20 m rim height and about 0.10 m of shallow water. Original little blue fish and boat marks evoke its printed vinyl.',
     'The photographed hammock is an open cotton rope net with wooden spreaders, anchored directly to the garage east wall and nearby tree. Jared requested that its bed allow walking through; the garage wall and tree trunk remain solid. A small slatted child swing hangs nearby as in the March 1982 image.',
@@ -999,7 +1014,7 @@ export function buildBackyardMemories(THREE,site,travelTo){
     'The orange-and-yellow child table and low benches from IMG_0024 sit on the backyard lawn in both years. The tabletop color, thick rounded edge and orange ends are photo-supported; dimensions, hidden bench structure and placement are inferred. The matching food bowl and cup belong in the kitchen.',
     'Both basketball hoops face the street. The large hoop is mounted at the center of the garage; the other is a low plastic toy.',
     'The driveway Time Machine and the entire cable with its yellow triangular two-handled grip appear only in 1987, as Jared confirms they were absent in 1981. The Time Machine interaction is also unavailable in 1981. Yellow handhold and trolley pieces keep their original color across the boundary; the neighboring east support tree remains present and monochrome in both years.',
-    'Red glass fragments lie behind the garage. Their scatter is decorative and does not block movement.',
+    'Red glass fragments lie behind the garage in both childhood years and are visible only in Child view. Their scatter is decorative and does not block movement. They remain absent in 2026.',
     'Only solid trunks, pool water/sidewalls, play-structure parts and furniture block movement. The hammock, tree crowns, suspension ropes and cable allow walking through.',
     'The aerial-calibrated house, garage, paving and lot remain unchanged. Grounds separately models the same front oak from sapling to mature tree, growing foundation hedges and the low palm-like plant in the 2026 reference photos.',
     'Trees grow at fixed roots between 1981, 1987 and 2026. In 2026 all childhood equipment, patio objects, pots and garden fixtures disappear, leaving the larger trees and overgrown perimeter bushes. Vegetation dimensions are visual estimates.'

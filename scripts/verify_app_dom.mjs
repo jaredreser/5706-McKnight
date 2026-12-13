@@ -256,6 +256,15 @@ try{
   const near=(a,b,tolerance=1e-6)=>assert(Math.abs(a-b)<tolerance,`${a} approximately equals ${b}`);
   const spawn=()=>model.chooseView('walk',[1.35,sidewalkZ]);
   const visibleInScene=mesh=>{for(let object=mesh;object;object=object.parent)if(!object.visible)return false;return true;};
+  const assertChildDetails=()=>{
+    for(const [name,collection,historical]of [['red glass',model.backyard,true],['Jeep turret',model.vehicles,true],['sleeping Labrador',model.neighborhood,false]]){
+      const detailMeshes=new Set();
+      collection.group.traverse(object=>{if(object.userData.visibleTo==='child')object.traverse(part=>{if(part.isMesh)detailMeshes.add(part);});});
+      assert(detailMeshes.size>0,`${name} has actual isolated scene geometry`);
+      const expected=model.perspective==='child'&&(!historical||model.year!==2026);
+      for(const mesh of detailMeshes)assert.equal(visibleInScene(mesh),expected,`${name} follows the accepted role and era`);
+    }
+  };
   const {surfaceHeight}=await import(pathToFileURL(path.join(dist,'js/site.js')).href);
   const {pointInPolygon}=await import(pathToFileURL(path.join(dist,'js/floorplan.js')).href);
   const solid=[...model.house.colliders,...model.grounds.colliders,...model.neighborhood.colliders,...model.interior.colliders,...model.vehicles.colliders,...model.furnishings.colliders,...model.backyard.colliders,...model.photoProps.colliders];
@@ -537,6 +546,7 @@ try{
   assert.equal(document.querySelector('#joystick').hidden,!touchMode,'The plain movement pad remains available on touch screens only');
   assert.equal(document.querySelector('#location-name').textContent,'Front sidewalk','The larger location plaque updates from actual player position');
   assertEraItems(1987);
+  assertChildDetails();
   assert.equal(tvMaterial.userData.propertyColor,undefined,'TV material stays exempt from the exterior color treatment');
   const coloredGround=[],boundaryGround=[],roadJointBatches=[],neighborMeshes=[],neighborTree=[];
   model.grounds.group.traverse(object=>{
@@ -837,6 +847,7 @@ try{
   assert.equal(savedState.get('mcknight.future2026.unlocked.v1'),'1','The completed discovery persists.');
   assert(!futureButton.hidden&&!futureButton.disabled);assert(document.querySelector('#time-travel-transition').hidden);
   assert.equal(model.perspective,'child');near(model.pose.y-surfaceHeight(model.pose.x,model.pose.z),1.143);
+  assertChildDetails();
   assert(!blocked(model.player.x,model.player.z),'The future arrival is clear ground.');
   near(model.player.x,timeMachine.x);near(model.player.z,timeMachine.z);
   assert.equal(model.propertyColor.getState().enabled,false);
@@ -858,8 +869,10 @@ try{
   document.hidden=false;for(const fn of document.events.visibilitychange||[])fn({type:'visibilitychange'});
   assert.equal(model.tvSlideshow.getState().playing,false,'Tab visibility cannot revive the absent TV.');
   assert(model.setPerspective('parent'));near(model.pose.y-surfaceHeight(model.pose.x,model.pose.z),1.905);
+  assertChildDetails();
   assert.equal(model.driving.nearestVehicle(model.pose),null,'The future has no invisible historical cars to drive.');
   clickYear(1987);assertYearUI(1987);assert(timeMachine.isAvailable());assert.equal(model.propertyColor.getState().enabled,true);
+  assertChildDetails();
   assert(model.furnishings.group.visible);assert(model.vehicles.group.visible);assert.equal(model.tvSlideshow.getState().playing,television.getState().on);
   clickYear(2026);assertYearUI(2026);assert.equal(model.perspective,'parent','Either visitor may use the earned future button.');
   clickYear(1981);assertYearUI(1981);assert(!glide.isAvailable());
@@ -1117,6 +1130,7 @@ try{
   const selectPerspective=role=>{
     perspectives.find(button=>button.dataset.perspective===role).fire('click');tick(2);
     assert.equal(model.perspective,role);assert.equal(document.body.dataset.perspective,role);
+    assertChildDetails();
     assert.equal(document.activeElement,model.renderer.domElement,'Role buttons return keyboard control to the scene');
     for(const button of perspectives)assert.equal(button.getAttribute('aria-pressed'),String(button.dataset.perspective===role));
   };
@@ -1126,6 +1140,15 @@ try{
     assert(document.querySelector('#perspective-'+role+'-detail').textContent.includes(label));
     assert.equal(model.profile.canDriveCars,role==='parent');assert.equal(model.profile.canPlay,role==='child');
   }
+  for(const role of ['child','parent']){
+    spawn();selectPerspective(role);
+    for(const year of [1981,1987,2026,1987]){clickYear(year);assertChildDetails();}
+    for(const view of ['aerial','front','walk']){model.chooseView(view);tick(2);assertChildDetails();}
+  }
+  // Public scene controls cannot use the lower-level silent-notification option
+  // to change the role while leaving its old child-only meshes visible.
+  spawn();selectPerspective('child');
+  assert(model.setPerspective('parent',{notify:false}));assertChildDetails();
   spawn();clickYear(1981);selectPerspective('child');
   const crawlStart=player();key('ArrowUp');tick(30);key('ArrowUp',false);
   const crawlDistance=crawlStart.z-model.player.z;near(crawlDistance,.35*.016*30);
@@ -1199,6 +1222,7 @@ try{
     'default Walk startup, explicit aerial link, simplified HUD and live location title',
     'year-only button text and switch announcement, with blue sky and haze in every direction',
     '1987 default and real year-button handlers with exclusive aria/header/drawing states and canvas focus',
+    'child-only red glass, Jeep turret and sleeping western-neighbor Labrador follow real role buttons, year changes and camera views',
     'child-only Space/touch Time Machine entry, camera lowering, hidden-tab pause and cancellation before discovery',
     '2026 stays locked until arrival, persists its unlock and retains the later child or parent eye height',
     'future furniture, garage contents, cycles and historical cars are invisible and non-colliding while only backyard vegetation remains',

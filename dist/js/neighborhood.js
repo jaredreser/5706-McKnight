@@ -4,6 +4,7 @@
  * filter. Their natural materials become visible in the unlocked 2026 view.
  */
 import {landscapeEra} from './landscape-growth.js';
+import {buildSleepingLabrador} from './sleeping-labrador.js';
 export function buildNeighborhood(THREE,site,mats={}){
   const group=new THREE.Group();group.name='McKnight neighborhood context';group.userData.monochrome=true;
   const Y=site.yardHeight??.15,config=site.neighborhood,colliders=[],buildings=[],trees=[],shrubs=[],vegetation=[];
@@ -260,8 +261,14 @@ export function buildNeighborhood(THREE,site,mats={}){
   }
   const needleGeometry=new THREE.BufferGeometry();needleGeometry.setAttribute('position',new THREE.Float32BufferAttribute(needlePositions,3));needleGeometry.computeVertexNormals();needleGeometry.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(needlePositions.length/3*2),2));
   instances('Batched photographed gray pine needles',needleGeometry,pineNeedles,needleTransforms,needleColors);
+  // Use the adjacent modeled frontage, not a guessed historical address. The
+  // resting dog is on its east lawn, clear of its oak, hedges, drive and walk.
+  const westNeighbor=config.lots.filter(lot=>lot.side==='north'&&lot.centerX<site.lot.x0).sort((a,b)=>b.centerX-a.centerX)[0];
+  const sleepingLabrador=westNeighbor?buildSleepingLabrador(THREE,{x:westNeighbor.houseX+4.69,y:Y,z:westNeighbor.frontZ+3.75,yaw:-.30,hostLotId:westNeighbor.id}):null;
+  if(sleepingLabrador)group.add(sleepingLabrador.group);
+  let stableMeshCount=0;group.traverse(object=>{if(object.isMesh)stableMeshCount++;});
   group.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(group);
-  const metadata={status:config.status,buildings,trees,houseCount:config.lots.length,treeCount:trees.length,shrubCount:shrubs.length,
+  const metadata={status:config.status,buildings,trees,houseCount:config.lots.length,treeCount:trees.length,shrubCount:shrubs.length,sleepingLabrador:sleepingLabrador?.metadata??null,
     references:['IMG_9923.webp','IMG_9924.webp','IMG_9925.webp','IMG_9926.webp','IMG_9927.webp','IMG_9928.webp','IMG_9929.webp','IMG_0031.jpeg','IMG_0033.jpeg'],
     bounds:{min:bounds.min.toArray(),max:bounds.max.toArray()},junction:config.junction,
     protectedParcel:{...site.lot},protectedNeighborTree:{x:site.lot.x1+1.31,z:-25.35},
@@ -269,7 +276,11 @@ export function buildNeighborhood(THREE,site,mats={}){
     interpretation:'Nearby gabled ranch massing, low roof rhythm, mature spreading trees and street lamps follow the photos. Exact neighboring plans, tree species/positions and historical details are generic approximations. No historical address numbers are authored.'};
   group.userData={...group.userData,metadata};
   const treeSolids=colliders.filter(c=>c.type==='neighborhood-tree').map(c=>({collider:c,base:{...c},root:vegetation.find(root=>root.id===c.itemId)}));
-  let era=1987;
+  let era=1987,perspective='parent';
+  function setPerspective(role){
+    if(!['parent','child'].includes(role))throw new Error('Choose the parent or child perspective.');
+    perspective=role;sleepingLabrador?.setPerspective(role);metadata.perspective=role;return perspective;
+  }
   const rootMatrix=new THREE.Matrix4(),scaledMatrix=new THREE.Matrix4(),normal=new THREE.Vector3();
   function setEra(value){
     era=landscapeEra(value);
@@ -294,9 +305,10 @@ export function buildNeighborhood(THREE,site,mats={}){
       collider.minX=x+(base.minX-x)*sx;collider.maxX=x+(base.maxX-x)*sx;collider.minY=y+(base.minY-y)*sy;collider.maxY=y+(base.maxY-y)*sy;collider.minZ=z+(base.minZ-z)*sz;collider.maxZ=z+(base.maxZ-z)*sz;
     }
     metadata.era=era;metadata.vegetation=vegetation.map(({id,anchor,kind,scale,dimensions})=>({id,anchor:[...anchor],kind,scale:[...scale],dimensions:{...dimensions}}));
-    group.userData.vegetation={era,trees:metadata.vegetation.filter(record=>record.kind==='tree'),shrubCount:shrubs.length,stableMeshCount:group.children.length,stableColliderCount:colliders.length,dimensionsEstimated:true};
+    group.userData.vegetation={era,trees:metadata.vegetation.filter(record=>record.kind==='tree'),shrubCount:shrubs.length,stableMeshCount,stableColliderCount:colliders.length,dimensionsEstimated:true};
     return era;
   }
   setEra(1987);
-  return{group,colliders,metadata,setEra,getEra:()=>era};
+  setPerspective('parent');
+  return{group,colliders,metadata,setEra,getEra:()=>era,setPerspective,getPerspective:()=>perspective};
 }

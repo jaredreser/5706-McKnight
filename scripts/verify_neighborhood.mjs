@@ -11,12 +11,13 @@ assert.equal(site.street.z1-site.street.z0,7.6);
 assert.deepEqual(site.lot,{x0:-12.38,x1:9.24,z0:-29.78,z1:9.24});
 assert.equal(neighborhood.metadata.houseCount,19);
 let triangles=0;
-for(const mesh of neighborhood.group.children){
+const neighborhoodMeshes=[];neighborhood.group.traverse(object=>{if(object.isMesh)neighborhoodMeshes.push(object);});
+for(const mesh of neighborhoodMeshes){
   assert.equal(mesh.userData.monochrome,true);
   triangles+=(mesh.geometry.index?.count??mesh.geometry.attributes.position.count)/3*(mesh.isInstancedMesh?mesh.count:1);
   for(const attr of Object.values(mesh.geometry.attributes))for(const value of attr.array)assert.ok(Number.isFinite(value));
 }
-assert.ok(neighborhood.group.children.length<80);assert.ok(triangles<350000);
+assert.ok(neighborhoodMeshes.length<80);assert.ok(triangles<350000);
 for(const c of neighborhood.colliders){
   const overlap=Math.min(c.maxX,site.lot.x1)-Math.max(c.minX,site.lot.x0)>.001&&Math.min(c.maxZ,site.lot.z1)-Math.max(c.minZ,site.lot.z0)>.001;
   assert.ok(!overlap,`${c.name} enters the original parcel`);
@@ -56,4 +57,4 @@ for(const mesh of grounds.group.children.filter(m=>m.userData.keepColor)){
   }
   assert.ok(/lawn|grass|McKnight-Street|Landsdowne-junction|pavement-joints/.test(mesh.name),'Non-road paving was exempted from monochrome');
 }
-console.log(JSON.stringify({passed:true,houses:neighborhood.metadata.houseCount,buildings:neighborhood.metadata.buildings.length,trees:neighborhood.metadata.treeCount,drawMeshes:neighborhood.group.children.length,triangles,colliders:neighborhood.colliders.length,newDrivewayRamps:site.neighborhood.lots.length,eras:['1981','1987']}));
+console.log(JSON.stringify({passed:true,houses:neighborhood.metadata.houseCount,buildings:neighborhood.metadata.buildings.length,trees:neighborhood.metadata.treeCount,drawMeshes:neighborhoodMeshes.length,triangles,colliders:neighborhood.colliders.length,newDrivewayRamps:site.neighborhood.lots.length,eras:['1981','1987']}));

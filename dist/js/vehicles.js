@@ -36,7 +36,8 @@ export function buildVehicles(THREE,site){
       minY:bounds.min.y,maxY:bounds.max.y,enabled:true};
     colliders.push(collider);
     instances.push({id:placement.id,name:placement.name,group:car,placement,dimensions:model.dimensions,localBounds,
-      referenceNotes:model.referenceNotes||[],bounds:bounds.clone(),collider});
+      referenceNotes:model.referenceNotes||[],bounds:bounds.clone(),collider,
+      turretGroup:model.turretGroup,setPerspective:model.setPerspective});
   }
   function updatePose(vehicle,pose){
     const instance=typeof vehicle==='string'?instances.find(v=>v.id===vehicle):vehicle;
@@ -51,13 +52,19 @@ export function buildVehicles(THREE,site){
     Object.assign(c,{minX:b.min.x,maxX:b.max.x,minZ:b.min.z,maxZ:b.max.z,minY:b.min.y,maxY:b.max.y});
     return true;
   }
-  let year=1987;
+  let year=1987,perspective='parent';
+  function setPerspective(role){
+    if(role!=='parent'&&role!=='child')throw new RangeError('Choose the parent or child perspective.');
+    for(const instance of instances)instance.setPerspective?.(role);
+    perspective=role;group.userData.perspective=role;return role;
+  }
   function setEra(next){
     if(![1981,1987,2026].includes(next))throw new RangeError('Choose 1981, 1987 or 2026.');
     year=next;group.visible=next!==2026;group.userData.currentYear=next;
     for(const instance of instances)instance.collider.enabled=group.visible;
     return year;
   }
-  group.userData.note='Drivable recollection-based family vehicles retain their original colors on and off the property in the childhood years. They are absent in 2026. Mustang and Volvo body styles are first-pass interpretations pending confirmation.';
-  return {group,colliders,instances,updatePose,setEra,getEra:()=>year};
+  setPerspective(perspective);
+  group.userData.note='Drivable recollection-based family vehicles retain their original colors on and off the property in the childhood years. The Jeep turret appears only in Child view; its complete body and collision envelope are unchanged between perspectives. Family vehicles are absent in 2026. Mustang and Volvo body styles are first-pass interpretations pending confirmation.';
+  return {group,colliders,instances,updatePose,setEra,getEra:()=>year,setPerspective,getPerspective:()=>perspective};
 }

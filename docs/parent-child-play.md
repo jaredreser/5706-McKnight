@@ -15,6 +15,14 @@ The specified heights are the camera's exact distance above the current floor, g
 
 Movement speeds are interaction tuning, not historical measurements. Riding and swinging use seated viewpoints. Climbing follows the ladder, and the child can stand and move around on the fort platform at the selected year's height.
 
+## Details visible only to the child
+
+The red glass fragments behind the garage and the Jeep's complete decorative machine-gun turret appear only in **Child** view. The Parent still sees and can drive the Jeep, with its turret assembly hidden. These childhood belongings remain absent in 2026.
+
+A black Labrador sleeps on the front lawn of the neighbor immediately **west** of 5706. It has a resting head, closed eyes, floppy ears, folded legs and a relaxed tail. Only the Child can see it. The dog appears in all three years, since no year restriction was requested; it is outside the future home's empty backyard. Its exact size and resting position are interpreted from the description.
+
+Role visibility changes immediately with the Parent and Child buttons, including at initial load and after switching years. The dog and glass are visual details without collision or interaction targets.
+
 ## Controls and activities
 
 **W / Up** and **S / Down** move forward and backward. **A / Left** and **D / Right** turn. Drag the scene to look around. On a phone, use the movement pad and drag the scene to look. Tap forward, release, then hold forward again for a boost; Shift is an optional keyboard shortcut. The crawling baby does not receive a speed boost.

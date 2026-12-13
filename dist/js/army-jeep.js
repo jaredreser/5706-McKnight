@@ -1,10 +1,11 @@
 /* Original procedural WWII Willys MB-style Jeep for Jared's childhood home.
  * Local metres: X across body, Y up from ground, front points toward -Z.
- * The overhead gun is a fixed decorative game mesh, without firing behavior.
+ * The overhead gun is a fixed decorative game mesh shown only in Child view.
  * Dimensions and silhouettes are reference-led approximations, not a scan.
  */
 export function buildJeep(THREE) {
   const work=new THREE.Group();work.name='WWII army Jeep';
+  let assembly='body';
   const material=(name,color,roughness=.8,metalness=.15,extra={})=>{
     const m=new THREE.MeshStandardMaterial({color,roughness,metalness,...extra});m.name=name;return m;
   };
@@ -39,7 +40,7 @@ export function buildJeep(THREE) {
     }
   }
 
-  function mesh(name,geometry,mat,parent=work,cast=true){const o=new THREE.Mesh(geometry,mat);o.name=name;o.castShadow=cast;o.receiveShadow=true;parent.add(o);return o;}
+  function mesh(name,geometry,mat,parent=work,cast=true){const o=new THREE.Mesh(geometry,mat);o.name=name;o.castShadow=cast;o.receiveShadow=true;o.userData.vehicleAssembly=assembly;parent.add(o);return o;}
   function box(name,x,y,z,w,h,d,mat,parent=work){const o=mesh(name,new THREE.BoxGeometry(w,h,d),mat,parent);o.position.set(x,y,z);return o;}
   function roundedBox(name,x,y,z,w,h,d,r,mat,parent=work){
     r=Math.min(r,w/2,h/2,d/2);const g=new THREE.BoxGeometry(w,h,d,4,4,4),p=g.attributes.position,n=g.attributes.normal;
@@ -387,7 +388,9 @@ export function buildJeep(THREE) {
   }
   for(const z of [.760,1.100])torus('canvas roll securing webbing',.535,1.143,z,.068,.008,strap,'z',5,18);
 
-  // A stylized fixed display mount, honoring the requested family recollection.
+  // The entire imagined assembly belongs to Child view, including its base,
+  // support, shared-paint ammunition box and small dark barrel details.
+  assembly='turret';
   cylinder('decorative mount base',[0,.55,.665],[0,.60,.665],.138,olive,18);
   cylinder('decorative pedestal',[0,.60,.665],[0,1.895,.665],.036,gunmetal,14);
   for(const x of [-.075,.075])beam('decorative receiver support',[0,1.79,.665],[x,1.974,.665],.026,.024,gunmetal);
@@ -405,6 +408,7 @@ export function buildJeep(THREE) {
   box('decorative ammunition box',-.183,1.985,.555,.215,.210,.29,olive);
   box('decorative ammunition box lid',-.183,2.10,.555,.231,.025,.307,oliveEdge);
   box('decorative ammunition box latch',-.300,1.985,.555,.012,.057,.055,steel);
+  assembly='body';
 
   // Painted insignia use authored geometry, with no external image assets.
   const hoodY=(x,z)=>1.092+(z+.36)/1.085*.017-Math.abs(x)/.56*.017;
@@ -448,23 +452,30 @@ export function buildJeep(THREE) {
     }
   }
 
-  // Batch static geometry while retaining material and transparent-glass groups.
+  // The turret must never share a batch with body parts, even when their
+  // paint is identical. Hiding its parent then removes both render and shadows.
   work.updateMatrixWorld(true);
   const before=new THREE.Box3().setFromObject(work),groundOffset=-before.min.y;
   const batches=new Map();
   work.traverse(o=>{
     if(!o.isMesh)return;
-    const key=o.material.uuid+'-'+Number(o.castShadow)+'-'+Number(o.receiveShadow);
-    if(!batches.has(key))batches.set(key,{material:o.material,cast:o.castShadow,receive:o.receiveShadow,parts:[],positions:[],normals:[],uvs:[]});
+    const part=o.userData.vehicleAssembly;
+    const key=part+'-'+o.material.uuid+'-'+Number(o.castShadow)+'-'+Number(o.receiveShadow);
+    if(!batches.has(key))batches.set(key,{part,material:o.material,cast:o.castShadow,receive:o.receiveShadow,parts:[],positions:[],normals:[],uvs:[]});
     const batch=batches.get(key),g=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();g.applyMatrix4(o.matrixWorld);g.translate(0,groundOffset,0);
     const p=g.attributes.position,n=g.attributes.normal,uv=g.attributes.uv;batch.parts.push(o.name);
     for(let i=0;i<p.count;i++){batch.positions.push(p.getX(i),p.getY(i),p.getZ(i));batch.normals.push(n.getX(i),n.getY(i),n.getZ(i));batch.uvs.push(uv?.getX(i)??0,uv?.getY(i)??0);}
     g.dispose();
   });
   const group=new THREE.Group();group.name='WWII green army Jeep';
+  const bodyGroup=new THREE.Group();bodyGroup.name='Jeep body and driving fittings';
+  const turretGroup=new THREE.Group();turretGroup.name='Child-view Jeep turret';
+  turretGroup.userData={visibleTo:'child',vehicleAssembly:'turret',decorative:true};
+  group.add(bodyGroup,turretGroup);
   for(const batch of batches.values()){
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(batch.positions,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(batch.normals,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(batch.uvs,2));g.computeBoundingSphere();
-    const o=new THREE.Mesh(g,batch.material);o.name=batch.parts[0];o.userData.parts=batch.parts;o.castShadow=batch.cast;o.receiveShadow=batch.receive;group.add(o);
+    const o=new THREE.Mesh(g,batch.material);o.name=batch.parts[0];o.userData.parts=batch.parts;o.userData.vehicleAssembly=batch.part;o.castShadow=batch.cast;o.receiveShadow=batch.receive;
+    (batch.part==='turret'?turretGroup:bodyGroup).add(o);
   }
   work.traverse(o=>{if(o.isMesh)o.geometry.dispose();});
   const bounds=new THREE.Box3().setFromObject(group),size=bounds.getSize(new THREE.Vector3());
@@ -480,5 +491,13 @@ export function buildJeep(THREE) {
   group.userData.vehicle='WWII Willys MB-style army Jeep';group.userData.dimensions=dimensions;group.userData.referenceNotes=referenceNotes;group.userData.decorativeGun=true;
   group.userData.modelRevision='Detailed MB-style exterior and cabin, December 2026';
   group.userData.localBounds={min:bounds.min.toArray(),max:bounds.max.toArray()};
-  return {group,dimensions,referenceNotes};
+  group.userData.decorativeGunVisibility='child';
+  let perspective='parent';
+  function setPerspective(role){
+    if(role!=='parent'&&role!=='child')throw new RangeError('Choose the parent or child perspective.');
+    perspective=role;turretGroup.visible=role==='child';group.userData.perspective=role;
+    return role;
+  }
+  setPerspective(perspective);
+  return {group,bodyGroup,turretGroup,dimensions,referenceNotes,setPerspective,getPerspective:()=>perspective};
 }
