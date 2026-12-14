@@ -25,7 +25,7 @@ export function addChildGoldfishTable(T,kit,{x,z}){
   const lightGreen=kit.material('Fishbowl fresh green seaweed tips',0x529d43,{wood:false,roughness:.88,side:T.DoubleSide});
   const stemGreen=kit.material('Fishbowl deep green seaweed stems',0x245f32,{wood:false,roughness:.9});
   const table=kit.item({id:'child-goldfish-table',name:'Small wooden table beside the south window',roomId:'child',x,z,width,depth,height:top,
-    symbol:'table',collide:false,notes:'Small rectangular walnut table at the south window, supporting the remembered bowl of two goldfish. Dimensions are fitted estimates.'});
+    symbol:'table',collide:false,notes:'Small rectangular walnut table at the south window, empty in 1981 and supporting the remembered bowl of two goldfish in 1987. Dimensions are fitted estimates.'});
   kit.box(table,'Goldfish table softly projecting top',width,.032,depth,0,top-.016,0,wood);
   for(const sx of [-1,1])for(const sz of [-1,1]){
     kit.box(table,'Goldfish table square tapered leg',.038,top-.032,.038,sx*(width/2-.062),(top-.032)/2,sz*(depth/2-.062),edge);
@@ -37,7 +37,7 @@ export function addChildGoldfishTable(T,kit,{x,z}){
   const profile=[[.035,.09],[.085,.111],[.143,.142],[.192,.188],[.224,.245],[.242,.303],[.235,.365],[.211,.431],[.177,.484],[.174,.503]];
   const wetProfile=[[0,.105],[.031,.105],[.08,.126],[.136,.153],[.183,.196],[.214,.250],[.231,.303],[.224,.362],[.200,.429],[.196,.435],[0,.435]];
   const bowl=kit.item({id:'child-goldfish-bowl',name:'Stemmed glass fishbowl with Sillundee and Killundee',roomId:'child',x,z,width:.49,depth:.49,height:bowlHeight,bottom:top,
-    collide:false,category:'detail',symbol:'bowl',supportId:'child-goldfish-table',fishCount:2,fishNames:[...goldfishNames],
+    collide:false,category:'detail',symbol:'bowl',eras:[1987],supportId:'child-goldfish-table',fishCount:2,fishNames:[...goldfishNames],
     sourcePhotos:['IMG_0315.jpeg'],approachMessage:goldfishGreeting,waterProfile:wetProfile.slice(1,-1).map(([r,y])=>[y,r]),waterLevel,
     notes:'The supplied close photograph resolves the short glass stem, flared foot, bright red gravel and leafy green seaweed. Two small separately modeled goldfish retain their approved 40% scale. Dimensions are fitted estimates; ordinary transparent glass and water need no extra render pass.'});
   const shell=kit.mesh(bowl,'Open rounded goldfish bowl',new T.LatheGeometry(profile.map(p=>new T.Vector2(...p)),40),glass);
@@ -90,7 +90,7 @@ export function addChildGoldfishTable(T,kit,{x,z}){
   for(const [i,dx,dz,y,yaw]of [[1,-.008,-.063,.223,.28],[2,.018,.074,.148,Math.PI+.38]]){
     const id='child-goldfish-'+i;fishIds.push(id);
     const fish=kit.item({id,name:goldfishNames[i-1]+' the goldfish',roomId:'child',x:x+dx,z:z+dz,bottom:top+cupLift+y-.058*.4,width:.144,depth:.056,height:.052,yaw,
-      collide:false,category:'detail',symbol:'fish',supportId:'child-goldfish-bowl',supportMode:'swimming',goldfishIndex:i,fishName:goldfishNames[i-1]});
+      collide:false,category:'detail',symbol:'fish',eras:[1987],supportId:'child-goldfish-bowl',supportMode:'swimming',goldfishIndex:i,fishName:goldfishNames[i-1]});
     fish.scale.setScalar(.4);
     const bodyY=.058;
     oval(fish,'Goldfish '+i+' plump oval body',orange,0,bodyY,0,.099,.045,.032);

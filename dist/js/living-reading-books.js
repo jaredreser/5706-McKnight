@@ -1,5 +1,5 @@
-/* The two requested books stand on the back edge of the living-room coffee
- * table, leaving the later wooden city in place. Binding colors and compact
+/* The two requested books stand together on the dining table in both years.
+ * The later wooden city keeps its coffee-table placement. Binding colors and compact
  * hardback dimensions are interpretations, not a claim about an edition.
  */
 import {createFurnishingKit} from './furnishing-kit.js';
@@ -27,13 +27,15 @@ function coverLettering(THREE,kind){
 }
 
 export function buildLivingReadingBooks(THREE,plan,{support}={}){
-  if(!support?.geometryBounds)throw new Error('The living-room books need their existing coffee table.');
-  const kit=createFurnishingKit(THREE,plan,'Bible and Science and Health on the living-room coffee table');
+  if(!support?.geometryBounds)throw new Error('The reading books need their existing dining table.');
+  const kit=createFurnishingKit(THREE,plan,'Bible and Science and Health on the dining table');
   const top=support.geometryBounds.max[1],c=Math.cos(support.yaw),s=Math.sin(support.yaw);
-  const backZ=-support.depth/2+.020;
+  // Keep the full pair inside the oval's broad central field, with room
+  // around their bookends and clear of all six chair positions.
+  const backZ=-.10;
   const covers=[
-    {id:'living-holy-bible',title:'Holy Bible',kind:'bible',x:-.435,width:.137,height:.218,depth:.029,color:0x272622},
-    {id:'living-science-and-health',title:'Science and Health',author:'Mary Baker Eddy',kind:'science',x:-.273,width:.145,height:.222,depth:.030,color:0x243d4a},
+    {id:'living-holy-bible',title:'Holy Bible',kind:'bible',x:-.085,width:.137,height:.218,depth:.029,color:0x272622},
+    {id:'living-science-and-health',title:'Science and Health',author:'Mary Baker Eddy',kind:'science',x:.085,width:.145,height:.222,depth:.030,color:0x243d4a},
   ];
   const paper=kit.material('Reading books warm ivory paper edges',0xded5b9,{wood:false,roughness:.96});
   const lines=kit.material('Reading books fine page-edge shading',0xb0a486,{wood:false,roughness:.95});
@@ -52,10 +54,10 @@ export function buildLivingReadingBooks(THREE,plan,{support}={}){
   for(const def of covers){
     const {width:w,height:h,depth:d}=def;
     const p=kit.item({id:def.id,name:def.title+(def.author?' by '+def.author:''),title:def.title,author:def.author,
-      roomId:'living',x:support.x+def.x*c+backZ*s,z:support.z-def.x*s+backZ*c,yaw:support.yaw,
+      roomId:'dining',x:support.x+def.x*c+backZ*s,z:support.z-def.x*s+backZ*c,yaw:support.yaw,
       width:w+.004,height:h,depth:d,bottom:top-plan.floorY,collide:false,category:'detail',symbol:'book',eras:[1981,1987],
-      supportId:support.id,pose:'Upright hardback, front cover facing into the living room',confirmedTitles:true,dimensionsEstimated:true,
-      notes:'Jared requested this book on the living-room table. The compact hardback stands along the back edge, clear of the later wooden city. Cover colors, restrained gold lettering, dimensions and bookends are modeled interpretations; no edition, date or translation is asserted.'});
+      supportId:support.id,pose:'Upright hardback, front cover facing the south end of the dining table',confirmedTitles:true,dimensionsEstimated:true,
+      notes:'Jared places this book on the dining table in both childhood years. The compact hardback and its bookend stand within the oval tabletop. Cover colors, restrained gold lettering, dimensions and bookends are modeled interpretations; no edition, date or translation is asserted.'});
     const cloth=kit.material(def.title+' dark cloth binding',def.color,{wood:false,roughness:.79});
     rounded(p,def.title+' recessed paper block',w-.007,h-.007,d-.0045,.001,h/2,0,paper,.0011);
     for(const side of [-1,1])rounded(p,def.title+' cloth hard cover',w,h,.0018,0,h/2,side*(d/2-.0009),cloth,.0006);
@@ -80,7 +82,7 @@ export function buildLivingReadingBooks(THREE,plan,{support}={}){
   }
   const result=kit.finish();
   result.group.userData.readingBooks={supportId:support.id,tableTopY:top,eras:[1981,1987],
-    titles:covers.map(({id,title,author})=>({id,title,author})),placement:'Back edge of living-room coffee table',
+    titles:covers.map(({id,title,author})=>({id,title,author})),placement:'Together near the center of the dining table',
     lettering:'Legible gold serif titles and Mary Baker Eddy author credit',bindingDesignInferred:true};
   return result;
 }

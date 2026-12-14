@@ -9,6 +9,27 @@ import {addBreakfastBuffet} from './breakfast-buffet.js';
 import {breakfastNookLayout,breakfastHighchairTrayPlacement} from './breakfast-layout.js';
 import {addKitchenVideoProps} from './kitchen-video-props.js';
 import {addKitchenPeninsula} from './kitchen-peninsula.js';
+import {addKitchenSnacks} from './kitchen-snacks.js';
+
+const cupReflectionMaps=new WeakMap();
+function silverCupReflection(THREE){
+  if(cupReflectionMaps.has(THREE))return cupReflectionMaps.get(THREE);
+  // Only this indoor cup uses neutral reflections. The scene's outdoor
+  // green ground environment otherwise makes its metal read green or dull.
+  const width=128,height=64,data=new Uint8Array(width*height*4);
+  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+    const u=x/width,v=y/(height-1),firstWindow=(u-.16)/.035,secondWindow=(u-.68)/.060;
+    const ambient=v<.45?220-55*v/.45:v<.59?115:145+28*(v-.59)/.41;
+    const windowLight=60*Math.exp(-firstWindow*firstWindow)+28*Math.exp(-secondWindow*secondWindow);
+    const shade=Math.round(Math.min(255,ambient+windowLight)),index=(y*width+x)*4;
+    data[index]=data[index+1]=data[index+2]=shade;data[index+3]=255;
+  }
+  const texture=new THREE.DataTexture(data,width,height,THREE.RGBAFormat);
+  texture.name='Neutral indoor silver-cup reflections';
+  texture.mapping=THREE.EquirectangularReflectionMapping;texture.colorSpace=THREE.SRGBColorSpace;
+  texture.minFilter=THREE.LinearFilter;texture.magFilter=THREE.LinearFilter;texture.needsUpdate=true;
+  cupReflectionMaps.set(THREE,texture);return texture;
+}
 
 export const utilityPosterArtwork = {
   name: 'Big City Four',
@@ -224,6 +245,16 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
 
   const peninsulaDetails=addKitchenPeninsula(THREE,kit,{B,C,M,group,doorFace,counter,wood,dark,ivory,chrome,glass});
   const videoDetails=addKitchenVideoProps(THREE,kit,{B,C,M,group,pipe,chrome,dark,wood,ivory,glass,steel,corner,sink,prep,southWall:kitchenWalls.south});
+  // Follow the actual roll after its earlier move along the upper cabinets.
+  // Its current center is above the dishwasher's continuous .900 m worktop.
+  const towelRoll=kit.group.children.find(object=>object.userData.furnishingId===videoDetails.paperTowelId);
+  const belowTowels={x:towelRoll.position.x,yaw:westYaw,belowItemId:videoDetails.paperTowelId};
+  const snacks=addKitchenSnacks(THREE,kit,{x:towelRoll.position.x,z:towelRoll.position.z,top:.900,
+    supportId:dishwasher.userData.furnishingId,includePlate:false,placements:{
+      'kitchen-goldfish-bag':{...belowTowels,z:towelRoll.position.z+.105,eras:[1981],notes:'Jared places the Goldfish cracker bag on the kitchen counter beneath the paper-towel roll in 1981. The existing cream/red/black artwork follows IMG_9955.jpeg; the exact package edition and dimensions remain estimates.'},
+      'kitchen-animal-cracker-carton':{...belowTowels,z:towelRoll.position.z-.105,eras:[1981],notes:'Jared places the animal crackers beside the Goldfish bag beneath the paper-towel roll in 1981. The existing red-and-yellow Barnum’s carton and carry cord remain; brand and exact package edition are inferred.'},
+      'kitchen-nilla-wafers-box':{...belowTowels,z:towelRoll.position.z,eras:[1987],notes:'Jared places the vanilla wafers beneath the paper-towel roll in 1987. The existing yellow-and-red Nilla artwork follows the advertisement attributed to 1983; exact edition and dimensions remain estimates.'},
+    }});
 
   // EAST APPLIANCE BANK remains entirely south of the wide kitchen-family
   // opening. It follows the shared divider west without shrinking any
@@ -387,8 +418,10 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
   // same pieces on his highchair's eating tray at the main table's head.
   // Jared confirms that the cup is silver. The photograph does not identify
   // a brand, contents, metal alloy or precise dimensions.
-  const childCupSilver=kit.material('Remembered silver child water cup',0x8c959e,{roughness:.26,metalness:.76,wood:false});
-  const childCupLip=kit.material('Child cup softly rolled polished silver rim',0xb0bac3,{roughness:.18,metalness:.88,wood:false});
+  const childCupSilver=kit.material('Remembered silver child water cup',0xd2d2d2,{roughness:.22,metalness:1,envMapIntensity:1.05,wood:false});
+  const childCupLip=kit.material('Child cup softly rolled polished silver rim',0xf0f0f0,{roughness:.14,metalness:1,envMapIntensity:1.05,wood:false});
+  const cupEnvironment=silverCupReflection(THREE);
+  for(const material of [childCupSilver,childCupLip])if(material.envMap!==cupEnvironment){material.envMap=cupEnvironment;material.needsUpdate=true;}
   const childCupWater=kit.material('Still water inside child handled cup',0x7d9c99,{roughness:.20,transparent:true,opacity:.43,depthWrite:false,wood:false});
   const childDishRed=kit.material('Photographed orange red child food dish',0xcb492a,{roughness:.33,wood:false});
   const childDishLid=kit.material('Photographed red domed food dish lid',0xd7482e,{roughness:.30,wood:false});
@@ -664,6 +697,7 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
   result.group.userData.layoutAdjustment={eastBankShiftX,childTableCenter:[childTableX,childTableZ],childCorner:{...breakfastNookLayout.childCorner},cooktopOnSouthReturn:true,separateEastWallOven:true,microwaveYaw:3*Math.PI/4,breakfastNookFromPhotos:true};
   result.group.userData.peninsula=peninsulaDetails;
   result.group.userData.videoProps=videoDetails;
+  result.group.userData.snacks=snacks;
   result.group.userData.breakfastBuffet=breakfastBuffet;
   result.group.userData.supersededNookPlacement={sourcePhoto:'IMG_9960.jpeg',reason:'The new 1986 nook views establish a china hutch here, replacing the inferred counter, tall stools, pottery and snack placement in this corner.'};
   result.group.userData.childFeedingPieces={sourcePhoto:'IMG_0024.jpeg',eras:[1981],itemIds:['kitchen-child-water-cup','kitchen-child-food-cup'],supportId:feedingTray.id,supportTopAboveFloor:feedingTop,
@@ -675,6 +709,7 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
     'Jared corrected the peninsula to project more than twice as far toward the room center. Its projecting length is now 1.3725 m, with an added 0.83 m overhead cabinet and a clear eastern route. The photo-based breakfast nook is fitted north of this full-length peninsula, with a common main-table footprint across both years.',
     'IMG_0187 resolves the south cooking unit as a four-coil electric cooktop with four small surface controls, separate from the east wall oven. IMG_0188 guides the diagonal microwave, and IMG_0189–0191 guide the broad wooden canopy and hanging pans. Both reconstruction eras use these geometry corrections.',
     'Simple wood doors, dark bow handles and exposed hinges, the double sink, pasta jars and the earlier Quasar interpretation are retained. Added details include the ribbed chrome blender, toaster, pale appliance base, paper-towel roll, wire sink rack with utensil cup, soap pump, cutting board and pale lidded canister. Their proportions follow the photographs; exact brands and concealed surfaces are not inferred.',
+    'The existing period snack packages now rest on the worktop directly under the paper-towel roll: Goldfish and animal crackers in 1981, and vanilla wafers in 1987. Jared specifies the placement and era separation; no extra snack plate is added.',
     'IMG_0035 resolves the cookie jar as rounded tan glazed pottery with a dark reddish-brown rim, stepped lid, broad disk-topped knob and small side lugs. It replaces the ochre cylinder and cream label on the same counter. Its approximately 0.296 m body diameter and 0.309 m height are estimates; the foot rests directly on the unchanged counter top in both eras.',
     'IMG_0208–0210 and IMG_0215 establish a northwest china hutch with lower storage, white china with blue floral motifs, and trailing plants. This new evidence supersedes the provisional counter-and-stool placement formerly assigned to that corner. Original photo-based details remain recoverable in the project history.',
     'IMG_0024 supplies a loop-handled water cup and a rounded red-orange feeding bowl with a light base. Jared confirms that the cup is silver and places both on the highchair tray at the head of the main breakfast table in 1981, with the existing small pale spoon. The low blue child table is clear, and the later-year child table retains its photographed art supplies. Their broad silhouettes follow the photo; size, hidden surfaces, water level and the lid interpretation are estimates.'

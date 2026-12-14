@@ -15,6 +15,7 @@ import {buildInterior} from './interior.js';
 import {buildVehicles} from './vehicles.js';
 import {buildFurnishings,findRoomWalkPoint,furnishingRoomSummaries} from './furnishings.js';
 import {buildBackyardMemories} from './backyard-memories.js';
+import {playsetEraPoses} from './playset-era-layout.js';
 import {buildPhotoProps} from './photo-props.js';
 import {utilityPosterArtwork} from './kitchen-utility.js';
 import {createBedroomPhotoAssets,bedroomVideoArt} from './bedroom-photo-assets.js';
@@ -754,7 +755,13 @@ const interiorViews={
 };
 function openInteriorView(id){
   if(['closet-games','smu'].includes(id))interior.closetDoors.setOpen('child-closet',true);
-  const [x,z,cx,cz,pitch,detail]=interiorViews[id];
+  let [x,z,cx,cz,pitch,detail]=interiorViews[id];
+  if(id==='fort'||id==='fort-sandbox'){
+    const from=playsetEraPoses[1987],to=backyard.play.fort;
+    const delta=to.yaw-from.yaw,c=Math.cos(delta),s=Math.sin(delta);
+    const project=(px,pz)=>[to.x+(px-from.x)*c+(pz-from.z)*s,to.z-(px-from.x)*s+(pz-from.z)*c];
+    [x,z]=project(x,z);[cx,cz]=project(cx,cz);
+  }
   if(blocked(x,z))return false;
   chooseView('walk',[x,z]);walkYaw=Math.atan2(x-cx,z-cz);walkPitch=pitch;
   if(detail&&furnishings.getEra()!==2026){detailView=detail;walkPos.y=surfaceHeight(x,z)+detail.height;updatePerspectiveLens();}

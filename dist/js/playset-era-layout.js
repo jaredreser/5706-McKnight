@@ -3,13 +3,17 @@
  * delta to those batches, their solid parts and the existing play controls.
  */
 export const playsetEraPoses=Object.freeze({
-  1981:Object.freeze({x:2.8,z:-24.2,yaw:Math.PI}),
+  // From the prior early pose: eight feet west and ten feet north.
+  1981:Object.freeze({x:.3616,z:-27.248,yaw:Math.PI}),
   1987:Object.freeze({x:6,z:-20.7,yaw:.55}),
 });
 export const playsetLayoutIds=Object.freeze(['backyard-fort','backyard-fort-swings','backyard-toddler-swing']);
 
 export function bindPlaysetEraLayout(THREE,model,colliders,play){
   const ids=new Set(playsetLayoutIds),base=playsetEraPoses[1987],floorY=play.fort.floorY;
+  // The relocated early slide ends beside the separate tree-hung child seat.
+  // A small step east on dismount clears that seat without moving either toy.
+  const slideGroundByEra={1981:[-.20,0,-4.48],1987:[...play.fort.slide.ground]};
   const matrixAt=pose=>new THREE.Matrix4().makeRotationY(pose.yaw).setPosition(pose.x,floorY,pose.z);
   const inverseBase=matrixAt(base).invert();
   const transforms=new Map(Object.entries(playsetEraPoses).map(([year,pose])=>[
@@ -55,7 +59,8 @@ export function bindPlaysetEraLayout(THREE,model,colliders,play){
     item.eraPlacement={1981:{...records.get(item)[1981]},1987:{...source}};
   }
   const metadata={sourcePhoto:'IMG_0360.jpeg',dimensionsEstimated:true,
-    placements:{1981:{...playsetEraPoses[1981],facing:'south, toward the house',back:'north fence'},
+    placements:{1981:{...playsetEraPoses[1981],facing:'south, toward the house',back:'north fence',
+        shiftFromPreviousEarlyPose:{westFeet:8,northFeet:10},slideDismountStepEastMeters:.20},
       1987:{...base,facing:'established later position'}},era:1987};
   function setEra(year){
     const poseYear=year===1981?1981:1987,pose=playsetEraPoses[poseYear],delta=transforms.get(poseYear);
@@ -76,6 +81,7 @@ export function bindPlaysetEraLayout(THREE,model,colliders,play){
         eraPlacement:item.eraPlacement});
     }
     Object.assign(play.fort,pose);
+    play.fort.slide.ground=slideGroundByEra[poseYear];
     metadata.era=year;metadata.current={...pose};
     model.group.userData.playsetLayout=metadata;
     return year;

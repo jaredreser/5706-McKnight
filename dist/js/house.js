@@ -60,6 +60,11 @@ export function buildHouse(THREE, site, mats) {
   entryPaint.name='Front entrance era leaf paint';entryPaint.userData.keepColor=true;
   const entryPanelPaint=new THREE.MeshStandardMaterial({color:0xede9df,roughness:.64});
   entryPanelPaint.name='Front entrance era recessed panel paint';entryPanelPaint.userData.keepColor=true;
+  // Backyard leaves follow the front-door paint in 1981. Their separate
+  // materials leave the surrounding trim and later-era finishes intact.
+  const rearDoorPaint=m.trim.clone(),rearDoorPanelPaint=doorPanel.clone();
+  rearDoorPaint.name='Backyard door era leaf paint';rearDoorPaint.userData.keepColor=true;
+  rearDoorPanelPaint.name='Backyard door era recessed panel paint';rearDoorPanelPaint.userData.keepColor=true;
   const entryCasing=new THREE.MeshStandardMaterial({color:0xe9e3d2,roughness:.74});
   entryCasing.name='Front entrance fixed pale cream casing';entryCasing.userData.keepColor=true;
   const entryGlass=new THREE.MeshStandardMaterial({color:0x202b32,roughness:.26,metalness:.20});
@@ -979,14 +984,14 @@ export function buildHouse(THREE, site, mats) {
     if(garageDoor){
       // The white service door in IMG_0096 has a long upper panel, a short
       // lower panel and a round knob on the right as seen from the yard.
-      box('garage side painted door',0,height/2,.031,width,height,.052,m.trim,leaf);
+      box('garage side painted door',0,height/2,.031,width,height,.052,rearDoorPaint,leaf);
       for(const [bottom,top]of [[.13,.73],[.82,height-.105]]){
         const w=width-.19,h=top-bottom,cy=(top+bottom)/2;
         for(const face of [-1,1]){
-          box('garage side recessed panel',0,cy,.031+face*.027,w,h,.004,doorPanel,leaf);
+          box('garage side recessed panel',0,cy,.031+face*.027,w,h,.004,rearDoorPanelPaint,leaf);
           for(const s of [-1,1]){
-            box('garage side panel edge',s*w/2,cy,.031+face*.032,.022,h+.022,.018,m.trim,leaf);
-            box('garage side panel rail',0,cy+s*h/2,.031+face*.032,w-.022,.022,.018,m.trim,leaf);
+            box('garage side panel edge',s*w/2,cy,.031+face*.032,.022,h+.022,.018,rearDoorPaint,leaf);
+            box('garage side panel rail',0,cy+s*h/2,.031+face*.032,w-.022,.022,.018,rearDoorPaint,leaf);
           }
         }
       }
@@ -997,9 +1002,9 @@ export function buildHouse(THREE, site, mats) {
       meshScreen.name='Photographed utility dark insect screen';
       // The lower solid panel is about a third of the leaf in IMG_0080.
       const stile=.126,screenWidth=width-2*stile;
-      for(const side of [-1,1])box(label+' white screen-door stile',side*(width-stile)/2,height/2,.036,stile,height,.064,m.trim,leaf);
+      for(const side of [-1,1])box(label+' white screen-door stile',side*(width-stile)/2,height/2,.036,stile,height,.064,rearDoorPaint,leaf);
       for(const [y,railHeight]of [[.31,.62],[1.265,.05],[height-.065,.13]]){
-        box(label+' white screen-door rail',0,y,.036,screenWidth,railHeight,.064,m.trim,leaf);
+        box(label+' white screen-door rail',0,y,.036,screenWidth,railHeight,.064,rearDoorPaint,leaf);
       }
       for(const [low,high]of [[.62,1.24],[1.29,height-.13]]){
         box(label+' fine dark screen',0,(low+high)/2,.033,screenWidth,high-low,.004,meshScreen,leaf,false);
@@ -1010,19 +1015,19 @@ export function buildHouse(THREE, site, mats) {
       box(label+' screen lever',-width/2+.10,.975,.103,.116,.018,.023,m.metal,leaf);
     }else{
       const glassBottom=.84,glassTop=height-.12,glassWidth=width-.22;
-      box(label+' white lower door leaf',0,glassBottom/2,.030,width,glassBottom,.065,m.trim,leaf);
-      for(const xx of [-width/2+.055,width/2-.055])box(label+' white glazed-door stile',xx,(glassBottom+height)/2,.030,.11,height-glassBottom,.065,m.trim,leaf);
-      box(label+' white glazed-door top rail',0,height-.060,.030,width,.12,.065,m.trim,leaf);
+      box(label+' white lower door leaf',0,glassBottom/2,.030,width,glassBottom,.065,rearDoorPaint,leaf);
+      for(const xx of [-width/2+.055,width/2-.055])box(label+' white glazed-door stile',xx,(glassBottom+height)/2,.030,.11,height-glassBottom,.065,rearDoorPaint,leaf);
+      box(label+' white glazed-door top rail',0,height-.060,.030,width,.12,.065,rearDoorPaint,leaf);
       box(label+' narrow upper glazing',0,(glassBottom+glassTop)/2,.030,glassWidth,glassTop-glassBottom,.012,rearWindowGlass,leaf,false);
-      for(let i=1;i<3;i++)box(label+' white vertical glazing bar',-glassWidth/2+glassWidth*i/3,(glassBottom+glassTop)/2,.049,.022,glassTop-glassBottom,.029,m.trim,leaf);
-      for(let i=0;i<=3;i++)box(label+' white horizontal glazing bar',0,glassBottom+(glassTop-glassBottom)*i/3,.049,glassWidth,.022,.029,m.trim,leaf);
-      box(label+' subtle lower door panel',0,.42,.066,width-.22,.55,.012,doorPanel,leaf,false);
+      for(let i=1;i<3;i++)box(label+' white vertical glazing bar',-glassWidth/2+glassWidth*i/3,(glassBottom+glassTop)/2,.049,.022,glassTop-glassBottom,.029,rearDoorPaint,leaf);
+      for(let i=0;i<=3;i++)box(label+' white horizontal glazing bar',0,glassBottom+(glassTop-glassBottom)*i/3,.049,glassWidth,.022,.029,rearDoorPaint,leaf);
+      box(label+' subtle lower door panel',0,.42,.066,width-.22,.55,.012,rearDoorPanelPaint,leaf,false);
       for(const s of [-1,1]){
-        box('kitchen lower panel molding',s*(width-.22)/2,.42,.072,.022,.57,.02,m.trim,leaf);
-        box('kitchen lower panel rail',0,.42+s*.275,.072,width-.24,.021,.02,m.trim,leaf);
+        box('kitchen lower panel molding',s*(width-.22)/2,.42,.072,.022,.57,.02,rearDoorPaint,leaf);
+        box('kitchen lower panel rail',0,.42+s*.275,.072,width-.24,.021,.02,rearDoorPaint,leaf);
       }
       // IMG_0348 shows the indoor face: warm wood, an X in the lower
-      // panel and a pale yellow metal knob. The white exterior remains.
+      // panel and a pale yellow metal knob. Exterior paint follows its era.
       // These shallow skins belong to the moving leaf, not to the wall.
       box('kitchen interior wood lower door face',0,glassBottom/2,-.007,width,glassBottom,.009,kitchenDoorWood,leaf);
       for(const xx of [-width/2+.055,width/2-.055])
@@ -1071,7 +1076,8 @@ export function buildHouse(THREE, site, mats) {
     colliders.push(collider,swing);
     outsideDoors.push({name:label+'Door',hingeX,hingeZ,collider,swing,config:{...config,side,outward}});
     return {x,z,y:porchY,width,height,normal:[...normal],axis,landingDepth:config.landingDepth,stepDepth:config.stepDepth,
-      landingWidth,landingCenter,stepCenter,stepTop,side,outward,trigger,release,style:garageDoor?'white two-panel garage side door':screenDoor?'white frame with two dark screen panels':'multi-light kitchen door with wood interior, lower wooden X and pale brass knob',
+      landingWidth,landingCenter,stepCenter,stepTop,side,outward,trigger,release,style:garageDoor?'painted two-panel garage side door':screenDoor?'painted frame with two dark screen panels':'multi-light kitchen door with wood interior, lower wooden X and pale brass knob',
+      paintByYear:{1981:'dark charcoal blue to match the front door',1987:'warm white',2026:'pale cream'},
       ...(label==='kitchen'?{interiorSourcePhoto:'IMG_0348(1).jpeg',interiorFinish:'warm wood',lowerPanelDetail:'wooden X',hardware:'pale yellow satin brass',dimensionsEstimated:true}:{} )};
   }
   const utilityDoorDetails=rearDoor('utility',utilityDoor);
@@ -1294,6 +1300,11 @@ export function buildHouse(THREE, site, mats) {
     entryCasing.color.setHex(future?0xe5e3d4:0xe9e3d2);
     entryPaint.color.setHex(year===1981?0x414654:future?0xe2e1d3:0xf1eee5);
     entryPanelPaint.color.setHex(year===1981?0x3e4350:future?0xd9d8c9:0xede9df);
+    rearDoorPaint.color.copy(year===1981?entryPaint.color:m.trim.color);
+    rearDoorPanelPaint.color.copy(year===1981?entryPanelPaint.color:doorPanel.color);
+    for(const detail of [group.userData.kitchenDoor,group.userData.utilityDoor,group.userData.garageSideDoor]){
+      if(detail){detail.year=year;detail.paint=year===1981?'dark charcoal blue':future?'pale cream':'warm white';}
+    }
     group.userData.exteriorEra=year;
     group.userData.roofColor=future?'cool gray':'dark reddish-brown';
     group.userData.frontDoorYear=year;

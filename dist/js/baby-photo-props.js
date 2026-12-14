@@ -6,7 +6,8 @@ import {createFurnishingKit} from './furnishing-kit.js';
 
 export const babyPhotoPropDefaults=Object.freeze({
   bassinet:Object.freeze({roomId:'child',x:5.78,z:-2.20,yaw:Math.PI/2,width:.53,depth:.96,height:.65}),
-  walker:Object.freeze({roomId:'family',x:-.87,z:-10.90,yaw:0,width:.78,depth:.70,height:.68}),
+  // The 1981 walker now occupies the wooden rocking horse's former place.
+  walker:Object.freeze({roomId:'family',x:-2.65,z:-10.55,yaw:0,width:.78,depth:.70,height:.68}),
 });
 
 const textures=new WeakMap();
@@ -89,7 +90,7 @@ export function buildBabyPhotoProps(THREE,site,plan,{layout={}}={}){
   tube(bassinet,'Loose white cloth fold by carrier side',[[-.196,.136,-.008],[-.180,.148,.088],[-.167,.140,.20],[-.13,.129,.30]],.005,m.liner,{segments:20});
 
   const walker=part('walker','baby-walker-1982','Photographed cream and red wheeled baby walker','walker','IMG_0044.jpeg',
-    'Cream wraparound tray with a real empty seat opening, red padded seat, dark/chrome folding rods, open pale lower frame, small casters and tray toys follow IMG_0044. SuperCoupe lettering is approximate; no manufacturer or precise model is asserted. Hidden frame details, four caster positions, dimensions and parked TV-room position are estimates.');
+    'Cream wraparound tray with a real empty seat opening, red padded seat, dark/chrome folding rods, open pale lower frame, small casters and tray toys follow IMG_0044. SuperCoupe lettering is approximate; no manufacturer or precise model is asserted. Jared swaps the walker into the wooden rocking horse’s former TV-room position in 1981. Hidden frame details, four caster positions and dimensions remain estimates.');
   slab(walker,'Broad open pale lower walker frame',.764,.682,.105,.108,.053,m.creamShade,{width:.642,depth:.560,radius:.072});
   // Small casters genuinely contact the floor and stay inside the .78 x .70
   // envelope. No base box fills the empty area between the wheels.

@@ -5,7 +5,9 @@
 import {createFurnishingKit} from './furnishing-kit.js';
 
 export const babyPlayroomToyLayout=Object.freeze({
-  horse:Object.freeze({x:-2.65,z:-10.55,yaw:Math.PI/2,width:1.20,depth:.46,height:.77,bottom:.008}),
+  // Jared swaps the horse with the SuperCoupe walker's former position in 1981.
+  // Its longer runners need .25 m southward clearance from the north wall.
+  horse:Object.freeze({x:-.87,z:-10.65,yaw:Math.PI/2,width:1.20,depth:.46,height:.77,bottom:.008}),
   rings:Object.freeze({x:-2.61,z:-9.58,yaw:0,width:.23,depth:.23,height:.326,bottom:.008}),
   looseRing:Object.freeze({x:-2.33,z:-9.52,yaw:0,width:.118,depth:.118,height:.027,bottom:.008}),
 });
@@ -68,7 +70,7 @@ export function buildBabyPlayroomToys(THREE,site,plan){
 
   const horse=toy('baby-wooden-rocking-horse','Polished wooden rocking horse',babyPlayroomToyLayout.horse,'IMG_0051.jpeg',{
     symbol:'rocking-horse',collide:true,headDirection:'south',empty:true,
-    notes:'Reddish polished wood, long deep side rocker panels with swept ends, curved head and neck, ivory painted eye and mane strokes, small saddle and paired hand grips follow IMG_0051. Approximate dimensions and the open family-room location between the north striped chair and television are inferred. No child figure is included.'});
+    notes:'Reddish polished wood, long deep side rocker panels with swept ends, curved head and neck, ivory painted eye and mane strokes, small saddle and paired hand grips follow IMG_0051. Jared swaps the rocker into the SuperCoupe walker’s former TV-room position in 1981. The longer rocker sits 0.25 m farther south to preserve the walker’s previous north-wall clearance without touching the television. Dimensions and concealed surfaces remain estimates. No child figure is included.'});
   // Deep cut-out side panels are the rocker itself, rather than thin runners
   // with four invented legs. Their lower arcs touch the rug near the middle.
   const rocker=new THREE.Shape();
@@ -170,7 +172,7 @@ export function buildBabyPlayroomToys(THREE,site,plan){
   result.group.userData.photoDetails={sourcePhotos:['IMG_0051.jpeg','IMG_0048(1).jpeg'],eras,layout:babyPlayroomToyLayout,
     rockingHorse:{id:'baby-wooden-rocking-horse',empty:true,static:true,deepSideRockers:2,paintedEyes:2,paintedManeStrokesPerSide:22,handGrips:2,hiddenSideInferred:true},
     ringStack:{id:'baby-colored-ring-stack',stackedRings:ringDefinitions,looseRingId:'baby-loose-yellow-ring',uprightPlacementInferred:true},
-    locationBasis:'The ring photograph shows the paneled family-room setting. The shared play area between its existing north striped chair and TV is an inferred unobtrusive location; the horse photograph does not establish an exact room coordinate.'};
+    locationBasis:'Jared exchanges the rocker and SuperCoupe walker positions in the 1981 family room. The ring stack retains its existing location; the photograph establishes the paneled room but not an exact coordinate.'};
   return {...result,notes:[
     'IMG_0051 supplies the polished reddish wooden rocking horse, curved head, white painted eye/mane/muzzle, deep swept rocker panels, small seat and hand grips. Its empty hidden side and dimensions are reconstructed.',
     'IMG_0048(1) supplies the white-based red post with pink, orange, red, blue and green donuts, plus the loose yellow ring. The displayed upright stack is an inferred resting orientation.',

@@ -135,20 +135,19 @@ export function buildChildhoodPersonalItems(THREE,site,plan,anchors={},supports=
     badge('white serif H over orange star',h.map(([x,y])=>[x+y*.05,.062+y]),mats.white,.0022);
   }
 
-  // The two north-wall pieces replace one another between eras. Their common
-  // clear corner keeps one cap supported without duplicating it in either year.
+  // Retain the approved desk corner while restricting the cap to 1987.
   const west=Math.max(desk.x-desk.width/2,drawers.x-drawers.width/2);
   const south=Math.min(desk.z+desk.depth/2,drawers.z+drawers.depth/2);
   const capCenter={x:west+.18,z:south-.14};
-  for(const [year,support,id]of [[1981,drawers,'child-astros-cap-1981'],[1987,desk,'child-astros-cap']]){
+  for(const [year,support,id]of [[1987,desk,'child-astros-cap']]){
     const surfaceY=support.bottom+support.height;
     const cap=kit.item({id,name:'Navy Houston Astros mesh-back cap',roomId:'child',x:capCenter.x,z:capCenter.z,
       width:.21,depth:.28,height:.13,bottom:surfaceY,yaw:0,eras:[year],category:'detail',symbol:'keepsake',collide:false,
       photoReference:'IMG_0262.webp',supportId:support.id,supportSurfaceY:surfaceY,
       appearance:'Navy solid front, open navy mesh back, curved stitched bill, orange star and white serif H',
-      eraBasis:'The cap is requested as a childhood belonging; its exact date and resting place are inferred.',
+      eraBasis:'Jared excludes the cap from 1981; its later childhood desktop placement is retained.',
       notes:'On the clear front-left corner of the north furniture, with the bill, H and orange star facing south into the room. Its navy fabric, mesh back and embroidered star/H follow the supplied cap photograph.'});
-    buildCap(cap);fit(cap,{...capCenter,surfaceY,supportId:support.id,support:year===1981?'north drawer chest top':'north walnut desk top',facing:'south'});
+    buildCap(cap);fit(cap,{...capCenter,surfaceY,supportId:support.id,support:'north walnut desk top',facing:'south'});
   }
 
   const plushCenter={x:bed.x-.27,z:bed.z+.16};
@@ -188,9 +187,9 @@ export function buildChildhoodPersonalItems(THREE,site,plan,anchors={},supports=
   const result=kit.finish();
   for(const record of fitted)Object.assign(result.items.find(item=>item.id===record.id),record);
   result.group.userData={...result.group.userData,referencePhoto:'IMG_0262.webp',privatePhotoEmbedded:false,
-    capPlacement:'Shared clear front-left corner of the 1981 drawer chest and 1987 desk',mickeyPlacement:'West side of the 1987 yellow mattress'};
+    capPlacement:'Clear front-left corner of the 1987 desk only; absent in 1981',mickeyPlacement:'West side of the 1987 yellow mattress'};
   return {...result,notes:[
-    'The navy Astros cap follows IMG_0262.webp: solid cloth front, open mesh back, curved stitched bill and orange star with a white H. Its resting position and childhood availability are inferred. It stays on a real furniture top in each historical era.',
+    'The navy Astros cap follows IMG_0262.webp: solid cloth front, open mesh back, curved stitched bill and orange star with a white H. It retains its supported place on the 1987 north desk and is absent from 1981 at Jared’s request.',
     'The little Mickey plush is an original 28.6 cm seated model on the 1987 yellow bed. It faces west into the room, clear of the other toys and the pillow. No Mickey remains in the earlier crib layout or in 2026.',
   ]};
 }

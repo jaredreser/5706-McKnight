@@ -2,7 +2,7 @@
  * Goldfish: family photograph IMG_9955.jpeg, before the 1997 smiling cracker.
  * Nilla: peach-torte advertisement attributed to 1983, not a modern carton.
  * Barnum's: an inferred household brand, using an original 1970s carton scan.
- * The same treatments serve both years; exact 1981/1987 editions are unverified.
+ * Exact 1981/1987 package editions are unverified; visibility follows placement.
  */
 const textureCaches=new WeakMap();
 const fishPath=[
@@ -222,7 +222,7 @@ function artwork(THREE){
   return {goldfish,animal,nilla,crumb};
 }
 
-export function addKitchenSnacks(THREE,kit,{x=-6.55,z=-12.175,top=.900,rimMaterial=null}={}){
+export function addKitchenSnacks(THREE,kit,{x=-6.55,z=-12.175,top=.900,rimMaterial=null,supportId='kitchen-buffet',placements={},includePlate=true}={}){
   const maps=artwork(THREE);
   const material=(name,color,options={})=>kit.material(name,color,{roughness:.76,wood:false,...options});
   const paper=material('Snack package warm cream paper',0xeee4c9,{roughness:.92});
@@ -245,8 +245,8 @@ export function addKitchenSnacks(THREE,kit,{x=-6.55,z=-12.175,top=.900,rimMateri
   const M=(parent,name,geometry,mat,px=0,py=0,pz=0)=>kit.mesh(parent,name,geometry,mat,px,py,pz);
   const definitions=[];
   function item(def){
-    const complete={roomId:'kitchen',bottom:top,category:'detail',symbol:'snack',collide:false,eras:[1981,1987],supportId:'kitchen-buffet',...def};
-    definitions.push({id:complete.id,x:complete.x,z:complete.z,width:complete.width,depth:complete.depth,height:complete.height,bottom:complete.bottom,yaw:complete.yaw||0});
+    const complete={roomId:'kitchen',bottom:top,category:'detail',symbol:'snack',collide:false,eras:[1981,1987],supportId,supportTopAboveFloor:top,...def,...placements[def.id]};
+    definitions.push({id:complete.id,x:complete.x,z:complete.z,width:complete.width,depth:complete.depth,height:complete.height,bottom:complete.bottom,yaw:complete.yaw||0,eras:complete.eras,supportId:complete.supportId,belowItemId:complete.belowItemId});
     return kit.item(complete);
   }
   function artworkFace(parent,name,w,h,d,mat,back=false){
@@ -308,6 +308,7 @@ export function addKitchenSnacks(THREE,kit,{x=-6.55,z=-12.175,top=.900,rimMateri
     notes:'Yellow carton with a diagonal cream title band, enlarged dark-red NILLA lettering, dark Wafers, small Nabisco corner seal, milk glass and wafer pile follows the peach-torte advertisement attributed to 1983. The printed face turns toward the kitchen and family-room approach for readability. Authored reconstruction shared across both years, not a verified 1981/1987 edition; size and placement are estimates.'});
   carton(nilla,.152,.235,.074,cartonYellow,nillaPrint,'Nilla Wafer');
 
+  if(includePlate){
   const plate=item({id:'kitchen-snack-plate',name:'Small plate of Goldfish, animal crackers and Nilla wafers',x:x-.02,z:z+.140,width:.226,depth:.226,height:.054,
     notes:'A 22 cm ivory dessert plate holds individually modeled fish-shaped cheddar crackers, elephant/lion/camel animal crackers, and round domed vanilla wafers. Contents and arrangement are inferred.'});
   const plateProfile=[[0,.004],[.086,.004],[.095,.006],[.105,.016],[.110,.018],[.112,.014],[.109,.009],[.096,.001],[.080,0],[0,0]].map(([r,y])=>new THREE.Vector2(r,y));
@@ -336,16 +337,17 @@ export function addKitchenSnacks(THREE,kit,{x=-6.55,z=-12.175,top=.900,rimMateri
       const mark=M(round,'Wafer tiny baked top dimple',new THREE.CircleGeometry(.00055,7),bakedMark,dx,topY+.00004,dz);mark.rotation.x=-Math.PI/2;
     }
   }
+  }
   return {
-    sourcePhoto:'IMG_9955.jpeg',artwork:'Authored period package reconstructions: the family photograph for Goldfish, a Nilla advertisement attributed to 1983, and a surviving 1970s Barnum’s Animals carton. Same artwork in both years; exact 1981/1987 editions are unverified.',
+    sourcePhoto:'IMG_9955.jpeg',artwork:'Authored period package reconstructions: the family photograph for Goldfish, a Nilla advertisement attributed to 1983, and a surviving 1970s Barnum’s Animals carton. Exact 1981/1987 editions are unverified.',
     packageReferences:{
-      sharedAcrossYears:true,exactYearEditionsVerified:false,animalCrackerBrandInferred:true,
+      sharedAcrossYears:definitions.every(item=>item.eras.includes(1981)&&item.eras.includes(1987)),exactYearEditionsVerified:false,animalCrackerBrandInferred:true,
       goldfish:{source:'IMG_9955.jpeg',history:'https://www.pepperidgefarm.com/our-story/',smilingCrackerIntroduced:1997},
       nilla:{source:'https://www.ebay.com/itm/224103291031',attributedYear:1983,dateBasis:'Seller attribution; coupon fine print is too soft to independently verify the ad date.'},
       animalCrackers:{source:'https://www.flickr.com/photos/jasonliebigstuff/3867905996',attributedPeriod:'1970s',dateBasis:'Collector provenance for an original carton; use in 1981 and 1987 is an approximation.'},
     },
-    supportId:'kitchen-buffet',supportTopAboveFloor:top,eras:[1981,1987],items:definitions,
-    crackerCounts:{goldfish:7,animalCrackers:3,nillaWafers:4},
+    supportId,supportTopAboveFloor:top,eras:[...new Set(definitions.flatMap(item=>item.eras))],items:definitions,
+    crackerCounts:includePlate?{goldfish:7,animalCrackers:3,nillaWafers:4}:{goldfish:0,animalCrackers:0,nillaWafers:0},
     camera:{position:[x+.08,2.03,z+1.25],target:[x,1.47,z+.015]},
   };
 }
