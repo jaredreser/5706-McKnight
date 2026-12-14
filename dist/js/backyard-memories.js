@@ -10,6 +10,8 @@ import {buildPhotographedPatio} from './patio-photo-set.js';
 import {addPatioGardenDetails} from './patio-garden-details.js';
 import {anchoredBatchGrowth} from './landscape-growth.js';
 import {addTexasBluebonnets} from './texas-bluebonnets.js';
+import {addBrickCornerGarden} from './brick-corner-garden.js';
+import {addFloralInflatablePool} from './floral-inflatable-pool.js';
 
 export function buildBackyardMemories(THREE,site,travelTo){
   const floorY=site.yardHeight??.15;
@@ -41,12 +43,6 @@ export function buildBackyardMemories(THREE,site,travelTo){
     planterGreen:kit.material('Photographed sage green metal planter',0x85976d,{roughness:.73,metalness:.08}),
     terracotta:kit.material('Photographed terracotta flower pot',0xad7052,{roughness:.97}),
     flowerRed:kit.material('Patio red flower petals',0xb64032,{roughness:.9}),
-    poolLiner:kit.material('Small inflatable pool pale liner',0xc3ddda,{roughness:.44,side:THREE.DoubleSide}),
-    poolRim:kit.material('Small inflatable pool soft white vinyl',0xf2f0e5,{roughness:.36}),
-    poolPrint:kit.material('Pool original little blue aquatic illustrations',0x7194aa,{roughness:.52}),
-    poolPrintDark:kit.material('Pool illustration dark blue accents',0x4c728e,{roughness:.55}),
-    water:kit.material('Small pool shallow pale water',0x9fcfd1,{roughness:.25,metalness:.025,transparent:true,opacity:.88,depthWrite:false}),
-    ripple:kit.material('Small pool soft water reflection',0xd6e7dc,{roughness:.3}),
     bark:kit.material('Backyard rough tree bark',0x71614d,{roughness:1}),
     barkLight:kit.material('Backyard bark ridges',0x8b785a,{roughness:1}),
     leaves:[0x496e3e,0x5a7d44,0x63864b,0x42633b].map((color,i)=>kit.material(`Backyard leaf ${i}`,color,{roughness:1})),
@@ -150,65 +146,18 @@ export function buildBackyardMemories(THREE,site,travelTo){
     collision(id,name,parent.position.x+x*c+z*s,parent.position.z-x*s+z*c,w,d,y0,y1,a);
   }
 
-  // IMG_9949 and Jared's recollection establish a small, very low white
-  // inflatable pool. Diameter and height are inferred, not surveyed dimensions.
+  // The closer corner photograph resolves the printed vinyl and both tubes.
+  // The remembered lawn position remains fixed; dimensions are visual estimates.
   {
-    const p=makeItem('backyard-pool','Small white inflatable childhood pool',1.55,-26.35,1.80,1.80,.20,{
-      symbol:'pool',confirmedPlacement:true,sourcePhotos:['IMG_9949.jpeg'],
-      notes:'Photograph and Jared confirm a tiny, low white inflatable pool. Modeled outer diameter 1.80 m, rim height 0.20 m and shallow water depth about 0.10 m are provisional visual estimates. Original blue aquatic motifs echo the print without using photo pixels.'
+    const p=makeItem('backyard-pool','White floral two-ring inflatable pool',1.55,-26.35,1.80,1.80,.312,{
+      symbol:'pool',footprintShape:'ellipse',confirmedPlacement:true,sourcePhotos:['IMG_9949.jpeg','IMG_0303.jpeg'],
+      ringCount:2,waterDepth:.126,
+      notes:'IMG_0303 refines the pool as two low white inflatable rings covered with large blue and purple-blue flowers and mint-green leaves. The floral print wraps directly around the vinyl, with fine weld seams and shallow pale blue water inside. Outer diameter 1.80 m and total rim height about 0.31 m are visual estimates. The print is authored from the reference; no photo pixels, people or separate swim ring are included.'
     });
-    cylinder(p,'Soft pool liner floor',.735,.735,.016,0,.018,0,materials.poolLiner,72);
-    kit.mesh(p,'Short inner pool liner',new THREE.CylinderGeometry(.73,.735,.10,72,1,true),materials.poolLiner,0,.066,0);
-    // An oval tube section supplies the soft bulging inflatable edge. There are
-    // no metal uprights, rigid sidewall or coping rails.
-    const inflatedRim=new THREE.TorusGeometry(.81,.09,14,80);
-    inflatedRim.rotateX(-Math.PI/2);inflatedRim.scale(1,1.0555556,1);
-    kit.mesh(p,'White inflated vinyl ring',inflatedRim,materials.poolRim,0,.105,0);
-    const seam=torus(p,'Subtle vinyl weld seam',.899,.0015,0,.105,0,materials.poolRim,true,80);seam.castShadow=false;
-    // These little flat fish and boats are authored marks, not reproduced
-    // photographs. They follow the curved inner vinyl face just above water.
-    function printPolygon(parent,name,points,mat){
-      const shape=new THREE.Shape();points.forEach(([x,y],i)=>i?shape.lineTo(x,y):shape.moveTo(x,y));shape.closePath();
-      const g=new THREE.ShapeGeometry(shape),mesh=kit.mesh(parent,name,g,mat);mesh.castShadow=false;return mesh;
-    }
-    for(let i=0;i<12;i++){
-      const a=i*Math.PI/6,stamp=new THREE.Group();stamp.name='Small original aquatic print';
-      stamp.position.set(Math.cos(a)*.7215,.117,Math.sin(a)*.7215);stamp.rotation.y=-a-Math.PI/2;p.add(stamp);
-      // ShapeGeometry is in XY and faces inward toward the water.
-      if(i%3===0){
-        printPolygon(stamp,'Blue toy sailboat hull',[[-.045,0],[.045,0],[.029,-.015],[-.026,-.015]],materials.poolPrintDark);
-        printPolygon(stamp,'Blue toy sail',[[-.002,.005],[-.002,.052],[-.038,.005]],materials.poolPrint);
-        printPolygon(stamp,'Little pale-blue jib',[[.003,.005],[.003,.043],[.03,.005]],materials.poolPrint);
-      }else{
-        const fish=kit.mesh(stamp,'Printed little blue fish',new THREE.CircleGeometry(.019,18),materials.poolPrint,0,.015,0);fish.scale.set(1.75,.72,1);fish.castShadow=false;
-        printPolygon(stamp,'Printed fish tail',[[-.025,.014],[-.047,.031],[-.047,-.002]],materials.poolPrint);
-        const eye=kit.mesh(stamp,'Printed fish eye',new THREE.CircleGeometry(.0023,8),materials.poolPrintDark,.018,.018,.0005);eye.castShadow=false;
-      }
-      const wave=curveRod(stamp,'Printed blue ripple',[[-.048,-.021,.0005],[-.024,-.017,.0005],[0,-.021,.0005],[.024,-.017,.0005],[.048,-.021,.0005]],.0012,materials.poolPrint,16);wave.castShadow=false;
-      // Bend each tiny mark onto the round inner tube, so the high sail tips
-      // do not appear to float in front of the inflatable vinyl.
-      stamp.traverse(object=>{
-        if(!object.isMesh)return;
-        object.updateMatrix();const geometry=object.geometry.clone().applyMatrix4(object.matrix),positions=geometry.attributes.position;
-        for(let k=0;k<positions.count;k++){
-          const xx=positions.getX(k),yy=positions.getY(k)+.117;
-          const innerRadius=.81-Math.sqrt(Math.max(.00001,.09*.09-Math.pow((yy-.105)/1.0555556,2)));
-          positions.setZ(k,.7215-Math.sqrt(Math.max(.00001,innerRadius*innerRadius-xx*xx))+.0008+positions.getZ(k));
-        }
-        geometry.computeVertexNormals();object.geometry.dispose();object.geometry=geometry;
-        object.position.set(0,0,0);object.rotation.set(0,0,0);object.scale.set(1,1,1);
-      });
-    }
-    const water=kit.mesh(p,'Shallow water close to the ground',new THREE.CircleGeometry(.727,72),materials.water,0,.113,0);water.rotation.x=-Math.PI/2;
-    water.castShadow=false;
-    for(const [r,x,z] of [[.17,.18,-.13],[.27,.18,-.13],[.12,-.36,.23]]){
-      const ring=torus(p,'Fine shallow water reflection',r,.0022,x,.116,z,materials.ripple,true,40);ring.scale.set(1,.78,1);ring.castShadow=false;
-    }
-    // Narrow strips follow the smaller visible circle, avoiding the previous
-    // pool's large invisible perimeter after the diameter correction.
-    for(let i=0;i<9;i++){
-      const zz=-.8+i*.2,halfWidth=Math.sqrt(.9*.9-zz*zz);
-      collision('backyard-pool','Small inflatable pool strip '+i,1.55,-26.35+zz,halfWidth*2,.20,0,.20);
+    const pool=addFloralInflatablePool(THREE,kit,p);
+    for(const [index,strip] of pool.collisionStrips.entries()){
+      collision('backyard-pool','Small inflatable pool strip '+index,p.position.x+strip.x,p.position.z+strip.z,
+        strip.width,strip.depth,strip.minY,strip.maxY);
     }
   }
 
@@ -637,11 +586,10 @@ export function buildBackyardMemories(THREE,site,travelTo){
   }
 
   {
-    const p=makeItem('backyard-corner-garden','Texas bluebonnets in the triangular corner garden',7.8,-28.4,2.5,2.20,.8,{symbol:'garden',sourcePhoto:'IMG_0286.jpeg',notes:'Jared identifies Texas bluebonnets in the northeast triangular bed. Blue clustered flower spikes, pale tips and palmate leaves follow the supplied close photograph. Plant counts, sizes and spacing are estimates; the original soil and low timber edging are retained.'});
+    const p=makeItem('backyard-corner-garden','Texas bluebonnets in the brick-edged triangular garden',7.8,-28.4,2.5,2.20,.8,{symbol:'garden',sourcePhotos:['IMG_0286.jpeg','IMG_0303.jpeg'],brickCourses:2,notes:'Jared identifies Texas bluebonnets in the northeast triangular bed and confirms the low brickwork in IMG_0303. The existing soil and all flower clumps remain in place, now surrounded by two low courses of weathered red and buff bricks with pale mortar. The blue clustered flower spikes, pale tips and palmate leaves follow IMG_0286. Brick dimensions, concealed bond, plant sizes and spacing are visual estimates.'});
     const shape=new THREE.Shape();shape.moveTo(-1.17,1.05);shape.lineTo(1.17,1.05);shape.lineTo(1.17,-1.05);shape.closePath();
     const soil=kit.mesh(p,'Triangular cultivated soil',new THREE.ShapeGeometry(shape),materials.soil,0,.065,0);soil.rotation.x=-Math.PI/2;
-    const corners=[[-1.17,.1,-1.05],[1.17,.1,-1.05],[1.17,.1,1.05]];
-    for(let i=0;i<3;i++)rod(p,'Low timber garden edging',corners[i],corners[(i+1)%3],.05,materials.timber,.05,5);
+    addBrickCornerGarden(THREE,kit,p);
     addTexasBluebonnets(THREE,kit,p);
     // Low edging is visible but stepping into the garden is left unrestricted.
   }
@@ -1034,7 +982,7 @@ export function buildBackyardMemories(THREE,site,travelTo){
   setEra(result.getEra());
   return {...result,colliders,setEra,setVisible,setPerspective,getPerspective:()=>perspective,play,timeMachine:machine,update:glider.update,interactives:[glider.control,machine],notes:[
     'Outdoor objects follow the hand-drawn layout, later recollections and family photographs. Dimensions and concealed placement details remain provisional.',
-    'The white inflatable pool follows IMG_9949, with an estimated 1.80 m outside diameter, 0.20 m rim height and about 0.10 m of shallow water. Original little blue fish and boat marks evoke its printed vinyl.',
+    'IMG_0303 refines the little white inflatable pool with two stacked rings, large blue floral printing and mint leaves. Its existing lawn position remains, with an estimated 1.80 m diameter, 0.31 m rim height and shallow pale blue water. The northeast bluebonnet triangle now has two low brick courses and recessed pale mortar from the same photograph.',
     'The photographed hammock is an open cotton rope net with wooden spreaders, anchored directly to the garage east wall and nearby tree. Jared requested that its bed allow walking through; the garage wall and tree trunk remain solid. A small slatted child swing hangs nearby as in the March 1982 image.',
     'The 1981 patio retains the earlier pale turquoise/cream web chairs and slatted table. In 1987, IMG_0053 replaces that set with blue metal armchairs, thick gray cushions with exactly four tuft buttons in a square on each backrest, a circular glass table, a large blue umbrella with white trim, and a flower planter surrounding its pole. The remembered table center stays fixed; exact dimensions, open canopy profile and concealed bracing remain estimates.',
     'IMG_0243 and IMG_0244 refine the fern, now placed in the southeast patio corner beside the small hall window, and the pale shelf with two curved brackets, blue container, tan plant pot and coiled patio hose. Jared confirms the small wooden mesh-sided bug box belongs on this shelf. Its exact dimensions and hidden structure are interpreted. The incorrect lantern near the garage hammock attachment is removed, following his correction and IMG_0246.',

@@ -1052,13 +1052,18 @@ check('backyard placement respects the confirmed neighbor tree and garage hoop a
   assert.ok(glass&&glass.geometryBounds.max[2]<g.z0&&glass.geometryBounds.min[2]>site.lot.z0,'Red glass belongs behind the garage, within the rear fence');
 });
 
-check('the oxide-red woven north boundary and vertical east boundary stay distinct',()=>{
-  const north=grounds.group.getObjectByName('backyard-rear-woven-fence');
-  assert(north.isInstancedMesh&&north.material.userData.keepColor);
-  assert.equal(north.userData.weave.courses,15);
-  assert.equal(north.count,north.userData.weave.bays*15);
-  assert(grounds.group.getObjectByName('woven-fence-top-rail'));
+check('the taller vertical north fence meets the east fence through a distinct height step',()=>{
+  const north=grounds.group.getObjectByName('photographed-north-fence');
+  const northBoards=grounds.group.getObjectByName('north-fence-weathered-vertical-boards');
+  const east=grounds.group.getObjectByName('photographed-east-fence');
+  assert(north&&north.userData.keepColor&&northBoards.isInstancedMesh);
+  assert(!grounds.group.getObjectByName('backyard-rear-woven-fence'),'The previous north fence must not remain underneath its replacement');
   assert(grounds.group.getObjectByName('east-fence-clipped-vertical-boards'));
+  assert(vertexBounds(northBoards).max.y>site.yardHeight+1.9,'The north boards must be visibly taller');
+  const step=east.userData.boundaryFence.step;
+  close(step.drop,.35,.001,'East-to-north height step');
+  close(step.returnLength,1.50,.001,'Raised return beside the northeast garden');
+  assert(grounds.colliders.some(c=>c.type==='fence'&&Math.abs(c.minZ-site.lot.z0)<.10&&c.maxX-c.minX>20&&c.maxY>site.yardHeight+1.9),'The taller north fence needs a matching solid boundary');
   const parts=backyard.group.children.flatMap(obj=>obj.userData.parts||[]);
   assert.equal(parts.filter(s=>s==='Garage hammock chain link').length,13);
   assert(parts.includes('Flared bark and root collar'));
@@ -1089,7 +1094,7 @@ check('photographed pool and hammock fit their real ground and wall attachments'
   const pool=backyard.items.find(i=>i.id==='backyard-pool'),hammock=backyard.items.find(i=>i.id==='backyard-hammock');
   const pb=pool.geometryBounds;
   assert.ok(pb.max[0]-pb.min[0]<2.0&&pb.max[2]-pb.min[2]<2.0,'Inflatable pool must be much smaller than the former 3 m pool');
-  assert.ok(pb.max[1]-site.yardHeight<.24,'Pool must remain a very low paddling pool');
+  assert.ok(pb.max[1]-site.yardHeight>.28&&pb.max[1]-site.yardHeight<.34,'The two photographed inflatable rings must remain a low paddling pool');
   for(const c of backyard.colliders.filter(c=>c.itemId===pool.id)){
     assert.ok(c.minX>=pb.min[0]-.02&&c.maxX<=pb.max[0]+.02&&c.minZ>=pb.min[2]-.02&&c.maxZ<=pb.max[2]+.02,'Old larger pool collision remains');
   }
