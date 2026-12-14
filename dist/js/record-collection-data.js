@@ -1,10 +1,56 @@
-/* Jared’s selected music covers, in reference order.
+/* Jared’s selected music covers, with Hall & Oates first.
  * All are browsable in both childhood eras.
  * Years identify original albums or the specific compilation selected;
  * later sleeve editions are noted. Tracklists preserve the original LP program.
  * Provenance and edition uncertainties: ../assets/records/sources.json
  */
 export const recordAlbums = [
+  {
+    "id": "hall-and-oates-rock-n-soul-part-1",
+    "artist": "Daryl Hall & John Oates",
+    "title": "Rock ’n Soul Part 1 (Greatest Hits)",
+    "year": 1983,
+    "trackGroups": [
+      {
+        "label": "Side One",
+        "tracks": [
+          "Say It Isn’t So",
+          "Sara Smile",
+          "She’s Gone",
+          "Rich Girl",
+          "Kiss on My List",
+          "You Make My Dreams",
+          "Private Eyes"
+        ]
+      },
+      {
+        "label": "Side A (second side)",
+        "tracks": [
+          "Adult Education",
+          "I Can’t Go for That (No Can Do)",
+          "Maneater",
+          "One on One",
+          "Wait for Me (Live Version)"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Sony Music label catalog: original 1983 compilation and LP side order",
+        "url": "https://vinyl.sonymusic.com/products/daryl-hall-john-oates-rock-n-soul-part-1-lp"
+      },
+      {
+        "label": "Rock & Roll Hall of Fame: original release and side labels",
+        "url": "https://shop.rockhall.com/products/hall-and-oates-rock-n-soul-part-1-vinyl-lp"
+      },
+      {
+        "label": "Sony-delivered original twelve-song digital catalog",
+        "url": "https://music.apple.com/us/album/greatest-hits-rock-n-soul-pt-1/298268974"
+      }
+    ],
+    "cover": "./assets/records/rock-n-soul-part-1.jpg",
+    "editionNote": "Original 1983 twelve-song compilation. The original LP sides were labeled Side One and Side A; most selections are single versions, and Wait for Me is live."
+  },
   {
     "id": "joni-mitchell-wild-things-run-fast",
     "artist": "Joni Mitchell",
@@ -801,51 +847,5 @@ export const recordAlbums = [
       }
     ],
     "cover": "./assets/records/glass-houses.jpg"
-  },
-  {
-    "id": "hall-and-oates-rock-n-soul-part-1",
-    "artist": "Daryl Hall & John Oates",
-    "title": "Rock ’n Soul Part 1 (Greatest Hits)",
-    "year": 1983,
-    "trackGroups": [
-      {
-        "label": "Side One",
-        "tracks": [
-          "Say It Isn’t So",
-          "Sara Smile",
-          "She’s Gone",
-          "Rich Girl",
-          "Kiss on My List",
-          "You Make My Dreams",
-          "Private Eyes"
-        ]
-      },
-      {
-        "label": "Side A (second side)",
-        "tracks": [
-          "Adult Education",
-          "I Can’t Go for That (No Can Do)",
-          "Maneater",
-          "One on One",
-          "Wait for Me (Live Version)"
-        ]
-      }
-    ],
-    "sources": [
-      {
-        "label": "Sony Music label catalog: original 1983 compilation and LP side order",
-        "url": "https://vinyl.sonymusic.com/products/daryl-hall-john-oates-rock-n-soul-part-1-lp"
-      },
-      {
-        "label": "Rock & Roll Hall of Fame: original release and side labels",
-        "url": "https://shop.rockhall.com/products/hall-and-oates-rock-n-soul-part-1-vinyl-lp"
-      },
-      {
-        "label": "Sony-delivered original twelve-song digital catalog",
-        "url": "https://music.apple.com/us/album/greatest-hits-rock-n-soul-pt-1/298268974"
-      }
-    ],
-    "cover": "./assets/records/rock-n-soul-part-1.jpg",
-    "editionNote": "Original 1983 twelve-song compilation. The original LP sides were labeled Side One and Side A; most selections are single versions, and Wait for Me is live."
   }
 ];

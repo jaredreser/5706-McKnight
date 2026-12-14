@@ -26,6 +26,7 @@ catch{canvasModule=require(path.join(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODU
 const {recordAlbums}=await import(pathToFileURL(path.join(dist,'js/record-collection-data.js')).href);
 const {surfaceHeight}=await import(pathToFileURL(path.join(dist,'js/site.js')).href);
 const albumCount=19,trackTotal=230;
+assert.equal(recordAlbums[0].id,'hall-and-oates-rock-n-soul-part-1');
 assert.equal(recordAlbums.length,albumCount,'All nineteen supplied selections are present');
 assert.equal(new Set(recordAlbums.map(a=>a.id)).size,albumCount,'Album IDs are unique');
 assert.equal(recordAlbums.reduce((n,a)=>n+a.trackGroups.reduce((s,g)=>s+g.tracks.length,0),0),trackTotal,'The verified editions contain 230 tracks');
@@ -221,7 +222,8 @@ try{
   const browser=model.recordCollection,canvas=model.renderer.domElement;
   const tick=(count=1)=>{for(let i=0;i<count;i++){clock+=16;assert(frameQueue.length,'Actual RAF continues');frameQueue.shift()(clock);}};
   const key=(code,down=true,extra={})=>(document.activeElement||canvas).fire(down?'keydown':'keyup',{code,key:code==='Space'?' ':code,...extra});
-  const go=(x=-.82,z=-9.944)=>{model.chooseView('walk',[x,z]);tick(9);};
+  // Approach from the south, clear of the furniture in both years.
+  const go=(x=-.82,z=-9.34)=>{model.chooseView('walk',[x,z]);tick(9);};
   const pose=()=>model.pose;
   const near=(actual,expected,message)=>assert(Math.abs(actual-expected)<1e-9,message);
   const still=(expected,message)=>{const actual=pose();for(const name of ['x','y','z','yaw','pitch'])near(actual[name],expected[name],message+' '+name);};
@@ -287,7 +289,7 @@ try{
 
   // Opening during a real held movement clears it; browsing cannot move/turn.
   go();const beforeWalk=pose();key('KeyW');tick(4);assert(Math.hypot(pose().x-beforeWalk.x,pose().z-beforeWalk.z)>.01,'Fresh keyboard movement works before opening');
-  key('Space');key('Space',false);assert(browser.active);const paused=pose(),camera=model.camera.quaternion.toArray();
+  key('Space');key('Space',false);assert(browser.active);expectAlbum(0);const paused=pose(),camera=model.camera.quaternion.toArray();
   tick(30);key('KeyW',true,{repeat:true});key('ArrowRight');key('ArrowRight',false);key('ArrowUp');key('ArrowUp',false);
   canvas.fire('pointerdown',{pointerId:11,button:0,clientX:100,clientY:100});canvas.fire('pointermove',{pointerId:11,clientX:180,clientY:200});canvas.fire('pointerup',{pointerId:11});
   canvas.fire('wheel',{deltaY:-100});tick(12);still(paused,'Browsing pauses held movement and camera');

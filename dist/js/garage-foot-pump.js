@@ -2,13 +2,13 @@
  * metal inflating connector. The treadle, cylinder and frame are geometry;
  * hidden linkages, dimensions and the unobtrusive garage-side placement are
  * interpreted. This is a static remembered tool, not another rideable toy. */
-export function addGarageFootPump(THREE,kit,site,{x=site.garage.x0+.32,z=site.garage.z1+.42}={}){
+export function addGarageFootPump(THREE,kit,site,{x=site.garage.x0+1.75,z=site.garage.z1+2.12}={}){
   const groundY=(site.yardHeight??.15)+.018;
   const id='garage-blue-foot-pump';
   const p=kit.item({id,name:'Blue foot pump with red hose and inflating needle',roomId:'garage',category:'garage',
     x,z,width:.60,depth:.55,height:.17,bottom:groundY-site.garage.wallY,collide:false,eras:[1981,1987],
     sourcePhotos:['IMG_0313.jpeg'],estimated:true,
-    notes:'Blue rectangular foot-operated pump with a raised ribbed treadle, blue cylinder, silver piston, red hose and a small silver inflating needle. The photograph and Jared identify the object. Dimensions, hidden mechanism and placement west of the parked tricycle on the driveway are interpreted; it leaves the garage doors and the walking route clear.'});
+    notes:'Blue rectangular foot-operated pump with a raised ribbed treadle, blue cylinder, silver piston, red hose and a small silver inflating needle. The photograph and Jared identify the object. Dimensions, hidden mechanism and placement in front and to the right of the parked tricycle on the driveway are interpreted; it leaves the garage doors and the walking route clear.'});
   const mat={
     blue:kit.material('Photographed foot pump blue enamel',0x3f66b8,{roughness:.47,metalness:.22,wood:false}),
     blueEdge:kit.material('Foot pump folded blue steel edges',0x2e4d91,{roughness:.54,metalness:.24,wood:false}),
@@ -77,7 +77,7 @@ export function addGarageFootPump(THREE,kit,site,{x=site.garage.x0+.32,z=site.ga
   rod(p,'Foot pump silver hose connector',nozzleA,nozzleB,.009,mat.steel,12);
   rod(p,'Foot pump connector dark ferrule',[-.220,.012,.217],[-.214,.012,.226],.0095,mat.dark,10);
   rod(p,'Foot pump narrow ball inflating needle',nozzleB,[-.183,.012,.269],.0019,mat.steel,8);
-  const metadata={id,sourcePhotos:['IMG_0313.jpeg'],x,z,groundY,placement:'Driveway west of the parked tricycle',
+  const metadata={id,sourcePhotos:['IMG_0313.jpeg'],x,z,groundY,placement:'Driveway in front and to the right of the parked tricycle',
     body:{width:.166,depth:.312,raisedTreadle:true},hose:{color:'red',inflatingNeedle:true},
     dimensionsEstimated:true,eras:[1981,1987],collide:false};
   p.userData.photoFootPump=metadata;

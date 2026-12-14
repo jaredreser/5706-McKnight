@@ -25,10 +25,9 @@ for(const year of [1981,1987]){
   m.setEra(year);
   assert(m.items.every(it=>it.roomId==='entry'&&it.active));
   assert(m.group.children.every(o=>o.visible));
-  assert.equal(m.colliders.length,1);
-  const c=m.colliders[0];
-  assert(c.enabled&&c.furnishingId==='entry-desk');
-  assert(c.minX>floorPlan.entrance.axis+.22);
+  assert.equal(m.colliders.length,0,'The entry desk and stool allow walking through the passage');
+  assert(item('desk').walkThrough&&item('stool').walkThrough);
+  assert(b('desk').min[0]>floorPlan.entrance.axis+.22);
 }
 for(const name of ['desk','stool','mirror'])near(item(name).z,axis);
 for(const name of ['desk','stool'])near(b(name).min[1],b('stone').max[1]);
@@ -63,5 +62,5 @@ for(const z of [axis-.54,axis,axis+.38]){
     near(.5+.5*p.x,uv.getX(i));near(.5+.5*p.y,uv.getY(i));
   }
 }
-m.setVisible(false);assert(!m.colliders[0].enabled);
+m.setVisible(false);assert(!m.group.visible&&m.colliders.every(c=>!c.enabled));
 console.log({passed:true,items:m.items.length,triangles});

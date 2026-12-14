@@ -250,8 +250,14 @@ check('the real garage tricycle stops at its closed door and rides outside when 
   profile=getPerspectiveProfile(1987,'child');
   const controller=createCycleRidingController({THREE,site,photoProps:actualPhoto,garage:house.garage,
     colliders:[...house.colliders,...grounds.colliders,...vehicles.colliders,...actualPhoto.colliders],surfaceHeight,getProfile:()=>profile});
+  // The tricycle now starts outdoors. Verify the pump clears its front
+  // wheel, then ride from inside to test the working garage door.
+  const pump=house.garage.items.find(i=>i.id==='garage-blue-foot-pump');
+  assert(!pump.collide&&pump.geometryBounds.min[0]>cycle.home.x+cycle.item.width/2);
+  assert(pump.geometryBounds.min[2]>cycle.home.z+cycle.item.depth/2);
+  cycle.updatePose({x:site.garage.x0+1.7,y:site.garage.wallY,z:site.garage.z1-1.8,yaw:Math.PI});
   const access={x:cycle.group.position.x+.70,z:cycle.group.position.z,y:site.garage.wallY+profile.eyeHeight};
-  assert(controller.enter(cycle,access),'established garage home has a reachable side');
+  assert(controller.enter(cycle,access),'inside garage the tricycle has a reachable side');
   house.garage.controls.setOpen(false,{immediate:true});run(controller,7);
   const stopped=cycle.group.position.clone();assert(controller.active.blocked);assert(/door/i.test(controller.active.lastObstacle),controller.active.lastObstacle);
   assert(stopped.z<site.garage.z1);

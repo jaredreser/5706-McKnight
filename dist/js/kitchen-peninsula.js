@@ -1,6 +1,6 @@
 /* West-attached kitchen peninsula and the suspended cupboard return.
  * The two remembered plans establish the connection; IMG_0197–0202 show
- * the pale worktop and cupboards with an open gap underneath. Dimensions
+ * the worktop and cupboards with an open gap underneath. Dimensions
  * are fitted estimates. Jared's correction extends the projection by another
  * cabinet length, to the center of the room, with its own upper cabinet.
  */
@@ -15,7 +15,7 @@ export function addKitchenPeninsula(T,kit,{B,C,M,group,doorFace,counter,wood,dar
   // pull projections. The west edge overlaps the existing prep cabinet by
   // only its joining stile, leaving no gap that could read as an island.
   const peninsula=kit.item({
-    id:'kitchen-peninsula',name:'West-attached kitchen peninsula with pale worktop',
+    id:'kitchen-peninsula',name:'West-attached kitchen peninsula',
     roomId:'kitchen',x:centerX,z:centerZ,width:top.east-base.west,depth:.76,height:.90,
     category:'kitchen',symbol:'counter',sourcePhoto:'IMG_0197.jpeg, IMG_0200.jpeg, IMG_0202.jpeg',
     notes:'Jared requested more than twice the previous eastward projection and another cabinet length toward the room center. The projecting worktop is now 1.3725 m beyond the existing west worktop, about 2.53 times its former 0.5425 m projection. The nook is arranged north of it. Absolute dimensions remain estimates.'
@@ -28,7 +28,7 @@ export function addKitchenPeninsula(T,kit,{B,C,M,group,doorFace,counter,wood,dar
     doorFace(peninsula,x,.397,.324,doorWidth-.014,.555,i%2?1:-1);
     doorFace(peninsula,x,.764,.324,doorWidth-.014,.149,0);
   }
-  counter(peninsula,'Smooth pale peninsula worktop',top.east-top.west,.035,top.south-top.north,topCenterX,.8825,0,false,'smooth');
+  counter(peninsula,'Peninsula worktop',top.east-top.west,.035,top.south-top.north,topCenterX,.8825,0);
 
   const upperSpan={west:-7.37,east:top.east,bottom:1.48,top:2.20,depth:.36};
   const upperSections=[
@@ -58,7 +58,7 @@ export function addKitchenPeninsula(T,kit,{B,C,M,group,doorFace,counter,wood,dar
     eras:[1981,1987],dimensionsEstimated:true,
     worktopSpan:top,baseSpan:base,upperSpan,
     attachment:'West prep counter',projectionDirection:'east',
-    counterFinish:'Smooth pale worktop',openGapAboveCounter:.58,
+    counterFinish:{1981:'White laminate',1987:'Blue ceramic tile'},openGapAboveCounter:.58,
     previousProjection:previousTip-top.west,projection:top.east-top.west,
     projectionRatio:(top.east-top.west)/(previousTip-top.west),
     addedCabinetLength:top.east-previousTip,upperCabinetCount:2,

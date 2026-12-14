@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import * as T from '../dist/vendor/three.module.min.js';
 import {site} from '../dist/js/site.js';
 import {floorPlan} from '../dist/js/floorplan.js';
+import {buildInterior} from '../dist/js/interior.js';
 import {buildFurnishings} from '../dist/js/furnishings.js';
 import {buildBackyardMemories} from '../dist/js/backyard-memories.js';
 
@@ -49,8 +50,11 @@ for(const year of [1981,1987,2026,1987,1981]){
   for(const id of ['living-holy-bible','living-science-and-health']){
     visible(rooms,id,year!==2026);
     checkDisplay(id,'dining-table');
+    near(things.get(id).yaw,Math.PI/2);
     assert(bounds(id).max[1]-bounds(id).min[1]<.04);
   }
+  assert(bounds('living-holy-bible').min[2]>bounds('living-science-and-health').max[2]);
+  near(things.get('backyard-child-picnic-table').yaw,-.14+Math.PI/4);
   const table=things.get('dining-table');
   const chairs=rooms.items.filter(i=>i.id.startsWith('dining-chair-')&&i.active);
   assert.equal(chairs.length,year===2026?0:6);
@@ -59,4 +63,25 @@ for(const year of [1981,1987,2026,1987,1981]){
     if(dx<.01)near(dz,1.16);else near(dx,.61);
   }
 }
-console.log('Verified six tucked chairs, both face-up books, both pairs of supported birds and the 1981 booster through five changes of year.');
+const shell=buildInterior(T,site,floorPlan);
+const moldings=new Map();
+shell.group.traverseVisible(m=>{
+  if(m.isMesh)for(const part of m.userData.parts??[])moldings.set(part,m.material.color.getHex());
+});
+const oak=moldings.get('bath-hall-west hall corner bead');
+assert(oak<moldings.get('bath-hall-west wall'));
+assert.equal(moldings.get('bath-hall-return baseboard'),oak);
+assert.equal(moldings.get('bath-hall-return hall crown'),oak);
+assert(moldings.get('master-entry jamb casing')<oak);
+// Walk the L from the entry, around the right turn and into the master bedroom.
+const route=[[2,-7.615],[2.95,-7.615],[2.95,-10.70],[4.43,-10.70],[4.43,-11.65]];
+for(let i=1;i<route.length;i++){
+  const [a,b]=route[i-1],[c,d]=route[i];
+  for(let j=0;j<=100;j++){
+    const x=a+(c-a)*j/100,z=b+(d-b)*j/100;
+    const block=shell.colliders.find(o=>o.enabled!==false&&o.minY<floorPlan.floorY+1.8&&o.maxY>floorPlan.floorY+.06&&
+      x>o.minX-.22&&x<o.maxX+.22&&z>o.minZ-.22&&z<o.maxZ+.22);
+    assert(!block,'Hall blocked by '+block?.name);
+  }
+}
+console.log('Verified hall clearance and trim, dining chairs, living-room-facing books, crystal birds, child bench and booster');

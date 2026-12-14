@@ -542,7 +542,7 @@ export function buildBackyardMemories(THREE,site,travelTo,assets={}){
   // child-sized interpretation rather than inventing a manufacturer or model.
   {
     const p=makeItem('backyard-child-picnic-table','Orange and yellow child table with benches',5.25,-26.10,1.35,1.10,.57,{
-      yaw:-.14,symbol:'table',sourcePhotos:['IMG_0024.jpeg'],
+      yaw:-.14+Math.PI/4,symbol:'table',sourcePhotos:['IMG_0024.jpeg'],
       notes:'The thick yellow top and rounded orange-red ends follow IMG_0024. Two low yellow bench seats, their hidden braces, estimated 0.55 m tabletop height and lawn location are interpreted from the cropped view. The set remains outdoors in both years; its food bowl and handled water cup are separately placed in the kitchen as requested.'
     });
     roundedBlock(p,'Thick rounded yellow child tabletop',1.20,.085,.62,.035,0,.525,0,materials.childTableYellow);

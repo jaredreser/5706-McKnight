@@ -22,6 +22,11 @@ export function buildInterior(THREE, site, plan) {
   paint.name = 'provisional warm white interior paint';
   const trim = new THREE.MeshStandardMaterial({color:0xf2eddf, roughness:.74});
   trim.name = 'interior casing and baseboard';
+  const hallTrim = new THREE.MeshStandardMaterial({color:0x92735a,roughness:.72});
+  hallTrim.name = 'private hall oak molding';
+  const masterTrim = new THREE.MeshStandardMaterial({color:0x60432e,roughness:.68});
+  masterTrim.name = 'master bedroom walnut casing';
+  const hall = plan.rooms.find(room=>room.id==='hall')?.polygon || [];
   const ceiling = new THREE.MeshStandardMaterial({color:0xf3f0e6, roughness:1});
   ceiling.name = 'plain interior ceiling';
   const floors = new Map();
@@ -121,6 +126,25 @@ export function buildInterior(THREE, site, plan) {
     const openings=(wall.openings||[]).map(opening=>({...opening,
       start:opening.center-opening.width/2,end:opening.center+opening.width/2})).sort((a,b)=>a.start-b.start);
     const wallDepth=wall.thickness??thickness;
+    // Some partitions extend into the bedrooms. Clip the darker trim to
+    // the corridor face and only the part that borders the hall polygon.
+    const hallEdges=[];
+    hall.forEach(([x,z],i)=>{
+      const [x2,z2]=hall[(i+1)%hall.length];
+      if(Math.abs((x-ax)*nx+(z-az)*nz)>.001||Math.abs((x2-ax)*nx+(z2-az)*nz)>.001)return;
+      const t=(x-ax)*ux+(z-az)*uz,u=(x2-ax)*ux+(z2-az)*uz;
+      const a=Math.max(0,Math.min(t,u)),b=Math.min(length,Math.max(t,u));
+      if(b-a<.001)return;
+      const side=pointInPolygon(...point((a+b)/2,.02),hall)?1:-1;
+      hallEdges.push({a,b,side});
+      const n=side*(wallDepth/2+.013);
+      bar(wall.id+' hall crown',point(a,n),point(b,n),wallTop-.055,wallTop,.026,hallTrim,headerGroup);
+      // Wrap the projecting bathroom corner where the passage turns right.
+      if(wall.id==='bath-hall-west'||wall.id==='bath-hall-return'){
+        bar(wall.id+' hall corner bead',point(a-wallDepth/2-.018,n),point(a-wallDepth/2+.034,n),
+          floorY+.102,wallTop-.055,.026,hallTrim,wallsGroup);
+      }
+    });
     let cursor=0;
     function solid(a,b) {
       if(b-a<=.0001)return;
@@ -128,8 +152,18 @@ export function buildInterior(THREE, site, plan) {
       // Terminate the skirting at the casing, clear of the jamb faces.
       const start=a+(a>0?.048:0),stop=b-(b<length?.048:0);
       if(stop<=start)return;
-      for(const side of [-1,1])bar(`${wall.id} baseboard`,point(start,side*(wallDepth/2+.009)),point(stop,side*(wallDepth/2+.009)),
-        floorY+.006,floorY+.102,.018,trim,wallsGroup);
+      for(const side of [-1,1]){
+        const n=side*(wallDepth/2+.009);
+        const base=(lo,hi,mat)=>{if(hi>lo)bar(wall.id+' baseboard',point(lo,n),point(hi,n),
+          floorY+.006,floorY+.102,.018,mat,wallsGroup);};
+        const edge=hallEdges.find(e=>e.side===side&&e.b>start&&e.a<stop);
+        if(!edge)base(start,stop,trim);
+        else{
+          base(start,edge.a,trim);
+          base(Math.max(start,edge.a),Math.min(stop,edge.b),hallTrim);
+          base(edge.b,stop,trim);
+        }
+      }
     }
     for(const opening of openings) {
       if(opening.start < cursor-.001 || opening.start<-.001 || opening.end>length+.001) {
@@ -142,16 +176,18 @@ export function buildInterior(THREE, site, plan) {
       // Casing sits on the solid side of each jamb, so the stated aperture
       // remains the clear opening and can be used for navigation checks.
       const casing=.048;
+      const casingMaterial=opening.id==='master-entry'?masterTrim:
+        hallEdges.some(e=>opening.center>=e.a&&opening.center<=e.b)?hallTrim:trim;
       for(const offset of [-1,1]) {
         const edge=offset<0?opening.start:opening.end;
         const low=edge+(offset<0?-casing:0),high=edge+(offset<0?0:casing);
         for(const side of [-1,1]) {
           const n=side*(wallDepth/2+.012);
-          bar(`${opening.id||wall.id} jamb casing`,point(low,n),point(high,n),floorY,top,.024,trim,wallsGroup);
+          bar(`${opening.id||wall.id} jamb casing`,point(low,n),point(high,n),floorY,top,.024,casingMaterial,wallsGroup);
         }
       }
       for(const side of [-1,1])bar(`${opening.id||wall.id} head casing`,point(opening.start-casing,side*(wallDepth/2+.012)),
-        point(opening.end+casing,side*(wallDepth/2+.012)),top,top+casing,.024,trim,headerGroup);
+        point(opening.end+casing,side*(wallDepth/2+.012)),top,top+casing,.024,casingMaterial,headerGroup);
       cursor=opening.end;
     }
     solid(cursor,length);

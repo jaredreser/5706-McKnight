@@ -61,7 +61,9 @@ function coverLettering(THREE,kind){
 export function buildLivingReadingBooks(THREE,plan,{support}={}){
   if(!support?.geometryBounds)throw new Error('The reading books need the existing dining table.');
   const kit=createFurnishingKit(THREE,plan,'Bible and Science and Health on the dining table');
-  const top=support.geometryBounds.max[1],c=Math.cos(support.yaw),s=Math.sin(support.yaw);
+  // Bottom edges toward the living room (+X). Rotate the spacing with the covers.
+  const yaw=support.yaw+Math.PI/2,c=Math.cos(yaw),s=Math.sin(yaw);
+  const top=support.geometryBounds.max[1];
   const backZ=.15;
   const covers=[
     {id:'living-holy-bible',title:'Holy Bible',kind:'bible',x:-.22,width:.137,height:.218,depth:.029,color:0x272622},
@@ -83,9 +85,9 @@ export function buildLivingReadingBooks(THREE,plan,{support}={}){
   for(const def of covers){
     const {width:w,height:h,depth:d}=def;
     const p=kit.item({id:def.id,name:def.title+(def.author?' by '+def.author:''),title:def.title,author:def.author,
-      roomId:'dining',x:support.x+def.x*c+backZ*s,z:support.z-def.x*s+backZ*c,yaw:support.yaw,
+      roomId:'dining',x:support.x+def.x*c+backZ*s,z:support.z-def.x*s+backZ*c,yaw,
       width:w+.004,height:d,depth:h,bottom:top-plan.floorY,collide:false,category:'detail',symbol:'book',eras:[1981,1987],
-      supportId:support.id,pose:'Closed hardback lying cover-up on the dining table',confirmedTitles:true,dimensionsEstimated:true,
+      supportId:support.id,pose:'Closed hardback facing the living room on the dining table',confirmedTitles:true,dimensionsEstimated:true,
       notes:'Jared requested these two books on the dining table. The Science and Health dark brown binding and circular gold cross-and-crown emblem follow the supplied references. Exact edition and dimensions remain estimates.'});
     const body=new THREE.Group();p.add(body);body.rotation.x=-Math.PI/2;body.position.set(0,d/2,h/2);
     const cloth=kit.material(def.title+' dark binding',def.color,{wood:false,roughness:.79});
@@ -114,7 +116,7 @@ export function buildLivingReadingBooks(THREE,plan,{support}={}){
   }
   const result=kit.finish();
   result.group.userData.readingBooks={supportId:support.id,tableTopY:top,eras:[1981,1987],
-    titles:covers.map(({id,title,author})=>({id,title,author})),placement:'Closed, cover-up on dining table',
+    titles:covers.map(({id,title,author})=>({id,title,author})),placement:'Closed, cover-up toward the living room on the dining table',
     lettering:'Gold Bible title and photo-inspired gold Science and Health cross-and-crown emblem',bindingDesignInferred:true};
   return result;
 }

@@ -127,7 +127,7 @@ export function createRecordCollectionUI({document,albums=[],canOpen=()=>true,on
       const requested=typeof selection==='number'?selection:records.findIndex(album=>album.id===selection);
       if(!Number.isInteger(requested)||requested<0||requested>=records.length)return false;
       index=requested;
-    }
+    }else index=0;
     if(!dialog)createDialog();
     opener=document.activeElement;render();scroll.scrollTop=0;active=true;dialog.hidden=false;
     document.body.classList.add('record-collection-open');

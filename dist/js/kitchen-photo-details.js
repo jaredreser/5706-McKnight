@@ -1,11 +1,10 @@
 /* Fitted details inferred from IMG_0102, IMG_0109 and IMG_0187–0206.
- * The video frames distinguish tiled backsplashes from smooth west worktops.
- * No new remodel date is inferred from those frames. Measurements in metres.
+ * Wall finishes follow the countertop year. Measurements in metres.
  * Cabinet fronts look down local +Z. No photograph is mapped onto the room.
  */
 import {site} from './site.js';
 
-export function kitchenDetails(T,kit,{B,C,M,group,pipe,chrome,dark,wood,glass,navyTiles,tileGrout,blue}){
+export function kitchenDetails(T,kit,{B,C,M,group,pipe,chrome,dark,wood,glass,navyTiles,tileGrout,white,counter}){
   const iron=kit.material('Blackened iron cabinet hinges and pulls',0x241c19,{roughness:.43,metalness:.37});
   const copper=kit.material('Copper canister lid bands',0xaf6d3e,{roughness:.27,metalness:.53});
   const brown=kit.material('Amber switch plate',0xac7140,{roughness:.39});
@@ -152,8 +151,8 @@ export function kitchenDetails(T,kit,{B,C,M,group,pipe,chrome,dark,wood,glass,na
   function wallDetails(westX){
     const trim=kit.material('Reed shade warm slats',0xae7d49,{roughness:.83});
     const cord=kit.material('Reed shade binding thread',0x624126,{roughness:.85});
-    const west=kit.item({id:'kitchen-sink-wall',name:'Kitchen tiled backsplash and sink blind',roomId:'kitchen',x:westX+.032,z:-8.73,width:3.82,depth:.064,height:2.18,yaw:Math.PI/2,collide:false,category:'wall-finish',symbol:'wall-trim',sourcePhoto:'IMG_0188.jpeg, IMG_0192.jpeg, IMG_0197.jpeg',notes:'The kitchen video shows square blue wall tiles above a smooth pale worktop. The shared finish does not assign a new remodel date.'});
-    const south=kit.item({id:'kitchen-range-wall',name:'Cooktop tiled backsplash and light switch',roomId:'kitchen',x:-6.78,z:-6.845,width:1.80,depth:.07,height:1.52,yaw:Math.PI,collide:false,category:'wall-finish',symbol:'wall-trim',sourcePhoto:'IMG_0187.jpeg, IMG_0190.jpeg'});
+    const west=kit.item({id:'kitchen-sink-wall',name:'Kitchen backsplash and sink blind',roomId:'kitchen',x:westX+.032,z:-8.73,width:3.82,depth:.064,height:2.18,yaw:Math.PI/2,collide:false,category:'wall-finish',symbol:'wall-trim',sourcePhoto:'IMG_0188.jpeg, IMG_0192.jpeg, IMG_0197.jpeg',notes:'Smooth white in 1981, blue tile in 1987. The opening below the shade stays clear.'});
+    const south=kit.item({id:'kitchen-range-wall',name:'Cooktop backsplash and light switch',roomId:'kitchen',x:-6.78,z:-6.845,width:1.80,depth:.07,height:1.52,yaw:Math.PI,collide:false,category:'wall-finish',symbol:'wall-trim',sourcePhoto:'IMG_0187.jpeg, IMG_0190.jpeg'});
     // West-wall local +X points north. Stop the counter-height wall finish at
     // the breakfast opening's south jamb, derived from the real exterior hole.
     // This also leaves the original, higher sink-window cutout unchanged.
@@ -162,11 +161,12 @@ export function kitchenDetails(T,kit,{B,C,M,group,pipe,chrome,dark,wood,glass,na
     // Local Z=0 at the finished face, with the lowest row sitting on the counter.
     function splash(p,left,right,top){
       const low=.898,w=right-left,h=top-low,x=(right+left)/2,y=low+h/2;
-      B(p,'Ivory backsplash joints',w,h,.024,x,y,-.016,tileGrout);
+      B(p,'White backsplash',w,h,.028,x,y,-.014,white).userData.eras=[1981];
+      B(p,'Ivory backsplash joints',w,h,.024,x,y,-.016,tileGrout).userData.eras=[1987];
       for(let i=Math.floor(left*10);i<right*10-.001;i++)for(let j=0;j<h*10-.001;j++){
         const a=Math.max(left,i/10),b=Math.min(right,(i+1)/10),dy=Math.min(.10,h-j/10);
         if(b-a<.006||dy<.006)continue;
-        B(p,'Blue square backsplash tile',b-a-.004,dy-.004,.005,(a+b)/2,low+j/10+dy/2,-.002,navyTiles[Math.abs(i+j*5)%3]);
+        B(p,'Blue square backsplash tile',b-a-.004,dy-.004,.005,(a+b)/2,low+j/10+dy/2,-.002,navyTiles[Math.abs(i+j*5)%3]).userData.eras=[1987];
       }
     }
     splash(west,-1.91,-.88,1.50);splash(west,-.88,-.02,1.04);splash(west,-.02,Math.min(1.65,breakfastJamb),1.50);
@@ -174,7 +174,7 @@ export function kitchenDetails(T,kit,{B,C,M,group,pipe,chrome,dark,wood,glass,na
     // Bridge the shallow service gap between the counter backs and the wall.
     const returnEnd=Math.min(1.67,breakfastJamb);
     for(const [p,w,depth,x] of [[west,returnEnd+1.91,.033,(returnEnd-1.91)/2],[south,1.79,.024,0]]){
-      B(p,'Smooth pale counter back return',w,.032,depth,x,.883,depth/2-.006,blue);
+      counter(p,'Counter back return',w,.032,depth,x,.883,depth/2-.006);
     }
     for(const [wall,x] of [[south,.242],[west,Math.min(1.53,breakfastJamb-.060)]]){
       B(wall,'Amber single gang plate',.076,.122,.008,x,1.188,.006,brown);

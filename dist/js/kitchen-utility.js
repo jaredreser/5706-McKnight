@@ -1,7 +1,6 @@
 /* Kitchen and utility furnishings interpreted from Jared's plan and photographs.
- * IMG_0187–0206 distinguish smooth west worktops from a separate tiled counter,
- * and show the cooktop and the cupboard return over the attached peninsula.
- * Dimensions, concealed surfaces and the dates of finish changes are estimates.
+ * IMG_0187–0206 guide the cooking area and cupboard return. Jared dates
+ * the smooth white finishes to 1981 and the blue tile throughout to 1987.
  */
 import {kitchenDetails} from './kitchen-photo-details.js';
 import {createFurnishingKit} from './furnishing-kit.js';
@@ -21,8 +20,7 @@ export const utilityPosterArtwork = {
 export function buildKitchenUtility(THREE,site,plan,assets={}){
   const kit=createFurnishingKit(THREE,plan,'Kitchen and utility furnishings');
   const wood=kit.material('kitchen warm oak wood',0xc3894c,{roughness:.58});
-  const blue=kit.material('Kitchen light blue laminate',0xa5c7d1,{roughness:.32});
-  const smoothTop=kit.material('Photographed pale smooth kitchen worktops',0xcbd5d5,{roughness:.32,wood:false});
+  const white=kit.material('1981 kitchen white laminate',0xfaf9f6,{roughness:.34,wood:false});
   const edge=kit.material('kitchen cabinet edge wood',0xad7949,{roughness:.62});
   const dark=kit.material('appliance seams and toe recesses',0x282b29,{roughness:.70});
   const almond=kit.material('almond enamel appliances',0xd7cbb1,{roughness:.32,metalness:.10});
@@ -50,18 +48,9 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
     B(parent,'cabinet handle',w,.016,.022,x,y,z,chrome);
     for(const side of [-1,1])B(parent,'handle post',.014,.017,.020,x+side*w*.38,y,z-.017,chrome);
   }
-  const {doorFace,taps,microwave,pasta,wallDetails}=kitchenDetails(THREE,kit,{B,C,M,group,pipe,chrome,dark,wood,glass,navyTiles,tileGrout,blue:smoothTop});
-  const smoothWorktops=new Set(['kitchen-microwave-counter','kitchen-range-landing','kitchen-stove','kitchen-sink','kitchen-dishwasher','kitchen-prep-counter','kitchen-peninsula']);
-  function counter(parent,label,w,h,d,x,y,z,laterOnly=false,finish=smoothWorktops.has(parent.userData.furnishingId)?'smooth':'period'){
-    if(finish==='smooth'){
-      B(parent,label+' smooth pale surface',w,h,d,x,y,z,smoothTop);
-      if(z+d/2>.20){
-        B(parent,label+' pale finished front',w,h-.007,.008,x,y-.003,z+d/2+.002,smoothTop);
-        C(parent,label+' softly rounded front edge',.007,.007,w,x,y+h/2-.007,z+d/2,smoothTop,12).rotation.z=Math.PI/2;
-      }
-      return;
-    }
-    if(!laterOnly)B(parent,label+' pale blue slab',w,h,d,x,y,z,blue).userData.eras=[1981];
+  const {doorFace,taps,microwave,pasta,wallDetails}=kitchenDetails(THREE,kit,{B,C,M,group,pipe,chrome,dark,wood,glass,navyTiles,tileGrout,white,counter});
+  function counter(parent,label,w,h,d,x,y,z,laterOnly=false){
+    if(!laterOnly)B(parent,label+' white slab',w,h,d,x,y,z,white).userData.eras=[1981];
     const start=parent.children.length;
     const module=.10,grout=.0024,cap=.0032,yaw=parent.rotation.y;
     // Grid coordinates come from the item origin projected onto its own axes.
@@ -87,10 +76,14 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
       g.computeVertexNormals();
       M(parent,`${label} navy ceramic top tile`,g,navyTiles[Math.abs(col.index*7+row.index*11)%3],(col.a+col.b)/2,y+h/2-cap/2,(row.a+row.b)/2);
     }
-    // The light rolled front in the sink photograph runs across the joints.
+    // Finish the exposed edges in blue, including the end and back of the peninsula.
     if(z1>.20){
-      B(parent,label+' ivory face',w,h-.005,.006,x,y-.002,z1+.002,ivory);
-      C(parent,label+' rounded nosing',.006,.006,w,x,y+h/2-.006,z1+.001,ivory,12).rotation.z=Math.PI/2;
+      B(parent,label+' blue face',w,h-.005,.006,x,y-.002,z1+.002,navyTiles[0]);
+      C(parent,label+' rounded nosing',.006,.006,w,x,y+h/2-.006,z1+.001,navyTiles[0],12).rotation.z=Math.PI/2;
+    }
+    if(parent.userData.furnishingId==='kitchen-peninsula'){
+      B(parent,'Peninsula blue back edge',w,h-cap,.004,x,y-cap/2,z0,navyTiles[0]);
+      B(parent,'Peninsula blue end',.004,h-cap,d,x1,y-cap/2,z,navyTiles[0]);
     }
     for(const part of parent.children.slice(start))part.userData.eras=[1987];
   }
@@ -249,7 +242,7 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
   B(fridge,'freezer dark gasket',.721,.016,.012,0,1.194,.335,dark);
   for(const [y,h] of [[.938,.37],[1.443,.30]]){B(fridge,'refrigerator vertical handle',.023,h,.042,-.275,y,.365,chrome);for(const side of [-1,1])B(fridge,'fridge handle bracket',.026,.025,.030,-.275,y+side*(h/2-.015),.343,chrome);}
   B(fridge,'small fridge badge',.10,.025,.005,.21,1.70,.336,chrome);
-  const cookie=kit.item({id:'kitchen-cookie-counter',name:'Stepped tiled counter with cookie jar, fruit and telephone',roomId:'kitchen',x:eastBankX,z:-9.09,width:.43,depth:.88,height:1.36,yaw:eastYaw,category:'kitchen',symbol:'counter',sourcePhoto:'IMG_0035.jpeg',
+  const cookie=kit.item({id:'kitchen-cookie-counter',name:'Stepped counter with cookie jar, fruit and telephone',roomId:'kitchen',x:eastBankX,z:-9.09,width:.43,depth:.88,height:1.36,yaw:eastYaw,category:'kitchen',symbol:'counter',sourcePhoto:'IMG_0035.jpeg',
     notes:'The photographed rounded tan glazed cookie crock rests on its original-size counter, which follows the shared kitchen/TV-room divider west with the appliance bank. Dark reddish-brown rim, stepped lid, disk-topped knob and small ceramic side lugs follow the photograph. Dimensions, hidden reverse and glaze colors are estimates; no maker or date is asserted.'});
   cabinet(cookie,.405,.865,.58,1,true);
   // IMG_0121 looks past the jar to the breakfast table. Complete the
@@ -277,7 +270,7 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
   const raisedTop=1.020;
   B(cookie,'Raised rear counter step structure',.430,.085,.320,0,.9425,-.232,wood);
   counter(cookie,'Raised rear tiled step',.430,.035,.320,0,raisedTop-.0175,-.232);
-  B(cookie,'Early pale blue riser',.430,.109,.008,0,.955,-.068,blue).userData.eras=[1981];
+  B(cookie,'Early white riser',.430,.109,.008,0,.955,-.068,white).userData.eras=[1981];
   B(cookie,'Raised step grout face',.430,.109,.008,0,.955,-.068,tileGrout).userData.eras=[1987];
   for(let i=0;i<4;i++)B(cookie,'Raised step dark ceramic riser tile',.103,.104,.010,-.162+i*.108,.955,-.063,navyTiles[i%3]).userData.eras=[1987];
   const jar=group(cookie,'Photographed rounded ceramic cookie jar',0,raisedTop,-.232);
@@ -657,9 +650,8 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
     counterGeometryChanged:true,counterColliderChanged:true,counterTranslationX:eastBankShiftX,separateCollider:false,labelRemoved:true,
     uncertainty:'Visible shape and finish follow the photograph. Absolute size, concealed reverse handle and glaze variation are estimates. No manufacturer or historical production date is inferred.'};
   result.group.userData.counterFinish={
-    westWorktops:'Smooth pale surfaces on the microwave corner, sink, dishwasher, small-appliance counter and peninsula, from IMG_0188 and IMG_0192–0202',
-    backsplash:'Blue square vertical tiles on the west and south cooking walls in both reconstruction eras',
-    separateCounter:'Dark horizontal tiles confirmed by IMG_0205–0206; established eastern counter placement and existing era treatment retained because the cropped photographs do not establish a remodel date',
+    1981:'White counters, peninsula, riser and plain white backsplash',
+    1987:'Blue glazed tile on every countertop, peninsula, riser and backsplash',
     tilePitchMetres:.10,groutWidthMetres:.0024,floorChanged:false};
   result.group.userData.layoutAdjustment={eastBankShiftX,childTableCenter:[childTableX,childTableZ],childCorner:{...breakfastNookLayout.childCorner},cooktopOnSouthReturn:true,separateEastWallOven:true,microwaveYaw:3*Math.PI/4,breakfastNookFromPhotos:true};
   result.group.userData.peninsula=peninsulaDetails;
@@ -671,7 +663,7 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
     placement:'The existing silver handled cup, red feeding bowl and accompanying spoon sit together on Jared’s highchair tray at the east head of the main table in 1981. The blue child table is clear. The light wood 1987 child table retains the books and art supplies visible in IMG_0207 and IMG_0216.',
     collisions:'The highchair, tray and feeding pieces are nonblocking. Their actual geometry clears the main table, nearby chairs and backyard door swing. The outside orange-and-yellow table/bench is built separately in the backyard.'};
   return {...result,notes:[
-    'The twenty kitchen stills IMG_0187–0206 resolve smooth pale worktops along the west cooking/sink run and peninsula, with blue square tiles on the vertical backsplash. IMG_0205–0206 confirm a separate tiled horizontal counter; assigning that cropped view to the established east bank remains an inference. The images do not establish new dates or exact colors.',
+    'The kitchen stills IMG_0187–0206 guide the layout. All counters and backsplashes are white in 1981 and blue tile in 1987.',
     'Jared corrected the peninsula to project more than twice as far toward the room center. Its projecting length is now 1.3725 m, with an added 0.83 m overhead cabinet and a clear eastern route. The photo-based breakfast nook is fitted north of this full-length peninsula, with a common main-table footprint across both years.',
     'IMG_0187 resolves the south cooking unit as a four-coil electric cooktop with four small surface controls, separate from the east wall oven. IMG_0188 guides the diagonal microwave, and IMG_0189–0191 guide the broad wooden canopy and hanging pans. Both reconstruction eras use these geometry corrections.',
     'Simple wood doors, dark bow handles and exposed hinges, the double sink, pasta jars and the earlier Quasar interpretation are retained. Added details include the ribbed chrome blender, toaster, pale appliance base, paper-towel roll, wire sink rack with utensil cup, soap pump, cutting board and pale lidded canister. Their proportions follow the photographs; exact brands and concealed surfaces are not inferred.',

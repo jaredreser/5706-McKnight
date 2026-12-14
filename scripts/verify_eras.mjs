@@ -84,18 +84,22 @@ check('playset seats, Time Machine and zip line follow their years without invis
 const tvTexture=new THREE.Texture(),powerCalls=[];
 const furnishings=buildFurnishings(THREE,site,floorPlan,{tvSlideshow:{texture:tvTexture},onTVPowerChange:on=>powerCalls.push(on)});
 const props=buildPhotoProps(THREE,site);
-const laterIds=['kitchen-child-chair-west','kitchen-child-chair-south','living-former-family-sofa','family-mcintosh-right','family-mcintosh','family-window-chair','family-remote-table','family-magazine-rack','kitchen-serving-ledge','family-green-padded-chair','family-chair-chevron-afghan','family-telephone-table','family-cream-corded-telephone','family-telephone-coiled-cord','family-glass-reading-lamp','family-telephone-table-stemmed-glass','family-drawing-portrait','family-drawing-landscape','family-drawing-abstract','child-bed','child-patchwork-quilt','child-headboard-shelves','child-yellow-drummer-lamp','child-shelf','child-blue-soldier-lamp','child-stuffed-tiger','child-red-yarn-rag-doll','child-yellow-cloth-animal','child-reser-shirt','child-painted-shirt','child-family-portraits','child-taekwondo-uniform','child-comic-stack','child-table-comic','child-slot-car-racing-set','child-racing-controller','child-racing-controller-cord','child-cream-upright-toy'];
-const babyIds=['kitchen-child-stool-west','kitchen-child-stool-south','family-armchair-west','family-sofa-panda','family-wooden-crib-1981','family-crib-star-cloud-mobile-1981','child-crib-1982','child-yellow-drummer-lamp-1982','child-blue-soldier-lamp-1982','child-changing-dresser-1982','child-changing-top-cloth-1982','child-changing-pad-1982','child-baby-powder-1982','child-nursery-lamp-stand-1982','child-rainbow-mobile-1982','baby-woven-bassinet-1982','baby-walker-1982'];
-const sharedIds=['family-corner-hex-table','family-corner-brass-urn-lamp','child-photo-carpet','child-small-brown-plush','child-table','hall-bath-orange-cup','hall-bath-turquoise-container','family-yamaha','family-record-console','living-lincoln-desk','dining-decanter-table','dining-corner-decanter','kitchen-buffet','child-play-doh-can','breakfast-chair-north','breakfast-chair-south','breakfast-chair-east','kitchen-peninsula-upper-end'];
+const laterIds=['breakfast-chair-east','kitchen-child-chair-west','kitchen-child-chair-south','living-former-family-sofa','family-mcintosh-right','family-mcintosh','family-window-chair','family-remote-table','family-magazine-rack','kitchen-serving-ledge','family-green-padded-chair','family-chair-chevron-afghan','family-telephone-table','family-cream-corded-telephone','family-telephone-coiled-cord','family-glass-reading-lamp','family-telephone-table-stemmed-glass','family-drawing-portrait','family-drawing-landscape','family-drawing-abstract','child-bed','child-patchwork-quilt','child-headboard-shelves','child-yellow-drummer-lamp','child-shelf','child-blue-soldier-lamp','child-stuffed-tiger','child-red-yarn-rag-doll','child-yellow-cloth-animal','child-reser-shirt','child-painted-shirt','child-family-portraits','child-taekwondo-uniform','child-comic-stack','child-table-comic','child-slot-car-racing-set','child-racing-controller','child-racing-controller-cord','child-cream-upright-toy'];
+const babyIds=['kitchen-breakfast-highchair','kitchen-highchair-tray','kitchen-child-stool-west','kitchen-child-stool-south','family-armchair-west','family-sofa-panda','family-wooden-crib-1981','family-crib-star-cloud-mobile-1981','child-crib-1982','child-yellow-drummer-lamp-1982','child-blue-soldier-lamp-1982','child-changing-dresser-1982','child-changing-top-cloth-1982','child-changing-pad-1982','child-baby-powder-1982','child-nursery-lamp-stand-1982','child-rainbow-mobile-1982','baby-woven-bassinet-1982','baby-walker-1982'];
+const sharedIds=['family-corner-hex-table','family-corner-brass-urn-lamp','child-photo-carpet','child-small-brown-plush','child-table','hall-bath-orange-cup','hall-bath-turquoise-container','family-yamaha','family-record-console','living-lincoln-desk','dining-decanter-table','dining-corner-decanter','kitchen-buffet','child-play-doh-can','breakfast-chair-north','breakfast-chair-south','kitchen-peninsula-upper-end'];
 
-check('photographed west kitchen surfaces and peninsula remain coherent across both eras',()=>{
+check('every kitchen counter and backsplash switches between white in 1981 and navy tile in 1987',()=>{
   const batches=meshes(furnishings.group);
   const count=part=>batches.filter(effectiveVisible).reduce((n,m)=>n+(m.userData.parts||[]).filter(s=>s.includes(part)).length,0);
   for(const year of [1987,1981,1987]){
     furnishings.setEra(year);
-    assert.equal(count('pale blue slab')>0,year===1981,'Earlier separate counters');
-    for(const part of ['navy ceramic top tile','rounded nosing'])assert.equal(count(part)>0,year===1987,part);
-    for(const part of ['smooth pale surface','Blue square backsplash tile'])assert(count(part)>0,part);
+    const surfaces=['sink-wall','range-wall','microwave-counter','range-landing','stove','sink','dishwasher','prep-counter','peninsula','cookie-counter'];
+    if(year===1987)surfaces.push('serving-ledge');
+    const finish=year===1981?/kitchen white laminate/:/navy glazed counter tile/;
+    const owners=new Set(batches.filter(m=>effectiveVisible(m)&&finish.test(m.material.name)).flatMap(m=>m.userData.furnishingIds));
+    assert.deepEqual(owners,new Set(surfaces.map(id=>'kitchen-'+id)));
+    for(const part of ['white slab','White backsplash','Early white riser'])assert.equal(count(part)>0,year===1981,part);
+    for(const part of ['navy ceramic top tile','rounded nosing','Blue square backsplash tile','Ivory backsplash joints','Raised step dark ceramic riser tile'])assert.equal(count(part)>0,year===1987,part);
     assert.equal(count('Unbroken blue backsplash'),0,'Video references show square vertical tiles');
     assert.equal(count('raised stove control panel'),0,'Cooktop controls sit on the horizontal surface');
     for(const part of ['Quasar nameplate','White faucet aerator','Slender auxiliary tap','Tall coral key'])assert.equal(count(part),1,part);
@@ -157,7 +161,7 @@ check('1987 defaults and 1981 substitutions show exactly the intended bedroom an
     for(const id of laterIds)visible(furnishings,id,year===1987);
     for(const id of babyIds)visible(furnishings,id,year===1981);
     for(const id of sharedIds)visible(furnishings,id,true);
-    assert.match(furnishings.getRoomSummary('child'),year===1981?/crib/:/Yellow bed/);
+    assert.match(furnishings.getRoomSummary('child'),year===1981?/crib/:/yellow bed/i);
     if(year===1981)assert.doesNotMatch(furnishings.getRoomSummary('child-closet'),/shirt|uniform|comic/i);
   }
   for(const record of furnishings.items.filter(record=>record.supportId==='child-bed'||record.supportId==='child-patchwork-quilt'||record.supportId==='child-headboard-shelves'))assert.deepEqual(record.eras,[1987],`${record.id}: hidden support cannot leave floating details`);
@@ -172,7 +176,7 @@ check('Home-video seating, original hi-fi and four book rows use the right years
     const late=year===1987;
     assert.equal(count('Pink end pillow soft front'),late?2:0);
     assert.equal(count('Loose powder blue back soft front'),late?3:0);
-    assert.equal(count('Original photographed fish throw pillow soft front'),1,'The original sofa stays in the house, moving to the living room in the later year');
+    assert.equal(count('Original photographed fish and octopus needlepoint pillow soft front'),1,'The original sofa stays in the house, moving to the living room in the later year');
     assert.equal(count('Handheld remote'),late?2:0);
     assert.equal(count('Splayed magazine rack spindle'),late?18:0);
     assert.equal(count('Inset black loudspeaker cloth'),late?2:0);
@@ -238,6 +242,7 @@ check('carriage, spring horse and Mom’s child-seat bicycle appear only in 1981
     props.setEra(year);eraState(props,year);
     visible(props,'photo-red-bicycle',year===1987);
     visible(props,'photo-baby-carriage',year===1981);
+    close(item(props,'photo-baby-carriage').yaw,Math.PI);
     visible(props,'photo-spring-horse',year===1981);
     visible(props,'photo-mothers-bicycle',year===1981);
     props.setVisible(false);props.setEra(year===1981?1987:1981);eraState(props,props.getEra(),false);
