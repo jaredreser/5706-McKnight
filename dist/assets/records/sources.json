@@ -1,0 +1,335 @@
+{
+  "description": "Authentic user-selected artwork and verified release metadata for the Yamaha record-player browser. Artwork files copied unchanged from the listed sources or user uploads. No lyrics or recordings included.",
+  "selection": "All nine covers are available in both childhood eras. The exact 1999 Baker Street cover is retained with its release year. Little Orley’s first program year is distinguished from its unconfirmed stereo-issue year.",
+  "trackCount": 119,
+  "covers": [
+    {
+      "id": "joni-mitchell-wild-things-run-fast",
+      "file": "wild-things-run-fast.jpg",
+      "source": {
+        "pageUrl": "https://www.jonimitchell.com/music/album.cfm?id=14",
+        "imageUrl": "https://www.jonimitchell.com/img/covers/xwild.jpg",
+        "dimensions": [
+          580,
+          580
+        ],
+        "bytes": 130863,
+        "verification": "Downloaded unchanged from official artist site, image decoded and visually inspected. Full original cover, no phone controls."
+      },
+      "metadataSources": [
+        {
+          "url": "https://www.jonimitchell.com/music/album.cfm?id=14",
+          "kind": "Official artist discography",
+          "supports": [
+            "Album identity",
+            "Original release month and year",
+            "Eleven-track order",
+            "Opening medley",
+            "Cover image origin"
+          ]
+        },
+        {
+          "url": "https://bangsrecords.com/product/joni-mitchell-wild-things-run-fast-us-original/36303/category/113/display/1/",
+          "kind": "Secondary catalog with photographs of original US physical LP",
+          "supports": [
+            "Original US GHS 2019 edition",
+            "1982 1 LP format",
+            "Original side split",
+            "A1 medley subparts"
+          ]
+        },
+        {
+          "url": "https://bangsrecords.com/web/product/extra/small/202403/b4deff018b9de52c7007f743e09dbd1e.jpg",
+          "kind": "Photograph of original Geffen GHS 2019 side 1 label",
+          "supports": [
+            "Directly inspected original artifact identifies five tracks on side 1",
+            "Chinese Cafe and Unchained Melody share track 1",
+            "1982 copyright notice",
+            "Catalog number"
+          ]
+        },
+        {
+          "url": "https://musicchartsarchive.com/albums/joni-mitchell/wild-things-run-fast",
+          "kind": "Secondary discography corroboration",
+          "supports": [
+            "Side 1 has first five tracks and side 2 begins with Be Cool"
+          ]
+        }
+      ],
+      "researchNotes": [
+        "This is Wild Things Run Fast, not Court and Spark.",
+        "Use the original 1 LP side split. Later ORG 2 LP 45 rpm reissues have different side divisions.",
+        "Chinese Café / Unchained Melody is one medley track, even where a catalog labels its components A1a and A1b.",
+        "Official artist source gives October 1982. No exact day is asserted because other sources disagree."
+      ],
+      "sha256": "e2ea10049c7158088e0aba1f4c0c06e243a37cff321dda60a77835f9b5160fbf",
+      "bytes": 130863
+    },
+    {
+      "id": "grateful-dead-american-beauty",
+      "file": "american-beauty.jpg",
+      "source": {
+        "pageUrl": "https://jerrygarcia.com/album/american-beauty/",
+        "imageUrl": "https://cdn.jerrygarcia.com/wp-content/uploads/1970/11/12150801/AmericanBeauty_Cover.jpg",
+        "linkedThumbnailUrl": "https://cdn.jerrygarcia.com/wp-content/uploads/1970/11/12150801/AmericanBeauty_Cover-100x100.jpg",
+        "dimensions": [
+          900,
+          900
+        ],
+        "bytes": 684302,
+        "verification": "Official page links the thumbnail; full-size URL on the same official CDN was directly HTTP-verified, downloaded unchanged, decoded and visually inspected. Full original cover, no phone controls. Web retrieval tool could not display the full-size URL, but the direct download succeeded."
+      },
+      "metadataSources": [
+        {
+          "url": "https://jerrygarcia.com/album/american-beauty/",
+          "kind": "Official artist estate discography",
+          "supports": [
+            "Artist and title",
+            "November 1, 1970 release date",
+            "Ten original tracks in order",
+            "Original label",
+            "Cover image origin"
+          ]
+        },
+        {
+          "url": "https://www.dead.net/features/release-info/warner-bros-studio-albums-180-gram-vinyl-box",
+          "kind": "Official band article for faithful original-album vinyl replicas",
+          "supports": [
+            "Original five-track side 1 and five-track side 2",
+            "1970 original album year"
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Tracklist is the original ten-track studio album, without later bonus tracks.",
+        "Official vinyl-box page is a later reissue source used only to verify the original LP side structure; the album's original year remains 1970."
+      ],
+      "sha256": "834b0b1d45200d1b40fcc273cb2d76cb792b17c686054233adff47ed2fdf91ce",
+      "bytes": 684302
+    },
+    {
+      "id": "boston-boston",
+      "file": "boston.webp",
+      "source": {
+        "pageUrl": "https://bandboston.com/discography/boston",
+        "imageUrl": "https://bandboston.com/uploads/albums/1785521520363-e678e14781b24966.webp",
+        "dimensions": [
+          500,
+          500
+        ],
+        "bytes": 54660,
+        "verification": "Downloaded unchanged from official band site, image decoded and visually inspected. Full original cover, no phone controls."
+      },
+      "metadataSources": [
+        {
+          "url": "https://bandboston.com/discography/boston",
+          "kind": "Official band discography",
+          "supports": [
+            "Artist and self-titled album identity",
+            "August 25, 1976 release date",
+            "Eight original tracks",
+            "Cover image origin"
+          ]
+        },
+        {
+          "url": "https://vinyl.sonymusic.com/products/boston-boston-lp",
+          "kind": "Official label vinyl catalog",
+          "supports": [
+            "Original LP side A has three tracks",
+            "Side B begins with Rock & Roll Band and has five tracks"
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Foreplay / Long Time is a single combined track.",
+        "The official band page's two visual columns each contain four tracks; those columns are page layout, not LP side divisions. Sony's explicit side listing establishes the correct 3 + 5 split."
+      ],
+      "sha256": "a912550fae289c03236d5250df03df7d50908d4b5ca9b72c9f3c5358dfa06424",
+      "bytes": 54660
+    },
+    {
+      "id": "pink-floyd-the-wall",
+      "file": "the-wall.jpg",
+      "source": {
+        "suppliedFile": "IMG_0333.jpeg",
+        "metadataPage": "https://www.pinkfloyd.com/albums/the-wall/"
+      },
+      "metadataSources": [
+        {
+          "url": "https://www.pinkfloyd.com/albums/the-wall/",
+          "kind": "Official band album page",
+          "supports": [
+            "Original release month and year",
+            "Four original LP sides",
+            "Twenty-six original tracks in order"
+          ]
+        }
+      ],
+      "researchNotes": [
+        "The official page leaves The Trial unnumbered on side D and then numbers Outside the Wall as 6. This is a presentation error. The Trial is side D track 6 and Outside the Wall is side D track 7.",
+        "In the Flesh? on side A has a question mark. In the Flesh on side D does not.",
+        "No soundtrack, live or bonus tracks are included."
+      ],
+      "sha256": "8d186f7d69ba16d4249229a034610b637aa666a1783f253f3656b9f306fb9e0a",
+      "bytes": 105470
+    },
+    {
+      "id": "pink-floyd-the-dark-side-of-the-moon",
+      "file": "the-dark-side-of-the-moon.jpg",
+      "source": {
+        "suppliedFile": "IMG_0332.jpeg",
+        "metadataPage": "https://www.pinkfloyd.com/albums/the-dark-side-of-the-moon/"
+      },
+      "metadataSources": [
+        {
+          "url": "https://www.pinkfloyd.com/albums/the-dark-side-of-the-moon/",
+          "kind": "Official band album page",
+          "supports": [
+            "Original release month and year",
+            "Original five-track side A and five-track side B",
+            "Ten original tracks"
+          ]
+        }
+      ],
+      "researchNotes": [
+        "The official original-album page calls the second track Breathe. It is also commonly titled Breathe (In the Air); these are the same song.",
+        "Breathe (Reprise) remains part of Time, not a separate added track.",
+        "Use the original studio sequence, not an anniversary live or bonus disc."
+      ],
+      "sha256": "60745ffdb1a5e38247a4828f32e77b2b7ac527c58dc210699cc1b378a482fad2",
+      "bytes": 45549
+    },
+    {
+      "id": "little-orley",
+      "file": "little-orley.webp",
+      "source": {
+        "url": "https://littleorley.com/images/adventure.webp",
+        "status": "Exact clean source of the supplied screenshot; no Lens overlay."
+      },
+      "metadataSources": [
+        {
+          "url": "https://littleorley.com/discography",
+          "type": "official title site / historical discography",
+          "supports": "VL-73737, artist credits, all eight selections in program order, exact enhanced-stereo cover"
+        },
+        {
+          "url": "https://littleorley.com/history",
+          "type": "official title site",
+          "supports": "Hugh Brannum / Uncle Lumpy; stories originated in late-1940s Fred Waring radio"
+        },
+        {
+          "url": "https://www.worldradiohistory.com/Archive-All-Music/Cash-Box/60s/1964/CB-1964-09-26.pdf#page=9",
+          "type": "contemporary trade report of Decca announcement",
+          "supports": "The Adventures of Little Orley announced among new Vocalion LPs in September 1964",
+          "page": 9
+        },
+        {
+          "url": "https://www.worldradiohistory.com/Archive-All-Music/Billboard/60s/1964/Billboard%201964-10-10.pdf#page=28",
+          "type": "contemporary trade catalog/review",
+          "supports": "Vocalion VL3737 listed in October 1964"
+        },
+        {
+          "url": "https://www.bsnpubs.com/decca/vocalion/vocalion.html",
+          "type": "secondary discography",
+          "supports": "Lists VL3737 stereo/mono program as 1965; conflicts with contemporary 1964 sources, so not authoritative for first release"
+        }
+      ],
+      "researchNotes": "Contemporary Cash Box, September 26, 1964, and Billboard, October 10, 1964, establish the mono Vocalion program by 1964. A secondary discography dates it 1965. Neither establishes the exact later VL-73737 enhanced-stereo pressing date, so do not label this specific cover as definitively 1964 or 1965.",
+      "sha256": "1158e661fcd302f4a18f2f0e55da162afd136ecaef5fdda13914c628cfe99b2d",
+      "bytes": 106230
+    },
+    {
+      "id": "best-of-3-dog-night",
+      "file": "best-of-three-dog-night.jpg",
+      "source": {
+        "suppliedFile": "IMG_0331.jpeg"
+      },
+      "metadataSources": [
+        {
+          "url": "https://www.bsnpubs.com/mca/mca/mca13/mca-13.html",
+          "type": "secondary label discography",
+          "supports": "1982 MCA2-6018 two-LP set and four sides of five tracks"
+        },
+        {
+          "url": "https://music.apple.com/us/album/the-best-of-3-dog-night/1440809157",
+          "type": "label-delivered streaming catalog",
+          "supports": "Matching white cover, compilation 1982, twenty tracks; digital copyright Geffen"
+        },
+        {
+          "url": "https://baytrecords.com/shop/three-dog-night-the-best-of-three-dog-night/",
+          "type": "physical record catalog",
+          "supports": "US 1982 MCA2-6018, complete A1-D5 order and label spellings"
+        },
+        {
+          "url": "https://www.iheart.com/artist/three-dog-night-35052/albums/the-best-of-3-dog-night-15227147/",
+          "type": "licensed digital catalog",
+          "supports": "Complete 20-track sequence with standard expanded titles"
+        }
+      ],
+      "researchNotes": "The low-resolution front identifies the 1982 compilation program, but cannot distinguish country, pressing plant or later CD/repress using the same cover. MCA2-6018 is the standard original US two-LP edition. Digital catalogs expand Family of Man and Old Fashioned Love Song to The Family of Man and An Old Fashioned Love Song; the abbreviated sleeve titles are retained here. This is not a substituted hits album.",
+      "sha256": "164687e6835a1289af5a97b086f53f4bcf0276a2e7f97ad4093399a76c622d0b",
+      "bytes": 68114
+    },
+    {
+      "id": "gerry-rafferty-baker-street",
+      "file": "baker-street.jpg",
+      "source": {
+        "url": "https://coverartarchive.org/release/3bf341bf-2858-42ed-acfa-985540640704/27175697773-1200.jpg",
+        "backUrl": "https://coverartarchive.org/release/3bf341bf-2858-42ed-acfa-985540640704/28025569578-1200.jpg",
+        "status": "Front and back scans visually inspected; exact cover confirmed."
+      },
+      "metadataSources": [
+        {
+          "url": "https://musicbrainz.org/release/3bf341bf-2858-42ed-acfa-985540640704",
+          "type": "release catalog with matching physical scans",
+          "supports": "Disky DC854422, barcode 0724348544223,1999 CD, complete 16-track sequence"
+        },
+        {
+          "url": "https://musicbrainz.org/release/3bf341bf-2858-42ed-acfa-985540640704/cover-art",
+          "type": "scans of physical release",
+          "supports": "Exact supplied city/roundel design, back cover with 1999 imprint and sixteen numbered tracks"
+        },
+        {
+          "url": "https://www.charts.nz/showitem.asp?cat=a&interpret=Gerry+Rafferty&titel=Baker+Street",
+          "type": "discography",
+          "supports": "1999 Disky DC854422 with exact16-track order"
+        },
+        {
+          "url": "https://musicbrainz.org/release/d91dc86a-6926-40ed-a178-5814f2b8673e",
+          "type": "release catalog",
+          "supports": "Earlier 1998 EMI Gold edition uses different portrait/Underground-sign artwork and catalog 724349494121"
+        }
+      ],
+      "researchNotes": "The matching physical back cover explicitly prints ℗ & © 1999 Disky. This exact artwork is not the 1998 EMI Gold portrait-cover edition and is not the 1978 City to City LP. Catalogs disagree on the 1999 day/month, so only the year is firm. It is a single CD program; do not invent vinyl sides. Printed durations are from the physical back cover, not current streaming edits.",
+      "sha256": "1d4ac0d0ae0fe55dc7a3ea83bb355adad82b08971a461d61f8312a90d649f251",
+      "bytes": 448496
+    },
+    {
+      "id": "supertramp-breakfast-in-america",
+      "file": "breakfast-in-america.jpg",
+      "source": {
+        "suppliedFile": "IMG_0329.jpeg"
+      },
+      "metadataSources": [
+        {
+          "url": "https://interscope.com/collections/all/products/breakfast-in-america-lp",
+          "type": "official record-label store",
+          "supports": "Exact standard ten-track album with sideA/B order and standard cover"
+        },
+        {
+          "url": "https://shop.udiscovermusic.com/collections/classic-rock_/products/supertramp-breakfast-in-america-half-speed-master-lp",
+          "type": "official Universal Music store",
+          "supports": "Original album 1979 and ten-track standard sequence; current sale is later remaster"
+        },
+        {
+          "url": "https://www.onamrecords.com/artists/supertramp/discography/united-states/a-m-records/sp-3708/breakfast-in-america",
+          "type": "independent A&M historical archive",
+          "supports": "Original US catalog SP3708 and 1979 release"
+        }
+      ],
+      "researchNotes": "The supplied front alone cannot distinguish the original pressing from numerous reissues. SP-3708 identifies the original US LP program; use 1979 as the original album year and the standard ten tracks, without bonus/live additions. Current official-store pages confirm the same sequence but sell later reissues.",
+      "sha256": "fd7fb397dcc9cd5e8baf3910403cd364d2706ef949b4ad905f36b8f3daa2bdad",
+      "bytes": 45455
+    }
+  ]
+}

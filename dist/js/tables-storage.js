@@ -313,5 +313,12 @@ export function buildTablesStorage(THREE,site,plan,assets={}){
 
   const result=kit.finish();
   result.group.userData.breakfastNook=breakfastNook;
+  const player=result.items.find(item=>item.id==='family-yamaha');
+  result.interactives=[{
+    id:'family-record-collection',name:'Yamaha record collection',roomId:'family',
+    x:player.x,z:player.z,y:plan.floorY+player.bottom+.09,range:1.65,
+    furnishingIds:['family-yamaha','family-bookshelf'],actionLabel:'Browse records',
+    isAvailable:()=>result.group.visible&&player.active,
+  }];
   return result;
 }
