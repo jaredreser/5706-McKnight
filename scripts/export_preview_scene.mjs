@@ -29,6 +29,7 @@ import {tvPhotoSlides} from '../dist/js/tv-photo-catalog.js';
 import {buildChildhoodWardrobe} from '../dist/js/childhood-wardrobe.js';
 import {createClosetToyAssets,toyPhotoCatalog,toySceneArtwork} from '../dist/js/closet-toy-assets.js';
 import {createDisneyVHSAssets} from '../dist/js/disney-vhs-assets.js';
+import {createFamilyDetailAssets} from '../dist/js/family-detail-photo-assets.js';
 import {buildClosetToyShelf} from '../dist/js/closet-toy-shelf.js';
 import {daylightSky,buildDaylightSky} from '../dist/js/sky.js';
 
@@ -105,9 +106,11 @@ const closetToyAssets=createClosetToyAssets(THREE,{createCanvas:(w,h)=>canvas.cr
 if(!await closetToyAssets.ready)throw new Error('Could not load the unified childhood toy scene for preview.');
 const disneyVHSAssets=createDisneyVHSAssets(THREE,{createCanvas:(w,h)=>canvas.createCanvas(w,h),loadImage:url=>canvas.loadImage(fileURLToPath(url))});
 if(!await disneyVHSAssets.ready)throw new Error('Could not load the original Disney VHS packaging for preview.');
-const furnishings=buildFurnishings(THREE,site,floorPlan,{...photoAssets,...closetToyAssets,...disneyVHSAssets,tvSlideshow});
+const familyDetailAssets=createFamilyDetailAssets(THREE,{createCanvas:(w,h)=>canvas.createCanvas(w,h),loadImage:url=>canvas.loadImage(fileURLToPath(url))});
+if(!await familyDetailAssets.ready)throw new Error('Could not load the book, VHS and Care Bears reference artwork.');
+const furnishings=buildFurnishings(THREE,site,floorPlan,{...photoAssets,...closetToyAssets,...disneyVHSAssets,...familyDetailAssets,tvSlideshow});
 tvSlideshow.setPlaying(false,0);
-const backyard=buildBackyardMemories(THREE,site);
+const backyard=buildBackyardMemories(THREE,site,undefined,familyDetailAssets);
 const photoProps=buildPhotoProps(THREE,site);
 house.setEra(year);furnishings.setEra(year);photoProps.setEra(year);grounds.setEra(year);backyard.setEra(year);
 house.garage?.controls.setOpen(garageDoorState==='open',{immediate:true});

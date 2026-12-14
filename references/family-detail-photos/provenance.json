@@ -1,0 +1,27 @@
+{
+  "purpose": "Exact supplied book and VHS cover imagery and authentic matching vintage Care Bears vinyl printing.",
+  "assets": [
+    {
+      "file": "dist/assets/family-detail-photos/a-spell-for-chameleon.jpg",
+      "source": "User-supplied book cover IMG_0304.jpeg",
+      "bytes": 179017,
+      "sha256": "9bcb5dd4f084e7464ac6e526e03c30d87b93e4d4f56df867c8b0225d394b4065",
+      "originalBytesPreserved": true
+    },
+    {
+      "file": "dist/assets/family-detail-photos/the-neverending-story-vhs.jpg",
+      "source": "User-supplied VHS front IMG_0314.jpeg",
+      "bytes": 269903,
+      "sha256": "13b4e352bd50fb3c9a4de24d47f82915849f206d4af56ce9e7e054835bb8856e",
+      "originalBytesPreserved": true
+    },
+    {
+      "file": "dist/assets/family-detail-photos/care-bears-ring.jpg",
+      "source": "https://poshmark.com/listing/Vintage-Carebears-Inflatable-Ring-6951a20ddc3b460abebb18e6",
+      "bytes": 393937,
+      "sha256": "d83d6c4632c14a443d0b2b4fa18a5c2cd04ec1537e8ed8a534191b079b429225",
+      "originalBytesPreserved": true
+    }
+  ],
+  "sampling": "Book cover uses its full printed rectangle; VHS uses a four-corner UV selection on its modeled face; ring uses an annular UV selection on its curved upper surface. Source photographs are unmodified."
+}

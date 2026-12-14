@@ -12,8 +12,10 @@ import {anchoredBatchGrowth} from './landscape-growth.js';
 import {addTexasBluebonnets} from './texas-bluebonnets.js';
 import {addBrickCornerGarden} from './brick-corner-garden.js';
 import {addFloralInflatablePool} from './floral-inflatable-pool.js';
+import {addCareBearsSwimRing} from './care-bears-swim-ring.js';
+import {addDunkItHoop} from './dunk-it-hoop.js';
 
-export function buildBackyardMemories(THREE,site,travelTo){
+export function buildBackyardMemories(THREE,site,travelTo,assets={}){
   const floorY=site.yardHeight??.15;
   const kit=createFurnishingKit(THREE,{floorY},'Backyard memories');
   const colliders=[];
@@ -159,6 +161,14 @@ export function buildBackyardMemories(THREE,site,travelTo){
       collision('backyard-pool','Small inflatable pool strip '+index,p.position.x+strip.x,p.position.z+strip.z,
         strip.width,strip.depth,strip.minY,strip.maxY);
     }
+  }
+
+  {
+    const ring=makeItem('backyard-care-bears-ring','Blue Care Bears inflatable swim ring',2.75,-25.60,.70,.70,.184,{
+      symbol:'swim-ring',category:'detail',footprintShape:'ellipse',eras:[1987],sourcePhotos:['IMG_0305.jpeg'],
+      notes:'A separate blue inflatable ring rests beside the floral pool. The original matching vintage Care Bears printing follows its curved upper vinyl surface, with four bears, rainbows, clouds, stars and the heart logo. The diameter and lawn placement are estimates.'
+    });
+    addCareBearsSwimRing(THREE,kit,ring,assets);
   }
 
   function backyardTree(id,name,x,z,height,spread,extra={}){
@@ -818,7 +828,8 @@ export function buildBackyardMemories(THREE,site,travelTo){
     torus(p,'Basketball net lower loop',.135*scale,.0037*scale,0,rimHeight-.34*scale,rimZ,materials.rope,true,24);
   }
   hoop('backyard-large-hoop','Basketball hoop fixed to the garage center',(site.garage.x0+site.garage.x1)/2,site.garage.z1+.22,3.05,1);
-  hoop('backyard-small-hoop','Little toy basketball hoop',-11.80,-17.75,.92,.40,{toy:true});
+  const smallHoop=addDunkItHoop(THREE,kit,{x:-11.80,z:-17.75,floorY});
+  colliders.push(...smallHoop.colliders);
   {
     const p=makeItem('backyard-basketball','Basketball beside the drive',-11.52,-18.65,.24,.24,.24,{symbol:'ball',notes:'A small loose basketball makes the two remembered hoops readable.'});
     kit.mesh(p,'Smooth orange basketball',new THREE.SphereGeometry(.12,40,28),materials.orange,0,.12,0);
@@ -989,7 +1000,7 @@ export function buildBackyardMemories(THREE,site,travelTo){
     'IMG_0032 and IMG_0101 show a striped woven lawn chair with a tubular aluminum frame. Its lawn position, dimensions and presence in both years are inferred. It leaves existing patio furniture, wall planting and the 1981 spring horse clear.',
     'The fort keeps its established position, 2.0 m platform and 1.30 m deck. IMG_0247 and IMG_0250 through IMG_0253 refine its low pitched timber roof, open upper windows, broad vertical sides and straight blue slide with wooden rails. Jared confirms the sand bed below the deck and wooden ladder behind it. The new A-frame has broad timber legs and three crossboards from IMG_0245. The timber remains light in 1981 and darker in 1987, with the black belt swing and toddler seat in 1981. The yellow-rope trapeze replaces the belt swing on the original beam in 1987, alongside the separate glider. The rear climbing planks are fixed directly across the fort posts. Child view can climb the rear ladder, explore the deck, choose the blue slide and ride the era-appropriate swing seats. Roof dimensions, sand depth and concealed construction are estimates.',
     'The orange-and-yellow child table and low benches from IMG_0024 sit on the backyard lawn in both years. The tabletop color, thick rounded edge and orange ends are photo-supported; dimensions, hidden bench structure and placement are inferred. The matching food bowl and cup belong in the kitchen.',
-    'Both basketball hoops face the street. The large hoop is mounted at the center of the garage; the other is a low plastic toy.',
+    'Both basketball hoops face the street. The large goal remains fixed to the garage center. IMG_0311 refines the small Dunk It goal at its existing lawn position with a rounded white board, blue emblem and pedestal, orange-red rim and open white net. Its .94 m rim height and the obscured lettering are interpreted from the photograph.',
     'The driveway Time Machine and the entire cable with its yellow triangular two-handled grip appear only in 1987, as Jared confirms they were absent in 1981. The Time Machine has a chalk-lettered sign, linked bicycle steering and a wheeled frame that the child can drive in 1987 before traveling to 2026. Yellow handhold and trolley pieces keep their original color across the boundary; the neighboring east support tree remains present and monochrome in both years.',
     'Red glass fragments lie behind the garage in both childhood years and are visible only in Child view. Their scatter is decorative and does not block movement. They remain absent in 2026.',
     'Solid trunks, pool water/sidewalls and play-structure parts block movement. All tables, chairs and benches allow walking through, as do the hammock, tree crowns, suspension ropes and cable.',

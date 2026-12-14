@@ -20,6 +20,7 @@ import {createBedroomPhotoAssets,bedroomVideoArt} from './bedroom-photo-assets.j
 import {createTVRoomPhotoAssets} from './tv-room-photo-assets.js';
 import {createClosetToyAssets} from './closet-toy-assets.js';
 import {createDisneyVHSAssets} from './disney-vhs-assets.js';
+import {createFamilyDetailAssets} from './family-detail-photo-assets.js';
 import {createTVPhotoSlideshow} from './tv-photo-slideshow.js';
 import {tvPhotoSlides} from './tv-photo-catalog.js';
 import {createDrivingController} from './driving.js';
@@ -90,12 +91,13 @@ const bedroomPhotoAssets=createBedroomPhotoAssets(THREE, [utilityPosterArtwork,b
 const tvRoomPhotoAssets=createTVRoomPhotoAssets(THREE);
 const closetToyAssets=createClosetToyAssets(THREE);
 const disneyVHSAssets=createDisneyVHSAssets(THREE);
+const familyDetailAssets=createFamilyDetailAssets(THREE);
 const tvSlideshow=createTVPhotoSlideshow(THREE,{slides:tvPhotoSlides});
-const furnishings=buildFurnishings(THREE,site,floorPlan,{...bedroomPhotoAssets,...tvRoomPhotoAssets,...closetToyAssets,...disneyVHSAssets,tvSlideshow,onTVPowerChange:on=>tvSlideshow.setPlaying(on&&!document.hidden)});
+const furnishings=buildFurnishings(THREE,site,floorPlan,{...bedroomPhotoAssets,...tvRoomPhotoAssets,...closetToyAssets,...disneyVHSAssets,...familyDetailAssets,tvSlideshow,onTVPowerChange:on=>tvSlideshow.setPlaying(on&&!document.hidden)});
 const televisionPower=furnishings.interactives.find(target=>target.id==='family-tv-power');
 function refreshTVPlayback(){tvSlideshow.setPlaying(furnishings.getEra()!==2026&&televisionPower.getState().on&&!document.hidden);}
 document.addEventListener('visibilitychange',refreshTVPlayback);
-const backyard=buildBackyardMemories(THREE,site,()=>beginTimeTravel());
+const backyard=buildBackyardMemories(THREE,site,()=>beginTimeTravel(),familyDetailAssets);
 const photoProps=buildPhotoProps(THREE,site);
 scene.add(grounds.group,neighborhood.group,house.group,interior.group,vehicles.group,furnishings.group,backyard.group,photoProps.group);
 // Preserve the original live screen materials and keep our house fully colored.

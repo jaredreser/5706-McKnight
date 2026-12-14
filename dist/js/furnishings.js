@@ -5,6 +5,7 @@ import {buildChildhoodDisplays} from './childhood-displays.js';
 import {buildMothersOffice} from './mothers-office.js';
 import {buildOfficeWorldBookShelf} from './office-world-book-shelf.js';
 import {buildDisneyVHSBox} from './disney-vhs-box.js';
+import {buildFamilyMediaKeepsakes} from './family-media-keepsakes.js';
 import {buildParentsBedroom} from './parents-bedroom.js';
 import {buildBathrooms} from './bathroom-fixtures.js';
 import {buildKitchenUtility} from './kitchen-utility.js';
@@ -40,9 +41,9 @@ export const furnishingRoomSummaries={
   ensuite:'South wall mirror, light blue tiled counter, floral picture and plant. Use Interact by the sink to pull out the wicker stool.',
   kitchen:'A long pale peninsula and matching overhead cupboards separate the cooking area from the breakfast nook. A blue-and-white china buffet and trailing plant stand in the northwest corner, with a child’s wooden table in the northeast. The rectangular breakfast table keeps the same position in both years, with different tabletop belongings. Blue tile, a double sink, four-burner cooktop, diagonal microwave and separate wall oven complete the kitchen.',
   utility:'Maytag washer and dryer along the west wall beneath the open laundry cabinet. A brown sewing machine sits in the northeast corner, with a football on the shelf above. The cylindrical water heater stands in the southeast corner. The Big City Four poster remains on the south partition.',
-  dining:'Tan walls and a white chair rail surround the oval mahogany table and six carved chairs. A little curved wooden table with a decanter stands in the northeast corner, opposite the Lincoln desk across the short divider. The north doorway leads into the kitchen.',
+  dining:'Tan walls and a white chair rail surround the oval mahogany table and six carved chairs. A little curved wooden table with a decanter and A Spell for Chameleon stands in the northeast corner, opposite the Lincoln desk across the short divider. The north doorway leads into the kitchen.',
   living:'A carving, two books and a lamp stand on the chest just inside the hall. Follow the green chair and silver service to the mirrored dresser and separate round cabinet with the hatching bird. The Lincoln desk stands in the northwest corner beside the short dining-room divider.',
-  family:'Light blue sofa with pink pillows, remotes and magazine rack. Three childhood pictures hang above the sofa, with a framed watercolor in the center. Two McIntosh speakers flank the window chair and TV, including the matching speaker to the right of the television. A little wooden box beside the TV holds ten Disney VHS tapes, with Pinocchio lying face-up next to it. The center table is empty. The Yamaha record player sits in the middle of the oak cupboard, with books at either side. The green chair and telephone are by the kitchen.',
+  family:'Light blue sofa with pink pillows, remotes and magazine rack. Three childhood pictures hang above the sofa, with a framed watercolor in the center. Two McIntosh speakers flank the window chair and TV, including the matching speaker to the right of the television. A little wooden box beside the TV holds ten Disney VHS tapes, with Pinocchio and The NeverEnding Story in their boxes lying face-up next to it. The center table is empty. The Yamaha record player sits in the middle of the oak cupboard, with books at either side. The green chair and telephone are by the kitchen.',
   child:'A little Mickey Mouse sits on the yellow bed beneath the bulletin board. Ernie and Bert slippers sit beside the bed, and a pale hobby horse on a wooden pole leans near the north wall. The navy Astros cap is on the north desk, along with Pinocchio, the Kachina and the soldier lamp. The airplane needlepoint hangs above the duck, and two goldfish share a large bowl on a small table beside the south window. Across the room, Grandpa’s barn sits on top of the red shelves. A black backpack and a blue-and-red toy sailboat with a white sail and yellow mast rest nearby.',
   'child-closet':'The closet starts open. Use Next outfit to move the rail, or Space or Interact beside a door pull to close or reopen the doors. The rail holds the hand-painted T-shirt, mirrored RESER shirt, striped bicycle polo, patterned sweater and taekwondo uniform. Look below the outfits for the comics, board games, toy soldiers and Dad’s SMU football cutout. The toy collection is on the upper shelf.',
   'office-closet':'Use Space or Interact to open the folding closet doors from the office.',
@@ -79,6 +80,11 @@ export function buildFurnishings(THREE,site,plan,assets={}){
   parts.push(buildLivingWoodenCity(THREE,plan,{support:coffeeTable}));
   parts.push(buildOfficeWorldBookShelf(THREE,plan));
   parts.push(buildDisneyVHSBox(THREE,plan,assets));
+  const existingItems=parts.flatMap(part=>part.items);
+  parts.push(buildFamilyMediaKeepsakes(THREE,plan,assets,{
+    decanterTable:existingItems.find(item=>item.id==='dining-decanter-table'),
+    decanter:existingItems.find(item=>item.id==='dining-corner-decanter'),
+  }));
   parts.push(buildChildhoodPersonalItems(THREE,site,plan,bedroom.anchors,parts.flatMap(part=>part.items)));
   const group=new THREE.Group();group.name='Remembered interior furnishings';
   group.add(...parts.map(part=>part.group));

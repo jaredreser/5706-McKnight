@@ -24,6 +24,42 @@ export function buildVolvo(THREE,options={}){
     const mesh=c.add(label,geometry,material);mesh.position.set(x,y,z);return mesh;
   }
 
+  // The rear name and trim marks are individual shallow raised letters.
+  // Their simple paths also keep the lettering visible without a canvas DOM.
+  function raisedWord(label,text,x,y,z,width,height,material=m.chrome){
+    const widths={V:1,O:.95,L:.76,D:.95},gap=.22;
+    const total=[...text].reduce((n,ch)=>n+widths[ch],0)+gap*(text.length-1),sx=width/total;
+    function oval(Path,left,bottom,right,top,r){
+      const p=new Path();p.moveTo(left+r,bottom);p.lineTo(right-r,bottom);
+      p.quadraticCurveTo(right,bottom,right,bottom+r);p.lineTo(right,top-r);
+      p.quadraticCurveTo(right,top,right-r,top);p.lineTo(left+r,top);
+      p.quadraticCurveTo(left,top,left,top-r);p.lineTo(left,bottom+r);
+      p.quadraticCurveTo(left,bottom,left+r,bottom);p.closePath();return p;
+    }
+    let cursor=-width/2;
+    for(const ch of text){
+      let shape=new THREE.Shape();
+      if(ch==='O'){
+        shape=oval(THREE.Shape,0,0,.95,1,.24);
+        shape.holes.push(oval(THREE.Path,.18,.18,.77,.82,.13));
+      }else if(ch==='D'){
+        shape.moveTo(0,0);shape.lineTo(.43,0);shape.bezierCurveTo(.78,0,.95,.18,.95,.5);
+        shape.bezierCurveTo(.95,.82,.78,1,.43,1);shape.lineTo(0,1);shape.closePath();
+        const hole=new THREE.Path();hole.moveTo(.18,.18);hole.lineTo(.40,.18);
+        hole.bezierCurveTo(.65,.18,.76,.28,.76,.5);hole.bezierCurveTo(.76,.72,.65,.82,.40,.82);
+        hole.lineTo(.18,.82);hole.closePath();shape.holes.push(hole);
+      }else{
+        const points=ch==='V'?[[0,1],[.20,1],[.50,.19],[.80,1],[1,1],[.61,0],[.39,0]]:
+          [[0,1],[.18,1],[.18,.18],[.76,.18],[.76,0],[0,0]];
+        shape.moveTo(...points[0]);for(const p of points.slice(1))shape.lineTo(...p);shape.closePath();
+      }
+      const geometry=new THREE.ExtrudeGeometry(shape,{depth:.0018,bevelEnabled:true,bevelSize:.005,bevelThickness:.00025,bevelSegments:1,curveSegments:4});
+      geometry.scale(sx,height,1);geometry.translate(cursor,-height/2,0);
+      const letter=c.add(label+' '+ch,geometry,material);letter.position.set(x,y,z);
+      cursor+=(widths[ch]+gap)*sx;
+    }
+  }
+
   // +Y is up; the radiator is at -Z. Winding is made explicit on body skins.
   function outward(label,points,material,hint){
     const a=new THREE.Vector3(...points[0]),b=new THREE.Vector3(...points[1]),d=new THREE.Vector3(...points[2]);
@@ -267,11 +303,13 @@ export function buildVolvo(THREE,options={}){
     }
     c.cylinder('Volvo trunk push button lock',0,.878,2.332,.014,.015,m.chrome,'z',16);
   }
-  c.badge('Volvo rear VOLVO letter badge','V O L V O',-.499,.883,2.335,.321,.044,{color:'#e0e3d9',font:'600 78px sans-serif',metalness:.55});
-  c.badge('Volvo rear 240 series badge','240',.596,.883,2.335,.133,.044,{color:'#e0e3d9',font:'600 78px sans-serif',metalness:.55});
+  // IMG_0312 and Jared's account place VOLVO above the left rear lamp and
+  // the DL trim mark on the right, as seen while standing behind the car.
+  raisedWord('Volvo rear VOLVO chrome badge','VOLVO',-.499,.880,2.327,.295,.035);
+  raisedWord('Volvo rear DL chrome badge','DL',.596,.880,2.327,.070,.035);
   softBox('Volvo rear registration light plinth',0,.823,2.327,.345,.024,.029,.006,m.black);
-  c.textPlate('Volvo front plate','82-5706',0,.449,-2.445,.305,.114,Math.PI);
-  c.textPlate('Volvo rear plate','82-5706',0,.747,2.357,.305,.114);
+  c.textPlate('Volvo front plate','493-8TH',0,.449,-2.445,.305,.114,Math.PI);
+  c.textPlate('Volvo rear plate','493-8TH',0,.747,2.357,.305,.114);
   const fuel=[[.843,.862,1.756],[.843,.862,1.958],[.843,.695,1.958],[.843,.695,1.756]];
   c.lineLoop('Volvo right rear quarter fuel flap seam',roundedLoop(fuel,.12),.004,m.seam);
   c.box('Volvo fuel flap finger recess',.848,.775,1.940,.008,.024,.012,m.black);
@@ -281,12 +319,36 @@ export function buildVolvo(THREE,options={}){
   c.cylinder('Volvo exhaust tailpipe',-.53,.24,2.17,.028,.42,m.dullMetal,'z',12);
   c.wheels(zs,1.418,r,.184,{capStyle:'dish',capLabel:'VOLVO'});
 
+  // Thin white rubber flaps follow Jared's correction. The two rear flaps
+  // have a small dark footer so the specified white VOLVO letters read clearly.
+  // Mounts stay behind the tire sweep and inside the existing body/mirror box.
+  const flapWhite=c.material('Volvo white rubber mudflaps',0xe8e8dd,.87);
+  const flapLetters=c.material('Volvo mudflap white lettering',0xf6f6ef,.77);
+  for(const [axle,wheelZ] of zs.entries())for(const side of [-1,1]){
+    const x=side*.731,z=wheelZ+.350,rear=axle===1;
+    const flap=new THREE.Shape();flap.moveTo(-.120,.465);flap.lineTo(.120,.465);
+    flap.lineTo(.120,.114);flap.quadraticCurveTo(.120,.102,.108,.102);
+    flap.lineTo(-.108,.102);flap.quadraticCurveTo(-.120,.102,-.120,.114);flap.closePath();
+    const geometry=new THREE.ExtrudeGeometry(flap,{depth:.006,bevelEnabled:true,bevelSize:.001,bevelThickness:.001,bevelSegments:1,curveSegments:4});
+    geometry.translate(0,0,-.003);
+    const panel=c.add('Volvo '+(rear?'rear':'front')+' white mudflap',geometry,flapWhite);panel.position.set(x,0,z);
+    c.box('Volvo mudflap upper mounting strip',x,.462,z,.246,.016,.014,m.black);
+    if(rear){
+      softBox('Volvo rear mudflap dark footer',x,.126,z+.0045,.221,.040,.003,.001,m.black);
+      raisedWord('Volvo rear mudflap bottom VOLVO','VOLVO',x,.126,z+.0062,.185,.022,flapLetters);
+    }
+  }
+
   const dimensions={length:4.8895,width:1.70942,height:roofY,wheelbase:wb,widthWithMirrors:1.96225};
-  return c.finish(dimensions,[
+  const model=c.finish(dimensions,[
     {url:VOLVO_PRESS_KIT,source:'Volvo of America Corporation, 1982 passenger-car press kit, Dimensions page',
       basis:'192.5 in length, 67.3 in body width, 104.3 in wheelbase, 56.2 in sedan or 57.5 in wagon roof height. Radio aerial extends above the quoted body height.'},
     {url:VOLVO_US_BROCHURE,source:'Volvo of America Corporation, original 1982 U.S. 240 brochure, pages 3 and 5',
       basis:'Raised bonnet, U.S. quad rectangular sealed beams and lower bright trim panels, narrow vertical grille with diagonal slash and ironmark, large aluminium/rubber impact bumpers, black mirrors, four-door quarter glazing, chrome window surrounds and bright steel wheelcaps.'},
-    {note:`Tan 1982 Volvo 240 ${wagon?'station wagon':'four-door sedan'} is the current family-car interpretation. Exact trim, engine, paint shade and plate number are unconfirmed. No sunroof or trim-package badge is assumed. Detail geometry is original and uses no redistributed reference photographs.`}
+    {source:'Jared’s corrections and rear-view photograph IMG_0312.jpeg',basis:'Registration 493-8TH, white mudflaps with white VOLVO lettering at the bottom of the rear pair, and chrome VOLVO at upper left with DL at upper right. The narrow dark mudflap footer provides contrast for the requested white lettering; exact fitting dimensions are estimated.'},
+    {note:`Tan 1982 Volvo 240 DL ${wagon?'station wagon':'four-door sedan'} is the current family-car interpretation. The engine and exact paint shade remain unconfirmed. No sunroof is assumed. Detail geometry is original and uses no redistributed reference photographs.`}
   ]);
+  model.group.userData.vehicle.familyDetails={registration:'493-8TH',rearBadges:{left:'VOLVO',right:'DL'},mudflaps:{color:'white',count:4,rearFooterText:'VOLVO',letterColor:'white'},sourcePhoto:'IMG_0312.jpeg'};
+  for(const mesh of model.group.children)if(mesh.userData.parts?.some(part=>/^Volvo (front|rear) plate$/.test(part)))mesh.material.name='Family Volvo Texas registration 493-8TH';
+  return model;
 }
