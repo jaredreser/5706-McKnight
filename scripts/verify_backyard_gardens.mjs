@@ -93,6 +93,27 @@ check('early lawn plants, later brick beds and future absence survive repeated e
   metrics.eraSwitches=7;
 });
 
+check('the original dense bushes alternate with lighter canes and keep normal size blossoms',()=>{
+  const {plants,blooms,earlyPlantCount,laterRoseCount}=backyard.group.userData.roseGardens;
+  assert.equal(earlyPlantCount,11);
+  assert.equal(laterRoseCount,16);
+  for(const [prefix,axis,count] of [['north-','x',11],['garage-','z',5]]){
+    const row=plants.filter(p=>p.era===1987&&p.id.startsWith(prefix)).sort((a,b)=>a[axis]-b[axis]);
+    assert.equal(row.length,count);
+    row.forEach((p,i)=>assert.equal(p.variant,i%2?'full':'open'));
+    for(const p of row.filter(p=>p.variant==='full')){
+      const {min,max}=p.geometryBounds;
+      assert(max[1]-min[1]>1.07&&max[0]-min[0]>.69&&max[2]-min[2]>.82);
+    }
+  }
+  assert.equal(blooms.filter(b=>b.variant==='cupped').length,70);
+  assert.equal(blooms.filter(b=>b.variant==='open').length,18);
+  assert(blooms.every(b=>b.width>.06&&b.width<.125));
+  const petals=garden.children.filter(o=>o.material?.name.includes('Rose blossom petal'));
+  assert.equal(new Set(petals.map(o=>o.material.color.getHex())).size,5);
+  metrics.maxFlowerWidth=Math.max(...blooms.map(b=>b.width));
+});
+
 check('both garage-door sweep and the existing landing remain clear of real garden geometry',()=>{
   const door=site.garage.sideDoor,leaf=house.group.getObjectByName('house-garageSideDoor');assert(leaf);
   const gap=backyard.group.userData.roseGardens.garageEastBed.doorGap;

@@ -80,8 +80,12 @@ near(contents[1].x,windowShelf.wallX+.124);
 near(contents[1].z,windowShelf.centerZ+.335);
 assert(windowShelf.contents.includes('potted strawberry'));
 assert(bugShelf.contents.includes('small plant in a tan pot'));
-const {largeBlooms}=yard.group.userData.roseGardens;
-for(const prefix of ['north-','garage-'])assert(largeBlooms.some(r=>r.id.startsWith(prefix)&&r.size>.18));
+const {plants,blooms}=yard.group.userData.roseGardens;
+for(const prefix of ['north-','garage-']){
+  const later=plants.filter(r=>r.id.startsWith(prefix)&&r.era===1987);
+  assert(later.some(r=>r.variant==='full')&&later.some(r=>r.variant==='open'));
+}
+assert(blooms.every(b=>b.width<.125),'Rose heads must stay smaller than 12.5 cm');
 for(const year of [1981,1987,2026,1987]){
   house.setEra(year);yard.setEra(year);
   assert.equal(house.group.getObjectByName('house-historicalPatioShelf').visible,year!==2026);

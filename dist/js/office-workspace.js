@@ -35,7 +35,7 @@ export function addATTNameplate(T,kit,parent,x,y,z,width){
   label.castShadow=false;
 }
 
-export function buildOfficeWorkspace(T,kit){
+export function buildOfficeWorkspace(T,kit,assets={}){
   const {box,cylinder,mesh,material}=kit,pi=Math.PI;
   const item=(id,name,x,z,width,depth,height,extra={})=>kit.item({
     id:'office-'+id,roomId:'office',name,x,z,width,depth,height,
@@ -52,8 +52,7 @@ export function buildOfficeWorkspace(T,kit){
     const obj=mesh(p,name,new T.SphereGeometry(1,16,12),m,x,y,z);
     obj.scale.set(w/2,h/2,d/2);return obj;
   }
-  // Printed pieces use drawn impressions of the visible motifs, without
-  // guessing the content of the letters or reproducing family photographs.
+  // Use drawn impressions only for the prints without supplied artwork.
   function print(name,tint,w,h,draw){
     const m=material(name,tint);
     if(!m.map&&typeof document!=='undefined'){
@@ -133,8 +132,9 @@ export function buildOfficeWorkspace(T,kit){
     box(p,'Folded note',.12,.002,.095,-.144,.171,.019,paper).rotation.y=.2;
   }
 
+  const phoneX=5.348;
   function telephone(){
-    const holder=item('answering-machine','Cream corded phone with peach memo',5.348,-6.049,.295,.39,.185,{symbol:'computer'});
+    const holder=item('answering-machine','Cream corded phone with peach memo',phoneX,-6.049,.295,.39,.185,{symbol:'computer'});
     const p=group(holder,0,0,-.065);
     box(p,'Telephone base',.252,.053,.241,0,.029,0,black);
     const keys=group(p,.043,.055,0);keys.rotation.x=.148;
@@ -333,10 +333,22 @@ export function buildOfficeWorkspace(T,kit){
       });
     }
     const family=portrait('Group miniature',false,10,0xb29d7c),pair=portrait('Oval miniature',true,2,0xf3e6d4);
-    for(const [x,z,w,h,yaw,frame,art] of [[-.441,.004,.16,.303,.24,black,family],[-.34,.081,.119,.145,.17,silver,grey],[-.058,.054,.302,.224,.08,walnut,family],[.37,.074,.218,.277,-.158,paper,pair]]){
+    // This cabinet faces north, so local negative X is east, above the phone.
+    // The supplied print already includes its gold mat. Keep the entire 3:4 image.
+    const photo=material('Office family photograph',0xffffff,{roughness:.85,wood:false});
+    photo.map=assets.officeFamilyTexture||null;
+    photo.needsUpdate=true;
+    for(const [x,z,w,h,yaw,frame,art] of [
+      [p.position.x-phoneX,.069,.234,.306,.098,walnut,photo],
+      [-.244,.081,.119,.145,.17,silver,grey],
+      [-.009,.054,.302,.224,.08,walnut,family],
+      [.37,.074,.218,.277,-.158,paper,pair]
+    ]){
       const g=group(p,x,.578+h/2,z);g.rotation.set(-.147,yaw,0,'YXZ');
       box(g,'Shelf picture frame',w,h,.019,0,0,0,frame);
-      mesh(g,'Portrait print',new T.PlaneGeometry(w-.018,h-.018),art,0,0,.01);
+      const face=mesh(g,art===photo?'Family photograph above the telephone':'Portrait print',
+        new T.PlaneGeometry(w-.018,h-.018),art,0,0,.01);
+      face.castShadow=false;
       box(g,'Easel support',.027,h*.74,.01,0,-h*.13,-.039,walnut).rotation.x=.36;
     }
   }

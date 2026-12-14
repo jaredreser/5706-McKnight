@@ -3,7 +3,7 @@ import {createFurnishingKit} from './furnishing-kit.js';
 import {officeEnamel} from './office-enamel.js';
 
 const TAU=2*Math.PI, burnerX=5.241,burnerZ=-8.547;
-export function buildMothersOffice(T,site,plan){
+export function buildMothersOffice(T,site,plan,assets={}){
   const kit=createFurnishingKit(T,plan,'Mother’s office');
   const {box,cylinder,mesh,material}=kit;
   const object=def=>kit.item({roomId:'office',collide:false,symbol:'decor',...def});
@@ -248,7 +248,7 @@ export function buildMothersOffice(T,site,plan){
     box(bin,'Wastebasket bottom',.24,.009,.22,0,.0045,0,paper);
   }
   bookcases();bowl();incense();deskDetails();windowPlant();
-  buildOfficeWorkspace(T,kit);
+  buildOfficeWorkspace(T,kit,assets);
   const result=kit.finish();
   // Batches are in world coordinates. Only the vessel turns on the tray.
   const pivot=new T.Group();pivot.position.set(burnerX,0,burnerZ);pivot.name='Turn the Chinese incense burner';

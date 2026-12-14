@@ -1,6 +1,8 @@
 // Original supplied cover images and the matching vintage Care Bears print.
 // UV selection belongs to each physical model; source photographs stay intact.
 export const familyDetailArtwork={
+  officeFamily:{id:'office-family-photo',textureKey:'officeFamilyTexture',filename:'office-family.jpg',width:1152,height:1536,maxSize:1024,
+    title:'Family photograph above the office telephone',source:'IMG_0379.jpeg'},
   chameleonBook:{id:'a-spell-for-chameleon',textureKey:'chameleonBookTexture',filename:'a-spell-for-chameleon.jpg',width:726,height:1222,maxSize:1024,
     title:'A Spell for Chameleon',source:'Jared’s supplied IMG_0304.jpeg',quad:[[2,3],[724,3],[724,1219],[2,1219]]},
   neverendingVHS:{id:'the-neverending-story-vhs',textureKey:'neverendingStoryVHSTexture',filename:'the-neverending-story-vhs.jpg',width:900,height:1200,maxSize:1024,

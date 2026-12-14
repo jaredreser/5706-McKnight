@@ -103,7 +103,9 @@ assert(get('plush-lion').z>get('plush-cowboy').z&&get('plush-lion').x<get('plush
 assert.equal(get('north-painting'),undefined,'The removed landscape cannot remain above Pinocchio and the duck');
 assert(!bedroomVideoArt.some(art=>art.textureKey==='northArt'),'The removed painting should not request its image');
 const airplane=get('airplane-needlepoint'),rocker=get('rocking-chair');
-near(airplane.x,rocker.x);
+const westWall=Math.min(...floorPlan.rooms.find(r=>r.id==='child').polygon.map(p=>p[0]))+floorPlan.wallThickness/2+.003;
+const curtain=bounds('window-dressing').min[0];
+near(airplane.geometryBounds.min[0]-westWall,curtain-airplane.geometryBounds.max[0],.005);
 assert(airplane.geometryBounds.min[1]>rocker.geometryBounds.max[1]+.04,'Needlepoint clears the rocker');
 assert(airplane.geometryBounds.min[2]>rocker.geometryBounds.max[2],'Frame on the south wall behind the rocker');
 assert(airplane.geometryBounds.max[0]<bounds('window-dressing').min[0],'Frame fits beside the curtains');

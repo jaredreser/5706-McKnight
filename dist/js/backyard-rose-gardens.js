@@ -36,9 +36,9 @@ export function buildBackyardRoseGardens(THREE,site,options={}){
   const V=p=>new THREE.Vector3(...p);
   const group=(parent,name,x=0,y=0,z=0)=>{const g=new THREE.Group();g.name=name;g.position.set(x,y,z);parent.add(g);return g;};
   const shape=(positions,indices)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(positions.length/3*2),2));g.setIndex(indices);g.computeVertexNormals();return g;};
-  function rod(parent,name,a,b,r,material=newStem){
+  function rod(parent,name,a,b,r,material=newStem,tip=r*.69){
     const start=V(a),end=V(b),direction=end.clone().sub(start);
-    const m=kit.mesh(parent,name,new THREE.CylinderGeometry(r*.69,r,direction.length(),5),material);
+    const m=kit.mesh(parent,name,new THREE.CylinderGeometry(tip,r,direction.length(),5),material);
     m.position.copy(start.add(end).multiplyScalar(.5));m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),direction.normalize());return m;
   }
   const leafEdge=[[0,0],[.33,.15],[.42,.32],[.35,.40],[.48,.52],[.38,.62],[.34,.80],[0,1],[-.34,.80],[-.38,.62],[-.48,.52],[-.35,.40],[-.42,.32],[-.33,.15]];
@@ -73,8 +73,60 @@ export function buildBackyardRoseGardens(THREE,site,options={}){
       m.scale.set(size*(1-layer*.22),size*(.76-layer*.17),size*.65);m.rotation.set(-1.02+layer*.40,a,0);m.castShadow=false;
     }
     const core=kit.mesh(flower,'Folded rose centre',new THREE.ConeGeometry(size*.12,size*.33,6),roses[(color+1)%3],0,size*.20,0);core.rotation.z=.12;core.castShadow=false;
+    recordBloom(flower,'open');
   }
-  const plantRecords=[],largeBlooms=[];
+  const plantRecords=[],blooms=[];
+  function recordBloom(flower,variant){
+    const bounds=new THREE.Box3().setFromObject(flower,true);
+    const span=bounds.getSize(new THREE.Vector3());
+    blooms.push({variant,width:Math.max(span.x,span.z)});
+  }
+
+  // Restore the December 13 rose bush from 1612aac. Keep the original
+  // branching, dense interior, pointed leaves, petal rings and five colors.
+  // Share lower-detail spheres before batching and scale only the flowers.
+  const roseLeaves=[0x315b32,0x46733b,0x5b803e].map((c,i)=>mat('Rose bush foliage '+i,c,{roughness:.92}));
+  const rosePetals=[0xa72543,0xe45b76,0xc8405b,0xf1c2b9,0xf6e0d0].map((c,i)=>mat('Rose blossom petal '+i,c,{roughness:.77}));
+  const bark=mat('Rose woody cane',0x71614d,{roughness:1});
+  const foliageBall=new THREE.SphereGeometry(1,8,6),smallBall=new THREE.SphereGeometry(1,6,4);
+  function sphere(parent,name,r,x,y,z,material,sx=1,sy=1,sz=1){
+    const part=kit.mesh(parent,name,r>=.15?foliageBall:smallBall,material,x,y,z);
+    part.scale.set(r*sx,r*sy,r*sz);
+    return part;
+  }
+  function fullBush(parent,{id,x,z,index},besideGarage){
+    const p=group(parent,'Flowering backyard rose bush',x-parent.position.x,soilTop,z-parent.position.z);
+    // The side bed is narrow. Train the canes parallel to the garage wall.
+    const across=besideGarage?.66:1,along=besideGarage?.89:.92;
+    for(let branch=0;branch<10;branch++){
+      const a=branch*2.39996+index*.43,r=.20+(branch%4)*.105,h=.58+(branch%5)*.123;
+      const bx=Math.cos(a)*r*across,bz=Math.sin(a)*r*along;
+      rod(p,'Rose woody cane',[0,0,0],[bx,h,bz],.013,bark,.006);
+      for(let j=1;j<=5;j++){
+        const t=j/6,side=j%2?1:-1;
+        const leaf=sphere(p,'Rose pointed green leaf',.115,bx*t+Math.cos(a+side*1.3)*.11,h*t+.08,bz*t+Math.sin(a+side*1.3)*.11,roseLeaves[(branch+j)%3],1,.27,.58);
+        leaf.rotation.y=a+side*1.3;leaf.rotation.z=side*.32;
+      }
+      const head=group(p,'Cupped rose',bx,h,bz);
+      head.scale.setScalar(.58+.05*((branch+index)%4));
+      sphere(head,'Rose green calyx',.045,0,0,0,roseLeaves[branch%3],1,.75,1);
+      const color=rosePetals[(index+Math.floor(branch/4))%rosePetals.length];
+      for(let ring=0;ring<2;ring++)for(let k=0;k<5;k++){
+        const angle=k*Math.PI*2/5+ring*.55;
+        const petal=sphere(head,'Rose overlapping cupped petal',.047,Math.cos(angle)*(.037-ring*.017),.025+ring*.021,Math.sin(angle)*(.037-ring*.017),color,1,.56,.72);
+        petal.rotation.y=-angle;petal.rotation.z=.30;
+      }
+      sphere(head,'Rose tightly folded center',.026,0,.065,0,color,1,.85,1);
+      recordBloom(head,'cupped');
+    }
+    for(let j=0;j<14;j++){
+      const a=j*2.39996,r=.12+Math.sqrt((j+1)/14)*.32;
+      sphere(p,'Rose dense inner foliage',.15,Math.cos(a)*r*across,.30+(j%4)*.135,Math.sin(a)*r*along,roseLeaves[j%3],1.05*across,.73,.92*along);
+    }
+    const bounds=new THREE.Box3().setFromObject(p,true);
+    plantRecords.push({id,x,z,era:1987,variant:'full',growth:'dense foliage with ten flowering canes',
+      geometryBounds:{min:bounds.min.toArray(),max:bounds.max.toArray()}});
+  }
   function rosePlant(parent,{id,x,z,height,radius,index},early){
     const plant=group(parent,early?'Small separate rose plant in grass':'Loose mature rose shrub',x-parent.position.x,early?.003:soilTop,z-parent.position.z);
     const count=early?3:6;
@@ -87,18 +139,13 @@ export function buildBackyardRoseGardens(THREE,site,options={}){
         const t=.30+node*(early?.25:.24),o=[end[0]*t,h*t,end[2]*t];
         compound(plant,o,a+(node%2?-.9:.9),early?.036:.090,index+n+node,early);
       }
-      if(!early&&(n===1||n===4))rose(plant,[end[0],end[1]+.008,end[2]],(.078+(index%3)*.009)*((index+n)%3===0?1.65:1.12),index+n,a);
-      else if(!early&&n===(index%2?2:5)&&index%3!==1){
-        // One fuller flower on a different cane, staggered between shrubs.
-        // Keep both original blossoms and the unopened bud on every plant.
-        const size=.188+.012*(index%3);
-        rose(plant,[end[0],end[1]+.016,end[2]],size,index+1,a);
-        largeBlooms.push({id,size});
+      if(!early&&(n===1||n===4)){
+        rose(plant,[end[0],end[1]+.008,end[2]],.059+((index+n)%4)*.006,index+n,a);
       }
       else if(n===0){const m=kit.mesh(plant,'Small closed rose bud',new THREE.ConeGeometry(early?.007:.013,early?.018:.034,6),early?buds:roses[index%3],end[0],end[1]+.007,end[2]);m.castShadow=false;}
     }
     plant.updateWorldMatrix(true,true);const bounds=new THREE.Box3().setFromObject(plant,true);
-    plantRecords.push({id,x,z,era:early?1981:1987,requestedHeight:height,requestedRadius:radius,
+    plantRecords.push({id,x,z,era:early?1981:1987,variant:early?'young':'open',requestedHeight:height,requestedRadius:radius,
       geometryBounds:{min:bounds.min.toArray(),max:bounds.max.toArray()},growth:early?'very small separate plant directly in grass':'larger loose canes and compound leaves'});
   }
   let flowerCount=0,brickCount=0;
@@ -156,7 +203,19 @@ export function buildBackyardRoseGardens(THREE,site,options={}){
     category:'garden',symbol:'planter',collide:false,eras:[1987],sourcePhotos:references,sourceYear:1986,ownership:'own-property',dimensionsEstimated:true,
     doorwayGap:{...doorGap},segments:garageSegments.map(b=>({...b}))});
   bedGround(northItem,north,'north');for(const segment of garageSegments)bedGround(garageItem,segment,'garage');
-  for(const root of roots)rosePlant(root.id.startsWith('north-')?northItem:garageItem,root,false);
+  // The north bed has space between the six existing shrubs. The garage
+  // bed already has close-set roots, so alternate at those same positions.
+  const matureRoots=options.roots??[
+    ...northRoots,
+    ...northRoots.slice(1).map((root,i)=>({id:'north-full-'+(i+1),x:(root.x+northRoots[i].x)/2,
+      z:(north.z0+north.z1)/2-.025,index:i,full:true})),
+    ...garageRoots.map((root,i)=>({...root,full:i%2===1})),
+  ];
+  for(const root of matureRoots){
+    const besideGarage=!root.id.startsWith('north-'),bed=besideGarage?garageItem:northItem;
+    if(root.full)fullBush(bed,root,besideGarage);
+    else rosePlant(bed,root,false);
+  }
   for(let i=0;i<21;i++)lowFlowers(northItem,north.x0+.22+i*(north.x1-north.x0-.44)/20,north.z1-.25+(i%3)*-.055,i,4+(i%2));
   for(const [segmentIndex,b]of garageSegments.entries()){
     const count=Math.max(2,Math.round((b.z1-b.z0)/.39));
@@ -165,7 +224,7 @@ export function buildBackyardRoseGardens(THREE,site,options={}){
   const result=kit.finish();
   let triangles=0,batches=0;result.group.traverse(m=>{if(m.isMesh){triangles+=(m.geometry.index?.count??m.geometry.attributes.position.count)/3;batches++;}});
   const metadata={sourcePhotos:references,sourceYear:1986,eraMapping:{1981:'Small separate rose plants directly in grass; no soil beds or edging',1987:'Two larger rose and low-flower beds with dark soil and single-row brick edging',2026:'No garden meshes; existing future overgrowth is separate'},
-    earlyPlantCount:roots.length,laterRoseCount:roots.length,largeBlooms,lowFlowerCount:flowerCount,brickCount,brickCourses:1,brickHeight,
+    earlyPlantCount:roots.length,laterRoseCount:matureRoots.length,blooms,lowFlowerCount:flowerCount,brickCount,brickCourses:1,brickHeight,
     floorY,northBed:{...north},garageEastBed:{...garageBed,wallX,wallNorth,wallSouth,segments:garageSegments.map(b=>({...b})),doorGap:{...doorGap}},
     plants:plantRecords,triangles,batches,colliderCount:0,dimensionsEstimated:true,ownership:'own-property',
     replacesExistingIds:Array.from({length:8},(_,i)=>'backyard-rose-'+i),
@@ -174,6 +233,7 @@ export function buildBackyardRoseGardens(THREE,site,options={}){
   return {...result,metadata,notes:[
     'In 1981, very small separate rose plants rise directly from the existing grass, without dark soil patches or brick edging.',
     'The 1986 garden photographs inform the 1987 scene: larger loose rose shrubs, low pink and lavender flowers, exposed dark soil and a single low row of weathered bricks beside the north fence and the full east garage wall. The existing side entrance remains clear through an unplanted gap.',
+    'In 1987 the full flowering shrubs alternate with the looser pink rose plants along the back fence and garage. The individual flowers stay small on both kinds of bush.',
     'Plant counts, complete bed extents and measurements are fitted estimates. These gardens add no colliders and disappear in 2026, leaving the separate future overgrowth unchanged.',
   ]};
 }

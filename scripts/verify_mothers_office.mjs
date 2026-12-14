@@ -6,7 +6,8 @@ import {buildMothersOffice} from '../dist/js/mothers-office.js';
 import {buildRememberedInterior} from '../dist/js/remembered-interior.js';
 import {buildTablesStorage} from '../dist/js/tables-storage.js';
 
-const room=buildMothersOffice(T,site,plan);
+const officeFamilyTexture=new T.Texture();
+const room=buildMothersOffice(T,site,plan,{officeFamilyTexture});
 const all=[...room.items,...buildRememberedInterior(T,site,plan).items,...buildTablesStorage(T,site,plan).items];
 const item=id=>all.find(o=>o.id==='office-'+id);
 const near=(a,b)=>assert(Math.abs(a-b)<.0005,a+' differs from '+b);
@@ -43,6 +44,25 @@ assert.equal(count('Flush cupboard door'),2);
 const writing=item('desk-return'),phone=item('answering-machine');
 near(desk.geometryBounds.max[0],writing.geometryBounds.min[0]);
 near(phone.bottom,writing.height);
+const family=room.group.children.find(m=>m.material?.map===officeFamilyTexture);
+assert(family&&family.userData.furnishingIds.includes('office-hutch'));
+const frame=new T.Box3().setFromObject(family,true);
+// The print sits 10 mm in front of the slightly turned frame.
+assert(Math.abs(frame.getCenter(new T.Vector3()).x-phone.x)<.002);
+const cabinetBase=plan.floorY+item('hutch').bottom;
+assert(frame.min.y>cabinetBase+.577&&frame.max.y<cabinetBase+.918);
+const photoCorner=(u,v)=>{
+  const {uv,position}=family.geometry.attributes;
+  for(let i=0;i<uv.count;i++)if(uv.getX(i)===u&&uv.getY(i)===v)return new T.Vector3().fromBufferAttribute(position,i);
+  throw Error('The print must show the entire photograph');
+};
+const origin=photoCorner(0,0);
+near(origin.distanceTo(photoCorner(1,0))/origin.distanceTo(photoCorner(0,1)),3/4);
+assert(photoCorner(1,1).y>origin.y&&photoCorner(1,1).x<origin.x,'Upright and unmirrored when facing south');
+for(const year of [1981,1987,2026,1987]){
+  room.setEra(year);
+  assert.equal(family.visible,year!==2026);
+}
 assert(phone.x>item('reference-books').x&&phone.x<item('mail').x);
 assert(item('hutch').bottom>item('reference-books').height+writing.height);
 assert(item('chair').walkThrough&&item('chair').geometryBounds.max[2]<writing.geometryBounds.min[2]);
