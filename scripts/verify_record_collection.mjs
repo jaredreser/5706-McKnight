@@ -25,13 +25,19 @@ try{canvasModule=require('@napi-rs/canvas');}
 catch{canvasModule=require(path.join(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES||'/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules','@napi-rs/canvas'));}
 const {recordAlbums}=await import(pathToFileURL(path.join(dist,'js/record-collection-data.js')).href);
 const {surfaceHeight}=await import(pathToFileURL(path.join(dist,'js/site.js')).href);
-assert.equal(recordAlbums.length,9,'All nine supplied selections are present');
-assert.equal(new Set(recordAlbums.map(a=>a.id)).size,9,'Album IDs are unique');
-assert.equal(recordAlbums.reduce((n,a)=>n+a.trackGroups.reduce((s,g)=>s+g.tracks.length,0),0),119,'The verified editions contain 119 tracks');
+const albumCount=19,trackTotal=230;
+assert.equal(recordAlbums.length,albumCount,'All nineteen supplied selections are present');
+assert.equal(new Set(recordAlbums.map(a=>a.id)).size,albumCount,'Album IDs are unique');
+assert.equal(recordAlbums.reduce((n,a)=>n+a.trackGroups.reduce((s,g)=>s+g.tracks.length,0),0),trackTotal,'The verified editions contain 230 tracks');
 const verified=[
   ['Wild Things Run Fast',1982,[5,6]],['American Beauty',1970,[5,5]],
   ['Boston',1976,[3,5]],['The Wall',1979,[6,7,6,7]],
   ['The Dark Side of the Moon',1973,[5,5]],
+  ['Silk Degrees',1976,[5,5]],['Always in My Heart',1964,[6,6]],
+  ['Led Zeppelin IV',1971,[4,4]],['Yessongs',1973,[3,2,3,2,1,2]],
+  ['The Best of Carly Simon',1975,[5,5]],['There Is Only One Roy Orbison',1965,[6,6]],
+  ['Buddy Holly',1958,[6,6]],['Best of the Beach Boys',1966,[6,6]],
+  ['Glass Houses',1980,[5,5]],['Rock ’n Soul Part 1 (Greatest Hits)',1983,[7,5]],
 ];
 for(const [title,year,counts]of verified){
   const album=recordAlbums.find(a=>a.title===title);assert(album,title+' is present');
@@ -41,6 +47,10 @@ for(const [title,year,counts]of verified){
 const wall=recordAlbums.find(a=>a.title==='The Wall');
 assert.equal(wall.trackGroups[3].tracks[5],'The Trial','The unnumbered official-page track is not omitted');
 assert.equal(wall.trackGroups[3].tracks[6],'Outside the Wall');
+const yessongs=recordAlbums.find(a=>a.title==='Yessongs');
+assert.equal(yessongs.trackGroups[1].tracks[1],'And You and I','The original sleeve corrects the omission on the current band page');
+assert.equal(yessongs.trackGroups[2].tracks[0],'Mood for a Day','The original second LP begins with Mood for a Day');
+assert.match(recordAlbums.find(a=>a.artist==='Buddy Holly').editionNote,/2015.*1958/,'The later pictured sleeve is distinguished from the original program year');
 const coverChecks=await Promise.all(recordAlbums.map(async album=>{
   assert(album.artist&&album.title&&album.year,'Every selection has visible identity and year');
   assert(album.trackGroups.length&&album.trackGroups.every(g=>g.label&&g.tracks.length&&g.tracks.every(t=>typeof t==='string'&&t.trim())),'Every group has named tracks');
@@ -227,7 +237,7 @@ try{
   const results=[];
   function expectAlbum(index){
     const album=recordAlbums[index],state=browser.getState();
-    assert.equal(state.index,index);assert.equal(state.selectedId,album.id);assert.equal(state.count,9);
+    assert.equal(state.index,index);assert.equal(state.selectedId,album.id);assert.equal(state.count,albumCount);
     const dialog=document.querySelector('#record-collection');assert(dialog&&!dialog.hidden);
     assert.equal(dialog.querySelector('.record-artist').textContent,album.artist);
     assert.equal(dialog.querySelector('.record-album-title').textContent,album.title);
@@ -236,7 +246,7 @@ try{
     assert.deepEqual(dialog.querySelectorAll('.record-track-group').map(group=>({label:group.querySelector('h5')?.textContent,tracks:group.querySelectorAll('li').map(track=>track.textContent)})),album.trackGroups,'Every original group and track is rendered in sequence');
     const count=album.trackGroups.reduce((n,group)=>n+group.tracks.length,0);
     assert.equal(dialog.querySelector('.record-track-count').textContent,`${count} tracks`);
-    assert.equal(dialog.querySelector('.record-counter').textContent,`${index+1} of 9`);
+    assert.equal(dialog.querySelector('.record-counter').textContent,`${index+1} of ${albumCount}`);
     const selected=dialog.querySelectorAll('.record-thumbnail').filter(node=>node.getAttribute('aria-pressed')==='true');
     assert.equal(selected.length,1);assert.equal(selected[0].dataset.recordId,album.id);
     const links=dialog.querySelector('.record-sources').querySelectorAll('a');
@@ -250,7 +260,7 @@ try{
     assert(!occupied(model.player.x,model.player.z),`${year} ${role} has a clear approach`);
     assert(recordPlayer.isAvailable());assert.equal(document.querySelector('#interact-label').textContent,'Browse records');
     key('Space');key('Space',false);assert(browser.active,`${year} ${role} opens with Space`);
-    assert.equal(document.body.dataset.mode,'records');assert.equal(browser.getState().count,9);
+    assert.equal(document.body.dataset.mode,'records');assert.equal(browser.getState().count,albumCount);
     const escaped=key('Escape');key('Escape',false);assert(escaped.defaultPrevented&&escaped.stopped);
     assert(!browser.active);assert.equal(model.view,'walk','Escape returns to the room, not aerial');
     assert.equal(document.activeElement,canvas,'Close returns keyboard focus to the world');
@@ -258,14 +268,14 @@ try{
   }
 
   model.setPerspective('parent');go();clickInteract();assert(browser.active,'Touch Interact opens the same browser');
-  const dialog=expectAlbum(0);assert.equal(dialog.querySelectorAll('.record-thumbnail').length,9);
-  for(let index=0;index<9;index++){expectAlbum(index);key('ArrowRight');key('ArrowRight',false);}
-  expectAlbum(0);key('ArrowLeft');key('ArrowLeft',false);expectAlbum(8);
+  const dialog=expectAlbum(0);assert.equal(dialog.querySelectorAll('.record-thumbnail').length,albumCount);
+  for(let index=0;index<albumCount;index++){expectAlbum(index);key('ArrowRight');key('ArrowRight',false);}
+  expectAlbum(0);key('ArrowLeft');key('ArrowLeft',false);expectAlbum(albumCount-1);
   const next=dialog.querySelectorAll('button').find(node=>node.getAttribute('aria-label')==='Next album');
   const previous=dialog.querySelectorAll('button').find(node=>node.getAttribute('aria-label')==='Previous album');
-  next.fire('click');expectAlbum(0);previous.fire('click');expectAlbum(8);
+  next.fire('click');expectAlbum(0);previous.fire('click');expectAlbum(albumCount-1);
   for(const [index,thumbnail]of dialog.querySelectorAll('.record-thumbnail').entries()){thumbnail.fire('click');expectAlbum(index);}
-  key('Home');key('Home',false);expectAlbum(0);key('End');key('End',false);expectAlbum(8);
+  key('Home');key('Home',false);expectAlbum(0);key('End');key('End',false);expectAlbum(albumCount-1);
   const focusBefore=document.activeElement;key('Tab');key('Tab',false);
   assert(dialog.contains(document.activeElement)&&document.activeElement!==focusBefore,'Tab stays inside the open panel');
   assert.equal(document.activeElement.lastFocusOptions.preventScroll,false,'Tab permits the browser to reveal an offscreen focused control');
@@ -273,7 +283,7 @@ try{
   const scroll=dialog.querySelector('.record-collection-scroll');scroll.focus();key('ArrowDown');key('ArrowDown',false);assert(scroll.scrollTop>0,'Reading keys scroll the tracklist');
   const closeButton=dialog.querySelector('.record-close');closeButton.fire('click');assert(!browser.active);
   assert(document.body.children.filter(node=>node!==dialog).every(node=>!node.hasAttribute('inert')),'Fallback modality is fully restored on close');
-  results.push({navigation:'Nine albums, wrap in both directions, buttons, sleeves, Home/End',tracks:119,focus:'Contained and restored'});
+  results.push({navigation:'Nineteen albums, wrap in both directions, buttons, sleeves, Home/End',tracks:trackTotal,focus:'Contained and restored'});
 
   // Opening during a real held movement clears it; browsing cannot move/turn.
   go();const beforeWalk=pose();key('KeyW');tick(4);assert(Math.hypot(pose().x-beforeWalk.x,pose().z-beforeWalk.z)>.01,'Fresh keyboard movement works before opening');

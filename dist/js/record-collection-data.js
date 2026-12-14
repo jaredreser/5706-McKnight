@@ -1,6 +1,7 @@
-/* Jared’s nine supplied music covers, in reference order.
- * All are browsable in both childhood eras; dates describe the release shown.
- * Tracklists use the original LP sequence, or the exact pictured compilation.
+/* Jared’s selected music covers, in reference order.
+ * All are browsable in both childhood eras.
+ * Years identify original albums or the specific compilation selected;
+ * later sleeve editions are noted. Tracklists preserve the original LP program.
  * Provenance and edition uncertainties: ../assets/records/sources.json
  */
 export const recordAlbums = [
@@ -395,5 +396,456 @@ export const recordAlbums = [
         "url": "https://www.onamrecords.com/artists/supertramp/discography/united-states/a-m-records/sp-3708/breakfast-in-america"
       }
     ]
+  },
+  {
+    "id": "boz-scaggs-silk-degrees",
+    "artist": "Boz Scaggs",
+    "title": "Silk Degrees",
+    "year": 1976,
+    "trackGroups": [
+      {
+        "label": "Side A",
+        "tracks": [
+          "What Can I Say",
+          "Georgia",
+          "Jump Street",
+          "What Do You Want the Girl to Do",
+          "Harbor Lights"
+        ]
+      },
+      {
+        "label": "Side B",
+        "tracks": [
+          "Lowdown",
+          "It’s Over",
+          "Love Me Tomorrow",
+          "Lido Shuffle",
+          "We’re All Alone"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Official artist album history",
+        "url": "https://bozscaggs.com/"
+      },
+      {
+        "label": "Official vinyl label catalog with original year and LP sides",
+        "url": "https://www.musiconvinyl.com/products/boz-scaggs-silk-degrees-green-vinyl-ww"
+      }
+    ],
+    "cover": "./assets/records/silk-degrees.jpg"
+  },
+  {
+    "id": "los-indios-tabajaras-always-in-my-heart",
+    "artist": "Los Indios Tabajaras",
+    "title": "Always in My Heart",
+    "year": 1964,
+    "trackGroups": [
+      {
+        "label": "Side A",
+        "tracks": [
+          "Always in My Heart (Siempre en Mi Corazón)",
+          "¿Por Qué Eres Así?",
+          "Over the Rainbow",
+          "More Brandy, Please",
+          "Amapola",
+          "Wide Horizon"
+        ]
+      },
+      {
+        "label": "Side B",
+        "tracks": [
+          "Moonlight and Shadows",
+          "You Belong to My Heart (Solamente Una Vez)",
+          "Central Park",
+          "Magic Is the Moonlight (Te Quiero Dijiste)",
+          "New Orleans",
+          "Maria My Own"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "RCA/Sony original-release metadata and complete album sequence",
+        "url": "https://music.apple.com/us/album/always-in-my-heart/922119346"
+      },
+      {
+        "label": "Physical RCA Victor LSP-2912 listing with side order",
+        "url": "https://www.absoluterecords.com.sg/release/13039493/los-indios-tabajaras-always-in-my-heart"
+      }
+    ],
+    "cover": "./assets/records/always-in-my-heart.jpg"
+  },
+  {
+    "id": "led-zeppelin-iv",
+    "artist": "Led Zeppelin",
+    "title": "Led Zeppelin IV",
+    "year": 1971,
+    "trackGroups": [
+      {
+        "label": "Side A",
+        "tracks": [
+          "Black Dog",
+          "Rock and Roll",
+          "The Battle of Evermore",
+          "Stairway to Heaven"
+        ]
+      },
+      {
+        "label": "Side B",
+        "tracks": [
+          "Misty Mountain Hop",
+          "Four Sticks",
+          "Going to California",
+          "When the Levee Breaks"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Jimmy Page’s official discography and original LP sides",
+        "url": "https://jimmypage.com/discography/led-zeppelin/led-zeppelin-iv/"
+      },
+      {
+        "label": "Official band album page",
+        "url": "https://discography.ledzeppelin.com/lz4"
+      },
+      {
+        "label": "Official band history of the untitled fourth album",
+        "url": "https://www.ledzeppelin.com/event/november-2-1970"
+      }
+    ],
+    "cover": "./assets/records/led-zeppelin-iv.jpg",
+    "editionNote": "Originally released without a title; commonly known as Led Zeppelin IV."
+  },
+  {
+    "id": "yes-yessongs",
+    "artist": "Yes",
+    "title": "Yessongs",
+    "year": 1973,
+    "trackGroups": [
+      {
+        "label": "Record 1 · Side A",
+        "tracks": [
+          "Opening (Excerpt from ‘Firebird Suite’)",
+          "Siberian Khatru",
+          "Heart of the Sunrise"
+        ]
+      },
+      {
+        "label": "Record 1 · Side B",
+        "tracks": [
+          "Perpetual Change",
+          "And You and I"
+        ]
+      },
+      {
+        "label": "Record 2 · Side C",
+        "tracks": [
+          "Mood for a Day",
+          "Excerpts from ‘The Six Wives of Henry VIII’",
+          "Roundabout"
+        ]
+      },
+      {
+        "label": "Record 2 · Side D",
+        "tracks": [
+          "I’ve Seen All Good People: Your Move / All Good People",
+          "Long Distance Runaround / The Fish (Schindleria Praematurus)"
+        ]
+      },
+      {
+        "label": "Record 3 · Side E",
+        "tracks": [
+          "Close to the Edge"
+        ]
+      },
+      {
+        "label": "Record 3 · Side F",
+        "tracks": [
+          "Yours Is No Disgrace",
+          "Starship Trooper"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Official Yes discography: original 1973 triple LP",
+        "url": "https://yesworld.com/discography/yessongs-2/"
+      },
+      {
+        "label": "Rhino label catalog: complete album sequence and medleys",
+        "url": "https://www.rhino.com/product/yessongs?from=Music"
+      },
+      {
+        "label": "Original Atlantic SD 3-100 sleeve and label scans",
+        "url": "https://musicbrainz.org/release/b0e5fb4b-0324-44ae-99e0-e8a2f609e9bf/cover-art"
+      }
+    ],
+    "cover": "./assets/records/yessongs.jpg",
+    "editionNote": "Original 1973 three-record live album. Suites and medleys remain single entries in their original LP sequence."
+  },
+  {
+    "id": "carly-simon-the-best-of-carly-simon",
+    "artist": "Carly Simon",
+    "title": "The Best of Carly Simon",
+    "year": 1975,
+    "trackGroups": [
+      {
+        "label": "Side A",
+        "tracks": [
+          "That’s the Way I’ve Always Heard It Should Be",
+          "The Right Thing to Do",
+          "Mockingbird",
+          "Legend in Your Own Time",
+          "Haven’t Got Time for the Pain"
+        ]
+      },
+      {
+        "label": "Side B",
+        "tracks": [
+          "You’re So Vain",
+          "(We Have) No Secrets",
+          "Night Owl",
+          "Anticipation",
+          "Attitude Dancing"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Official artist discography: original 1975 collection",
+        "url": "https://www.carlysimon.com/music/best-of-1975"
+      },
+      {
+        "label": "Rhino label press release: original year and ten-song program",
+        "url": "https://media.rhino.com/press-release/quadio-bread-carly-simon-judy-collins-new-seekers"
+      },
+      {
+        "label": "Original Elektra 7E-1048 LP catalog and side order",
+        "url": "https://www.oneoffrecordsllc.com/products/carly-simon-the-best-of-carly-simon"
+      }
+    ],
+    "cover": "./assets/records/the-best-of-carly-simon.jpg",
+    "editionNote": "Original 1975 ten-song compilation, in its original LP side order."
+  },
+  {
+    "id": "roy-orbison-there-is-only-one-roy-orbison",
+    "artist": "Roy Orbison",
+    "title": "There Is Only One Roy Orbison",
+    "year": 1965,
+    "trackGroups": [
+      {
+        "label": "Side A",
+        "tracks": [
+          "Ride Away",
+          "You Fool You",
+          "Two of a Kind",
+          "This Is Your Song",
+          "I’m in a Blue, Blue Mood",
+          "If You Can’t Say Something Nice"
+        ]
+      },
+      {
+        "label": "Side B",
+        "tracks": [
+          "Claudette",
+          "Afraid to Sleep",
+          "Sugar and Honey",
+          "Summer Love",
+          "Big as I Can Dream",
+          "Wondering"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Official Roy Orbison store: original release and complete tracklist",
+        "url": "https://store.royorbison.com/products/16377510-there-is-only-one-roy-orbison-individual-mgm-years-cd"
+      },
+      {
+        "label": "Original album sleeve scan and side sequence",
+        "url": "https://tralfaz-archives.com/coverart/O/Orbison/orbison_one.htm"
+      }
+    ],
+    "cover": "./assets/records/there-is-only-one-roy-orbison.jpg"
+  },
+  {
+    "id": "buddy-holly-buddy-holly",
+    "artist": "Buddy Holly",
+    "title": "Buddy Holly",
+    "year": 1958,
+    "trackGroups": [
+      {
+        "label": "Side A",
+        "tracks": [
+          "I’m Gonna Love You Too",
+          "Peggy Sue",
+          "Look at Me",
+          "Listen to Me",
+          "Valley of Tears",
+          "Ready Teddy"
+        ]
+      },
+      {
+        "label": "Side B",
+        "tracks": [
+          "Everyday",
+          "Mailman, Bring Me No More Blues",
+          "Words of Love",
+          "(You’re So Square) Baby I Don’t Care",
+          "Rave On",
+          "Little Baby"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Rock & Roll Hall of Fame catalog: original 1958 Coral program",
+        "url": "https://catalog.rockhall.com/rrhof-ais/Details/fullCatalogue/200000526"
+      },
+      {
+        "label": "Licensed Analogue Productions reissue with original LP side order",
+        "url": "https://www.vinylgourmet.com/en/music/1164-the-crickets-buddy-holly-lp-180g-vinyl-cohearent-audio-kevin-gray-analogue-productions-qrp-usa.html"
+      },
+      {
+        "label": "Pictured WaxTime 772006 edition and scanned packaging",
+        "url": "https://musicbrainz.org/release/997fd71e-8ebd-4739-b34d-8ee10234cb80/cover-art"
+      }
+    ],
+    "cover": "./assets/records/buddy-holly.jpg",
+    "editionNote": "The pictured sleeve is the 2015 WaxTime reissue. This list follows the original 1958 Coral album, without the reissue’s two bonus tracks."
+  },
+  {
+    "id": "beach-boys-best-of-the-beach-boys",
+    "artist": "The Beach Boys",
+    "title": "Best of the Beach Boys",
+    "year": 1966,
+    "trackGroups": [
+      {
+        "label": "Side A",
+        "tracks": [
+          "Surfin’ U.S.A.",
+          "Catch a Wave",
+          "Surfer Girl",
+          "Little Deuce Coupe",
+          "In My Room",
+          "Little Honda"
+        ]
+      },
+      {
+        "label": "Side B",
+        "tracks": [
+          "Fun, Fun, Fun",
+          "The Warmth of the Sun",
+          "Louie, Louie",
+          "Kiss Me, Baby",
+          "You’re So Good to Me",
+          "Wendy"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Universal Music history of the original 1966 US compilation",
+        "url": "https://www.udiscovermusic.com/stories/beach-boys-best-of-album/"
+      },
+      {
+        "label": "Physical US DT-2545 reissue with matching sleeve and side order",
+        "url": "https://www.audiophileusa.com/product/best-of-the-beach-boys-vol-1-p179949.html"
+      },
+      {
+        "label": "Capitol label and sleeve scans documenting the stereo cover variants",
+        "url": "https://www.friktech.com/bb/DT2545Pressings.pdf"
+      }
+    ],
+    "cover": "./assets/records/best-of-the-beach-boys.jpg",
+    "editionNote": "The 1966 US twelve-track compilation, shown with a later Capitol stereo sleeve. The UK edition has a different program."
+  },
+  {
+    "id": "billy-joel-glass-houses",
+    "artist": "Billy Joel",
+    "title": "Glass Houses",
+    "year": 1980,
+    "trackGroups": [
+      {
+        "label": "Side A",
+        "tracks": [
+          "You May Be Right",
+          "Sometimes a Fantasy",
+          "Don’t Ask Me Why",
+          "It’s Still Rock and Roll to Me",
+          "All for Leyna"
+        ]
+      },
+      {
+        "label": "Side B",
+        "tracks": [
+          "I Don’t Want to Be Alone",
+          "Sleeping with the Television On",
+          "C’etait Toi (You Were the One)",
+          "Close to the Borderline",
+          "Through the Long Night"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Official artist album page and original release date",
+        "url": "https://www.billyjoel.com/music/glass-houses/"
+      },
+      {
+        "label": "Official artist LP catalog with side order",
+        "url": "https://shop.billyjoel.com/products/billy-joel-glass-houses-lp"
+      }
+    ],
+    "cover": "./assets/records/glass-houses.jpg"
+  },
+  {
+    "id": "hall-and-oates-rock-n-soul-part-1",
+    "artist": "Daryl Hall & John Oates",
+    "title": "Rock ’n Soul Part 1 (Greatest Hits)",
+    "year": 1983,
+    "trackGroups": [
+      {
+        "label": "Side One",
+        "tracks": [
+          "Say It Isn’t So",
+          "Sara Smile",
+          "She’s Gone",
+          "Rich Girl",
+          "Kiss on My List",
+          "You Make My Dreams",
+          "Private Eyes"
+        ]
+      },
+      {
+        "label": "Side A (second side)",
+        "tracks": [
+          "Adult Education",
+          "I Can’t Go for That (No Can Do)",
+          "Maneater",
+          "One on One",
+          "Wait for Me (Live Version)"
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Sony Music label catalog: original 1983 compilation and LP side order",
+        "url": "https://vinyl.sonymusic.com/products/daryl-hall-john-oates-rock-n-soul-part-1-lp"
+      },
+      {
+        "label": "Rock & Roll Hall of Fame: original release and side labels",
+        "url": "https://shop.rockhall.com/products/hall-and-oates-rock-n-soul-part-1-vinyl-lp"
+      },
+      {
+        "label": "Sony-delivered original twelve-song digital catalog",
+        "url": "https://music.apple.com/us/album/greatest-hits-rock-n-soul-pt-1/298268974"
+      }
+    ],
+    "cover": "./assets/records/rock-n-soul-part-1.jpg",
+    "editionNote": "Original 1983 twelve-song compilation. The original LP sides were labeled Side One and Side A; most selections are single versions, and Wait for Me is live."
   }
 ];

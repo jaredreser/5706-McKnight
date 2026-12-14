@@ -1,7 +1,7 @@
 {
   "description": "Authentic user-selected artwork and verified release metadata for the Yamaha record-player browser. Artwork files copied unchanged from the listed sources or user uploads. No lyrics or recordings included.",
-  "selection": "All nine covers are available in both childhood eras. The exact 1999 Baker Street cover is retained with its release year. Little Orley’s first program year is distinguished from its unconfirmed stereo-issue year.",
-  "trackCount": 119,
+  "selection": "All nineteen covers are available in both childhood eras. Original album or selected-compilation years are shown. Later sleeve editions are distinguished in notes; the exact 1999 Baker Street compilation and Little Orley’s qualified program year remain unchanged.",
+  "trackCount": 230,
   "covers": [
     {
       "id": "joni-mitchell-wild-things-run-fast",
@@ -330,6 +330,403 @@
       "researchNotes": "The supplied front alone cannot distinguish the original pressing from numerous reissues. SP-3708 identifies the original US LP program; use 1979 as the original album year and the standard ten tracks, without bonus/live additions. Current official-store pages confirm the same sequence but sell later reissues.",
       "sha256": "fd7fb397dcc9cd5e8baf3910403cd364d2706ef949b4ad905f36b8f3daa2bdad",
       "bytes": 45455
+    },
+    {
+      "id": "boz-scaggs-silk-degrees",
+      "file": "silk-degrees.jpg",
+      "source": {
+        "suppliedFile": "IMG_0328.jpeg",
+        "verification": "User-supplied image copied unchanged, decoded and visually inspected.",
+        "dimensions": [
+          300,
+          300
+        ]
+      },
+      "metadataSources": [
+        {
+          "url": "https://bozscaggs.com/",
+          "kind": "Official artist site",
+          "supports": [
+            "Identifies Silk Degrees as the 1976 album and distinguishes the later 50th-anniversary issue."
+          ]
+        },
+        {
+          "url": "https://www.musiconvinyl.com/products/boz-scaggs-silk-degrees-green-vinyl-ww",
+          "kind": "Official vinyl label catalog",
+          "supports": [
+            "Explicit original release year of 1976, single-LP format, and all ten tracks grouped as Side A and Side B."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "The Music On Vinyl product date is June 5, 2026. That is a reissue date, not the original album year used in the browser.",
+        "Some digital deluxe listings append three live tracks. They are excluded from this original ten-track program.",
+        "The exact original day/month is outside this task and is not encoded.",
+        "Side A ends with Harbor Lights. Side B begins with Lowdown."
+      ],
+      "sha256": "eb2acd18113ef76aa88efa7b49c6815b0f0f009abf1b4873f2ce4e44fc430f6f",
+      "bytes": 28485
+    },
+    {
+      "id": "los-indios-tabajaras-always-in-my-heart",
+      "file": "always-in-my-heart.jpg",
+      "source": {
+        "suppliedFile": "IMG_0327.jpeg",
+        "verification": "User-supplied image copied unchanged, decoded and visually inspected.",
+        "dimensions": [
+          640,
+          640
+        ]
+      },
+      "metadataSources": [
+        {
+          "url": "https://music.apple.com/us/album/always-in-my-heart/922119346",
+          "kind": "RCA/Sony original-release metadata and complete album sequence"
+        },
+        {
+          "url": "https://www.absoluterecords.com.sg/release/13039493/los-indios-tabajaras-always-in-my-heart",
+          "kind": "Physical RCA Victor LSP-2912 listing with side order"
+        }
+      ],
+      "researchNotes": [
+        "Visually confirmed red RCA Victor Dynagroove cover with LSP-2912 STEREO at upper left.",
+        "Original twelve-track LP; six tracks on each side.",
+        "The front cover identifies the program and stereo catalog number; it does not establish a particular pressing date. Use 1964 as the original album year, not January 1 as a verified release day."
+      ],
+      "sha256": "49c3133d131a1c65cf8a71dc593d48a8643f331241f18a1e9304d3f511ea6b40",
+      "bytes": 152238
+    },
+    {
+      "id": "led-zeppelin-iv",
+      "file": "led-zeppelin-iv.jpg",
+      "source": {
+        "suppliedFile": "IMG_0326.jpeg",
+        "verification": "User-supplied image copied unchanged, decoded and visually inspected.",
+        "dimensions": [
+          250,
+          250
+        ]
+      },
+      "metadataSources": [
+        {
+          "url": "https://jimmypage.com/discography/led-zeppelin/led-zeppelin-iv/",
+          "kind": "Official artist discography",
+          "supports": [
+            "Lists all eight original tracks under A and B headings. Gives November 8, 1971 for the US release and November 12, 1971 for the UK release."
+          ]
+        },
+        {
+          "url": "https://discography.ledzeppelin.com/lz4",
+          "kind": "Official band discography",
+          "supports": [
+            "Confirms the eight original tracks and 1971 release. Separates the 2014 companion disc from the original program."
+          ]
+        },
+        {
+          "url": "https://www.ledzeppelin.com/event/november-2-1970",
+          "kind": "Official band history",
+          "supports": [
+            "Explicitly describes the untitled fourth album as Led Zeppelin IV. Supports the descriptive edition note and display title."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "The album was originally untitled. Led Zeppelin IV is the standard display title used by both the band and Jimmy Page.",
+        "Only the original eight tracks are included. The 2014 companion mixes are excluded.",
+        "Side A ends with Stairway to Heaven. Side B begins with Misty Mountain Hop."
+      ],
+      "sha256": "c176c9b486f18efb5aaba2b2ed5cb23d3f7ffa881b7d9a05c129bd835644e28d",
+      "bytes": 48592
+    },
+    {
+      "id": "yes-yessongs",
+      "file": "yessongs.jpg",
+      "source": {
+        "suppliedFile": "IMG_0323.jpeg",
+        "verification": "User-supplied image copied unchanged, decoded and visually inspected.",
+        "dimensions": [
+          554,
+          554
+        ]
+      },
+      "metadataSources": [
+        {
+          "url": "https://yesworld.com/discography/yessongs-2/",
+          "kind": "Official Yes discography: original 1973 triple LP"
+        },
+        {
+          "url": "https://www.rhino.com/product/yessongs?from=Music",
+          "kind": "Rhino label catalog: complete album sequence and medleys"
+        },
+        {
+          "url": "https://musicbrainz.org/release/b0e5fb4b-0324-44ae-99e0-e8a2f609e9bf/cover-art",
+          "kind": "Original Atlantic SD 3-100 sleeve and label scans"
+        },
+        {
+          "url": "https://coverartarchive.org/release/b0e5fb4b-0324-44ae-99e0-e8a2f609e9bf/1091002523.jpg",
+          "kind": "Original sleeve evidence or catalog corroboration",
+          "supports": [
+            "Directly downloaded and visually read original SD 3-100 back sleeve with all six side divisions"
+          ]
+        },
+        {
+          "url": "https://coverartarchive.org/release/b0e5fb4b-0324-44ae-99e0-e8a2f609e9bf/1091007240.jpg",
+          "kind": "Original sleeve evidence or catalog corroboration",
+          "supports": [
+            "Directly inspected Atlantic Vol II Side Two label numbers the medleys as exactly two entries"
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Original US catalog: Atlantic SD 3-100. The directly inspected back sleeve gives all six sides as Vol I Side I/II, Vol II Side I/II, Vol III Side I/II. Browser labels A through F normalize these to one continuous six-side sequence.",
+        "There are 13 program entries with both side-four medleys combined, matching Rhino's complete 8 + 5 CD program. The combined wording preserves all named parts of those medleys.",
+        "The current official Yes page's displayed two-disc tracklist mistakenly omits And You and I and splits Long Distance Runaround and The Fish. Do not copy that displayed list without the original sleeve and Rhino correction.",
+        "The official Yes introduction says released 18 May 1973, while a lower quoted book excerpt incorrectly says 4 May 1972. Use the verified original year 1973; no exact release day is needed.",
+        "The Rhino listing is the 1994 2-CD edition, used only for the complete original program and combined-track identities. It does not establish vinyl side boundaries; those were read directly from the original sleeve scan.",
+        "No later live bonus material or separate concert-film program is included."
+      ],
+      "sha256": "1d6521155fc6d05cb74ceb81a97a538ec7d20ca524f4024ad867dfee51718a1f",
+      "bytes": 59140
+    },
+    {
+      "id": "carly-simon-the-best-of-carly-simon",
+      "file": "the-best-of-carly-simon.jpg",
+      "source": {
+        "suppliedFile": "IMG_0302.jpeg",
+        "verification": "User-supplied image copied unchanged, decoded and visually inspected.",
+        "dimensions": [
+          300,
+          299
+        ]
+      },
+      "metadataSources": [
+        {
+          "url": "https://www.carlysimon.com/music/best-of-1975",
+          "kind": "Official artist discography: original 1975 collection"
+        },
+        {
+          "url": "https://media.rhino.com/press-release/quadio-bread-carly-simon-judy-collins-new-seekers",
+          "kind": "Rhino label press release: original year and ten-song program"
+        },
+        {
+          "url": "https://www.oneoffrecordsllc.com/products/carly-simon-the-best-of-carly-simon",
+          "kind": "Original Elektra 7E-1048 LP catalog and side order"
+        },
+        {
+          "url": "https://recordsalbums.com/carly-simon-vinyl-records-albums-lps/1590-carly-simon-the-best-of-vinyl-lp-record-for-sale.html",
+          "kind": "Original sleeve evidence or catalog corroboration",
+          "supports": [
+            "1975 original Specialty Records pressing, catalog 7E-1048"
+          ]
+        },
+        {
+          "url": "https://recordsalbums.com/79527-large_default/carly-simon-the-best-of-vinyl-lp-record-for-sale.jpg",
+          "kind": "Original sleeve evidence or catalog corroboration",
+          "supports": [
+            "Directly inspected 1975 Elektra 7E-1048-A SP Side One label, visibly listing the original five side-A songs."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Original US catalog: Elektra 7E-1048. Side A has five tracks, ending with Haven't Got Time for the Pain; side B starts with You're So Vain and also has five tracks.",
+        "Rhino's 2025 Quadio release reproduces the ten original songs. Its 2025 format date is not the original album year.",
+        "Do not substitute The Very Best of Carly Simon, Reflections, later expanded compilations, or Greatest Hits Live.",
+        "Mockingbird is the Carly Simon and James Taylor duet on this original collection."
+      ],
+      "sha256": "66c7a37a91950a2c6c584f59a9997924d799f3ab10908432d10798db04c43992",
+      "bytes": 22202
+    },
+    {
+      "id": "roy-orbison-there-is-only-one-roy-orbison",
+      "file": "there-is-only-one-roy-orbison.jpg",
+      "source": {
+        "suppliedFile": "IMG_0301.jpeg",
+        "verification": "User-supplied image copied unchanged, decoded and visually inspected.",
+        "dimensions": [
+          316,
+          316
+        ]
+      },
+      "metadataSources": [
+        {
+          "url": "https://store.royorbison.com/products/16377510-there-is-only-one-roy-orbison-individual-mgm-years-cd",
+          "kind": "Official Roy Orbison store: original release and complete tracklist"
+        },
+        {
+          "url": "https://tralfaz-archives.com/coverart/O/Orbison/orbison_one.htm",
+          "kind": "Original album sleeve scan and side sequence"
+        },
+        {
+          "url": "https://tralfaz-archives.com/coverart/O/Orbison/orbison_oneb.jpg",
+          "kind": "Directly inspected physical sleeve scan"
+        }
+      ],
+      "researchNotes": [
+        "Visually confirmed blue cover and original outdoor portrait.",
+        "Original twelve-track MGM LP; six tracks on each side. Official artist store identifies the original release as July 1, 1965.",
+        "The inspected rear-sleeve scan explicitly prints the six Side One titles followed by the six Side Two titles; the scanned example is a Capitol Record Club pressing.",
+        "The supplied small front image omits pressing identifiers. It supports the original album identity but not an exact manufactured edition."
+      ],
+      "sha256": "6c89de99ccd8fb8587266ccaffd8d9b2e3155651ae5ae093d5c9284cd28d63ec",
+      "bytes": 86084
+    },
+    {
+      "id": "buddy-holly-buddy-holly",
+      "file": "buddy-holly.jpg",
+      "source": {
+        "suppliedFile": "IMG_0300.jpeg",
+        "verification": "User-supplied image copied unchanged, decoded and visually inspected.",
+        "dimensions": [
+          1218,
+          1091
+        ]
+      },
+      "metadataSources": [
+        {
+          "url": "https://catalog.rockhall.com/rrhof-ais/Details/fullCatalogue/200000526",
+          "kind": "Rock & Roll Hall of Fame catalog: original 1958 Coral program"
+        },
+        {
+          "url": "https://www.vinylgourmet.com/en/music/1164-the-crickets-buddy-holly-lp-180g-vinyl-cohearent-audio-kevin-gray-analogue-productions-qrp-usa.html",
+          "kind": "Licensed Analogue Productions reissue with original LP side order"
+        },
+        {
+          "url": "https://musicbrainz.org/release/997fd71e-8ebd-4739-b34d-8ee10234cb80/cover-art",
+          "kind": "Pictured WaxTime 772006 edition and scanned packaging"
+        },
+        {
+          "url": "https://coverartarchive.org/release/997fd71e-8ebd-4739-b34d-8ee10234cb80/34524619445-1200.jpg",
+          "kind": "Directly inspected physical sleeve scan"
+        },
+        {
+          "url": "https://coverartarchive.org/release/997fd71e-8ebd-4739-b34d-8ee10234cb80/34524617320-1200.jpg",
+          "kind": "Directly inspected physical sleeve scan"
+        }
+      ],
+      "researchNotes": [
+        "Visually confirmed blue/cream portrait, WaxTime logo, and [second album] caption, matching the 2015 WaxTime sleeve.",
+        "Selected original Coral twelve-track program, six per side,. The pictured WaxTime edition has fourteen tracks.",
+        "The inspected rear cover prints 772006 and 2015 at the lower right. Its side lists mark Now We’re One and Ting-A-Ling with asterisks denoting bonus tracks.",
+        "Do not label the pictured artwork as the original 1958 sleeve. The original album is self-titled; [second album] is the later reissue subtitle."
+      ],
+      "sha256": "01ca586420027547ddb92fdd1445e687d3988cd0fef11bab0c779e5b5ef5b013",
+      "bytes": 111642
+    },
+    {
+      "id": "beach-boys-best-of-the-beach-boys",
+      "file": "best-of-the-beach-boys.jpg",
+      "source": {
+        "suppliedFile": "IMG_0296.jpeg",
+        "pageUrl": "https://www.kwxy.com/news/kwxy-presents-the-music-of-the-beach-boys",
+        "imageUrl": "https://images.squarespace-cdn.com/content/v1/65d3ceacfa2bb10d421de043/1708379936618-UVA7O4Z4VJTF4F329EI9/The%2BBest%2Bof%2BThe%2BBeach%2BBoys.jpg",
+        "verification": "Downloaded unchanged and visually inspected. Full US twelve-title artwork with stereo banner and Star Line logo. This DT-502545 record-club sleeve variation omits the gold award seal from the supplied screenshot. Album program is identical.",
+        "dimensions": [
+          1048,
+          1018
+        ]
+      },
+      "metadataSources": [
+        {
+          "url": "https://www.udiscovermusic.com/stories/beach-boys-best-of-album/",
+          "kind": "Universal Music history of the original 1966 US compilation"
+        },
+        {
+          "url": "https://www.audiophileusa.com/product/best-of-the-beach-boys-vol-1-p179949.html",
+          "kind": "Physical US DT-2545 reissue with matching sleeve and side order"
+        },
+        {
+          "url": "https://www.friktech.com/bb/DT2545Pressings.pdf",
+          "kind": "Capitol label and sleeve scans documenting the stereo cover variants"
+        }
+      ],
+      "researchNotes": [
+        "Visually confirmed US twelve-title artwork with FOR STEREO PHONOGRAPHS at top, Star Line emblem at upper right, and RIAA gold-record award seal on the lower-right photograph. The shopping controls are outside the original artwork.",
+        "Original US twelve-track compilation; six tracks on each side. This is not the different fourteen-track UK compilation.",
+        "The documented original stereo sleeve used a Duophonic banner. Capitol replaced that wording with FOR STEREO PHONOGRAPHS from 1967. The pictured gold-award version is a later sleeve variant reused across several pressings; do not claim a precise pressing year from the front alone.",
+        "The retailer example with the matching gold-award cover is described as a 1972 pressing, but that does not date the user’s physical copy. Year 1966 refers to the original US compilation."
+      ],
+      "sha256": "3ca65e19de4b4c601b585bbd735fe54eef973f16773d0999c69a34df610585e6",
+      "bytes": 271690
+    },
+    {
+      "id": "billy-joel-glass-houses",
+      "file": "glass-houses.jpg",
+      "source": {
+        "suppliedFile": "IMG_0293.jpeg",
+        "verification": "User-supplied image copied unchanged, decoded and visually inspected.",
+        "dimensions": [
+          250,
+          250
+        ]
+      },
+      "metadataSources": [
+        {
+          "url": "https://www.billyjoel.com/music/glass-houses/",
+          "kind": "Official artist discography, Sony Music",
+          "supports": [
+            "Gives March 12, 1980 as the release date and lists all ten original tracks in order."
+          ]
+        },
+        {
+          "url": "https://shop.billyjoel.com/products/billy-joel-glass-houses-lp",
+          "kind": "Official artist LP catalog",
+          "supports": [
+            "Gives the original March 12, 1980 release date and explicitly divides the same ten-track program into Side A and Side B."
+          ]
+        }
+      ],
+      "researchNotes": [
+        "The official LP shop page also lists July 11, 2025 as its reissue date. The browser correctly uses the original 1980 year.",
+        "C’etait Toi follows the unaccented spelling displayed by both official pages, with a typographic apostrophe.",
+        "Side A ends with All for Leyna. Side B begins with I Don’t Want to Be Alone."
+      ],
+      "sha256": "c0d3769eab93802fbde625eb46341bd85480b74eb2ab10451f5f90ae90be5be7",
+      "bytes": 45239
+    },
+    {
+      "id": "hall-and-oates-rock-n-soul-part-1",
+      "file": "rock-n-soul-part-1.jpg",
+      "source": {
+        "suppliedFile": "IMG_0292.jpeg",
+        "pageUrl": "https://music.apple.com/us/album/greatest-hits-rock-n-soul-pt-1/298268974",
+        "imageUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/73/c6/30/73c630c8-133f-3a80-d159-8e222abafa6e/mzi.tbyytbia.jpg/1200x1200bb.jpg",
+        "verification": "Downloaded unchanged and visually compared. Same black photographic design, with an additional RCA compact-disc logo at lower right.",
+        "dimensions": [
+          603,
+          600
+        ]
+      },
+      "metadataSources": [
+        {
+          "url": "https://vinyl.sonymusic.com/products/daryl-hall-john-oates-rock-n-soul-part-1-lp",
+          "kind": "Sony Music label catalog: original 1983 compilation and LP side order"
+        },
+        {
+          "url": "https://shop.rockhall.com/products/hall-and-oates-rock-n-soul-part-1-vinyl-lp",
+          "kind": "Rock & Roll Hall of Fame: original release and side labels"
+        },
+        {
+          "url": "https://music.apple.com/us/album/greatest-hits-rock-n-soul-pt-1/298268974",
+          "kind": "Sony-delivered original twelve-song digital catalog"
+        },
+        {
+          "url": "https://catalog.rockhall.com/rrhof-ais/Details/fullCatalogue/200016752",
+          "kind": "Original sleeve evidence or catalog corroboration",
+          "supports": [
+            "Museum library identifies original RCA CPL1-4858 (1983)"
+          ]
+        }
+      ],
+      "researchNotes": [
+        "Original US catalog: RCA CPL1-4858. The first side has seven songs and ends with Private Eyes; the second has five and begins with Adult Education.",
+        "The two previously unreleased songs, Say It Isn't So and Adult Education, belong to the original album and must stay in the original sequence.",
+        "The 14-song expanded/bonus edition adds material that is excluded here. Do not add Family Man or You've Lost That Lovin' Feeling.",
+        "Original title You Make My Dreams is used; current Sony digital metadata often adds the parenthetical Come True.",
+        "The user's IMG_0292.jpeg shows the black photographic Greatest Hits sleeve, not the alternate illustrated red/yellow/green cover used in Sony's current vinyl product shot.",
+        "Use the downloaded clean black photographic sleeve selected by root. It is the same photographic design as IMG_0292.jpeg with no Google Lens controls; the official digital cover includes an RCA compact-disc logo at lower right. Original 1983 LP metadata and twelve-track program remain unchanged."
+      ],
+      "sha256": "0565042c9c169b7e84f04b8aa6ad7e515a4e7cc55a2f8c0ed5df0eee35933829",
+      "bytes": 95404
     }
   ]
 }
