@@ -3,6 +3,7 @@ import {buildTimberFence} from './timber-fence.js';
 import {buildWestDrivewayFence} from './west-driveway-fence.js';
 import {buildCurbAddress} from './curb-address.js';
 import {buildFutureFrontPlanting,landscapeEra} from './landscape-growth.js';
+import {buildFrontPines1981} from './front-pines-1981.js';
 
 /**
  * Exterior ground surfaces and period planting. All coordinates are metres.
@@ -592,6 +593,10 @@ export function buildGrounds(THREE, site, mats = {}) {
   }
   const futurePlanting=buildFutureFrontPlanting(THREE,{oakX:sapling?.x??-5.65,oakZ:sapling?.z??4.75,floorY:Y,bark,foliage:leafMat,soil});
   group.add(futurePlanting.group);colliders.push(...futurePlanting.colliders);
+  // A private-seed model preserves every existing oak and shrub vertex.
+  const frontPines=buildFrontPines1981(THREE,{trees:site.frontPines1981??[],floorY:Y,bark,foliage:leafMat});
+  group.add(frontPines.group);
+  let frontPineMeshCount=0;frontPines.group.traverse(object=>{if(object.isMesh)frontPineMeshCount++;});
   const shrubSources=[shrubMatrices,shrubLeaves,shrubStems];
   const growthMatrix=new THREE.Matrix4(),rootMatrix=new THREE.Matrix4(),instanceMatrix=new THREE.Matrix4();
   function growFoundationShrubs(year){
@@ -638,6 +643,7 @@ export function buildGrounds(THREE, site, mats = {}) {
   group.userData.units='metres';
   group.userData.rearCourtyardPaving=rearCourtyardPaving;
   group.userData.periodPlanting={saplingHeight:site.sapling?.height??1.3716,saplingCrownWidth:site.sapling?.crownWidth??0.90,shrubHeight:maxShrubHeight,shrubStyle:'Restored fuller rounded leafy bushes from the earlier approved front',shrubSourcePhotos:['IMG_0031.jpeg','IMG_0033.jpeg'],shrubHeightBasis:'Earlier 0.98 m nominal crown scale restored at Jared’s request; the smaller crowns beside the entrance preserve the walking route. The photographed species and exact height remain unmeasured.',palm:false};
+  group.userData.frontPines1981=frontPines.metadata;
   group.userData.westDrivewayBoundary=westDrivewayBoundary?.metadata??null;
   group.userData.periodFence={rear:'Taller weathered gray-brown vertical boards from IMG_0303',sides:'Natural cedar east boards with a raised north return; low west chain link ending at the open wooden driveway gate',
     northHeight:northFenceHeight,eastHeight:fenceHeight,eastRaisedReturnLength:eastReturnLength,eastStepZ:lot.z0+eastReturnLength,heightDifference:northFenceHeight-fenceHeight,
@@ -648,7 +654,7 @@ export function buildGrounds(THREE, site, mats = {}) {
   function setEra(value){
     const next=landscapeEra(value);
     era=String(next);
-    futurePlanting.setEra(next);growFoundationShrubs(next);
+    futurePlanting.setEra(next);frontPines.setEra(next);growFoundationShrubs(next);
     if(saplingEraModel){
       const m=saplingEraModel,height=era==='1981'?.762:m.height,width=era==='1981'?.52:m.width;
       m.group.visible=next!==2026;
@@ -656,12 +662,12 @@ export function buildGrounds(THREE, site, mats = {}) {
       m.group.position.y=Y-m.localMinY*m.group.scale.y;
       m.group.userData.heightMetres=height;m.group.userData.crownWidthMetres=width;
       const activeOak=next===2026?futurePlanting.metadata.oak:{id:'front-oak',anchor:[sapling.x,Y,sapling.z],height,width,depth:width,kind:'young-oak'};
-      group.userData.periodPlanting={...group.userData.periodPlanting,era,saplingHeight:height,saplingCrownWidth:width,shrubHeight:maxShrubHeight*(next===1981?.76:next===2026?2.45:1),palm:next===2026,
+      group.userData.periodPlanting={...group.userData.periodPlanting,era,saplingHeight:height,saplingCrownWidth:width,shrubHeight:maxShrubHeight*(next===1981?.76:next===2026?2.45:1),palm:next===2026,frontPineCount:next===1981?frontPines.metadata.trees.length:0,
         growth:'The same front-oak root stays fixed in all three eras. Its young 0.762 m and 1.9812 m forms become a broad, forked mature oak in 2026. Foundation shrubs grow at their original roots; the low radial palm-like plant appears only in 2026.'};
-      group.userData.vegetation={era:next,oak:activeOak,palm:next===2026?futurePlanting.metadata.palm:null,
+      group.userData.vegetation={era:next,oak:activeOak,palm:next===2026?futurePlanting.metadata.palm:null,pines:next===1981?frontPines.metadata.trees:[],
         shrubs:shrubModels.map(({id,anchor,scale,activeHeight})=>({id,anchor:[...anchor],scale:[...scale],height:activeHeight})),
-        stableMeshCount:2+futurePlanting.group.children.reduce((sum,child)=>sum+child.children.length,0)+shrubMeshes.length,
-        sourcePhotos:futurePlanting.metadata.sourcePhotos,dimensionsEstimated:true};
+        stableMeshCount:2+futurePlanting.group.children.reduce((sum,child)=>sum+child.children.length,0)+shrubMeshes.length+frontPineMeshCount,
+        sourcePhotos:[...futurePlanting.metadata.sourcePhotos,'IMG_0354.jpeg'],dimensionsEstimated:true};
     }
     return era;
   }

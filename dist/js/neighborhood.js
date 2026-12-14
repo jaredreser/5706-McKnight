@@ -32,6 +32,9 @@ export function buildNeighborhood(THREE,site,mats={}){
   const glass=material('Neighbor blue gray window glass',0x607b7c,{roughness:.34,metalness:.15});
   const dark=material('Neighbor green shutters and recesses',0x4b5e54),concrete=material('Neighbor porch foundations',0xb2ad9c);
   const bark=material('Neighbor gray brown oak bark',0xb6a38c,{map:texture('bark'),roughness:1});if(!bark.map)bark.color.setHex(0x716451);
+  // Keep the earlier inferred neighbor pines in dedicated batches. The new
+  // 1981 photo places that three-tree group on the family's own front lawn.
+  const pineBark=bark.clone();pineBark.name='Neighbor inferred pine bark';
   const leaf=material('Neighbor green oak leaf clusters',0x5f7a4b,{roughness:1});
   const leafDetail=material('Neighbor airy green leaf silhouettes',0x6e8a52,{roughness:1,side:THREE.DoubleSide});
   const pineLeaf=material('Neighbor photographed green pine foliage',0x4b6942,{roughness:1});
@@ -39,7 +42,7 @@ export function buildNeighborhood(THREE,site,mats={}){
   const metal=material('Neighbor gray street furniture',0x9a9a9a,{roughness:.52,metalness:.4});
   const stopSign=material('Neighbor muted red stop sign',0x9e463a);
   const rearFenceWood=material('Neighbor weathered cedar garden fences',0x92795e,{roughness:.96});
-  const batches=new Map(),matrix=new THREE.Matrix4(),dummy=new THREE.Object3D(),growthBatches=[],growthInstances=[];
+  const batches=new Map(),matrix=new THREE.Matrix4(),dummy=new THREE.Object3D(),growthBatches=[],growthInstances=[],inferredPineMeshes=[];
   let activeVegetation=null,activeRearContext=null;
   function addGeometry(geometry,mat,label,transform=null){
     let g=geometry.index?geometry.toNonIndexed():geometry.clone();if(transform)g.applyMatrix4(transform);
@@ -208,21 +211,21 @@ export function buildNeighborhood(THREE,site,mats={}){
     activeVegetation=null;
   }
   function historicalPine(id,x,z,height,radius,variation){
-    // IMG_0031/0033 show tall exposed trunks and open, uneven crowns beside
-    // the eastern neighboring house. Placement and height are estimates.
+    // Preserve the older inferred context in the later eras. IMG_0354 and
+    // Jared's correction supersede this ownership interpretation for 1981.
     const trunkR=.19+variation*.022,leanX=(variation-1)*.17,leanZ=.12-variation*.07;
-    activeVegetation={id,anchor:[x,Y,z],kind:'tree',height,width:radius*2,depth:radius*2};vegetation.push(activeVegetation);
-    curvedLimb(id+' tall exposed pine trunk',[[x,Y,z],[x+.03,Y+height*.32,z],[x+leanX,Y+height*.72,z+leanZ],[x+leanX*.8,Y+height,z+leanZ*.6]],trunkR,.025,15,9);
+    activeVegetation={id,anchor:[x,Y,z],kind:'tree',height,width:radius*2,depth:radius*2,eras:[1987,2026]};vegetation.push(activeVegetation);
+    curvedLimb(id+' tall exposed pine trunk',[[x,Y,z],[x+.03,Y+height*.32,z],[x+leanX,Y+height*.72,z+leanZ],[x+leanX*.8,Y+height,z+leanZ*.6]],trunkR,.025,15,9,pineBark);
     for(let level=0;level<8;level++){
       const t=level/7,yy=Y+height*(.38+t*.55),reach=radius*(.40+.60*Math.sin(Math.PI*(t*.86+.05)));
       for(let side=0;side<3;side++){
         const angle=level*1.08+side*Math.PI*2/3+variation*.47;
         const length=reach*(.76+random()*.27),dx=Math.cos(angle),dz=Math.sin(angle),branchY=yy+(random()-.5)*.46;
         const start=[x+leanX*t,branchY,z+leanZ*t],mid=[x+dx*length*.52,branchY-.18,z+dz*length*.52],end=[x+dx*length,branchY+.28+random()*.22,z+dz*length];
-        curvedLimb(id+' irregular horizontal pine bough',[start,mid,end],.052*(1-t*.65),.010,5,5);
+        curvedLimb(id+' irregular horizontal pine bough',[start,mid,end],.052*(1-t*.65),.010,5,5,pineBark);
         for(let twig=0;twig<3;twig++){
           const spread=(twig-1)*.38,a=angle+spread,cx=x+Math.cos(a)*length*(.64+twig*.13),cy=end[1]+(twig-1)*.17,cz=z+Math.sin(a)*length*(.64+twig*.13);
-          curvedLimb(id+' fine pine twig',[mid,[cx,cy-.12,cz],[cx+dx*.28,cy+.18,cz+dz*.28]],.017,.004,3,4);
+          curvedLimb(id+' fine pine twig',[mid,[cx,cy-.12,cz],[cx+dx*.28,cy+.18,cz+dz*.28]],.017,.004,3,4,pineBark);
           instance(pineTransforms,pineColors,cx,cy,cz,.24+random()*.13,.12+random()*.10,.21+random()*.14,.78+random()*.20,a);
           for(let tuft=0;tuft<9;tuft++){
             const aa=a+tuft*2.39996,rr=.20+random()*.34;
@@ -236,7 +239,7 @@ export function buildNeighborhood(THREE,site,mats={}){
       instance(pineTransforms,pineColors,x+leanX*.8+Math.cos(a)*rr,Y+height-.40+Math.sin(a)*.10,z+leanZ*.6+Math.sin(a)*rr,.39,.36,.36,.84+random()*.12,a);
     }
     collider(id,'Tall neighboring pine trunk',x-trunkR-.08,x+trunkR+.08,z-trunkR-.08,z+trunkR+.08,Y,Y+4.0,'neighborhood-tree');
-    trees.push({id,x,z,height,crownRadius:radius,trunkRadius:trunkR,kind:'open-crown-pine',estimated:true,references:['IMG_0031.jpeg','IMG_0033.jpeg'],ownership:'Eastern neighbor, inferred from the visible front-porch boundary; all tree parts remain monochrome.'});
+    trees.push({id,x,z,height,crownRadius:radius,trunkRadius:trunkR,kind:'open-crown-pine',eras:[1987,2026],estimated:true,references:['IMG_0031.jpeg','IMG_0033.jpeg'],ownership:'Inferred eastern-neighbor context retained for the later eras. IMG_0354 places the photographed 1981 group on the family property instead.'});
     activeVegetation=null;
   }
   for(const [i,lot]of config.lots.entries()){
@@ -266,6 +269,7 @@ export function buildNeighborhood(THREE,site,mats={}){
   for(const [mat,b]of batches){
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(b.positions,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(b.normals,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(b.uvs,2));g.computeBoundingBox();g.computeBoundingSphere();
     const mesh=new THREE.Mesh(g,mat);mesh.name=mat.name;mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData={monochrome:true,parts:b.parts,rearContextRanges:b.rearContextRanges};group.add(mesh);
+    if(mat===pineBark){mesh.userData.eras=[1987,2026];inferredPineMeshes.push(mesh);}
     if(b.growthRanges.length)growthBatches.push({mesh,positions:new Float32Array(g.attributes.position.array),normals:new Float32Array(g.attributes.normal.array),ranges:b.growthRanges});
   }
   const clusterGeometry=new THREE.IcosahedronGeometry(1,1),cp=clusterGeometry.attributes.position;
@@ -278,6 +282,7 @@ export function buildNeighborhood(THREE,site,mats={}){
   const sprayGeometry=new THREE.BufferGeometry();sprayGeometry.setAttribute('position',new THREE.Float32BufferAttribute(sprayPositions,3));sprayGeometry.computeVertexNormals();sprayGeometry.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(sprayPositions.length/3*2),2));
   function instances(name,geometry,mat,transforms,tones){
     const mesh=new THREE.InstancedMesh(geometry,mat,transforms.length),color=new THREE.Color();transforms.forEach((m,i)=>{mesh.setMatrixAt(i,m);const c=tones[i];color.setRGB(c,c,c);mesh.setColorAt(i,color);});mesh.name=name;mesh.userData.monochrome=true;mesh.castShadow=true;mesh.receiveShadow=true;mesh.computeBoundingBox();mesh.computeBoundingSphere();group.add(mesh);
+    if(mat===pineLeaf||mat===pineNeedles){mesh.userData.eras=[1987,2026];inferredPineMeshes.push(mesh);}
     growthInstances.push({mesh,transforms,roots:transforms.growthRoots});
   }
   instances('Batched mature gray oak crowns',clusterGeometry,leaf,leafTransforms,leafColors);
@@ -310,7 +315,8 @@ export function buildNeighborhood(THREE,site,mats={}){
   let stableMeshCount=0;group.traverse(object=>{if(object.isMesh)stableMeshCount++;});
   group.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(group);
   const metadata={status:config.status,buildings,trees,houseCount:config.lots.length+(config.rearLots?.length??0),rearHouseCount:config.rearLots?.length??0,rearFences:(config.rearFences??[]).map(fence=>({...fence,from:[...fence.from],to:[...fence.to]})),treeCount:trees.length,shrubCount:shrubs.length,sleepingLabrador:sleepingLabrador?.metadata??null,mailboxes:details.metadata.mailboxes,bicycleRamp:details.metadata.ramp,
-    references:['IMG_9923.webp','IMG_9924.webp','IMG_9925.webp','IMG_9926.webp','IMG_9927.webp','IMG_9928.webp','IMG_9929.webp','IMG_0031.jpeg','IMG_0033.jpeg'],
+    references:['IMG_9923.webp','IMG_9924.webp','IMG_9925.webp','IMG_9926.webp','IMG_9927.webp','IMG_9928.webp','IMG_9929.webp','IMG_0031.jpeg','IMG_0033.jpeg','IMG_0354.jpeg'],
+    frontPineCorrection:{sourcePhoto:'IMG_0354.jpeg',year:1981,ownership:'Three photographed pines belong on the family front lawn; their earlier neighbor placement is hidden only in 1981.'},
     bounds:{min:bounds.min.toArray(),max:bounds.max.toArray()},junction:config.junction,
     protectedParcel:{...site.lot},protectedNeighborTree:{x:site.lot.x1+1.31,z:-25.35},
     streetViews:{west:{position:[0,1.95,9.0],target:[-80,2.8,15.5]},east:{position:[0,1.95,9.0],target:[39,2.5,16.5]},blockAerial:{position:[-48,100,115],target:[-48,0,14]}},
@@ -326,8 +332,10 @@ export function buildNeighborhood(THREE,site,mats={}){
   function setEra(value){
     era=landscapeEra(value);
     details.setEra(era);
+    for(const mesh of inferredPineMeshes)mesh.visible=mesh.userData.eras.includes(era);
     for(const root of vegetation){
       const scale=root.kind==='shrub'?(era===1981?[.77,.74,.77]:era===2026?[1.70,2.1,1.70]:[1,1,1]):(era===1981?[.87,.89,.87]:era===2026?[1.28,1.19,1.28]:[1,1,1]);
+      root.active=!root.eras||root.eras.includes(era);
       root.scale=scale;root.dimensions={width:root.width*scale[0],height:root.height*scale[1],depth:root.depth*scale[2]};
     }
     for(const {mesh,positions,normals,ranges}of growthBatches){
@@ -345,8 +353,10 @@ export function buildNeighborhood(THREE,site,mats={}){
     }
     for(const {collider,base,root}of treeSolids){const [x,y,z]=root.anchor,[sx,sy,sz]=root.scale;
       collider.minX=x+(base.minX-x)*sx;collider.maxX=x+(base.maxX-x)*sx;collider.minY=y+(base.minY-y)*sy;collider.maxY=y+(base.maxY-y)*sy;collider.minZ=z+(base.minZ-z)*sz;collider.maxZ=z+(base.maxZ-z)*sz;
+      if(root.eras)collider.enabled=root.active;
     }
-    metadata.era=era;metadata.vegetation=vegetation.map(({id,anchor,kind,scale,dimensions})=>({id,anchor:[...anchor],kind,scale:[...scale],dimensions:{...dimensions}}));
+    metadata.era=era;metadata.vegetation=vegetation.map(({id,anchor,kind,scale,dimensions,active,eras})=>({id,anchor:[...anchor],kind,scale:[...scale],dimensions:{...dimensions},active,eras:eras?[...eras]:[1981,1987,2026]}));
+    metadata.activeTreeCount=vegetation.filter(root=>root.kind==='tree'&&root.active).length;
     group.userData.vegetation={era,trees:metadata.vegetation.filter(record=>record.kind==='tree'),shrubCount:shrubs.length,stableMeshCount,stableColliderCount:colliders.length,dimensionsEstimated:true};
     return era;
   }

@@ -192,6 +192,13 @@ export const site = {
   // Preserve the approved early and later tree sizes under the corrected
   // 1981/1987 labels. The taller trunk and wider crown are visual estimates.
   sapling: { x: -5.65, z: 4.75, height: 1.9812, crownWidth: 1.30 },
+  // IMG_0354 and Jared's correction put all three mature pines on the family's
+  // east front lawn in 1981. The cropped tops and absolute sizes are estimates.
+  frontPines1981: [
+    {id:'front-pine-west-1981',x:3.25,z:4.75,height:11.0,crownRadius:2.30,trunkRadius:.17,variation:0},
+    {id:'front-pine-center-1981',x:6.10,z:5.90,height:12.8,crownRadius:2.60,trunkRadius:.28,variation:1},
+    {id:'front-pine-east-1981',x:7.25,z:3.70,height:11.7,crownRadius:1.80,trunkRadius:.16,variation:2},
+  ],
   // Restore the fuller leafy bushes Jared preferred before the pointed sprays.
   shrubs: { height: 0.98, width: 0.98, depth: 0.86 },
   bounds: { x0: -180, x1: 78, z0: -49, z1: 72 },
