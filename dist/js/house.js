@@ -378,7 +378,10 @@ export function buildHouse(THREE, site, mats) {
       }
     }
   }
-  const westReturnZ=-10.62,eastReturnZ=-9.15;
+  // IMG_0307/0309/0310 show the rear hip continuing beyond the whole
+  // breakfast/buffet window, with a deep boxed eave facing the driveway.
+  // Only this roof edge changes; the brick face and both apertures stay put.
+  const westReturnZ=-10.08,eastReturnZ=-9.15,westEaveProjection=.60;
   // In IMG_0082 the vertical joints form little V notches just above the
   // sash. Cut each board to the roof pitch and recess both long edges.
   function cladGable(side,wallX,z0,z1,eaveY,ridgeY,ridgeZ){
@@ -466,16 +469,21 @@ export function buildHouse(THREE, site, mats) {
     // Their side planes continue beneath the main north slope; the visible
     // intersections form the two diagonal valleys without stretching the plan.
     const {x0,x1,z0}=bounds, cx=(x0+x1)/2, half=(x1-x0)/2;
+    const westOuter=bounds===h.westWing;
+    const westEdge=westOuter?x0+inset-westEaveProjection:x0;
     const top=eaveY+half*pitch, northApex=z0+half, joinZ=mainRearZ+half;
     const a=[cx,top,northApex], b=[cx,top,joinZ];
-    roofFace(name+' north hip',[[x1,eaveY,z0],[x0,eaveY,z0],a]);
+    // The wider west side shares the original ridge and north hip plane.
+    // Its slightly shallower pitch meets the same ridge instead of adding
+    // an independent awning or laying a second face over the old eave.
+    roofFace(name+' north hip',[[x1,eaveY,z0],[westEdge,eaveY,z0],a]);
     // Stop the exposed side eave at the end of the lower board course.
     // Beyond this point the hip continues inside the main gable.
-    const westOuter=bounds===h.westWing;
     const returnZ=westOuter?westReturnZ:eastReturnZ;
-    const outer=westOuter?x0:x1,inner=outer+(westOuter?inset:-inset);
-    const cut=[inner,eaveY+inset*pitch,returnZ];
-    roofFace(name+' west slope',[[x0,eaveY,z0],[x0,eaveY,westOuter?returnZ:joinZ],...(westOuter?[cut]:[]),b,a]);
+    const outer=westOuter?westEdge:x1,inner=westOuter?x0+inset:x1-inset;
+    const sidePitch=westOuter?(top-eaveY)/(cx-westEdge):pitch;
+    const cut=[inner,eaveY+Math.abs(inner-outer)*sidePitch,returnZ];
+    roofFace(name+' west slope',[[westEdge,eaveY,z0],[westEdge,eaveY,westOuter?returnZ:joinZ],...(westOuter?[cut]:[]),b,a]);
     if(westOuter)roofFace(name+' east slope',[[x1,eaveY,joinZ],[x1,eaveY,z0],a,b]);
     else roofFace(name+' east slope',[[x1,eaveY,z0],[x1,eaveY,returnZ],cut,b,a],true);
     // Cover the exposed ends of the fascia and soffit without sharing
@@ -484,17 +492,28 @@ export function buildHouse(THREE, site, mats) {
     const cap=[[outer,eaveY-.225,capZ],[inner,eaveY-.225,capZ],
       [inner,cut[1],capZ],[outer,eaveY,capZ]];
     face(name+' gable return trim',westOuter?cap:cap.reverse(),m.trim);
-    box(name+' north fascia',cx,eaveY-0.10,z0,x1-x0,0.17,0.12,m.trim);
-    box(name+' north soffit',cx,eaveY-.205,z0+.17,x1-x0,.04,.34,m.trim);
-    gutterRun(name+' north gutter',[x0,eaveY-.018,z0-.024],[x1,eaveY-.018,z0-.024],[0,0,-1]);
-    for(const x of [x0,x1]) {
+    box(name+' north fascia',(westEdge+x1)/2,eaveY-0.10,z0,x1-westEdge,0.17,0.12,m.trim);
+    box(name+' north soffit',(westEdge+x1)/2,eaveY-.205,z0+.17,x1-westEdge,.04,.34,m.trim);
+    gutterRun(name+' north gutter',[westEdge,eaveY-.018,z0-.024],[x1,eaveY-.018,z0-.024],[0,0,-1]);
+    for(const x of [westEdge,x1]) {
       const endZ=x===outer?returnZ:mainRearZ;
       box(name+' side fascia',x,eaveY-0.10,(z0+endZ)/2,0.12,0.17,endZ-z0,m.trim);
-      const soffitX=x===x0?x+.17:x-.17,soffitStart=z0+.34;
-      box(name+' side soffit',soffitX,eaveY-.205,(soffitStart+endZ)/2,.34,.04,endZ-soffitStart,m.trim);
-      gutterRun(name+' side gutter',[x,eaveY-.018,z0],[x,eaveY-.018,endZ],[x===x0?-1:1,0,0]);
+      const soffitWidth=westOuter&&x===westEdge?westEaveProjection:inset;
+      const soffitX=x===westEdge?x+soffitWidth/2:x-soffitWidth/2,soffitStart=z0+.34;
+      box(name+' side soffit',soffitX,eaveY-.205,(soffitStart+endZ)/2,soffitWidth,.04,endZ-soffitStart,m.trim);
+      gutterRun(name+' side gutter',[x,eaveY-.018,z0],[x,eaveY-.018,endZ],[x===westEdge?-1:1,0,0]);
     }
     pipe(name+' ridge cap',a,b,0.038,m.roof);
+    if(westOuter)roofPhotoDetails.breakfastOverhang={
+      sourcePhotos:['IMG_0307.jpeg','IMG_0309.jpeg','IMG_0310.jpeg'],
+      window:'west kitchen buffet window',wallX:inner,eaveX:westEdge,
+      northZ:z0,returnZ,projection:westEaveProjection,eaveY,
+      soffitBottom:eaveY-.225,fasciaHeight:.17,sidePitch,
+      construction:'Continuous west rear hip with pale boxed soffit, fascia, closed return and folded open gutter',
+      dimensionsStatus:'Photo estimates fitted to the existing breakfast-room window; not measured construction dimensions',
+      preserved:'Wall footprint, both driveway window apertures, main roof planes, original ridge and east wing',
+      eraAssignment:[1981,1987,2026]
+    };
   }
 
   // Main rectangular body and the two rear arms preserve the aerial footprint.
@@ -798,11 +817,23 @@ export function buildHouse(THREE, site, mats) {
     {...courtyardStyle,meeting:.5,divisions:{columns:1,upperRows:1,lowerRows:1}});
 
   // Cream gutters and smooth offset downspouts are prominent in the backyard
-  // photographs. Only fittings are added; the original walls and eaves stay put.
+  // photographs. The west corner offset now drains the wider driveway eave
+  // resolved in IMG_0310; its wall footprint and window openings stay put.
   for(const [label,wing,px]of [
     ['west rear',h.westWing,left+.12],['east rear',h.eastWing,right-.12]
   ]){
     if(!wing)continue;
+    if(wing===h.westWing){
+      const edgeX=left-westEaveProjection-.017,wallX=left-.055,z=wing.z0+.52;
+      rectangularDownspout(label+' curved rectangular downspout',[
+        [edgeX,eave-.018,z],[edgeX,eave-.16,z],[wallX-.10,eave-.31,z],
+        [wallX,eave-.42,z],[wallX,.39,z],[wallX-.08,.25,z],[wallX-.27,.20,z]
+      ]);
+      for(const yy of [.69,1.75])box(label+' downspout wall strap',wallX+.006,yy,z,.045,.025,.092,m.trim);
+      roofPhotoDetails.breakfastOverhang.downspout={name:label+' curved rectangular downspout',z,wallX,
+        location:'Driveway face near the northwest corner, offset from the outer gutter back to the brick'};
+      continue;
+    }
     const edgeZ=wing.z0-.025,wallZ=wing.z0+inset-.055;
     rectangularDownspout(label+' curved rectangular downspout',[
       [px,eave-.018,edgeZ],[px,eave-.16,edgeZ],[px,eave-.31,wallZ-.06],

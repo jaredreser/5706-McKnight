@@ -94,6 +94,12 @@ export const site = {
   yardHeight: 0.15,
   roadY: 0,
   lot: { x0: -12.38, x1: 9.24, z0: -29.78, z1: 9.24 },
+  // IMG_0307/0309/0310 show the low west boundary ending at the open timber
+  // driveway gate, just north of the buffet window's north jamb (-11.88 m).
+  // Heights, exact line and open angle are photograph-based estimates.
+  fenceWestFrontZ: -12.00,
+  fenceWestHeight: 1.07,
+  drivewayGate: {z:-12.00,height:1.10,groundClearance:.06,openDegrees:87,eastPostOffsetFromBrick:.30},
   street: { x0: -186, x1: 86, z0: 12.65, z1: 20.25 },
   sidewalk: { x0: -186, x1: 86, z0: 9.24, z1: 10.31, width: 1.07 },
   berm: { x0: -186, x1: 86, z0: 10.31, z1: 12.65 },

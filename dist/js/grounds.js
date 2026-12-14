@@ -1,5 +1,6 @@
 import {buildEastFence} from './east-fence.js';
 import {buildTimberFence} from './timber-fence.js';
+import {buildWestDrivewayFence} from './west-driveway-fence.js';
 import {buildCurbAddress} from './curb-address.js';
 import {buildFutureFrontPlanting,landscapeEra} from './landscape-growth.js';
 
@@ -369,7 +370,7 @@ export function buildGrounds(THREE, site, mats = {}) {
   const fenceHeight=site.fenceHeight??1.6,northFenceHeight=site.fenceNorthHeight??1.95;
   const eastReturnLength=site.fenceEastNorthReturnLength??1.50;
   const eastFront=site.fenceEastFrontZ ?? main.z1-house.porchDepth;
-  const westFront=site.fenceWestFrontZ ?? main.z1-house.porchDepth;
+  const westFront=site.fenceWestFrontZ ?? -12.00;
   const fenceSegments=[
     [lot.x0,lot.z0,lot.x1,lot.z0],
     [lot.x0,lot.z0,lot.x0,westFront],
@@ -383,6 +384,7 @@ export function buildGrounds(THREE, site, mats = {}) {
   const hasEastCorner=fenceSegments.some(([x0,z0,x1,z1])=>Math.abs(x0-lot.x1)<.01&&Math.abs(x1-lot.x1)<.01&&Math.abs(Math.min(z0,z1)-lot.z0)<.01);
   const sharedNortheastCorner=hasNorthCorner&&hasEastCorner;
   const boardTransforms=[],postTransforms=[],rails=[],boundaryFences=[];
+  let westDrivewayBoundary=null,preservedWestTintDraws=0;
   const dummy=new THREE.Object3D();
   for(const [x0,z0,x1,z1] of fenceSegments) {
     const dx=x1-x0,dz=z1-z0,length=Math.hypot(dx,dz),count=Math.max(1,Math.ceil(length/0.13));
@@ -390,6 +392,7 @@ export function buildGrounds(THREE, site, mats = {}) {
     const posts=Math.ceil(length/2.35);
     const isRear=Math.abs(z0-lot.z0)<.01&&Math.abs(z1-lot.z0)<.01;
     const isEast=Math.abs(x0-lot.x1)<.01&&Math.abs(x1-lot.x1)<.01;
+    const isWest=Math.abs(x0-lot.x0)<.01&&Math.abs(x1-lot.x0)<.01;
     if(isEast){
       const fence=buildEastFence(THREE,{x:lot.x1,z0,z1,groundY:Y,height:fenceHeight,northHeight:northFenceHeight,northZ:lot.z0,returnLength:eastReturnLength,sharedNorthCorner:sharedNortheastCorner});
       group.add(fence);boundaryFences.push(fence.userData.boundaryFence);
@@ -407,7 +410,21 @@ export function buildGrounds(THREE, site, mats = {}) {
       colliders.push(...fence.userData.boundaryFence.collisionSections.map(c=>({...c,type:'fence',boundary:'north'})));
       continue;
     }
-    // The west boundary retains its existing boards, posts, finish and height.
+    if(isWest){
+      // The former default west run consumed 217 random board jitters and
+      // 651 tint draws before the foundation planting used this same stream.
+      // Preserve those draws so the new fence cannot rearrange unrelated
+      // shrubs or the oak. Its own detail generator is private to the module.
+      const previousCount=site.fences?count:Math.ceil(Math.abs(main.z1-house.porchDepth-lot.z0)/.13);
+      for(let i=0;i<previousCount;i++)random();
+      preservedWestTintDraws+=previousCount*3;
+      westDrivewayBoundary=buildWestDrivewayFence(THREE,site,{groundY:Y});
+      group.add(westDrivewayBoundary.group);colliders.push(...westDrivewayBoundary.colliders);
+      boundaryFences.push(westDrivewayBoundary.group.getObjectByName('west-low-chain-link-fence').userData.boundaryFence);
+      continue;
+    }
+    // Any explicitly supplied non-boundary segment retains the generic
+    // timber fallback. The former west boards are not built underneath mesh.
     for(let i=0;i<count;i++) {
       const t=(i+0.5)/count;
       dummy.position.set(x0+dx*t,Y+fenceHeight/2,z0+dz*t);
@@ -426,6 +443,7 @@ export function buildGrounds(THREE, site, mats = {}) {
     }
     colliders.push({minX:Math.min(x0,x1)-0.075,maxX:Math.max(x0,x1)+0.075,minZ:Math.min(z0,z1)-0.075,maxZ:Math.max(z0,z1)+0.075,minY:Y,maxY:Y+fenceHeight,type:'fence'});
   }
+  for(let i=0;i<preservedWestTintDraws;i++)random();
   const unitBox=new THREE.BoxGeometry(1,1,1);
   if(boardTransforms.length) {
     const boards=new THREE.InstancedMesh(unitBox,wood,boardTransforms.length);
@@ -620,10 +638,12 @@ export function buildGrounds(THREE, site, mats = {}) {
   group.userData.units='metres';
   group.userData.rearCourtyardPaving=rearCourtyardPaving;
   group.userData.periodPlanting={saplingHeight:site.sapling?.height??1.3716,saplingCrownWidth:site.sapling?.crownWidth??0.90,shrubHeight:maxShrubHeight,shrubStyle:'Restored fuller rounded leafy bushes from the earlier approved front',shrubSourcePhotos:['IMG_0031.jpeg','IMG_0033.jpeg'],shrubHeightBasis:'Earlier 0.98 m nominal crown scale restored at Jared’s request; the smaller crowns beside the entrance preserve the walking route. The photographed species and exact height remain unmeasured.',palm:false};
-  group.userData.periodFence={rear:'Taller weathered gray-brown vertical boards from IMG_0303',sides:'Natural cedar east boards with a raised north return; west fence unchanged',
+  group.userData.westDrivewayBoundary=westDrivewayBoundary?.metadata??null;
+  group.userData.periodFence={rear:'Taller weathered gray-brown vertical boards from IMG_0303',sides:'Natural cedar east boards with a raised north return; low west chain link ending at the open wooden driveway gate',
     northHeight:northFenceHeight,eastHeight:fenceHeight,eastRaisedReturnLength:eastReturnLength,eastStepZ:lot.z0+eastReturnLength,heightDifference:northFenceHeight-fenceHeight,
-    sourcePhotos:['IMG_0303.jpeg','IMG_0023.jpeg','IMG_0024.jpeg'],boundaries:boundaryFences,boundaryChanged:false,
-    notes:'The latest corner photograph and Jared’s correction refine the earlier woven north-fence interpretation. The full north height and short return length are estimates. The corner, side-front endpoints, west fence, neighboring parcels and era behavior stay fixed.'};
+    westHeight:site.fenceWestHeight??1.07,westFrontZ:westFront,drivewayGate:westDrivewayBoundary?.metadata.gate??null,
+    sourcePhotos:['IMG_0303.jpeg','IMG_0023.jpeg','IMG_0024.jpeg','IMG_0307.jpeg','IMG_0309.jpeg','IMG_0310.jpeg'],boundaries:boundaryFences,boundaryChanged:false,westExtentChanged:true,
+    notes:'The north/east height step from IMG_0303 remains fixed. IMG_0307/0309/0310 replace the overlong west timber run with low open chain link ending near the buffet window north jamb and the two low wooden gate leaves opened toward the street. Exact gate alignment, concealed fittings and the hidden rear chain-link continuation are inferred. Parcel coordinates, north/east geometry, planting and era behavior are retained.'};
   let era='1987';
   function setEra(value){
     const next=landscapeEra(value);

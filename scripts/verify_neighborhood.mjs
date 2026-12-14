@@ -62,6 +62,19 @@ for(const mesh of grounds.group.children.filter(m=>m.userData.keepColor)){
     assert.ok(Math.abs((b.min.z+b.max.z)/2-site.lot.z0)<.15,'North fence exemption moved away from the family boundary');
     continue;
   }
+  if(mesh.name==='photographed-west-driveway-boundary'){
+    const b=new THREE.Box3().setFromObject(mesh),detail=mesh.userData.westDrivewayBoundary;
+    assert.ok(detail,'Photographed west boundary is missing its placement details');
+    const brickX=site.house.main.x0+(site.house.wallInset??.34),gate=detail.gate;
+    assert.ok(detail.chainLink.path.every(p=>Math.abs(p[0]-site.lot.x0)<1e-9),'Chain link moved off the west boundary');
+    assert.ok(b.min.x>=site.lot.x0-.15&&b.max.x<=brickX,'Boundary exemption extends outside the driveway frontage');
+    assert.ok(b.min.z>=site.lot.z0-.15&&b.max.z<=gate.z+Math.max(...gate.leaves.map(l=>l.width))+.20,'Boundary exemption extends beyond the open gate leaves');
+    assert.ok(detail.chainLink.height<=1.25&&gate.height<=1.25,'Photographed low fences became privacy fences');
+    const lane=gate.opening.pavedLane;
+    assert.ok(!detail.collisionSections.some(c=>c.maxX>lane.minX&&c.minX<lane.maxX),'Open driveway gate obstructs the paved lane');
+    assert.equal(gate.opening.pavedLaneUnobstructed,true);
+    continue;
+  }
   assert.ok(/lawn|grass|McKnight-Street|Landsdowne-junction|pavement-joints/.test(mesh.name),'Non-road paving was exempted from monochrome');
 }
 console.log(JSON.stringify({passed:true,houses:neighborhood.metadata.houseCount,buildings:neighborhood.metadata.buildings.length,trees:neighborhood.metadata.treeCount,drawMeshes:neighborhoodMeshes.length,triangles,colliders:neighborhood.colliders.length,newDrivewayRamps:site.neighborhood.lots.length,eras:['1981','1987']}));
