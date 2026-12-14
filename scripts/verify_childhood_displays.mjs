@@ -40,7 +40,7 @@ assert(bounds('bulletin').min[2]>bounds('east-drapes').max[2]);
 assert(bounds('bulletin').max[2]<bounds('yellow-drummer-lamp').min[2]);
 assert(bounds('games').min[0]>bounds('closet-comic-shelf').max[0]);
 assert(bounds('smu').max[0]<5.2);
-assert(bounds('smu').min[2]>bounds('soldiers').max[2],'The enlarged cutout is in front of the soldiers');
+assert(get('smu').z<get('soldiers').z-.10,'The football cutout stands at the back of the group');
 assert(bounds('brontosaurus').min[2]>bounds('barn').max[2]);
 assert(get('moccasins').z>get('crystal-birds').z);
 assert(get('alphie').z>get('bunny').z);
@@ -48,7 +48,15 @@ assert(bounds('alphie').max[1]<floorPlan.floorY+1.44-.034,'Alphie fits beneath t
 assert(bounds('green-car-box').min[2]>bounds('bunny').max[2],'The relocated green car clears the rabbit');
 // Check the real moving trousers, not just the outfit's original authored
 // bounding box. All five rail positions must clear the larger photograph.
-const cutout=new T.Box3(new T.Vector3(...bounds('smu').min),new T.Vector3(...bounds('smu').max));
+// The thicker base ends well below the trousers. Extending its depth
+// over the paper photograph would make a false collision in empty space.
+const stand=new T.Box3(new T.Vector3(...bounds('smu').min),new T.Vector3(...bounds('smu').max));
+stand.max.y=stand.min.y+.030;
+const cutout=new T.Box3();
+model.group.traverse(o=>{if(o.material?.map===assets.footballArt)cutout.expandByObject(o);});
+assert(!cutout.isEmpty());
+cutout.min.z-=.002; // include the thin backing
+assert(cutout.max.z<bounds('soldiers').min[2]);
 const uniformMeshes=[];
 model.group.traverse(o=>{if(o.isMesh&&o.userData.motion==='child-taekwondo-uniform')uniformMeshes.push(o);});
 const rail=model.interactives.find(i=>i.id==='child-clothes-control');
@@ -64,7 +72,8 @@ for(let change=0;change<5;change++){
         a.fromBufferAttribute(p,i).applyMatrix4(mesh.matrixWorld);
         b.fromBufferAttribute(p,i+1).applyMatrix4(mesh.matrixWorld);
         c.fromBufferAttribute(p,i+2).applyMatrix4(mesh.matrixWorld);
-        assert(!cutout.intersectsTriangle(triangle.set(a,b,c)),'The moving uniform intersects the enlarged cutout');
+        triangle.set(a,b,c);
+        assert(!cutout.intersectsTriangle(triangle)&&!stand.intersectsTriangle(triangle),'The moving uniform intersects the cutout or stand');
       }
     }
   }
@@ -82,18 +91,27 @@ for(const key of plush){
   assert.equal(toy.supportId,'child-photo-carpet');
   assert.equal(toy.collide,false);
   near(floorPlan.floorY+toy.bottom,bounds('photo-carpet').max[1]);
-  assert(b.max[0]<desk.min[0]&&desk.min[0]-b.max[0]<.05,'Against side of desk');
-  assert(b.min[0]>4.98&&b.min[2]>-4.85,'Clear of the closet');
-  assert(toy.z>desk.min[2]&&toy.z<desk.max[2]&&Math.sin(toy.yaw)<-.95);
+  assert(b.max[0]<desk.min[0]&&Math.sin(toy.yaw)<-.95);
+  if(key==='plush-lion'){
+    assert(b.min[2]>desk.max[2]&&desk.min[0]-b.max[0]<.25,'The lion sits forward of the desk');
+  }else{
+    assert(desk.min[0]-b.max[0]<.05&&toy.z>desk.min[2]&&toy.z<desk.max[2],'The cowboy sits beside the desk');
+    assert(b.min[0]>4.98&&b.min[2]>-4.85,'Clear of the closet');
+  }
 }
-assert(get(plush[0]).z<get(plush[1]).z);
+assert(get('plush-lion').z>get('plush-cowboy').z&&get('plush-lion').x<get('plush-cowboy').x);
 assert.equal(get('north-painting'),undefined,'The removed landscape cannot remain above Pinocchio and the duck');
 assert(!bedroomVideoArt.some(art=>art.textureKey==='northArt'),'The removed painting should not request its image');
 const airplane=get('airplane-needlepoint'),duck=get('duck'),pinocchio=get('pinocchio');
 assert(airplane.x>duck.x&&airplane.x<duck.x+(pinocchio.x-duck.x)/2,'The airplane hangs just east of the duck, toward Pinocchio');
 assert(airplane.geometryBounds.min[1]>duck.geometryBounds.max[1]+.04,'The entire frame hangs above the duck');
 assert(airplane.geometryBounds.max[1]<floorPlan.wallTop-.08,'The relocated frame clears the ceiling');
-const displayKeys=[...plush,'bulletin','east-drapes',...Object.keys(groups),...Object.values(groups).flat()];
+const painting=get('desk-painting'),art=painting.geometryBounds;
+assert.equal(painting.artworkAspect,3/4);
+assert(art.min[0]>bounds('airplane-needlepoint').max[0]&&art.max[0]<bounds('blue-soldier-lamp').min[0]);
+assert(art.min[1]>bounds('kachina').max[1]&&art.max[1]<floorPlan.wallTop);
+assert(art.min[0]>bounds('north-desk').min[0]&&art.max[0]<bounds('north-desk').max[0]);
+const displayKeys=[...plush,'desk-painting','bulletin','east-drapes',...Object.keys(groups),...Object.values(groups).flat()];
 for(const year of [1987,1981,1987]){
   model.setEra(year);
   for(const key of [...displayKeys,'drawers']){
@@ -109,7 +127,7 @@ for(const year of [1987,1981,1987]){
   });
   assert.deepEqual([...colors],[0xfafafa]);
 }
-for(const [key,owner] of [['alphieFace','alphie'],['alphieTab','alphie'],['alphieCard','alphie'],['footballArt','smu'],['boardArt','bulletin']]){
+for(const [key,owner] of [['alphieFace','alphie'],['alphieTab','alphie'],['alphieCard','alphie'],['footballArt','smu'],['boardArt','bulletin'],['deskPaintingTexture','desk-painting']]){
   const owners=[];
   model.group.traverse(o=>{if(o.material?.map===assets[key])owners.push(...o.userData.furnishingIds);});
   assert.deepEqual(owners,['child-'+owner]);

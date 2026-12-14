@@ -1,6 +1,7 @@
 // Later childhood, IMG_0160 through IMG_0170 and IMG_0256. Dimensions are in metres.
 // Local +Z faces the viewer. All surfaces use room light, never the tape tint.
 import {createFurnishingKit} from './furnishing-kit.js';
+import {deskPainting} from './bedroom-photo-assets.js';
 import {buildRedShelves} from './childhood-shelves.js';
 import {buildDeskPlush} from './childhood-plush.js';
 import {buildGamesDisplay} from './childhood-games.js';
@@ -116,6 +117,20 @@ export function buildChildhoodDisplays(T,site,plan,assets={}){
     box(desk,'Desk foot',.448,.068,.46,x,.034,-.009,dark);
     drawer(x,.686,.442,.157);drawer(x,.48,.442,.234);drawer(x,.216,.442,.272);
   }
+  // The painted border is part of the supplied artwork. Keep the walnut
+  // rails outside it, clear of the needlepoint on the left and lamp on the right.
+  const artWidth=.63,artHeight=artWidth*deskPainting.height/deskPainting.width,rail=.012;
+  const wallZ=plan.walls.find(w=>w.id==='child-north').a[1]+plan.wallThickness/2;
+  const painting=item({id:'child-desk-painting',name:deskPainting.name,x:6.34,z:wallZ+.017,
+    width:artWidth+rail*2,height:artHeight+rail*2,depth:.024,bottom:1.29,
+    category:'wall-art',symbol:'picture',sourcePhoto:deskPainting.reference,
+    artworkTexture:'assets/bedroom/'+deskPainting.filename,artworkAspect:artWidth/artHeight});
+  frame(painting,artWidth+rail*2,artHeight+rail*2,.024,dark,rail);
+  box(painting,'Painting backing',artWidth,artHeight,.009,0,rail+artHeight/2,-.004,dark);
+  const printFace=flat(painting,'Full painted floral border and village scene',
+    photo('Child desk painting',deskPainting.textureKey),artWidth,artHeight,0,rail+artHeight/2,.006);
+  printFace.castShadow=false;
+
   const display=(id,name,x,z,width,height,depth,yaw=0)=>item({id:'child-'+id,name,x,z,bottom:.82,width,height,depth,yaw,supportId:'child-north-desk',sourcePhoto:'IMG_0162.jpeg'});
   const duck=display('duck','Carved bird on a wooden box',5.612,-4.59,.333,.21,.15,-.06);
   box(duck,'Rectangular bird base',.317,.061,.135,0,.0305,0,brown);

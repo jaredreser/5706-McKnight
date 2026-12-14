@@ -163,6 +163,41 @@ export function buildBathrooms(THREE,site,plan,assets={}){
     tube(holder,'soap holder rounded front tray rim',[[-.123,-.082,.102],[-.09,-.079,.123],[0,-.079,.126],[.09,-.079,.123],[.123,-.082,.102]],.009,whiteCeramic);
     for(const x of [-.065,0,.065])tube(holder,'soap dish shallow drainage ridge',[[x,-.075,.039],[x,-.074,.068],[x,-.075,.104]],.0035,whiteCeramic);
   }
+  // Cover just the inward-facing plaster. Neither the shared partitions
+  // nor the blue tile, window reveal and white woodwork need repainting.
+  function masterWallPaint(){
+    const [[x0,z0],[right],[,south],[west],[,jog]]=plan.rooms.find(r=>r.id==='ensuite').polygon;
+    const inset=plan.wallThickness/2+.003,lo=x0+inset,hi=right-.012;
+    const left=west+inset,north=z0+inset,turn=jog+inset,end=south-inset;
+    const height=plan.wallTop-plan.floorY,cx=(left+hi)/2,cz=(north+end)/2;
+    const yellow=kit.material('Master bath light butter yellow paint',0xffea98,{roughness:.94});
+    const walls=kit.item({id:'ensuite-yellow-walls',name:'Light yellow master bathroom walls',
+      roomId:'ensuite',category:'wall-finish',symbol:'wall',collide:false,
+      x:cx,z:cz,width:hi-left,depth:end-north,height});
+    function panel(side,fixed,a,b,bottom=0,top=height){
+      const across=side==='north'||side==='south',mid=(a+b)/2;
+      const face=kit.mesh(walls,'Master bath '+side+' paint',new THREE.PlaneGeometry(b-a,top-bottom),
+        yellow,(across?mid:fixed)-cx,(top+bottom)/2,(across?fixed:mid)-cz);
+      face.rotation.y={north:0,south:Math.PI,west:Math.PI/2,east:-Math.PI/2}[side];
+      face.castShadow=false;
+    }
+    const partition=plan.walls.find(w=>w.id==='master-south');
+    const door=partition.openings.find(o=>o.id==='ensuite-entry');
+    const dx=partition.a[0]+door.center,d0=dx-door.width/2,d1=dx+door.width/2;
+    panel('north',north,lo,d0);
+    panel('north',north,d0,d1,door.height);
+    panel('north',north,d1,hi);
+    panel('west',lo,north,turn);
+    panel('north',turn,left,lo);
+    panel('west',left,turn,end);
+    panel('south',end,left,hi);
+    const win=site.house.exteriorOpenings.eastWindows.find(w=>w.room==='ensuite');
+    const a=win.z-win.width/2,b=win.z+win.width/2;
+    panel('east',hi,north,a);
+    panel('east',hi,b,end);
+    panel('east',hi,a,b,0,win.sillAboveFloor);
+    panel('east',hi,a,b,win.sillAboveFloor+win.height);
+  }
   function bathFloor(roomId,x,z,w,d,suffix=''){
     const o=kit.item({id:roomId+'-tile-floor'+suffix,name:roomId==='hall-bath'?'Hall bathroom tile floor':'Master bathroom tile floor',roomId,x,z,width:w,depth:d,height:.006,bottom:.002,category:'bathroom',symbol:'floor',collide:false});
     kit.box(o,'small square floor tiles',w,.006,d,0,.003,0,floorTile);
@@ -313,6 +348,7 @@ export function buildBathrooms(THREE,site,plan,assets={}){
   }
 
   bathFloor('hall-bath',2.89265,-12.60,1.875,2.56);
+  masterWallPaint();
   bathFloor('ensuite',6.35298,-10.575,2.666,3.31);
   bathFloor('ensuite',4.32,-9.50,1.40,1.16,'-extension');
   bathtub();

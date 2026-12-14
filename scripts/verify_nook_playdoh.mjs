@@ -36,6 +36,19 @@ const headIds=[highchair.id,tray.id];
 const nookIds=[table.id,...chairIds,...stoolIds,...feedingIds,...headIds];
 const years=[1981,1987];
 const setEra=year=>{house.setEra(year);furnishings.setEra(year);scene.updateMatrixWorld(true);};
+check('The pewter bowl rests on the blue placemat with a level openwork handle',()=>{
+  setEra(1981);
+  const metal=meshes(mainTable.id).find(m=>m.userData.parts.includes('Hollow pewter breakfast bowl'));
+  assert(metal.material.metalness>.5);
+  const b=new THREE.Box3().setFromObject(metal);
+  near(b.min.y,floorPlan.floorY+.757);
+  const p=metal.geometry.attributes.position,outer=[];
+  for(let i=0;i<p.count;i++)if(p.getX(i)<mainTable.x+.30)outer.push(p.getY(i));
+  assert(outer.length>100&&Math.max(...outer)-Math.min(...outer)<.003);
+  const hit=(x,z)=>new THREE.Raycaster(new THREE.Vector3(mainTable.x+x,2,mainTable.z+z),
+    new THREE.Vector3(0,-1,0)).intersectObject(metal).length>0;
+  assert(hit(.383-.109,0)&&!hit(.383-.118,0),'Solid handle and pierced tip');
+});
 function expectVisible(id,on){const parts=meshes(id);assert(parts.length,id+' has no real mesh');for(const m of parts)assert.equal(visible(m),on&&m.userData.eras.includes(furnishings.getEra()),id+' batch visibility');}
 function surfaceAt(support,x,z){
   const top=floorPlan.floorY+(support.bottom??0)+support.height;
@@ -61,6 +74,9 @@ check('one blue 1981 set and one wooden 1987 set switch without duplicate or inv
   for(const year of [1987,1981,1987,2026,1981,1987]){
     setEra(year);
     for(const [id,eras] of expected){assert.equal(item(id).active,eras.includes(year),id+' item activity');expectVisible(id,eras.includes(year));}
+    const setting=meshes(mainTable.id).filter(visible).flatMap(m=>m.userData.parts);
+    for(const piece of ['Hollow pewter breakfast bowl','Flat pierced pewter handle'])
+      assert.equal(setting.includes(piece),year===1981,piece+' on main table in 1981 only');
     const visibleParts=meshes(table.id).filter(visible).flatMap(m=>m.userData.parts??[]);
     assert.equal(visibleParts.includes('Dark blue child table softly eased square-corner top'),year===1981);
     assert.equal(visibleParts.includes('Child table rounded natural wood top'),year===1987);

@@ -46,13 +46,19 @@ export const keepsakeArt=[
   reference:textureKey==='paintedCotton'?'IMG_0113.jpeg':'IMG_0112.jpeg',
   url:new URL('../assets/bedroom/'+name+'.webp',import.meta.url)}));
 
+export const deskPainting={
+  name:'Sun, palms and rainbow above the childhood desk',textureKey:'deskPaintingTexture',
+  filename:'desk-painting.webp',url:new URL('../assets/bedroom/desk-painting.webp',import.meta.url),
+  width:1086,height:1448,reference:'9C26219F-A020-468E-8BB1-EB2215DAB27A.webp',placeholder:'#e7bf6e',
+};
+
 export const bedroomVideoArt=[
   ['Alphie printed face','alphieFace','alphie-display.webp',310,210,'IMG_0256.jpeg'],
   ['Alphie arithmetic activity','alphieCard','alphie-addition.webp',336,384,'IMG_0256.jpeg'],
   ['Alphie card heading','alphieTab','alphie-tab.webp',330,76,'IMG_0256.jpeg'],
   ['Bulletin board over the bed','boardArt','east-bulletin.webp',650,531,'IMG_0160.jpeg'],
   ['SMU football photo','footballArt','smu-standee.webp',141,322,'IMG_0164.jpeg'],
-].map(([name,textureKey,filename,width,height,reference])=>({name,textureKey,filename,width,height,reference,url:new URL('../assets/bedroom/'+filename,import.meta.url)}));
+].map(([name,textureKey,filename,width,height,reference])=>({name,textureKey,filename,width,height,reference,url:new URL('../assets/bedroom/'+filename,import.meta.url)})).concat(deskPainting);
 
 export function createBedroomPhotoAssets(THREE, additionalArtwork = []){
   const assets={airplaneTexture:null,airplaneAspect:airplaneArtwork.width/airplaneArtwork.height,folkPaintingTexture:null,folkPaintingAspect:bedroomFolkPainting.width/bedroomFolkPainting.height,timeMachineTexture:null,offOnACometTexture:null,ready:Promise.resolve(false)};

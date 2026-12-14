@@ -1,5 +1,26 @@
 // Desk return and wall furniture from the second set of home-video frames.
 // Local +Z faces the reader. The writing return faces north and the CRT east.
+// Both front panels face local +Z. Share a single opaque nameplate texture
+// independent of the live monitor canvas and of the computer's power state.
+export function addATTNameplate(T,kit,parent,x,y,z,width){
+  const ink=kit.material('AT&T white lettering on black',0x101114,{roughness:.78,wood:false});
+  if(!ink.map&&typeof document!=='undefined'){
+    const canvas=document.createElement('canvas');canvas.width=512;canvas.height=144;
+    const ctx=canvas.getContext('2d');
+    if(ctx){
+      ctx.fillStyle='#08090a';ctx.fillRect(0,0,512,144);
+      ctx.fillStyle='#ffffff';ctx.font='bold 147px Arial, Helvetica, sans-serif';
+      ctx.textAlign='center';ctx.textBaseline='alphabetic';
+      const metrics=ctx.measureText('AT&T');
+      ctx.fillText('AT&T',256,72+((metrics.actualBoundingBoxAscent||104)-(metrics.actualBoundingBoxDescent||0))/2,472);
+      ink.map=new T.CanvasTexture(canvas);ink.map.colorSpace=T.SRGBColorSpace;
+      ink.map.name='AT&T';ink.map.anisotropy=4;ink.color.setHex(0xffffff);ink.needsUpdate=true;
+    }
+  }
+  const label=kit.mesh(parent,'Lower left AT&T nameplate',new T.PlaneGeometry(width,width*144/512),ink,x,y,z);
+  label.castShadow=false;
+}
+
 export function buildOfficeWorkspace(T,kit){
   const {box,cylinder,mesh,material}=kit,pi=Math.PI;
   const item=(id,name,x,z,width,depth,height,extra={})=>kit.item({
@@ -87,7 +108,7 @@ export function buildOfficeWorkspace(T,kit){
       box(p,'Drive light',.009,.004,.004,.076,y-.006,.221,tan);
     }
     for(let i=0;i<10;i++)box(p,'Case ventilation',.002,.057,.005,.26,.11,-.143+i*.011,grey);
-    box(p,'Case insignia',.033,.007,.002,-.212,.052,.211,silver);
+    addATTNameplate(T,kit,p,-.193,.055,.211,.084);
     box(p,'Silver badge',.036,.005,.002,.013,.052,.211,silver);
     box(p,'Power switch',.026,.023,.009,.209,.049,.223,ivory);
     const folder=group(p,.083,.17,.019);folder.rotation.y=-.113;

@@ -133,10 +133,13 @@ check('office CRT owns the game texture, TV unchanged, future and hidden furnitu
   const materials=new Set();model.group.traverse(object=>{if(object.isMesh)materials.add(object.material);});
   const computerMaterial=[...materials].find(material=>material.name==='remembered computer curved phosphor glass');
   const tvMaterial=[...materials].find(material=>material.name==='remembered television curved glass');
-  assert.equal(office.getState().on,false);assert.equal(office.game.getState().status,'ready');
-  assert.equal(computerMaterial.map,null);assert.equal(tvMaterial.map,tvTexture);assert.equal(tv.getState().on,true);
+  assert.equal(office.getState().on,true);assert.equal(office.game.getState().status,'ready');
+  assert.equal(computerMaterial.map,office.dos.texture);
+  const badge=model.group.children.find(m=>m.userData.parts?.includes('Lower left AT&T nameplate'));
+  assert(badge&&badge.material!==computerMaterial);
+  assert.equal(tvMaterial.map,tvTexture);assert.equal(tv.getState().on,true);
   assert(computerMaterial.isMeshBasicMaterial);assert.equal(computerMaterial.toneMapped,false);
-  office.setOn(true);office.game.start();office.game.update(.1,{fire:true});
+  office.showArcade();office.game.start();office.game.update(.1,{fire:true});
   assert.equal(computerMaterial.map,office.game.texture);assert.equal(computerMaterial.map.image,office.game.canvas);
   assert.equal(tvMaterial.map,tvTexture);assert.deepEqual(powerChanges,[true]);
   const materialVersion=computerMaterial.version;office.setOn(true);assert.equal(computerMaterial.version,materialVersion);

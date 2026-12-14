@@ -25,6 +25,13 @@ for(const label of ['Woven radial seat','Picture with yellow and orange flowers'
   'White bar of soap','Domed pink lid','Arching leaf','Diagonal square tiles around sink cutout'])assert(partNames.includes(label),label);
 assert.equal(partNames.filter(n=>n==='Splayed cane leg').length,4);
 assert.equal(partNames.filter(n=>n==='Square blue backsplash').length,68);
+const paint=room.group.children.find(m=>m.material.name==='Master bath light butter yellow paint');
+assert(paint&&paint.material.color.r>paint.material.color.g&&paint.material.color.g>paint.material.color.b);
+const ray=(x,y,z,dx,dz)=>new T.Raycaster(new T.Vector3(x,y,z),new T.Vector3(dx,0,dz),.01,6).intersectObject(paint).length;
+assert(ray(6.3,1.6,-10.5,1,0)&&ray(6.3,1.6,-10.5,-1,0));
+assert(ray(6.3,1.6,-10.5,0,1)&&ray(6.3,1.6,-10.5,0,-1));
+assert(ray(4.2,1.6,-9.5,-1,0)&&ray(4.2,1.6,-9.5,0,-1));
+assert(!ray(7.05,1.6,-10.5,0,-1)&&!ray(6.3,2.2,-11.64,1,0),'Door and window stay open');
 for(const year of [1981,1987]){
   room.setEra(year);
   assert(room.items.filter(i=>i.roomId==='ensuite').every(i=>i.active));
@@ -69,7 +76,7 @@ for(const [x,z] of [[6.785,-11.742],[7.21,-11.076],[6.22,-11.20]]){
     near((1+ndc.y)/2,(at.y-min.y)/(max.y-min.y));
     assert(ndc.z>-1&&ndc.z<1);
   }
-  assert(new T.Vector3(6.35,1.9,-10.15).project(rendered).z< -1,'Wall behind glass clipped');
+  assert(new T.Vector3(6.35,1.9,min.z+.04).project(rendered).z< -1,'Wall behind glass clipped');
   mirror.update(eye,true,false,1987);assert.equal(calls,before+1);
 }
 mirror.update(eye,true,true,1981);assert.equal(glass.material.map.image.width,384);

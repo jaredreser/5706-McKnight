@@ -228,6 +228,67 @@ export function kitchenDetails(T,kit,{B,C,M,group,pipe,chrome,dark,wood,glass,na
   return {doorFace,taps,microwave,pasta,wallDetails};
 }
 
+// IMG_0558. A shallow turned bowl with a pierced, flat side handle.
+// The lathed section and handle pattern use millimetres.
+function addPewterBowl(T,kit,table){
+  const bowl=new T.Group();
+  bowl.name='Small 1981 pewter bowl';bowl.scale.setScalar(.001);
+  // The woven cloth is 9 mm thick and starts 748 mm above the floor.
+  bowl.position.set(.383,.757,0);table.add(bowl);
+  const pewter=kit.material('Warm satin pewter',0xa99f95,{metalness:.73,roughness:.29,wood:false});
+  const burnished=kit.material('Burnished pewter rim',0xd7d2c9,{metalness:.76,roughness:.22,wood:false});
+  // Trace the underside, low foot, swelling shoulder and rolled lip,
+  // then continue down the inside to the shallow circular well.
+  const section=[[0,1.3],[34,1.3],[36,.9],[36.6,0],[39.5,0],[40.2,1.2],
+    [43,1.9],[48,3.5],[52,5.4],[56,8.3],[59.6,12.1],[62.4,16.5],
+    [64.4,21.2],[65.4,26],[65.5,31],[65.1,35.5],[64.3,39.3],
+    [64.1,41.6],[64.9,44.6],[64.8,45.4],[64.1,45.9],[63.4,45.8],
+    [62.8,45.1],[62.3,41],[62.5,38.8],[63.2,34.5],[63.5,30],
+    [63.1,25.3],[61.8,20.5],[59.4,15.7],[56.5,12.1],[52.8,9.1],
+    [48.8,6.8],[44.2,5.2],[39.5,4.3],[32,3.9],[0,3.9]];
+  kit.mesh(bowl,'Hollow pewter breakfast bowl',new T.LatheGeometry(section.map(v=>new T.Vector2(...v)),64),pewter);
+  for(const [r,y,wire] of [[64.15,40.1,.42],[62.78,37.5,.44],[38.9,4.36,.24]]){
+    kit.mesh(bowl,'Fine turned pewter bead',new T.TorusGeometry(r,wire,6,64),burnished,0,y,0).rotation.x=Math.PI/2;
+  }
+  // The short inner arc seats against the shoulder. Mirror the scallops
+  // and the paired pierced motifs about the handle's long axis.
+  const handle=new T.Shape();
+  handle.moveTo(54,-35);handle.quadraticCurveTo(73.3,0,54,35);
+  const edge=[[58,38,63,37],[67,37,71,36],[74,41,78,38],[84,39,86,33],
+    [94,33,98,26],[104,29,109,23],[111,23,112,20],[115,20,117,16],
+    [121,16,123,12],[131,7,131,0]];
+  for(const segment of edge)handle.quadraticCurveTo(...segment);
+  for(let i=edge.length-1;i>=0;i--){
+    const [x,y]=edge[i],[,,u,v]=edge[i-1]||[0,0,54,35];
+    handle.quadraticCurveTo(x,-y,u,-v);
+  }
+  handle.closePath();
+  function pierce(points,side=1){
+    const path=new T.Path(points.map(([u,v])=>new T.Vector2(u,v*side)));
+    path.closePath();handle.holes.push(path);
+  }
+  function oval(u,v,w,h){
+    const path=new T.Path();path.absellipse(u,v,w,h,0,Math.PI*2,false);handle.holes.push(path);
+  }
+  pierce([[110,0],[114,3],[116,6],[119,4],[124,0],[119,-4],[116,-6],[114,-3]]);
+  pierce([[67,0],[74,5],[79,0],[74,-5]]);
+  for(const side of [-1,1]){
+    oval(108,side*13,3.9,3.2);
+    oval(65,side*27,5.4,4.8);
+    pierce([[66,12],[71,8],[73,18],[67,20]],side);
+    pierce([[75,28],[77,32],[86,28],[85,26]],side);
+    const leaf=new T.Path();
+    leaf.moveTo(88,side*8);
+    leaf.bezierCurveTo(102,side*24,71,side*31,80,side*12);
+    leaf.lineTo(84,side*12);leaf.lineTo(85,side*8);leaf.closePath();
+    handle.holes.push(leaf);
+    pierce([[93,20],[93,13],[97,10],[97,6],[101,4],[105,7],[101,10],[101,15],[97,16]],side);
+  }
+  const plate=new T.ExtrudeGeometry(handle,{depth:1.85,bevelEnabled:true,bevelSize:.30,bevelThickness:.28,bevelSegments:2,curveSegments:7});
+  plate.rotateX(-Math.PI/2);plate.rotateY(Math.PI);
+  kit.mesh(bowl,'Flat pierced pewter handle',plate,pewter,0,32,0);
+}
+
 // The breakfast nook has a separate table from the formal oval dining suite.
 export function breakfastDetails(T,kit,p,board){
   const linen=kit.material('Cornflower blue woven placemats',0x558eb0,{roughness:.95});
@@ -245,6 +306,7 @@ export function breakfastDetails(T,kit,p,board){
       board(p,'Blue placemat',w-.012,d-.012,.009,.748,linen,{x,z,radius:.042});
     }
   }
+  addPewterBowl(T,kit,p);
   const C=(name,r,rb,h,x,y,z,m)=>kit.cylinder(p,name,r,rb,h,x,y,z,m,24);
   C('Breakfast tray',.143,.136,.016,0,.759,0,tray);
   const ring=kit.mesh(p,'Rolled brass tray edge',new T.TorusGeometry(.139,.005,8,48),brass,0,.77,0);
