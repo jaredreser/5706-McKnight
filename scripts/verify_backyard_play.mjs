@@ -28,9 +28,15 @@ const neighborhood=buildNeighborhood(THREE,site,materials),interior=buildInterio
 const furnishings=buildFurnishings(THREE,site,floorPlan),photoProps=buildPhotoProps(THREE,site);
 const models=[house,grounds,neighborhood,interior,vehicles,furnishings,backyard,photoProps];
 const colliders=models.flatMap(model=>model.colliders);
-const fort=backyard.play.fort,c=Math.cos(fort.yaw),s=Math.sin(fort.yaw);
-const world=(x,y,z)=>({x:fort.x+x*c+z*s,y:fort.floorY+y,z:fort.z-x*s+z*c});
-const local=point=>({x:(point.x-fort.x)*c-(point.z-fort.z)*s,z:(point.x-fort.x)*s+(point.z-fort.z)*c});
+const fort=backyard.play.fort;
+const world=(x,y,z)=>{
+  const c=Math.cos(fort.yaw),s=Math.sin(fort.yaw);
+  return {x:fort.x+x*c+z*s,y:fort.floorY+y,z:fort.z-x*s+z*c};
+};
+const local=point=>{
+  const c=Math.cos(fort.yaw),s=Math.sin(fort.yaw);
+  return {x:(point.x-fort.x)*c-(point.z-fort.z)*s,z:(point.x-fort.x)*s+(point.z-fort.z)*c};
+};
 const snapshot=()=>{
   const meshes=[];backyard.group.traverse(object=>{if(object.isMesh)meshes.push({object,geometry:object.geometry,material:object.material});});
   return {meshes,colliders:[...colliders]};
@@ -80,21 +86,23 @@ function rayBelow(point,parts){
   return ray.intersectObjects(meshes,false)[0];
 }
 
-check('fort travel landmarks match the existing deck, rear treads and blue slide geometry',()=>{
-  fixture();
-  const deck=rayBelow(world(0,2.0,0),/Fort upper deck plank/);assert(deck);near(deck.point.y,fort.deckY);
-  for(let i=0;i<5;i++){
-    const yy=.24+i*.24,origin=world(0,yy,1.8),direction=new THREE.Vector3(-s,0,-c);
-    const meshes=original.meshes.map(record=>record.object).filter(mesh=>mesh.visible&&mesh.userData.parts?.includes('Fort rear fixed climbing plank'));
-    const step=new THREE.Raycaster(new THREE.Vector3(origin.x,origin.y,origin.z),direction).intersectObjects(meshes,false)[0];
-    assert(step);near(local(step.point).z,1.0525,.001);near(step.point.y,fort.floorY+yy,.001);
+check('fort travel landmarks match the real deck, rear treads and slide in both era poses',()=>{
+  for(const year of [1981,1987]){
+    fixture(year);
+    const deck=rayBelow(world(0,2.0,0),/Fort upper deck plank/);assert(deck);near(deck.point.y,fort.deckY);
+    for(let i=0;i<5;i++){
+      const yy=.24+i*.24,origin=world(0,yy,1.8),direction=new THREE.Vector3(-Math.sin(fort.yaw),0,-Math.cos(fort.yaw));
+      const meshes=original.meshes.map(record=>record.object).filter(mesh=>mesh.visible&&mesh.userData.parts?.includes('Fort rear fixed climbing plank'));
+      const step=new THREE.Raycaster(new THREE.Vector3(origin.x,origin.y,origin.z),direction).intersectObjects(meshes,false)[0];
+      assert(step);near(local(step.point).z,1.0525,.001);near(step.point.y,fort.floorY+yy,.001);
+    }
+    for(const t of [.2,.5,.8]){
+      const z=-1.03-2.67*t,hit=rayBelow(world(0,2.5,z),/Photographed uninterrupted flat blue slide bed/);assert(hit);
+      near(hit.point.y,fort.floorY+1.35-1.22*t,.004);
+    }
+    assert(clear(world(...fort.ladder.ground)),'Rear ladder landing must have body clearance');
+    assert(clear(world(...fort.slide.ground)),'Slide landing must have body clearance');
   }
-  for(const t of [.2,.5,.8]){
-    const z=-1.03-2.67*t,hit=rayBelow(world(0,2.5,z),/Photographed uninterrupted flat blue slide bed/);assert(hit);
-    near(hit.point.y,fort.floorY+1.35-1.22*t,.004);
-  }
-  assert(clear(world(...fort.ladder.ground)),'Rear ladder landing must have body clearance');
-  assert(clear(world(...fort.slide.ground)),'Slide landing must have body clearance');
 });
 
 check('the existing swing bay changes from the belt to the trapeze without extending the beam',()=>{
@@ -162,6 +170,42 @@ check('Child keeps the same deck walking speed across eras and supports a separa
   assert.equal(target(/Climb down/).activate(player),true);tick(3.1);assert.equal(controller.active,null);assert(clear(player));near(player.y,fort.floorY+person.eyeHeight);
 });
 
+check('one persistent controller follows repeated era poses without retaining old landings or deck axes',()=>{
+  fixture(1987);
+  const persistentController=controller,fortReference=backyard.play.fort;
+  let previousPlayer={...player},previousClimb=target(/Climb the fort ladder/);
+  for(const year of [1981,1987,1981,1987]){
+    for(const model of models)model.setEra?.(year);
+    person=getPerspectiveProfile(year,'child');
+    assert.strictEqual(controller,persistentController);assert.strictEqual(backyard.play.fort,fortReference);
+    near(fort.x,year===1981?2.8:6);near(fort.z,year===1981?-24.2:-20.7);near(fort.yaw,year===1981?Math.PI:.55);
+    assert.equal(previousClimb.activate(previousPlayer),false,'An old ground prompt cannot mount the relocated fort');
+    const entry=world(...fort.ladder.ground);
+    player={...entry,y:entry.y+person.eyeHeight,yaw:fort.yaw,pitch:0};
+    climb();
+    const deckStart=local(player);tick(.5,{forward:1});
+    near(local(player).x,deckStart.x);near(local(player).z,deckStart.z-person.walkSpeed*.5);
+    tick(.5,{forward:1});assert(target(/Slide down/).activate(player));tick(3);
+    assert.equal(controller.active,null);assert(clear(player));
+    const landing=world(...fort.slide.ground);near(player.x,landing.x);near(player.z,landing.z);
+    player={...entry,y:entry.y+person.eyeHeight,yaw:fort.yaw,pitch:0};
+    climb();assert(target(/Climb down/).activate(player));tick(3.1);
+    assert.equal(controller.active,null);assert(clear(player));near(player.x,entry.x);near(player.z,entry.z);
+    previousPlayer={...player};previousClimb=target(/Climb the fort ladder/);
+  }
+});
+
+check('an externally changed era releases an active fort onto the current clear landing',()=>{
+  for(const [from,to]of [[1987,1981],[1981,1987]]){
+    fixture(from);climb();
+    for(const model of models)model.setEra?.(to);
+    person=getPerspectiveProfile(to,'child');
+    const landed=controller.update(.016,{},player);assert(landed);assert.equal(controller.active,null);assert(clear(landed));
+    const ground=world(...fort.ladder.ground);near(landed.x,ground.x);near(landed.z,ground.z);
+    near(landed.y,surfaceHeight(landed.x,landed.z)+person.eyeHeight);
+  }
+});
+
 check('Baby can use the 1981 toddler seat but cannot mount the fort or the later swings',()=>{
   for(const year of [1981,1987]){
     fixture(year,'baby');assert.equal(controller.interactionTarget(player),null,'Baby has no fort climb prompt');
@@ -181,7 +225,8 @@ check('both swing years move existing seats, suspension and eye position togethe
     assert.equal(action.activate(player),true);assert.equal(action.activate(player),false);tick(1.50);
     assert.equal(controller.active.kind,'swing');assert(!mesh.matrix.equals(restMatrix));
     assert(solid.minZ!==restCollider.minZ||solid.minX!==restCollider.minX,'The existing seat collider follows the seat');
-    const movedSeat=new THREE.Vector3(swing.restSeat.x,swing.restSeat.y,swing.restSeat.z).applyMatrix4(mesh.matrix);
+    const motion=mesh.matrix.clone().multiply(restMatrix.clone().invert());
+    const movedSeat=new THREE.Vector3(swing.restSeat.x,swing.restSeat.y,swing.restSeat.z).applyMatrix4(motion);
     const seat=swing.seatPose(0);near(movedSeat.x,seat.x);near(movedSeat.y,seat.y);near(movedSeat.z,seat.z);
     const offset=Math.min(.72,Math.max(.25,person.eyeHeight*.68));
     near(new THREE.Vector3(player.x,player.y,player.z).distanceTo(new THREE.Vector3(seat.x,seat.y,seat.z)),offset);

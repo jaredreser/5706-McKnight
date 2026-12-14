@@ -15,11 +15,15 @@ import {addFloralInflatablePool} from './floral-inflatable-pool.js';
 import {addCareBearsSwimRing} from './care-bears-swim-ring.js';
 import {addDunkItHoop} from './dunk-it-hoop.js';
 import {buildWheelbarrowPlanter} from './wheelbarrow-planter.js';
+import {bindPlaysetEraLayout,playsetLayoutIds} from './playset-era-layout.js';
+import {buildToddlerFourWheelCycle} from './toddler-four-wheel-cycle.js';
+import {buildBackyardRoseGardens} from './backyard-rose-gardens.js';
 
 export function buildBackyardMemories(THREE,site,travelTo,assets={}){
   const floorY=site.yardHeight??.15;
   const kit=createFurnishingKit(THREE,{floorY},'Backyard memories');
   const colliders=[];
+  const movingPlaysetIds=new Set(playsetLayoutIds);
   const pendulumDefinitions=[],vegetationRoots=[];
   const materials={
     timber:kit.material('Backyard weathered cedar wood',0x8b694a,{roughness:.9}),
@@ -142,7 +146,9 @@ export function buildBackyardMemories(THREE,site,travelTo,assets={}){
   function collision(id,name,x,z,w,d,y0,y1,yaw=0){
     const c=Math.abs(Math.cos(yaw)),s=Math.abs(Math.sin(yaw));
     const halfX=(w*c+d*s)/2,halfZ=(d*c+w*s)/2;
-    colliders.push({name,type:'backyard',itemId:id,roomId:'backyard',enabled:true,minX:x-halfX,maxX:x+halfX,minZ:z-halfZ,maxZ:z+halfZ,minY:floorY+y0,maxY:floorY+y1});
+    const solid={name,type:'backyard',itemId:id,roomId:'backyard',enabled:true,minX:x-halfX,maxX:x+halfX,minZ:z-halfZ,maxZ:z+halfZ,minY:floorY+y0,maxY:floorY+y1};
+    if(movingPlaysetIds.has(id))solid.playsetRestShape={x,z,width:w,depth:d,yaw,minY:floorY+y0,maxY:floorY+y1};
+    colliders.push(solid);
   }
   function localCollision(id,name,parent,x,z,w,d,y0,y1){
     const a=parent.rotation.y,c=Math.cos(a),s=Math.sin(a);
@@ -361,11 +367,11 @@ export function buildBackyardMemories(THREE,site,travelTo,assets={}){
   // The child play controller follows these same deck, ladder and slide surfaces.
   // Their solid parts remain intact for ordinary ground-level walking.
   const fort=makeItem('backyard-fort','Timber fort with blue slide and sandbox',6.0,-20.7,2.46,5.86,3.40,{
-    yaw:.55,symbol:'fort',sourcePhotos:['IMG_0023.jpeg','IMG_0247.jpeg','IMG_0250.jpeg','IMG_0252.jpeg','IMG_0253.jpeg'],
+    yaw:.55,symbol:'fort',motion:'era-fort-body',sourcePhotos:['IMG_0023.jpeg','IMG_0247.jpeg','IMG_0250.jpeg','IMG_0252.jpeg','IMG_0253.jpeg','IMG_0360.jpeg'],
     photoRefinements:{roof:'Low gable with overlapping horizontal timber courses and overhanging eaves',
       slide:'Straight flat blue bed between raised wooden side rails',sandbox:'Pale sand within a low timber border under the raised deck',
       ladder:'Horizontal plank rungs fixed directly to the rear fort posts',dimensionsEstimated:true},
-    notes:'The new photographs establish the low pitched timber roof, broad boarded sides, open upper windows and straight blue slide with thick wooden rails. Jared confirms a sandbox below the deck and a ladder behind the fort. The established center, rotation, 2.0 m platform and 1.30 m deck are preserved; roof overhang, sand depth and concealed construction remain estimates. Timber is lighter in 1981 and darker in 1987. In Child view, Space climbs the rear ladder; the child can move on the deck and separately choose the slide or climb down.'
+    notes:'The photographs establish the low pitched timber roof, broad boarded sides, open upper windows and straight blue slide with thick wooden rails. Jared confirms a sandbox below the deck and a rear ladder. IMG_0360 places the 1981 assembly behind and east of the backyard tree, facing south toward the house with its back to the north fence. The established later position and rotation remain in 1987. The 2.0 m platform and 1.30 m deck remain; exact early placement, roof overhang, sand depth and concealed construction are estimates. Timber is lighter in 1981 and darker in 1987. In Child view, Space climbs the rear ladder; the child can move on the deck and separately choose the slide or climb down.'
   });
   {
     const p=fort,deck=1.3;
@@ -469,7 +475,7 @@ export function buildBackyardMemories(THREE,site,travelTo,assets={}){
   }
   {
     const p=makeItem('backyard-fort-swings','Two-place timber playset frame',6.0,-20.7,4.70,1.82,2.47,{
-      yaw:.55,symbol:'swing',confirmedPlacement:true,sourcePhotos:['IMG_0023.jpeg','IMG_0245.jpeg','IMG_0247.jpeg','IMG_0251.jpeg'],
+      yaw:.55,symbol:'swing',motion:'era-playset-frame',confirmedPlacement:true,sourcePhotos:['IMG_0023.jpeg','IMG_0245.jpeg','IMG_0247.jpeg','IMG_0251.jpeg','IMG_0360.jpeg'],
       notes:'Broad rectangular timber A-frame legs, three horizontal tie boards and the high beam follow the new photographs. The first bay holds a deeply curved black belt on silver chains in 1981 and a wooden trapeze on yellow rope in 1987. The established beam and swing anchors are preserved without an extension. Its other slot has the photographed wood toddler seat in 1981 and the remembered brown horse glider in 1987; the Summer 1984 photograph falls between the two walkthrough years.'
     });
     box(p,'Swing beam',3.56,.14,.14,-2.65,2.36,.1,materials.fortFrame);
@@ -518,7 +524,7 @@ export function buildBackyardMemories(THREE,site,travelTo,assets={}){
   const secondSwingZ=-20.7+3.32*Math.sin(.55)+.10*Math.cos(.55);
   {
     const p=makeItem('backyard-toddler-swing','Wooden slatted playset toddler swing',secondSwingX,secondSwingZ,.45,.44,2.34,{
-      yaw:.55,symbol:'swing',sourcePhotos:['IMG_0023.jpeg'],eras:[1981],
+      yaw:.55,symbol:'swing',motion:'era-playset-toddler-hooks',sourcePhotos:['IMG_0023.jpeg'],eras:[1981],
       notes:'Wooden seat with broad back slats, side arms, pale ropes and a light front strap follows IMG_0023. The glider takes its place in 1987.'
     });
     woodenToddlerSeat(p,{seatY:.49,topY:2.31,prefix:'Playset toddler swing',motion:'play-toddler-swing'});
@@ -597,7 +603,7 @@ export function buildBackyardMemories(THREE,site,travelTo,assets={}){
   }
 
   {
-    const p=makeItem('backyard-corner-garden','Texas bluebonnets in the brick-edged triangular garden',7.8,-28.4,2.5,2.20,.8,{symbol:'garden',sourcePhotos:['IMG_0286.jpeg','IMG_0303.jpeg'],brickCourses:2,notes:'Jared identifies Texas bluebonnets in the northeast triangular bed and confirms the low brickwork in IMG_0303. The existing soil and all flower clumps remain in place, now surrounded by two low courses of weathered red and buff bricks with pale mortar. The blue clustered flower spikes, pale tips and palmate leaves follow IMG_0286. Brick dimensions, concealed bond, plant sizes and spacing are visual estimates.'});
+    const p=makeItem('backyard-corner-garden','Texas bluebonnets in the brick-edged triangular garden',7.8,-28.4,2.5,2.20,.8,{symbol:'garden',eras:[1987],sourcePhotos:['IMG_0286.jpeg','IMG_0303.jpeg'],brickCourses:2,notes:'Jared identifies Texas bluebonnets in the northeast triangular bed and confirms the low brickwork in IMG_0303. This later garden appears only in 1987; the 1981 lawn has small roses without brick beds. The existing soil and all flower clumps remain in place, surrounded by two low courses of weathered red and buff bricks with pale mortar. The blue clustered flower spikes, pale tips and palmate leaves follow IMG_0286. Brick dimensions, concealed bond, plant sizes and spacing are visual estimates.'});
     const shape=new THREE.Shape();shape.moveTo(-1.17,1.05);shape.lineTo(1.17,1.05);shape.lineTo(1.17,-1.05);shape.closePath();
     const soil=kit.mesh(p,'Triangular cultivated soil',new THREE.ShapeGeometry(shape),materials.soil,0,.065,0);soil.rotation.x=-Math.PI/2;
     addBrickCornerGarden(THREE,kit,p);
@@ -873,36 +879,6 @@ export function buildBackyardMemories(THREE,site,travelTo,assets={}){
     }
   }
 
-  // Later childhood rose shrubs: spaced inside the north and east fences.
-  const roseLeaves=[0x315b32,0x46733b,0x5b803e].map((c,i)=>kit.material('Rose bush foliage '+i,c,{roughness:.92}));
-  const rosePetals=[0xa72543,0xe45b76,0xc8405b,0xf1c2b9,0xf6e0d0].map((c,i)=>kit.material('Rose blossom petal '+i,c,{roughness:.77,wood:false}));
-  const roseRoots=[[-3.0,-28.91],[-.45,-28.88],[2.4,-28.9],[5.1,-28.85],[7.75,-28.88],[8.45,-25.8],[8.43,-23.1],[8.43,-19.1]];
-  for(const [index,[x,z]] of roseRoots.entries()){
-    const p=makeItem('backyard-rose-'+index,'Flowering backyard rose bush',x,z,1.32,1.32,1.33,{eras:[1987],symbol:'shrub',category:'vegetation',notes:'Later childhood roses spaced along the fence; color and individual varieties are reconstructed.'});
-    for(let branch=0;branch<10;branch++){
-      const a=branch*2.39996+index*.43,r=.20+(branch%4)*.105,h=.58+(branch%5)*.123;
-      const bx=Math.cos(a)*r,bz=Math.sin(a)*r;
-      rod(p,'Rose woody cane',[0,.025,0],[bx,h,bz],.013,materials.bark,.006,5);
-      for(let j=1;j<=5;j++){
-        const t=j/6,side=j%2?1:-1;
-        const leaf=sphere(p,'Rose pointed green leaf',.115,bx*t+Math.cos(a+side*1.3)*.11,h*t+.08,bz*t+Math.sin(a+side*1.3)*.11,roseLeaves[(branch+j)%3],1,.27,.58);
-        leaf.rotation.y=a+side*1.3;leaf.rotation.z=side*.32;
-      }
-      sphere(p,'Rose green calyx',.045,bx,h,bz,roseLeaves[branch%3],1,.75,1);
-      const color=rosePetals[(index+Math.floor(branch/4))%rosePetals.length];
-      for(let ring=0;ring<2;ring++)for(let k=0;k<5;k++){
-        const angle=k*Math.PI*2/5+ring*.55;
-        const petal=sphere(p,'Rose overlapping cupped petal',.047,bx+Math.cos(angle)*(.037-ring*.017),h+.025+ring*.021,bz+Math.sin(angle)*(.037-ring*.017),color,1,.56,.72);
-        petal.rotation.y=-angle;petal.rotation.z=.30;
-      }
-      sphere(p,'Rose tightly folded center',.026,bx,h+.065,bz,color,1,.85,1);
-    }
-    for(let j=0;j<14;j++){
-      const a=j*2.39996,r=.12+Math.sqrt((j+1)/14)*.32;
-      sphere(p,'Rose dense inner foliage',.15,Math.cos(a)*r,.30+(j%4)*.135,Math.sin(a)*r,roseLeaves[j%3],1.05,.73,.92);
-    }
-  }
-
   const patioGardenDetails=addPatioGardenDetails(THREE,kit,site);
   // The future lawn remains open where the fort, pool and furniture used to
   // stand. Irregular overgrowth gathers at the fence and former garden edges.
@@ -930,6 +906,10 @@ export function buildBackyardMemories(THREE,site,travelTo,assets={}){
   // between the wall and the existing patio chair; retain the later trough.
   const wheelbarrow=buildWheelbarrowPlanter(THREE,{floorY},{x:-.95,z:-12.14,yaw:Math.PI/2,scale:.81,roomId:'backyard'});
   result.group.add(wheelbarrow.group);result.items.push(...wheelbarrow.items);
+  const toddlerCycle=buildToddlerFourWheelCycle(THREE,site,{x:1.1,z:-17.35,yaw:-.35,roomId:'backyard',eras:[1981,1987]});
+  result.group.add(toddlerCycle.group);result.items.push(...toddlerCycle.items);
+  const roseGardens=buildBackyardRoseGardens(THREE,site);
+  result.group.add(roseGardens.group);result.items.push(...roseGardens.items);
   machine.bindModel(result);colliders.push(...machine.colliders);
   // The kit's shared furniture policy also applies to outdoor hand-authored
   // collider lists, including the picnic benches, lawn chair and patio set.
@@ -966,10 +946,11 @@ export function buildBackyardMemories(THREE,site,travelTo,assets={}){
     item.nominalFootprint=item.footprint;
     item.footprint=actualFootprint;
   }
-  result.group.userData={...result.group.userData,furnishingCount:result.items.length,source:'Jared’s childhood layout and family photographs',drivewayTimeMachine:true,patioPhotoSet,patioGardenDetails,
+  result.group.userData={...result.group.userData,furnishingCount:result.items.length,source:'Jared’s childhood layout and family photographs',drivewayTimeMachine:true,patioPhotoSet,patioGardenDetails,toddlerCycle:toddlerCycle.metadata,roseGardens:roseGardens.metadata,
     wheelbarrowPlanter:{id:'wheelbarrow-geranium-planter',sourcePhoto:'IMG_0359.jpeg',eras:[1981],replacesEarlierInferredPlanterIn1981:true,
       center:[-.95,floorY,-12.14],yaw:Math.PI/2,scale:.81,placement:'Under the large rear family-room window, clear of its projecting brick sill',dimensionsEstimated:true,
       nearbyChairAdjustment:{id:'backyard-patio-chair-1',angle:Math.PI/4,radius:1.05,reason:'Keep the wheelbarrow at a natural size while clearing the sill and patio seating'}}};
+  const playsetLayout=bindPlaysetEraLayout(THREE,result,colliders,play);
   const vegetation=vegetationRoots.map(root=>anchoredBatchGrowth(THREE,result,root.id,root.anchor,colliders,root.scales));
   const stableMeshCount=(()=>{let count=0;result.group.traverse(object=>{if(object.isMesh)count++;});return count;})();
   let outdoorVisible=true,perspective='parent';
@@ -993,6 +974,9 @@ export function buildBackyardMemories(THREE,site,travelTo,assets={}){
   const setEra=year=>{
     const activeYear=result.setEra(year);
     wheelbarrow.setEra(activeYear);
+    toddlerCycle.setEra(activeYear);
+    roseGardens.setEra(activeYear);
+    playsetLayout.setEra(activeYear);
     for(const growth of vegetation)growth.setEra(activeYear);
     result.group.userData.vegetation={era:activeYear,trees:vegetation.map(growth=>growth.metadata),
       futureShrubCount:activeYear===2026?futureShrubRoots.length:0,futureShrubAnchors:futureShrubRoots.map(([x,z])=>[x,floorY,z]),
@@ -1001,17 +985,19 @@ export function buildBackyardMemories(THREE,site,travelTo,assets={}){
     result.group.userData.playsetFinish=activeYear===1981?'Fresh light natural wood':'Darker weathered wood in the later view';
     glider.update(0);applyColliderEra();machine.syncEra();applyPerspective();return activeYear;
   };
-  const setVisible=on=>{outdoorVisible=Boolean(on);result.setVisible(on);wheelbarrow.setVisible(on);applyColliderEra();machine.syncEra();applyPerspective();};
+  const setVisible=on=>{outdoorVisible=Boolean(on);result.setVisible(on);wheelbarrow.setVisible(on);toddlerCycle.setVisible(on);roseGardens.setVisible(on);applyColliderEra();machine.syncEra();applyPerspective();};
   setEra(result.getEra());
   return {...result,colliders,setEra,setVisible,setPerspective,getPerspective:()=>perspective,play,timeMachine:machine,update:glider.update,interactives:[glider.control,machine],notes:[
     'Outdoor objects follow the hand-drawn layout, later recollections and family photographs. Dimensions and concealed placement details remain provisional.',
+    'IMG_0364 adds the little four-wheel toddler cycle beside the patio in both childhood years: four red molded wheels, a yellow saddle, pale chassis, blue front block and tall chrome handlebars with hanging ribbon streamers. Its size, exact parking place and presence in both childhood views are inferred. It is a separate static toy, and disappears with other belongings in 2026.',
+    'In 1981, small separate rose plants grow directly in the grass without brick-edged beds. IMG_0361 through IMG_0363 supply the later north-fence and garage-east-wall rose beds: loose taller shrubs, low pink and lavender flowers, dark exposed soil and a single low brick border. The 1986 photographs are represented in the existing 1987 view. The garage entrance and step retain an unplanted access gap.',
     'IMG_0359 refines the 1981 rear-window planter as a green wheelbarrow with worn white frame and handles, one dark wheel, exposed soil, scalloped geranium leaves and pale flowers. It replaces the earlier inferred trough in 1981 only; the later planter remains in 1987. The compact size and placement are fitted estimates that leave the wall, patio chair and kitchen steps clear.',
-    'IMG_0303 refines the little white inflatable pool with two stacked rings, large blue floral printing and mint leaves. Its existing lawn position remains, with an estimated 1.80 m diameter, 0.31 m rim height and shallow pale blue water. The northeast bluebonnet triangle now has two low brick courses and recessed pale mortar from the same photograph.',
+    'IMG_0303 refines the little white inflatable pool with two stacked rings, large blue floral printing and mint leaves. Its existing lawn position remains, with an estimated 1.80 m diameter, 0.31 m rim height and shallow pale blue water. The northeast bluebonnet triangle has two low brick courses and recessed pale mortar from the same photograph in 1987 only; the early lawn has no brick beds.',
     'The photographed hammock is an open cotton rope net with wooden spreaders, anchored directly to the garage east wall and nearby tree. Jared requested that its bed allow walking through; the garage wall and tree trunk remain solid. A small slatted child swing hangs nearby as in the March 1982 image.',
     'The 1981 patio retains the earlier pale turquoise/cream web chairs and slatted table. In 1987, IMG_0053 replaces that set with blue metal armchairs, thick gray cushions with exactly four tuft buttons in a square on each backrest, a circular glass table, a large blue umbrella with white trim, and a flower planter surrounding its pole. The remembered table center stays fixed; exact dimensions, open canopy profile and concealed bracing remain estimates.',
     'IMG_0243 and IMG_0244 refine the fern, now placed in the southeast patio corner beside the small hall window, and the pale shelf with two curved brackets, blue container, tan plant pot and coiled patio hose. Jared confirms the small wooden mesh-sided bug box belongs on this shelf. Its exact dimensions and hidden structure are interpreted. The incorrect lantern near the garage hammock attachment is removed, following his correction and IMG_0246.',
     'IMG_0032 and IMG_0101 show a striped woven lawn chair with a tubular aluminum frame. Its lawn position, dimensions and presence in both years are inferred. It leaves existing patio furniture, wall planting and the 1981 spring horse clear.',
-    'The fort keeps its established position, 2.0 m platform and 1.30 m deck. IMG_0247 and IMG_0250 through IMG_0253 refine its low pitched timber roof, open upper windows, broad vertical sides and straight blue slide with wooden rails. Jared confirms the sand bed below the deck and wooden ladder behind it. The new A-frame has broad timber legs and three crossboards from IMG_0245. The timber remains light in 1981 and darker in 1987, with the black belt swing and toddler seat in 1981. The yellow-rope trapeze replaces the belt swing on the original beam in 1987, alongside the separate glider. The rear climbing planks are fixed directly across the fort posts. Child view can climb the rear ladder, explore the deck, choose the blue slide and ride the era-appropriate swing seats. Roof dimensions, sand depth and concealed construction are estimates.',
+    'In 1981, the fort and swings face south toward the house, behind and to the east of the backyard tree as shown in IMG_0360. The later 1987 pose stays at its established position and angle. The 2.0 m platform and 1.30 m deck remain. IMG_0247 and IMG_0250 through IMG_0253 refine its low pitched timber roof, open upper windows, broad vertical sides and straight blue slide with wooden rails. Jared confirms the sand bed below the deck and wooden ladder behind it. The new A-frame has broad timber legs and three crossboards from IMG_0245. The timber remains light in 1981 and darker in 1987, with the black belt swing and toddler seat in 1981. The yellow-rope trapeze replaces the belt swing on the original beam in 1987, alongside the separate glider. The rear climbing planks are fixed directly across the fort posts. Child view can climb the rear ladder, explore the deck, choose the blue slide and ride the era-appropriate swing seats. Roof dimensions, sand depth and concealed construction are estimates.',
     'The orange-and-yellow child table and low benches from IMG_0024 sit on the backyard lawn in both years. The tabletop color, thick rounded edge and orange ends are photo-supported; dimensions, hidden bench structure and placement are inferred. The matching food bowl and cup belong in the kitchen.',
     'Both basketball hoops face the street. The large goal remains fixed to the garage center. IMG_0311 refines the small Dunk It goal at its existing lawn position with a rounded white board, blue emblem and pedestal, orange-red rim and open white net. Its .94 m rim height and the obscured lettering are interpreted from the photograph.',
     'The driveway Time Machine and the entire cable with its yellow triangular two-handled grip appear only in 1987, as Jared confirms they were absent in 1981. The Time Machine has a chalk-lettered sign, linked bicycle steering and a wheeled frame that the child can drive in 1987 before traveling to 2026. Yellow handhold and trolley pieces keep their original color across the boundary; the neighboring east support tree remains present and monochrome in both years.',
@@ -1027,7 +1013,8 @@ export function buildBackyardMemories(THREE,site,travelTo,assets={}){
 // no replacement seat, duplicate mesh or per-frame geometry is introduced.
 function createSwingMotion(THREE,model,colliders,definition){
   const {parent,pivot,seat,motion,id,itemId,name,eras,colliderName}=definition;
-  const rest=parent.matrixWorld.clone(),inverse=rest.clone().invert();
+  const authoredRest=parent.matrixWorld.clone(),rest=authoredRest.clone(),inverse=rest.clone().invert();
+  const layout=new THREE.Matrix4(),renderTransform=new THREE.Matrix4();
   const meshes=model.group.children.filter(mesh=>mesh.userData.motion===motion);
   const solids=colliders.filter(collider=>collider.itemId===itemId&&collider.name===colliderName);
   const bounds=solids.map(collider=>new THREE.Box3(new THREE.Vector3(collider.minX,collider.minY,collider.minZ),new THREE.Vector3(collider.maxX,collider.maxY,collider.maxZ)));
@@ -1041,7 +1028,8 @@ function createSwingMotion(THREE,model,colliders,definition){
     local.copy(rotation).setPosition(origin.x-rotated.x,origin.y-rotated.y,origin.z-rotated.z);
     if(angle===0){world.identity();seatTransform.copy(rest);}
     else{world.copy(rest).multiply(local).multiply(inverse);seatTransform.copy(rest).multiply(local);}
-    for(const mesh of meshes){mesh.matrix.copy(world);mesh.matrixWorldNeedsUpdate=true;}
+    renderTransform.copy(world).multiply(layout);
+    for(const mesh of meshes){mesh.matrix.copy(renderTransform);mesh.matrixWorldNeedsUpdate=true;}
     for(let i=0;i<solids.length;i++){
       movedBounds.copy(bounds[i]).applyMatrix4(world);
       Object.assign(solids[i],{minX:movedBounds.min.x,maxX:movedBounds.max.x,minY:movedBounds.min.y,maxY:movedBounds.max.y,minZ:movedBounds.min.z,maxZ:movedBounds.max.z});
@@ -1052,6 +1040,19 @@ function createSwingMotion(THREE,model,colliders,definition){
     return {x:point.x,y:point.y,z:point.z};
   }
   const restSeat=seatPose(0);
-  return {id,itemId,name,eras:[...eras],yaw:parent.rotation.y,restSeat,meshes,colliders:solids,restColliders:solids.map(collider=>({...collider})),
-    setMotion,seatPose,reset:()=>setMotion(0),isAvailable:()=>model.group.visible&&eras.includes(model.getEra())};
+  const motionModel={id,itemId,name,eras:[...eras],yaw:parent.rotation.y,restSeat,meshes,colliders:solids,restColliders:solids.map(collider=>({...collider})),
+    setMotion,seatPose,setLayoutTransform,reset:()=>setMotion(0),isAvailable:()=>model.group.visible&&eras.includes(model.getEra())};
+  function setLayoutTransform(delta,yawOffset){
+    layout.copy(delta);rest.copy(delta).multiply(authoredRest);inverse.copy(rest).invert();
+    motionModel.yaw=parent.rotation.y+yawOffset;
+    // bindPlaysetEraLayout has already put the exact, unexpanded seat solids
+    // at their new rest position. Swinging then tilts those current bounds.
+    for(let i=0;i<solids.length;i++){
+      const solid=solids[i];
+      bounds[i].min.set(solid.minX,solid.minY,solid.minZ);bounds[i].max.set(solid.maxX,solid.maxY,solid.maxZ);
+      Object.assign(motionModel.restColliders[i],solid);
+    }
+    setMotion(0);Object.assign(restSeat,seatPose(0));
+  }
+  return motionModel;
 }

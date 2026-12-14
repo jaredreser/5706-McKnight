@@ -6,16 +6,23 @@ export function createBackyardPlayController({THREE,site,backyard,colliders=[],s
   const finite=(value,fallback=0)=>Number.isFinite(value)?value:fallback;
   const lerp=(a,b,t)=>a+(b-a)*t;
   const ease=t=>t*t*(3-2*t);
-  const c=Math.cos(fort.yaw),s=Math.sin(fort.yaw);
   const profile=()=>getProfile?.()||{role:'parent',year:backyard.getEra(),eyeHeight:1.397};
   const floor=(x,z)=>surfaceHeight?.(x,z)??site.yardHeight??fort.floorY;
-  const world=([x,y,z])=>({x:fort.x+x*c+z*s,y:fort.floorY+y,z:fort.z-x*s+z*c});
-  const local=point=>({x:(point.x-fort.x)*c-(point.z-fort.z)*s,z:(point.x-fort.x)*s+(point.z-fort.z)*c});
+  // The same fort and controller survive an era change. Its render/collision
+  // owner updates this pose in place, so never retain an earlier world basis.
+  const world=([x,y,z])=>{
+    const c=Math.cos(fort.yaw),s=Math.sin(fort.yaw);
+    return {x:fort.x+x*c+z*s,y:fort.floorY+y,z:fort.z-x*s+z*c};
+  };
+  const local=point=>{
+    const c=Math.cos(fort.yaw),s=Math.sin(fort.yaw);
+    return {x:(point.x-fort.x)*c-(point.z-fort.z)*s,z:(point.x-fort.x)*s+(point.z-fort.z)*c};
+  };
   const eyeHeight=()=>Math.max(.1,finite(profile().eyeHeight,1.016));
   const seatedHeight=()=>clamp(eyeHeight()*.68,.25,.72);
   const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
   const copyPose=(point,yaw=fort.yaw)=>({x:point.x,y:point.y,z:point.z,yaw:finite(point.yaw,yaw),pitch:finite(point.pitch)});
-  const ladderGround=world(fort.ladder.ground),slideGround=world(fort.slide.ground);
+  const ladderGround=()=>world(fort.ladder.ground),slideGround=()=>world(fort.slide.ground);
   // The centered climb follows the plank rungs and passes the deck edge. Their
   // rotated world bounds, and the low sandbox end board behind them, otherwise
   // overstate the occupied space and falsely reject this clear approach.
@@ -49,7 +56,7 @@ export function createBackyardPlayController({THREE,site,backyard,colliders=[],s
   function release(){state?.swing?.reset();state=null;lastPlayer=null;}
   function exit(player=lastPlayer){
     if(!state)return null;
-    let preferred=state.mode==='sliding'?slideGround:ladderGround;
+    let preferred=state.mode==='sliding'?slideGround():ladderGround();
     if(state.swing){
       const swing=state.swing;
       preferred={x:swing.restSeat.x+Math.sin(swing.yaw)*1.18,z:swing.restSeat.z+Math.cos(swing.yaw)*1.18};
@@ -88,7 +95,7 @@ export function createBackyardPlayController({THREE,site,backyard,colliders=[],s
   function canClimb(player){
     if(profile().role!=='child')return false;
     const at=local(player);
-    return distance(player,ladderGround)<=.90&&at.z>=1.30&&Math.abs(at.x)<=.85&&clearApproach(player,world(fort.ladder.foot),ladderSolids);
+    return distance(player,ladderGround())<=.90&&at.z>=1.30&&Math.abs(at.x)<=.85&&clearApproach(player,world(fort.ladder.foot),ladderSolids);
   }
   function canMount(swing,player){
     if(profile().role==='baby'&&swing.id!=='playset-toddler')return false;
@@ -173,6 +180,7 @@ export function createBackyardPlayController({THREE,site,backyard,colliders=[],s
       const yaw=finite(input.yaw,finite(player?.yaw,state.yaw))-clamp(finite(input.steer),-1,1)*1.8*delta;
       const speed=Math.max(.12,finite(profile().walkSpeed,1.1)),step=clamp(finite(input.forward),-1,1)*speed*delta;
       const dx=-Math.sin(yaw)*step,dz=-Math.cos(yaw)*step;
+      const c=Math.cos(fort.yaw),s=Math.sin(fort.yaw);
       const radius=Math.max(.12,finite(profile().radius,.18));
       const limit=Math.min(.73,.8425-radius-.015);
       state.at={x:clamp(current.x+dx*c-dz*s,-limit,limit),z:clamp(current.z+dx*s+dz*c,-limit,limit)};
@@ -180,20 +188,22 @@ export function createBackyardPlayController({THREE,site,backyard,colliders=[],s
     }else if(state.mode==='descending'){
       const progress=ease(clamp(state.time/state.duration,0,1));
       const start={...state.from,y:state.from.y-eyeHeight()};
-      pose=pathPose([start,world(fort.ladder.top),world(fort.ladder.foot),world(fort.ladder.approach),ladderGround],progress);
+      const landing=ladderGround();
+      pose=pathPose([start,world(fort.ladder.top),world(fort.ladder.foot),world(fort.ladder.approach),landing],progress);
       pose.y+=eyeHeight();pose.yaw=fort.yaw;
-      if(state.time>=state.duration)return finishOnGround(ladderGround,pitch);
+      if(state.time>=state.duration)return finishOnGround(landing,pitch);
     }else if(state.mode==='sliding'){
       const t=clamp(state.time/state.duration,0,1),start=world(fort.slide.start),end=world(fort.slide.end);
+      const ground=slideGround();
       start.y+=seatedHeight();end.y+=seatedHeight();
       if(t<.20)pose=interpolate(state.from,start,ease(t/.20));
       else if(t<.83)pose=interpolate(start,end,((t-.20)/.63)**1.35);
       else{
-        const landing={...slideGround,y:floor(slideGround.x,slideGround.z)+eyeHeight()};
+        const landing={...ground,y:floor(ground.x,ground.z)+eyeHeight()};
         pose=interpolate(end,landing,ease((t-.83)/.17));
       }
       pose.yaw=fort.yaw;
-      if(state.time>=state.duration)return finishOnGround(slideGround,pitch);
+      if(state.time>=state.duration)return finishOnGround(ground,pitch);
     }else if(state.mode==='swinging'){
       const elapsed=Math.max(0,state.time-.55),ramp=Math.min(1,elapsed/1.6);
       const amount=Math.sin(elapsed*Math.PI*2/2.9)*ease(ramp);
