@@ -30,8 +30,10 @@ export function buildDeskPlush({T,item,material,oval,mesh,group,arc,white}){
       oval(p,'Catchlight',white,s*x-r*.25,y+r*.4,z+r*.59,r*.18,r*.18,r*.11,8);
     }
   }
-  const lion=seated('plush-lion','Tawny stuffed lion',5.226,-4.608,.335,.414,.5,-1.36,
-    'Left of the hatted toy when seen from the door. Dark outline interpreted as a mane.');
+  // Bring the lion forward and slightly west of the hatted toy so its mane
+  // clears the closet's complete folding-door sweep and the desk pedestal.
+  const lion=seated('plush-lion','Tawny stuffed lion',5.02,-4.01,.335,.414,.5,-1.36,
+    'Seated forward of the hatted toy, clear of the closet doors and desk. Dark outline interpreted as a mane.');
   soft(lion,'Seated haunches',gold,0,.099,-.024,.111,.099,.096);
   soft(lion,'Soft belly',gold,0,.164,0,.102,.125,.095,.17);
   const head=group(lion,'Lion head',0,.332,-.015);

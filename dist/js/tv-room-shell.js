@@ -158,33 +158,41 @@ export function buildTVRoomShell(THREE,site,plan,assets={}){
 
   const artworks=[
     {key:'Portrait',id:'portrait',name:'Smiling figure childhood drawing',aspect:12/17,referenceHeight:.48,top:1.99},
-    {key:'Landscape',id:'landscape',name:'Large childhood painting',aspect:24/17,referenceHeight:.48,top:1.99},
+    {key:'Landscape',id:'landscape',name:'Central framed childhood watercolor',aspect:4/3,referenceWidth:.48*24/17,referenceCenterY:1.75,referenceHeight:.48,top:1.99,framed:true,reference:'92B3B11A-1887-4B3F-83F7-179837DF3A45.webp'},
     {key:'Abstract',id:'abstract',name:'Small colorful childhood painting',aspect:32/25,referenceHeight:.35,top:1.92}
   ];
   const gap=.18;
-  for(const art of artworks){art.aspect=assets[`drawing${art.key}Aspect`]??art.aspect;art.width=assets[`drawing${art.key}Width`]??art.referenceHeight*art.aspect;art.height=art.width/art.aspect;}
+  for(const art of artworks){
+    art.aspect=assets[`drawing${art.key}Aspect`]??art.aspect;
+    art.width=assets[`drawing${art.key}Width`]??art.referenceWidth??art.referenceHeight*art.aspect;
+    art.height=art.width/art.aspect;
+    if(art.referenceCenterY!==undefined)art.top=art.referenceCenterY+art.height/2;
+  }
   const total=artworks.reduce((n,a)=>n+a.width,0)+gap*2;
   // Keep the drawings with the sofa when the west side of the room grows;
   // recentering them on the room would move them only half as far as the sofa.
   let right=(assets.drawingsCenterX??tvRoomLayout.drawingsCenterX)+total/2;
   for(const art of artworks){
     const x=right-art.width/2,z=southFace-.012,bottom=art.top-art.height;
-    const item=kit.item({id:`family-drawing-${art.id}`,name:art.name,roomId:'family',x,z,width:art.width,depth:.003,height:art.height,bottom,collide:false,eras:[1987],category:'wall-art',symbol:'picture',sourcePhoto:'IMG_9961.jpeg',textureKey:`drawing${art.key}Texture`,
-      notes:'Exact individually cropped childhood artwork supplied as a texture. Unframed sheets keep the photographed order and relative proportions. Physical size and this south-wall placement above the couch are inferred.'});
-    kit.box(item,'Unframed thin drawing paper',art.width,art.height,.0007,0,art.height/2,0,paper).castShadow=false;
+    const item=kit.item({id:`family-drawing-${art.id}`,name:art.name,roomId:'family',x,z,width:art.width,depth:art.framed?.020:.003,height:art.height,bottom,collide:false,eras:[1987],category:'wall-art',symbol:'picture',sourcePhoto:art.reference??'IMG_9961.jpeg',textureKey:`drawing${art.key}Texture`,
+      notes:art.framed?'The complete supplied framed watercolor is used without cropping or redrawing. Its original width and center are retained above the sofa, with the correct image aspect and a shallow dark backing. The mat and front frame are already in the image.':'Exact individually cropped childhood artwork supplied as a texture. Unframed sheets keep the photographed order and relative proportions. Physical size and this south-wall placement above the couch are inferred.'});
+    if(art.framed){
+      const edge=kit.material('Central watercolor dark teal frame edges',0x263b39,{wood:false,roughness:.46});
+      kit.box(item,'Shallow backing for the complete framed painting',art.width,art.height,.018,0,art.height/2,0,edge);
+    }else kit.box(item,'Unframed thin drawing paper',art.width,art.height,.0007,0,art.height/2,0,paper).castShadow=false;
     const surface=kit.material(`Photographed childhood drawing ${art.id}`,0xffffff,{wood:false,roughness:1,side:THREE.DoubleSide});
     surface.map=assets[`drawing${art.key}Texture`]||null;surface.needsUpdate=true;
-    const face=kit.mesh(item,`Original ${art.id} drawing face`,new THREE.PlaneGeometry(art.width,art.height),surface,0,art.height/2,-.00055);
+    const face=kit.mesh(item,`Original ${art.id} drawing face`,new THREE.PlaneGeometry(art.width,art.height),surface,0,art.height/2,art.framed?-.0096:-.00055);
     // Viewed from the family room toward the south wall, image-left is east.
     // Rotating the whole plane preserves its UVs, so the artwork is not mirrored.
     face.rotation.y=Math.PI;face.castShadow=false;
     right-=art.width+gap;
   }
   const result=kit.finish();
-  result.group.userData={...result.group.userData,referencePhotos:['IMG_9946.jpeg','IMG_9947.jpeg','IMG_9960.jpeg','IMG_9961.jpeg','IMG_0032.jpeg'],panelSkinThickness:skin,panelCount:placedPanels.length,panels:placedPanels,apertures,doorsUnchanged:true,windowUnchanged:true,artOrderFromRoom:['portrait','landscape','abstract'],drawingEras:[1987],rearCurtains:{sourcePhoto:'IMG_0032.jpeg',x0:curtainLeft,x1:curtainRight,z:curtainZ,bottom:curtainLow,top:curtainHigh,centralGlazingClear:true}};
+  result.group.userData={...result.group.userData,referencePhotos:['IMG_9946.jpeg','IMG_9947.jpeg','IMG_9960.jpeg','IMG_9961.jpeg','IMG_0032.jpeg','92B3B11A-1887-4B3F-83F7-179837DF3A45.webp'],panelSkinThickness:skin,panelCount:placedPanels.length,panels:placedPanels,apertures,doorsUnchanged:true,windowUnchanged:true,artOrderFromRoom:['portrait','landscape','abstract'],drawingEras:[1987],rearCurtains:{sourcePhoto:'IMG_0032.jpeg',x0:curtainLeft,x1:curtainRight,z:curtainZ,bottom:curtainLow,top:curtainHigh,centralGlazingClear:true}};
   return {...result,setCutaway(on){result.group.visible=!on;},notes:[
     'The TV room is the existing family room. Honey oak vertical paneling, fine grain and narrow dark grooves follow IMG_9946, IMG_9947, IMG_9960 and IMG_9961. Panel widths and unseen wall coverage are estimates.',
     'Four-millimetre inside skins and wood trim preserve the existing doorways and large north window. IMG_0032 adds pale gathered curtains at the window sides; the central glazing stays clear. No family-room exterior door or new collision volume is added.',
-    'The three unframed childhood drawings use exact separate crop textures in the photographed left-to-right order and appear only in 1987 at Jared’s request. Their physical sizes and south-wall placement above the sofa are inferred.'
+    'The two small childhood drawings and central framed watercolor keep their photographed order and appear only in 1987. The center uses the complete newer supplied image, including its mat and frame; the smaller works retain their original crops. The center width and position are retained while its height follows the new image aspect.'
   ]};
 }

@@ -306,7 +306,7 @@ views={
     'smu':{'position':(4.953,0.814,-4.5),'target':(4.965,0.7606,-5.24),'vfov':23},
     'dinosaur':{'position':(3.426,2.169,-3.238),'target':(2.63,2.0439,-2.532),'vfov':28},
     'toy-plane':{'position':(3.478,0.74,-3.59),'target':(2.65,0.639,-3.466),'vfov':28},
-    'desk-toys':{'position':(4.315,0.874,-4.282),'target':(5.21,0.6913,-4.475),'vfov':42},
+    'desk-toys':{'position':(4.075,0.874,-4.290),'target':(5.084,0.7190,-4.149),'vfov':42},
     'office-bowl':{'position':(6.35,1.72,-8.141),'target':(6.317,1.649,-8.535),'lens':31},
     'office-desk':{'position':(6.058,1.965,-8.041),'target':(4.56,1.583,-6.288),'lens':21},
     'office-computer':{'position':(4.885,1.69,-7.49),'target':(4.04,1.39,-6.715),'lens':29},

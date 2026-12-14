@@ -1,9 +1,9 @@
-// The drawings and visible fish-pillow fabric use their documented crops.
-// The shelf plate and living-room painting use the complete supplied WebPs.
+// The two small drawings and fish-pillow fabric use their documented crops.
+// The central framed painting, shelf plate and living-room painting use complete supplied WebPs.
 // Other full photographs use the separate television slideshow.
 export const tvRoomArtwork={
   portrait:{filename:'drawing-portrait.webp',width:192,height:272,textureKey:'drawingPortraitTexture',aspectKey:'drawingPortraitAspect',name:'Original childhood portrait drawing',reference:'IMG_9961.jpeg'},
-  landscape:{filename:'drawing-landscape.webp',width:384,height:272,textureKey:'drawingLandscapeTexture',aspectKey:'drawingLandscapeAspect',name:'Original childhood landscape drawing',reference:'IMG_9961.jpeg'},
+  landscape:{filename:'central-childhood-painting.webp',width:1448,height:1086,textureKey:'drawingLandscapeTexture',aspectKey:'drawingLandscapeAspect',name:'Central framed childhood watercolor',reference:'92B3B11A-1887-4B3F-83F7-179837DF3A45.webp'},
   abstract:{filename:'drawing-abstract.webp',width:256,height:200,textureKey:'drawingAbstractTexture',aspectKey:'drawingAbstractAspect',name:'Original childhood abstract drawing',reference:'IMG_9961.jpeg'},
   fishPillow:{filename:'fish-pillow.webp',width:208,height:200,textureKey:'fishPillowTexture',aspectKey:'fishPillowAspect',name:'Photographed fish-pillow fabric',reference:'IMG_9946.jpeg'},
   herculesPlate:{filename:'hercules-lion-plate.webp',width:1254,height:1254,textureKey:'herculesPlateTexture',aspectKey:'herculesPlateAspect',name:'Original Hercules and lion display plate image',reference:'7B13DB9D-CE4E-4A3A-9DE3-5701322BE587.webp'},

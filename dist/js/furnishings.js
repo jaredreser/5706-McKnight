@@ -3,6 +3,7 @@ import {buildDiningRoomShell} from './dining-room-shell.js';
 import {buildEntranceDesk} from './entrance-desk.js';
 import {buildChildhoodDisplays} from './childhood-displays.js';
 import {buildMothersOffice} from './mothers-office.js';
+import {buildOfficeWorldBookShelf} from './office-world-book-shelf.js';
 import {buildParentsBedroom} from './parents-bedroom.js';
 import {buildBathrooms} from './bathroom-fixtures.js';
 import {buildKitchenUtility} from './kitchen-utility.js';
@@ -40,13 +41,13 @@ export const furnishingRoomSummaries={
   utility:'Maytag washer and dryer along the west wall beneath the open laundry cabinet. A brown sewing machine sits in the northeast corner, with a football on the shelf above. The cylindrical water heater stands in the southeast corner. The Big City Four poster remains on the south partition.',
   dining:'Tan walls and a white chair rail surround the oval mahogany table and six carved chairs. A little curved wooden table with a decanter stands in the northeast corner, opposite the Lincoln desk across the short divider. The north doorway leads into the kitchen.',
   living:'A carving, two books and a lamp stand on the chest just inside the hall. Follow the green chair and silver service to the mirrored dresser and separate round cabinet with the hatching bird. The Lincoln desk stands in the northwest corner beside the short dining-room divider.',
-  family:'Light blue sofa with pink pillows, remotes and magazine rack. Two McIntosh speakers flank the window chair and TV, including the matching speaker to the right of the television. The center table is empty. The Yamaha record player sits in the middle of the oak cupboard, with books at either side. The green chair and telephone are by the kitchen.',
+  family:'Light blue sofa with pink pillows, remotes and magazine rack. Three childhood pictures hang above the sofa, with a framed watercolor in the center. Two McIntosh speakers flank the window chair and TV, including the matching speaker to the right of the television. The center table is empty. The Yamaha record player sits in the middle of the oak cupboard, with books at either side. The green chair and telephone are by the kitchen.',
   child:'A little Mickey Mouse sits on the yellow bed beneath the bulletin board. Ernie and Bert slippers sit beside the bed, and a pale hobby horse on a wooden pole leans near the north wall. The navy Astros cap is on the north desk, along with Pinocchio, the Kachina and the soldier lamp. The airplane needlepoint hangs above the duck, and two goldfish share a large bowl on a small table beside the south window. Across the room, Grandpa’s barn sits on top of the red shelves. A black backpack and a blue-and-red toy sailboat with a white sail and yellow mast rest nearby.',
   'child-closet':'The closet starts open. Use Next outfit to move the rail, or Space or Interact beside a door pull to close or reopen the doors. The rail holds the hand-painted T-shirt, mirrored RESER shirt, striped bicycle polo, patterned sweater and taekwondo uniform. Look below the outfits for the comics, board games, toy soldiers and Dad’s SMU football cutout. The toy collection is on the upper shelf.',
   'office-closet':'Use Space or Interact to open the folding closet doors from the office.',
   'upper-closet':'Use Space or Interact to open the paneled closet door from the upper hall.',
   master:'An arched mirror, crystal bottles and Russian lacquer box sit above a bow-front dresser. The bed faces a tall chest. A needlepoint chair sits by the west closet. Use Space or Interact to open it.',
-  office:'Find the blossom bowl on the third shelf down and the dragon burner on the low case. Press Space or tap Interact to turn the burner. At the corner computer, explore the blue-and-white DOS Hercules thesis directory, or choose Space Invaders.',
+  office:'Find the blossom bowl on the third shelf down and the dragon burner on the low case. A matching bookcase to the right of the window holds the cream-and-navy World Book encyclopedias, yearbooks and other books. Press Space or tap Interact to turn the burner. At the corner computer, explore the blue-and-white DOS Hercules thesis directory, or choose Space Invaders.',
 };
 
 export const furnishingEraRoomSummaries={
@@ -75,6 +76,7 @@ export function buildFurnishings(THREE,site,plan,assets={}){
   );
   const coffeeTable=parts.flatMap(part=>part.items).find(item=>item.id==='living-coffee-table');
   parts.push(buildLivingWoodenCity(THREE,plan,{support:coffeeTable}));
+  parts.push(buildOfficeWorldBookShelf(THREE,plan));
   parts.push(buildChildhoodPersonalItems(THREE,site,plan,bedroom.anchors,parts.flatMap(part=>part.items)));
   const group=new THREE.Group();group.name='Remembered interior furnishings';
   group.add(...parts.map(part=>part.group));

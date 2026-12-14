@@ -2,7 +2,7 @@
 export function familyShelf(T,kit,assets,red){
   const y=.08+2*(1.08-.13)/3+.0105;
   const p=kit.item({id:'child-family-portraits',name:'Three linked family portraits and DM Reser glass paperweight',
-    roomId:'child',x:2.65,z:-3.14,bottom:y,width:.83,depth:.286,height:.244,yaw:Math.PI/2,eras:[1987],
+    roomId:'child',x:2.65,z:-3.14,bottom:y,width:1.15,depth:.286,height:.244,yaw:Math.PI/2,eras:[1987],
     category:'detail',symbol:'keepsake',supportId:'child-shelf',sourcePhoto:'IMG_0112.jpeg',collide:false,
     notes:'From left to right, great-grandmother, paternal grandparents and maternal grandfather. Only the visible portion of the last portrait survives in the reference.'});
   const blue=kit.material('Cobalt molded frame',0x16418c,{roughness:.26});
@@ -39,7 +39,9 @@ export function familyShelf(T,kit,assets,red){
   portrait(.211,.215,.207,-.20,cherry,'maternalGrandfather','Maternal grandfather');
   for(const x of [-.146,.102])for(const dy of [.052,.157])
     kit.cylinder(p,'Frame hinge barrel',.006,.006,.042,x,dy,-.051,brass,12);
-  const globe=new T.Group();p.add(globe);globe.position.set(.296,.052,.074);globe.rotation.y=-.24;
+  // Local +X is the viewer's right, toward world north on this west bookcase.
+  // Move only the glass eight inches; the linked portraits stay in place.
+  const globe=new T.Group();globe.name='DM Reser glass paperweight';p.add(globe);globe.position.set(.296+.2032,.052,.074);globe.rotation.y=-.24;
   const glass=kit.material('Clear domed art glass',0xcde5ef,{transparent:true,opacity:.19,roughness:.08,metalness:.13,depthWrite:false});
   const colors=[0x8c2625,0x126063,0xd38c2a,0x172968,0x3a1611].map((c,i)=>kit.material('Glass ribbon '+i,c,{roughness:.18,metalness:.22}));
   const radius=.061;
