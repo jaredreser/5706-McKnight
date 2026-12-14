@@ -169,6 +169,69 @@ const tvProbe={controller:null,updateTimes:[],loadImage:async()=>fixturePhoto,cr
 globalThis.__tvAppProbe=tvProbe;
 
 const temp=await fs.mkdtemp(path.join(os.tmpdir(),'mcknight-dom-'));
+async function verifyRuntimePerformance(model){
+  const checks=[],renderer=model.renderer,canvas=renderer.domElement;
+  const run=(duration,hz=144,beforeFrame)=>{
+    const start=clock,n=Math.round(duration*hz/1000);
+    for(let i=1;i<=n;i++){clock=start+i*1000/hz;beforeFrame?.(i);assert(frameQueue.length,'App keeps one RAF callback scheduled');frameQueue.shift()(clock);}
+  };
+  const key=(code,down=true)=>canvas.fire(down?'keydown':'keyup',{code});
+  const hidden=on=>{document.hidden=on;for(const fn of document.events.visibilitychange||[])fn({type:'visibilitychange',target:document});};
+  assert.equal(await tvProbe.controller.ready,true);for(let i=0;i<16;i++)await Promise.resolve();
+  model.tvSlideshow.setPlaying(false,clock);
+  assert.equal(model.scene.matrixWorldAutoUpdate,false);assert.equal(renderer.shadowMap.autoUpdate,false);
+  let worldUpdates=0;const originalUpdate=model.scene.updateMatrixWorld;
+  model.scene.updateMatrixWorld=function(...args){worldUpdates++;return originalUpdate.apply(this,args);};
+  run(1000);const settled=model.performance;assert(settled.rendered>=3,'Initial loading gets three frames');
+  const idleUpdates=worldUpdates;run(1000);const idle=model.performance;
+  assert.equal(idle.rendered,settled.rendered,'A static actual house stops requesting WebGL draws');
+  assert.equal(idle.shadowRefreshes,settled.shadowRefreshes,'A static actual house reuses shadows');
+  assert.equal(worldUpdates-idleUpdates,idle.ticks-settled.ticks,'Exactly one explicit scene matrix update per accepted tick');
+  assert(idle.ticks-settled.ticks<=31);checks.push('Actual static scene skips color and shadow draws after loading, with one matrix update and 30 Hz idle sampling');
+  const beforeDrag=model.performance,oldYaw=model.player.yaw;
+  canvas.fire('pointerdown',{pointerId:9,clientX:400,clientY:300,button:0});
+  run(1000,144,i=>canvas.fire('pointermove',{pointerId:9,clientX:400+i/10,clientY:300,button:0}));
+  canvas.fire('pointerup',{pointerId:9,clientX:415,clientY:300,button:0});
+  assert.notEqual(model.player.yaw,oldYaw);assert(model.performance.rendered-beforeDrag.rendered<=61);
+  assert.equal(model.performance.shadowRefreshes,beforeDrag.shadowRefreshes,'Camera drag reuses the unchanged sun depth map');
+  checks.push('Continuous 144 Hz pointer input redraws at most 60 Hz and reuses shadows');
+  const sidewalk=(model.site.sidewalk.z0+model.site.sidewalk.z1)/2;
+  model.chooseView('walk',[model.site.house.frontDoorX,sidewalk]);run(500);
+  const start=model.player,walkBefore=model.performance;key('ArrowUp');run(1000);key('ArrowUp',false);
+  const distance=start.z-model.player.z;
+  assert(Math.abs(distance-model.profile.walkSpeed)<model.profile.walkSpeed*.04,`Elapsed-time walk distance ${distance} vs ${model.profile.walkSpeed}`);
+  assert(model.performance.rendered-walkBefore.rendered<=61);checks.push('Walking speed is preserved at 144 Hz despite capped rendering');
+  const door=model.house.group.getObjectByName('frontLeft');
+  model.chooseView('walk',[model.site.house.frontDoorX,model.house.group.userData.frontDoor.z+3.5]);
+  const doorAngle=door.rotation.y,doorBefore=model.performance;key('ArrowUp');run(1200);key('ArrowUp',false);
+  assert(Math.abs(door.rotation.y-doorAngle)>.1,'Actual entrance door moves near the walker');
+  assert(model.performance.shadowRefreshes>doorBefore.shadowRefreshes,'Moving door refreshes its shadow');
+  model.chooseView('walk',[model.site.house.frontDoorX,sidewalk]);run(1600);
+  const stopped=model.performance;run(500);assert.equal(model.performance.shadowRefreshes,stopped.shadowRefreshes);
+  checks.push('Actual automatic door refreshes shadows during motion and settles back to reuse');
+  for(const year of [1981,1987,1981,1987]){
+    const before=model.performance;model.setYear(year);model.tvSlideshow.setPlaying(false,clock);run(700);
+    assert.equal(model.year,year);assert(model.performance.rendered>before.rendered);assert(model.performance.shadowRefreshes>before.shadowRefreshes);
+  }
+  checks.push('Repeated era changes redraw geometry/materials and regenerate shadows');
+  document.querySelector('#quality-toggle').fire('click');run(100);
+  assert.equal(renderer.shadowMap.enabled,false);const lighter=model.performance;run(300);assert.equal(model.performance.shadowRefreshes,lighter.shadowRefreshes);
+  document.querySelector('#quality-toggle').fire('click');run(100);assert.equal(renderer.shadowMap.enabled,true);assert(model.performance.shadowRefreshes>lighter.shadowRefreshes);
+  checks.push('Quality toggle refreshes restored shadows and does no disabled shadow work');
+  run(700);const beforeTexture=model.performance;
+  model.tvSlideshow.texture.needsUpdate=true;run(100);
+  assert(model.performance.rendered>beforeTexture.rendered);assert.equal(model.performance.shadowRefreshes,beforeTexture.shadowRefreshes);
+  checks.push('Actual opaque TV CanvasTexture update redraws its photo without a shadow pass');
+  key('ArrowUp');hidden(true);const beforeHidden=model.performance,pose={...model.player},tvCalls=tvProbe.updateTimes.length;
+  run(15000);
+  assert.equal(model.performance.rendered,beforeHidden.rendered);assert.equal(model.performance.shadowRefreshes,beforeHidden.shadowRefreshes);
+  assert.equal(tvProbe.updateTimes.length,tvCalls);assert.deepEqual(model.player,pose);
+  hidden(false);run(100);assert.equal(model.player.x,pose.x);assert.equal(model.player.z,pose.z);
+  checks.push('Hidden tab does no TV/simulation/render work and resumes without a walking jump or stuck key');
+  model.tvSlideshow.setPlaying(false,clock);run(600);
+  assert.equal(renderer.shadowPasses,model.performance.shadowRefreshes,'Mock consumes shadow needsUpdate like WebGL');
+  console.log(JSON.stringify({passed:true,scope:'Actual app and real scene under DOM/WebGL mocks, no GPU timing or visual-quality claim',checks,walkDistance:distance,statistics:model.performance},null,2));
+}
 try{
   let app=await fs.readFile(path.join(dist,'js/app.js'),'utf8');
   const slideshowImport="import {createTVPhotoSlideshow} from './tv-photo-slideshow.js';";
@@ -187,12 +250,16 @@ try{
   app=app.replace("import * as THREE from '../vendor/three.module.min.js';",`
     import * as RealTHREE from ${JSON.stringify(threeURL)};
     class MockRenderer{
-      constructor(){this.domElement=document.createElement('canvas');this.shadowMap={};this.capabilities={getMaxAnisotropy:()=>8};this.info={render:{calls:0,triangles:0},memory:{textures:0,geometries:0}};}
+      constructor(){this.domElement=document.createElement('canvas');this.shadowMap={autoUpdate:true,needsUpdate:false};this.shadowPasses=0;this.capabilities={getMaxAnisotropy:()=>8};this.info={render:{calls:0,triangles:0},memory:{textures:0,geometries:0}};}
       setSize(w,h){this.domElement.width=w;this.domElement.height=h;}
       setPixelRatio(){}
       setRenderTarget(target){this.target=target;}
       getRenderTarget(){return this.target??null;}
       render(scene,camera){
+        if(scene.matrixWorldAutoUpdate)scene.updateMatrixWorld();
+        if(this.shadowMap.enabled&&(this.shadowMap.autoUpdate||this.shadowMap.needsUpdate)){
+          this.shadowPasses++;scene.traverse(o=>{if(o.isLight&&o.castShadow)o.shadow.updateMatrices(o);});this.shadowMap.needsUpdate=false;
+        }
         this.info.render.calls++;
         if(this.target)this.mirrorPasses=(this.mirrorPasses||0)+1;
       }
@@ -203,6 +270,8 @@ try{
   app=app.replaceAll(/from '\.\/([^']+)'/g,(_,name)=>`from ${JSON.stringify(pathToFileURL(path.join(dist,'js',name)).href)}`);
   const entry=path.join(temp,'app-mocked.mjs');await fs.writeFile(entry,app);await import(pathToFileURL(entry).href);
   const model=window.mcknight;
+  if(process.argv.includes('--performance-only'))await verifyRuntimePerformance(model);
+  else{
   assert(model&&model.view===(explicitAerial?'aerial':'walk'),'Actual app defaults to Walk and honors an explicit aerial link');
   assert.equal(document.body.dataset.mode,explicitAerial?'aerial':'walk');
   assert.deepEqual(views.filter(button=>button.getAttribute('aria-pressed')==='true').map(button=>button.dataset.view),[explicitAerial?'aerial':'walk']);
@@ -1397,6 +1466,7 @@ try{
     'garage motion pauses with a hidden page and reverses for a visitor in the opening',
   ];
   console.log(JSON.stringify({passed:true,pointer:touchMode?'coarse':'fine',scope:'Actual app event/state integration with mocked DOM/renderer and fixture slideshow image I/O, not a WebGL or browser-layout test',checks,reachablePrompts,recoveredWalkers,recoveredCar:'jeep'},null,2));
+  }
 }finally{
   tvProbe.controller?.dispose();delete globalThis.__tvAppProbe;
   await fs.rm(temp,{recursive:true,force:true});

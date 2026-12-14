@@ -47,7 +47,8 @@ export function prepareCycleModel(THREE,{source,id,colliders,kind,wheelbase,whee
   // retain their exact local footprint. It also includes the folded stand.
   const localBounds=bounds.clone().applyMatrix4(inverseHome);
   const transformed=new THREE.Box3();
-  let riding=false;
+  const syncedPosition=new THREE.Vector3(),syncedQuaternion=new THREE.Quaternion(),syncedScale=new THREE.Vector3(),syncedParentMatrix=new THREE.Matrix4();
+  let riding=false,syncedParent=null;
   function sync(){
     group.updateMatrixWorld(true);
     // Rolling a circular wheel must not inflate its extent to the diagonal
@@ -65,9 +66,17 @@ export function prepareCycleModel(THREE,{source,id,colliders,kind,wheelbase,whee
       item.footprint[index][0]=x+lx*c+lz*s;item.footprint[index][1]=z-lx*s+lz*c;
     }
     bounds.min.toArray(item.geometryBounds.min);bounds.max.toArray(item.geometryBounds.max);
+    syncedPosition.copy(group.position);syncedQuaternion.copy(group.quaternion);syncedScale.copy(group.scale);
+    syncedParent=group.parent;if(group.parent)syncedParentMatrix.copy(group.parent.matrixWorld);
   }
   function updatePose({x=group.position.x,y=group.position.y,z=group.position.z,yaw=group.rotation.y,pitch=group.rotation.x,distance=0}={}){
     if(![x,y,z,yaw,pitch,distance].every(Number.isFinite))throw new TypeError('Cycle pose must be finite.');
+    group.parent?.updateWorldMatrix(true,false);
+    // Wheel travel and mounting still synchronize the authored moving parts.
+    // An exact stationary pose needs no matrix, collider or footprint rewrite.
+    if(distance===0&&x===group.position.x&&y===group.position.y&&z===group.position.z&&yaw===group.rotation.y&&pitch===group.rotation.x&&group.rotation.z===0&&
+      syncedPosition.equals(group.position)&&syncedQuaternion.equals(group.quaternion)&&syncedScale.equals(group.scale)&&
+      syncedParent===group.parent&&(!group.parent||syncedParentMatrix.equals(group.parent.matrixWorld)))return;
     group.position.set(x,y,z);group.rotation.set(pitch,yaw,0,'YXZ');
     for(const wheel of wheelPivots){
       wheel.angle=(wheel.angle-distance/wheel.radius)%(Math.PI*2);wheel.pivot.rotation.x=wheel.angle;

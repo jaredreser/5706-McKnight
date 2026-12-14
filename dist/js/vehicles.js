@@ -18,7 +18,7 @@ export function buildVehicles(THREE,site){
   // Inherited exemption preserves the authored paint, chrome and decals.
   group.userData.keepColor=true;
   const builders={mustang:buildMustang,volvo:buildVolvo,jeep:buildJeep,duster:buildPlymouthDuster};
-  const colliders=[],instances=[];
+  const colliders=[],instances=[],poseCache=new WeakMap();
   for(const placement of vehiclePlacements){
     const model=builders[placement.builder](THREE,{bodyStyle:placement.bodyStyle});
     const car=model.group;car.name=`parked-${placement.id}`;
@@ -45,13 +45,23 @@ export function buildVehicles(THREE,site){
     const instance=typeof vehicle==='string'?instances.find(v=>v.id===vehicle):vehicle;
     if(!instance||!instances.includes(instance))return false;
     const car=instance.group;
-    car.position.set(pose.x??car.position.x,pose.y??car.position.y,pose.z??car.position.z);
-    car.rotation.y=pose.yaw??car.rotation.y;
+    const x=pose.x??car.position.x,y=pose.y??car.position.y,z=pose.z??car.position.z,yaw=pose.yaw??car.rotation.y;
+    let synced=poseCache.get(instance);
+    if(synced)car.parent?.updateWorldMatrix(true,false);
+    // A seated driver still submits a pose while stopped. Keep the first sync
+    // and any changed transform, but avoid revisiting every mesh at rest.
+    if(synced&&x===car.position.x&&y===car.position.y&&z===car.position.z&&yaw===car.rotation.y&&
+      synced.position.equals(car.position)&&synced.quaternion.equals(car.quaternion)&&synced.scale.equals(car.scale)&&
+      synced.parent===car.parent&&(!car.parent||synced.parentMatrix.equals(car.parent.matrixWorld)))return true;
+    car.position.set(x,y,z);car.rotation.y=yaw;
     car.updateWorldMatrix(true,true);
     instance.bounds.copy(instance.localBounds).applyMatrix4(car.matrixWorld);
     // Do not replace these objects: the walking and driving worlds share them.
     const b=instance.bounds,c=instance.collider;
     Object.assign(c,{minX:b.min.x,maxX:b.max.x,minZ:b.min.z,maxZ:b.max.z,minY:b.min.y,maxY:b.max.y});
+    if(!synced){synced={position:new THREE.Vector3(),quaternion:new THREE.Quaternion(),scale:new THREE.Vector3(),parentMatrix:new THREE.Matrix4()};poseCache.set(instance,synced);}
+    synced.position.copy(car.position);synced.quaternion.copy(car.quaternion);synced.scale.copy(car.scale);
+    synced.parent=car.parent;if(car.parent)synced.parentMatrix.copy(car.parent.matrixWorld);
     return true;
   }
   let year=1987,perspective='parent';

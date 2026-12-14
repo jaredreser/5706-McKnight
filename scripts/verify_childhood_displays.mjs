@@ -59,11 +59,11 @@ for(let change=0;change<5;change++){
     model.update(.78/20);model.group.updateMatrixWorld(true);
     for(const mesh of uniformMeshes){
       if(!mesh.visible)continue;
-      const p=mesh.geometry.attributes.position;
-      for(let i=0;i<p.count;i+=3){
-        a.fromBufferAttribute(p,i).applyMatrix4(mesh.matrixWorld);
-        b.fromBufferAttribute(p,i+1).applyMatrix4(mesh.matrixWorld);
-        c.fromBufferAttribute(p,i+2).applyMatrix4(mesh.matrixWorld);
+      const p=mesh.geometry.attributes.position,index=mesh.geometry.index,count=index?.count??p.count;
+      for(let i=0;i<count;i+=3){
+        a.fromBufferAttribute(p,index?index.getX(i):i).applyMatrix4(mesh.matrixWorld);
+        b.fromBufferAttribute(p,index?index.getX(i+1):i+1).applyMatrix4(mesh.matrixWorld);
+        c.fromBufferAttribute(p,index?index.getX(i+2):i+2).applyMatrix4(mesh.matrixWorld);
         assert(!cutout.intersectsTriangle(triangle.set(a,b,c)),'The moving uniform intersects the enlarged cutout');
       }
     }

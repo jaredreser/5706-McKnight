@@ -32,7 +32,7 @@ let garmentClearance=0,triangles=0,supportRays=0;
 check('one image surface replaces all individual cards and the intermediate shelf',()=>{
   assert.equal(model.items.length,2);assert(shelf&&display);assert.equal(imageMeshes.length,1);
   const image=imageMeshes[0];
-  assert.equal(image.geometry.attributes.position.count,6);
+  assert.equal(image.geometry.index?.count??image.geometry.attributes.position.count,6);
   assert.deepEqual(image.userData.parts,['single complete toy collection image']);
   const parts=model.group.children.flatMap(mesh=>mesh.userData.parts||[]);
   assert.equal(parts.filter(name=>name==='single lower wooden toy tray').length,1);
@@ -154,7 +154,7 @@ check('the continuous scene remains visible through the actual doorway at walkin
 });
 
 const report={checks:results,physicalItems:model.items.length,collectionMembers:model.collectionMembers.length,
-  imageSurfaces:imageMeshes.length,imageTriangles:imageMeshes[0].geometry.attributes.position.count/3,
+  imageSurfaces:imageMeshes.length,imageTriangles:(imageMeshes[0].geometry.index?.count??imageMeshes[0].geometry.attributes.position.count)/3,
   shelfBounds:shelf.geometryBounds,displayBounds:display.geometryBounds,garmentClearance,
   walkingBodyClearance:model.colliders[0].minY-(floorPlan.floorY+1.85),supportRays,
   materialBatches:model.group.children.length,triangles,colliders:model.colliders.length,
