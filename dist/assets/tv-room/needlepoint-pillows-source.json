@@ -1,0 +1,357 @@
+{
+  "version": 1,
+  "method": "Direct unmodified file copies. Complete original photos are loaded as textures. Curved 3D cushion UVs sample only the original textile inside the dark binding; the cream photographic background is excluded geometrically.",
+  "source": "User-supplied needlepoint cushion reference images",
+  "imageGeneration": false,
+  "imageEdits": false,
+  "resampling": false,
+  "colorTreatment": "Original colors and stitch detail retained; front materials use white color multipliers and soft cloth roughness.",
+  "model": "Plump, double-sided 3D cushions with dark woven backs, sewn edge gussets and modeled piping. Hidden backs and physical dimensions are estimates.",
+  "eraOwnership": {
+    "1981": "family-sofa in the TV room",
+    "1987": "living-former-family-sofa in the living room"
+  },
+  "supersedes": "The old IMG_9946 fish-pillow.webp crop is retained as historical source data but is no longer used by the runtime.",
+  "sources": [
+    {
+      "key": "fishPillow",
+      "source": "E4BC01AD-1260-4D1B-AB99-259BDB1D0ECD.webp",
+      "published": "assets/tv-room/fish-needlepoint-pillow.webp",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 338220,
+      "sha256": "7ffb97a7e22d2eccec90b4a703800a32848cc5a93b0b4a0434630ba2ea9047cd",
+      "originalBytesPreserved": true,
+      "fabricBoundary": {
+        "bounds": [
+          60,
+          65,
+          1196,
+          1196
+        ],
+        "top": [
+          [
+            90,
+            65
+          ],
+          [
+            227,
+            82
+          ],
+          [
+            364,
+            104
+          ],
+          [
+            501,
+            117
+          ],
+          [
+            638,
+            123
+          ],
+          [
+            774,
+            122
+          ],
+          [
+            911,
+            113
+          ],
+          [
+            1048,
+            91
+          ],
+          [
+            1185,
+            70
+          ]
+        ],
+        "bottom": [
+          [
+            70,
+            1139
+          ],
+          [
+            209,
+            1144
+          ],
+          [
+            348,
+            1146
+          ],
+          [
+            487,
+            1149
+          ],
+          [
+            626,
+            1155
+          ],
+          [
+            765,
+            1164
+          ],
+          [
+            904,
+            1174
+          ],
+          [
+            1043,
+            1188
+          ],
+          [
+            1182,
+            1195
+          ]
+        ],
+        "left": [
+          [
+            70,
+            1139
+          ],
+          [
+            89,
+            1005
+          ],
+          [
+            112,
+            871
+          ],
+          [
+            120,
+            736
+          ],
+          [
+            127,
+            602
+          ],
+          [
+            120,
+            468
+          ],
+          [
+            110,
+            334
+          ],
+          [
+            96,
+            199
+          ],
+          [
+            90,
+            65
+          ]
+        ],
+        "right": [
+          [
+            1182,
+            1195
+          ],
+          [
+            1170,
+            1054
+          ],
+          [
+            1149,
+            914
+          ],
+          [
+            1127,
+            773
+          ],
+          [
+            1121,
+            633
+          ],
+          [
+            1130,
+            492
+          ],
+          [
+            1147,
+            351
+          ],
+          [
+            1175,
+            211
+          ],
+          [
+            1185,
+            70
+          ]
+        ]
+      }
+    },
+    {
+      "key": "greenYellowPillow",
+      "source": "DFF4A256-4051-4C81-AD97-CAC98602FE44.webp",
+      "published": "assets/tv-room/green-yellow-needlepoint-pillow.webp",
+      "width": 1312,
+      "height": 1199,
+      "bytes": 340484,
+      "sha256": "87346f7b9451d46323e124d1f4ae8bb469b3fe15adc81d365d0761a0cf8c2040",
+      "originalBytesPreserved": true,
+      "fabricBoundary": {
+        "bounds": [
+          80,
+          65,
+          1237,
+          1121
+        ],
+        "top": [
+          [
+            106,
+            65
+          ],
+          [
+            245,
+            82
+          ],
+          [
+            383,
+            114
+          ],
+          [
+            522,
+            123
+          ],
+          [
+            660,
+            134
+          ],
+          [
+            799,
+            132
+          ],
+          [
+            937,
+            118
+          ],
+          [
+            1076,
+            88
+          ],
+          [
+            1214,
+            76
+          ]
+        ],
+        "bottom": [
+          [
+            80,
+            1113
+          ],
+          [
+            225,
+            1114
+          ],
+          [
+            369,
+            1109
+          ],
+          [
+            514,
+            1104
+          ],
+          [
+            659,
+            1105
+          ],
+          [
+            803,
+            1108
+          ],
+          [
+            948,
+            1115
+          ],
+          [
+            1092,
+            1121
+          ],
+          [
+            1237,
+            1107
+          ]
+        ],
+        "left": [
+          [
+            80,
+            1113
+          ],
+          [
+            91,
+            982
+          ],
+          [
+            120,
+            851
+          ],
+          [
+            141,
+            720
+          ],
+          [
+            151,
+            589
+          ],
+          [
+            148,
+            458
+          ],
+          [
+            135,
+            327
+          ],
+          [
+            105,
+            196
+          ],
+          [
+            106,
+            65
+          ]
+        ],
+        "right": [
+          [
+            1237,
+            1107
+          ],
+          [
+            1220,
+            978
+          ],
+          [
+            1185,
+            849
+          ],
+          [
+            1166,
+            720
+          ],
+          [
+            1152,
+            592
+          ],
+          [
+            1146,
+            463
+          ],
+          [
+            1165,
+            334
+          ],
+          [
+            1203,
+            205
+          ],
+          [
+            1214,
+            76
+          ]
+        ]
+      }
+    }
+  ]
+}

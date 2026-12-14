@@ -29,19 +29,21 @@ check('south-window fish table has clear physical space in both childhood arrang
 check('large open bowl rests on the tabletop and holds exactly two visible modeled goldfish',()=>{
   near(bowl.geometryBounds.min[1],table.geometryBounds.max[1]);
   assert.equal(bowl.supportId,table.id);assert.equal(bowl.fishCount,2);assert.equal(fish.length,2);
-  assert(bowl.width>=.48&&bowl.height>=.38);
+  assert(bowl.width>=.48&&bowl.height>=.50,'The photographed stemmed bowl includes its glass pedestal');
+  assert.deepEqual(bowl.fishNames,['Sillundee','Killundee']);
   for(const f of fish){
     assert.equal(f.supportId,bowl.id);assert.equal(f.supportMode,'swimming');
-    assert(f.geometryBounds.max[0]-f.geometryBounds.min[0]>.24,'The goldfish is too small to read');
-    assert(f.geometryBounds.min[1]>floor+.64+.035,'A fish intersects the gravel or bowl bottom');
-    assert(f.geometryBounds.max[1]<floor+.64+.300,'A fish protrudes above the waterline');
+    const fishWidth=f.geometryBounds.max[0]-f.geometryBounds.min[0];
+    assert(fishWidth>.08&&fishWidth<.16,'Keep the approved small goldfish scale');
+    assert(f.geometryBounds.min[1]>floor+.64+.175,'A fish intersects the red gravel');
+    assert(f.geometryBounds.max[1]<floor+.64+bowl.waterLevel,'A fish protrudes above the waterline');
   }
   const names=[];
   model.group.traverse(o=>{if(o.userData.furnishingIds?.some(id=>fish.some(f=>f.id===id)))names.push(...o.userData.parts);});
   for(const i of [1,2])for(const part of ['plump oval body','upper fan tail','lower fan tail','dorsal fin','black pupil']){
     assert(names.includes(`Goldfish ${i} ${part}`),`Goldfish ${i} is missing its ${part}`);
   }
-  const profile=[[.014,.13],[.031,.164],[.089,.207],[.17,.229],[.235,.225],[.300,.201]];
+  const profile=bowl.waterProfile;
   const waterRadius=y=>{
     const j=profile.findIndex(([py])=>py>=y);assert(j>0,'Fish point outside the modeled water');
     const [ay,ar]=profile[j-1],[by,br]=profile[j];return ar+(br-ar)*(y-ay)/(by-ay);
@@ -61,9 +63,14 @@ check('the bowl uses simple transparent surfaces and the full addition follows t
   const materials=[];model.group.traverse(o=>{if(o.userData.furnishingIds?.includes(bowl.id))materials.push(o.material);});
   assert(materials.some(m=>m.name==='Goldfish bowl clear glass'&&m.transparent&&m.opacity<.2));
   assert(materials.some(m=>m.name==='Goldfish bowl pale clear water'&&m.transparent&&m.opacity<.2));
+  assert(materials.some(m=>m.name==='Goldfish bowl red aquarium gravel'),'The bowl needs the photographed red gravel');
+  assert(materials.some(m=>m.name==='Fishbowl green seaweed leaves'),'The bowl needs green seaweed');
   assert(materials.every(m=>m.isMeshStandardMaterial&&!m.transmission),'The fish bowl cannot add a costly transmission render');
+  const names=model.interactives.find(target=>target.id==='child-goldfish-names');assert(names);
   for(const year of [1981,1987,2026]){
     model.setEra(year);
+    assert.equal(names.isAvailable(),year!==2026);
+    assert.equal(names.activate(),year!==2026?'These fish are named Sillundee and Killundee.':null);
     for(const i of [table,bowl,...fish])assert.equal(i.active,year!==2026);
     model.group.traverse(o=>{if(o.userData.furnishingIds?.some(id=>[table,bowl,...fish].some(i=>i.id===id)))assert.equal(o.visible,year!==2026);});
   }

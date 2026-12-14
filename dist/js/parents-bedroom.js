@@ -4,8 +4,15 @@ import {createFurnishingKit} from './furnishing-kit.js';
 
 export const mirrorName='East dresser arched silver glass';
 export const chestHeight=4.5*.3048;
+export const shipPaintingArtwork={
+  url:new URL('../assets/bedroom/ship-painting.webp',import.meta.url),
+  width:1448,height:1086,
+  reference:'9290F2DB-1904-4790-86FE-449B743E9D0F.webp',
+  textureKey:'shipPaintingTexture',
+  name:'Parents bedroom supplied gold-framed ship painting',
+};
 
-export function buildParentsBedroom(T,site,plan,{lacquerBoxTexture=null}={}){
+export function buildParentsBedroom(T,site,plan,{lacquerBoxTexture=null,shipPaintingTexture=null}={}){
   const kit=createFurnishingKit(T,plan,'Parents bedroom');
   const {box,cylinder:cyl,mesh,material:mat}=kit, pi=Math.PI, sides=[-1,1];
   const walnut=mat('Bedroom figured walnut',0x865032,{roughness:.38});
@@ -328,7 +335,8 @@ export function buildParentsBedroom(T,site,plan,{lacquerBoxTexture=null}={}){
     }else book(p,.052,.672,.123,.149,.104,.021,amber,-.23);
   }
   bedside(true);bedside(false);
-  // Only the lower edges of the two framed prints survive in the footage.
+  // The print above the headboard remains inferred from its surviving edge.
+  // Jared has supplied the actual framed ship painting for the opposite wall.
   const print=mat('Muted landscape study',0xffffff);
   canvasMap(print,512,256,c=>{
     const sky=c.createLinearGradient(0,0,0,256);sky.addColorStop(0,'#9fbdc2');sky.addColorStop(.58,'#fbe1b2');sky.addColorStop(1,'#ece3c5');c.fillStyle=sky;c.fillRect(0,0,512,256);
@@ -339,28 +347,29 @@ export function buildParentsBedroom(T,site,plan,{lacquerBoxTexture=null}={}){
       c.lineTo(512,256);c.fill();
     });
   });
-  const water=mat('Evening landscape',0xfff4e7);
-  canvasMap(water,512,256,c=>{
-    c.fillStyle='#f0dab0';c.fillRect(0,0,512,256);
-    c.fillStyle='#ba7952';c.beginPath();c.arc(172,88,31,0,2*pi);c.fill();
-    c.fillStyle='#c0ac78';c.fillRect(0,154,512,102);
-    for(let i=0;i<140;i++){
-      c.fillStyle=['#d3b378','#dfc799','#edd2a4'][i%3];c.fillRect((i*137)%500,156+(i*53)%100,12+(i*7)%35,3);
-    }
-    for(let i=0;i<60;i++){
-      const x=i*9.5-15,y=154+7*Math.sin(i/6),h=30+40*Math.cos(i*.115)+42*Math.sin(i*6.6)**2;
-      c.fillStyle=i%2?'#635b3d':'#7c754d';
-      c.beginPath();c.moveTo(x-22,y);c.lineTo(x,y-Math.max(12,h));c.lineTo(x+15,y);c.fill();
-    }
-  });
-  for(const south of [false,true]){
-    const p=item(south?'south-print':'bed-print','Framed landscape',south?5.78:5.76,south?-12.39:-15.834,.76,.042,.452,'art',
-      'Frame position inferred from the edge above the furniture. Landscape is illustrative.',{collide:false,yaw:south?pi:0,bottom:south?1.653:1.53});
-    box(p,'Walnut picture frame',.76,.45,.027,0,.226,0,mahogany);
-    box(p,'Gilt frame lining',.737,.427,.008,0,.226,.014,brass);
-    box(p,'Paper mat',.722,.41,.005,0,.226,.019,ivory);
-    mesh(p,'Small landscape',new T.PlaneGeometry(.62,.31),south?water:print,0,.226,.022);
-  }
+  const bedPrint=item('bed-print','Framed landscape',5.76,-15.834,.76,.042,.452,'art',
+    'Frame position inferred from the edge above the furniture. Landscape is illustrative.',{collide:false,bottom:1.53});
+  box(bedPrint,'Walnut picture frame',.76,.45,.027,0,.226,0,mahogany);
+  box(bedPrint,'Gilt frame lining',.737,.427,.008,0,.226,.014,brass);
+  box(bedPrint,'Paper mat',.722,.41,.005,0,.226,.019,ivory);
+  mesh(bedPrint,'Small landscape',new T.PlaneGeometry(.62,.31),print,0,.226,.022);
+
+  // The complete supplied image already contains its gold frame. A thin
+  // backing gives it real depth without adding a second visible frame.
+  const shipWidth=.88,shipHeight=shipWidth*shipPaintingArtwork.height/shipPaintingArtwork.width;
+  const southWall=plan.walls?.find(w=>w.id==='master-south');
+  const shipZ=(southWall?.a[1]??-12.3)-(southWall?.thickness??plan.wallThickness??.12)/2-.017;
+  const ship=item('ship-painting','Gold-framed ship painting above the tall chest',high.position.x,shipZ,
+    shipWidth,.029,shipHeight,'art',
+    'Jared supplied the complete ship painting with its gold frame for the wall opposite the bed. Original pixels and 4:3 proportions are preserved. The estimated 0.88 m width is centered above the tall walnut chest, clear of its keepsakes and the ceiling.',
+    {collide:false,yaw:pi,bottom:1.62,category:'wall-art',eras:[1981,1987],
+      sourceImage:shipPaintingArtwork.reference,centeredAboveId:'master-tall-chest',facesId:'master-bed',
+      suppliedFramePreserved:true,dimensionsEstimated:true});
+  const shipEdge=mat('Ship painting shallow gilt edge',0x9a6e2e,{roughness:.52,metalness:.32,wood:false});
+  box(ship,'Thin backing behind the supplied ship frame',shipWidth,shipHeight,.028,0,shipHeight/2,0,shipEdge);
+  const shipFace=mat('Original ship painting and complete gold frame',shipPaintingTexture?0xffffff:0x9aafb6,{roughness:.9,wood:false});
+  if(shipPaintingTexture){shipFace.map=shipPaintingTexture;shipFace.needsUpdate=true;}
+  mesh(ship,'Complete supplied gold frame and ship painting',new T.PlaneGeometry(shipWidth,shipHeight),shipFace,0,shipHeight/2,.015).castShadow=false;
 
   const chair=item('needlepoint','Floral needlepoint armchair',4.292,-15.411,.552,.592,.965,'chair',
     'The chair turns toward the foot of the bed just north of the closet opening. Rose pattern interpreted from IMG_0130 and IMG_0131.',{yaw:.237});

@@ -1,12 +1,14 @@
 /* TV-room furniture reconstructed from Jared's family photographs.
  * IMG_9947: dusty blue, fine vertical upholstery channels and a plush panda.
- * IMG_9946: sofa cushions, skirt and printed fish pillow.
+ * IMG_9946: sofa cushions and skirt. Jared's later complete needlepoint
+ * photographs supply the fish/octopus and green/yellow throw-pillow fronts.
  * IMG_9944 / IMG_9960: striped wooden armchairs, rug and little honey-wood table.
  * IMG_0105 / IMG_0027: east-facing views of the geometric rug and chair upholstery.
  * Metre dimensions and incomplete views remain calibrated interpretations.
  */
 import {createFurnishingKit} from './furnishing-kit.js';
 import {tvRoomLayout} from './tv-room-layout.js';
+import {tvRoomArtwork} from './tv-room-photo-assets.js';
 
 const textureCaches=new WeakMap();
 function canvasMap(THREE,key,width,height,draw,{linear=false,repeat=true}={}){
@@ -55,7 +57,14 @@ function upholsteryMaps(THREE){
     ctx.fillStyle='#5d7980';ctx.fillRect(0,0,w,h);
     for(let i=0;i<w;i+=3){ctx.fillStyle='rgba(236,240,218,.07)';ctx.fillRect(i,0,1,h);ctx.fillStyle='rgba(28,40,43,.05)';ctx.fillRect(0,i,w,1);}
   });
-  return {blue,blueBump,stripes,plain};
+  const needlepointBump=canvasMap(THREE,'Needlepoint pillow dark backing woven thread relief',128,128,(ctx,w,h)=>{
+    ctx.fillStyle='#777777';ctx.fillRect(0,0,w,h);
+    for(let y=0;y<h;y+=8)for(let x=0;x<w;x+=8){
+      ctx.strokeStyle='#999999';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x+1,y+6);ctx.lineTo(x+6,y+1);ctx.stroke();
+      ctx.strokeStyle='#5c5c5c';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+2,y+7);ctx.lineTo(x+7,y+2);ctx.stroke();
+    }
+  },{linear:true});
+  return {blue,blueBump,stripes,plain,needlepointBump};
 }
 
 export function buildTVRoomFurniture(THREE,site,plan,assets={}){
@@ -72,9 +81,11 @@ export function buildTVRoomFurniture(THREE,site,plan,assets={}){
   const plainBlue=fabric('TV-room plain dusty blue cushion',0x5d7980,maps.plain);
   const bluePiping=kit.material('TV-room blue upholstery welting',0x597b83,{roughness:.92,wood:false});
   const stripePiping=kit.material('TV-room dark corded cushion welting',0x805645,{roughness:.93,wood:false});
-  const darkFabric=kit.material('TV-room fish-pillow dark textile sides',0x343a37,{roughness:.97,wood:false});
-  const fishMat=kit.material('TV-room photographed fish-pillow front',assets.fishPillowTexture?0xffffff:0x383c36,{roughness:.94,wood:false});
-  if(assets.fishPillowTexture){fishMat.map=assets.fishPillowTexture;fishMat.color.setHex(0xffffff);fishMat.needsUpdate=true;}
+  const darkFabric=kit.material('Needlepoint pillows dark navy woven backs and edges',0x252a30,{roughness:.97,wood:false});
+  const needlepointPiping=kit.material('Needlepoint pillows dark sewn binding',0x1f232a,{roughness:.96,wood:false});
+  for(const mat of [darkFabric,needlepointPiping]){mat.bumpMap=maps.needlepointBump;mat.bumpScale=.00035;}
+  const fishMat=fabric('Original golden fish and octopus needlepoint front',0x252a30,assets.fishPillowTexture,assets.fishPillowTexture);
+  const patternedMat=fabric('Original green and yellow needlepoint front',0x53613b,assets.greenYellowPillowTexture,assets.greenYellowPillowTexture);
   const chairWood=kit.material('TV-room curved warm walnut chair frame',0x805332,{roughness:.43});
   const chairEdge=kit.material('TV-room dark chair wood moulding',0x573925,{roughness:.48});
   const honey=kit.material('TV-room honey wood little table',0xb17c3e,{roughness:.48});
@@ -119,11 +130,28 @@ export function buildTVRoomFurniture(THREE,site,plan,assets={}){
   function ellipsoid(parent,name,x,y,z,sx,sy,sz,mat,segments=12){
     const mesh=kit.mesh(parent,name,new THREE.SphereGeometry(1,segments,8),mat,x,y,z);mesh.scale.set(sx,sy,sz);return mesh;
   }
-  function cushion(parent,name,w,h,d,mat,{frontMat=mat,period=.216,printed=false,piping=bluePiping,segments=14}={}){
+  function cushion(parent,name,w,h,d,mat,{frontMat=mat,period=.216,printed=false,photoArt=null,piping=bluePiping,segments=14}={}){
     const body=new THREE.Group();body.name=name;parent.add(body);
     const seam=.008,faceDepth=d/2-seam,edgePoints=[];
+    function edgePoint(points,t){
+      const scaled=t*(points.length-1),i=Math.min(points.length-2,Math.floor(scaled)),f=scaled-i;
+      const p0=points[Math.max(0,i-1)],p1=points[i],p2=points[i+1],p3=points[Math.min(points.length-1,i+2)];
+      return [0,1].map(k=>.5*((2*p1[k])+(-p0[k]+p2[k])*f+(2*p0[k]-5*p1[k]+4*p2[k]-p3[k])*f*f+(-p0[k]+3*p1[k]-3*p2[k]+p3[k])*f*f*f));
+    }
+    function photoPoint(u,v){
+      const b=photoArt.fabricBoundary,bottom=edgePoint(b.bottom,u),top=edgePoint(b.top,u),left=edgePoint(b.left,v),right=edgePoint(b.right,v);
+      const bl=b.bottom[0],br=b.bottom.at(-1),tl=b.top[0],tr=b.top.at(-1);
+      // Curved boundary mapping stays inside the photographed textile. The
+      // same coordinates shape a stuffed 3D front, rather than a photo board.
+      return [0,1].map(k=>(1-v)*bottom[k]+v*top[k]+(1-u)*left[k]+u*right[k]-
+        ((1-u)*(1-v)*bl[k]+u*(1-v)*br[k]+(1-u)*v*tl[k]+u*v*tr[k]));
+    }
     function point(u,v,sign){
-      const x=(u-.5)*w*(1-.075*(Math.abs(v-.5)*2)**8),y=(v-.5)*h*(1-.075*(Math.abs(u-.5)*2)**8);
+      let x=(u-.5)*w*(1-.075*(Math.abs(v-.5)*2)**8),y=(v-.5)*h*(1-.075*(Math.abs(u-.5)*2)**8);
+      if(photoArt){
+        const [px,py]=photoPoint(u,v),[x0,y0,x1,y1]=photoArt.fabricBoundary.bounds;
+        x=(px-(x0+x1)/2)/(x1-x0)*w;y=((y0+y1)/2-py)/(y1-y0)*h;
+      }
       const bulge=Math.max(0,Math.sin(Math.PI*u)*Math.sin(Math.PI*v))**.52;
       return [x,y,sign*(seam+faceDepth*bulge)];
     }
@@ -131,7 +159,8 @@ export function buildTVRoomFurniture(THREE,site,plan,assets={}){
       const positions=[],uv=[],indices=[];
       for(let j=0;j<=segments;j++)for(let i=0;i<=segments;i++){
         const u=i/segments,v=j/segments,p=point(u,v,sign);positions.push(...p);
-        uv.push(...(printed&&sign===1?[u,v]:[p[0]/period,p[1]/period]));
+        if(photoArt&&sign===1){const [px,py]=photoPoint(u,v);uv.push(px/photoArt.width,1-py/photoArt.height);}
+        else uv.push(...(printed&&sign===1?[u,v]:[p[0]/period,p[1]/period]));
       }
       for(let j=0;j<segments;j++)for(let i=0;i<segments;i++){
         const a=j*(segments+1)+i,b=a+1,c=a+segments+2,e=a+segments+1;
@@ -156,7 +185,7 @@ export function buildTVRoomFurniture(THREE,site,plan,assets={}){
   }
 
   const sofa=kit.item({id:'family-sofa',name:'Blue skirted sofa with year-specific upholstery',roomId:'family',...tvRoomLayout.sofa,width:2.08,depth:.86,height:.98,symbol:'sofa',
-    sourcePhotos:['IMG_9946.jpeg','IMG_9947.jpeg','IMG_0116.jpeg'],notes:'Ribbed teal and fish cushion in 1981. In 1987 the lighter blue couch has three loose backs, a split skirt and rose cushions at both ends. Both use the established 2.08 m span.'});
+    sourcePhotos:['IMG_9946.jpeg','IMG_9947.jpeg','IMG_0116.jpeg',tvRoomArtwork.fishPillow.reference,tvRoomArtwork.greenYellowPillow.reference],notes:'Ribbed teal sofa with the supplied fish/octopus and green/yellow needlepoint pillows in 1981. Both pillows follow this original sofa into the living room in the later setting. The replacement 1987 family-room couch has three loose backs, a split skirt and rose cushions at both ends. Both couches use the established 2.08 m span.'});
   function addEarlySofa(sofa){
     for(const x of [-.88,.88])for(const z of [-.29,.29])roundedBox(sofa,'Sofa concealed wooden foot',.052,.075,.052,x,.045,z,chairEdge,.008);
     roundedBox(sofa,'Sofa upholstered spring base',2.01,.25,.76,0,.25,.005,blue,.055);
@@ -184,9 +213,13 @@ export function buildTVRoomFurniture(THREE,site,plan,assets={}){
     }
     skirt(0);skirt(-1);skirt(1);
     rail(sofa,'Sofa skirt top welt',[[-1.005,.365,.398],[0,.365,.398],[1.005,.365,.398]],.003,bluePiping,{segments:24,radial:5});
-    const pillowAspect=assets.fishPillowAspect||26/25;
-    const fish=cushion(sofa,'Original photographed fish throw pillow',.42,.42/pillowAspect,.102,darkFabric,{frontMat:fishMat,printed:true,piping:darkFabric,segments:18});
-    fish.position.set(.59,.717,-.075);fish.rotation.set(-.16,.075,.055);
+    const pillowHeight=(art,width)=>{const [x0,y0,x1,y1]=art.fabricBoundary.bounds;return width*(y1-y0)/(x1-x0);};
+    const fish=cushion(sofa,'Original photographed fish and octopus needlepoint pillow',.42,pillowHeight(tvRoomArtwork.fishPillow,.42),.128,darkFabric,
+      {frontMat:fishMat,photoArt:tvRoomArtwork.fishPillow,piping:needlepointPiping,segments:24});
+    fish.position.set(.59,.6934,-.075);fish.rotation.set(-.16,.075,.055);
+    const patterned=cushion(sofa,'Original photographed green and yellow needlepoint pillow',.40,pillowHeight(tvRoomArtwork.greenYellowPillow,.40),.126,darkFabric,
+      {frontMat:patternedMat,photoArt:tvRoomArtwork.greenYellowPillow,piping:needlepointPiping,segments:24});
+    patterned.position.set(.03,.6803,-.065);patterned.rotation.set(-.18,-.07,-.065);
     // The photographed handset stays a modest object on the sofa arm.
     const remote=new THREE.Group();remote.name='Small remote resting on sofa arm';remote.position.set(-.944,.668,.05);remote.rotation.y=.13;sofa.add(remote);
     roundedBox(remote,'Remote warm casing',.066,.024,.176,0,.012,0,remoteEdge,.011);
@@ -238,11 +271,11 @@ export function buildTVRoomFurniture(THREE,site,plan,assets={}){
 
   // Jared remembers moving the original sofa into the front living room
   // when the later pale-blue sofa replaced it here. Reuse the same builder,
-  // fabric maps, sewn cushions and fish pillow instead of a generic couch.
+  // fabric maps, sewn cushions and both photographed needlepoint pillows.
   const formerSofa=kit.item({id:'living-former-family-sofa',name:'Original teal family sofa moved to the living room',roomId:'living',
     x:-1.76,z:-6.23,yaw:0,width:2.08,depth:.86,height:.98,symbol:'sofa',eras:[1987],
-    sourcePhotos:['IMG_9946.jpeg','IMG_9947.jpeg'],confirmedPlacement:true,
-    notes:'Jared confirms that the old 1981 family-room couch moved to the north wall of the living room, facing south, in the later setting. It reuses the identical early-sofa geometry, teal ribbed fabric, cushions, skirt, fish pillow and remote. The 1981 family-room sofa and its separate baby-year panda remain in their original room. Placement offsets are fitted to the north wall and Lincoln desk.'});
+    sourcePhotos:['IMG_9946.jpeg','IMG_9947.jpeg',tvRoomArtwork.fishPillow.reference,tvRoomArtwork.greenYellowPillow.reference],confirmedPlacement:true,
+    notes:'Jared confirms that the old 1981 family-room couch moved to the north wall of the living room, facing south, in the later setting. It reuses the identical early-sofa geometry, teal ribbed fabric, cushions, skirt, both original fish/octopus and green/yellow needlepoint pillows, and remote. The 1981 family-room sofa and its separate baby-year panda remain in their original room. Placement offsets are fitted to the north wall and Lincoln desk. The user describes the move as 1986; the established later-era key remains 1987.'});
   addEarlySofa(formerSofa);
   dateMeshes(formerSofa,1987);
 
@@ -490,18 +523,25 @@ export function buildTVRoomFurniture(THREE,site,plan,assets={}){
     const tuft=kit.box(rug,'Knotted rug fringe',len,.004,.017,s*(1.496+len/2),.003,z,wool);
     tuft.rotation.y=.19*Math.sin(i*.79);tuft.castShadow=false;
   }
-  const result=kit.finish();result.group.userData.note='TV-room seating and table from family photographs; estimated dimensions and documented source crops.';
-  result.group.userData.photoDetails={sourcePhotos:['IMG_9947.jpeg','IMG_9960.jpeg','IMG_0105.jpeg','IMG_0027.jpeg'],eras:[1981,1987],pandaId:'family-sofa-panda',tableSupportId:'family-end-table',tableTopAboveFloor:tableHeight,
-    tableDetailIds:[],tableClearedByUser:true,relocatedSofaId:'living-former-family-sofa',collisions:'The empty small table is walk-through. The family sofa keeps its normal collider; the relocated original sofa has a separate living-room collider active only in 1987.'};
+  const result=kit.finish();result.group.userData.note='TV-room seating and table from family photographs; estimated dimensions and documented original needlepoint textures.';
+  result.group.userData.photoDetails={sourcePhotos:['IMG_9947.jpeg','IMG_9960.jpeg','IMG_0105.jpeg','IMG_0027.jpeg',tvRoomArtwork.fishPillow.reference,tvRoomArtwork.greenYellowPillow.reference],eras:[1981,1987],pandaId:'family-sofa-panda',tableSupportId:'family-end-table',tableTopAboveFloor:tableHeight,
+    tableDetailIds:[],tableClearedByUser:true,relocatedSofaId:'living-former-family-sofa',
+    needlepointPillows:{countPerOriginalSofa:2,ownerByEra:{1981:'family-sofa',1987:'living-former-family-sofa'},
+      sources:[tvRoomArtwork.fishPillow.reference,tvRoomArtwork.greenYellowPillow.reference],
+      construction:'Plump double-sided sewn cushions with dark piping, woven backs and original photographed front pixels; curved mesh UVs stay inside the textile borders',
+      photographsAltered:false,creamBackgroundMapped:false,addedColliders:0,
+      placement:'Fish and octopus pillow at the original end position, green/yellow pillow on the middle seat clear of the panda and remote',
+      eraNote:'The requested later move is described as 1986; the established later setting remains keyed 1987.'},
+    collisions:'Both needlepoint pillows are supported parts of the existing original sofa and add no collider. Seating and the empty small table retain the shared walk-through behavior.'};
   result.group.userData.scaleRefinement={sourcePhotos:['IMG_0027.jpeg','IMG_0040.jpeg','IMG_0041.jpeg'],globalScaleChanged:false,roomWallsChanged:true,existingFurnitureSizesRetained:true,
     sofa:tvRoomLayout.sofa,eastChair:tvRoomLayout.eastChair,snackTable:tvRoomLayout.snackTable,
     chairDimensions:[.74*.94,.80*.93,1.19*.90],sofaDimensions:[2.08,.86,.98],rugDimensions:[3.12,3.50],
     notes:'The west partition moves 0.65 m toward the kitchen. The sofa, snack table, west corner and north striped chair follow it with their sizes and relative gaps intact. The east chair and fixed TV stay in place, and the unchanged-size rug recenters within the larger room. Interior partition dimensions and object positions remain estimates.'};
   return {...result,notes:[
-    'Blue sofa fabric, piped cushions and floor skirt follow IMG_9946.jpeg and IMG_9947.jpeg. The fish-pillow front is a cropped texture supplied by the asset loader.',
+    'Blue sofa fabric, piped cushions and floor skirt follow IMG_9946.jpeg and IMG_9947.jpeg. The fish/octopus and green/yellow needlepoint pillows use Jared’s later complete supplied images byte-for-byte. Curved mesh UVs exclude the cream photograph backgrounds; sewn geometry and dark cloth backs supply their thickness.',
     'The two striped wood-framed chairs and plain blue cushion follow IMG_9944.jpeg, IMG_9960.jpeg and IMG_0027.jpeg. Their previously refined 0.696×0.744×1.071 m envelopes and roughly 0.440 m seat height are retained. The east chair now sits square against its wall, reducing its intrusion into the center of the room.',
     'The little honey-wood table retains its estimated 0.70×0.55×0.51 m dimensions and moves closer to the sofa for seated use. The 3.12×3.50 m cream/tan rug has the thin brown angular border and dark elongated arrow/diamond motifs from IMG_0027. Exact rug size and hidden design are estimates.',
     'IMG_9947 supplies the original sofa’s black-and-white plush panda in 1981. Jared requests that the center table be completely empty in both years, so its former bowls, popcorn and miniature toys are removed.',
-    'The early teal sofa reappears against the north living-room wall, facing south, in 1987. It uses the identical early-sofa builder and materials; the later pale-blue family-room sofa keeps its own position.',
+    'The early teal sofa and both needlepoint pillows reappear against the north living-room wall, facing south, in the existing 1987 setting. They use the identical early-sofa builder and materials; the later pale-blue family-room sofa keeps its own position and rose cushions.',
   ]};
 }

@@ -239,7 +239,7 @@ try{
   assert.equal(await tvProbe.controller.ready,true,'The actual app supplies a nonempty photo catalog');
   for(let i=0;i<16;i++)await Promise.resolve();
   assert.equal(model.tvSlideshow.getState().total,57,'All 57 unique photos reach the actual app controller');
-  assert.equal(model.furnishings.interactives.length,6,'TV, computer, incense burner, clothes rail, vanity stool and racing set have independent interactions');
+  assert.equal(model.furnishings.interactives.length,7,'TV, computer, incense burner, clothes rail, vanity stool, racing set and named goldfish have independent interactions');
   const television=model.furnishings.interactives.find(target=>target.id==='family-tv-power');
   const computer=model.furnishings.interactives.find(target=>target.id==='office-computer-power');
   assert.equal(television.getState().on,true,'TV starts on');
@@ -1006,7 +1006,7 @@ try{
 
   const onyx=model.neighborhood.interactives.find(target=>target.id==='neighbor-onyx');assert(onyx);
   for(const year of [1981,1987,2026])for(const role of ['baby','child']){
-    clickYear(year);model.setPerspective(role);model.chooseView('walk',[onyx.x,onyx.z+1.2]);tick(9);
+    clickYear(year);model.setPerspective(role);model.chooseView('walk',[onyx.viewingPoint.x,onyx.viewingPoint.z]);tick(9);
     assert.equal(document.querySelector('#interact-label').textContent,'Check on Onyx');
     if(touchMode)document.querySelector('#interact').fire('click');else space();tick(1);
     assert.equal(document.querySelector('#interaction-message').textContent,'Onyx is sleeping.');assert(!document.querySelector('#interaction-message').hidden);

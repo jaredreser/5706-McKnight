@@ -1,6 +1,7 @@
 import {livingMaterials} from './living-dresser.js';
 import {hallPrints} from './entrance-desk.js';
 import {bathPicture} from './parents-bathroom.js';
+import {shipPaintingArtwork} from './parents-bedroom.js';
 import * as THREE from '../vendor/three.module.min.js';
 import {site, calibration, surfaceHeight} from './site.js';
 import {makeMaterials} from './materials.js';
@@ -87,7 +88,7 @@ const grounds=buildGrounds(THREE,site,mats);
 const neighborhood=buildNeighborhood(THREE,site,mats);
 const interior=buildInterior(THREE,site,floorPlan);
 const vehicles=buildVehicles(THREE,site);
-const bedroomPhotoAssets=createBedroomPhotoAssets(THREE, [utilityPosterArtwork,bathPicture,...bedroomVideoArt,...hallPrints,...livingMaterials]);
+const bedroomPhotoAssets=createBedroomPhotoAssets(THREE, [utilityPosterArtwork,bathPicture,shipPaintingArtwork,...bedroomVideoArt,...hallPrints,...livingMaterials]);
 const tvRoomPhotoAssets=createTVRoomPhotoAssets(THREE);
 const closetToyAssets=createClosetToyAssets(THREE);
 const disneyVHSAssets=createDisneyVHSAssets(THREE);
@@ -95,6 +96,7 @@ const familyDetailAssets=createFamilyDetailAssets(THREE);
 const tvSlideshow=createTVPhotoSlideshow(THREE,{slides:tvPhotoSlides});
 const furnishings=buildFurnishings(THREE,site,floorPlan,{...bedroomPhotoAssets,...tvRoomPhotoAssets,...closetToyAssets,...disneyVHSAssets,...familyDetailAssets,tvSlideshow,onTVPowerChange:on=>tvSlideshow.setPlaying(on&&!document.hidden)});
 const televisionPower=furnishings.interactives.find(target=>target.id==='family-tv-power');
+const goldfishNames=furnishings.interactives.find(target=>target.id==='child-goldfish-names');
 function refreshTVPlayback(){tvSlideshow.setPlaying(furnishings.getEra()!==2026&&televisionPower.getState().on&&!document.hidden);}
 document.addEventListener('visibilitychange',refreshTVPlayback);
 const backyard=buildBackyardMemories(THREE,site,()=>beginTimeTravel(),familyDetailAssets);
@@ -312,6 +314,7 @@ function resetControls(){
   input.clear();joyId=null;touches.clear();drag=null;pinchDistance=0;
   $('#joystick-knob').style.transform='';
   $('#interaction-message').hidden=true;
+  goldfishVisitActive=false;
 }
 function setJoy(e){const r=$('#joystick').getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/36,y=(e.clientY-r.top-r.height/2)/36;const d=Math.hypot(x,y);if(d>1){x/=d;y/=d;}input.setJoystick(x,y,performance.now());$('#joystick-knob').style.transform=`translate(${x*32}px,${y*32}px)`;}
 $('#joystick').addEventListener('pointerdown',e=>{if(joyId!==null)return;joyId=e.pointerId;e.currentTarget.setPointerCapture(joyId);setJoy(e);e.preventDefault();});
@@ -339,7 +342,17 @@ function ringTricycleBell(){
 $('#tricycle-bell').addEventListener('click',()=>{ringTricycleBell();canvas.focus({preventScroll:true});});
 
 let messageUntil=0;
+let goldfishVisitActive=false;
 function notifyPlayer(message){$('#interaction-message').textContent=message;$('#interaction-message').hidden=false;messageUntil=performance.now()+3100;}
+function updateGoldfishGreeting(now){
+  const available=view==='walk'&&!document.hidden&&!driving.active&&!cycles.active&&!play.active&&!timeTravel.active&&!computerArcade.active&&
+    furnishings.group.visible&&goldfishNames?.isAvailable()&&roomAt(walkPos.x,walkPos.z)?.id==='child';
+  const distance=goldfishNames?Math.hypot(walkPos.x-goldfishNames.x,walkPos.z-goldfishNames.z):Infinity;
+  if(!available||distance>1.85){goldfishVisitActive=false;return;}
+  if(!goldfishVisitActive&&distance<=goldfishNames.range&&visibleInteraction(goldfishNames)){
+    goldfishVisitActive=true;notifyPlayer(goldfishNames.approachMessage);messageUntil=now+5200;
+  }
+}
 function playerPose(){return {x:walkPos.x,y:walkPos.y,z:walkPos.z,yaw:walkYaw,pitch:walkPitch};}
 function placeWalker(point,profile=currentProfile()){
   walkPos.set(point.x,surfaceHeight(point.x,point.z)+profile.eyeHeight,point.z);
@@ -385,7 +398,7 @@ function visibleInteraction(target){
   if(length<.05)return true;
   const ray=new THREE.Ray(walkPos,direction.normalize()),hit=new THREE.Vector3();
   for(const c of colliders){
-    if(c.enabled===false||target.furnishingIds?.includes(c.furnishingId)||(target.doorId&&target.doorId===c.doorId))continue;
+    if(c.enabled===false||target.furnishingIds?.includes(c.furnishingId)||(target.doorId&&target.doorId===c.doorId)||target.visibleThroughSections?.includes(c.sectionId))continue;
     const box=new THREE.Box3(new THREE.Vector3(c.minX,c.minY??-10,c.minZ),new THREE.Vector3(c.maxX,c.maxY??15,c.maxZ));
     if(ray.intersectBox(box,hit)&&walkPos.distanceTo(hit)<length-.08)return false;
   }
@@ -526,7 +539,7 @@ function animate(now){
       interior.bedroomCloset.update(walkPos,dt);
       interior.closetDoors.update(walkPos,dt);
     }
-    if(frames%8===0)updatePlayHUD();
+    if(frames%8===0){updateGoldfishGreeting(now);updatePlayHUD();}
   }else if(view!=='walk'&&!isPlan())orbitCamera();
   if(!$('#interaction-message').hidden&&now>messageUntil)$('#interaction-message').hidden=true;
   // A plan is north-up. Other views report the actual viewing direction,

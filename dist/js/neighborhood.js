@@ -291,12 +291,21 @@ export function buildNeighborhood(THREE,site,mats={}){
   }
   const needleGeometry=new THREE.BufferGeometry();needleGeometry.setAttribute('position',new THREE.Float32BufferAttribute(needlePositions,3));needleGeometry.computeVertexNormals();needleGeometry.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(needlePositions.length/3*2),2));
   instances('Batched photographed gray pine needles',needleGeometry,pineNeedles,needleTransforms,needleColors);
-  // Use the adjacent modeled frontage, not a guessed historical address. The
-  // resting dog lies farther back in the side passage between that house and
-  // the shared fence, clear of the wall and the driveway on its other side.
+  // Jared places Onyx inside the western neighbor's fenced area. Keep the
+  // original sleeping model, facing and scale, but move its lawn anchor north
+  // of the wooden gate and close enough to the low chain link to see/check
+  // on him from the family's driveway without entering the neighbor's yard.
   const westNeighbor=config.lots.filter(lot=>lot.side==='north'&&lot.centerX<site.lot.x0).sort((a,b)=>b.centerX-a.centerX)[0];
-  const sleepingLabrador=westNeighbor?buildSleepingLabrador(THREE,{x:(westNeighbor.houseX+westNeighbor.width/2+site.lot.x0)/2,y:Y,z:westNeighbor.frontZ-4.35,yaw:-Math.PI/2,hostLotId:westNeighbor.id}):null;
-  if(sleepingLabrador)group.add(sleepingLabrador.group);
+  const westGateZ=site.drivewayGate?.z??site.fenceWestFrontZ??-12.00;
+  const sleepingLabrador=westNeighbor?buildSleepingLabrador(THREE,{x:site.lot.x0-.67,y:Y,z:westGateZ-1.55,yaw:-Math.PI/2,hostLotId:westNeighbor.id}):null;
+  if(sleepingLabrador){
+    group.add(sleepingLabrador.group);
+    const viewingPoint={x:site.lot.x0+.83,z:westGateZ-1.55};
+    sleepingLabrador.metadata.placement={area:'Inside the west neighbor’s fenced backyard',westFenceX:site.lot.x0,gateZ:westGateZ,
+      viewingPoint:{...viewingPoint},dimensionsEstimated:true,
+      source:'Jared requested Onyx inside the neighbor’s gated/fenced area, visible through the low chain link. The exact lawn anchor is estimated.'};
+    Object.assign(sleepingLabrador.interactives[0],{viewingPoint,visibleThroughSections:['west-chain-link']});
+  }
   const details=buildNeighborhoodDetails(THREE,site);group.add(details.group);colliders.push(...details.colliders);
   let stableMeshCount=0;group.traverse(object=>{if(object.isMesh)stableMeshCount++;});
   group.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(group);

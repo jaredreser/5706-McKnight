@@ -343,11 +343,18 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
   const folkFace=kit.mesh(hanging,'village folk textile face',new THREE.PlaneGeometry(paintingWidth,paintingHeight),folk,0,paintingHeight/2,-.0045);folkFace.rotation.y=Math.PI;folkFace.castShadow=false;
 
   const result=kit.finish();
+  const goldfishNames={id:'child-goldfish-names',name:'Sillundee and Killundee',
+    x:anchors.goldfish.x,z:anchors.goldfish.z,y:plan.floorY+anchors.goldfish.interactionY,range:1.35,
+    furnishingIds:['child-goldfish-table','child-goldfish-bowl',...anchors.goldfish.fishIds],
+    approachMessage:anchors.goldfish.approachMessage,
+    getPrompt:()=> 'Meet the goldfish',
+    isAvailable:()=>result.group.visible&&result.getEra()!==2026,
+    activate:()=>result.group.visible&&result.getEra()!==2026?anchors.goldfish.approachMessage:null};
   const wallBatches=result.group.children.filter(mesh=>mesh.material===wallPaint);
   let cutaway=false;
   const applyCutaway=()=>{for(const mesh of wallBatches)mesh.visible=result.group.visible&&!cutaway&&mesh.userData.eras.includes(result.getEra());};
   result.group.userData={...result.group.userData,referencePhotos:['IMG_9962.jpeg','IMG_9956.jpeg','IMG_9955.jpeg','IMG_9948.jpeg','IMG_9963(1).jpeg','IMG_0036.jpeg','IMG_0055.jpeg'],bedHeadDirection:'south',southWindowPreserved:true,folkTextileEvidence:bedroomFolkPainting.evidence,tableBinSupports};
-  return {...result,anchors,
+  return {...result,anchors,interactives:[goldfishNames],
     setEra(year){result.setEra(year);applyCutaway();return result.getEra();},
     setVisible(on){result.setVisible(on);applyCutaway();},
     setCutaway(on){cutaway=Boolean(on);applyCutaway();},notes:[
@@ -355,7 +362,7 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
     'Yellow mattress cover, dark bolster tied yellow, red gathered curtains and white louvers follow the family photographs.',
     'The low wooden table remains .36 m high at its established footprint and location. Four corner stacks replace its former wooden supports: each contains a red bottom, yellow middle and blue top open-front bin, with empty recessed interiors and molded stacking ribs, following IMG_0036 and Jared’s correction. Bin dimensions are scaled to the existing low table; its racing set, comic surface and conservative collider are unchanged.',
     'The rocker retains its open rolled scroll ends. The fan-shaped object near the white window louvers is omitted at Jared’s request.',
-    'A small wooden table stands beside the south window with a broad clear bowl and two large orange goldfish. The bowl uses simple transparent glass and water surfaces without live reflection or refraction rendering. It is present in both childhood years.',
+    'A small wooden table stands beside the south window with the stemmed glass fishbowl from IMG_0315, red gravel, green seaweed and two small goldfish named Sillundee and Killundee. Its name message appears on approach and can be repeated with Interact. The bowl remains in both childhood years with simple transparent glass and water.',
     'The airplane needlepoint hangs above the duck, slightly toward Pinocchio. The separate landscape painting formerly above the north desk has been removed at Jared’s request.',
     'The painting follows the specific composition in IMG_0055. Its .81 m width, photographed aspect and lower, slightly western position follow its relationship to the fixed shelf. Small hidden portions are reconstructed, and its earlier shared-era assignment is retained.',
     'White finish panels follow the entry, closet and window openings. They hide in cutaway views.',

@@ -1,0 +1,35 @@
+{
+  "reference": "9290F2DB-1904-4790-86FE-449B743E9D0F.webp",
+  "source": "User-supplied complete gold-framed ship painting",
+  "runtimeAsset": "assets/bedroom/ship-painting.webp",
+  "sourceSha256": "25cba32333a30a8da6710bc9dae084e7a3252301b843c533b4a8de256c5df3c7",
+  "runtimeSha256": "25cba32333a30a8da6710bc9dae084e7a3252301b843c533b4a8de256c5df3c7",
+  "dimensions": [
+    1448,
+    1086
+  ],
+  "aspectRatio": [
+    4,
+    3
+  ],
+  "method": "The supplied WebP is copied byte-for-byte. The entire image is mapped to one 4:3 plane; the pictured gold frame is preserved with a shallow backing behind it.",
+  "cropped": false,
+  "mirrored": false,
+  "reencoded": false,
+  "addedVisibleFrame": false,
+  "placement": {
+    "itemId": "master-ship-painting",
+    "roomId": "master",
+    "wall": "South wall, opposite the bed",
+    "centeredAboveId": "master-tall-chest",
+    "facesId": "master-bed",
+    "widthMetres": 0.88,
+    "heightMetres": 0.66,
+    "bottomAboveFloorMetres": 1.62,
+    "dimensionsEstimated": true,
+    "eras": [
+      1981,
+      1987
+    ]
+  }
+}

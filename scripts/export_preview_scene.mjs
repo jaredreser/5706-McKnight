@@ -1,5 +1,6 @@
 /** Export the actual browser model for offline Blender preview rendering. */
 import {bathPicture} from '../dist/js/parents-bathroom.js';
+import {shipPaintingArtwork} from '../dist/js/parents-bedroom.js';
 import {livingMaterials} from '../dist/js/living-dresser.js';
 import {hallPrints} from '../dist/js/entrance-desk.js';
 import {keepsakeArt,lacquerBoxArt,bedroomVideoArt} from '../dist/js/bedroom-photo-assets.js';
@@ -60,6 +61,7 @@ const tvPhotoIndex=Number(arg('--tv-photo-index','0'));
 const wardrobeOnly=process.argv.includes('--wardrobe-only');
 const closetToysOnly=process.argv.includes('--closet-toys-only');
 const includeLabels=process.argv.includes('--labels');
+const focusRooms=new Set(arg('--focus-rooms','').split(',').map(s=>s.trim()).filter(Boolean));
 const texturesDir=path.join(path.dirname(output),'textures');
 await fs.mkdir(texturesDir,{recursive:true});
 const require=createRequire(import.meta.url);
@@ -87,7 +89,7 @@ const photoAssets={airplaneTexture,airplaneAspect:airplaneArtwork.width/airplane
   const texture=new THREE.CanvasTexture(target);texture.colorSpace=THREE.SRGBColorSpace;texture.name=bedroomFolkPainting.name;
   photoAssets[bedroomFolkPainting.textureKey]=texture;photoAssets.folkPaintingAspect=image.width/image.height;
 }
-for(const art of [...Object.values(comicArtwork), ...bedroomVideoArt, ...hallPrints, ...livingMaterials, ...keepsakeArt, lacquerBoxArt, bathPicture, utilityPosterArtwork]){
+for(const art of [...Object.values(comicArtwork), ...bedroomVideoArt, ...hallPrints, ...livingMaterials, ...keepsakeArt, lacquerBoxArt, bathPicture, shipPaintingArtwork, utilityPosterArtwork]){
   const image=await canvas.loadImage(fileURLToPath(art.url));
   const target=canvas.createCanvas(image.width,image.height);target.getContext('2d').drawImage(image,0,0);
   const texture=new THREE.CanvasTexture(target);texture.colorSpace=THREE.SRGBColorSpace;texture.name=art.name ?? `Printed cover: ${art.title}`;
@@ -170,6 +172,14 @@ if(closetToysOnly){
 }else group.add(house.group,grounds.group,neighborhood.group,interior.group,vehicles.group,furnishings.group,backyard.group,photoProps.group);
 if(!roomPhotoView&&!tvRoomView&&!interiorView&&!vehiclesOnly&&!wardrobeOnly&&!closetToysOnly&&!frontEntryView&&!eastElevation&&!rearWindowView)group.add(buildDaylightSky(THREE));
 const propertyColor=vehiclesOnly||wardrobeOnly||closetToysOnly?null:applyPropertyColor(THREE,group,site.lot,{keepColorObjects:[house.group,interior.group,furnishings.group]});
+// Optional focused review keeps actual geometry and authored transforms while
+// omitting unrelated furniture batches from large interior preview exports.
+if(focusRooms.size){
+  const ids=new Set(furnishings.items.filter(item=>focusRooms.has(item.roomId)).map(item=>item.id));
+  furnishings.group.traverse(object=>{
+    if(object.isMesh&&object.userData.furnishingIds?.length&&!object.userData.furnishingIds.some(id=>ids.has(id)))object.visible=false;
+  });
+}
 group.updateMatrixWorld(true);
 const payload={
   format:'three-mesh-preview-v1',
@@ -186,6 +196,7 @@ for(const art of livingMaterials)payload.assetHashes['assets/living/'+art.filena
 for(const art of hallPrints)payload.assetHashes['assets/hall/'+art.filename]=createHash('sha256').update(await fs.readFile(fileURLToPath(art.url))).digest('hex');
 for(const art of bedroomVideoArt)payload.assetHashes['assets/bedroom/'+art.filename]=createHash('sha256').update(await fs.readFile(fileURLToPath(art.url))).digest('hex');
 payload.assetHashes['assets/bedroom/bathroom-flowers.webp']=createHash('sha256').update(await fs.readFile(fileURLToPath(bathPicture.url))).digest('hex');
+payload.assetHashes['assets/bedroom/ship-painting.webp']=createHash('sha256').update(await fs.readFile(fileURLToPath(shipPaintingArtwork.url))).digest('hex');
 payload.assetHashes['assets/bedroom/russian-box-lid.webp']=createHash('sha256').update(await fs.readFile(fileURLToPath(lacquerBoxArt.url))).digest('hex');
 payload.assetHashes['assets/utility/big-city-four.webp']=createHash('sha256').update(await fs.readFile(fileURLToPath(utilityPosterArtwork.url))).digest('hex');
 payload.assetHashes['assets/bedroom/'+bedroomFolkPainting.filename]=createHash('sha256').update(await fs.readFile(fileURLToPath(bedroomFolkPainting.url))).digest('hex');

@@ -4,25 +4,49 @@ import assert from 'node:assert/strict';
 import * as THREE from '../dist/vendor/three.module.min.js';
 import {site} from '../dist/js/site.js';
 import {buildNeighborhood} from '../dist/js/neighborhood.js';
+import {buildGrounds} from '../dist/js/grounds.js';
+import {getPerspectiveProfile} from '../dist/js/walk-view.js';
 import {applyPropertyColor} from '../dist/js/property-color.js';
 
-const model=buildNeighborhood(THREE,site),dog=model.group.getObjectByName('Sleeping black Labrador on west neighbor lawn'),metadata=model.metadata.sleepingLabrador;
+const model=buildNeighborhood(THREE,site),grounds=buildGrounds(THREE,site),dog=model.group.getObjectByName('Sleeping black Labrador on west neighbor lawn'),metadata=model.metadata.sleepingLabrador;
 const checks=[],meshes=[];dog.traverse(object=>{if(object.isMesh)meshes.push(object);});
 const visible=object=>{for(let parent=object;parent;parent=parent.parent)if(!parent.visible)return false;return true;};
 function check(name,test){test();checks.push(name);console.log(`PASS ${name}`);}
 function inside(x,z,points){let result=false;for(let i=0,j=points.length-1;i<points.length;j=i++){const [ax,az]=points[i],[bx,bz]=points[j];if((az>z)!==(bz>z)&&x<(bx-ax)*(z-az)/(bz-az)+ax)result=!result;}return result;}
 const actualBounds=()=>{const box=new THREE.Box3(),vertex=new THREE.Vector3();dog.updateWorldMatrix(true,true);for(const mesh of meshes){const p=mesh.geometry.attributes.position;for(let i=0;i<p.count;i++)box.expandByPoint(vertex.fromBufferAttribute(p,i).applyMatrix4(mesh.matrixWorld));}return box;};
 
-check('the smaller side-sleeping dog lies between the west neighbor’s house and shared fence',()=>{
+check('the smaller side-sleeping dog lies inside the western neighbor’s fenced backyard',()=>{
   assert(dog&&metadata);assert.equal(metadata.hostLotId,'north-west-1');
   const host=site.neighborhood.lots.find(lot=>lot.id===metadata.hostLotId),nearest=site.neighborhood.lots.filter(lot=>lot.side==='north'&&lot.centerX<site.lot.x0).sort((a,b)=>b.centerX-a.centerX)[0];assert.equal(host,nearest);
-  assert.deepEqual(metadata.anchor,[(host.houseX+host.width/2+site.lot.x0)/2,site.yardHeight,host.frontZ-4.35]);
   assert.equal(metadata.scale,.6);assert.equal(metadata.pose,'sleeping-on-side');
-  const bounds=actualBounds();assert(bounds.min.x>host.centerX-host.lotWidth/2&&bounds.max.x<host.centerX+host.lotWidth/2);assert(bounds.min.z>host.frontZ-host.depth+.5&&bounds.max.z<host.frontZ-.5);
-  assert(bounds.min.x>host.houseX+host.width/2+.10,'body is beside the house, clear of its wall');
-  assert(bounds.max.x<site.lot.x0,'The dog must be in the neighboring yard, not5706');
+  const bounds=actualBounds();assert(bounds.min.x>host.centerX-host.lotWidth/2&&bounds.max.x<host.centerX+host.lotWidth/2);
+  assert(bounds.min.z>site.lot.z0+.5&&bounds.max.z<(site.drivewayGate?.z??site.fenceWestFrontZ)-.5,'The entire dog must be north of the open gate, inside the enclosed backyard');
+  assert(bounds.min.x>host.houseX+host.width/2+.10,'The body remains east of the neighboring house wall');
+  assert(bounds.max.x<site.lot.x0-.25,'The dog must lie wholly west of the shared chain link with space around its body');
   const vertex=new THREE.Vector3();for(const mesh of meshes){const p=mesh.geometry.attributes.position;for(let i=0;i<p.count;i++){vertex.fromBufferAttribute(p,i).applyMatrix4(mesh.matrixWorld);assert(!inside(vertex.x,vertex.z,host.walkway.points));assert(!inside(vertex.x,vertex.z,host.driveway.points));}}
-  for(const year of [1981,1987,2026]){model.setEra(year);for(const c of model.colliders)assert(bounds.max.x<=c.minX||bounds.min.x>=c.maxX||bounds.max.y<=c.minY||bounds.min.y>=c.maxY||bounds.max.z<=c.minZ||bounds.min.z>=c.maxZ,'The dog intersects an existing tree, building or street fixture');}
+  for(const year of [1981,1987,2026]){model.setEra(year);grounds.setEra(year);for(const c of [...model.colliders,...grounds.colliders])assert(bounds.max.x<=c.minX||bounds.min.x>=c.maxX||bounds.max.y<=c.minY||bounds.min.y>=c.maxY||bounds.max.z<=c.minZ||bounds.min.z>=c.maxZ,'The dog intersects a tree, building, boundary or open gate');}
+});
+
+check('the original interaction range reaches Onyx through the open mesh from our driveway',()=>{
+  const target=model.interactives.find(t=>t.id==='neighbor-onyx'),point=target.viewingPoint;
+  assert(point);assert.equal(target.range,1.8);assert.deepEqual(target.visibleThroughSections,['west-chain-link']);
+  assert(point.x>site.lot.x0&&inside(point.x,point.z,site.driveway.points),'The viewing point must remain on the family driveway');
+  assert(Math.hypot(point.x-target.x,point.z-target.z)<target.range-.1);
+  const fence=grounds.group.getObjectByName('west-low-chain-link-fence');assert(fence);
+  const bounds=actualBounds(),targetPoint=bounds.getCenter(new THREE.Vector3()),ray=new THREE.Raycaster();
+  for(const role of ['baby','child']){
+    const profile=getPerspectiveProfile(1987,role),eye=new THREE.Vector3(point.x,site.yardHeight+.018+profile.eyeHeight,point.z);
+    for(const c of [...grounds.colliders,...model.colliders])assert(point.x+profile.radius<=c.minX||point.x-profile.radius>=c.maxX||point.z+profile.radius<=c.minZ||point.z-profile.radius>=c.maxZ,'The viewer must have standing/crawling clearance on our side');
+    // Sample the actual visible body vertices through the actual mesh. The
+    // fence remains solid to movement but its diamond openings remain empty.
+    let clear=0,total=0;fence.updateWorldMatrix(true,true);
+    for(const mesh of meshes){const a=mesh.geometry.attributes.position;for(let i=0;i<a.count;i+=43){
+      targetPoint.fromBufferAttribute(a,i).applyMatrix4(mesh.matrixWorld);const direction=targetPoint.clone().sub(eye),distance=direction.length();
+      ray.set(eye,direction.normalize());ray.far=distance-.005;total++;
+      if(!ray.intersectObject(fence,true).length)clear++;
+    }}
+    assert(clear/total>.72,`${role}: too much of Onyx is obscured by the chain link (${clear}/${total})`);
+  }
 });
 
 check('actual low resting geometry includes floppy ears, closed eyes, paws and a tapered tail',()=>{
