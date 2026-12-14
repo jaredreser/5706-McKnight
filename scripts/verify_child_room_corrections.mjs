@@ -76,19 +76,28 @@ check('the bowl uses simple transparent surfaces and the full addition follows t
   }
 });
 
-check('the child breakfast table, chairs and feeding pieces move one foot east and clear the utility doorway',()=>{
-  near(item('kitchen-kids-table').x,-5.02+.3048);
-  near(item('kitchen-child-chair-west').x,-5.40+.3048);
-  near(item('kitchen-child-chair-south').x,-4.94+.3048);
-  const kids=item('kitchen-kids-table');
+check('the child breakfast set fits left of the backyard door and leaves the utility doorway clear',()=>{
+  const kids=item('kitchen-kids-table'),corner=breakfastNookLayout.childCorner;
+  near(kids.x,breakfastNookLayout.childTable.x);
+  near(kids.z,breakfastNookLayout.childTable.z);
   near(item('kitchen-child-water-cup').x,kids.x-.19);
   near(item('kitchen-child-food-cup').x,kids.x+.085);
   const wall=floorPlan.walls.find(w=>w.id==='utility-kitchen'),door=wall.openings.find(o=>o.id==='utility-entry');
   const doorRight=wall.a[0]+door.center+door.width/2;
-  for(const i of [kids,...breakfastNookLayout.childChairs.map(c=>item(c.id))]){
+  const kitchen=floorPlan.rooms.find(r=>r.id==='kitchen');
+  const exterior=site.house.exteriorOpenings.kitchenDoor;
+  assert(kids.geometryBounds.max[2]<exterior.z-exterior.width/2-.10,'The tabletop sits north/left of the backyard door');
+  assert(kids.geometryBounds.min[2]>corner.northZ+floorPlan.wallThickness/2+.03,'Table clears the corner wall');
+  for(const i of [kids,...breakfastNookLayout.childChairs.map(c=>item(c.id)),...breakfastNookLayout.childStools.map(c=>item(c.id))]){
     assert(i.geometryBounds.min[0]>doorRight+.05,`${i.id} intrudes into the utility doorway`);
-    assert(i.geometryBounds.max[0]<floorPlan.kitchenFamilyLayout.wallX-.06,`${i.id} intersects the eastern divider`);
+    assert(i.geometryBounds.max[0]<exterior.x-floorPlan.exteriorThickness-.02,`${i.id} intersects the exterior wall`);
+    for(const p of i.footprint)assert(pointInPolygon(...p,kitchen.polygon),`${i.id} leaves the fitted kitchen floor`);
     assert.equal(i.collide,false);
+  }
+  for(const year of [1981,1987]){
+    model.setEra(year);
+    for(const def of breakfastNookLayout.childStools)assert.equal(item(def.id).active,year===1981);
+    for(const def of breakfastNookLayout.childChairs)assert.equal(item(def.id).active,year===1987);
   }
 });
 

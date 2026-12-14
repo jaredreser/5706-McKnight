@@ -12,6 +12,7 @@ const F=h.main.z1-h.porchDepth-t,B=h.main.z0+h.wallInset+t;
 const W=h.westWing.x1-h.wallInset-t,WB=h.westWing.z0+h.wallInset+t;
 const E=h.eastWing.x0+h.wallInset+t,EB=h.eastWing.z0+h.wallInset+t;
 const sharedWallX=-4.05,previousSharedWallX=-3.4;
+const nookCorner=breakfastNookLayout.childCorner;
 // Jared's room-proportion correction moves only the kitchen/family divider.
 // Wall-attached furnishings use this same offset without changing their scale.
 export const kitchenFamilyLayout=Object.freeze({
@@ -55,7 +56,7 @@ export const masterSuiteLayout=Object.freeze({
 });
 
 export const floorPlan={
-  version:12,
+  version:13,
   source:'Floor sketch, furnishing plan and entrance views IMG_0081 and IMG_0097 through IMG_0099',
   status:'The hall openings follow the view through the front doors. Dimensions are estimates.',
   floorY:h.wallY+.035,
@@ -67,8 +68,8 @@ export const floorPlan={
   rooms:[
     room('dining','Dining',rect(L,-6.75,sharedWallX,F),[frontRoomLayout.diningCenterX,-4.05],'living',2.7),
     room('living','Living',rect(sharedWallX,-6.75,.49,F),[frontRoomLayout.livingCenterX,-4.05],'living',2.7),
-    room('kitchen','Kitchen',[[L,-12.55],[W,-12.55],[W,B],[sharedWallX,B],[sharedWallX,-6.75],[L,-6.75]],[(L+sharedWallX)/2,-9.3],'service',2.7),
-    room('utility','Utility',rect(L,WB,W,-12.55),[-5.60,-13.40],'service',2.7),
+    room('kitchen','Kitchen',[[L,nookCorner.partitionZ],[nookCorner.westX,nookCorner.partitionZ],[nookCorner.westX,nookCorner.northZ],[W,nookCorner.northZ],[W,B],[sharedWallX,B],[sharedWallX,-6.75],[L,-6.75]],[(L+sharedWallX)/2,-9.3],'service',2.7),
+    room('utility','Utility',[[L,WB],[W,WB],[W,nookCorner.northZ],[nookCorner.westX,nookCorner.northZ],[nookCorner.westX,nookCorner.partitionZ],[L,nookCorner.partitionZ]],[-5.60,-13.40],'service',2.7),
     room('family','Family room',rect(sharedWallX,B,.49,-6.75),[kitchenFamilyLayout.centerX,-9.3],'living',3),
     room('entry','Entrance hall',rect(.49,entryEnd,2.35,F),[entrance.axis,-4.93],'hall',1.65),
     room('hall','Private hall',[
@@ -86,9 +87,11 @@ export const floorPlan={
     room('linen','Hall closet',rect(.49,closetBack,2.35,entryEnd),[entrance.axis,(entryEnd+closetBack)/2],'closet',1.54),
   ],
   walls:[
-    // Both north-up kitchen sketches place this door west of the child's
-    // northeast table. The earlier inferred doorway occupied that corner.
-    horizontal('utility-kitchen',-12.55,L,W,[['utility-entry',breakfastNookLayout.utilityDoorX,.90]]),
+    // The child table sits north/left of the courtyard door. A short fitted
+    // interior pocket creates that corner without moving either exterior door.
+    horizontal('utility-kitchen',nookCorner.partitionZ,L,nookCorner.westX,[['utility-entry',breakfastNookLayout.utilityDoorX,.90]]),
+    vertical('child-nook-west-return',nookCorner.westX,nookCorner.northZ,nookCorner.partitionZ),
+    horizontal('child-nook-north',nookCorner.northZ,nookCorner.westX,W),
     // Keep the north jamb, but extend the opening 0.50 m toward the cookie
     // counter so its navy tiles and jar are visible from the TV-room center.
     vertical('kitchen-family',sharedWallX,kitchenFamilyLayout.northReturnZ,-6.75,[['kitchen-family-opening',-10.00,2.25,'opening']]),
@@ -135,7 +138,7 @@ export const floorPlan={
     ['entry','linen','linen-entry'],
   ],
   reviewNotes:[
-    'The breakfast-nook photographs and both north-up sketches place the child table in the northeast corner, east of the utility doorway. That internal opening is fitted farther west along the same wall; exterior doors and the room outlines remain fixed. The northwest china hutch and breakfast table use photo-based furniture, with the main table sharing one footprint in both years.',
+    'IMG_0348 and IMG_0349 and Jared’s correction place the dark blue child table and low square stools immediately left of the backyard door in 1981; the light wood table and chairs remain in 1987. A fitted 0.68 m northward pocket in the eastern 1.05 m of the interior utility partition lets the small set sit in that corner. The utility water heater shifts west within its southeast corner; both exterior doors, the utility doorway, main breakfast table and china hutch keep their positions. This small interior adjustment is inferred to reconcile the photographed arrangement with the measured exterior.',
     'Room positions and connections follow the sketch; wall lines have been squared inside the existing exterior.',
     'The living room matches the family-room width, and the dining room matches the main kitchen width. Their shared dividing axis continues south as a short wall, with a broad passage around its tip. The kitchen doorway opens from the dining room. The return length is an estimate pending the new wall photograph.',
     'Jared confirmed a solid wall beside the television, north of the family-room bookcase. The family/hall partition now meets the courtyard wall, closing the extra 1.40 m northern bypass while retaining the hall doorway and the kitchen opening.',

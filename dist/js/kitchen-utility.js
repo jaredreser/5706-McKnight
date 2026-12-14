@@ -614,9 +614,9 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
   // northern position. Preserve its exposed copper fittings and floor access.
   const heater=kit.item({
     id:'utility-water-heater',name:'Southeast corner cylindrical water heater',
-    roomId:'utility',x:-3.940,z:-12.967,width:.640,depth:.680,height:2.22,
+    roomId:'utility',x:breakfastNookLayout.childCorner.waterHeaterX,z:-12.967,width:.640,depth:.680,height:2.22,
     yaw:-Math.PI/2,category:'utility',symbol:'water-heater',sourcePhoto:'IMG_0222(3).jpeg, IMG_0223(3).jpeg',
-    notes:'Cylindrical utility water heater in the SOUTHEAST corner with a cream insulation jacket, two bands, metal flue and service pipes. Its access cover faces west into the room. Size and label are approximate.'
+    notes:'Cylindrical utility water heater in the SOUTHEAST corner with a cream insulation jacket, two bands, metal flue and service pipes. Shifted west beside the fitted child-table pocket, with its access cover facing west into the room. Size and label are approximate.'
   });
   for(const angle of [0,Math.PI*2/3,Math.PI*4/3])
     C(heater,'Water heater support foot',.032,.032,.050,Math.sin(angle)*.21,.025,Math.cos(angle)*.21,almond,12);
@@ -656,14 +656,14 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
     backsplash:'Blue square vertical tiles on the west and south cooking walls in both reconstruction eras',
     separateCounter:'Dark horizontal tiles confirmed by IMG_0205–0206; established eastern counter placement and existing era treatment retained because the cropped photographs do not establish a remodel date',
     tilePitchMetres:.10,groutWidthMetres:.0024,floorChanged:false};
-  result.group.userData.layoutAdjustment={eastBankShiftX,childTableCenter:[childTableX,childTableZ],cooktopOnSouthReturn:true,separateEastWallOven:true,microwaveYaw:3*Math.PI/4,breakfastNookFromPhotos:true};
+  result.group.userData.layoutAdjustment={eastBankShiftX,childTableCenter:[childTableX,childTableZ],childCorner:{...breakfastNookLayout.childCorner},cooktopOnSouthReturn:true,separateEastWallOven:true,microwaveYaw:3*Math.PI/4,breakfastNookFromPhotos:true};
   result.group.userData.peninsula=peninsulaDetails;
   result.group.userData.videoProps=videoDetails;
   result.group.userData.breakfastBuffet=breakfastBuffet;
   result.group.userData.supersededNookPlacement={sourcePhoto:'IMG_9960.jpeg',reason:'The new 1986 nook views establish a china hutch here, replacing the inferred counter, tall stools, pottery and snack placement in this corner.'};
   result.group.userData.childFeedingPieces={sourcePhoto:'IMG_0024.jpeg',eras:[1981],itemIds:['kitchen-child-water-cup','kitchen-child-food-cup'],supportId:'kitchen-kids-table',supportTopAboveFloor:childTableTop,
-    placement:'The earlier-year child table keeps the silver handled water cup and red food dish. The later-year table uses the books and art supplies visible in IMG_0207 and IMG_0216. Both use the same northeast table location.',
-    collisions:'Nonblocking tabletop details use the existing kids table collider. The outside orange-and-yellow table/bench is built separately in the backyard.'};
+    placement:'The dark blue 1981 table keeps the silver handled water cup and red food dish. The light wood 1987 table uses the books and art supplies visible in IMG_0207 and IMG_0216. Both sit in the fitted northeast corner, left of the backyard door.',
+    collisions:'The table, seats and tabletop details are nonblocking. Their actual geometry also clears the backyard door swing. The outside orange-and-yellow table/bench is built separately in the backyard.'};
   return {...result,notes:[
     'The twenty kitchen stills IMG_0187–0206 resolve smooth pale worktops along the west cooking/sink run and peninsula, with blue square tiles on the vertical backsplash. IMG_0205–0206 confirm a separate tiled horizontal counter; assigning that cropped view to the established east bank remains an inference. The images do not establish new dates or exact colors.',
     'Jared corrected the peninsula to project more than twice as far toward the room center. Its projecting length is now 1.3725 m, with an added 0.83 m overhead cabinet and a clear eastern route. The photo-based breakfast nook is fitted north of this full-length peninsula, with a common main-table footprint across both years.',

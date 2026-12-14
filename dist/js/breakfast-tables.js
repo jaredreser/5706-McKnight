@@ -10,6 +10,8 @@ export function addBreakfastTables(T,kit,{board,breakfastDetails,layout}){
   const wood=kit.material('Breakfast table pale honey wood',0xc3a06b,{roughness:.40});
   const edge=kit.material('Breakfast table honey edge and apron',0xb18c58,{roughness:.46});
   const childWood=kit.material('Children breakfast chairs light natural wood',0xc6ae7f,{roughness:.57});
+  const childBlue=kit.material('1981 child table and stools dark blue painted finish',0x203f64,{roughness:.56,wood:false});
+  const childBlueEdge=kit.material('1981 child table dark blue painted edge and frame',0x193653,{roughness:.60,wood:false});
   const metal=kit.material('Breakfast furniture satin metal frames',0x90958e,{roughness:.38,metalness:.68});
   const dark=kit.material('Breakfast furniture small dark feet',0x3e413a,{roughness:.75,wood:false});
   const chairPanel=kit.material('Breakfast chair pale plain back panels',0xafa486,{roughness:.62,wood:false});
@@ -142,19 +144,48 @@ export function addBreakfastTables(T,kit,{board,breakfastDetails,layout}){
   tagged(later,1987);
 
   const k=layout.childTable;
-  const kids=kit.item({id:'kitchen-kids-table',name:'Northeast child’s light wooden table',roomId:'kitchen',category:'furniture',symbol:'table',...k,
-    sourcePhoto:'IMG_0207.jpeg, IMG_0216.jpeg',notes:'Jared places this small table in the northeast corner. The softly rounded top, slender round legs and two ladder-back chairs follow the video. Dimensions are estimates.'});
-  board(kids,'Child table rounded natural wood top',k.width,k.depth,.030,k.height-.030,childWood,{radius:.045});
-  const childLegX=k.width/2-.058,childLegZ=k.depth/2-.056;
+  const kids=kit.item({id:'kitchen-kids-table',name:'Child’s corner table beside the backyard door',roomId:'kitchen',category:'furniture',symbol:'table',...k,
+    sourcePhoto:'IMG_0348.jpeg, IMG_0349.jpeg, IMG_0207.jpeg, IMG_0216.jpeg',
+    eraDescriptions:{1981:'Dark blue painted table with low square blue stools',1987:'Light natural wood table with small ladder-back chairs'},
+    notes:'Jared places the small set fully in the corner immediately left of the backyard door. The earlier table and backless stools are dark blue, correcting the red VHS color cast. The later light wood table and chairs retain their photographed design. Dimensions and the fitted interior corner are estimates.'});
+  const blueTable=G(kids,'1981 dark blue child table');
+  board(blueTable,'Dark blue child table softly eased square-corner top',k.width,k.depth,.030,k.height-.030,childBlue,{radius:.015});
+  const blueLegX=k.width/2-.048,blueLegZ=k.depth/2-.048;
   for(const sx of [-1,1])for(const sz of [-1,1]){
-    C(kids,'Child table straight rounded leg',.021,.017,k.height-.030,sx*childLegX,(k.height-.030)/2,sz*childLegZ,childWood,12);
+    B(blueTable,'Dark blue child table straight square leg',.030,k.height-.030,.030,sx*blueLegX,(k.height-.030)/2,sz*blueLegZ,childBlueEdge);
   }
   for(const s of [-1,1]){
-    B(kids,'Child table narrow side apron',.023,.050,k.depth-.104,s*childLegX,k.height-.058,0,childWood);
-    B(kids,'Child table narrow end apron',k.width-.104,.050,.023,0,k.height-.058,s*childLegZ,childWood);
+    B(blueTable,'Dark blue child table painted side apron',.022,.050,k.depth-.074,s*blueLegX,k.height-.058,0,childBlueEdge);
+    B(blueTable,'Dark blue child table painted end apron',k.width-.074,.050,.022,0,k.height-.058,s*blueLegZ,childBlueEdge);
+  }
+  tagged(blueTable,1981);
+  const woodenTable=G(kids,'1987 light wooden child table');
+  board(woodenTable,'Child table rounded natural wood top',k.width,k.depth,.030,k.height-.030,childWood,{radius:.045});
+  const childLegX=k.width/2-.058,childLegZ=k.depth/2-.056;
+  for(const sx of [-1,1])for(const sz of [-1,1]){
+    C(woodenTable,'Child table straight rounded leg',.021,.017,k.height-.030,sx*childLegX,(k.height-.030)/2,sz*childLegZ,childWood,12);
+  }
+  for(const s of [-1,1]){
+    B(woodenTable,'Child table narrow side apron',.023,.050,k.depth-.104,s*childLegX,k.height-.058,0,childWood);
+    B(woodenTable,'Child table narrow end apron',k.width-.104,.050,.023,0,k.height-.058,s*childLegZ,childWood);
+  }
+  tagged(woodenTable,1987);
+  for(const def of layout.childStools){
+    const p=kit.item({roomId:'kitchen',category:'furniture',symbol:'stool',width:.29,depth:.29,height:.305,eras:[1981],name:'Low dark blue square child’s stool',...def,
+      sourcePhoto:'IMG_0348.jpeg, IMG_0349.jpeg',notes:'Low backless stool with a flat dark blue square seat and four slender painted legs. The second matching stool is fitted beside the table; hidden joinery and dimensions are estimates.'});
+    board(p,'Dark blue stool flat square seat',.29,.29,.025,.280,childBlue,{radius:.013});
+    for(const sx of [-1,1])for(const sz of [-1,1]){
+      B(p,'Dark blue stool straight square leg',.027,.280,.027,sx*.1135,.140,sz*.1135,childBlueEdge);
+    }
+    for(const s of [-1,1]){
+      B(p,'Dark blue stool seat apron',.025,.035,.240,s*.1135,.2625,0,childBlueEdge);
+      B(p,'Dark blue stool seat apron',.240,.035,.025,0,.2625,s*.1135,childBlueEdge);
+      B(p,'Dark blue stool low side stretcher',.018,.020,.227,s*.1135,.115,0,childBlueEdge);
+      B(p,'Dark blue stool low end stretcher',.227,.020,.018,0,.115,s*.1135,childBlueEdge);
+    }
   }
   for(const def of layout.childChairs){
-    const p=kit.item({roomId:'kitchen',category:'furniture',symbol:'chair',width:.34,depth:.36,height:.62,name:'Small light wood ladder-back child’s chair',...def,
+    const p=kit.item({roomId:'kitchen',category:'furniture',symbol:'chair',width:.34,depth:.36,height:.62,eras:[1987],name:'Small light wood ladder-back child’s chair',...def,
       sourcePhoto:'IMG_0207.jpeg, IMG_0216.jpeg',notes:'Two small chairs are visible, one west and one south of the child table. Round posts, broad ladder-back rails and low stretchers follow their silhouettes.'});
     for(const sx of [-1,1]){
       rod(p,'Child chair round front leg',[sx*.147,.008,.137],[sx*.130,.299,.123],.012,childWood);
@@ -192,11 +223,14 @@ export function addBreakfastTables(T,kit,{board,breakfastDetails,layout}){
   B(closedBook,'Green book plain cover',.214,.002,.143,0,.015,0,bookGreen);
   tagged(art,1987);
   return {
-    itemIds:['kitchen-breakfast-table',...layout.chairs.map(c=>c.id),'kitchen-kids-table',...layout.childChairs.map(c=>c.id)],
-    sourcePhotos:['IMG_0207.jpeg','IMG_0211.jpeg','IMG_0212.jpeg','IMG_0213.jpeg','IMG_0214.jpeg','IMG_0215.jpeg','IMG_0216.jpeg'],
+    itemIds:['kitchen-breakfast-table',...layout.chairs.map(c=>c.id),'kitchen-kids-table',...layout.childChairs.map(c=>c.id),...layout.childStools.map(c=>c.id)],
+    sourcePhotos:['IMG_0348.jpeg','IMG_0349.jpeg','IMG_0207.jpeg','IMG_0211.jpeg','IMG_0212.jpeg','IMG_0213.jpeg','IMG_0214.jpeg','IMG_0215.jpeg','IMG_0216.jpeg'],
     sourceVideoYear:layout.photoYear,laterApplicationYear:1987,eras:[1981,1987],
     sharedTableTransform:{...t},sharedChildTableTransform:{...k},
-    breakfastChairCount:layout.chairs.length,childChairCount:layout.childChairs.length,
+    breakfastChairCount:layout.chairs.length,childChairCount:layout.childChairs.length,childStoolCount:layout.childStools.length,
+    earlierChildFurniture:'Dark blue painted table and two low square backless dark blue stools',
+    laterChildFurniture:'Light natural wood table and two small ladder-back chairs',
+    childCorner:{...layout.childCorner},
     earlierTabletop:'Existing blue placemats, condiment tray and brass flower vase',
     laterTabletop:'Two woven plant baskets, pale handled caddy, papers and magazines, two small clear shakers',
     laterChildTabletop:'Small open book, plain green book, pencil and crayon cup',
@@ -204,6 +238,6 @@ export function addBreakfastTables(T,kit,{board,breakfastDetails,layout}){
     laterTabletopParts:['Basket horizontal woven strand','Caddy pale raised hand grip','Magazine cover pale ground','Loose cream paper sheet','Small clear shaker body'],
     laterChildTabletopParts:['Pencil cup hollow pale ceramic body','Booklet pale page','Green book plain cover'],
     dimensionsEstimated:true,
-    notes:'Furniture position, size and geometry are shared across both years. Only tabletop belongings change. The 1986 video is used for the existing later-year application state; unreadable print, brands and plant species are not asserted.'
+    notes:'The main breakfast table and its chairs retain their shared geometry and footprint, with year-specific tabletop belongings. The small child table occupies the fitted corner left of the backyard door in both years: dark blue with backless stools in 1981, light wood with ladder-back chairs in 1987. Both sets leave the door swing clear. The 1986 video informs the later-year state; unreadable print, brands and plant species are not asserted.'
   };
 }
