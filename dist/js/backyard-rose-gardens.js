@@ -87,7 +87,7 @@ export function buildBackyardRoseGardens(THREE,site,options={}){
         const t=.30+node*(early?.25:.24),o=[end[0]*t,h*t,end[2]*t];
         compound(plant,o,a+(node%2?-.9:.9),early?.036:.090,index+n+node,early);
       }
-      if(!early&&(n===1||n===4))rose(plant,[end[0],end[1]+.008,end[2]],.078+(index%3)*.009,index+n,a);
+      if(!early&&(n===1||n===4))rose(plant,[end[0],end[1]+.008,end[2]],(.078+(index%3)*.009)*((index+n)%3===0?1.65:1.12),index+n,a);
       else if(n===0){const m=kit.mesh(plant,'Small closed rose bud',new THREE.ConeGeometry(early?.007:.013,early?.018:.034,6),early?buds:roses[index%3],end[0],end[1]+.007,end[2]);m.castShadow=false;}
     }
     plant.updateWorldMatrix(true,true);const bounds=new THREE.Box3().setFromObject(plant,true);

@@ -108,7 +108,7 @@ export function addPlaysetDetails(T,kit,h){
       world.copy(rest).multiply(rot).multiply(inverse);
       for(const mesh of batch.get(name)){mesh.matrix.copy(world);mesh.matrixWorldNeedsUpdate=true;}
       if(name==='glider-seat')seatTransform.copy(world).multiply(rest);
-      if(bounds){
+      if(bounds?.[0]){
         const [solid,lo,hi]=bounds;
         const box=new T.Box3(V(...lo),V(...hi)).applyMatrix4(world.multiply(rest));
         Object.assign(solid,{minX:box.min.x,maxX:box.max.x,minY:box.min.y,maxY:box.max.y,minZ:box.min.z,maxZ:box.max.z});

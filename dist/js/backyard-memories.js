@@ -641,6 +641,18 @@ export function buildBackyardMemories(THREE,site,travelTo,assets={}){
         box(chair,'Interwoven pale chair seat band',.027,.005,.44,xx,.460,0,materials.chairCream);
         const backBand=box(chair,'Interwoven pale chair back band',.027,.30,.005,xx,.677,.270,materials.chairCream);backBand.rotation.x=.14;
       }
+      if(i===1){
+        const booster=makeItem('backyard-yellow-booster-1981','Yellow molded plastic child booster seat',x,z,.35,.35,.20,{
+          eras:[1981],yaw:a,bottom:.463,category:'detail',symbol:'booster-seat',supportId:'backyard-patio-chair-2',collide:false,
+          sourcePhotos:['IMG_0366(1).jpeg'],notes:'Photo-inspired yellow booster on one of the existing patio chairs. Dimensions and exact chair selection are estimated.'});
+        const yellow=kit.material('1981 booster seat warm yellow molded plastic',0xf5c32e,{wood:false,roughness:.39});
+        roundedBlock(booster,'Yellow rounded elevated booster base',.35,.075,.34,.030,0,.0375,0,yellow);
+        roundedBlock(booster,'Yellow molded raised booster back',.35,.195,.057,.022,0,.102,.141,yellow);
+        for(const side of [-1,1]){
+          const arm=roundedBlock(booster,'Yellow molded booster side wall',.047,.126,.28,.020,side*.148,.089,.009,yellow);
+          arm.rotation.x=.09;
+        }
+      }
       collision(`backyard-patio-chair-${i+1}`,'Patio chair',x,z,.5,.55,0,.87,a);
     }
   }
@@ -914,7 +926,17 @@ export function buildBackyardMemories(THREE,site,travelTo,assets={}){
   // The kit's shared furniture policy also applies to outdoor hand-authored
   // collider lists, including the picnic benches, lawn chair and patio set.
   const walkThroughItems=new Set(result.items.filter(item=>item.walkThrough).map(item=>item.id));
-  for(let i=colliders.length-1;i>=0;i--)if(walkThroughItems.has(colliders[i].itemId))colliders.splice(i,1);
+  // Playground equipment remains fully rendered and interactive, but no longer
+  // blocks ordinary ground-level walking. Keep the fort itself and tree trunks solid.
+  const passablePlay=new Set(['backyard-pool','backyard-care-bears-ring','backyard-tire-swing',
+    'backyard-child-swing','backyard-fort-swings','backyard-toddler-swing',
+    'backyard-yellow-trapeze','backyard-horse-swing','backyard-child-picnic-table']);
+  for(const item of result.items)if(passablePlay.has(item.id)){item.collide=false;item.walkThrough=true;}
+  for(let i=colliders.length-1;i>=0;i--){
+    const solid=colliders[i];
+    if(walkThroughItems.has(solid.itemId)||passablePlay.has(solid.itemId)||
+      (solid.itemId==='backyard-fort'&&/slide/i.test(solid.name)))colliders.splice(i,1);
+  }
   const glider=startGlider(result,colliders);
   const play={
     fort:{id:'backyard-fort',eras:[1981,1987],isAvailable:()=>result.group.visible&&[1981,1987].includes(result.getEra()),x:6,z:-20.7,yaw:.55,floorY,deckY:floorY+1.3375,
@@ -1002,7 +1024,7 @@ export function buildBackyardMemories(THREE,site,travelTo,assets={}){
     'Both basketball hoops face the street. The large goal remains fixed to the garage center. IMG_0311 refines the small Dunk It goal at its existing lawn position with a rounded white board, blue emblem and pedestal, orange-red rim and open white net. Its .94 m rim height and the obscured lettering are interpreted from the photograph.',
     'The driveway Time Machine and the entire cable with its yellow triangular two-handled grip appear only in 1987, as Jared confirms they were absent in 1981. The Time Machine has a chalk-lettered sign, linked bicycle steering and a wheeled frame that the child can drive in 1987 before traveling to 2026. Yellow handhold and trolley pieces keep their original color across the boundary; the neighboring east support tree remains present and monochrome in both years.',
     'Red glass fragments lie behind the garage in both childhood years and are visible only in Child view. Their scatter is decorative and does not block movement. They remain absent in 2026.',
-    'Solid trunks, pool water/sidewalls and play-structure parts block movement. All tables, chairs and benches allow walking through, as do the hammock, tree crowns, suspension ropes and cable.',
+    'Solid trunks and the fort structure still block movement. The pool, swim ring, slide, swings, tables, chairs and benches allow walking through while retaining their visual geometry and play interactions.',
     'The aerial-calibrated house, garage, paving and lot remain unchanged. Grounds separately models the same front oak from sapling to mature tree, growing foundation hedges and the low palm-like plant in the 2026 reference photos.',
     'Trees grow at fixed roots between 1981, 1987 and 2026. In 2026 all childhood equipment, patio objects, pots and garden fixtures disappear, leaving the larger trees and overgrown perimeter bushes. Vegetation dimensions are visual estimates.'
   ]};

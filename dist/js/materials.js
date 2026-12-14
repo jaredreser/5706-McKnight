@@ -34,10 +34,10 @@ export function makeMaterials(THREE, renderer) {
       // The supplied modern street views show cool gray shingles in 2026.
       // Keep the calibrated roof geometry and shingle dimensions unchanged.
       const future=kind==='futureRoof';
-      c.fillStyle=future?'#626b70':'#4a3430';c.fillRect(0,0,size,size);
+      c.fillStyle=future?'#626b70':'#39271e';c.fillRect(0,0,size,size);
       const rows=8,cols=4,h=size/rows,w=size/cols;
       const palette=future?['#929a9d','#9ca4a6','#899297','#a1a8aa','#91999d','#97a0a3','#858f94']:
-        ['#6b4c43','#765348','#65473f','#79564a','#694b41','#715044','#60443c'];
+        ['#533a2d','#5e4131','#4d352a','#624434','#51392c','#593d2e','#493229'];
       for(let row=0;row<rows;row++)for(let col=-1;col<cols;col++) {
         const x=col*w+(row%2)*w/2,y=row*h;
         c.fillStyle=palette[(row*5+((col+cols)%cols)*3+Math.floor(row/2))%palette.length];c.fillRect(x,y,w,h-2);

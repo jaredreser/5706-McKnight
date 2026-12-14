@@ -75,9 +75,9 @@ export function buildFormalDiningSet(THREE,kit){
   kit.box(table,'recessed lengthwise stretcher',.040,.041,legZ*2,0,.170,0,mahogany);
 
   const chairs=[
-    ['west-north',-7.05,-4.77,Math.PI/2],['west-south',-7.05,-3.73,Math.PI/2],
-    ['east-north',-5.45,-4.77,-Math.PI/2],['east-south',-5.45,-3.73,-Math.PI/2],
-    ['north',-6.25,-5.62,0],['south',-6.25,-2.88,Math.PI]
+    ['west-north',-6.86,-4.77,Math.PI/2],['west-south',-6.86,-3.73,Math.PI/2],
+    ['east-north',-5.64,-4.77,-Math.PI/2],['east-south',-5.64,-3.73,-Math.PI/2],
+    ['north',-6.25,-5.41,0],['south',-6.25,-3.09,Math.PI]
   ];
   for(const [id,x,z,yaw] of chairs){
     const p=kit.item({
