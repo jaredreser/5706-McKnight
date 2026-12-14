@@ -39,6 +39,12 @@ export function buildHouse(THREE, site, mats) {
   const historicalTrim=m.trim.color.clone();
   m.trim=m.trim.clone();
   const warmMetal = new THREE.MeshStandardMaterial({color:0x776b4b, roughness:0.5, metalness:0.65});
+  const kitchenBrass = new THREE.MeshStandardMaterial({color:0xd1be79, roughness:.32, metalness:.68});
+  kitchenBrass.name='Kitchen door pale yellow satin brass hardware';
+  const kitchenDoorWood = new THREE.MeshStandardMaterial({color:0xa97d4e, roughness:.65, map:m.wood.map??null});
+  kitchenDoorWood.name='Kitchen door warm wood interior face';
+  const kitchenDoorRecess = new THREE.MeshStandardMaterial({color:0x90683f, roughness:.73, map:m.wood.map??null});
+  kitchenDoorRecess.name='Kitchen door recessed wood lower panel';
   const doorPanel = m.trim.clone();
   doorPanel.color.multiplyScalar(0.94);
   const porchPaint=new THREE.MeshStandardMaterial({color:0xeee9dc,roughness:.78});
@@ -957,6 +963,7 @@ export function buildHouse(THREE, site, mats) {
   function rearDoor(label,config){
     const {x,z,width,height,normal,axis}=config;
     const screenDoor=label==='utility',garageDoor=label==='garageSide';
+    const knobMetal=label==='kitchen'?kitchenBrass:warmMetal;
     const porchY=garageDoor?g.wallY:h.wallY+.035;
     const side=screenDoor?1:-1,outward=screenDoor||garageDoor;
     const hingeDepth=outward?.071:-.005;
@@ -1014,12 +1021,34 @@ export function buildHouse(THREE, site, mats) {
         box('kitchen lower panel molding',s*(width-.22)/2,.42,.072,.022,.57,.02,m.trim,leaf);
         box('kitchen lower panel rail',0,.42+s*.275,.072,width-.24,.021,.02,m.trim,leaf);
       }
+      // IMG_0348 shows the indoor face: warm wood, an X in the lower
+      // panel and a pale yellow metal knob. The white exterior remains.
+      // These shallow skins belong to the moving leaf, not to the wall.
+      box('kitchen interior wood lower door face',0,glassBottom/2,-.007,width,glassBottom,.009,kitchenDoorWood,leaf);
+      for(const xx of [-width/2+.055,width/2-.055])
+        box('kitchen interior wood glazed-door stile',xx,(glassBottom+height)/2,-.007,.11,height-glassBottom,.009,kitchenDoorWood,leaf);
+      box('kitchen interior wood top rail',0,height-.060,-.007,width,.12,.009,kitchenDoorWood,leaf);
+      for(let i=1;i<3;i++)box('kitchen interior wood vertical glazing bar',-glassWidth/2+glassWidth*i/3,(glassBottom+glassTop)/2,.017,.022,glassTop-glassBottom,.012,kitchenDoorWood,leaf);
+      for(let i=0;i<=3;i++)box('kitchen interior wood horizontal glazing bar',0,glassBottom+(glassTop-glassBottom)*i/3,.017,glassWidth,.022,.012,kitchenDoorWood,leaf);
+      box('kitchen interior recessed wood lower panel',0,.42,-.014,width-.22,.55,.006,kitchenDoorRecess,leaf);
+      for(const s of [-1,1]){
+        box('kitchen interior lower panel wood stile',s*(width-.22)/2,.42,-.021,.026,.58,.014,kitchenDoorWood,leaf);
+        box('kitchen interior lower panel wood rail',0,.42+s*.275,-.021,width-.22,.026,.014,kitchenDoorWood,leaf);
+      }
+      const halfSpan=(width-.27)/2;
+      for(const slope of [-1,1]){
+        const a=new THREE.Vector3(-halfSpan,.175,-.025),b=new THREE.Vector3(halfSpan,.665,-.025);
+        if(slope<0){a.y=.665;b.y=.175;}
+        const d=b.clone().sub(a),brace=box('kitchen interior wooden X brace',0,0,0,.042,d.length(),.014,kitchenDoorWood,leaf);
+        brace.position.copy(a.add(b).multiplyScalar(.5));
+        brace.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());
+      }
     }
     if(!screenDoor)for(const face of [-1,1]){
       const knobX=width/2-.068,knobY=garageDoor?.92:.96;
-      const plate=addMesh(label+' knob rose',new THREE.CylinderGeometry(.037,.037,.016,20),warmMetal,leaf);
-      plate.rotation.x=Math.PI/2;plate.position.set(knobX,knobY,.031+face*.034);
-      const knob=addMesh(label+' brass knob',new THREE.SphereGeometry(.030,16,10),warmMetal,leaf);
+      const plate=addMesh(label+' knob rose',new THREE.CylinderGeometry(.037,.037,.016,20),knobMetal,leaf);
+      plate.rotation.x=Math.PI/2;plate.position.set(knobX,knobY,label==='kitchen'&&face<0?-.008:.031+face*.034);
+      const knob=addMesh(label+' brass knob',new THREE.SphereGeometry(.030,16,10),knobMetal,leaf);
       knob.position.set(knobX,knobY,.031+face*.066);
     }
     for(const xx of [-width/2-.035,width/2+.035])box(label+' door jamb',xx,height/2,-.005,.070,height,.24,m.trim,frame);
@@ -1042,7 +1071,8 @@ export function buildHouse(THREE, site, mats) {
     colliders.push(collider,swing);
     outsideDoors.push({name:label+'Door',hingeX,hingeZ,collider,swing,config:{...config,side,outward}});
     return {x,z,y:porchY,width,height,normal:[...normal],axis,landingDepth:config.landingDepth,stepDepth:config.stepDepth,
-      landingWidth,landingCenter,stepCenter,stepTop,side,outward,trigger,release,style:garageDoor?'white two-panel garage side door':screenDoor?'white frame with two dark screen panels':'white multi-light glazed kitchen door'};
+      landingWidth,landingCenter,stepCenter,stepTop,side,outward,trigger,release,style:garageDoor?'white two-panel garage side door':screenDoor?'white frame with two dark screen panels':'multi-light kitchen door with wood interior, lower wooden X and pale brass knob',
+      ...(label==='kitchen'?{interiorSourcePhoto:'IMG_0348(1).jpeg',interiorFinish:'warm wood',lowerPanelDetail:'wooden X',hardware:'pale yellow satin brass',dimensionsEstimated:true}:{} )};
   }
   const utilityDoorDetails=rearDoor('utility',utilityDoor);
   const kitchenDoorDetails=rearDoor('kitchen',kitchenDoor);
@@ -1180,6 +1210,7 @@ export function buildHouse(THREE, site, mats) {
     parent.add(mesh);
   }
   work.traverse(o=>{if(o.isMesh)o.geometry.dispose();});
+  const historicalKitchenWood=categories.kitchenDoor.children.filter(mesh=>mesh.material===kitchenDoorWood||mesh.material===kitchenDoorRecess);
   group.userData.frontDoor={...frontEntry.details};
   group.userData.porch={x0:left,x1:right,z0:front,z1:main.z1-0.20,y:porchY};
   group.userData.referenceNote='Approved footprint and rooms retained. Jared confirmed two north-facing master windows and a white wall at the front-hall sightline. Family photographs guide muted reddish brick, dark reddish-brown roof, cream garage lap siding, pale metal window frames, sash tracks at the rear, smaller six-pane front grids with era-specific flanking shutters, folded gutters, offset downspouts and a paired eave light. IMG_0031/0033 refine the front with plain slim cream-white posts, a pale gable and continuous plain porch header. IMG_0046 resolves paired paneled entry leaves with four upper glass lights, brass pull handles and 5706 centered above on the pale cream casing. Entry leaves are dark charcoal blue in 1981 and warm white in 1987. IMG_0045 narrows the west, middle and right/front openings to 1.40, 1.90 and 1.70 m while retaining their centers; the right window has six panes. Exterior shutters are dark blue-green in 1981 and white in 1987. IMG_0079 sets the size, sill height and spacing of the two north-facing master windows in both years. Window dimensions, hidden details, fixture locations and exact colors remain estimates.';
@@ -1248,6 +1279,8 @@ export function buildHouse(THREE, site, mats) {
     if(year===2026&&previousEra!==2026)garage?.controls.setOpen(false,{immediate:true});
     else if(previousEra===2026&&year!==2026)garage?.controls.setOpen(true,{immediate:true});
     const future=year===2026,roof=future?modernRoof:historicalRoof;
+    for(const mesh of historicalKitchenWood)mesh.visible=!future;
+    kitchenBrass.color.setHex(future?0x776b4b:0xd1be79);
     categories.historicalPatioShelf.visible=!future;
     const shaderChanged=m.roof.map!==roof.map||m.roof.bumpMap!==roof.bumpMap;
     m.roof.color.copy(roof.color);m.roof.map=roof.map;m.roof.bumpMap=roof.bumpMap;

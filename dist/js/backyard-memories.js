@@ -14,6 +14,7 @@ import {addBrickCornerGarden} from './brick-corner-garden.js';
 import {addFloralInflatablePool} from './floral-inflatable-pool.js';
 import {addCareBearsSwimRing} from './care-bears-swim-ring.js';
 import {addDunkItHoop} from './dunk-it-hoop.js';
+import {buildWheelbarrowPlanter} from './wheelbarrow-planter.js';
 
 export function buildBackyardMemories(THREE,site,travelTo,assets={}){
   const floorY=site.yardHeight??.15;
@@ -618,8 +619,10 @@ export function buildBackyardMemories(THREE,site,travelTo,assets={}){
     rod(p,'Patio table cross brace',[-.33,.19,.33],[.33,.19,-.33],.012,materials.cream);
     collision('backyard-patio-table','Round patio table',-.8,-13.65,1.20,1.20,0,.79);
     for(let i=0;i<4;i++){
-      const a=i*Math.PI/2,x=-.8+Math.sin(a)*1.05,z=-13.65+Math.cos(a)*1.05;
-      const chair=makeItem(`backyard-patio-chair-${i+1}`,'Pale blue and cream patio web chair in 1981',x,z,.52,.56,.85,{eras:[1981],yaw:a,symbol:'chair',sourcePhotos:['IMG_9958.jpeg'],notes:'Pale turquoise/blue and cream webbing follows the visible backyard lawn chair. Retained in 1981; the four-chair arrangement around the remembered round table remains inferred.'});
+      // The north chair moves around to the northeast of the same table so
+      // the photographed wheelbarrow clears both it and the projecting sill.
+      const a=i===0?Math.PI/4:i*Math.PI/2,x=-.8+Math.sin(a)*1.05,z=-13.65+Math.cos(a)*1.05;
+      const chair=makeItem(`backyard-patio-chair-${i+1}`,'Pale blue and cream patio web chair in 1981',x,z,.52,.56,.85,{eras:[1981],yaw:a,symbol:'chair',sourcePhotos:['IMG_9958.jpeg'],notes:'Pale turquoise/blue and cream webbing follows the visible backyard lawn chair. Retained in 1981; the four-chair arrangement around the remembered round table remains inferred. The north chair is set slightly around the table toward its northeast side to leave room for the photographed wheelbarrow and projecting window sill.'});
       for(const xx of [-.23,.23]){
         for(const zz of [-.22,.22])rod(chair,'Patio chair tubular leg',[xx,.03,zz],[xx,.43,zz],.014,materials.cream,.014,7);
         rod(chair,'Patio chair back upright',[xx,.40,.23],[xx,.85,.29],.014,materials.cream,.014,7);
@@ -642,7 +645,7 @@ export function buildBackyardMemories(THREE,site,travelTo,assets={}){
   // Their placements fit the established walls and leave the table approaches.
   {
     const p=makeItem('backyard-raised-planter','Sage green planter on folding legs',-.87,-11.95,1.14,.42,.84,{
-      symbol:'planter',confirmedPlacement:true,spatialScope:'rear-wall-planter',sourcePhotos:['IMG_9949.jpeg'],
+      symbol:'planter',confirmedPlacement:true,spatialScope:'rear-wall-planter',sourcePhotos:['IMG_9949.jpeg'],eras:[1987],
       notes:'The pool photograph shows a low rectangular sage-green planter on thin metal legs beside the rear window. This 1.10 m long interpretation sits under the large family-room window, shifted east to leave the newly confirmed kitchen exit and its landing clear. It stays clear of the courtyard chairs and flower pot; exact placement and plants are provisional.'
     });
     // Sloped trough walls leave an actual soil-filled opening at the top.
@@ -922,6 +925,11 @@ export function buildBackyardMemories(THREE,site,travelTo,assets={}){
     }
   }
   const result=kit.finish();
+  // The clearer 1981 photograph resolves the provisional green trough as
+  // a wheelbarrow planter. Fit it along the same rear window with space
+  // between the wall and the existing patio chair; retain the later trough.
+  const wheelbarrow=buildWheelbarrowPlanter(THREE,{floorY},{x:-.95,z:-12.14,yaw:Math.PI/2,scale:.81,roomId:'backyard'});
+  result.group.add(wheelbarrow.group);result.items.push(...wheelbarrow.items);
   machine.bindModel(result);colliders.push(...machine.colliders);
   // The kit's shared furniture policy also applies to outdoor hand-authored
   // collider lists, including the picnic benches, lawn chair and patio set.
@@ -958,7 +966,10 @@ export function buildBackyardMemories(THREE,site,travelTo,assets={}){
     item.nominalFootprint=item.footprint;
     item.footprint=actualFootprint;
   }
-  result.group.userData={...result.group.userData,source:'Jared’s childhood layout and family photographs',drivewayTimeMachine:true,patioPhotoSet,patioGardenDetails};
+  result.group.userData={...result.group.userData,furnishingCount:result.items.length,source:'Jared’s childhood layout and family photographs',drivewayTimeMachine:true,patioPhotoSet,patioGardenDetails,
+    wheelbarrowPlanter:{id:'wheelbarrow-geranium-planter',sourcePhoto:'IMG_0359.jpeg',eras:[1981],replacesEarlierInferredPlanterIn1981:true,
+      center:[-.95,floorY,-12.14],yaw:Math.PI/2,scale:.81,placement:'Under the large rear family-room window, clear of its projecting brick sill',dimensionsEstimated:true,
+      nearbyChairAdjustment:{id:'backyard-patio-chair-1',angle:Math.PI/4,radius:1.05,reason:'Keep the wheelbarrow at a natural size while clearing the sill and patio seating'}}};
   const vegetation=vegetationRoots.map(root=>anchoredBatchGrowth(THREE,result,root.id,root.anchor,colliders,root.scales));
   const stableMeshCount=(()=>{let count=0;result.group.traverse(object=>{if(object.isMesh)count++;});return count;})();
   let outdoorVisible=true,perspective='parent';
@@ -981,6 +992,7 @@ export function buildBackyardMemories(THREE,site,travelTo,assets={}){
   const applyColliderEra=()=>{for(const collider of colliders)collider.enabled=outdoorVisible&&collider.eras.includes(result.getEra());};
   const setEra=year=>{
     const activeYear=result.setEra(year);
+    wheelbarrow.setEra(activeYear);
     for(const growth of vegetation)growth.setEra(activeYear);
     result.group.userData.vegetation={era:activeYear,trees:vegetation.map(growth=>growth.metadata),
       futureShrubCount:activeYear===2026?futureShrubRoots.length:0,futureShrubAnchors:futureShrubRoots.map(([x,z])=>[x,floorY,z]),
@@ -989,10 +1001,11 @@ export function buildBackyardMemories(THREE,site,travelTo,assets={}){
     result.group.userData.playsetFinish=activeYear===1981?'Fresh light natural wood':'Darker weathered wood in the later view';
     glider.update(0);applyColliderEra();machine.syncEra();applyPerspective();return activeYear;
   };
-  const setVisible=on=>{outdoorVisible=Boolean(on);result.setVisible(on);applyColliderEra();machine.syncEra();applyPerspective();};
+  const setVisible=on=>{outdoorVisible=Boolean(on);result.setVisible(on);wheelbarrow.setVisible(on);applyColliderEra();machine.syncEra();applyPerspective();};
   setEra(result.getEra());
   return {...result,colliders,setEra,setVisible,setPerspective,getPerspective:()=>perspective,play,timeMachine:machine,update:glider.update,interactives:[glider.control,machine],notes:[
     'Outdoor objects follow the hand-drawn layout, later recollections and family photographs. Dimensions and concealed placement details remain provisional.',
+    'IMG_0359 refines the 1981 rear-window planter as a green wheelbarrow with worn white frame and handles, one dark wheel, exposed soil, scalloped geranium leaves and pale flowers. It replaces the earlier inferred trough in 1981 only; the later planter remains in 1987. The compact size and placement are fitted estimates that leave the wall, patio chair and kitchen steps clear.',
     'IMG_0303 refines the little white inflatable pool with two stacked rings, large blue floral printing and mint leaves. Its existing lawn position remains, with an estimated 1.80 m diameter, 0.31 m rim height and shallow pale blue water. The northeast bluebonnet triangle now has two low brick courses and recessed pale mortar from the same photograph.',
     'The photographed hammock is an open cotton rope net with wooden spreaders, anchored directly to the garage east wall and nearby tree. Jared requested that its bed allow walking through; the garage wall and tree trunk remain solid. A small slatted child swing hangs nearby as in the March 1982 image.',
     'The 1981 patio retains the earlier pale turquoise/cream web chairs and slatted table. In 1987, IMG_0053 replaces that set with blue metal armchairs, thick gray cushions with exactly four tuft buttons in a square on each backrest, a circular glass table, a large blue umbrella with white trim, and a flower planter surrounding its pole. The remembered table center stays fixed; exact dimensions, open canopy profile and concealed bracing remain estimates.',
