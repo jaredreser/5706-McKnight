@@ -1,9 +1,5 @@
-/* IMG_0358.jpeg shows the pale peach/tan padded highchair back at the main
- * breakfast table. The blue-and-white hood behind it is a separate carriage.
- * Upholstery outline follows the visible chair; the hidden frame, footrest,
- * exact dimensions and finish shades are restrained fitted estimates. Jared
- * specifies the table's head position and a proper eating tray with his cup
- * and red bowl; the tray's concealed shape is a fitted approximation.
+/* IMG_0383 reveals the hardwood scroll back, wide round-front tray,
+ * side hardware and webbing. Retain the table position and feeding dishes.
  */
 import {createFurnishingKit} from './furnishing-kit.js';
 import {breakfastNookLayout,breakfastHighchairTrayPlacement} from './breakfast-layout.js';
@@ -21,30 +17,29 @@ export function buildBreakfastHighchair(THREE,plan,{
   const kit=createFurnishingKit(THREE,plan,'Photographed breakfast highchair');
   const {width,depth,height}=breakfastHighchairSize;
   const chair=kit.item({
-    id:'kitchen-breakfast-highchair',name:'Pale peach padded childhood breakfast highchair',
+    id:'kitchen-breakfast-highchair',name:'Honey wood highchair with shaped back and rounded tray',
     roomId:'kitchen',category:'furniture',symbol:'chair',x,z,yaw,bottom,
-    width,depth,height,collide:false,eras:[1981],sourcePhoto:'IMG_0358.jpeg',
+    width,depth,height,collide:false,eras:[1981],sourcePhoto:'IMG_0383.jpeg',
     replacesItemId:headSeat.replacesItemId,tableHead:headSeat.head,
-    notes:'Rounded peach-tan padded back and dark sewn edge follow IMG_0358. Jared specifies the head of the main breakfast table and a proper eating tray for the existing silver cup and red bowl. This highchair is centered at the east end of the table, replacing its ordinary chair in 1981. The seat, slender splayed frame, arms, tray and lower footrest are fitted period approximations where the photo is obscured. The separate hooded carriage is outside this furnishing.',
+    notes:'Shaped maple back, rounded dark wood tray and striped waist strap follow IMG_0383. Lower frame and footrest are estimated.',
   });
-  const vinyl=kit.material('Highchair pale peach tan vinyl padding',0xd0b091,{roughness:.58,wood:false});
-  const shell=kit.material('Highchair warm ivory molded seat and back shell',0xc4b79a,{roughness:.49,wood:false});
-  const piping=kit.material('Highchair narrow darker tan sewn binding',0x997959,{roughness:.75,wood:false});
-  const frame=kit.material('Highchair satin pale metal tubular frame',0xbdbcb0,{roughness:.42,metalness:.50,wood:false});
-  const fittings=kit.material('Highchair small aged metal frame fittings',0x94958d,{roughness:.45,metalness:.66,wood:false});
-  const rubber=kit.material('Highchair dark gray floor ferrules',0x53564f,{roughness:.84,wood:false});
-  const trayFinish=kit.material('Highchair warm ivory eating tray with rounded raised lip',0xe3d4b8,{roughness:.36,metalness:.06,wood:false});
+  const maple=kit.material('Highchair honey maple wood',0xbb7846,{roughness:.47});
+  const walnut=kit.material('Highchair polished dark cherry wood',0x854326,{roughness:.36});
+  const trayFinish=kit.material('Highchair varnished chestnut wood',0x9b5635,{roughness:.36});
+  const fittings=kit.material('Highchair patinated tray runners',0x735746,{roughness:.39,metalness:.65});
+  const strap=kit.material('Highchair woven cotton belt',0xead9b6,{roughness:.95});
+  const stripe=kit.material('Highchair red woven stripe',0x983c30,{roughness:.95});
   const B=(p,n,w,h,d,x,y,z,m)=>kit.box(p,n,w,h,d,x,y,z,m);
   const M=(p,n,g,m,x=0,y=0,z=0)=>kit.mesh(p,n,g,m,x,y,z);
   function group(parent,name,x=0,y=0,z=0){
     const g=new THREE.Group();g.name=name;g.position.set(x,y,z);parent.add(g);return g;
   }
-  function rod(parent,name,a,b,r,material=frame,segments=10){
+  function rod(parent,name,a,b,r,material=maple,segments=10){
     const start=new THREE.Vector3(...a),end=new THREE.Vector3(...b),delta=end.clone().sub(start);
     const object=kit.cylinder(parent,name,r,r,delta.length(),...(start.add(end).multiplyScalar(.5).toArray()),material,segments);
     object.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());return object;
   }
-  function tube(parent,name,points,r,material=frame,segments=30){
+  function tube(parent,name,points,r,material=maple,segments=30){
     const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)),false,'centripetal');
     return M(parent,name,new THREE.TubeGeometry(curve,segments,r,7,false),material);
   }
@@ -61,95 +56,64 @@ export function buildBreakfastHighchair(THREE,plan,{
     geometry.rotateX(-Math.PI/2);
     return M(parent,name,geometry,material,0,y+bevel,z);
   }
-  // A closed rounded cushion, including the concealed back, rather than an
-  // image plane or an inflated oval that loses the photographed shoulders.
-  function cushion(parent,name,shape,centerY,maxPuff){
-    const outline=shape.getPoints(6);if(outline[0].distanceTo(outline.at(-1))<1e-7)outline.pop();
-    if(!THREE.ShapeUtils.isClockWise(outline))outline.reverse();
-    const rings=[
-      [0,-.011],[.60,-.011],[.94,-.010],[1,.004],
-      [.988,.017],[.945,maxPuff*.62],[.77,maxPuff*.89],[.43,maxPuff],[0,maxPuff],
-    ];
-    const position=[],indices=[],n=outline.length;
-    for(const [scale,zz]of rings)for(const p of outline)position.push(p.x*scale,centerY+(p.y-centerY)*scale,zz);
-    for(let row=0;row<rings.length-1;row++)for(let i=0;i<n;i++){
-      const j=(i+1)%n,a=row*n+i,b=row*n+j,c=(row+1)*n+j,d=(row+1)*n+i;
-      indices.push(a,d,c,a,c,b);
-    }
-    const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(position,3));geometry.setIndex(indices);geometry.computeVertexNormals();
-    M(parent,name,geometry,vinyl);
-    const seamPoints=outline.map(p=>new THREE.Vector3(p.x*.985,centerY+(p.y-centerY)*.985,.019));
-    const seam=new THREE.CatmullRomCurve3(seamPoints,true,'centripetal');
-    M(parent,name+' narrow sewn perimeter',new THREE.TubeGeometry(seam,100,.0018,5,true),piping);
-  }
-
-  // Four lightly splayed tubes leave a clear opening beneath the raised seat.
   for(const side of [-1,1]){
-    rod(chair,'Highchair slender splayed front leg',[side*.226,.016,.242],[side*.174,.551,.128],.0125);
-    rod(chair,'Highchair slender splayed rear leg',[side*.226,.016,-.235],[side*.174,.551,-.132],.0125);
-    rod(chair,'Highchair backrest supporting upright',[side*.174,.535,-.132],[side*.183,.991,-.192],.0105);
-    rod(chair,'Highchair compact folding-frame side brace',[side*.204,.223,.197],[side*.184,.465,-.155],.0065,fittings,8);
-    for(const zz of [.242,-.235]){
-      kit.cylinder(chair,'Highchair rubber foot resting on floor',.0155,.0165,.018,side*.226,.009,zz,rubber,12);
+    for(const dir of [-1,1]){
+      const foot=[side*.217,.014,dir*.22],knee=[side*.169,.547,dir*.134];
+      rod(chair,'Splayed maple leg',foot,knee,.019,maple,14);
+      kit.cylinder(chair,'Rounded foot',.020,.018,.029,foot[0],.0145,foot[2],walnut,16);
+      for(const t of [.22,.76,.84]){
+        const ring=kit.mesh(chair,'Turned bead',new THREE.SphereGeometry(.024,12,7),maple,...foot.map((v,i)=>v+t*(knee[i]-v)));
+        ring.scale.y=.74;
+      }
     }
-    tube(chair,'Highchair small bent side arm support',[
-      [side*.174,.549,.120],[side*.192,.665,.117],[side*.195,.711,.070],
-      [side*.191,.711,-.104],[side*.182,.764,-.153],
-    ],.0105,frame,25);
-    const arm=group(chair,'Highchair short rounded arm pad',side*.194,0,0);
-    slab(arm,'Highchair padded tan armrest',.043,.214,.027,.699,-.015,vinyl,.019);
-    const pivot=kit.cylinder(chair,'Highchair small flush frame pivot',.013,.013,.007,side*.185,.463,-.151,fittings,12);
-    pivot.rotation.z=Math.PI/2;
+    rod(chair,'Side stretcher',[side*.198,.22,-.19],[side*.198,.22,.19],.011);
+    for(const z of [.128,-.139])rod(chair,'Wood arm support',[side*.183,.578,z],[side*.187,.718,z],.016);
+    B(chair,'Solid wood arm',.047,.029,.362,side*.187,.706,.015,walnut);
+    B(chair,'Tray runner',.039,.013,.204,side*.187,.726,.113,fittings);
+    for(const z of [.052,.183])rod(chair,'Round brass button',[side*.205,.726,z],[side*.212,.726,z],.007,fittings);
+    rod(chair,'Footboard support',[side*.144,.545,.122],[side*.144,.289,.214],.012);
   }
-  for(const zz of [-.133,.132])rod(chair,'Highchair crossbar beneath the seat',[-.174,.543,zz],[.174,.543,zz],.0115);
-  rod(chair,'Highchair lower front frame tie',[-.204,.220,.197],[.204,.220,.197],.007,fittings,8);
-
-  slab(chair,'Highchair rounded seat support shell',.374,.326,.022,.531,.012,shell,.048);
-  const seat=group(chair,'Highchair softly padded raised seat',0,.550,.012);seat.rotation.x=-Math.PI/2;
-  cushion(seat,'Highchair plump pale tan seat cushion',roundedOutline(.358,.310,.047),0,.045);
-
-  // Broad rounded shoulders taper slightly toward the cushion's bottom.
-  const backShape=new THREE.Shape();
-  backShape.moveTo(-.153,0);backShape.quadraticCurveTo(-.187,.002,-.194,.044);
-  backShape.bezierCurveTo(-.205,.145,-.218,.272,-.210,.350);
-  backShape.quadraticCurveTo(-.204,.428,-.159,.461);
-  backShape.quadraticCurveTo(-.123,.479,0,.479);
-  backShape.quadraticCurveTo(.123,.479,.159,.461);
-  backShape.quadraticCurveTo(.204,.428,.210,.350);
-  backShape.bezierCurveTo(.218,.272,.205,.145,.194,.044);
-  backShape.quadraticCurveTo(.187,.002,.153,0);backShape.closePath();
-  const back=group(chair,'Highchair rounded reclining padded back',0,.554,-.145);back.rotation.x=-.085;
-  const backShell=new THREE.ExtrudeGeometry(backShape,{depth:.014,bevelEnabled:true,bevelThickness:.004,bevelSize:.003,bevelSegments:2,curveSegments:5,steps:1});
-  backShell.translate(0,0,-.025);
-  M(back,'Highchair thin warm ivory back support',backShell,shell);
-  cushion(back,'Highchair photographed peach tan rounded back cushion',backShape,.236,.056);
-
-  for(const side of [-1,1])tube(chair,'Highchair narrow footrest support',[
-    [side*.128,.540,.122],[side*.128,.427,.161],[side*.128,.291,.216],
-  ],.0085,frame,18);
-  slab(chair,'Highchair small lower rounded footrest',.278,.100,.018,.282,.215,shell,.018);
-  for(const zz of [.197,.212,.227])B(chair,'Highchair subtle footrest grip groove',.228,.0008,.002,0,.3004,zz,piping);
-
-  // A visible shallow tray rests on the side-arm mounts. A continuous raised
-  // rounded rim encloses a flat recessed eating surface supporting the dishes.
+  rod(chair,'Rear stretcher',[-.20,.22,-.19],[.20,.22,-.19],.013);
+  slab(chair,'Rounded maple seat',.408,.355,.042,.553,.012,maple,.059);
+  slab(chair,'Wooden footrest',.328,.104,.024,.276,.214,trayFinish,.023);
+  const back=group(chair,'Carved maple chair back',0,.552,-.153);back.rotation.x=-.10;
+  const profile=new THREE.Shape();
+  profile.moveTo(-.169,0);profile.bezierCurveTo(-.12,.12,-.22,.14,-.21,.33);
+  profile.bezierCurveTo(-.206,.423,-.135,.36,-.093,.446);
+  profile.bezierCurveTo(-.057,.515,.057,.515,.093,.446);
+  profile.bezierCurveTo(.135,.36,.206,.423,.21,.33);
+  profile.bezierCurveTo(.22,.14,.12,.12,.169,0);profile.closePath();
+  const panel=new THREE.ExtrudeGeometry(profile,{depth:.019,bevelThickness:.005,bevelSize:.005,bevelSegments:3,curveSegments:12});
+  const uv=panel.attributes.uv,pos=panel.attributes.position;
+  for(let i=0;i<pos.count;i++)uv.setXY(i,(pos.getX(i)+.23)*3,pos.getY(i)*1.9);
+  M(back,'Shaped maple backboard',panel,maple);
+  tube(back,'Dark rounded edge',profile.getPoints(14).map(p=>[p.x,p.y,.016]),.005,walnut,128);
+  const belt=[[-.176,.659,-.14],[-.174,.649,.122],[0,.64,.157],[.174,.649,.122],[.176,.659,-.14]];
+  for(const [i,point] of belt.entries()){
+    if(i===0)continue;
+    const prev=belt[i-1],a=point[0]-prev[0],b=point[2]-prev[2];
+    const section=group(chair,'Cotton safety strap',(point[0]+prev[0])/2,(point[1]+prev[1])/2,(point[2]+prev[2])/2);
+    section.rotation.y=-Math.atan2(b,a);section.rotation.z=Math.atan2(point[1]-prev[1],Math.hypot(a,b));
+    B(section,'Cream webbing',Math.hypot(a,b),.035,.004,0,0,0,strap);
+    for(const dy of [-.012,.012])B(section,'Red stripe',Math.hypot(a,b),.002,.005,0,dy,0,stripe);
+  }
   const traySpec=headSeat.tray,trayPose=breakfastHighchairTrayPlacement({x,z,yaw,bottom});
   const tray=kit.item({
-    ...trayPose,name:'Rounded ivory eating tray on Jared’s highchair',roomId:'kitchen',category:'detail',symbol:'tray',
-    collide:false,eras:[1981],supportId:'kitchen-breakfast-highchair',sourcePhoto:'IMG_0358.jpeg',
-    notes:'Jared specifies a proper highchair eating tray carrying the silver handled cup and red bowl. The rounded ivory tray, shallow raised edge and under-arm mounts are fitted estimates; it remains separate from and clear of the main table.',
+    ...trayPose,name:'Rounded wooden eating tray on Jared’s highchair',roomId:'kitchen',category:'detail',symbol:'tray',
+    collide:false,eras:[1981],supportId:'kitchen-breakfast-highchair',sourcePhoto:'IMG_0383.jpeg',
+    notes:'Jared specifies a proper highchair eating tray carrying the silver handled cup and red bowl. The round-front wood tray, shallow raised edge and under-arm mounts are fitted estimates; it remains separate from and clear of the main table.',
   });
-  slab(tray,'Highchair broad flat rounded eating tray',traySpec.width,traySpec.depth,traySpec.thickness,0,0,trayFinish,.055);
-  const lipBevel=.002,lipBottom=traySpec.thickness-.002,lipHeight=traySpec.rimHeight+.002;
-  const rimShape=roundedOutline(traySpec.width-2*lipBevel,traySpec.depth-2*lipBevel,.055-lipBevel);
-  const opening=roundedOutline(traySpec.width-2*traySpec.rimWidth+2*lipBevel,traySpec.depth-2*traySpec.rimWidth+2*lipBevel,.055-traySpec.rimWidth+lipBevel);
-  rimShape.holes.push(new THREE.Path(opening.getPoints(8)));
-  const rimGeometry=new THREE.ExtrudeGeometry(rimShape,{depth:lipHeight-2*lipBevel,bevelEnabled:true,bevelSegments:2,bevelSize:lipBevel,bevelThickness:lipBevel,curveSegments:8,steps:1});
-  rimGeometry.rotateX(-Math.PI/2);
-  M(tray,'Highchair continuous raised rounded tray lip',rimGeometry,trayFinish,0,lipBottom+lipBevel,0);
-  for(const side of [-1,1]){
-    B(chair,'Highchair tray mounting plate above arm',.041,.015,.174,side*.194,.731,.084,fittings);
-    rod(chair,'Highchair short tray support above arm',[side*.194,.711,.066],[side*.194,.730,.145],.008,frame,10);
-  }
+  const outline=new THREE.Shape();
+  outline.moveTo(-.25,-.136);outline.quadraticCurveTo(-.25,-.178,-.202,-.178);
+  outline.bezierCurveTo(-.061,-.178,-.05,-.153,0,-.153);
+  outline.bezierCurveTo(.05,-.153,.061,-.178,.202,-.178);
+  outline.quadraticCurveTo(.25,-.178,.25,-.136);outline.lineTo(.25,.047);
+  outline.bezierCurveTo(.25,.225,-.25,.225,-.25,.047);outline.closePath();
+  const board=new THREE.ExtrudeGeometry(outline,{depth:traySpec.thickness-.008,bevelSize:.007,bevelThickness:.004,bevelSegments:3,curveSegments:14});
+  board.rotateX(Math.PI/2);board.rotateZ(Math.PI);
+  M(tray,'Wide round-front wooden tray',board,trayFinish,0,.004,0);
+  const lip=outline.getPoints(18).slice(0,-1).map(p=>new THREE.Vector3(-p.x,.018,p.y));
+  M(tray,'Rounded chestnut tray edge',new THREE.TubeGeometry(new THREE.CatmullRomCurve3(lip,true),108,.005,6,true),walnut);
 
   kit.group.updateMatrixWorld(true);
   const bounds=new THREE.Box3();
@@ -161,7 +125,7 @@ export function buildBreakfastHighchair(THREE,plan,{
   }});
   const result=kit.finish();
   result.group.userData.breakfastHighchair={
-    id:'kitchen-breakfast-highchair',eras:[1981],sourcePhotos:['IMG_0358.jpeg'],
+    id:'kitchen-breakfast-highchair',eras:[1981],sourcePhotos:['IMG_0383.jpeg'],
     replacesItemId:headSeat.replacesItemId,tableHead:headSeat.head,dimensionsEstimated:true,
     position:[x,plan.floorY+bottom,z],yaw,
     seatTopAboveFloor:bottom+breakfastHighchairSize.seatTop,
@@ -170,8 +134,8 @@ export function buildBreakfastHighchair(THREE,plan,{
     geometryBounds:{min:bounds.min.toArray(),max:bounds.max.toArray()},
     localGeometryBounds:{min:localBounds.min.toArray(),max:localBounds.max.toArray()},
     tabletopUse:'The highchair sits on the main table’s long axis at its east head. Its eating tray holds Jared’s silver cup and red bowl and leaves a 40 mm gap to the main table.',
-    observed:'Pale tan-peach padded back with rounded shoulders and a darker sewn edge.',
-    estimated:'Seat, compact pale tubular frame, arms, rounded tray profile and fittings, footrest, hidden reverse and absolute dimensions.',
+    observed:'Golden maple with a high curved back, wood tray and side runners.',
+    estimated:'Lower frame, footrest and dimensions.',
   };
   result.anchors={tray:{...trayPose,topY:plan.floorY+trayPose.surfaceAboveFloor}};
   return result;

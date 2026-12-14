@@ -29,6 +29,52 @@
     <button type="button" data-perspective="parent" class="selected" aria-pressed="true"><strong>Parent</strong></button>
   </nav>
 
+  <aside id="scenes" aria-label="Time of day and special occasions">
+    <button id="scenes-toggle" type="button" aria-expanded="false" aria-controls="scenes-panel">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M9 16l2 2 4-5"/></svg>
+      Scenes
+    </button>
+    <div id="scenes-panel" hidden>
+      <h2>Time of day</h2>
+      <div class="scene-row">
+        <button id="scene-day" aria-pressed="true">Day</button>
+        <button id="scene-sunset" aria-pressed="false">Sunset</button>
+        <button id="scene-night" aria-pressed="false">Night</button>
+      </div>
+      <div id="occasions">
+        <h2>Occasion</h2>
+        <div class="scene-row">
+          <button id="scene-everyday" aria-pressed="true">Everyday</button>
+          <button id="scene-christmas" aria-pressed="false">Christmas</button>
+          <button id="scene-birthday" aria-pressed="false">Jared’s Birthday</button>
+        </div>
+        <div id="scene-jumps" hidden>
+          <h2>Visit</h2>
+          <div class="scene-row" id="christmas-jumps" hidden>
+            <button id="visit-wreaths">Front door</button>
+            <button id="visit-christmas-tree">Tree</button>
+            <button id="visit-train">Train</button>
+          </div>
+          <div class="scene-row" id="birthday-jumps" hidden>
+            <button id="visit-birthday">Party table</button>
+            <button id="visit-cake">Alligator cake</button>
+            <button id="draw-crayons">Draw</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <dialog id="crayon-pad" aria-labelledby="crayon-title">
+    <h2 id="crayon-title">Jared’s birthday table</h2>
+    <div id="paper"></div>
+    <div class="drawing-tools">
+      <div id="crayons" role="group" aria-label="Crayon colors"></div>
+      <button id="erase-marks">Reset drawing</button>
+      <button id="finish-drawing">Done</button>
+    </div>
+  </dialog>
+
   <nav class="views" aria-label="Choose a view">
     <button data-view="aerial" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>Aerial</span></button>
     <button data-view="rooms" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 10h7V4M11 10v10M11 14h9"/></svg><span>Rooms</span></button>

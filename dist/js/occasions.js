@@ -1,0 +1,67 @@
+import {buildChristmas} from './christmas.js';
+import {buildBirthday,createCrayonPad} from './birthday.js';
+import {createSkyLighting,createSnow} from './sky-lighting.js';
+
+export function createOccasions({T,scene,site,house,plan,sun,fill,document,canvas,params,visit,invalidate}){
+  const $=id=>document.querySelector('#'+id);
+  const lighting=createSkyLighting(T,scene,sun,fill);
+  const times=['day','sunset','night'],events=['everyday','christmas','birthday'];
+  let year,time='day',occasion='everyday',visible=true,christmas,birthday,snow,elapsed=0;
+  const panel=$('scenes-panel'),toggle=$('scenes-toggle');
+  const open=on=>{panel.hidden=!on;toggle.setAttribute('aria-expanded',String(on));};
+  const focus=()=>canvas.focus({preventScroll:true});
+  toggle.onclick=()=>open(panel.hidden);
+  document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!$('scenes').contains?.(e.target))open(false);});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){open(false);focus();}});
+  function selectTime(value){
+    if(!times.includes(value))return;
+    if(value!==time){time=value;lighting.apply(time);invalidate();}
+    for(const id of times)$('scene-'+id).setAttribute('aria-pressed',String(time===id));
+  }
+  function refresh(){
+    const available=year===1981||year===1987;
+    const winter=available&&occasion==='christmas',party=available&&occasion==='birthday';
+    if(winter&&!christmas){
+      christmas=buildChristmas(T,site,plan,house);snow=createSnow(T,site);
+      scene.add(christmas.group,snow.cloud);
+    }
+    if(party&&!birthday){birthday=buildBirthday(T);scene.add(birthday.group);}
+    if(snow)snow.cloud.visible=winter;
+    christmas?.show(winter&&visible);
+    birthday?.show(party&&visible);
+    if(party)birthday.setYear(year);
+    for(const id of events)$('scene-'+id).setAttribute('aria-pressed',String(occasion===id));
+    $('occasions').hidden=!available;
+    $('scene-jumps').hidden=!visible||(!winter&&!party);
+    $('christmas-jumps').hidden=!winter;$('birthday-jumps').hidden=!party;
+    invalidate();
+  }
+  function selectOccasion(value){
+    if(events.includes(value)){occasion=value;refresh();}
+  }
+  for(const id of times)$('scene-'+id).onclick=()=>{selectTime(id);focus();};
+  for(const id of events)$('scene-'+id).onclick=()=>{selectOccasion(id);focus();};
+  for(const id of ['christmas-tree','wreaths','train','birthday','cake']){
+    $('visit-'+id).onclick=()=>{if(visit(id)){open(false);focus();}};
+  }
+  let draw;
+  $('draw-crayons').onclick=()=>{
+    if(!birthday?.group.visible||!visit('birthday'))return;
+    open(false);
+    draw??=createCrayonPad(document,birthday.paper,()=>{invalidate();focus();});
+    draw();
+  };
+  const requested=params.get('occasion');
+  if(events.includes(requested))occasion=requested;
+  selectTime(params.get('time')||'day');
+  function update(dt){
+    if(!snow?.cloud.visible)return;
+    elapsed+=dt;
+    if(elapsed<1/30)return;
+    snow.update(elapsed);
+    if(christmas.group.visible)christmas.update(elapsed);
+    elapsed=0;
+  }
+  return {setYear(value){year=value;refresh();},setVisible(value){visible=value;refresh();},
+    selectTime,selectOccasion,update,get time(){return time;},get occasion(){return occasion;}};
+}

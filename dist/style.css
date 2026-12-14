@@ -204,3 +204,45 @@ body[data-future-unlocked=true] .era-controls button{padding-inline:6px}
   .record-album{grid-template-columns:minmax(160px,.8fr) minmax(0,1.2fr);gap:22px;padding:18px}.record-artwork{position:sticky;top:18px;width:min(100%,var(--record-artwork-size,100%))}.record-album-title{font-size:27px}
   .record-catalog{padding:6px 14px 3px}.record-catalog-heading{margin-bottom:3px}.record-collection .record-thumbnail{flex-basis:76px;min-height:60px;padding:4px;gap:3px}.record-thumbnail img,.record-thumbnail-unavailable::before{width:36px;height:36px}.record-thumbnail-title{display:none}.record-catalog-list{padding-bottom:5px}
 }
+
+/* A calendar beside the compass. Keep the play area open until requested. */
+#scenes{position:fixed;top:max(90px,calc(env(safe-area-inset-top,0px) + 70px));right:calc(max(25px,env(safe-area-inset-right,0px)) + 74px);z-index:5}
+#scenes button{border:0;border-radius:7px;min-height:39px;font-weight:650}
+#scenes-toggle{display:flex;align-items:center;justify-content:center;gap:6px;background:#203b32f5;color:#fff4db;padding:10px 14px;box-shadow:0 3px 10px #162e2933;font-size:15px}
+#scenes-toggle svg{width:19px;height:19px;stroke:#f5cf8a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#scenes-toggle[aria-expanded=true],#scenes-toggle:hover{background:#345847}
+#scenes-panel{position:absolute;top:calc(100% + 8px);right:-74px;width:min(337px,calc(100vw - 26px));max-height:calc(100dvh - 180px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:16px;color:#fffaea;border:1px solid #fff3;background:#1e3a31fa;border-radius:12px;box-shadow:0 10px 38px #102b294a}
+#scenes h2{font:650 11px/1.3 ui-sans-serif,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.14em;margin:16px 1px 7px;color:#eed6a0}
+#scenes-panel>h2{margin-top:0}
+.scene-row:not([hidden]){display:flex;gap:5px;flex-wrap:wrap}
+#scenes .scene-row button{flex:1 1 auto;font-size:13px;padding:8px 6px;background:#ffffff13}
+#scenes .scene-row button:hover{background:#ffffff26}
+#scenes .scene-row button[aria-pressed=true]{background:#ebdfc2;color:#213c33}
+#scene-jumps button{color:#fceac0}
+#scenes [hidden]{display:none}
+@media(max-width:600px){
+  #scenes{top:max(167px,calc(env(safe-area-inset-top,0px) + 150px));right:max(12px,env(safe-area-inset-right,0px))}
+  #scenes-toggle{padding:8px 11px;font-size:14px}
+  #scenes-panel{right:0;max-height:calc(100dvh - 250px)}
+  #scenes .scene-row button{min-height:44px}
+}
+@media(max-width:345px){#scenes-toggle svg{display:none}}
+@media(max-height:550px) and (orientation:landscape){
+  #scenes{top:67px;right:max(12px,env(safe-area-inset-right,0px))}
+  #scenes-toggle{padding:7px 12px;font-size:14px}
+  #scenes-panel{right:0;max-height:calc(100dvh - 127px);padding:11px}
+  #scenes h2{margin:7px 1px 5px}
+}
+
+#crayon-pad{width:min(920px,calc(100vw - 22px),calc((100dvh - 160px)*2.32));max-width:none;max-height:95dvh;border:1px solid #ede2c8;border-radius:15px;color:#203b32;background:#f2e7cc;padding:14px;box-shadow:0 16px 56px #11291e55}
+#crayon-pad::backdrop{background:#14241dbc}
+#crayon-title{font:700 23px/1.2 "McKnight Fraunces",Georgia,serif;margin:0 0 10px}
+#paper canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair;box-shadow:0 2px 6px #58422224}
+.drawing-tools,#crayons{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
+.drawing-tools{margin-top:12px}
+.drawing-tools button{font-size:14px;font-weight:650;border-radius:8px;min-height:40px;background:#e1d2af;border:0;color:#243f31;padding:6px 13px}
+#crayons{margin-right:auto;gap:3px}
+#crayons button{background:var(--wax);width:37px;min-height:37px;border:3px solid #f2e7cc;border-radius:50%}
+#crayons button[aria-pressed=true]{box-shadow:0 0 0 2px #203b32}
+#finish-drawing{background:#214137;color:#fff6df}
+@media(max-width:560px){#crayons{width:100%;margin:3px auto 7px}#crayons button{width:34px;min-height:34px}#crayon-title{font-size:20px}}

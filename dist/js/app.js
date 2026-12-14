@@ -38,6 +38,8 @@ import {createRecordCollectionUI} from './record-collection-ui.js';
 import {recordAlbums} from './record-collection-data.js';
 import {createCompass} from './compass.js';
 import {walkView,walkingFov,getPerspectiveProfile,perspectiveRoles} from './walk-view.js';
+import {earlyPoolCenter} from './early-pool.js';
+import {createOccasions} from './occasions.js';
 import {daylightSky,buildDaylightSky} from './sky.js';
 
 const $=s=>document.querySelector(s);
@@ -265,7 +267,7 @@ $('#enter-room').onclick=()=>{
   if(!blocked(p[0],p[1]))chooseView('walk',p);
   else chooseView('walk',[1.35,-2.5]);
 };
-$('#show-furnishings').onchange=e=>{if(!e.target.checked){recordCollection.close();computerArcade.close();}furnishings.setVisible(e.target.checked);selectRoom(selectedRoom);updatePlayHUD();};
+$('#show-furnishings').onchange=e=>{if(!e.target.checked){recordCollection.close();computerArcade.close();}furnishings.setVisible(e.target.checked);occasions.setVisible(e.target.checked);selectRoom(selectedRoom);updatePlayHUD();};
 $('#show-room-names').onchange=e=>{showRoomNames=e.target.checked;interior.labelsGroup.visible=(view==='rooms'||view==='cutaway')&&showRoomNames;};
 selectRoom(null);
 function showMeasures(visible){measureGroup.visible=visible;$('#measure-panel').hidden=!visible;$('#measure-toggle').setAttribute('aria-pressed',visible);}
@@ -515,7 +517,7 @@ function animate(now){
   const dt=Number.isFinite(elapsed)?Math.max(0,Math.min(elapsed,.04)):0;previous=now;
   tvSlideshow.update(now);
   if(!document.hidden){
-    furnishings.update(dt);backyard.update(dt);
+    furnishings.update(dt);backyard.update(dt);occasions.update(dt);
     house.garage?.controls.update(dt,{occupied:garageOpeningOccupied});
   }
   if(view==='walk'&&!document.hidden){
@@ -610,7 +612,7 @@ function applyYear(year,{announce=true}={}){
   resetControls();driving.pause();
   detailView=null;
   house.setEra(year);furnishings.setEra(year);photoProps.setEra(year);grounds.setEra(year);backyard.setEra(year);
-  neighborhood.setEra(year);vehicles.setEra(year);propertyColor.setEra(year);refreshTVPlayback();
+  neighborhood.setEra(year);vehicles.setEra(year);propertyColor.setEra(year);refreshTVPlayback();occasions.setYear(year);
   applyPerspectiveVisibility();
   $('#room-drawing').setAttribute('href',year===2026?'./previews/interior-plan.svg':year===1981?'./previews/furnished-plan-1981.svg':'./previews/furnished-plan.svg');
   $('#show-furnishings').disabled=year===2026;
@@ -648,9 +650,21 @@ perspectiveControls=createPerspectiveControls({
     chooseView('walk');
   },
 });
+const occasions=createOccasions({
+  T:THREE,scene,site,house,plan:floorPlan,sun,fill,document,canvas:renderer.domElement,
+  params:new URL(location.href).searchParams,visit:id=>leaveActivity()&&openInteriorView(id),
+  invalidate:()=>{renderer.shadowMap.needsUpdate=true;}
+});
 applyYear(eraControls.getYear(),{announce:false});
 const initialView=new URL(location.href).searchParams.get('view');
 const interiorViews={
+  'christmas-tree':[.1,-3.61,-2.5,-4.68,-.22,{height:1.385,fov:66,frameAspect:1.38}],
+  train:[.06,-3.58,-1.54,-3.254,-.25,{height:.619,fov:44,frameAspect:1.46}],
+  wreaths:[1.35,3.05,1.35,-.96,0,{height:1.65,fov:33,frameAspect:1.1}],
+  birthday:[-1.53,-15.97,-1.53,-18.64,-.085,{height:1.4,fov:58,frameAspect:1.40}],
+  cake:[-.89,-12.65,-.79,-13.325,-.716,{height:1.423,fov:35,frameAspect:1.5}],
+  'little-pool':[earlyPoolCenter.x+.23,earlyPoolCenter.z+1.92,earlyPoolCenter.x,earlyPoolCenter.z,-.356,{height:.93,fov:38,frameAspect:1.52}],
+  highchair:[-6.46,-10.735,-5.71,-11.24,-.464,{height:1.155,fov:59,frameAspect:1.25}],
   'fort':[2.85,-25.65,6.00,-20.70,0,{height:1.55,fov:70,frameAspect:1.43}],
   'fort-sandbox':[5.49,-23.43,6.56,-21.16,-.16,{height:.60,fov:60,frameAspect:1.43}],
   'living-sofa':[-1.52,-3.87,-1.76,-6.18,-.135,{height:1.295,fov:55,frameAspect:1.42}],
@@ -782,7 +796,7 @@ else if(initialView==='front-brass'){
 requestAnimationFrame(animate);
 
 // Small read-only inspection surface for verifying the geometry and running view checks.
-window.mcknight={site,calibration,floorPlan,scene,renderer,house,grounds,neighborhood,propertyColor,interior,vehicles,furnishings,backyard,photoProps,driving,cycles,play,timeTravel,tvSlideshow,computerArcade,recordCollection,
+window.mcknight={occasions,site,calibration,floorPlan,scene,renderer,house,grounds,neighborhood,propertyColor,interior,vehicles,furnishings,backyard,photoProps,driving,cycles,play,timeTravel,tvSlideshow,computerArcade,recordCollection,
   get year(){return eraControls.getYear();},setYear:eraControls.setYear,
   get futureUnlocked(){return eraControls.getFutureUnlocked();},
   get perspective(){return perspectiveControls.getPerspective();},get profile(){return currentProfile();},setPerspective:role=>perspectiveControls.setPerspective(role),

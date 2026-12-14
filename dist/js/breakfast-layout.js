@@ -17,7 +17,7 @@ export const breakfastNookLayout=Object.freeze({
   highchair:Object.freeze({
     x:mainTable.x+mainTable.width/2+.43,z:mainTable.z,yaw:-Math.PI/2,bottom:0,
     replacesItemId:'breakfast-chair-east',head:'east',
-    tray:Object.freeze({width:.52,depth:.37,centerZ:.205,bottom:.733,thickness:.020,rimHeight:.026,rimWidth:.018}),
+    tray:Object.freeze({width:.52,depth:.37,centerZ:.205,bottom:.733,thickness:.020,rimHeight:.003,rimWidth:.018}),
   }),
   buffet:Object.freeze({x:-6.98,z:-12.205,width:1.28,depth:.52,height:1.68,yaw:0}),
   // The fitted interior pocket puts the little table left of the backyard

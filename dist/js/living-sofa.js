@@ -58,7 +58,33 @@ export function buildLivingSofa(T,kit,{canvasMap,fabric,roundedBox,physicalUV,ra
     const trim=rail(sofa,'Rounded bead on carved crest',line.map(([x,y])=>[x,y,-.162]),.005,bead,{segments:54});
     trim.rotation.x=-.098;
   }
+  const lace=kit.material('White crocheted arm doilies',0xfffdf7,{side:T.DoubleSide,roughness:1,alphaTest:.34,wood:false});
+  lace.map=canvasMap(T,'Crocheted white rosettes',512,512,c=>{
+    c.clearRect(0,0,512,512);c.lineCap='round';c.strokeStyle='#fff';
+    function loop(x,y,w,h,angle=0,weight=6){
+      c.lineWidth=weight;c.beginPath();c.ellipse(x,y,w,h,angle,0,2*Math.PI);c.stroke();
+    }
+    for(let y=64;y<512;y+=128)for(let x=64;x<512;x+=128){
+      loop(x,y,59,59,0,9);loop(x,y,14,14,0,10);
+      for(let i=0;i<12;i++){
+        const a=i*Math.PI/6;
+        loop(x+Math.cos(a)*35,y+Math.sin(a)*35,20,7,a);
+      }
+    }
+    for(let i=0;i<=512;i+=128)for(let j=0;j<=512;j+=128)loop(i,j,26,26,0,9);
+    c.lineWidth=16;c.strokeRect(0,0,512,512);
+  },{repeat:false});
+  // Drape the crocheted square over both curved shoulders of each arm.
+  const arc=[[-.101,.473],[-.097,.568],[-.094,.615],[-.08,.643],[-.054,.653],[0,.654],[.054,.653],[.08,.643],[.094,.615],[.097,.568],[.101,.473]];
   for(const side of [-1,1]){
+    const clothPanel=new T.PlaneGeometry(1,1,arc.length-1,44),points=clothPanel.attributes.position;
+    for(let i=0;i<points.count;i++){
+      const col=i%arc.length,t=Math.floor(i/arc.length)/44,[x,y]=arc[col];
+      const z=.307-t*.443+.009*Math.cos(col*Math.PI);
+      points.setXYZ(i,side*.95+x+.003*Math.sin(t*25),y-z*.04+(col===0||col===10?.01*Math.cos(t*Math.PI*16):0),z);
+    }
+    clothPanel.computeVertexNormals();
+    kit.mesh(sofa,'Scalloped white lace arm cover',clothPanel,lace).castShadow=false;
     const arm=roundedBox(sofa,'Rounded padded side arm',.154,.328,.734,side*.951,.442,.018,cloth,.061);
     arm.rotation.x=.038;
     roundedBox(sofa,'Rolled green arm cap',.177,.102,.727,side*.95,.596,.017,cloth,.045).rotation.x=.04;

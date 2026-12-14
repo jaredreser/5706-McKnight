@@ -1,0 +1,60 @@
+// Scene and placement regressions using the production Three.js models.
+import assert from 'node:assert/strict';
+import * as T from '../dist/vendor/three.module.min.js';
+import {site} from '../dist/js/site.js';
+import {floorPlan} from '../dist/js/floorplan.js';
+import {buildBirthday} from '../dist/js/birthday.js';
+import {buildChristmas} from '../dist/js/christmas.js';
+import {earlyPoolCenter} from '../dist/js/early-pool.js';
+import {playsetEraPoses} from '../dist/js/playset-era-layout.js';
+import {createSnow,createSkyLighting} from '../dist/js/sky-lighting.js';
+import {buildDaylightSky,daylightSky} from '../dist/js/sky.js';
+
+const mockHouse={group:new T.Group()};
+for(const name of ['frontLeft','frontRight']){
+  const hinge=new T.Group();hinge.name=name;mockHouse.group.add(hinge);
+}
+const winter=buildChristmas(T,site,floorPlan,mockHouse);
+assert.deepEqual(winter.wreaths.map(w=>w.parent.name),['frontLeft','frontRight']);
+winter.show(false);
+assert(winter.wreaths.every(w=>!w.visible));
+winter.show(true);
+const {train,radius}=winter.railway;
+const start=train[0].position.clone();winter.update(1);
+assert(train[0].position.distanceTo(start)>.45);
+for(let i=0;i<120;i++){
+  winter.update(.12);
+  for(const car of train){
+    const {x,z}=car.position;
+    assert(Math.abs(Math.hypot(x,z)-radius)<.01);
+    assert(Math.abs(x)>.65+.09||Math.abs(z)>.36+.09);
+  }
+}
+const party=buildBirthday(T);
+for(const year of [1981,1987,1981]){
+  party.setYear(year);
+  const {x,z}=playsetEraPoses[year];
+  assert.equal(party.fort.position.x,x);assert.equal(party.fort.position.z,z);
+  const bounds=new T.Box3().setFromObject(party.cake);
+  assert(Math.abs(bounds.min.y-(year===1981?.921:.905))<.002);
+  assert(bounds.min.z>-13.65+(year===1981?0:.22));
+  assert(Math.hypot(bounds.max.x+.8,bounds.max.z+13.65)<.60);
+}
+assert(earlyPoolCenter.x-.72>playsetEraPoses[1981].x+1.24);
+assert(earlyPoolCenter.z-.72>playsetEraPoses[1981].z+.9);
+const snow=createSnow(T,site),p=snow.cloud.geometry.attributes.position;
+const y=p.getY(0);snow.update(.15);assert.notEqual(p.getY(0),y);
+for(let i=0;i<p.count;i++)for(const b of [site.house.main,site.house.eastWing,site.house.westWing,site.garage]){
+  assert(p.getX(i)<b.x0||p.getX(i)>b.x1||p.getZ(i)<b.z0||p.getZ(i)>b.z1);
+}
+const scene=new T.Scene(),sky=buildDaylightSky(T),sun=new T.DirectionalLight(),fill=new T.DirectionalLight();
+scene.background=new T.Color(daylightSky.horizon);scene.fog=new T.Fog(daylightSky.horizon,135,340);
+scene.add(sky,sun,fill,new T.HemisphereLight(),new T.AmbientLight());
+const before=sky.geometry.attributes.color.array.slice();
+const lighting=createSkyLighting(T,scene,sun,fill);
+lighting.apply('night');assert(scene.getObjectByName('Moon').parent.visible);
+lighting.apply('sunset');assert(!scene.getObjectByName('Moon').parent.visible);
+assert.equal(scene.background.getHex(),0xffb054);
+lighting.apply('day');assert.deepEqual(sky.geometry.attributes.color.array,before);
+assert.equal(scene.background.getHex(),daylightSky.horizon);
+console.log('PASS Christmas train, door wreaths, outdoor snow, party table, fort, pool, cake clearance and light transitions');

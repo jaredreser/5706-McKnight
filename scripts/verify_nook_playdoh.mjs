@@ -135,7 +135,7 @@ check('the 1981 highchair occupies the east table head with a supported tray and
   near(box(highchair).min.y,floorPlan.floorY,1e-6);assert.equal(tray.supportId,highchair.id);
   const tableGap=box(tray).min.x-box(mainTable).max.x;
   assert(tableGap>.035&&tableGap<.05,'Eating tray must stay clear and close to the main table end');
-  assert(tray.height>.035&&tray.width>.45&&tray.depth>.30,'Missing a full-size raised-lip highchair tray');
+  assert(tray.height>=.02&&tray.width>.45&&tray.depth>.30,'Missing the full-size wooden eating tray');
   for(const id of ['breakfast-chair-north','breakfast-chair-south','kitchen-buffet']){
     const other=item(id);for(const part of [highchair,tray])assert(!box(part).intersectsBox(box(other)),part.id+' overlaps '+id);
   }
