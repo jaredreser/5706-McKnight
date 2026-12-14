@@ -4,6 +4,7 @@
  * All models are original geometry and optional procedural canvas textures.
  */
 import {createFurnishingKit} from './furnishing-kit.js';
+import {childhoodCribMattress} from './childhood-crib.js';
 
 export function buildChildhoodKeepsakes(THREE,site,plan,anchors={}){
   const kit=createFurnishingKit(THREE,plan,'Photographed childhood keepsakes');
@@ -501,7 +502,7 @@ export function buildChildhoodKeepsakes(THREE,site,plan,anchors={}){
     fitSupportedItem(p,{facing:'west',surfaceY:quilt.topY,support:'folded quilt',supportId:'child-patchwork-quilt',eastEdge:bedEastEdge,northEdge:quilt.z-quilt.depth/2+.014});
   }
   {
-    const p=item('child-small-brown-plush','Small brown plush toy',6.820+bx,bed.z-bed.depth/2-.24,.236,.184,.280,.006,'IMG_9955.jpeg','Small brown plush companion based on the partially visible soft toy. It sits on the carpet against the east wall beyond the bed foot, facing west, so the quilt and pillow remain clear.',{eras:[1981,1987],eraBasis:'Floor-supported toy outside either sleeping surface; exact ownership date is unknown.'});
+    const p=item('child-small-brown-plush','Small brown plush toy',6.820+bx,bed.z-bed.depth/2-.24,.236,.184,.280,.006,'IMG_9955.jpeg','The existing small brown bear sits inside the crib in 1981. In 1987 it retains its carpet position against the east wall beyond the bed foot, facing west, so the quilt and pillow remain clear.',{eras:[1981,1987],motion:'child-brown-bear-era-pose',eraBasis:'Jared requests this existing bear on the crib mattress in 1981; its later carpet pose is retained.'});
     blob(p,'small brown plush rounded body',0,.105,0,.072,.087,.053,m.brown);
     blob(p,'small brown plush round head',0,.207,.010,.073,.064,.052,m.brown);
     for(const s of [-1,1]){
@@ -542,6 +543,28 @@ export function buildChildhoodKeepsakes(THREE,site,plan,anchors={}){
   // The shared kit records nominal dimensions before batching. Replace just the
   // resized/reoriented records with the matching visible geometry measurements.
   for(const fitted of fittedItems)Object.assign(result.items.find(item=>item.id===fitted.id),fitted);
+  // Keep one bear and one set of indexed geometry. Only its placement changes
+  // when the year changes; its frozen matrices do no work between transitions.
+  const bear=result.items.find(item=>item.id==='child-small-brown-plush');
+  const bearMeshes=result.group.children.filter(mesh=>mesh.userData.motion==='child-brown-bear-era-pose');
+  const poseFields=['x','z','bottom','support','supportId','supportSurfaceY','placementOrigin','footprint','geometryBounds'];
+  const floorPose=Object.fromEntries(poseFields.map(key=>[key,bear[key]]));
+  const cribOffset={x:bed.x+.10-bear.x,y:childhoodCribMattress.topY-bear.bottom,z:bed.z-.28-bear.z};
+  const shiftPoint=point=>[point[0]+cribOffset.x,point[1]+cribOffset.y,point[2]+cribOffset.z];
+  const cribPose={x:floorPose.x+cribOffset.x,z:floorPose.z+cribOffset.z,bottom:childhoodCribMattress.topY,
+    support:'1981 crib mattress',supportId:'child-crib-1982',supportSurfaceY:childhoodCribMattress.topY,
+    placementOrigin:{x:floorPose.placementOrigin.x+cribOffset.x,y:floorPose.placementOrigin.y+cribOffset.y,z:floorPose.placementOrigin.z+cribOffset.z},
+    footprint:floorPose.footprint.map(([x,z])=>[x+cribOffset.x,z+cribOffset.z]),
+    geometryBounds:{min:shiftPoint(floorPose.geometryBounds.min),max:shiftPoint(floorPose.geometryBounds.max)}};
+  function applyBearEra(year){
+    const inCrib=year===1981;
+    for(const mesh of bearMeshes){
+      mesh.position.set(inCrib?cribOffset.x:0,inCrib?cribOffset.y:0,inCrib?cribOffset.z:0);
+      mesh.updateMatrix();mesh.matrixAutoUpdate=false;
+    }
+    Object.assign(bear,inCrib?cribPose:floorPose);
+  }
+  applyBearEra(result.getEra());
   result.group.userData={...result.group.userData,photoReferences:['IMG_9956.jpeg','IMG_9955.jpeg','IMG_9948.jpeg','IMG_9962.jpeg','IMG_0043.jpeg','IMG_0055.jpeg'],
     northFacing:true,headboardSide:'south',lampScale:.82,plushFacing:'west',supportAnchors:{headboard:shelf,bed,westShelf:west,carpetTopY:.006,eastWall},
     latestHeadboardRefinement:{sourcePhoto:'IMG_0055.jpeg',era:1987,shelfAnchorsChanged:false,lampScale:.82,
@@ -550,15 +573,15 @@ export function buildChildhoodKeepsakes(THREE,site,plan,anchors={}){
       identifiedFeatures:['yellow drummer with white trousers and green cap','windowed white cabin boat and mast rigging','dark handled case with pale binding','low painted boat with tall red prow','gray long-eared figure with bent forepaws and long tail','blue globe over suspended boatlike cradles','pale owl','red-brown radio with pale rectangle at photo-right'],
       uncertainty:'Animal species, globe-toy mechanism, worn case-front motif, tiny boat deck detail, exact materials, dimensions and hidden surfaces are not resolved.'},
     note:'Photographed keepsakes and toys; dimensions and unobserved surfaces are modeled estimates. No family portraits are used as textures.'};
-  return {...result,notes:[
+  return {...result,setEra(year){result.setEra(year);applyBearEra(year);return result.getEra();},notes:[
     'Jared faces north while sitting on the bed, so the photographed headboard and its keepsakes stand on the south side. Photograph-left maps to world east.',
     'Yellow drummer and blue soldier lamps, four plush toys, two boats, handled case, gray long-eared animal figure, pale owl, globe toy, books and radio follow the supplied photographs.',
     'IMG_0055 refines the 1987 shelf: the second boat has a tall red prow without the previously inferred sail, and the gray figure has long ears, bent forepaws and an extended tail without assigning a species. The radio pale rectangle is on photo-right.',
     'Both soldier lamps are 82% of their previous size, scaled about their supported shelf bases.',
-    'All four plush faces look west from the east side of the room. Tiger and rag doll sit on the mattress, yellow cloth animal on the quilt, and small brown companion on the carpet beyond the bed foot.',
+    'All four plush faces look west from the east side of the room. In 1987 the tiger and rag doll sit on the mattress, the yellow cloth animal on the quilt, and the small brown bear on the carpet beyond the bed foot. The same bear rests on the crib mattress in 1981.',
     'A small cream/tan upright toy with a red top and yellow curved piece rests on the carpet beside the bed in 1987. Its identity and hidden construction remain unspecified.',
     'Visible transformed vertex bounds determine all nine headboard keepsake footprints and support heights, as well as the resized lamps and relocated plush toys. They add no separate walking collision volumes.',
-    'In 1981 the later headboard keepsakes and mattress/quilt-supported toys are hidden. The blue soldier lamp rests on the pale cabinet beside the changing dresser shown in IMG_0043. The yellow drummer lamp uses an inferred position on the existing north drawer chest. The floor-supported brown toy remains.',
+    'In 1981 the later headboard keepsakes and yellow-bed toys are hidden. The blue soldier lamp rests on the pale cabinet beside the changing dresser shown in IMG_0043. The yellow drummer lamp uses an inferred position on the existing north drawer chest. The existing brown bear is inside the crib, supported by its low yellow mattress.',
     'Toy identities, exact dimensions, reverse sides and the blue lamp’s resting location remain inferred.',
   ]};
 }

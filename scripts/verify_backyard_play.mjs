@@ -178,7 +178,7 @@ check('one persistent controller follows repeated era poses without retaining ol
     for(const model of models)model.setEra?.(year);
     person=getPerspectiveProfile(year,'child');
     assert.strictEqual(controller,persistentController);assert.strictEqual(backyard.play.fort,fortReference);
-    near(fort.x,year===1981?2.8:6);near(fort.z,year===1981?-24.2:-20.7);near(fort.yaw,year===1981?Math.PI:.55);
+    near(fort.x,year===1981?2.8-8*.3048:6);near(fort.z,year===1981?-24.2-10*.3048:-20.7);near(fort.yaw,year===1981?Math.PI:.55);
     assert.equal(previousClimb.activate(previousPlayer),false,'An old ground prompt cannot mount the relocated fort');
     const entry=world(...fort.ladder.ground);
     player={...entry,y:entry.y+person.eyeHeight,yaw:fort.yaw,pitch:0};

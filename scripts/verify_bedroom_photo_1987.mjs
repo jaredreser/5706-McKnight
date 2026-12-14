@@ -127,7 +127,7 @@ try{
   await check('the painting faces north with upright unmirrored UVs and the photographed aspect',async()=>{
     bedroom.group.updateMatrixWorld(true);
     const positions=face.geometry.attributes.position,uvs=face.geometry.attributes.uv,normals=face.geometry.attributes.normal;
-    assert.equal(positions.count,6,'A single rectangle displays the complete artwork');
+    assert.equal(face.geometry.index?.count??positions.count,6,'A single rectangle displays the complete artwork');
     const corners=[];
     for(let i=0;i<positions.count;i++){
       const point=new THREE.Vector3().fromBufferAttribute(positions,i).applyMatrix4(face.matrixWorld);

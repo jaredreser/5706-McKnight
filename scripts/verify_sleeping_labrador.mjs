@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Real geometry and state checks for the Baby/Child-visible neighbor Labrador.
+// Real geometry and state checks for the neighbor Labrador in every perspective.
 import assert from 'node:assert/strict';
 import * as THREE from '../dist/vendor/three.module.min.js';
 import {site} from '../dist/js/site.js';
@@ -34,7 +34,7 @@ check('the original interaction range reaches Onyx through the open mesh from ou
   assert(Math.hypot(point.x-target.x,point.z-target.z)<target.range-.1);
   const fence=grounds.group.getObjectByName('west-low-chain-link-fence');assert(fence);
   const bounds=actualBounds(),targetPoint=bounds.getCenter(new THREE.Vector3()),ray=new THREE.Raycaster();
-  for(const role of ['baby','child']){
+  for(const role of ['baby','child','parent']){
     const profile=getPerspectiveProfile(1987,role),eye=new THREE.Vector3(point.x,site.yardHeight+.018+profile.eyeHeight,point.z);
     for(const c of [...grounds.colliders,...model.colliders])assert(point.x+profile.radius<=c.minX||point.x-profile.radius>=c.maxX||point.z+profile.radius<=c.minZ||point.z-profile.radius>=c.maxZ,'The viewer must have standing/crawling clearance on our side');
     // Sample the actual visible body vertices through the actual mesh. The
@@ -59,11 +59,11 @@ check('actual low resting geometry includes floppy ears, closed eyes, paws and a
   assert.equal(meshes.length,3);assert(meshes.reduce((n,mesh)=>n+mesh.geometry.attributes.position.count/3,0)<10000);
 });
 
-check('Baby and Child perspectives expose the entire dog and its shadows in every era',()=>{
-  assert.equal(model.getPerspective(),'parent');assert.equal(dog.userData.visibleTo,'child');assert(!visible(dog));
+check('every perspective exposes the entire dog and its shadows in every era',()=>{
+  assert.equal(model.getPerspective(),'parent');assert.equal(dog.userData.visibleTo,'all');assert(visible(dog));
   for(const role of ['baby','child','parent','baby','child']){
     assert.equal(model.setPerspective(role),role);
-    for(const year of [1981,1987,2026]){model.setEra(year);assert.equal(model.getPerspective(),role);assert.equal(visible(dog),role!=='parent');assert.equal(metadata.active,role!=='parent');for(const mesh of meshes){assert.equal(visible(mesh),role!=='parent');assert(mesh.castShadow&&mesh.receiveShadow);}}
+    for(const year of [1981,1987,2026]){model.setEra(year);assert.equal(model.getPerspective(),role);assert(visible(dog));assert(metadata.active);for(const mesh of meshes){assert(visible(mesh));assert(mesh.castShadow&&mesh.receiveShadow);}}
   }
   model.group.visible=false;assert(meshes.every(mesh=>!visible(mesh)));model.group.visible=true;
   assert.throws(()=>model.setPerspective('visitor'),/Choose the .*perspective/);assert.equal(model.getPerspective(),'child');assert(visible(dog));
@@ -77,18 +77,18 @@ check('era and role changes preserve geometry and add no animal collisions',()=>
   assert(!model.colliders.some(c=>/dog|labrador/i.test(`${c.name} ${c.itemId}`)));assert.equal(metadata.collision,false);assert.equal(metadata.interaction,true);
 });
 
-check('a visible Baby/Child-view Onyx offers the exact sleeping message',()=>{
+check('a visible Onyx offers the exact sleeping message from every perspective',()=>{
   const target=model.interactives.find(target=>target.id==='neighbor-onyx');assert(target);assert.equal(metadata.name,'Onyx');
   for(const year of [1981,1987,2026])for(const role of ['parent','baby','child']){
-    model.setEra(year);model.setPerspective(role);assert.equal(target.isAvailable(),role!=='parent');
-    assert.equal(target.activate(),role!=='parent'?'Onyx is sleeping.':null);
+    model.setEra(year);model.setPerspective(role);assert.equal(target.isAvailable(),true);
+    assert.equal(target.activate(),'Onyx is sleeping.');
   }
   model.setPerspective('child');assert.equal(target.getPrompt(),'Check on Onyx');
   model.group.visible=false;assert(!target.isAvailable());assert.equal(target.activate(),null);model.group.visible=true;
 });
 
 check('neighbor ownership remains compatible with historical grayscale and full future color',()=>{
-  for(const mesh of meshes){assert.equal(mesh.userData.monochrome,true);assert.equal(mesh.material.userData.monochrome,true);assert.equal(mesh.userData.visibleTo,'child');}
+  for(const mesh of meshes){assert.equal(mesh.userData.monochrome,true);assert.equal(mesh.material.userData.monochrome,true);assert.equal(mesh.userData.visibleTo,'all');}
   const effect=applyPropertyColor(THREE,model.group,site.lot);
   for(const mesh of meshes)assert.equal(mesh.material.userData.propertyColor.mode,'always-gray');
   const sample=[.08,.095,.10,1],location=metadata.anchor;

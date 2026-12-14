@@ -271,10 +271,6 @@ export function buildOfficeWorkspace(T,kit){
       cylinder(p,'Knob stem',.009,.009,.021,s*.046,.29,.179,gold).rotation.x=pi/2;
       oval(p,'Cabinet knob',s*.046,.29,.193,.033,.033,.029,walnut);
     }
-    const note=group(p,-.175,.298,.172);
-    note.rotation.z=.507;
-    box(note,'Angled cream envelope',.217,.106,.002,0,0,0,ivory);
-    for(const s of [-1,1])box(note,'Envelope flap seam',.117,.001,.001,s*.053,.023,.0012,tan).rotation.z=s*.42;
     // Miniatures follow the light and dark silhouettes on the upper shelf.
     function portrait(name,oval,count,tint){
       return print(name,tint,200,206,c=>{

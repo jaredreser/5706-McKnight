@@ -6,7 +6,7 @@ export function buildSleepingLabrador(THREE,{x,y,z,yaw=-.30,hostLotId}){
   const group=new THREE.Group();group.name='Sleeping black Labrador on west neighbor lawn';group.position.set(x,y,z);group.rotation.y=yaw;
   // Jared's size correction applies equally to the body, head, paws and tail.
   group.scale.setScalar(.60);
-  group.userData={id:'west-neighbor-sleeping-labrador',visibleTo:'child',monochrome:true,hostLotId};
+  group.userData={id:'west-neighbor-sleeping-labrador',visibleTo:'all',monochrome:true,hostLotId};
   const material=(name,color,extra={})=>{const m=new THREE.MeshStandardMaterial({color,roughness:.81,...extra});m.name=name;m.userData.monochrome=true;return m;};
   const coat=material('Sleeping Labrador soft black coat',0x171b1c);
   const earCoat=material('Sleeping Labrador darker floppy ears and paw details',0x101314);
@@ -70,12 +70,12 @@ export function buildSleepingLabrador(THREE,{x,y,z,yaw=-.30,hostLotId}){
 
   for(const [mat,b]of batches){
     const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(b.positions,3));geometry.setAttribute('normal',new THREE.Float32BufferAttribute(b.normals,3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(b.uvs,2));geometry.computeBoundingBox();geometry.computeBoundingSphere();
-    const mesh=new THREE.Mesh(geometry,mat);mesh.name=mat.name;mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData={id:'west-neighbor-sleeping-labrador',visibleTo:'child',monochrome:true,parts:b.parts};group.add(mesh);
+    const mesh=new THREE.Mesh(geometry,mat);mesh.name=mat.name;mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData={id:'west-neighbor-sleeping-labrador',visibleTo:'all',monochrome:true,parts:b.parts};group.add(mesh);
   }
   group.updateMatrixWorld(true);const bounds=new THREE.Box3(),vertex=new THREE.Vector3();
   for(const mesh of group.children){const position=mesh.geometry.attributes.position;for(let i=0;i<position.count;i++)bounds.expandByPoint(vertex.fromBufferAttribute(position,i).applyMatrix4(mesh.matrixWorld));}
   const extent=bounds.getSize(new THREE.Vector3());
-  const metadata={id:'west-neighbor-sleeping-labrador',name:'Onyx',hostLotId,anchor:[x,y,z],yaw,visibleTo:'child',perspective:'parent',active:false,
+  const metadata={id:'west-neighbor-sleeping-labrador',name:'Onyx',hostLotId,anchor:[x,y,z],yaw,visibleTo:'all',perspective:'parent',active:true,
     eras:[1981,1987,2026],pose:'sleeping-on-side',scale:.60,features:['soft black coat','floppy ears','closed eyes','cheek resting on grass','four relaxed legs to one side','relaxed tapered otter tail'],
     dimensions:{width:extent.x,height:extent.y,depth:extent.z},bounds:{min:bounds.min.toArray(),max:bounds.max.toArray()},drawMeshes:group.children.length,
     estimated:true,source:'User request; original procedural Labrador anatomy and sleeping pose. No particular dog photograph was supplied.',collision:false,interaction:true};
@@ -83,11 +83,11 @@ export function buildSleepingLabrador(THREE,{x,y,z,yaw=-.30,hostLotId}){
   let perspective='parent';
   function setPerspective(role){
     if(!['baby','child','parent'].includes(role))throw new Error('Choose Baby, Child or Parent.');
-    perspective=role;group.visible=role!=='parent';metadata.perspective=role;metadata.active=group.visible;return perspective;
+    // Onyx remains in the neighbor's yard when the visitor switches height.
+    perspective=role;group.visible=true;metadata.perspective=role;metadata.active=group.visible;return perspective;
   }
   setPerspective('parent');
   const isAvailable=()=>{
-    if(perspective==='parent')return false;
     for(let node=group;node;node=node.parent)if(!node.visible)return false;
     return true;
   };

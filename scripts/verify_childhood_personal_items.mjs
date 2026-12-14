@@ -19,27 +19,26 @@ const box=item=>new THREE.Box3(new THREE.Vector3(...item.geometryBounds.min),new
 const close=(a,b,tolerance=1e-6)=>assert(Math.abs(a-b)<=tolerance,`${a} differs from ${b}`);
 const overlap=(a,b)=>['x','y','z'].every(axis=>Math.min(a.max[axis],b.max[axis])-Math.max(a.min[axis],b.min[axis])>1e-5);
 const check=(name,fn)=>{fn();console.log(`PASS ${name}`);};
-const capIds=['child-astros-cap-1981','child-astros-cap'],mickeyId='child-mickey-plush';
+const capId='child-astros-cap',mickeyId='child-mickey-plush';
 const initialResources=meshes.map(mesh=>({mesh,geometry:mesh.geometry,material:mesh.material}));
 
-check('one cap rests on the correct real furniture top in each historical era',()=>{
-  assert.equal(items.length,3);
-  for(const [year,id,supportId]of [[1981,capIds[0],'child-drawers'],[1987,capIds[1],'child-north-desk']]){
-    model.setEra(year);const cap=record(id),support=record(supportId),bounds=box(cap);
-    assert.equal(cap.supportId,supportId);assert(support.active);assert(cap.active);
-    assert.equal(items.filter(item=>item.active&&item.id.startsWith('child-astros-cap')).length,1);
-    assert(batches(id).every(effectiveVisible));
-    assert(batches(capIds.find(other=>other!==id)).every(mesh=>!effectiveVisible(mesh)));
-    close(bounds.min.y,floorPlan.floorY+support.bottom+support.height);
-    assert(bounds.min.x>support.x-support.width/2+.02);assert(bounds.max.x<support.x+support.width/2-.02);
-    assert(bounds.min.z>support.z-support.depth/2+.02);assert(bounds.max.z<support.z+support.depth/2,'The forward-facing bill must remain on the furniture top');
-  }
-  assert.deepEqual(record(capIds[0]).geometryBounds,record(capIds[1]).geometryBounds);
+check('the cap is absent in 1981 and rests on the real desktop in 1987',()=>{
+  assert.equal(items.length,2);assert(!items.some(item=>item.id==='child-astros-cap-1981'));
+  model.setEra(1981);
+  assert(items.filter(item=>item.id.startsWith('child-astros-cap')).every(item=>!item.active));
+  assert(batches(capId).every(mesh=>!effectiveVisible(mesh)));
+  model.setEra(1987);const cap=record(capId),support=record('child-north-desk'),bounds=box(cap);
+  assert.equal(cap.supportId,support.id);assert(support.active);assert(cap.active);
+  assert.equal(items.filter(item=>item.active&&item.id.startsWith('child-astros-cap')).length,1);
+  assert(batches(capId).every(effectiveVisible));
+  close(bounds.min.y,floorPlan.floorY+support.bottom+support.height);
+  assert(bounds.min.x>support.x-support.width/2+.02);assert(bounds.max.x<support.x+support.width/2-.02);
+  assert(bounds.min.z>support.z-support.depth/2+.02);assert(bounds.max.z<support.z+support.depth/2,'The forward-facing bill must remain on the furniture top');
 });
 
 check('the curved cap keeps an open mesh back and readable embroidered star and H',()=>{
   model.setEra(1987);model.group.updateMatrixWorld(true);
-  const cap=record(capIds[1]),capMeshes=batches(cap.id),allParts=parts(cap.id),origin=cap.placementOrigin;
+  const cap=record(capId),capMeshes=batches(cap.id),allParts=parts(cap.id),origin=cap.placementOrigin;
   assert.equal(cap.photoReference,'IMG_0262.webp');assert.equal(group.userData.privatePhotoEmbedded,false);
   assert.equal(cap.facingDirection,'south','The H and star face into the room from the north desk');
   const meshBack=capMeshes.find(mesh=>mesh.material.name==='Astros cap open navy mesh back');
@@ -78,7 +77,7 @@ check('Mickey is a small seated bed toy with a clear face, two ears and familiar
 });
 
 check('the new belongings clear the existing desktop display, lamps, bed toys and pillow',()=>{
-  const cap=box(record(capIds[1]));
+  const cap=box(record(capId));
   for(const id of ['child-duck','child-shells','child-pinocchio','child-kachina','child-blue-soldier-lamp','child-yellow-drummer-lamp-1982'])assert(!overlap(cap,box(record(id))),`Cap overlaps ${id}`);
   const mickey=box(record(mickeyId));
   for(const id of ['child-stuffed-tiger','child-red-yarn-rag-doll','child-yellow-cloth-animal','child-patchwork-quilt'])assert(!overlap(mickey,box(record(id))),`Mickey overlaps ${id}`);
@@ -101,4 +100,4 @@ check('nursery and future transitions hide the right items and restore without n
   for(const mesh of meshes)for(const value of mesh.geometry.attributes.position.array)assert(Number.isFinite(value));
 });
 
-console.log('\n5 childhood personal-item checks passed. Mickey: 28.6 cm; one supported cap per historical era.');
+console.log('\n5 childhood personal-item checks passed. Mickey: 28.6 cm; cap only on the 1987 desk.');

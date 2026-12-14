@@ -261,7 +261,11 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
     for(const y of [.48,.58])kit.cylinder(rocker,'turned arm spindle bead',.025,.025,.025,x*.96,y,-.24,rockerWood,12);
   }
   horizontalBoard(rocker,'rocker rounded wood seat',.61,.53,.035,.426,rockerWood,.075);
-  cushion(rocker,'red rocker seat cushion',.53,.075,.43,0,.464,-.025,redSeat,.055);
+  const rockerSeat=cushion(rocker,'red rocker seat cushion',.53,.075,.43,0,.464,-.025,redSeat,.055);
+  rockerSeat.updateWorldMatrix(true,false);
+  const rockerSeatBounds=new THREE.Box3().setFromObject(rockerSeat,true),rockerSeatCenter=rockerSeatBounds.getCenter(new THREE.Vector3());
+  anchors.rockerSeat={id:'child-rocking-chair',x:rockerSeatCenter.x,z:rockerSeatCenter.z,yaw:rocker.rotation.y,
+    topY:rockerSeatBounds.max.y-plan.floorY,width:rockerSeatBounds.max.x-rockerSeatBounds.min.x,depth:rockerSeatBounds.max.z-rockerSeatBounds.min.z};
   tube(rocker,'arched rocker top rail',[[-.265,1.01,.31],[-.19,1.068,.325],[0,1.09,.335],[.19,1.068,.325],[.265,1.01,.31]],.023,rockerWood,36);
   for(const x of [-.20,-.105,0,.105,.20])rod(rocker,'rocker back spindle',[x,.51,.23],[x,1.03,.32],.012,rockerWood,10);
   const back=cushion(rocker,'red padded rocker back',.43,.42,.055,0,.78,.26,redSeat,.070);back.rotation.x=.12;
@@ -348,8 +352,8 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
     furnishingIds:['child-goldfish-table','child-goldfish-bowl',...anchors.goldfish.fishIds],
     approachMessage:anchors.goldfish.approachMessage,
     getPrompt:()=> 'Meet the goldfish',
-    isAvailable:()=>result.group.visible&&result.getEra()!==2026,
-    activate:()=>result.group.visible&&result.getEra()!==2026?anchors.goldfish.approachMessage:null};
+    isAvailable:()=>result.group.visible&&result.getEra()===1987,
+    activate:()=>goldfishNames.isAvailable()?anchors.goldfish.approachMessage:null};
   const wallBatches=result.group.children.filter(mesh=>mesh.material===wallPaint);
   let cutaway=false;
   const applyCutaway=()=>{for(const mesh of wallBatches)mesh.visible=result.group.visible&&!cutaway&&mesh.userData.eras.includes(result.getEra());};
@@ -362,7 +366,7 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
     'Yellow mattress cover, dark bolster tied yellow, red gathered curtains and white louvers follow the family photographs.',
     'The low wooden table remains .36 m high at its established footprint and location. Four corner stacks replace its former wooden supports: each contains a red bottom, yellow middle and blue top open-front bin, with empty recessed interiors and molded stacking ribs, following IMG_0036 and Jared’s correction. Bin dimensions are scaled to the existing low table; its racing set, comic surface and conservative collider are unchanged.',
     'The rocker retains its open rolled scroll ends. The fan-shaped object near the white window louvers is omitted at Jared’s request.',
-    'A small wooden table stands beside the south window with the stemmed glass fishbowl from IMG_0315, red gravel, green seaweed and two small goldfish named Sillundee and Killundee. Its name message appears on approach and can be repeated with Interact. The bowl remains in both childhood years with simple transparent glass and water.',
+    'A small wooden table stands beside the south window. In 1987 it holds the stemmed glass fishbowl from IMG_0315, red gravel, green seaweed and two small goldfish named Sillundee and Killundee. Its name message appears on approach and can be repeated with Interact. The bowl, fish and greeting are absent in 1981; the table remains empty.',
     'The airplane needlepoint hangs above the duck, slightly toward Pinocchio. The separate landscape painting formerly above the north desk has been removed at Jared’s request.',
     'The painting follows the specific composition in IMG_0055. Its .81 m width, photographed aspect and lower, slightly western position follow its relationship to the fixed shelf. Small hidden portions are reconstructed, and its earlier shared-era assignment is retained.',
     'White finish panels follow the entry, closet and window openings. They hide in cutaway views.',

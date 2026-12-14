@@ -7,7 +7,7 @@ import {createFurnishingKit} from './furnishing-kit.js';
 export function buildChildBackpackSailboat(THREE,plan,{backpack,sailboat}={}){
   const kit=createFurnishingKit(THREE,plan,'Childhood backpack and toy sailboat');
   const bagAt={x:2.60,z:-4.22,yaw:Math.PI/2,bottom:.006,supportId:'child-photo-carpet',...backpack};
-  const boatAt={x:3.12,z:-3.63,yaw:0,bottom:.006,supportId:'child-photo-carpet',...sailboat};
+  const boatAt={x:3.65,z:-2.495,yaw:0,bottom:.5035,supportId:'child-rocking-chair',...sailboat};
   const material=(name,color,roughness=.85,options={})=>kit.material(name,color,{roughness,wood:false,...options});
   const fabric=material('Backpack charcoal woven fabric',0x292c2b,.97),
     pocketCloth=material('Backpack slightly lighter front pocket',0x343735,.96),
@@ -91,8 +91,9 @@ export function buildChildBackpackSailboat(THREE,plan,{backpack,sailboat}={}){
 
   const boat=kit.item({id:'child-blue-sailboat',name:'Blue toy sailboat with white sails and yellow mast',roomId:'child',
     ...boatAt,width:.39,depth:.15,height:.45,category:'detail',symbol:'toy',collide:false,eras:[1987],
+    support:'Red cushion on the bedroom rocking chair',supportSurfaceY:boatAt.bottom,
     sourcePhotos:['IMG_0283(1).jpeg'],
-    notes:'The supplied home-video still shows a little molded blue sailboat, red lower hull, white triangular sail fabric and a yellow spar. Two simple sails, a yellow mast and boom, recessed cockpit and sparse thread rigging give it full three-dimensional form. Exact unseen construction and dimensions are estimates.'});
+    notes:'The supplied home-video still shows a little molded blue sailboat, red lower hull, white triangular sail fabric and a yellow spar. It rests on the red rocking-chair seat as Jared requests, retaining its 1987 availability. Two simple sails, a yellow mast and boom, recessed cockpit and sparse thread rigging give it full three-dimensional form. Exact unseen construction and dimensions are estimates.'});
   const hullOutline=new THREE.Shape();
   hullOutline.moveTo(-.177,-.034);hullOutline.quadraticCurveTo(-.192,0,-.177,.034);
   hullOutline.bezierCurveTo(-.128,.079,.072,.075,.190,0);
@@ -151,6 +152,6 @@ export function buildChildBackpackSailboat(THREE,plan,{backpack,sailboat}={}){
 
   const result=kit.finish();
   result.group.userData={...result.group.userData,photoReferences:['IMG_0282(1).jpeg','IMG_0285(1).jpeg','IMG_0283(1).jpeg'],
-    backpackFront:'+Z',sailboatLongAxis:'X',floorSupported:true,brandAssigned:false};
+    backpackFront:'+Z',sailboatLongAxis:'X',backpackSupport:bagAt.supportId,sailboatSupport:boatAt.supportId,brandAssigned:false};
   return result;
 }

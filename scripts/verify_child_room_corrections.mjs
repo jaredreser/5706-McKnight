@@ -59,7 +59,7 @@ check('large open bowl rests on the tabletop and holds exactly two visible model
   });
 });
 
-check('the bowl uses simple transparent surfaces and the full addition follows the selected era',()=>{
+check('the bowl uses simple transparent surfaces and fish plus greeting are exclusive to 1987',()=>{
   const materials=[];model.group.traverse(o=>{if(o.userData.furnishingIds?.includes(bowl.id))materials.push(o.material);});
   assert(materials.some(m=>m.name==='Goldfish bowl clear glass'&&m.transparent&&m.opacity<.2));
   assert(materials.some(m=>m.name==='Goldfish bowl pale clear water'&&m.transparent&&m.opacity<.2));
@@ -69,10 +69,14 @@ check('the bowl uses simple transparent surfaces and the full addition follows t
   const names=model.interactives.find(target=>target.id==='child-goldfish-names');assert(names);
   for(const year of [1981,1987,2026]){
     model.setEra(year);
-    assert.equal(names.isAvailable(),year!==2026);
-    assert.equal(names.activate(),year!==2026?'These fish are named Sillundee and Killundee.':null);
-    for(const i of [table,bowl,...fish])assert.equal(i.active,year!==2026);
-    model.group.traverse(o=>{if(o.userData.furnishingIds?.some(id=>[table,bowl,...fish].some(i=>i.id===id)))assert.equal(o.visible,year!==2026);});
+    assert.equal(names.isAvailable(),year===1987);
+    assert.equal(names.activate(),year===1987?'These fish are named Sillundee and Killundee.':null);
+    assert.equal(table.active,year!==2026);
+    for(const i of [bowl,...fish])assert.equal(i.active,year===1987);
+    model.group.traverse(o=>{
+      if(o.userData.furnishingIds?.includes(table.id))assert.equal(o.visible,year!==2026);
+      if(o.userData.furnishingIds?.some(id=>[bowl,...fish].some(i=>i.id===id)))assert.equal(o.visible,year===1987);
+    });
   }
 });
 

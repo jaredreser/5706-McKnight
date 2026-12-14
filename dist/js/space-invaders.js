@@ -253,6 +253,8 @@ export function createSpaceInvaders(THREE,{random=Math.random,canvas:providedCan
       aliens:aliens.map(alien=>({...alien,...alienRect(alien)})),
       playerShots:playerShots.map(shot=>({...shot})),enemyShots:enemyShots.map(shot=>({...shot}))};
   }
+  // The live HUD needs four scalars, without copying the simulation entities.
+  function getStatus(){return {status,score,lives,wave};}
   newWave();draw();
-  return{canvas,texture,start,restart,update,pause,getState,draw};
+  return{canvas,texture,start,restart,update,pause,getState,getStatus,draw};
 }

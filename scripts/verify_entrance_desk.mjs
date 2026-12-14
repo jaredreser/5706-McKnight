@@ -49,7 +49,7 @@ for(const art of hallPrints)assert.equal(mesh(art.name).material.map,assets[art.
 let triangles=0;
 for(const o of m.group.children){
   for(const a of Object.values(o.geometry.attributes))assert(a.array.every(Number.isFinite),o.name);
-  triangles+=o.geometry.attributes.position.count/3;
+  triangles+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3;
 }
 const glass=mesh(hallMirrorName),bounds=new T.Box3().setFromObject(glass);
 const {position,uv}=glass.geometry.attributes;

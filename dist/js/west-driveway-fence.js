@@ -20,9 +20,9 @@ export function buildWestDrivewayFence(THREE,site,{groundY=site.yardHeight??.15}
   const mat={
     zinc:material('West low fence weathered galvanized steel',0xa4aaa5,.52,.62),
     wire:material('West low fence fine galvanized chain-link wire',0x9da59e,.59,.57),
-    wood:material('Driveway gate weathered gray olive timber',0x95947f,.96),
-    frame:material('Driveway gate darker rear timber braces',0x777766,.96),
-    post:material('Driveway gate dark weathered timber posts',0x595c50,.94),
+    wood:material('Driveway gate warm brown timber',0x93613c,.96),
+    frame:material('Driveway gate darker brown rear timber braces',0x6e472e,.96),
+    post:material('Driveway gate dark brown timber posts',0x513524,.94),
     iron:material('Driveway gate dark iron hinges and latch',0x3a403b,.68,.55),
     nail:material('Driveway gate recessed galvanized fastenings',0x727b73,.61,.56),
   };
@@ -32,16 +32,17 @@ export function buildWestDrivewayFence(THREE,site,{groundY=site.yardHeight??.15}
     const canvas=document.createElement('canvas');canvas.width=128;canvas.height=512;
     const ctx=canvas.getContext('2d');
     if(ctx){
-      ctx.fillStyle='#b2b29e';ctx.fillRect(0,0,128,512);
+      ctx.fillStyle='#a77850';ctx.fillRect(0,0,128,512);
       for(let i=0;i<240;i++){
         const xx=random()*128,yy=random()*512,h=25+random()*235;
-        ctx.strokeStyle=i%3?'rgba(64,68,53,.16)':'rgba(233,229,207,.21)';ctx.lineWidth=.35+random()*1.1;
+        ctx.strokeStyle=i%3?'rgba(62,36,20,.18)':'rgba(226,184,137,.24)';ctx.lineWidth=.35+random()*1.1;
         ctx.beginPath();ctx.moveTo(xx,yy);ctx.bezierCurveTo(xx-2,yy+h*.32,xx+2,yy+h*.75,xx+random()*3-1.5,yy+h);ctx.stroke();
       }
       const texture=new THREE.CanvasTexture(canvas);texture.name='Driveway gate restrained vertical wood grain';
       texture.colorSpace=THREE.SRGBColorSpace;texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.anisotropy=4;
-      mat.wood.map=texture;mat.wood.color.setHex(0xd6d6c8);mat.wood.bumpMap=texture;mat.wood.bumpScale=.002;
-      mat.frame.map=texture;mat.post.map=texture;
+      mat.wood.map=texture;mat.wood.color.setHex(0xe9d1b6);mat.wood.bumpMap=texture;mat.wood.bumpScale=.002;
+      mat.frame.map=texture;mat.frame.color.setHex(0xc8ac8b);
+      mat.post.map=texture;mat.post.color.setHex(0x9c775a);
     }
   }
   // Board variation uses a separate fixed seed so a no-DOM geometry audit
@@ -208,7 +209,7 @@ export function buildWestDrivewayFence(THREE,site,{groundY=site.yardHeight??.15}
       meshPath:[[x,meshStart],[x,meshEnd]],meshBottomY:groundY+bottom,meshTopY:groundY+top,diamondPitch:pitch,wireRadius,
       strandCount:wires.length,posts,opaqueBackground:false,sharedNorthPost:'Existing north timber fence corner post',sharedSouthPost:'West wooden driveway gate hinge post',
       visiblePhotoBasis:'Low chain-link boundary north of the open timber gate',hiddenRearContinuationInferred:true},
-    gate:{id:'wooden-driveway-gate',z:gateZ,height:gateHeight,groundY,closedSpan,staticOpen:true,interactive:false,posts:postMetadata,leaves:leafMetadata,
+    gate:{id:'wooden-driveway-gate',z:gateZ,height:gateHeight,groundY,closedSpan,finish:'Warm brown natural timber',staticOpen:true,interactive:false,posts:postMetadata,leaves:leafMetadata,
       opening:{visualMinX:westLimit,visualMaxX:eastLimit,visualClearWidth:eastLimit-westLimit,
         colliderMinX:collisionWestLimit,colliderMaxX:collisionEastLimit,colliderClearWidth:collisionEastLimit-collisionWestLimit,
         pavedLane,pavedLaneUnobstructed:collisionWestLimit<pavedLane.minX&&collisionEastLimit>pavedLane.maxX},

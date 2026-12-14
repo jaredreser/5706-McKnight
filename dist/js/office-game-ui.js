@@ -10,9 +10,10 @@ export function createOfficeGameUI({document,computer,canOpen=()=>true,onOpen=()
   let active=false,firePulse=0,lastStatus='';
   const focusGame=()=>game?.canvas?.focus?.({preventScroll:true});
   const clear=()=>{keys.clear();pointers.clear();firePulse=0;};
+  const gameStatus=()=>game.getStatus?.()??game.getState();
   function refresh(){
     if(!game)return;
-    const state=game.getState();
+    const state=gameStatus();
     pauseButton.textContent=state.status==='paused'?'Resume':'Pause';
     pauseButton.disabled=state.status==='gameover'||state.status==='ready';
     const next=state.status==='gameover'?`Game over. Score ${state.score}. Choose New game to play again.`:
@@ -37,7 +38,7 @@ export function createOfficeGameUI({document,computer,canOpen=()=>true,onOpen=()
   }
   function togglePause(){
     if(!active)return;
-    clear();if(game.getState().status==='paused')game.start();else game.pause();refresh();focusGame();
+    clear();if(gameStatus().status==='paused')game.start();else game.pause();refresh();focusGame();
   }
   function update(dt){
     if(!active)return;
@@ -62,7 +63,7 @@ export function createOfficeGameUI({document,computer,canOpen=()=>true,onOpen=()
     // Space/Enter on a focused control retains that button's native activation.
     const button=event.target?.closest?.('button');
     if(button&&(code==='Space'||code==='Enter'))return true;
-    if(code==='Enter'&&!event.repeat&&['paused','gameover','ready'].includes(game.getState().status)){
+    if(code==='Enter'&&!event.repeat&&['paused','gameover','ready'].includes(gameStatus().status)){
       event.preventDefault();clear();game.start();refresh();return true;
     }
     if(['ArrowLeft','ArrowRight','KeyA','KeyD','Space','ArrowUp','ArrowDown'].includes(code)){
@@ -90,7 +91,7 @@ export function createOfficeGameUI({document,computer,canOpen=()=>true,onOpen=()
       // assistive clicks have detail 0 and still receive a short action pulse.
       if(!active||event.detail>0)return;
       if(action==='fire')firePulse=.22;
-      else if(game.getState().status==='playing')game.update(.055,{move:action==='left'?-1:1,fire:false});
+      else if(gameStatus().status==='playing')game.update(.055,{move:action==='left'?-1:1,fire:false});
       focusGame();
     });
   }
