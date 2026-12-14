@@ -32,7 +32,7 @@ import {airplaneArtwork} from './bedroom-photo-assets.js';
 import {pointInPolygon} from './floorplan.js';
 
 export const furnishingRoomSummaries={
-  entry:'The desk and stool face the living room. Two partridge paintings flank the arched mirror. The kneeling centaur holds flowers beside a crystal bowl of incense.',
+  entry:'The desk and stool face the living room. Two partridge paintings flank the arched mirror. A white porcelain centaur carries a fruit basket, with a small companion seated on its back, beside a crystal bowl of incense.',
   linen:'Six-panel hall closet opposite the front doors. Use Space or Interact at the knob to open it.',
   'hall-bath':'White tiled tub and shower with the photographed ceramic soap holder, orange bath cup and turquoise pouring cup, toilet, and sink vanity.',
   ensuite:'South wall mirror, light blue tiled counter, floral picture and plant. Use Interact by the sink to pull out the wicker stool.',

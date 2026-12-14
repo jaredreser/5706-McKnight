@@ -128,7 +128,10 @@ export function buildEntranceDesk(T,plan,assets={}){
   }
   const parts={T,mesh,box,cylinder,material,line,ellipse,lathe,brass,ivory};
   const onDesk={supportId:'entry-desk',sourcePhoto:'IMG_0176.jpeg'};
-  makeCentaur(parts,item('centaur','Kneeling centaur with flowers',-.161,.247,.768,.29,.168,.303,onDesk));
+  makeCentaur(parts,item('centaur','Porcelain centaur with fruit basket and seated companion',-.161,.247,.768,.29,.168,.36,{
+    ...onDesk,sourcePhoto:'IMG_0287.jpeg',placementReference:'IMG_0176.jpeg',
+    notes:'The supplied close reference establishes the white glazed centaur, chestnut horse patches, small seated companion, raised arm supporting a woven fruit basket, grape clusters and cream-and-gold decorated plinth. Its position follows the original hallway photograph; unseen surfaces and exact dimensions are estimated.'
+  }));
   makeCrystalBowl(parts,item('incense','Cut crystal bowl with incense',.14,.224,.768,.338,.314,.093,onDesk));
   finishHall(T,kit,plan,wall,center);
   return kit.finish();
