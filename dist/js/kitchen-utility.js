@@ -6,7 +6,7 @@
 import {kitchenDetails} from './kitchen-photo-details.js';
 import {createFurnishingKit} from './furnishing-kit.js';
 import {addBreakfastBuffet} from './breakfast-buffet.js';
-import {breakfastNookLayout} from './breakfast-layout.js';
+import {breakfastNookLayout,breakfastHighchairTrayPlacement} from './breakfast-layout.js';
 import {addKitchenVideoProps} from './kitchen-video-props.js';
 import {addKitchenPeninsula} from './kitchen-peninsula.js';
 
@@ -383,8 +383,8 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
   function potteryShell(parent,name,profile,mat){return M(parent,name,new THREE.LatheGeometry(profile.map(p=>new THREE.Vector2(...p)),28),mat);}
 
   // IMG_0024 resolves Jared's two small feeding pieces: a handled cup
-  // and a rounded orange-red dish on a light base. They move indoors at his
-  // request, onto the existing low kids table rather than the busy buffet.
+  // and a rounded orange-red dish on a light base. Jared now places these
+  // same pieces on his highchair's eating tray at the main table's head.
   // Jared confirms that the cup is silver. The photograph does not identify
   // a brand, contents, metal alloy or precise dimensions.
   const childCupSilver=kit.material('Remembered silver child water cup',0x8c959e,{roughness:.26,metalness:.76,wood:false});
@@ -395,11 +395,16 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
   const childDishSeam=kit.material('Child food dish fine lid seam',0xb73723,{roughness:.43,wood:false});
   const childDishBase=kit.material('Photographed pale food dish base',0xeee7d4,{roughness:.41,wood:false});
   const childSpoon=kit.material('Small pale feeding spoon',0xe8dfca,{roughness:.36,wood:false});
-  const childTableTop=breakfastNookLayout.childTable.height;
   const childTableX=breakfastNookLayout.childTable.x,childTableZ=breakfastNookLayout.childTable.z;
-  function feedingPiece(def){return kit.item({roomId:'kitchen',bottom:childTableTop,category:'detail',symbol:'bowl',collide:false,eras:[1981],supportId:'kitchen-kids-table',supportTopAboveFloor:childTableTop,sourcePhoto:'IMG_0024.jpeg',...def});}
-  const waterCup=feedingPiece({id:'kitchen-child-water-cup',name:'Silver handled childhood water cup',x:childTableX-.19,z:childTableZ+.03,width:.130,depth:.092,height:.091,
-    notes:'The loop-handled cup in IMG_0024, with silver finish confirmed by Jared, placed on the existing kitchen kids table as requested. Hollow 86 mm body, rolled lip and small loop handle are modeled; dimensions, water level and indoor placement are estimates. No brand or metal alloy is assumed.'});
+  const feedingTray=breakfastHighchairTrayPlacement(),feedingTop=feedingTray.surfaceAboveFloor;
+  function feedingPiece({localX,localZ,...def}){
+    const c=Math.cos(feedingTray.yaw),s=Math.sin(feedingTray.yaw);
+    return kit.item({roomId:'kitchen',bottom:feedingTop,category:'detail',symbol:'bowl',collide:false,eras:[1981],
+      supportId:feedingTray.id,supportTopAboveFloor:feedingTop,supportLocalPosition:[localX,0,localZ],sourcePhoto:'IMG_0024.jpeg',
+      x:feedingTray.x+localX*c+localZ*s,z:feedingTray.z-localX*s+localZ*c,yaw:feedingTray.yaw,...def});
+  }
+  const waterCup=feedingPiece({id:'kitchen-child-water-cup',name:'Silver handled childhood water cup',localX:-.145,localZ:0,width:.130,depth:.092,height:.091,
+    notes:'The loop-handled cup in IMG_0024, with silver finish confirmed by Jared, rests on his highchair eating tray at the head of the breakfast table as requested. Hollow 86 mm body, rolled lip and small loop handle are retained; dimensions, water level and indoor placement are estimates. No brand or metal alloy is assumed.'});
   const cupBodyX=.017;
   const cupProfile=[[0,0],[.027,0],[.032,.003],[.034,.014],[.039,.065],[.042,.078],[.044,.082],[.043,.087],[.038,.087],[.036,.082],[.035,.074],[.030,.019],[.027,.010],[0,.010]];
   M(waterCup,'Child water cup hollow tapered silver body',new THREE.LatheGeometry(cupProfile.map(p=>new THREE.Vector2(...p)),32),childCupSilver,cupBodyX,0,0);
@@ -407,8 +412,8 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
   pipe(waterCup,'Child water cup curved silver loop handle',[[-.036+cupBodyX,.068,0],[-.061+cupBodyX,.072,0],[-.073+cupBodyX,.055,0],[-.069+cupBodyX,.034,0],[-.040+cupBodyX,.024,0]],.0045,childCupSilver);
   const waterSurface=M(waterCup,'Child water cup still water surface',new THREE.CircleGeometry(.0342,32),childCupWater,cupBodyX,.062,0);waterSurface.rotation.x=-Math.PI/2;
 
-  const foodCup=feedingPiece({id:'kitchen-child-food-cup',name:'Orange-red childhood food cup with pale base',x:childTableX+.085,z:childTableZ+.03,width:.290,depth:.182,height:.118,
-    notes:'Rounded red-orange feeding dish and pale pedestal/base visible in IMG_0024. The low domed top is interpreted as a lid, with a small spoon beside it. The 172 mm dish diameter and exact base profile are estimates; the asymmetrical spoon is contained on the existing kids table. No product identity or contents are inferred.'});
+  const foodCup=feedingPiece({id:'kitchen-child-food-cup',name:'Red childhood feeding bowl with pale base',localX:.075,localZ:.010,width:.290,depth:.182,height:.118,
+    notes:'Rounded red-orange feeding bowl and pale pedestal/base visible in IMG_0024, moved with its small spoon onto the highchair eating tray as Jared requests. The low domed top is interpreted as a lid. The 172 mm dish diameter and exact base profile are estimates; the bowl and spoon remain fully supported within the raised tray rim. No product identity or contents are inferred.'});
   potteryShell(foodCup,'Child food dish broad pale resting base',[[0,0],[.047,0],[.060,.0015],[.066,.004],[.064,.010],[.049,.014],[.042,.021],[.043,.028],[0,.028]],childDishBase);
   potteryShell(foodCup,'Child food dish rounded orange red bowl',[[0,.022],[.045,.022],[.050,.028],[.065,.036],[.078,.052],[.083,.071],[.084,.078],[.081,.083],[0,.083]],childDishRed);
   potteryShell(foodCup,'Child food dish smooth low red domed top',[[0,.083],[.078,.083],[.085,.084],[.086,.088],[.082,.094],[.073,.103],[.056,.110],[.031,.114],[0,.116]],childDishLid);
@@ -661,9 +666,10 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
   result.group.userData.videoProps=videoDetails;
   result.group.userData.breakfastBuffet=breakfastBuffet;
   result.group.userData.supersededNookPlacement={sourcePhoto:'IMG_9960.jpeg',reason:'The new 1986 nook views establish a china hutch here, replacing the inferred counter, tall stools, pottery and snack placement in this corner.'};
-  result.group.userData.childFeedingPieces={sourcePhoto:'IMG_0024.jpeg',eras:[1981],itemIds:['kitchen-child-water-cup','kitchen-child-food-cup'],supportId:'kitchen-kids-table',supportTopAboveFloor:childTableTop,
-    placement:'The dark blue 1981 table keeps the silver handled water cup and red food dish. The light wood 1987 table uses the books and art supplies visible in IMG_0207 and IMG_0216. Both sit in the fitted northeast corner, left of the backyard door.',
-    collisions:'The table, seats and tabletop details are nonblocking. Their actual geometry also clears the backyard door swing. The outside orange-and-yellow table/bench is built separately in the backyard.'};
+  result.group.userData.childFeedingPieces={sourcePhoto:'IMG_0024.jpeg',eras:[1981],itemIds:['kitchen-child-water-cup','kitchen-child-food-cup'],supportId:feedingTray.id,supportTopAboveFloor:feedingTop,
+    trayPlacement:{x:feedingTray.x,z:feedingTray.z,yaw:feedingTray.yaw},
+    placement:'The existing silver handled cup, red feeding bowl and accompanying spoon sit together on Jared’s highchair tray at the east head of the main table in 1981. The blue child table is clear. The light wood 1987 child table retains the books and art supplies visible in IMG_0207 and IMG_0216.',
+    collisions:'The highchair, tray and feeding pieces are nonblocking. Their actual geometry clears the main table, nearby chairs and backyard door swing. The outside orange-and-yellow table/bench is built separately in the backyard.'};
   return {...result,notes:[
     'The twenty kitchen stills IMG_0187–0206 resolve smooth pale worktops along the west cooking/sink run and peninsula, with blue square tiles on the vertical backsplash. IMG_0205–0206 confirm a separate tiled horizontal counter; assigning that cropped view to the established east bank remains an inference. The images do not establish new dates or exact colors.',
     'Jared corrected the peninsula to project more than twice as far toward the room center. Its projecting length is now 1.3725 m, with an added 0.83 m overhead cabinet and a clear eastern route. The photo-based breakfast nook is fitted north of this full-length peninsula, with a common main-table footprint across both years.',
@@ -671,6 +677,6 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
     'Simple wood doors, dark bow handles and exposed hinges, the double sink, pasta jars and the earlier Quasar interpretation are retained. Added details include the ribbed chrome blender, toaster, pale appliance base, paper-towel roll, wire sink rack with utensil cup, soap pump, cutting board and pale lidded canister. Their proportions follow the photographs; exact brands and concealed surfaces are not inferred.',
     'IMG_0035 resolves the cookie jar as rounded tan glazed pottery with a dark reddish-brown rim, stepped lid, broad disk-topped knob and small side lugs. It replaces the ochre cylinder and cream label on the same counter. Its approximately 0.296 m body diameter and 0.309 m height are estimates; the foot rests directly on the unchanged counter top in both eras.',
     'IMG_0208–0210 and IMG_0215 establish a northwest china hutch with lower storage, white china with blue floral motifs, and trailing plants. This new evidence supersedes the provisional counter-and-stool placement formerly assigned to that corner. Original photo-based details remain recoverable in the project history.',
-    'IMG_0024 supplies a loop-handled water cup and a rounded red-orange food dish with a light base. Jared confirms that the water cup is silver. They sit on the 0.520 m-high northeast child table in 1981, with a small pale spoon; the later-year table holds the photographed art supplies. Their broad silhouettes follow the photo; size, hidden surfaces, water level and the lid interpretation are estimates.'
+    'IMG_0024 supplies a loop-handled water cup and a rounded red-orange feeding bowl with a light base. Jared confirms that the cup is silver and places both on the highchair tray at the head of the main breakfast table in 1981, with the existing small pale spoon. The low blue child table is clear, and the later-year child table retains its photographed art supplies. Their broad silhouettes follow the photo; size, hidden surfaces, water level and the lid interpretation are estimates.'
   ]};
 }

@@ -1,5 +1,6 @@
 import {buildEastFence} from './east-fence.js';
 import {buildTimberFence} from './timber-fence.js';
+import {buildEarlyNorthFence} from './early-north-fence.js';
 import {buildWestDrivewayFence} from './west-driveway-fence.js';
 import {buildCurbAddress} from './curb-address.js';
 import {buildFutureFrontPlanting,landscapeEra} from './landscape-growth.js';
@@ -384,7 +385,7 @@ export function buildGrounds(THREE, site, mats = {}) {
   const hasNorthCorner=fenceSegments.some(([x0,z0,x1,z1])=>Math.abs(z0-lot.z0)<.01&&Math.abs(z1-lot.z0)<.01&&Math.abs(Math.max(x0,x1)-lot.x1)<.01);
   const hasEastCorner=fenceSegments.some(([x0,z0,x1,z1])=>Math.abs(x0-lot.x1)<.01&&Math.abs(x1-lot.x1)<.01&&Math.abs(Math.min(z0,z1)-lot.z0)<.01);
   const sharedNortheastCorner=hasNorthCorner&&hasEastCorner;
-  const boardTransforms=[],postTransforms=[],rails=[],boundaryFences=[];
+  const boardTransforms=[],postTransforms=[],rails=[],boundaryFences=[],northFenceVariants=[];
   let westDrivewayBoundary=null,preservedWestTintDraws=0;
   const dummy=new THREE.Object3D();
   for(const [x0,z0,x1,z1] of fenceSegments) {
@@ -408,7 +409,10 @@ export function buildGrounds(THREE, site, mats = {}) {
         finish:'weathered',sourcePhotos:['IMG_0303.jpeg'],omitEndPost:sharesCorner});
       fence.userData.boundaryFence.northeastCorner={position:[lot.x1,Y,lot.z0],sharedWithEast:sharesCorner,postOwner:sharesCorner?'east-fence':'north-fence'};
       group.add(fence);boundaryFences.push(fence.userData.boundaryFence);
-      colliders.push(...fence.userData.boundaryFence.collisionSections.map(c=>({...c,type:'fence',boundary:'north'})));
+      const northSolids=fence.userData.boundaryFence.collisionSections.map(c=>({...c,type:'fence',boundary:'north'}));
+      colliders.push(...northSolids);
+      const early=buildEarlyNorthFence(THREE,{from,to,groundY:Y,height:fenceHeight,woodMap:wood.map??null,omitEndPost:sharesCorner});
+      group.add(early);northFenceVariants.push({early,later:fence,colliders:northSolids});
       continue;
     }
     if(isWest){
@@ -580,7 +584,7 @@ export function buildGrounds(THREE, site, mats = {}) {
         for(let j=0;j<position.count;j++)bounds.expandByPoint(vertex.fromBufferAttribute(position,j).applyMatrix4(vertexMatrix));
       }
     }
-    const targetHeight=sapling.height??0.76;
+    const targetHeight=sapling.height??2.7432;
     const factor=targetHeight/(bounds.max.y-bounds.min.y);
     const crownWidth=sapling.crownWidth??Math.max(bounds.max.x-bounds.min.x,bounds.max.z-bounds.min.z)*factor;
     const crownScale=crownWidth/Math.max(bounds.max.x-bounds.min.x,bounds.max.z-bounds.min.z);
@@ -642,28 +646,35 @@ export function buildGrounds(THREE, site, mats = {}) {
   }
   group.userData.units='metres';
   group.userData.rearCourtyardPaving=rearCourtyardPaving;
-  group.userData.periodPlanting={saplingHeight:site.sapling?.height??1.3716,saplingCrownWidth:site.sapling?.crownWidth??0.90,shrubHeight:maxShrubHeight,shrubStyle:'Restored fuller rounded leafy bushes from the earlier approved front',shrubSourcePhotos:['IMG_0031.jpeg','IMG_0033.jpeg'],shrubHeightBasis:'Earlier 0.98 m nominal crown scale restored at Jared’s request; the smaller crowns beside the entrance preserve the walking route. The photographed species and exact height remain unmeasured.',palm:false};
+  group.userData.periodPlanting={saplingHeight:site.sapling?.height??2.7432,saplingCrownWidth:site.sapling?.crownWidth??1.80,shrubHeight:maxShrubHeight,shrubStyle:'Restored fuller rounded leafy bushes from the earlier approved front',shrubSourcePhotos:['IMG_0031.jpeg','IMG_0033.jpeg'],shrubHeightBasis:'Earlier 0.98 m nominal crown scale restored at Jared’s request; the smaller crowns beside the entrance preserve the walking route. The photographed species and exact height remain unmeasured.',palm:false};
   group.userData.frontPines1981=frontPines.metadata;
   group.userData.westDrivewayBoundary=westDrivewayBoundary?.metadata??null;
   group.userData.periodFence={rear:'Taller weathered gray-brown vertical boards from IMG_0303',sides:'Natural cedar east boards with a raised north return; low west chain link ending at the open wooden driveway gate',
     northHeight:northFenceHeight,eastHeight:fenceHeight,eastRaisedReturnLength:eastReturnLength,eastStepZ:lot.z0+eastReturnLength,heightDifference:northFenceHeight-fenceHeight,
     westHeight:site.fenceWestHeight??1.07,westFrontZ:westFront,drivewayGate:westDrivewayBoundary?.metadata.gate??null,
-    sourcePhotos:['IMG_0303.jpeg','IMG_0023.jpeg','IMG_0024.jpeg','IMG_0307.jpeg','IMG_0309.jpeg','IMG_0310.jpeg'],boundaries:boundaryFences,boundaryChanged:false,westExtentChanged:true,
-    notes:'The north/east height step from IMG_0303 remains fixed. IMG_0307/0309/0310 replace the overlong west timber run with low open chain link ending near the buffet window north jamb and the two low wooden gate leaves opened toward the street. Exact gate alignment, concealed fittings and the hidden rear chain-link continuation are inferred. Parcel coordinates, north/east geometry, planting and era behavior are retained.'};
+    sourcePhotos:['IMG_0303.jpeg','IMG_0103.jpeg','IMG_9952.jpeg','IMG_0023.jpeg','IMG_0024.jpeg','IMG_0307.jpeg','IMG_0309.jpeg','IMG_0310.jpeg'],boundaries:boundaryFences,boundaryChanged:false,westExtentChanged:true,
+    northByEra:{1981:{height:fenceHeight,finish:'Oxide red horizontal basket weave',restoredFromCommit:'63746f41114fe56e6eb933fb7cd24926a46cdb65'},1987:{height:northFenceHeight,finish:'Weathered gray-brown vertical boards'},2026:{height:northFenceHeight,finish:'Weathered gray-brown vertical boards'}},
+    notes:'The earlier oxide-red north basket weave is restored from commit 63746f4 for 1981. The later vertical north fence and the east height step remain as modeled in 1987 and 2026. Only the existing north collider height follows that visible variant; all parcel footprints, east/west geometry and openings stay fixed. IMG_0307/0309/0310 supply the low west chain link and open wooden driveway gate. Exact gate alignment, concealed fittings and the hidden rear chain-link continuation are inferred.'};
   let era='1987';
   function setEra(value){
     const next=landscapeEra(value);
     era=String(next);
     futurePlanting.setEra(next);frontPines.setEra(next);growFoundationShrubs(next);
+    for(const north of northFenceVariants){
+      north.early.visible=next===1981;north.later.visible=next!==1981;
+      for(const collider of north.colliders)collider.maxY=Y+(next===1981?fenceHeight:northFenceHeight);
+    }
+    const activeNorth=group.userData.periodFence.northByEra[next];
+    group.userData.periodFence.rear=activeNorth.finish;group.userData.periodFence.activeNorthHeight=activeNorth.height;
     if(saplingEraModel){
-      const m=saplingEraModel,height=era==='1981'?.762:m.height,width=era==='1981'?.52:m.width;
+      const m=saplingEraModel,height=next===1981?(sapling.earlyHeight??1.524):m.height,width=next===1981?(sapling.earlyCrownWidth??1.04):m.width;
       m.group.visible=next!==2026;
       m.group.scale.set(m.baseScale.x*width/m.width,m.baseScale.y*height/m.height,m.baseScale.z*width/m.width);
       m.group.position.y=Y-m.localMinY*m.group.scale.y;
       m.group.userData.heightMetres=height;m.group.userData.crownWidthMetres=width;
       const activeOak=next===2026?futurePlanting.metadata.oak:{id:'front-oak',anchor:[sapling.x,Y,sapling.z],height,width,depth:width,kind:'young-oak'};
       group.userData.periodPlanting={...group.userData.periodPlanting,era,saplingHeight:height,saplingCrownWidth:width,shrubHeight:maxShrubHeight*(next===1981?.76:next===2026?2.45:1),palm:next===2026,frontPineCount:next===1981?frontPines.metadata.trees.length:0,
-        growth:'The same front-oak root stays fixed in all three eras. Its young 0.762 m and 1.9812 m forms become a broad, forked mature oak in 2026. Foundation shrubs grow at their original roots; the low radial palm-like plant appears only in 2026.'};
+        growth:'The same front-oak root stays fixed in all three eras. The visible young tree measures exactly 5 feet (1.524 m) in 1981 and 9 feet (2.7432 m) in 1987, with proportional crown enlargement. Its broad, forked mature 2026 form is unchanged. Foundation shrubs grow at their original roots; the low radial palm-like plant appears only in 2026.'};
       group.userData.vegetation={era:next,oak:activeOak,palm:next===2026?futurePlanting.metadata.palm:null,pines:next===1981?frontPines.metadata.trees:[],
         shrubs:shrubModels.map(({id,anchor,scale,activeHeight})=>({id,anchor:[...anchor],scale:[...scale],height:activeHeight})),
         stableMeshCount:2+futurePlanting.group.children.reduce((sum,child)=>sum+child.children.length,0)+shrubMeshes.length+frontPineMeshCount,

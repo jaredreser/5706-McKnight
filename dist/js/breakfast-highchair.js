@@ -1,20 +1,22 @@
 /* IMG_0358.jpeg shows the pale peach/tan padded highchair back at the main
  * breakfast table. The blue-and-white hood behind it is a separate carriage.
  * Upholstery outline follows the visible chair; the hidden frame, footrest,
- * exact dimensions and finish shades are restrained fitted estimates.
+ * exact dimensions and finish shades are restrained fitted estimates. Jared
+ * specifies the table's head position and a proper eating tray with his cup
+ * and red bowl; the tray's concealed shape is a fitted approximation.
  */
 import {createFurnishingKit} from './furnishing-kit.js';
-import {breakfastNookLayout} from './breakfast-layout.js';
+import {breakfastNookLayout,breakfastHighchairTrayPlacement} from './breakfast-layout.js';
 
-const eastSeat=breakfastNookLayout.chairs.find(chair=>chair.id==='breakfast-chair-east');
+const headSeat=breakfastNookLayout.highchair;
 
 export const breakfastHighchairSize=Object.freeze({
   width:.49,depth:.54,height:1.055,seatTop:.595,footrestTop:.300,
 });
 
-/** Local +Z faces the breakfast table. Only the 1981 east chair is replaced. */
+/** Local +Z faces the table at its east head. Only the 1981 head chair is replaced. */
 export function buildBreakfastHighchair(THREE,plan,{
-  x=eastSeat.x,z=eastSeat.z,yaw=eastSeat.yaw,bottom=0,
+  x=headSeat.x,z=headSeat.z,yaw=headSeat.yaw,bottom=headSeat.bottom,
 }={}){
   const kit=createFurnishingKit(THREE,plan,'Photographed breakfast highchair');
   const {width,depth,height}=breakfastHighchairSize;
@@ -22,8 +24,8 @@ export function buildBreakfastHighchair(THREE,plan,{
     id:'kitchen-breakfast-highchair',name:'Pale peach padded childhood breakfast highchair',
     roomId:'kitchen',category:'furniture',symbol:'chair',x,z,yaw,bottom,
     width,depth,height,collide:false,eras:[1981],sourcePhoto:'IMG_0358.jpeg',
-    replacesItemId:'breakfast-chair-east',
-    notes:'Rounded peach-tan padded back and dark sewn edge follow IMG_0358. The seat, slender splayed frame, small arms and lower footrest are fitted period approximations where the photo is obscured. The main breakfast tabletop serves for feeding, so no projecting tray is added. The separate hooded carriage is outside this furnishing.',
+    replacesItemId:headSeat.replacesItemId,tableHead:headSeat.head,
+    notes:'Rounded peach-tan padded back and dark sewn edge follow IMG_0358. Jared specifies the head of the main breakfast table and a proper eating tray for the existing silver cup and red bowl. This highchair is centered at the east end of the table, replacing its ordinary chair in 1981. The seat, slender splayed frame, arms, tray and lower footrest are fitted period approximations where the photo is obscured. The separate hooded carriage is outside this furnishing.',
   });
   const vinyl=kit.material('Highchair pale peach tan vinyl padding',0xd0b091,{roughness:.58,wood:false});
   const shell=kit.material('Highchair warm ivory molded seat and back shell',0xc4b79a,{roughness:.49,wood:false});
@@ -31,6 +33,7 @@ export function buildBreakfastHighchair(THREE,plan,{
   const frame=kit.material('Highchair satin pale metal tubular frame',0xbdbcb0,{roughness:.42,metalness:.50,wood:false});
   const fittings=kit.material('Highchair small aged metal frame fittings',0x94958d,{roughness:.45,metalness:.66,wood:false});
   const rubber=kit.material('Highchair dark gray floor ferrules',0x53564f,{roughness:.84,wood:false});
+  const trayFinish=kit.material('Highchair warm ivory eating tray with rounded raised lip',0xe3d4b8,{roughness:.36,metalness:.06,wood:false});
   const B=(p,n,w,h,d,x,y,z,m)=>kit.box(p,n,w,h,d,x,y,z,m);
   const M=(p,n,g,m,x=0,y=0,z=0)=>kit.mesh(p,n,g,m,x,y,z);
   function group(parent,name,x=0,y=0,z=0){
@@ -127,10 +130,31 @@ export function buildBreakfastHighchair(THREE,plan,{
   slab(chair,'Highchair small lower rounded footrest',.278,.100,.018,.282,.215,shell,.018);
   for(const zz of [.197,.212,.227])B(chair,'Highchair subtle footrest grip groove',.228,.0008,.002,0,.3004,zz,piping);
 
+  // A visible shallow tray rests on the side-arm mounts. A continuous raised
+  // rounded rim encloses a flat recessed eating surface supporting the dishes.
+  const traySpec=headSeat.tray,trayPose=breakfastHighchairTrayPlacement({x,z,yaw,bottom});
+  const tray=kit.item({
+    ...trayPose,name:'Rounded ivory eating tray on Jared’s highchair',roomId:'kitchen',category:'detail',symbol:'tray',
+    collide:false,eras:[1981],supportId:'kitchen-breakfast-highchair',sourcePhoto:'IMG_0358.jpeg',
+    notes:'Jared specifies a proper highchair eating tray carrying the silver handled cup and red bowl. The rounded ivory tray, shallow raised edge and under-arm mounts are fitted estimates; it remains separate from and clear of the main table.',
+  });
+  slab(tray,'Highchair broad flat rounded eating tray',traySpec.width,traySpec.depth,traySpec.thickness,0,0,trayFinish,.055);
+  const lipBevel=.002,lipBottom=traySpec.thickness-.002,lipHeight=traySpec.rimHeight+.002;
+  const rimShape=roundedOutline(traySpec.width-2*lipBevel,traySpec.depth-2*lipBevel,.055-lipBevel);
+  const opening=roundedOutline(traySpec.width-2*traySpec.rimWidth+2*lipBevel,traySpec.depth-2*traySpec.rimWidth+2*lipBevel,.055-traySpec.rimWidth+lipBevel);
+  rimShape.holes.push(new THREE.Path(opening.getPoints(8)));
+  const rimGeometry=new THREE.ExtrudeGeometry(rimShape,{depth:lipHeight-2*lipBevel,bevelEnabled:true,bevelSegments:2,bevelSize:lipBevel,bevelThickness:lipBevel,curveSegments:8,steps:1});
+  rimGeometry.rotateX(-Math.PI/2);
+  M(tray,'Highchair continuous raised rounded tray lip',rimGeometry,trayFinish,0,lipBottom+lipBevel,0);
+  for(const side of [-1,1]){
+    B(chair,'Highchair tray mounting plate above arm',.041,.015,.174,side*.194,.731,.084,fittings);
+    rod(chair,'Highchair short tray support above arm',[side*.194,.711,.066],[side*.194,.730,.145],.008,frame,10);
+  }
+
   kit.group.updateMatrixWorld(true);
   const bounds=new THREE.Box3();
   const localBounds=new THREE.Box3();
-  chair.traverse(object=>{if(!object.isMesh)return;const p=object.geometry.attributes.position;for(let i=0;i<p.count;i++){
+  for(const root of [chair,tray])root.traverse(object=>{if(!object.isMesh)return;const p=object.geometry.attributes.position;for(let i=0;i<p.count;i++){
     const v=new THREE.Vector3(p.getX(i),p.getY(i),p.getZ(i)).applyMatrix4(object.matrixWorld);
     bounds.expandByPoint(v);
     chair.worldToLocal(v);localBounds.expandByPoint(v);
@@ -138,15 +162,17 @@ export function buildBreakfastHighchair(THREE,plan,{
   const result=kit.finish();
   result.group.userData.breakfastHighchair={
     id:'kitchen-breakfast-highchair',eras:[1981],sourcePhotos:['IMG_0358.jpeg'],
-    replacesItemId:'breakfast-chair-east',dimensionsEstimated:true,
+    replacesItemId:headSeat.replacesItemId,tableHead:headSeat.head,dimensionsEstimated:true,
     position:[x,plan.floorY+bottom,z],yaw,
     seatTopAboveFloor:bottom+breakfastHighchairSize.seatTop,
     footrestTopAboveFloor:bottom+breakfastHighchairSize.footrestTop,
+    tray:{...trayPose,supportTopAboveFloor:trayPose.surfaceAboveFloor,topY:plan.floorY+trayPose.surfaceAboveFloor},
     geometryBounds:{min:bounds.min.toArray(),max:bounds.max.toArray()},
     localGeometryBounds:{min:localBounds.min.toArray(),max:localBounds.max.toArray()},
-    tabletopUse:'Compact arms end before the breakfast-table edge. The photographed main tabletop is used for feeding.',
+    tabletopUse:'The highchair sits on the main table’s long axis at its east head. Its eating tray holds Jared’s silver cup and red bowl and leaves a 40 mm gap to the main table.',
     observed:'Pale tan-peach padded back with rounded shoulders and a darker sewn edge.',
-    estimated:'Seat, compact pale tubular frame, arms, footrest, hidden reverse and absolute dimensions.',
+    estimated:'Seat, compact pale tubular frame, arms, rounded tray profile and fittings, footrest, hidden reverse and absolute dimensions.',
   };
+  result.anchors={tray:{...trayPose,topY:plan.floorY+trayPose.surfaceAboveFloor}};
   return result;
 }

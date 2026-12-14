@@ -189,9 +189,9 @@ export const site = {
     width: 1.02,
     points: [[1.35, -0.75], [1.35, 0.55], [0.95, 2.2], [0.1, 4.2], [0.15, 6.4], [0.8, 8.2], [0.8, 10.31], [0.8, 12.65]],
   },
-  // Preserve the approved early and later tree sizes under the corrected
-  // 1981/1987 labels. The taller trunk and wider crown are visual estimates.
-  sapling: { x: -5.65, z: 4.75, height: 1.9812, crownWidth: 1.30 },
+  // Jared specifies exact visible heights of five feet in 1981 and nine feet
+  // in 1987. Crowns enlarge proportionally around the unchanged root.
+  sapling: { x: -5.65, z: 4.75, height: 2.7432, crownWidth: 1.80, earlyHeight: 1.524, earlyCrownWidth: 1.04 },
   // IMG_0354 and Jared's correction put all three mature pines on the family's
   // east front lawn in 1981. The cropped tops and absolute sizes are estimates.
   frontPines1981: [

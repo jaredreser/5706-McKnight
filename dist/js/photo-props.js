@@ -388,7 +388,9 @@ export function buildPhotoProps(THREE,site){
     localCollider(p,id,'Baby carriage push handle',0,.77,.65,.13,.43,1.14);
   }
 
-  const mothersBicycle=addMothersBicycle(THREE,kit,site,localCollider);
+  // Mom's bicycle now rests inside the garage. This collection uses a zero
+  // floor origin, so the helper supplies the garage's absolute support Y.
+  const mothersBicycle=addMothersBicycle(THREE,kit,site,localCollider,{kitFloorY:0});
   const yardToys=addYardToys(THREE,kit,site,localCollider);
   const result=kit.finish();
   const rideables=[prepareCycleModel(THREE,{source:result,id:'photo-red-bicycle',colliders,kind:'bicycle',wheelbase:.84,

@@ -159,9 +159,9 @@ export function buildBackyardMemories(THREE,site,travelTo,assets={}){
   // The remembered lawn position remains fixed; dimensions are visual estimates.
   {
     const p=makeItem('backyard-pool','White floral two-ring inflatable pool',1.55,-26.35,1.80,1.80,.312,{
-      symbol:'pool',footprintShape:'ellipse',confirmedPlacement:true,sourcePhotos:['IMG_9949.jpeg','IMG_0303.jpeg'],
+      symbol:'pool',footprintShape:'ellipse',confirmedPlacement:true,eras:[1987],sourcePhotos:['IMG_9949.jpeg','IMG_0303.jpeg'],
       ringCount:2,waterDepth:.126,
-      notes:'IMG_0303 refines the pool as two low white inflatable rings covered with large blue and purple-blue flowers and mint-green leaves. The floral print wraps directly around the vinyl, with fine weld seams and shallow pale blue water inside. Outer diameter 1.80 m and total rim height about 0.31 m are visual estimates. The print is authored from the reference; no photo pixels, people or separate swim ring are included.'
+      notes:'Jared confirms there was no pool in 1981. The pool appears only in the later 1987 view, as two low white inflatable rings covered with large blue and purple-blue flowers and mint-green leaves in IMG_0303. The floral print wraps directly around the vinyl, with fine weld seams and shallow pale blue water inside. Outer diameter 1.80 m and total rim height about 0.31 m are visual estimates. The print is authored from the reference; no photo pixels, people or separate swim ring are included.'
     });
     const pool=addFloralInflatablePool(THREE,kit,p);
     for(const [index,strip] of pool.collisionStrips.entries()){

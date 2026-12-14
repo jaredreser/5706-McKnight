@@ -31,7 +31,7 @@ const colliderBounds=c=>[c.minX,c.maxX,c.minY,c.maxY,c.minZ,c.maxZ];
 check('the same anchored oak grows from the two approved young sizes into a broad forked future tree',()=>{
   const young=grounds.group.getObjectByName('front-oak-sapling'),mature=grounds.group.getObjectByName('Mature front oak at original sapling anchor');
   assert(young&&mature);
-  for(const [year,height,width]of [[1981,.762,.52],[1987,1.9812,1.30]]){
+  for(const [year,height,width]of [[1981,1.524,1.04],[1987,2.7432,1.80]]){
     grounds.setEra(year);const bounds=vertexBounds(meshes(young)),extent=size(bounds);
     close(extent.y,height,1e-8);close(Math.max(extent.x,extent.z),width,1e-8);close(bounds.min.y,site.yardHeight,1e-8);
     assert(visible(young));assert(!visible(mature));assert.deepEqual(grounds.group.userData.vegetation.oak.anchor,[site.sapling.x,site.yardHeight,site.sapling.z]);

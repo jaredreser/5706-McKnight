@@ -2,17 +2,19 @@
  * Original authored geometry. Unseen details, dimensions and resting pose are
  * restrained estimates; no photograph pixels, logos or people are included.
  */
+import {garageGreenBicycleSlot} from './garage-bicycle-placement.js';
 
-export function addMothersBicycle(THREE,kit,site,localCollider){
-  const id='photo-mothers-bicycle',floor=(site.yardHeight??.15)+.018;
-  const p=kit.item({id,name:'Mom’s green bicycle with yellow child carrier',roomId:'driveway',
-    x:-11.39,z:-19.80,width:.50,depth:1.84,height:1.25,bottom:floor,yaw:0,
+export function addMothersBicycle(THREE,kit,site,localCollider,{kitFloorY=0}={}){
+  const id='photo-mothers-bicycle',slot=garageGreenBicycleSlot(site),supportOffset=slot.supportY-kitFloorY;
+  const p=kit.item({id,name:'Mom’s green bicycle with yellow child carrier',roomId:slot.roomId,
+    x:slot.x,z:slot.z,width:.50,depth:1.84,height:1.25,bottom:supportOffset,yaw:slot.yaw,
     eras:[1981],category:'photo-prop',symbol:'bicycle',collide:false,spatialScope:'lot',
-    photoReference:'IMG_9950.jpeg',eraBasis:'The photographed baby-equipped adult bicycle belongs to the 1981 view requested by Jared.',
-    support:'West edge of the paved garage approach',supportY:floor,
+    photoReference:'IMG_9950.jpeg',eraBasis:'Jared places Mom’s photographed green bicycle with its yellow child carrier in the garage in 1981. The plain green bicycle occupies this slot in 1987.',
+    support:'Garage floor in the existing green-bicycle slot',supportY:slot.supportY,
+    garageSlotId:slot.id,eraReplacementId:'garage-child-bicycle',
     wheelDiameter:.69,wheelbase:1.11,frameStyle:'adult diamond road frame',handlebarStyle:'drop',
     carrier:{color:'yellow',position:'rear rack',construction:'molded high back with curved sides and deep leg guards',empty:true},
-    notes:'Dark green diamond frame, narrow silver-spoked wheels, dark drop bars and saddle, silver rear rack, and large yellow molded child carrier follow the photograph. Dimensions, hidden fittings and the parked driveway position are inferred. No child figure is included.'});
+    notes:'Dark green diamond frame, narrow silver-spoked wheels, dark drop bars and saddle, silver rear rack, and large yellow molded child carrier follow the photograph. Jared places this complete bicycle in the existing garage green-bike slot in 1981. The plain green bike replaces it in 1987. Dimensions and hidden fittings remain inferred; no child figure is included.'});
 
   const m={
     green:kit.material('Mother bicycle dark green enamel',0x284e3d,{roughness:.43,metalness:.30,wood:false}),
@@ -212,9 +214,9 @@ export function addMothersBicycle(THREE,kit,site,localCollider){
 
   p.updateWorldMatrix(true,true);
   const bounds=new THREE.Box3().setFromObject(p,true),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
-  return {id,measurements:{x:center.x,z:center.z,width:size.x,depth:size.z,height:size.y,bottom:bounds.min.y,
+  return {id,measurements:{x:center.x,z:center.z,width:size.x,depth:size.z,height:size.y,bottom:bounds.min.y-kitFloorY,
     placementOrigin:{x:p.position.x,y:p.position.y,z:p.position.z},
     footprint:[[bounds.min.x,bounds.min.z],[bounds.max.x,bounds.min.z],[bounds.max.x,bounds.max.z],[bounds.min.x,bounds.max.z]],
     geometryBounds:{min:bounds.min.toArray(),max:bounds.max.toArray()}},
-    notes:'Mom’s adult green road bicycle is visible only in 1981. Its yellow rear child carrier has a high curved back, real openings, rounded sides, deep leg/spoke guards, foot wells and black restraints, supported by a silver rack. The parked position along the west garage apron is inferred.'};
+    notes:'Mom’s adult green road bicycle is parked inside the garage only in 1981, in the existing slot used by the plain green bicycle in 1987. Its yellow rear child carrier retains the high curved back, real openings, rounded sides, deep leg/spoke guards, foot wells and black restraints, supported by the silver rack. The complete photographed model and its collision parts move together onto the garage floor; its static behavior is unchanged.'};
 }

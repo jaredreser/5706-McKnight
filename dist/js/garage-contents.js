@@ -6,6 +6,7 @@ import {addGarageStorageDetails} from './garage-storage-details.js';
 import {addGarageEagleRug} from './garage-eagle-rug.js';
 import {addGarageFootPump} from './garage-foot-pump.js';
 import {prepareCycleModel} from './cycle-model.js';
+import {garageGreenBicycleSlot} from './garage-bicycle-placement.js';
 
 export function buildGarageContents(THREE,site){
   const g=site.garage,gi=g.wallInset??.25;
@@ -149,7 +150,7 @@ export function buildGarageContents(THREE,site){
 
   function bicycle(id,name,x,z,scale,paint,eras){
     const p=item(id,name,x,z,.66*scale,1.89*scale,1.15*scale,0,
-      'Bicycle stored lengthwise against the garage east wall. Style and color are interpreted. The small green bicycle is absent in 1981 at Jared’s request.',eras);
+      'Bicycle stored lengthwise against the garage east wall. Style and color are interpreted. The plain green bicycle belongs only to 1987; Mom’s detailed green bicycle and yellow child carrier occupy its slot in 1981.',eras);
     const model=new THREE.Group();model.scale.setScalar(scale);p.add(model);
     const radius=.334,rear=[0,radius,.57],frontWheel=[0,radius,-.57];
     for(const w of [rear,frontWheel]){
@@ -194,7 +195,8 @@ export function buildGarageContents(THREE,site){
     return p;
   }
   bicycle('garage-adult-bicycle','Blue bicycle',right-.34,back+2.09,1,mat.blue);
-  bicycle('garage-child-bicycle','Small green bicycle',right-.62,back+4.12,.82,mat.green,[1987]);
+  const greenBicycleSlot=garageGreenBicycleSlot(site);
+  bicycle('garage-child-bicycle','Small green bicycle',greenBicycleSlot.x,greenBicycleSlot.z,.82,mat.green,[1987]);
 
   // IMG_0306 and IMG_0308 add front and side views to IMG_0241. They resolve
   // the smooth blue wheel discs, dark tires, navy frame, low broad saddle and
@@ -285,6 +287,9 @@ export function buildGarageContents(THREE,site){
   const photoStorage=addGarageStorageDetails(THREE,kit,site,bounds);
   const eagleRug=addGarageEagleRug(THREE,kit,site,bounds);
   const result=kit.finish();
+  Object.assign(result.items.find(entry=>entry.id==='garage-child-bicycle'),{
+    garageSlotId:greenBicycleSlot.id,eraReplacementId:'photo-mothers-bicycle',supportY:greenBicycleSlot.supportY,
+  });
   const rideables=[prepareCycleModel(THREE,{source:result,id:'garage-tricycle',colliders:result.colliders,kind:'tricycle',wheelbase:rearZ-frontZ,
     wheels:[
       {name:'Tricycle front wheel rotation',motion:'cycle-tricycle-front-wheel',center:[0,frontRadius,frontZ],radius:frontRadius},
@@ -311,7 +316,7 @@ export function buildGarageContents(THREE,site){
   }
   return {...result,setEra,rideables,notes:[
     'The photo-informed workbench, hanging chairs, wooden ceiling storage, eagle rug and horizontal aluminum ladder appear in both years; vehicles remain outside.',
-    'IMG_0241, IMG_0306 and IMG_0308 refine the tricycle into a low navy-blue frame, smooth blue wheel discs, broad black saddle, gray rear standing deck, curved chrome bars, black grips and thick tires. It starts outside the garage in both years; its riding, moving wheels, parking and silver bell remain available. The smaller green bicycle remains exclusive to 1987.',
+    'IMG_0241, IMG_0306 and IMG_0308 refine the tricycle into a low navy-blue frame, smooth blue wheel discs, broad black saddle, gray rear standing deck, curved chrome bars, black grips and thick tires. It starts outside the garage in both years; its riding, moving wheels, parking and silver bell remain available. The plain green bicycle occupies the east-wall slot in 1987. Mom’s complete green bicycle with its yellow child carrier occupies that same slot in 1981, through the photographed-props collection.',
     'The blue foot pump from IMG_0313 rests beside the tricycle with its raised ribbed treadle, red hose and silver inflating needle. Its placement and hidden mechanism are interpreted. The pump and hose stay west of the tricycle and clear of the garage opening.',
     'The lowered storage platform has its deck three feet above the floor, near the west wall and completely west of the workbench. It meets the north and west walls, wholly west of the saw and bench. Both front bays, the central walking aisle, moving garage doors and southeast pedestrian doorway stay accessible.',
     'All remembered contents are absent in 2026. The garage shell and door controls remain available; returning to childhood restores contents according to the selected year and visibility setting.'

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Focused production-model checks for the child breakfast corner and Play-Doh.
+// Focused production-model checks for the breakfast corner, highchair and Play-Doh.
 // No DOM, browser, renderer, image download, or unrelated scene tests are used.
 import assert from 'node:assert/strict';
 import * as THREE from '../dist/vendor/three.module.min.js';
@@ -28,10 +28,12 @@ const meshes=id=>allMeshes.filter(m=>m.userData.furnishingIds?.includes(id));
 const box=i=>new THREE.Box3(new THREE.Vector3(...i.geometryBounds.min),new THREE.Vector3(...i.geometryBounds.max));
 const corners=b=>[[b.min.x,b.min.z],[b.max.x,b.min.z],[b.max.x,b.max.z],[b.min.x,b.max.z]];
 const table=item('kitchen-kids-table'),playTable=item('child-table'),can=item('child-play-doh-can');
+const highchair=item('kitchen-breakfast-highchair'),tray=item('kitchen-highchair-tray'),mainTable=item('kitchen-breakfast-table');
 const chairIds=['kitchen-child-chair-west','kitchen-child-chair-south'];
 const stoolIds=['kitchen-child-stool-west','kitchen-child-stool-south'];
 const feedingIds=['kitchen-child-water-cup','kitchen-child-food-cup'];
-const nookIds=[table.id,...chairIds,...stoolIds,...feedingIds];
+const headIds=[highchair.id,tray.id];
+const nookIds=[table.id,...chairIds,...stoolIds,...feedingIds,...headIds];
 const years=[1981,1987];
 const setEra=year=>{house.setEra(year);furnishings.setEra(year);scene.updateMatrixWorld(true);};
 function expectVisible(id,on){const parts=meshes(id);assert(parts.length,id+' has no real mesh');for(const m of parts)assert.equal(visible(m),on&&m.userData.eras.includes(furnishings.getEra()),id+' batch visibility');}
@@ -54,7 +56,7 @@ function containedBySupport(prop,support){
 }
 
 check('one blue 1981 set and one wooden 1987 set switch without duplicate or invisible furniture',()=>{
-  const expected=new Map([[table.id,years],[playTable.id,years],[can.id,years],...chairIds.map(id=>[id,[1987]]),...stoolIds.map(id=>[id,[1981]]),...feedingIds.map(id=>[id,[1981]])]);
+  const expected=new Map([[table.id,years],[playTable.id,years],[can.id,years],...chairIds.map(id=>[id,[1987]]),...stoolIds.map(id=>[id,[1981]]),...feedingIds.map(id=>[id,[1981]]),...headIds.map(id=>[id,[1981]]),['breakfast-chair-east',[1987]]]);
   for(const [id,eras] of expected)assert.deepEqual(item(id).eras,eras,id+' era assignment');
   for(const year of [1987,1981,1987,2026,1981,1987]){
     setEra(year);
@@ -76,9 +78,20 @@ check('one blue 1981 set and one wooden 1987 set switch without duplicate or inv
   furnishings.setVisible(true);for(const id of [...nookIds,can.id])expectVisible(id,item(id).eras.includes(1981));
 });
 
-check('feeding dishes and the later drawing supplies rest on the moved child tabletop',()=>{
+check('the original feeding dishes rest inside the highchair tray and later art stays on the child table',()=>{
   setEra(1981);
-  for(const id of feedingIds)containedBySupport(item(id),table);
+  for(const id of feedingIds){
+    const prop=item(id);containedBySupport(prop,tray);
+    assert(!box(prop).intersectsBox(box(table)),'Feeding piece remains at the blue child table');
+    const c=Math.cos(tray.yaw),s=Math.sin(tray.yaw),rimWidth=breakfastNookLayout.highchair.tray.rimWidth;
+    for(const [x,z]of corners(box(prop))){
+      const dx=x-tray.x,dz=z-tray.z,lx=dx*c-dz*s,lz=dx*s+dz*c;
+      assert(Math.abs(lx)<tray.width/2-rimWidth-.003&&Math.abs(lz)<tray.depth/2-rimWidth-.003,prop.id+' intersects the raised tray rim');
+    }
+  }
+  assert(!box(item(feedingIds[0])).intersectsBox(box(item(feedingIds[1]))),'Cup and bowl must remain separate');
+  measurements.feedingPieces={support:tray.id,supportTopAboveFloor:tray.surfaceAboveFloor,ids:feedingIds,
+    trayBounds:tray.geometryBounds,cupBounds:item(feedingIds[0]).geometryBounds,bowlAndSpoonBounds:item(feedingIds[1]).geometryBounds};
   setEra(1987);
   const top=floorPlan.floorY+table.height,region=box(table).clone();region.min.y=top-.002;region.max.y=top+.25;region.expandByVector(new THREE.Vector3(.15,0,.15));
   let inspected=0;
@@ -96,6 +109,27 @@ check('feeding dishes and the later drawing supplies rest on the moved child tab
     assert(nearby>0,name+' did not move into the new corner');
   }
   measurements.supportedArtVertices=inspected;
+});
+
+check('the 1981 highchair occupies the east table head with a supported tray and no duplicate chair',()=>{
+  assert(mainTable.width>mainTable.depth,'Main table long axis must be east/west');
+  near(mainTable.yaw,0);near(highchair.z,mainTable.z);near(highchair.yaw,-Math.PI/2);
+  assert.equal(highchair.replacesItemId,'breakfast-chair-east');assert.equal(highchair.tableHead,'east');
+  assert(highchair.x>mainTable.x+mainTable.width/2,'Highchair is not at the east head');
+  near(box(highchair).min.y,floorPlan.floorY,1e-6);assert.equal(tray.supportId,highchair.id);
+  const tableGap=box(tray).min.x-box(mainTable).max.x;
+  assert(tableGap>.035&&tableGap<.05,'Eating tray must stay clear and close to the main table end');
+  assert(tray.height>.035&&tray.width>.45&&tray.depth>.30,'Missing a full-size raised-lip highchair tray');
+  for(const id of ['breakfast-chair-north','breakfast-chair-south','kitchen-buffet']){
+    const other=item(id);for(const part of [highchair,tray])assert(!box(part).intersectsBox(box(other)),part.id+' overlaps '+id);
+  }
+  for(const year of [1981,1987,1981,2026,1987]){
+    setEra(year);
+    const east=item('breakfast-chair-east');assert.equal(east.active,year===1987);assert.equal(highchair.active,year===1981);assert.equal(tray.active,year===1981);
+    for(const def of breakfastNookLayout.chairs){const chair=item(def.id);near(chair.x,def.x);near(chair.z,def.z);near(chair.yaw,def.yaw);}
+  }
+  for(const id of headIds)for(const mesh of meshes(id))for(const attribute of Object.values(mesh.geometry.attributes))for(const value of attribute.array)assert(Number.isFinite(value),id+' has a nonfinite vertex');
+  measurements.highchair={position:[highchair.x,highchair.z],yaw:highchair.yaw,head:highchair.tableHead,replaces:highchair.replacesItemId,trayToTableGap:tableGap};
 });
 
 check('the framed corner contains the child set while retaining the utility opening and floor',()=>{
@@ -160,7 +194,7 @@ check('the actual kitchen leaf and hardware clear both sets through the entire o
   const betweenPoseMargin=maxRadius*(Math.PI/2)*1.5/steps;
   const summaries={};
   for(const year of years){setEra(year);house.setDoorsOpen(false);let meshGap=Infinity,colliderGap=Infinity;
-    const active=[table.id,...(year===1981?stoolIds:chairIds),...feedingIds.filter(id=>item(id).active)].map(id=>({id,polygon:corners(box(item(id)))}));
+    const active=[table.id,...(year===1981?stoolIds:chairIds),...[...feedingIds,...headIds].filter(id=>item(id).active)].map(id=>({id,polygon:corners(box(item(id)))}));
     for(let phase=0;phase<=steps;phase++){
       if(phase)house.updateDoors({x:door.x,z:door.z},.55/steps);
       leaf.updateWorldMatrix(true,true);
@@ -181,7 +215,8 @@ check('the actual kitchen leaf and hardware clear both sets through the entire o
 check('both years retain clear walking routes to the courtyard, utility exit and family room',()=>{
   // End the family connection 0.65 m inside that room. The separate 1981
   // rocking horse farther east is unrelated to the breakfast-corner aisle.
-  const paths={courtyard:[[-5.4,-11.9],[-4.6,-12],[-2.45,-12]],utility:[[-5.82,-12.1],[-5.82,-13.7],[-5.2,-13.7],[-5.2,-15.1]],family:[[-5.4,-11.3],[-5,-10],[-3.4,-10]]};
+  // Start the family route on the clear aisle east of the head chair.
+  const paths={courtyard:[[-5.4,-11.9],[-4.6,-12],[-2.45,-12]],utility:[[-5.82,-12.1],[-5.82,-13.7],[-5.2,-13.7],[-5.2,-15.1]],family:[[-5.05,-11.3],[-4.8,-10.4],[-3.4,-10]]};
   const report={};
   for(const year of years){setEra(year);house.setDoorsOpen(true);
     const profile=getPerspectiveProfile(year,'parent'),r=profile.radius;

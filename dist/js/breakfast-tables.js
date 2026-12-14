@@ -53,7 +53,7 @@ export function addBreakfastTables(T,kit,{board,breakfastDetails,layout}){
   }
   for(const def of layout.chairs){
     const p=kit.item({roomId:'kitchen',category:'furniture',symbol:'chair',width:.43,depth:.46,height:.84,name:'Breakfast chair with broad plain back and thin metal frame',...def,
-      eras:def.id==='breakfast-chair-east'?[1987]:[1981,1987],
+      eras:def.id===layout.highchair.replacesItemId?[1987]:[1981,1987],
       sourcePhoto:'IMG_0212.jpeg, IMG_0214.jpeg, IMG_0215.jpeg',notes:'Broad rectangular back and seat with narrow metal-looking supports follow the video. Hidden joints and exact upholstery or panel material are estimates.'});
     for(const s of [-1,1]){
       rod(p,'Breakfast chair slim front leg',[s*.179,.009,.176],[s*.174,.440,.164],.010,metal);
@@ -72,7 +72,7 @@ export function addBreakfastTables(T,kit,{board,breakfastDetails,layout}){
 
   // A real mesh-level era assignment is required by the furnishing batcher.
   // The table and the north/south chairs remain shared. The 1981 highchair
-  // occupies the east seat, with its ordinary chair returning in 1987.
+  // is centered at the east head, with its ordinary chair returning in 1987.
   const earlier=G(breakfast,'1981 breakfast table placemats and vase');
   breakfastDetails(T,kit,earlier,board);tagged(earlier,1981);
   const later=G(breakfast,'1986 video breakfast tabletop arrangement');
@@ -230,6 +230,8 @@ export function addBreakfastTables(T,kit,{board,breakfastDetails,layout}){
     sourceVideoYear:layout.photoYear,laterApplicationYear:1987,eras:[1981,1987],
     sharedTableTransform:{...t},sharedChildTableTransform:{...k},
     breakfastChairCount:layout.chairs.length,childChairCount:layout.childChairs.length,childStoolCount:layout.childStools.length,
+    earlierHeadSeat:{id:'kitchen-breakfast-highchair',replacesItemId:layout.highchair.replacesItemId,
+      x:layout.highchair.x,z:layout.highchair.z,yaw:layout.highchair.yaw,head:layout.highchair.head},
     earlierChildFurniture:'Dark blue painted table and two low square backless dark blue stools',
     laterChildFurniture:'Light natural wood table and two small ladder-back chairs',
     childCorner:{...layout.childCorner},

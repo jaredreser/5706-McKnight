@@ -37,7 +37,7 @@ for(const [x,z]of[[39.3,-40],[39.3,-10],[39.3,45],[39.3,70],[-150,16.45],[0,16.4
   assert.ok(hit(x,z).point.y<.04,'Road is covered by a higher surface');
   assert.ok(!neighborhood.colliders.some(c=>x>c.minX-.25&&x<c.maxX+.25&&z>c.minZ-.25&&z<c.maxZ+.25),'Phantom obstacle in street');
 }
-for(const [era,height,crown]of[['1981',.762,.52],['1987',1.9812,1.30]]){
+for(const [era,height,crown]of[['1981',1.524,1.04],['1987',2.7432,1.80]]){
   grounds.setEra(era);grounds.group.updateMatrixWorld(true);const bounds=new THREE.Box3(),matrix=new THREE.Matrix4(),world=new THREE.Matrix4(),v=new THREE.Vector3();
   grounds.group.getObjectByName('front-oak-sapling').traverse(mesh=>{
     if(!mesh.isMesh)return;
@@ -57,7 +57,7 @@ for(const mesh of grounds.group.children.filter(m=>m.userData.keepColor)){
     assert.ok(Math.abs((b.min.x+b.max.x)/2-site.lot.x1)<.15,'Fence exemption moved away from the family boundary');
     continue;
   }
-  if(mesh.name==='photographed-north-fence'){
+  if(mesh.name==='photographed-north-fence'||mesh.name==='restored-early-north-woven-fence'){
     const b=new THREE.Box3().setFromObject(mesh);
     assert.ok(Math.abs((b.min.z+b.max.z)/2-site.lot.z0)<.15,'North fence exemption moved away from the family boundary');
     continue;

@@ -1057,7 +1057,8 @@ check('the taller vertical north fence meets the east fence through a distinct h
   const northBoards=grounds.group.getObjectByName('north-fence-weathered-vertical-boards');
   const east=grounds.group.getObjectByName('photographed-east-fence');
   assert(north&&north.userData.keepColor&&northBoards.isInstancedMesh);
-  assert(!grounds.group.getObjectByName('backyard-rear-woven-fence'),'The previous north fence must not remain underneath its replacement');
+  const earlyNorth=grounds.group.getObjectByName('restored-early-north-woven-fence');
+  assert(earlyNorth&&!earlyNorth.visible,'The early woven north fence must be hidden underneath the later replacement');
   assert(grounds.group.getObjectByName('east-fence-clipped-vertical-boards'));
   assert(vertexBounds(northBoards).max.y>site.yardHeight+1.9,'The north boards must be visibly taller');
   const step=east.userData.boundaryFence.step;
