@@ -65,7 +65,7 @@ const rearContextFences=[
   {id:'rear-northeast-back-fence',from:[9.36,-30.04],to:[30.86,-30.04]},
   ...[-34,-12.50,9.36,30.86].map((x,i)=>({id:`rear-garden-side-fence-${i+1}`,from:[x,-30.04],to:[x,-37.55]})),
 ].map(fence=>({...fence,height:1.52,eras:[1981,1987,2026],estimated:true}));
-const contextJunction={x:39.3,width:7.6,z0:-60,z1:85,cornerRadius:3.2,status:'Approximate Landsdowne junction from the supplied aerial; not a surveyed intersection.'};
+const contextJunction={x:39.3,width:7.6,z0:-60,z1:85,cornerRadius:3.2,status:'Approximate Lansdowne Drive junction from the supplied aerial; not a surveyed intersection.'};
 function cornerRoadCut(cx,cz,start,end){
   const radius=contextJunction.cornerRadius,points=[];
   for(let i=0;i<=16;i++){const a=start+(end-start)*i/16;points.push([cx+Math.cos(a)*radius,cz+Math.sin(a)*radius]);}

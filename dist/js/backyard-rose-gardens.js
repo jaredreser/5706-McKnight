@@ -74,7 +74,7 @@ export function buildBackyardRoseGardens(THREE,site,options={}){
     }
     const core=kit.mesh(flower,'Folded rose centre',new THREE.ConeGeometry(size*.12,size*.33,6),roses[(color+1)%3],0,size*.20,0);core.rotation.z=.12;core.castShadow=false;
   }
-  const plantRecords=[];
+  const plantRecords=[],largeBlooms=[];
   function rosePlant(parent,{id,x,z,height,radius,index},early){
     const plant=group(parent,early?'Small separate rose plant in grass':'Loose mature rose shrub',x-parent.position.x,early?.003:soilTop,z-parent.position.z);
     const count=early?3:6;
@@ -88,6 +88,13 @@ export function buildBackyardRoseGardens(THREE,site,options={}){
         compound(plant,o,a+(node%2?-.9:.9),early?.036:.090,index+n+node,early);
       }
       if(!early&&(n===1||n===4))rose(plant,[end[0],end[1]+.008,end[2]],(.078+(index%3)*.009)*((index+n)%3===0?1.65:1.12),index+n,a);
+      else if(!early&&n===(index%2?2:5)&&index%3!==1){
+        // One fuller flower on a different cane, staggered between shrubs.
+        // Keep both original blossoms and the unopened bud on every plant.
+        const size=.188+.012*(index%3);
+        rose(plant,[end[0],end[1]+.016,end[2]],size,index+1,a);
+        largeBlooms.push({id,size});
+      }
       else if(n===0){const m=kit.mesh(plant,'Small closed rose bud',new THREE.ConeGeometry(early?.007:.013,early?.018:.034,6),early?buds:roses[index%3],end[0],end[1]+.007,end[2]);m.castShadow=false;}
     }
     plant.updateWorldMatrix(true,true);const bounds=new THREE.Box3().setFromObject(plant,true);
@@ -158,7 +165,7 @@ export function buildBackyardRoseGardens(THREE,site,options={}){
   const result=kit.finish();
   let triangles=0,batches=0;result.group.traverse(m=>{if(m.isMesh){triangles+=(m.geometry.index?.count??m.geometry.attributes.position.count)/3;batches++;}});
   const metadata={sourcePhotos:references,sourceYear:1986,eraMapping:{1981:'Small separate rose plants directly in grass; no soil beds or edging',1987:'Two larger rose and low-flower beds with dark soil and single-row brick edging',2026:'No garden meshes; existing future overgrowth is separate'},
-    earlyPlantCount:roots.length,laterRoseCount:roots.length,lowFlowerCount:flowerCount,brickCount,brickCourses:1,brickHeight,
+    earlyPlantCount:roots.length,laterRoseCount:roots.length,largeBlooms,lowFlowerCount:flowerCount,brickCount,brickCourses:1,brickHeight,
     floorY,northBed:{...north},garageEastBed:{...garageBed,wallX,wallNorth,wallSouth,segments:garageSegments.map(b=>({...b})),doorGap:{...doorGap}},
     plants:plantRecords,triangles,batches,colliderCount:0,dimensionsEstimated:true,ownership:'own-property',
     replacesExistingIds:Array.from({length:8},(_,i)=>'backyard-rose-'+i),

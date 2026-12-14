@@ -4,10 +4,18 @@
  * Dimensions and concealed construction are estimates. No photo pixels,
  * browser canvas, remote assets, or new walking colliders are required.
  */
+// Outside, facing south into the family room, the left jamb is to the east.
+export function patioShelves(site){
+  const h=site.house,{familyWindow}=h.exteriorOpenings;
+  const x=familyWindow.x+familyWindow.width/2+.745,wallZ=h.main.z0+(h.wallInset??.34);
+  return {topY:(site.yardHeight??.15)+3*.3048,wallZ,centerX:x,centerZ:wallZ-.139,
+    width:1.08,depth:.278,bugX:x-.14,berryX:x+.26};
+}
+
 export function addPatioGardenDetails(THREE,kit,site){
   const floorY=site.yardHeight??.15;
   const wallX=site.house.westWing.x1-(site.house.wallInset??.34);
-  const shelfTop=site.house.wallY+.035+1.39+.0205;
+  const {topY:shelfTop,bugX,berryX,centerZ}=patioShelves(site);
   const sourcePhotos=['IMG_0243.jpeg','IMG_0244.jpeg'];
   const mat={
     fern:[0x345c35,0x4b7740,0x648b45].map((color,i)=>kit.material(
@@ -15,8 +23,8 @@ export function addPatioGardenDetails(THREE,kit,site){
     stem:kit.material('Patio fern slender green rachis',0x567640,{wood:false,roughness:.94}),
     basket:kit.material('Patio fern mostly hidden brown coir basket',0x75583d,{wood:false,roughness:1}),
     wire:kit.material('Patio garden fine galvanized wire',0x5a625b,{wood:false,roughness:.56,metalness:.52}),
-    wood:kit.material('Patio bug box honey wood',0xb68a50,{wood:true,roughness:.83}),
-    woodEdge:kit.material('Patio bug box darker wood frame',0x936a3d,{wood:true,roughness:.91}),
+    wood:kit.material('Patio bug box blue enamel',0x206dc7,{wood:false,roughness:.44}),
+    woodEdge:kit.material('Patio bug box deep blue frame',0x114287,{wood:false,roughness:.50}),
     hose:kit.material('Photographed patio dark blue garden hose',0x254c62,{wood:false,roughness:.77}),
     brass:kit.material('Patio hose aged brass coupling',0x9d8550,{wood:false,roughness:.46,metalness:.60})
   };
@@ -119,15 +127,69 @@ export function addPatioGardenDetails(THREE,kit,site){
     kit.mesh(fern,'Many paired tapered fern leaflets '+i,geometry,mat.fern[i]);
   });
 
-  // The shelf itself is built by house.js. This small cage rests directly on
-  // its middle, leaving room for the photographed blue object and tan pot.
+  // Both ledges share a measured top elevation with the house shell.
+  // Unglazed pot, small clusters of three serrated leaflets, flowers and fruit.
+  const plant=makeItem('backyard-potted-strawberry','Strawberry in a terracotta pot',
+    berryX,centerZ,.35,.34,.36,shelfTop-floorY,{symbol:'plant',supportId:'family-window-left-shelf',
+      supportSurfaceY:shelfTop,spatialScope:'patio-under-eave'});
+  const clay=kit.material('Strawberry burnt clay pot',0xbf623e,{roughness:.94,wood:false});
+  const soil=kit.material('Strawberry dark soil',0x362315,{roughness:1,wood:false});
+  const ripe=kit.material('Ripe strawberry',0xdc251a,{roughness:.43,wood:false});
+  const seed=kit.material('Strawberry golden seeds and pollen',0xffc24b,{roughness:.76,wood:false});
+  const petal=kit.material('Strawberry white petals',0xfff9ed,{roughness:.72,wood:false});
+  const spin=2*Math.PI;
+  const lathe=(name,path,m,x,y,z,n=20)=>kit.mesh(plant,name,new THREE.LatheGeometry(
+    path.map(([r,h])=>new THREE.Vector2(r,h)),n),m,x,y,z);
+  lathe('Tapered clay pot with rolled rim',[[0,0],[.070,0],[.096,.126],[.103,.13],[.103,.149],
+    [.098,.154],[.09,.154],[.087,.135],[0,.134]],clay,0,0,0,24);
+  kit.mesh(plant,'Loamy potting soil',new THREE.CylinderGeometry(.089,.085,.012,24),soil,0,.137,0);
+  const ball=new THREE.SphereGeometry(1,8,5);
+  function oval(name,m,x,y,z,w,h,d){
+    const obj=kit.mesh(plant,name,ball,m,x,y,z);obj.scale.set(w,h,d);obj.castShadow=false;return obj;
+  }
+  const leafShape=new THREE.Shape();leafShape.moveTo(0,0);
+  for(let j=1;j<32;j++){
+    const t=j*spin/32,r=j%2?1:.82;
+    leafShape.lineTo(.022*r*Math.sin(t)*(1-.26*Math.cos(t)),.033*(1-r*Math.cos(t)));
+  }
+  leafShape.closePath();
+  const blade=new THREE.ShapeGeometry(leafShape);
+  for(let j=0;j<8;j++){
+    const a=j*2.4,r=.046+.043*(j%3)/2,x=r*Math.sin(a),z=r*Math.cos(a),y=.222+(j%3)*.034;
+    rod(plant,'Fine strawberry stem',[0,.14,0],[x,y,z],.002,mat.stem);
+    for(const s of [-1,0,1]){
+      const l=kit.mesh(plant,'Toothed strawberry leaflet',blade,mat.fern[(j+1)%3],x,y,z);
+      l.rotation.set(1.15+(j%4)*.18,a+s*1.04,s*.22,'YXZ');
+    }
+  }
+  for(const [x,y,z] of [[-.060,.216,-.105],[.026,.173,-.121],[.111,.175,-.018]]){
+    tube(plant,'Trailing fruit stem',[[0,.15,0],[x*.55,.247,z*.60],[x,y+.018,z]],.0018,mat.stem,10);
+    lathe('Heart-shaped ripe strawberry',[[0,-.032],[.011,-.022],[.018,-.008],[.020,.005],
+      [.016,.013],[.009,.016],[0,.015]],ripe,x,y,z,12);
+    for(let j=0;j<5;j++){
+      const a=j*spin/5;
+      oval('Strawberry leafy cap',mat.fern[0],x+.008*Math.sin(a),y+.016,z+.008*Math.cos(a),.004,.002,.012).rotation.y=a;
+      for(const [r,dy,phase] of [[.015,-.015,0],[.0195,-.001,.5],[.018,.010,0]]){
+        oval('Gold strawberry seed',seed,x+r*Math.sin(a+phase),y+dy,z+r*Math.cos(a+phase),.0011,.0017,.0011);
+      }
+    }
+  }
+  for(const [x,y,z] of [[-.065,.287,-.04],[.062,.252,-.074]]){
+    rod(plant,'Flower stem',[0,.15,0],[x,y,z],.0018,mat.stem);
+    for(let j=0;j<5;j++){
+      const a=j*spin/5;
+      oval('White strawberry petal',petal,x+.011*Math.sin(a),y+.009*Math.cos(a),z+.006*Math.cos(a),.009,.009,.004).rotation.x=.64;
+    }
+    oval('Strawberry pollen',seed,x,y+.002,z-.003,.007,.007,.005);
+  }
+
   const boxWidth=.28,boxDepth=.19,boxHeight=.222;
-  const bug=makeItem('backyard-patio-bug-box','Small wooden screened bug box on patio shelf',
-    wallX+.132,-13.38,boxWidth,boxDepth,boxHeight,shelfTop-floorY,{
-      yaw:Math.PI/2,symbol:'keepsake',sourcePhotos,spatialScope:'patio-under-eave',
-      supportId:'courtyard-plant-shelf',supportSurfaceY:shelfTop,
+  const bug=makeItem('backyard-patio-bug-box','Blue screened bug box left of the family room window',
+    bugX,centerZ,boxWidth,boxDepth,boxHeight,shelfTop-floorY,{
+      yaw:Math.PI,symbol:'keepsake',sourcePhotos,spatialScope:'patio-under-eave',
+      supportId:'family-window-left-shelf',supportSurfaceY:shelfTop,
       placementConfirmedByUser:true,
-      notes:'Jared confirmed the small wooden bug box with a mesh viewing wall belonged on the patio shelf. The rectangular honey-wood frame, lift lid, fine wire mesh and estimated dimensions are reconstructed from his description. The yellow object by the tree is not used as bug-box evidence.'
+      notes:'Painted blue wooden box on the left patio shelf, with a lift lid and mesh viewing walls.'
     });
   kit.box(bug,'Bug box wooden base',.28,.014,.19,0,.007,0,mat.wood);
   for(const sx of [-1,1]){
@@ -151,7 +213,7 @@ export function addPatioGardenDetails(THREE,kit,site){
   tube(bug,'Small raised bug box lid handle',[[-.036,.194,0],[-.031,.213,0],
     [0,.217,0],[.031,.213,0],[.036,.194,0]],.0031,mat.wire,18,6);
   // A single twig and fallen leaf keep the visible interior essentially empty.
-  rod(bug,'Single twig inside empty bug box',[-.048,.018,-.024],[.056,.021,.030],.0025,mat.woodEdge,6);
+  rod(bug,'Single twig inside empty bug box',[-.048,.018,-.024],[.056,.021,.030],.0025,kit.material('Bug box twig',0x815536,{wood:true}),6);
   rod(bug,'Small side branch of twig',[-.004,.020,.001],[.015,.026,-.020],.0015,mat.woodEdge,5);
   const fallenLeaf=new THREE.Shape();fallenLeaf.moveTo(-.017,0);
   fallenLeaf.quadraticCurveTo(0,.009,.019,0);fallenLeaf.quadraticCurveTo(0,-.008,-.017,0);fallenLeaf.closePath();
@@ -183,10 +245,11 @@ export function addPatioGardenDetails(THREE,kit,site){
       foliage:'Natural green pinnate fronds with many paired narrow leaflets; no spherical broad-leaf substitute.',
       placement:'Southeast patio corner between the south and east walls, beside the small hall window.'},
     bugBox:{id:'backyard-patio-bug-box',placementConfirmedByUser:true,
-      location:'On the patio shelf',center:[wallX+.132,shelfTop,-13.38],
-      localDimensions:[boxWidth,boxHeight,boxDepth],yaw:Math.PI/2,
+      location:'Left of the family room picture window',center:[bugX,shelfTop,centerZ],
+      localDimensions:[boxWidth,boxHeight,boxDepth],yaw:Math.PI,
       viewingWall:'Actual open fine wire lattice on both long sides',
       interpretation:'Wood frame and mesh wall supplied by Jared; exact construction and dimensions estimated.'},
+    strawberry:{id:'backyard-potted-strawberry',center:[berryX,shelfTop,centerZ]},
     hose:{id:'backyard-patio-hose',sourcePhoto:'IMG_0243.jpeg',center:[wallX+.38,floorY+.002,-14.38]},
     collisionsAdded:0
   };

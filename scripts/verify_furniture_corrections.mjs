@@ -20,7 +20,7 @@ const parts=name=>desk.children.filter(o=>o.name===name);
 const bounds=o=>new T.Box3().setFromObject(o);
 check('photo-corrected secretary has a tall case above the working ledge and four angular legs',()=>{
   const b=bounds(desk),size=b.getSize(new T.Vector3());
-  near(size.y,1.70);assert(size.y>1.4*size.z,'The silhouette must be tall, not a low table');
+  near(size.y,1.666*.85);assert(size.y>1.4*size.z,'The silhouette must be tall, not a low table');
   const ledge=bounds(parts('Lincoln secretary broad projecting writing ledge')[0]);
   const centerPanel=bounds(parts('Lincoln secretary fall-front recessed central panel')[0]);
   const upperDrawer=bounds(parts('Lincoln secretary single upper drawer')[0]);

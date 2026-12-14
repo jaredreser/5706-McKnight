@@ -3,6 +3,7 @@
  * Historical buildings and trees are rendered through the monochrome property
  * filter. Their natural materials become visible in the unlocked 2026 view.
  */
+import {addStreetCorner,closeDogYard} from './mcknight-corner.js';
 import {landscapeEra} from './landscape-growth.js';
 import {buildSleepingLabrador} from './sleeping-labrador.js';
 import {buildNeighborhoodDetails} from './neighborhood-details.js';
@@ -40,7 +41,6 @@ export function buildNeighborhood(THREE,site,mats={}){
   const pineLeaf=material('Neighbor photographed green pine foliage',0x4b6942,{roughness:1});
   const pineNeedles=material('Neighbor fine green pine needle sprays',0x688151,{roughness:1,side:THREE.DoubleSide});
   const metal=material('Neighbor gray street furniture',0x9a9a9a,{roughness:.52,metalness:.4});
-  const stopSign=material('Neighbor muted red stop sign',0x9e463a);
   const rearFenceWood=material('Neighbor weathered cedar garden fences',0x92795e,{roughness:.96});
   const batches=new Map(),matrix=new THREE.Matrix4(),dummy=new THREE.Object3D(),growthBatches=[],growthInstances=[],inferredPineMeshes=[];
   let activeVegetation=null,activeRearContext=null;
@@ -258,13 +258,10 @@ export function buildNeighborhood(THREE,site,mats={}){
     box('Gray street lamp head',.22,.13,.56,x,Y+5.82,z-1.38,trim);
     collider('streetlamp-'+x,'Slim street-lamp post',x-.07,x+.07,z-.07,z+.07,Y,Y+4.8,'neighborhood-street-furniture');
   }
-  if(config.junction){
-    const x=config.junction.x-config.junction.width/2-1.25,z=site.street.z0-1.05;
-    box('Junction stop-sign post',.055,2.48,.055,x,Y+1.24,z,metal);
-    const shape=new THREE.Shape();for(let i=0;i<8;i++){const a=Math.PI/8+i*Math.PI/4,xx=Math.cos(a)*.32,yy=Math.sin(a)*.32;i?shape.lineTo(xx,yy):shape.moveTo(xx,yy);}shape.closePath();
-    const signGeo=new THREE.ExtrudeGeometry(shape,{depth:.018,bevelEnabled:false});signGeo.rotateY(Math.PI/2);signGeo.translate(x,Y+2.10,z);addGeometry(signGeo,stopSign,'Unlettered red octagonal junction sign');
-    collider('junction-sign','Slim junction sign post',x-.05,x+.05,z-.05,z+.05,Y,Y+2.4,'neighborhood-street-furniture');
-  }
+  const westNeighbor=config.lots.filter(lot=>lot.side==='north'&&lot.centerX<site.lot.x0).sort((a,b)=>b.centerX-a.centerX)[0];
+  const fixtures={group,box,addGeometry,collider,material,metal,Y};
+  const corner=config.junction?addStreetCorner(THREE,site,fixtures):null;
+  const dogFence=westNeighbor?closeDogYard(THREE,site,westNeighbor,fixtures):null;
 
   for(const [mat,b]of batches){
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(b.positions,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(b.normals,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(b.uvs,2));g.computeBoundingBox();g.computeBoundingSphere();
@@ -300,7 +297,6 @@ export function buildNeighborhood(THREE,site,mats={}){
   // original sleeping model, facing and scale, but move its lawn anchor north
   // of the wooden gate and close enough to the low chain link to see/check
   // on him from the family's driveway without entering the neighbor's yard.
-  const westNeighbor=config.lots.filter(lot=>lot.side==='north'&&lot.centerX<site.lot.x0).sort((a,b)=>b.centerX-a.centerX)[0];
   const westGateZ=site.drivewayGate?.z??site.fenceWestFrontZ??-12.00;
   const sleepingLabrador=westNeighbor?buildSleepingLabrador(THREE,{x:site.lot.x0-.67,y:Y,z:westGateZ-1.55,yaw:-Math.PI/2,hostLotId:westNeighbor.id}):null;
   if(sleepingLabrador){
@@ -317,7 +313,7 @@ export function buildNeighborhood(THREE,site,mats={}){
   const metadata={status:config.status,buildings,trees,houseCount:config.lots.length+(config.rearLots?.length??0),rearHouseCount:config.rearLots?.length??0,rearFences:(config.rearFences??[]).map(fence=>({...fence,from:[...fence.from],to:[...fence.to]})),treeCount:trees.length,shrubCount:shrubs.length,sleepingLabrador:sleepingLabrador?.metadata??null,mailboxes:details.metadata.mailboxes,bicycleRamp:details.metadata.ramp,
     references:['IMG_9923.webp','IMG_9924.webp','IMG_9925.webp','IMG_9926.webp','IMG_9927.webp','IMG_9928.webp','IMG_9929.webp','IMG_0031.jpeg','IMG_0033.jpeg','IMG_0354.jpeg'],
     frontPineCorrection:{sourcePhoto:'IMG_0354.jpeg',year:1981,ownership:'Three photographed pines belong on the family front lawn; their earlier neighbor placement is hidden only in 1981.'},
-    bounds:{min:bounds.min.toArray(),max:bounds.max.toArray()},junction:config.junction,
+    bounds:{min:bounds.min.toArray(),max:bounds.max.toArray()},junction:config.junction,corner,dogFence,
     protectedParcel:{...site.lot},protectedNeighborTree:{x:site.lot.x1+1.31,z:-25.35},
     streetViews:{west:{position:[0,1.95,9.0],target:[-80,2.8,15.5]},east:{position:[0,1.95,9.0],target:[39,2.5,16.5]},blockAerial:{position:[-48,100,115],target:[-48,0,14]}},
     interpretation:'Nearby gabled ranch massing, low roof rhythm, mature spreading trees and street lamps follow the photos. Three rear-row houses and garden fences provide the requested north, northwest and northeast context. Their plans, rear gardens, tree species/positions and historical details are generic approximations. No historical rear addresses or family signs are authored.'};

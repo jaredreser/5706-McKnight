@@ -2,6 +2,7 @@
  * Units: metres. X points east, Z points toward the street (south), Y is up.
  * Roof outlines are the measured bounds; wall offsets are explicit below.
  */
+import {patioShelves} from './patio-garden-details.js';
 import {singleDoor,trigger,release} from './proximity-door.js';
 import {buildGarageContents} from './garage-contents.js';
 import {buildGarageDoors} from './garage-doors.js';
@@ -786,7 +787,8 @@ export function buildHouse(THREE, site, mats) {
   // The bracket scrolls hang on the brick beyond the kitchen-door jamb.
   if(west){
     const previousCategory=category;category='historicalPatioShelf';
-    const x=west.x1,z=kitchenDoor.z-1.38,y=porchY+1.39;
+    const layout=patioShelves(site);
+    const x=west.x1,z=kitchenDoor.z-1.38,y=layout.topY-.0205;
     const iron=fallback(0x35312a,.64);iron.name='Courtyard shelf black iron';
     box('Pale plant ledge on courtyard brick',x+.127,y,z,.254,.041,1.09,m.trim);
     for(const s of [-1,1]){
@@ -796,8 +798,16 @@ export function buildHouse(THREE, site, mats) {
       const curl=new THREE.CatmullRomCurve3([[.016,-.27],[.048,-.29],[.071,-.262],[.027,-.208],[.04,-.15],[.122,-.135],[.196,-.098],[.209,-.034]].map(([dx,dy])=>new THREE.Vector3(x+dx,y+dy,zz)));
       addMesh('Curled wrought iron shelf bracket',new THREE.TubeGeometry(curl,26,.008,7),iron);
     }
-    // IMG_0244 resolves a blue container and one small plant. The remembered
-    // screened bug box joins the middle of this ledge from the backyard kit.
+    // A matching pair of iron scroll brackets supports the second ledge.
+    const {centerX,centerZ,wallZ,width,depth}=layout;
+    box('Family window left shelf',centerX,y,centerZ,width,.041,depth,m.trim);
+    for(const sign of [-1,1]){
+      const xx=centerX+sign*.348;
+      box('Bug shelf wall strap',xx,y-.173,wallZ-.008,.031,.308,.016,iron);
+      box('Bug shelf bearer',xx,y-.031,wallZ-.114,.026,.018,.222,iron);
+      const curl=new THREE.CatmullRomCurve3([[.016,-.27],[.048,-.29],[.071,-.262],[.027,-.208],[.04,-.15],[.122,-.135],[.196,-.098],[.209,-.034]].map(([d,h])=>new THREE.Vector3(xx,y+h,wallZ-d)));
+      addMesh('Window shelf scroll bracket',new THREE.TubeGeometry(curl,26,.008,7),iron);
+    }
     const blueContainer=fallback(0x315c9d,.67),clay=fallback(0xb3a06b,.92),foliage=fallback(0x46673e,.95);
     blueContainer.name='Patio shelf cobalt blue container';clay.name='Patio shelf warm tan plant pot';
     const container=addMesh('Small blue container on patio shelf',new THREE.CylinderGeometry(.079,.083,.132,20),blueContainer);
@@ -814,8 +824,8 @@ export function buildHouse(THREE, site, mats) {
       leaf.position.set(x+.124+.048*Math.sin(a),y+.182+.018*(j%3),z+.335+.055*Math.cos(a));
     }
     rearPhotoDetails.windowShelf={wallX:x,centerZ:z,height:y,topY:y+.0205,width:1.09,depth:.254,
-      references:['IMG_0115.jpeg','IMG_0243.jpeg','IMG_0244.jpeg'],contents:['blue container','wooden mesh-sided bug box','small plant in a tan pot'],
-      bugBoxPlacement:'Jared confirmed the bug box belonged on this patio shelf.',eras:[1981,1987],estimated:true};
+      references:['IMG_0115.jpeg','IMG_0243.jpeg','IMG_0244.jpeg'],contents:['blue container','small plant in a tan pot'],eras:[1981,1987],estimated:true};
+    rearPhotoDetails.bugShelf={id:'family-window-left-shelf',...layout,contents:['blue screened bug box','potted strawberry'],eras:[1981,1987]};
     category=previousCategory;
   }
   windowUnit('small courtyard hall window',hallWindow.x,porchY+hallWindow.sillAboveFloor,rear-.016,

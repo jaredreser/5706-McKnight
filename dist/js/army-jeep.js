@@ -1,6 +1,6 @@
 /* Original procedural WWII Willys MB-style Jeep for Jared's childhood home.
  * Local metres: X across body, Y up from ground, front points toward -Z.
- * The overhead gun is a fixed decorative game mesh shown only in Child view.
+ * The exterior stars, stencils and fixed decorative gun are hidden in Parent view.
  * Dimensions and silhouettes are reference-led approximations, not a scan.
  */
 export function buildJeep(THREE) {
@@ -17,7 +17,8 @@ export function buildJeep(THREE) {
   const canvas=material('Jeep faded canvas seats',0x747957,.99,0);
   const seam=material('Jeep canvas seams',0x858965,.95,0);
   const gunmetal=material('Jeep decorative gun dark steel',0x39413a,.62,.52);
-  const white=material('Jeep painted stars',0xe0dfc9,.9,0);
+  const canRed=material('Jeep rear can red enamel',0xce2a1b,.40,.17);
+  const white=material('Jeep instrument markings',0xe0dfc9,.9,0);
   const silver=material('Jeep instrument and mirror metal',0x959c8f,.32,.65);
   const black=material('Jeep black instruments',0x151c17,.65,.18);
   const red=material('Jeep rear lamp lenses',0x7c2920,.35,.05);
@@ -336,21 +337,21 @@ export function buildJeep(THREE) {
   box('spare carrier',-.255,.947,1.490,.27,.20,.14,olive);
   wheel('rear spare',-.255,.947,1.560,'z');
   box('jerry can carrier',.441,.787,1.498,.335,.075,.21,steel);
-  roundedBox('rounded olive jerry can',.441,.963,1.493,.293,.405,.158,.024,oliveEdge);
-  beam('jerry can pressed rib',[.33,.80,1.578],[.55,1.12,1.578],.018,.012,olive);
-  beam('jerry can pressed rib',[.55,.80,1.578],[.33,1.12,1.578],.018,.012,olive);
+  roundedBox('rounded red jerry can',.441,.963,1.493,.293,.405,.158,.024,canRed);
+  beam('jerry can pressed rib',[.33,.80,1.578],[.55,1.12,1.578],.018,.012,canRed);
+  beam('jerry can pressed rib',[.55,.80,1.578],[.33,1.12,1.578],.018,.012,canRed);
   for(const x of [.39,.44,.49]){
-    cylinder('jerry can top handle',[x,1.154,1.448],[x,1.208,1.448],.011,olive,8);
-    cylinder('jerry can top handle',[x,1.208,1.448],[x,1.208,1.535],.011,olive,8);
-    cylinder('jerry can top handle',[x,1.208,1.535],[x,1.154,1.535],.011,olive,8);
+    cylinder('jerry can top handle',[x,1.154,1.448],[x,1.208,1.448],.011,canRed,8);
+    cylinder('jerry can top handle',[x,1.208,1.448],[x,1.208,1.535],.011,canRed,8);
+    cylinder('jerry can top handle',[x,1.208,1.535],[x,1.154,1.535],.011,canRed,8);
   }
   box('jerry can retaining strap',.441,.965,1.584,.028,.40,.009,steel);
   beam('jerry can retaining strap over top',[.441,1.170,1.584],[.441,1.188,1.535],.028,.009,strap);
   box('jerry can strap buckle',.441,1.045,1.593,.046,.044,.009,steel);
   box('jerry can buckle inset',.441,1.045,1.599,.027,.025,.004,recess);
-  for(const y of [.782,1.143])box('jerry can rolled perimeter seam',.441,y,1.575,.245,.008,.012,olive);
-  cylinder('jerry can filler neck',[.348,1.151,1.49],[.348,1.175,1.49],.031,olive,12);
-  cylinder('jerry can filler cap',[.348,1.176,1.49],[.348,1.184,1.49],.036,oliveEdge,12);
+  for(const y of [.782,1.143])box('jerry can rolled perimeter seam',.441,y,1.575,.245,.008,.012,canRed);
+  cylinder('jerry can filler neck',[.348,1.151,1.49],[.348,1.175,1.49],.031,canRed,12);
+  cylinder('jerry can filler cap',[.348,1.176,1.49],[.348,1.184,1.49],.036,canRed,12);
   cylinder('jerry can cap latch',[.325,1.187,1.49],[.373,1.187,1.49],.006,steel,6);
   for(const x of [.298,.585])box('jerry can carrier upright',x,.875,1.59,.018,.180,.018,steel);
   for(const x of [-.574,.574]){
@@ -430,6 +431,8 @@ export function buildJeep(THREE) {
     }
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));g.computeVertexNormals();source.dispose();mark.geometry.dispose();mark.geometry=g;return mark;
   }
+  // Exterior insignia have their own batch so the instrument faces stay intact.
+  assembly='markings';
   projectHoodMark(star('flat white painted hood star',.274,white));
   projectHoodMark(mesh('flat painted hood recognition ring',new THREE.RingGeometry(.318,.332,64),white));
   for(const side of [-1,1]){
@@ -471,11 +474,13 @@ export function buildJeep(THREE) {
   const bodyGroup=new THREE.Group();bodyGroup.name='Jeep body and driving fittings';
   const turretGroup=new THREE.Group();turretGroup.name='Child-view Jeep turret';
   turretGroup.userData={visibleTo:'child',vehicleAssembly:'turret',decorative:true};
-  group.add(bodyGroup,turretGroup);
+  const markings=new THREE.Group();markings.name='Jeep exterior stars and lettering';
+  markings.userData={visibleTo:'child',vehicleAssembly:'markings'};
+  group.add(bodyGroup,turretGroup,markings);
   for(const batch of batches.values()){
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(batch.positions,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(batch.normals,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(batch.uvs,2));g.computeBoundingSphere();
     const o=new THREE.Mesh(g,batch.material);o.name=batch.parts[0];o.userData.parts=batch.parts;o.userData.vehicleAssembly=batch.part;o.castShadow=batch.cast;o.receiveShadow=batch.receive;
-    (batch.part==='turret'?turretGroup:bodyGroup).add(o);
+    (batch.part==='markings'?markings:batch.part==='turret'?turretGroup:bodyGroup).add(o);
   }
   work.traverse(o=>{if(o.isMesh)o.geometry.dispose();});
   const bounds=new THREE.Box3().setFromObject(group),size=bounds.getSize(new THREE.Vector3());
@@ -495,7 +500,7 @@ export function buildJeep(THREE) {
   let perspective='parent';
   function setPerspective(role){
     if(!['baby','child','parent'].includes(role))throw new RangeError('Choose Baby, Child or Parent.');
-    perspective=role;turretGroup.visible=role!=='parent';group.userData.perspective=role;
+    perspective=role;markings.visible=turretGroup.visible=role!=='parent';group.userData.perspective=role;
     return role;
   }
   setPerspective(perspective);

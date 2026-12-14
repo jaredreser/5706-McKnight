@@ -875,8 +875,8 @@ export function buildBackyardMemories(THREE,site,travelTo,assets={}){
   {
     const garage=site.garage,x=(garage.x0+garage.x1)/2,z=(site.lot.z0+garage.z0)/2;
     const p=makeItem('backyard-red-glass','Broken red glass behind the garage',x,z,4.10,.72,.065,{
-      symbol:'glass',confirmedPlacement:true,spatialScope:'behind-garage',visibleTo:'child',motion:'child-only-red-glass',
-      notes:'Jared remembers broken red shards of glass behind the garage, visible only through the Child perspective. The angular translucent pieces are placed north of its rear wall; quantity, size and exact scatter are interpreted.'
+      symbol:'glass',confirmedPlacement:true,spatialScope:'behind-garage',visibleTo:'all',motion:'red-glass',
+      notes:'Jared remembers broken red shards of glass behind the garage, visible from every perspective. The angular translucent pieces are placed north of its rear wall; quantity, size and exact scatter are interpreted.'
     });
     for(let i=0;i<34;i++){
       const xx=(random()-.5)*3.90,zz=(random()-.5)*.60,size=.035+random()*.095;
@@ -976,17 +976,8 @@ export function buildBackyardMemories(THREE,site,travelTo,assets={}){
   const vegetation=vegetationRoots.map(root=>anchoredBatchGrowth(THREE,result,root.id,root.anchor,colliders,root.scales));
   const stableMeshCount=(()=>{let count=0;result.group.traverse(object=>{if(object.isMesh)count++;});return count;})();
   let outdoorVisible=true,perspective='parent';
-  // Isolated batches keep the shards out of every Parent view, including their
-  // reflections and shadows, without affecting other objects sharing a finish.
-  const childOnlyItems=result.items.filter(item=>item.visibleTo==='child');
-  const childOnlyMeshes=result.group.children.filter(mesh=>mesh.userData.motion==='child-only-red-glass');
-  for(const mesh of childOnlyMeshes)mesh.userData.visibleTo='child';
-  const applyPerspective=()=>{
-    const child=perspective!=='parent',year=result.getEra();
-    for(const mesh of childOnlyMeshes)mesh.visible=outdoorVisible&&child&&mesh.userData.eras.includes(year);
-    for(const item of childOnlyItems)item.active=child&&item.eras.includes(year);
-    result.group.userData.perspective=perspective;
-  };
+  // All three viewpoints share the same yard. Era switching owns visibility.
+  const applyPerspective=()=>{result.group.userData.perspective=perspective;};
   const setPerspective=role=>{
     if(!['baby','child','parent'].includes(role))return false;
     perspective=role;applyPerspective();return true;
@@ -1017,13 +1008,13 @@ export function buildBackyardMemories(THREE,site,travelTo,assets={}){
     'IMG_0303 refines the little white inflatable pool with two stacked rings, large blue floral printing and mint leaves. Its existing lawn position remains, with an estimated 1.80 m diameter, 0.31 m rim height and shallow pale blue water. The northeast bluebonnet triangle has two low brick courses and recessed pale mortar from the same photograph in 1987 only; the early lawn has no brick beds.',
     'The photographed hammock is an open cotton rope net with wooden spreaders, anchored directly to the garage east wall and nearby tree. Jared requested that its bed allow walking through; the garage wall and tree trunk remain solid. A small slatted child swing hangs nearby as in the March 1982 image.',
     'The 1981 patio retains the earlier pale turquoise/cream web chairs and slatted table. In 1987, IMG_0053 replaces that set with blue metal armchairs, thick gray cushions with exactly four tuft buttons in a square on each backrest, a circular glass table, a large blue umbrella with white trim, and a flower planter surrounding its pole. The remembered table center stays fixed; exact dimensions, open canopy profile and concealed bracing remain estimates.',
-    'IMG_0243 and IMG_0244 refine the fern, now placed in the southeast patio corner beside the small hall window, and the pale shelf with two curved brackets, blue container, tan plant pot and coiled patio hose. Jared confirms the small wooden mesh-sided bug box belongs on this shelf. Its exact dimensions and hidden structure are interpreted. The incorrect lantern near the garage hammock attachment is removed, following his correction and IMG_0246.',
+    'Two ledges sit three feet above the patio. The blue container and tan pot remain on the west wall. The blue bug box and strawberry pot are to the left of the picture window as seen from outside.',
     'IMG_0032 and IMG_0101 show a striped woven lawn chair with a tubular aluminum frame. Its lawn position, dimensions and presence in both years are inferred. It leaves existing patio furniture, wall planting and the 1981 spring horse clear.',
     'In 1981, the fort and swings face south toward the house, behind and to the east of the backyard tree as shown in IMG_0360. The later 1987 pose stays at its established position and angle. The 2.0 m platform and 1.30 m deck remain. IMG_0247 and IMG_0250 through IMG_0253 refine its low pitched timber roof, open upper windows, broad vertical sides and straight blue slide with wooden rails. Jared confirms the sand bed below the deck and wooden ladder behind it. The new A-frame has broad timber legs and three crossboards from IMG_0245. The timber remains light in 1981 and darker in 1987, with the black belt swing and toddler seat in 1981. The yellow-rope trapeze replaces the belt swing on the original beam in 1987, alongside the separate glider. The rear climbing planks are fixed directly across the fort posts. Child view can climb the rear ladder, explore the deck, choose the blue slide and ride the era-appropriate swing seats. Roof dimensions, sand depth and concealed construction are estimates.',
     'The orange-and-yellow child table and low benches from IMG_0024 sit on the backyard lawn in both years. The tabletop color, thick rounded edge and orange ends are photo-supported; dimensions, hidden bench structure and placement are inferred. The matching food bowl and cup belong in the kitchen.',
     'Both basketball hoops face the street. The large goal remains fixed to the garage center. IMG_0311 refines the small Dunk It goal at its existing lawn position with a rounded white board, blue emblem and pedestal, orange-red rim and open white net. Its .94 m rim height and the obscured lettering are interpreted from the photograph.',
     'The driveway Time Machine and the entire cable with its yellow triangular two-handled grip appear only in 1987, as Jared confirms they were absent in 1981. The Time Machine has a chalk-lettered sign, linked bicycle steering and a wheeled frame that the child can drive in 1987 before traveling to 2026. Yellow handhold and trolley pieces keep their original color across the boundary; the neighboring east support tree remains present and monochrome in both years.',
-    'Red glass fragments lie behind the garage in both childhood years and are visible only in Child view. Their scatter is decorative and does not block movement. They remain absent in 2026.',
+    'Red glass fragments lie behind the garage in both childhood years and are visible from every perspective. Their scatter is decorative and does not block movement. They remain absent in 2026.',
     'Solid trunks and the fort structure still block movement. The pool, swim ring, slide, swings, tables, chairs and benches allow walking through while retaining their visual geometry and play interactions.',
     'The aerial-calibrated house, garage, paving and lot remain unchanged. Grounds separately models the same front oak from sapling to mature tree, growing foundation hedges and the low palm-like plant in the 2026 reference photos.',
     'Trees grow at fixed roots between 1981, 1987 and 2026. In 2026 all childhood equipment, patio objects, pots and garden fixtures disappear, leaving the larger trees and overgrown perimeter bushes. Vegetation dimensions are visual estimates.'

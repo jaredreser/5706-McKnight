@@ -19,7 +19,7 @@ const meshes=root=>{const list=[];root.traverse(o=>{if(o.isMesh)list.push(o);});
 const visible=object=>{for(let p=object;p;p=p.parent)if(!p.visible)return false;return true;};
 const roofMeshes=meshes(house.group).filter(o=>o.material.name==='House era shingle roof');
 const solidRefs=[...house.colliders],garageSolids=new Set(garage.colliders);
-const structuralSolids=house.colliders.filter(c=>!garageSolids.has(c));
+const structuralSolids=house.colliders.filter(c=>!garageSolids.has(c)&&!c.garageDoorId);
 const structuralSnapshot=structuralSolids.map(c=>({...c}));
 const structureMeshes=meshes(house.group).filter(o=>!o.userData.furnishingIds);
 const meshResources=structureMeshes.map(mesh=>({mesh,geometry:mesh.geometry,material:mesh.material}));
@@ -31,6 +31,7 @@ check('2026 changes the real roof texture and pale finishes while preserving the
   assert.notEqual(roofMaterial,materials.roof,'Era changes must not repaint shared neighborhood materials');
   house.setEra(2026);
   assert.equal(house.getEra(),2026);
+  assert(garage.controls.getState().closed);
   assert(roofMeshes.every(mesh=>mesh.material===roofMaterial&&mesh.material.map===futureMap));
   assert.equal(roofMaterial.bumpMap,futureMap);
   assert.equal(house.group.userData.roofColor,'cool gray');

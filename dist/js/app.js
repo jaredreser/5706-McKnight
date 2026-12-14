@@ -653,8 +653,9 @@ const initialView=new URL(location.href).searchParams.get('view');
 const interiorViews={
   'fort':[2.85,-25.65,6.00,-20.70,0,{height:1.55,fov:70,frameAspect:1.43}],
   'fort-sandbox':[5.49,-23.43,6.56,-21.16,-.16,{height:.60,fov:60,frameAspect:1.43}],
-  'patio-corner':[-1.90,-15.20,-3.13,-13.55,.18,{height:1.45,fov:68,frameAspect:1.43}],
-  'bug-box':[-2.60,-13.38,-3.17,-13.38,-.02,{height:1.86,fov:42,frameAspect:1.43}],
+  'lansdowne':[30.80,19.30,34.25,21.50,.206,{height:1.50,fov:39,frameAspect:1.43}],
+  'patio-corner':[-1.90,-15.20,-3.13,-13.55,-.20,{height:1.45,fov:68,frameAspect:1.43}],
+  'bug-box':[.81,-12.50,.96,-11.64,-.21,{height:1.22,fov:47,frameAspect:1.43}],
   'garage':[-8.32,-23.80,-6.23,-26.60,-.02,{height:1.55,fov:77,frameAspect:1.43}],
   'garage-bench':[-6.50,-25.00,-6.29,-27.10,-.18,{height:1.40,fov:66,frameAspect:1.43}],
   'garage-rug':[-6.29,-25.30,-6.29,-26.53,-.88,{height:1.48,fov:62,frameAspect:1.43}],
@@ -670,7 +671,7 @@ const interiorViews={
   'child-table':[-4.42,-10.96,-5.02,-12.08,-.36,{height:1.20,fov:54,frameAspect:1.5}],
   'dining':[-4.61,-2.50,floorPlan.frontRoomLayout.diningCenterX,-4.25,-.20,{height:1.45,fov:64,frameAspect:1.43}],
   'living':[-.35,-6.28,-1.67,-2.42,-.147,{height:1.45,fov:53,frameAspect:1.43}],
-  'lincoln-desk':[-2.10,-4.60,-3.69,-6.08,-.13,{height:1.20,fov:56,frameAspect:1.43}],
+  'lincoln-desk':[-2.10,-4.60,-3.69,-6.08,-.19,{height:1.20,fov:56,frameAspect:1.43}],
   'decanter-table':[-4.50,-4.87,-4.40,-6.08,-.42,{height:1.13,fov:50,frameAspect:1.25}],
   'living-north':[-.10,-4.75,-1.76,-6.13,-.32,{height:1.22,fov:58,frameAspect:1.43}],
   'turntable':[-.82,-9.944,.18,-9.944,-.332,{height:1.20,fov:36,frameAspect:1.43}],
@@ -741,7 +742,7 @@ else if(initialView==='front-brass'){
 }else if(initialView==='tv-window'){
   chooseView('walk',[-1.48,-8.26]);walkYaw=Math.atan2(.69,2.65);walkPitch=-.275;
 }else if(initialView==='window-shelf'){
-  chooseView('walk',[-1.33,-10.23]);walkYaw=Math.atan2(1.788,3.15);walkPitch=-.062;
+  chooseView('walk',[-1.33,-10.23]);walkYaw=Math.atan2(1.788,3.15);walkPitch=-.17;
 }else if(initialView==='tv-sofa'){
   chooseView('walk',[-1.90,-10.24]);walkYaw=Math.atan2(-.055,-2.85);walkPitch=-.27;
 }else if(initialView==='tv-breakfast'){
