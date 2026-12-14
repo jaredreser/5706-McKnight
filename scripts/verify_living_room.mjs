@@ -57,7 +57,12 @@ const televisionFurniture=buildTVRoomFurniture(T,site,floorPlan,maps);
 const earlySofa=televisionFurniture.items.find(i=>i.id==='family-sofa'),
   movedSofa=televisionFurniture.items.find(i=>i.id==='living-former-family-sofa');
 assert(earlySofa&&movedSofa);
-for(const dimension of ['width','height','depth'])near(movedSofa[dimension],earlySofa[dimension]);
+for(const dimension of ['width','depth'])near(movedSofa[dimension],earlySofa[dimension]);
+assert(movedSofa.height>.98);
+assert.match(movedSofa.name,/green sofa/);
+const village=televisionFurniture.items.find(i=>i.id==='living-village-painting');
+near(village.width,1.4*.8);near(village.height,1.05*.8);near(village.x,movedSofa.x);
+assert(village.geometryBounds.min[1]>movedSofa.geometryBounds.max[1]);
 assert.equal(movedSofa.roomId,'living');near(movedSofa.yaw,0);
 assert(movedSofa.geometryBounds.min[2]>floorPlan.frontRoomLayout.northZ+floorPlan.wallThickness/2);
 assert(movedSofa.geometryBounds.min[2]<floorPlan.frontRoomLayout.northZ+.15);
@@ -67,7 +72,7 @@ assert.deepEqual(televisionFurniture.group.userData.photoDetails.tableDetailIds,
 for(const year of [1981,1987]){
   televisionFurniture.setEra(year);
   assert.equal(earlySofa.active,true);
-  assert.equal(movedSofa.active,year===1987);
+  assert(movedSofa.active&&village.active);
   assert.equal(movedSofa.walkThrough,true);
   assert(!televisionFurniture.colliders.some(c=>c.furnishingId===movedSofa.id),'The relocated sofa remains passable in either era');
 }

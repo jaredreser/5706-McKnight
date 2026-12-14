@@ -317,9 +317,9 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
 
   // Supplied original-photo texture is framed, never redrawn in this module.
   const aspect=Number.isFinite(assets.airplaneAspect)&&assets.airplaneAspect>0?assets.airplaneAspect:.235;
-  const artBottom=1.10,imageH=Math.min(1.56,.43/aspect,wallHeight-artBottom-.15),imageW=imageH*aspect,frameW=imageW+.05,frameH=imageH+.05;
-  const art=kit.item({id:'child-airplane-needlepoint',name:'Framed airplane needlepoint above the duck',roomId:'child',x:5.77,z:-4.758,yaw:Math.PI,width:frameW,depth:.037,height:frameH,bottom:artBottom,collide:false,category:'wall-art',symbol:'picture',
-    notes:'Original photo texture and red frame, now directly above the duck and slightly east toward Pinocchio as Jared requested. The tall picture is fitted between the desktop keepsakes and the ceiling without changing its aspect ratio.'});
+  const artBottom=1.20,imageH=Math.min(1.56,.43/aspect,wallHeight-artBottom-.15),imageW=imageH*aspect,frameW=imageW+.05,frameH=imageH+.05;
+  const art=kit.item({id:'child-airplane-needlepoint',name:'Framed airplane needlepoint over the red rocker',roomId:'child',x:rocker.position.x,z:S-.027,yaw:0,width:frameW,depth:.037,height:frameH,bottom:artBottom,collide:false,category:'wall-art',symbol:'picture',
+    notes:'Original needlepoint and red frame on the south wall above the rocking chair, clear of the window curtains.'});
   const picture=kit.material('child airplane photo artwork surface',0xffffff,{roughness:.9});
   picture.map=assets.airplaneTexture||null;picture.needsUpdate=true;
   kit.box(art,'airplane frame dark backing',frameW-.009,frameH-.009,.012,0,frameH/2,.009,woodEdge);
@@ -363,7 +363,7 @@ export function buildChildhoodBedroom(THREE,site,plan,assets={}){
     'The low wooden table remains .36 m high at its established footprint and location. Four corner stacks replace its former wooden supports: each contains a red bottom, yellow middle and blue top open-front bin, with empty recessed interiors and molded stacking ribs, following IMG_0036 and Jared’s correction. Bin dimensions are scaled to the existing low table; its racing set, comic surface and conservative collider are unchanged.',
     'The rocker retains its open rolled scroll ends. The fan-shaped object near the white window louvers is omitted at Jared’s request.',
     'A small wooden table stands beside the south window with the stemmed glass fishbowl from IMG_0315, red gravel, green seaweed and two small goldfish named Sillundee and Killundee. Its name message appears on approach and can be repeated with Interact. The bowl remains in both childhood years with simple transparent glass and water.',
-    'The airplane needlepoint hangs above the duck, slightly toward Pinocchio. In 1987 the vertical painting with the sun and palm trees hangs beside it, above the desk.',
+    'The airplane needlepoint hangs over the red rocker on the south wall. The vertical painting with the sun and palm trees stays over the desk in 1987.',
     'The painting follows the specific composition in IMG_0055. Its .81 m width, photographed aspect and lower, slightly western position follow its relationship to the fixed shelf. Small hidden portions are reconstructed, and its earlier shared-era assignment is retained.',
     'White finish panels follow the entry, closet and window openings. They hide in cutaway views.',
     'The yellow bed, its pillow/bolster, folded quilt and headboard shelves belong to the 1987 view. The white walls, south window curtains, rocking chair, table, airplane panel, village painting and carpet remain in both eras.',

@@ -70,12 +70,16 @@ for(const shelf of [windowShelf,bugShelf])near(shelf.topY-site.yardHeight,.9144)
 assert(bugShelf.centerX-bugShelf.width/2>familyWindow.x+familyWindow.width/2);
 const {bugBox,strawberry}=yard.group.userData.patioGardenDetails;
 const contents=[bugBox,strawberry].map(({id})=>yard.items.find(i=>i.id===id));
-for(const item of contents){
-  const {min,max}=item.geometryBounds;
-  near(min[1],bugShelf.topY);
-  assert(min[0]>bugShelf.centerX-bugShelf.width/2&&max[0]<bugShelf.centerX+bugShelf.width/2);
+for(const [index,shelf] of [bugShelf,windowShelf].entries()){
+  assert.equal(contents[index].supportId,shelf.id);
+  near(contents[index].geometryBounds.min[1],shelf.topY);
 }
-assert(contents[0].geometryBounds.max[0]<contents[1].geometryBounds.min[0]);
+const boxBounds=contents[0].geometryBounds;
+assert(boxBounds.min[0]>bugShelf.centerX-bugShelf.width/2&&boxBounds.max[0]<bugShelf.centerX+bugShelf.width/2);
+near(contents[1].x,windowShelf.wallX+.124);
+near(contents[1].z,windowShelf.centerZ+.335);
+assert(windowShelf.contents.includes('potted strawberry'));
+assert(bugShelf.contents.includes('small plant in a tan pot'));
 const {largeBlooms}=yard.group.userData.roseGardens;
 for(const prefix of ['north-','garage-'])assert(largeBlooms.some(r=>r.id.startsWith(prefix)&&r.size>.18));
 for(const year of [1981,1987,2026,1987]){

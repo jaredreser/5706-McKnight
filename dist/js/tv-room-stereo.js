@@ -109,5 +109,5 @@ export function buildStereo(THREE,kit,{trayX,trayZ,trayTop,supportId='family-boo
     }
   }
   loudspeaker({id:'family-mcintosh',name:'McIntosh loudspeaker beside the window chair',x:-3.55,yaw:.11,withPot:true});
-  loudspeaker({id:'family-mcintosh-right',name:'Matching McIntosh loudspeaker to the right of the television',x:-.93,yaw:-.11});
+  loudspeaker({id:'family-mcintosh-right',name:'Matching McIntosh loudspeaker to the right of the television',x:-.248,yaw:-.085});
 }

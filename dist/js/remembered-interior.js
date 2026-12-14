@@ -169,7 +169,7 @@ export function buildRememberedInterior(THREE,site,plan,{childTableHeight=.36,ti
   roundedBox(computer,'Glass reveal',.38,.279,.005,0,.235,.191,dark,.025);
   curvedScreen(computer,'Convex CRT glass',.368,.269,.014,0,.235,.194,computerScreen);
   addATTNameplate(THREE,kit,computer,-.163,.085,.1918,.064);
-  kit.box(computer,'CRT power indicator',.011,.004,.004,-.116,.086,.192,computerLamp);
+  kit.box(computer,'CRT power indicator',.011,.004,.004,-.097,.086,.192,computerLamp);
   kit.box(computer,'CRT brightness switch',.024,.009,.008,.177,.085,.193,keyDark);
   for(const side of [-1,1])for(let i=0;i<11;i++)
     kit.box(computer,'CRT side cooling vent',.002,.058,.005,side*.17,.222,-.18+i*.011,metal);

@@ -653,6 +653,11 @@ const initialView=new URL(location.href).searchParams.get('view');
 const interiorViews={
   'fort':[2.85,-25.65,6.00,-20.70,0,{height:1.55,fov:70,frameAspect:1.43}],
   'fort-sandbox':[5.49,-23.43,6.56,-21.16,-.16,{height:.60,fov:60,frameAspect:1.43}],
+  'living-sofa':[-1.52,-3.87,-1.76,-6.18,-.135,{height:1.295,fov:55,frameAspect:1.42}],
+  'tv-pair':[-1.75,-8.17,-1.825,-10.83,-.225,{height:1.305,fov:54,frameAspect:1.53}],
+  'rocker':[3.96,-4.28,3.65,-2.12,-.065,{height:1.295,fov:62,frameAspect:.86}],
+  'strawberries':[-2.12,-13.34,-3.16,-13.38,-.284,{height:1.31,fov:45,frameAspect:1.48}],
+  'bat-ball':[-.45,-15.98,-1,-16.893,-.882,{height:1.375,fov:44,frameAspect:1.36}],
   'lansdowne':[30.80,19.30,34.25,21.50,.206,{height:1.50,fov:39,frameAspect:1.43}],
   'patio-corner':[-1.90,-15.20,-3.13,-13.55,-.20,{height:1.45,fov:68,frameAspect:1.43}],
   'bug-box':[.81,-12.50,.96,-11.64,-.21,{height:1.22,fov:47,frameAspect:1.43}],
@@ -705,6 +710,7 @@ const interiorViews={
 
   'office-bowl':[6.35,-8.141,6.317,-8.535,-.178,{height:1.255,fov:42}],
   'office-desk':[6.058,-8.041,4.56,-6.288,-0.164],
+  'att-badges':[4.91,-6.61,4.178,-6.302,-.16,{height:1.024,fov:42,frameAspect:1.52}],
   'office-computer':[4.885,-7.49,4.04,-6.715,-0.256,{height:1.225,fov:42}],
   'office-phone':[5.77,-6.63,5.328,-6.023,-0.52,{height:1.226,fov:36}],
   'office-hutch':[5.62,-7.474,4.923,-5.869,-0.022,{height:1.465,fov:48}],

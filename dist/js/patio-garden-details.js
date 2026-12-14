@@ -9,13 +9,15 @@ export function patioShelves(site){
   const h=site.house,{familyWindow}=h.exteriorOpenings;
   const x=familyWindow.x+familyWindow.width/2+.745,wallZ=h.main.z0+(h.wallInset??.34);
   return {topY:(site.yardHeight??.15)+3*.3048,wallZ,centerX:x,centerZ:wallZ-.139,
-    width:1.08,depth:.278,bugX:x-.14,berryX:x+.26};
+    width:1.08,depth:.278,bugX:x-.14,potX:x+.26,
+    westShelfZ:h.exteriorOpenings.kitchenDoor.z-1.38,
+    berryX:h.westWing.x1-(h.wallInset??.34)+.124,berryZ:h.exteriorOpenings.kitchenDoor.z-1.38+.335};
 }
 
 export function addPatioGardenDetails(THREE,kit,site){
   const floorY=site.yardHeight??.15;
   const wallX=site.house.westWing.x1-(site.house.wallInset??.34);
-  const {topY:shelfTop,bugX,berryX,centerZ}=patioShelves(site);
+  const {topY:shelfTop,bugX,berryX,berryZ,centerZ}=patioShelves(site);
   const sourcePhotos=['IMG_0243.jpeg','IMG_0244.jpeg'];
   const mat={
     fern:[0x345c35,0x4b7740,0x648b45].map((color,i)=>kit.material(
@@ -130,7 +132,7 @@ export function addPatioGardenDetails(THREE,kit,site){
   // Both ledges share a measured top elevation with the house shell.
   // Unglazed pot, small clusters of three serrated leaflets, flowers and fruit.
   const plant=makeItem('backyard-potted-strawberry','Strawberry in a terracotta pot',
-    berryX,centerZ,.35,.34,.36,shelfTop-floorY,{symbol:'plant',supportId:'family-window-left-shelf',
+    berryX,berryZ,.35,.34,.36,shelfTop-floorY,{symbol:'plant',yaw:-Math.PI/2,supportId:'courtyard-west-shelf',
       supportSurfaceY:shelfTop,spatialScope:'patio-under-eave'});
   const clay=kit.material('Strawberry burnt clay pot',0xbf623e,{roughness:.94,wood:false});
   const soil=kit.material('Strawberry dark soil',0x362315,{roughness:1,wood:false});
@@ -249,7 +251,7 @@ export function addPatioGardenDetails(THREE,kit,site){
       localDimensions:[boxWidth,boxHeight,boxDepth],yaw:Math.PI,
       viewingWall:'Actual open fine wire lattice on both long sides',
       interpretation:'Wood frame and mesh wall supplied by Jared; exact construction and dimensions estimated.'},
-    strawberry:{id:'backyard-potted-strawberry',center:[berryX,shelfTop,centerZ]},
+    strawberry:{id:'backyard-potted-strawberry',center:[berryX,shelfTop,berryZ]},
     hose:{id:'backyard-patio-hose',sourcePhoto:'IMG_0243.jpeg',center:[wallX+.38,floorY+.002,-14.38]},
     collisionsAdded:0
   };

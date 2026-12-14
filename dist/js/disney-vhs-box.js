@@ -6,7 +6,7 @@ import {createFurnishingKit} from './furnishing-kit.js';
 export function buildDisneyVHSBox(THREE,plan,assets={}){
   const kit=createFurnishingKit(THREE,plan,'Disney VHS collection beside the television');
   const eras=[1987],roomId='family',rugTop=.0078;
-  const crateAnchor={x:-1.14,z:-10.65,yaw:0},flatAnchor={x:-.79,z:-10.64,yaw:.13};
+  const crateAnchor={x:-1.14,z:-10.28,yaw:0},flatAnchor={x:-.79,z:-10.27,yaw:.13};
   const crateWidth=.38,crateDepth=.18,baseThickness=.012,caseWidth=.135,caseHeight=.212,caseThickness=.030;
   const wood=kit.material('VHS box honey-colored solid wood',0xb68b58,{roughness:.64});
   const endWood=kit.material('VHS box exposed wood end grain',0xa77b49,{roughness:.69});

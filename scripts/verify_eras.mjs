@@ -84,9 +84,9 @@ check('playset seats, Time Machine and zip line follow their years without invis
 const tvTexture=new THREE.Texture(),powerCalls=[];
 const furnishings=buildFurnishings(THREE,site,floorPlan,{tvSlideshow:{texture:tvTexture},onTVPowerChange:on=>powerCalls.push(on)});
 const props=buildPhotoProps(THREE,site);
-const laterIds=['breakfast-chair-east','kitchen-child-chair-west','kitchen-child-chair-south','living-former-family-sofa','family-mcintosh-right','family-mcintosh','family-window-chair','family-remote-table','family-magazine-rack','kitchen-serving-ledge','family-green-padded-chair','family-chair-chevron-afghan','family-telephone-table','family-cream-corded-telephone','family-telephone-coiled-cord','family-glass-reading-lamp','family-telephone-table-stemmed-glass','family-drawing-portrait','family-drawing-landscape','family-drawing-abstract','child-bed','child-patchwork-quilt','child-headboard-shelves','child-yellow-drummer-lamp','child-shelf','child-blue-soldier-lamp','child-stuffed-tiger','child-red-yarn-rag-doll','child-yellow-cloth-animal','child-reser-shirt','child-painted-shirt','child-family-portraits','child-taekwondo-uniform','child-comic-stack','child-table-comic','child-slot-car-racing-set','child-racing-controller','child-racing-controller-cord','child-cream-upright-toy'];
-const babyIds=['kitchen-breakfast-highchair','kitchen-highchair-tray','kitchen-child-stool-west','kitchen-child-stool-south','family-armchair-west','family-sofa-panda','family-wooden-crib-1981','family-crib-star-cloud-mobile-1981','child-crib-1982','child-yellow-drummer-lamp-1982','child-blue-soldier-lamp-1982','child-changing-dresser-1982','child-changing-top-cloth-1982','child-changing-pad-1982','child-baby-powder-1982','child-nursery-lamp-stand-1982','child-rainbow-mobile-1982','baby-woven-bassinet-1982','baby-walker-1982'];
-const sharedIds=['family-corner-hex-table','family-corner-brass-urn-lamp','child-photo-carpet','child-small-brown-plush','child-table','hall-bath-orange-cup','hall-bath-turquoise-container','family-yamaha','family-record-console','living-lincoln-desk','dining-decanter-table','dining-corner-decanter','kitchen-buffet','child-play-doh-can','breakfast-chair-north','breakfast-chair-south','kitchen-peninsula-upper-end'];
+const laterIds=['breakfast-chair-east','kitchen-child-chair-west','kitchen-child-chair-south','family-window-chair-right','family-mcintosh-right','family-mcintosh','family-window-chair','family-remote-table','family-magazine-rack','kitchen-serving-ledge','family-green-padded-chair','family-chair-chevron-afghan','family-telephone-table','family-cream-corded-telephone','family-telephone-coiled-cord','family-glass-reading-lamp','family-telephone-table-stemmed-glass','family-drawing-portrait','family-drawing-landscape','family-drawing-abstract','child-bed','child-patchwork-quilt','child-headboard-shelves','child-yellow-drummer-lamp','child-shelf','child-blue-soldier-lamp','child-stuffed-tiger','child-red-yarn-rag-doll','child-yellow-cloth-animal','child-reser-shirt','child-painted-shirt','child-family-portraits','child-taekwondo-uniform','child-comic-stack','child-table-comic','child-slot-car-racing-set','child-racing-controller','child-racing-controller-cord','child-cream-upright-toy'];
+const babyIds=['kitchen-breakfast-highchair','kitchen-highchair-tray','kitchen-child-stool-west','kitchen-child-stool-south','family-armchair-west','family-armchair-tv-right','family-sofa-panda','family-wooden-crib-1981','family-crib-star-cloud-mobile-1981','child-crib-1982','child-yellow-drummer-lamp-1982','child-blue-soldier-lamp-1982','child-changing-dresser-1982','child-changing-top-cloth-1982','child-changing-pad-1982','child-baby-powder-1982','child-nursery-lamp-stand-1982','child-rainbow-mobile-1982','baby-woven-bassinet-1982','baby-walker-1982'];
+const sharedIds=['living-village-painting','child-airplane-needlepoint','family-corner-hex-table','family-corner-brass-urn-lamp','child-photo-carpet','child-small-brown-plush','child-table','hall-bath-orange-cup','hall-bath-turquoise-container','family-yamaha','family-record-console','living-lincoln-desk','dining-decanter-table','dining-corner-decanter','kitchen-buffet','child-play-doh-can','breakfast-chair-north','breakfast-chair-south','kitchen-peninsula-upper-end'];
 
 check('every kitchen counter and backsplash switches between white in 1981 and navy tile in 1987',()=>{
   const batches=meshes(furnishings.group);
@@ -174,9 +174,13 @@ check('Home-video seating, original hi-fi and four book rows use the right years
     const parts=meshes(furnishings.group).filter(effectiveVisible).flatMap(m=>m.userData.parts??[]);
     const count=name=>parts.filter(s=>s===name).length;
     const late=year===1987;
+    // Only the needlepoint pillows on the living room sofa change by year.
+    const front=batchesFor(furnishings,'living-former-family-sofa').filter(effectiveVisible).flatMap(m=>m.userData.parts??[]);
+    assert(front.includes('Continuous checked upholstered back')&&front.includes('Carved wood crest over the upholstered back'));
+    assert.equal(front.includes('Original photographed fish and octopus needlepoint pillow soft front'),late);
     assert.equal(count('Pink end pillow soft front'),late?2:0);
     assert.equal(count('Loose powder blue back soft front'),late?3:0);
-    assert.equal(count('Original photographed fish and octopus needlepoint pillow soft front'),1,'The original sofa stays in the house, moving to the living room in the later year');
+    assert.equal(count('Original photographed fish and octopus needlepoint pillow soft front'),1,'The needlepoint pillows move to the green living room sofa in 1987');
     assert.equal(count('Handheld remote'),late?2:0);
     assert.equal(count('Splayed magazine rack spindle'),late?18:0);
     assert.equal(count('Inset black loudspeaker cloth'),late?2:0);
@@ -185,6 +189,16 @@ check('Home-video seating, original hi-fi and four book rows use the right years
     assert.equal(count('Raised concentric textured ring'),3);
     assert.equal(count('Bent chrome S tonearm'),1);
     assert.equal(count('Power pushbutton'),1);
+    const left=get(late?'window-chair':'armchair-west'),right=get(late?'window-chair-right':'armchair-tv-right');
+    const tv=get('console-tv').geometryBounds;
+    assert(left.geometryBounds.max[0]<tv.min[0]&&right.geometryBounds.min[0]>tv.max[0]);
+    for(const dim of ['width','height','depth'])close(left[dim],right[dim]);
+    assert(left.walkThrough&&right.walkThrough);
+    const neighbor=late?get('mcintosh-right'):item(furnishings,'baby-wooden-rocking-horse');
+    assert(right.geometryBounds.max[0]<neighbor.geometryBounds.min[0]);
+    assert(neighbor.geometryBounds.max[0]<get('record-console').geometryBounds.min[0]);
+    if(late)for(const tape of ['disney-vhs-box','pinocchio-vhs-face-up','neverending-story-vhs'])
+      assert(right.geometryBounds.max[2]<get(tape).geometryBounds.min[2]);
     assert(get('mcintosh').x<get('window-chair').x&&get('window-chair').x<get('console-tv').x);
     assert(get('sofa').x<get('remote-table').x&&get('remote-table').x<get('magazine-rack').x);
     close(get('yamaha').z,get('bookshelf').z);

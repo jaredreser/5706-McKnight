@@ -5,19 +5,33 @@
 export function addATTNameplate(T,kit,parent,x,y,z,width){
   const ink=kit.material('AT&T white lettering on black',0x101114,{roughness:.78,wood:false});
   if(!ink.map&&typeof document!=='undefined'){
-    const canvas=document.createElement('canvas');canvas.width=512;canvas.height=144;
+    const canvas=document.createElement('canvas');canvas.width=672;canvas.height=144;
     const ctx=canvas.getContext('2d');
     if(ctx){
-      ctx.fillStyle='#08090a';ctx.fillRect(0,0,512,144);
+      ctx.fillStyle='#08090a';ctx.fillRect(0,0,672,144);
+      // The striped globe on the left shares the white ink of the wordmark.
+      // Narrow the bands over the highlight to give the sphere its curvature.
+      ctx.save();ctx.translate(76,72);ctx.fillStyle='#fff';
+      ctx.beginPath();ctx.arc(0,0,63,0,Math.PI*2);ctx.clip();
+      for(let row=0;row<12;row++){
+        const y=(row-5.5)*10.6;
+        const gleam=Math.exp(-(((y+21)/34)**2));
+        const edge=x=>3.8-2.35*gleam*Math.exp(-(((x+24)/31)**2));
+        ctx.beginPath();
+        for(let x=-64;x<=64;x+=2)ctx.lineTo(x,y-edge(x));
+        for(let x=64;x>=-64;x-=2)ctx.lineTo(x,y+edge(x));
+        ctx.closePath();ctx.fill();
+      }
+      ctx.restore();
       ctx.fillStyle='#ffffff';ctx.font='bold 147px Arial, Helvetica, sans-serif';
       ctx.textAlign='center';ctx.textBaseline='alphabetic';
       const metrics=ctx.measureText('AT&T');
-      ctx.fillText('AT&T',256,72+((metrics.actualBoundingBoxAscent||104)-(metrics.actualBoundingBoxDescent||0))/2,472);
+      ctx.fillText('AT&T',409,72+((metrics.actualBoundingBoxAscent||104)-(metrics.actualBoundingBoxDescent||0))/2,472);
       ink.map=new T.CanvasTexture(canvas);ink.map.colorSpace=T.SRGBColorSpace;
       ink.map.name='AT&T';ink.map.anisotropy=4;ink.color.setHex(0xffffff);ink.needsUpdate=true;
     }
   }
-  const label=kit.mesh(parent,'Lower left AT&T nameplate',new T.PlaneGeometry(width,width*144/512),ink,x,y,z);
+  const label=kit.mesh(parent,'Lower left AT&T nameplate',new T.PlaneGeometry(width*672/512,width*144/512),ink,x+width*80/512,y,z);
   label.castShadow=false;
 }
 

@@ -7,6 +7,7 @@
  * Metre dimensions and incomplete views remain calibrated interpretations.
  */
 import {createFurnishingKit} from './furnishing-kit.js';
+import {buildLivingSofa} from './living-sofa.js';
 import {tvRoomLayout} from './tv-room-layout.js';
 import {tvRoomArtwork} from './tv-room-photo-assets.js';
 
@@ -185,7 +186,16 @@ export function buildTVRoomFurniture(THREE,site,plan,assets={}){
   }
 
   const sofa=kit.item({id:'family-sofa',name:'Blue skirted sofa with year-specific upholstery',roomId:'family',...tvRoomLayout.sofa,width:2.08,depth:.86,height:.98,symbol:'sofa',
-    sourcePhotos:['IMG_9946.jpeg','IMG_9947.jpeg','IMG_0116.jpeg',tvRoomArtwork.fishPillow.reference,tvRoomArtwork.greenYellowPillow.reference],notes:'Ribbed teal sofa with the supplied fish/octopus and green/yellow needlepoint pillows in 1981. Both pillows follow this original sofa into the living room in the later setting. The replacement 1987 family-room couch has three loose backs, a split skirt and rose cushions at both ends. Both couches use the established 2.08 m span.'});
+    sourcePhotos:['IMG_9946.jpeg','IMG_9947.jpeg','IMG_0116.jpeg',tvRoomArtwork.fishPillow.reference,tvRoomArtwork.greenYellowPillow.reference],notes:'Ribbed teal sofa with the supplied fish/octopus and green/yellow needlepoint pillows in 1981. Both pillows move to the green living room sofa in 1987. The replacement 1987 family-room couch has three loose backs, a split skirt and rose cushions at both ends. Both couches use the established 2.08 m span.'});
+  function needlepointPillows(sofa,spread=false){
+    const pillowHeight=(art,width)=>{const [x0,y0,x1,y1]=art.fabricBoundary.bounds;return width*(y1-y0)/(x1-x0);};
+    const fish=cushion(sofa,'Original photographed fish and octopus needlepoint pillow',.42,pillowHeight(tvRoomArtwork.fishPillow,.42),.128,darkFabric,
+      {frontMat:fishMat,photoArt:tvRoomArtwork.fishPillow,piping:needlepointPiping,segments:24});
+    fish.position.set(.59,.6934,-.075);fish.rotation.set(-.16,.075,.055);
+    const patterned=cushion(sofa,'Original photographed green and yellow needlepoint pillow',.40,pillowHeight(tvRoomArtwork.greenYellowPillow,.40),.126,darkFabric,
+      {frontMat:patternedMat,photoArt:tvRoomArtwork.greenYellowPillow,piping:needlepointPiping,segments:24});
+    patterned.position.set(spread?-.59:.03,.6803,-.065);patterned.rotation.set(-.18,-.07,-.065);
+  }
   function addEarlySofa(sofa){
     for(const x of [-.88,.88])for(const z of [-.29,.29])roundedBox(sofa,'Sofa concealed wooden foot',.052,.075,.052,x,.045,z,chairEdge,.008);
     roundedBox(sofa,'Sofa upholstered spring base',2.01,.25,.76,0,.25,.005,blue,.055);
@@ -213,13 +223,7 @@ export function buildTVRoomFurniture(THREE,site,plan,assets={}){
     }
     skirt(0);skirt(-1);skirt(1);
     rail(sofa,'Sofa skirt top welt',[[-1.005,.365,.398],[0,.365,.398],[1.005,.365,.398]],.003,bluePiping,{segments:24,radial:5});
-    const pillowHeight=(art,width)=>{const [x0,y0,x1,y1]=art.fabricBoundary.bounds;return width*(y1-y0)/(x1-x0);};
-    const fish=cushion(sofa,'Original photographed fish and octopus needlepoint pillow',.42,pillowHeight(tvRoomArtwork.fishPillow,.42),.128,darkFabric,
-      {frontMat:fishMat,photoArt:tvRoomArtwork.fishPillow,piping:needlepointPiping,segments:24});
-    fish.position.set(.59,.6934,-.075);fish.rotation.set(-.16,.075,.055);
-    const patterned=cushion(sofa,'Original photographed green and yellow needlepoint pillow',.40,pillowHeight(tvRoomArtwork.greenYellowPillow,.40),.126,darkFabric,
-      {frontMat:patternedMat,photoArt:tvRoomArtwork.greenYellowPillow,piping:needlepointPiping,segments:24});
-    patterned.position.set(.03,.6803,-.065);patterned.rotation.set(-.18,-.07,-.065);
+    needlepointPillows(sofa);
     // The photographed handset stays a modest object on the sofa arm.
     const remote=new THREE.Group();remote.name='Small remote resting on sofa arm';remote.position.set(-.944,.668,.05);remote.rotation.y=.13;sofa.add(remote);
     roundedBox(remote,'Remote warm casing',.066,.024,.176,0,.012,0,remoteEdge,.011);
@@ -244,7 +248,6 @@ export function buildTVRoomFurniture(THREE,site,plan,assets={}){
   roundedBox(late,'Upholstered back rail',2.016,.625,.139,0,.59,-.345,cornflower,.05);
   for(const side of [-1,1])roundedBox(late,'Low padded end',.12,.354,.763,side*.962,.441,0,cornflower,.055);
   function boxSeat(p,w,d,x,y,z,cloth,welt){
-
     // The cushion lies flat, with an eased top edge and stitched boxing.
     const outline=roundedShape(w-.061,d-.061,.045);
     const pad=kit.mesh(p,'Boxed loose seat',new THREE.ExtrudeGeometry(outline,{depth:.096,bevelSize:.0305,bevelThickness:.0305,bevelSegments:4,curveSegments:5}),cloth,x,y,z);
@@ -269,24 +272,20 @@ export function buildTVRoomFurniture(THREE,site,plan,assets={}){
   }
   dateMeshes(late,1987);
 
-  // Jared remembers moving the original sofa into the front living room
-  // when the later pale-blue sofa replaced it here. Reuse the same builder,
-  // fabric maps, sewn cushions and both photographed needlepoint pillows.
-  const formerSofa=kit.item({id:'living-former-family-sofa',name:'Original teal family sofa moved to the living room',roomId:'living',
-    x:-1.76,z:-6.23,yaw:0,width:2.08,depth:.86,height:.98,symbol:'sofa',eras:[1987],
-    sourcePhotos:['IMG_9946.jpeg','IMG_9947.jpeg',tvRoomArtwork.fishPillow.reference,tvRoomArtwork.greenYellowPillow.reference],confirmedPlacement:true,
-    notes:'Jared confirms that the old 1981 family-room couch moved to the north wall of the living room, facing south, in the later setting. It reuses the identical early-sofa geometry, teal ribbed fabric, cushions, skirt, both original fish/octopus and green/yellow needlepoint pillows, and remote. The 1981 family-room sofa and its separate baby-year panda remain in their original room. Placement offsets are fitted to the north wall and Lincoln desk. The user describes the move as 1986; the established later-era key remains 1987.'});
-  addEarlySofa(formerSofa);
-  dateMeshes(formerSofa,1987);
+  const livingSofa=buildLivingSofa(THREE,kit,{canvasMap,fabric,roundedBox,physicalUV,rail,boxSeat,ellipsoid});
+  const livingPillows=new THREE.Group();livingSofa.add(livingPillows);
+  livingPillows.position.y=-.014;
+  needlepointPillows(livingPillows,true);
+  dateMeshes(livingPillows,1987);
 
   // The supplied image already includes the gold frame and green mat.
   // Keep every pixel and center it on the sofa, just in front of its wall.
-  const paintingWidth=1.40,paintingHeight=paintingWidth/(assets.livingPaintingAspect||4/3);
+  const paintingWidth=1.40*.80,paintingHeight=paintingWidth/(assets.livingPaintingAspect||4/3);
   const painting=kit.item({id:'living-village-painting',name:'Gold-framed village painting above the couch',roomId:'living',
-    x:formerSofa.position.x,z:plan.frontRoomLayout.northZ+plan.wallThickness/2+.022,yaw:formerSofa.rotation.y,
-    width:paintingWidth,depth:.03,height:paintingHeight,bottom:1.17,category:'wall-art',symbol:'art',collide:false,eras:formerSofa.userData.eras,
+    x:livingSofa.position.x,z:plan.frontRoomLayout.northZ+plan.wallThickness/2+.022,yaw:livingSofa.rotation.y,
+    width:paintingWidth,depth:.03,height:paintingHeight,bottom:1.17,category:'wall-art',symbol:'art',collide:false,eras:livingSofa.userData.eras,
     sourceImage:'8A665EE0-B29C-45FD-8813-CA35A38A0E3C.webp',centeredAboveId:'living-former-family-sofa',
-    notes:'Jared supplied this complete gold-framed village painting with its green mat and requested it centered above the living-room couch. The original image is used without cropping or alteration; the estimated 1.40 m frame width preserves its 4:3 proportions.'});
+    notes:'Jared supplied this complete gold-framed village painting with its green mat and requested it centered above the living-room couch. The original image is used without cropping or alteration; the frame now measures 1.12 m wide and preserves its 4:3 proportions.'});
   const paintingEdge=kit.material('Living-room painting gold frame edge',0x8c662d,{roughness:.52,metalness:.35,wood:false});
   kit.box(painting,'Shallow framed painting backing',paintingWidth,paintingHeight,.03,0,paintingHeight/2,0,paintingEdge);
   const paintingFace=kit.material('Living-room original framed village painting',assets.livingPaintingTexture?0xffffff:0xb4ba6b,{roughness:.92,wood:false});
@@ -294,32 +293,36 @@ export function buildTVRoomFurniture(THREE,site,plan,assets={}){
   const paintingImage=kit.mesh(painting,'Complete supplied gold frame, green mat and village painting',new THREE.PlaneGeometry(paintingWidth,paintingHeight),paintingFace,0,paintingHeight/2,.016);
   paintingImage.castShadow=false;
 
-  const tub=kit.item({id:'family-window-chair',name:'Apricot upholstered window chair with blue cushion',roomId:'family',eras:[1987],
-    x:-2.753,z:-10.854,yaw:.106,width:.792,depth:.714,height:.875,symbol:'chair',sourcePhotos:['IMG_0115.jpeg','IMG_0120.jpeg'],
-    notes:'The curved padded sides wrap around the loose blue back pillow. The home video gives the fabric a strong warm cast, so the apricot tone is approximate.'});
-  roundedBox(tub,'Chair recessed foot',.65,.067,.573,0,.0335,0,chairEdge,.029);
-  roundedBox(tub,'Apricot chair base',.743,.279,.664,0,.189,0,terracotta,.053);
-  boxSeat(tub,.576,.511,0,.397,.078,terracotta,peach);
-  // Sweep a soft, rising horseshoe around the seat. Each arm rolls into
-  // the back in a continuous curve ending at the front of the cushion.
-  const path=new THREE.CatmullRomCurve3([[-.339,.619,.28],[-.34,.65,.076],[-.331,.743,-.183],[-.251,.797,-.269],[0,.827,-.294],[.251,.797,-.269],[.331,.743,-.183],[.34,.65,.076],[.339,.619,.28]].map(v=>new THREE.Vector3(...v)));
-  const positions=[],tri=[],piping=[],N=40;
-  for(let i=0;i<=N;i++){
-    const v=path.getPointAt(i/N),d=path.getTangentAt(i/N),n=new THREE.Vector3(-d.z,0,d.x).normalize();
-    for(const [j,[r,h]] of [[-.051,.193],[-.055,v.y-.021],[-.044,v.y+.013],[-.024,v.y+.025],[.024,v.y+.025],[.044,v.y+.013],[.055,v.y-.021],[.051,.193]].entries()){
-      positions.push(v.x+n.x*r,h,v.z+n.z*r);
-      if(j===5)piping.push(positions.slice(-3));
-      if(i>0){const a=(i-1)*8+j,b=(i-1)*8+(j+1)%8;tri.push(a,b,b+8,a,b+8,a+8);}
+  function tubChair(id,x,z,yaw){
+    const tub=kit.item({id,name:'Apricot upholstered window chair with blue cushion',roomId:'family',eras:[1987],
+      x,z,yaw,width:.792,depth:.714,height:.875,symbol:'chair',sourcePhotos:['IMG_0115.jpeg','IMG_0120.jpeg'],
+      notes:'The curved padded sides wrap around the loose blue back pillow. The home video gives the fabric a strong warm cast, so the apricot tone is approximate.'});
+    roundedBox(tub,'Chair recessed foot',.65,.067,.573,0,.0335,0,chairEdge,.029);
+    roundedBox(tub,'Apricot chair base',.743,.279,.664,0,.189,0,terracotta,.053);
+    boxSeat(tub,.576,.511,0,.397,.078,terracotta,peach);
+    // Sweep a soft, rising horseshoe around the seat. Each arm rolls into
+    // the back in a continuous curve ending at the front of the cushion.
+    const path=new THREE.CatmullRomCurve3([[-.339,.619,.28],[-.34,.65,.076],[-.331,.743,-.183],[-.251,.797,-.269],[0,.827,-.294],[.251,.797,-.269],[.331,.743,-.183],[.34,.65,.076],[.339,.619,.28]].map(v=>new THREE.Vector3(...v)));
+    const positions=[],tri=[],piping=[],N=40;
+    for(let i=0;i<=N;i++){
+      const v=path.getPointAt(i/N),d=path.getTangentAt(i/N),n=new THREE.Vector3(-d.z,0,d.x).normalize();
+      for(const [j,[r,h]] of [[-.051,.193],[-.055,v.y-.021],[-.044,v.y+.013],[-.024,v.y+.025],[.024,v.y+.025],[.044,v.y+.013],[.055,v.y-.021],[.051,.193]].entries()){
+        positions.push(v.x+n.x*r,h,v.z+n.z*r);
+        if(j===5)piping.push(positions.slice(-3));
+        if(i>0){const a=(i-1)*8+j,b=(i-1)*8+(j+1)%8;tri.push(a,b,b+8,a,b+8,a+8);}
+      }
     }
+    for(const start of [0,8*N])for(let j=1;j<7;j++)tri.push(start,start+j,start+j+1);
+    const wrap=new THREE.BufferGeometry();wrap.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));wrap.setIndex(tri);wrap.computeVertexNormals();
+    wrap.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(positions.length/3*2),2));physicalUV(wrap);
+    terracotta.side=THREE.DoubleSide;
+    kit.mesh(tub,'Continuous upholstered barrel arms',wrap,terracotta);
+    rail(tub,'Sewn roll around chair arms',piping,.0045,peach,{segments:66});
+    const bluePad=cushion(tub,'Oversize plain blue chair pillow',.501,.429,.146,plainBlue,{piping:bluePiping});
+    bluePad.position.set(0,.679,-.147);bluePad.rotation.set(-.205,0,-.067);
   }
-  for(const start of [0,8*N])for(let j=1;j<7;j++)tri.push(start,start+j,start+j+1);
-  const wrap=new THREE.BufferGeometry();wrap.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));wrap.setIndex(tri);wrap.computeVertexNormals();
-  wrap.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(positions.length/3*2),2));physicalUV(wrap);
-  terracotta.side=THREE.DoubleSide;
-  kit.mesh(tub,'Continuous upholstered barrel arms',wrap,terracotta);
-  rail(tub,'Sewn roll around chair arms',piping,.0045,peach,{segments:66});
-  const bluePad=cushion(tub,'Oversize plain blue chair pillow',.501,.429,.146,plainBlue,{piping:bluePiping});
-  bluePad.position.set(0,.679,-.147);bluePad.rotation.set(-.205,0,-.067);
+  tubChair('family-window-chair',-2.753,-10.854,.106);
+  tubChair('family-window-chair-right',-.927,-10.785,-.066);
 
   // The panda is a separate, nonblocking furnishing on the existing seat.
   // Its soft body, dark shoulder band, ears and eye patches are visible in
@@ -396,6 +399,8 @@ export function buildTVRoomFurniture(THREE,site,plan,assets={}){
   const family=plan.rooms.find(r=>r.id==='family'),familyNorth=Math.min(...family.polygon.map(p=>p[1]));
   stripedChair({id:'family-armchair-west',eras:[1981],name:'North-wall striped wooden armchair',x:tvRoomLayout.northChair.x,z:familyNorth+.43,
     notes:'Striped back, exposed curved walnut arms/frame/legs and plain blue cushion follow IMG_9944, IMG_9960 and IMG_0027. The 0.696×0.744×1.071 m chair follows the west partition correction while keeping its north-wall setback and roughly 0.440 m seat height. The added short north return closes the enlarged room behind it; the kitchen route remains open.'},{bluePillow:true});
+  stripedChair({id:'family-armchair-tv-right',eras:[1981],name:'Matching striped armchair right of TV',
+    x:-.975,z:familyNorth+.503,notes:'Paired with the striped chair on the other side of the television.'},{bluePillow:true});
   stripedChair({id:'family-armchair-east',name:'East-wall striped wooden armchair',...tvRoomLayout.eastChair,
     notes:'The existing photo-scaled chair is squared against the east wall and faces across the open floor. Its former diagonal collision envelope took up excess circulation space. The book cabinet and hall doorway remain clear; exact placement is inferred.'});
 
@@ -530,18 +535,18 @@ export function buildTVRoomFurniture(THREE,site,plan,assets={}){
       sources:[tvRoomArtwork.fishPillow.reference,tvRoomArtwork.greenYellowPillow.reference],
       construction:'Plump double-sided sewn cushions with dark piping, woven backs and original photographed front pixels; curved mesh UVs stay inside the textile borders',
       photographsAltered:false,creamBackgroundMapped:false,addedColliders:0,
-      placement:'Fish and octopus pillow at the original end position, green/yellow pillow on the middle seat clear of the panda and remote',
-      eraNote:'The requested later move is described as 1986; the established later setting remains keyed 1987.'},
-    collisions:'Both needlepoint pillows are supported parts of the existing original sofa and add no collider. Seating and the empty small table retain the shared walk-through behavior.'};
+      placement:'In 1981 the fish and octopus pillow sits at the end, with the green and yellow pillow on the middle seat clear of the panda and remote.',
+      eraNote:'The original needlepoint cushions sit at the ends of the green living room couch in 1987.'},
+    collisions:'Both needlepoint pillows are attached to their sofa and add no collider. Seating and the empty small table retain the shared walk-through behavior.'};
   result.group.userData.scaleRefinement={sourcePhotos:['IMG_0027.jpeg','IMG_0040.jpeg','IMG_0041.jpeg'],globalScaleChanged:false,roomWallsChanged:true,existingFurnitureSizesRetained:true,
     sofa:tvRoomLayout.sofa,eastChair:tvRoomLayout.eastChair,snackTable:tvRoomLayout.snackTable,
     chairDimensions:[.74*.94,.80*.93,1.19*.90],sofaDimensions:[2.08,.86,.98],rugDimensions:[3.12,3.50],
     notes:'The west partition moves 0.65 m toward the kitchen. The sofa, snack table, west corner and north striped chair follow it with their sizes and relative gaps intact. The east chair and fixed TV stay in place, and the unchanged-size rug recenters within the larger room. Interior partition dimensions and object positions remain estimates.'};
   return {...result,notes:[
     'Blue sofa fabric, piped cushions and floor skirt follow IMG_9946.jpeg and IMG_9947.jpeg. The fish/octopus and green/yellow needlepoint pillows use Jared’s later complete supplied images byte-for-byte. Curved mesh UVs exclude the cream photograph backgrounds; sewn geometry and dark cloth backs supply their thickness.',
-    'The two striped wood-framed chairs and plain blue cushion follow IMG_9944.jpeg, IMG_9960.jpeg and IMG_0027.jpeg. Their previously refined 0.696×0.744×1.071 m envelopes and roughly 0.440 m seat height are retained. The east chair now sits square against its wall, reducing its intrusion into the center of the room.',
+    'The striped wood-framed chairs and plain blue cushions follow IMG_9944.jpeg, IMG_9960.jpeg and IMG_0027.jpeg. Their previously refined 0.696×0.744×1.071 m envelopes and roughly 0.440 m seat height are retained. The east chair now sits square against its wall, reducing its intrusion into the center of the room.',
     'The little honey-wood table retains its estimated 0.70×0.55×0.51 m dimensions and moves closer to the sofa for seated use. The 3.12×3.50 m cream/tan rug has the thin brown angular border and dark elongated arrow/diamond motifs from IMG_0027. Exact rug size and hidden design are estimates.',
     'IMG_9947 supplies the original sofa’s black-and-white plush panda in 1981. Jared requests that the center table be completely empty in both years, so its former bowls, popcorn and miniature toys are removed.',
-    'The early teal sofa and both needlepoint pillows reappear against the north living-room wall, facing south, in the existing 1987 setting. They use the identical early-sofa builder and materials; the later pale-blue family-room sofa keeps its own position and rose cushions.',
+    'The green checked sofa from IMG_0377 and the smaller village painting are in the front living room in both years. Matching chairs sit on either side of the TV in both years.',
   ]};
 }

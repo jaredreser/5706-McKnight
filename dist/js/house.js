@@ -788,7 +788,7 @@ export function buildHouse(THREE, site, mats) {
   if(west){
     const previousCategory=category;category='historicalPatioShelf';
     const layout=patioShelves(site);
-    const x=west.x1,z=kitchenDoor.z-1.38,y=layout.topY-.0205;
+    const x=west.x1,z=layout.westShelfZ,y=layout.topY-.0205;
     const iron=fallback(0x35312a,.64);iron.name='Courtyard shelf black iron';
     box('Pale plant ledge on courtyard brick',x+.127,y,z,.254,.041,1.09,m.trim);
     for(const s of [-1,1]){
@@ -815,17 +815,17 @@ export function buildHouse(THREE, site, mats) {
     const blueLid=addMesh('Rounded blue shelf container lid',new THREE.SphereGeometry(1,14,8),blueContainer);
     blueLid.scale.set(.082,.026,.082);blueLid.position.set(x+.124,y+.157,z-.34);
     const pot=addMesh('Small tan patio shelf plant pot',new THREE.CylinderGeometry(.094,.071,.134,18),clay);
-    pot.position.set(x+.124,y+.0875,z+.335);
+    pot.position.set(layout.potX,y+.0875,centerZ);
     const potRim=addMesh('Tan patio plant pot rolled rim',new THREE.TorusGeometry(.089,.009,5,20),clay);
-    potRim.rotation.x=Math.PI/2;potRim.position.set(x+.124,y+.157,z+.335);
+    potRim.rotation.x=Math.PI/2;potRim.position.set(layout.potX,y+.157,centerZ);
     for(let j=0;j<12;j++){
       const a=j*2.4,leaf=addMesh('Small leafy plant on courtyard shelf',new THREE.SphereGeometry(1,7,5),foliage);
       leaf.scale.set(.029,.079,.039);leaf.rotation.set(.5*Math.cos(a),0,-.75*Math.sin(a));
-      leaf.position.set(x+.124+.048*Math.sin(a),y+.182+.018*(j%3),z+.335+.055*Math.cos(a));
+      leaf.position.set(layout.potX+.048*Math.sin(a),y+.182+.018*(j%3),centerZ+.055*Math.cos(a));
     }
-    rearPhotoDetails.windowShelf={wallX:x,centerZ:z,height:y,topY:y+.0205,width:1.09,depth:.254,
-      references:['IMG_0115.jpeg','IMG_0243.jpeg','IMG_0244.jpeg'],contents:['blue container','small plant in a tan pot'],eras:[1981,1987],estimated:true};
-    rearPhotoDetails.bugShelf={id:'family-window-left-shelf',...layout,contents:['blue screened bug box','potted strawberry'],eras:[1981,1987]};
+    rearPhotoDetails.windowShelf={id:'courtyard-west-shelf',wallX:x,centerZ:z,height:y,topY:y+.0205,width:1.09,depth:.254,
+      references:['IMG_0115.jpeg','IMG_0243.jpeg','IMG_0244.jpeg'],contents:['blue container','potted strawberry'],eras:[1981,1987],estimated:true};
+    rearPhotoDetails.bugShelf={id:'family-window-left-shelf',...layout,contents:['blue screened bug box','small plant in a tan pot'],eras:[1981,1987]};
     category=previousCategory;
   }
   windowUnit('small courtyard hall window',hallWindow.x,porchY+hallWindow.sillAboveFloor,rear-.016,

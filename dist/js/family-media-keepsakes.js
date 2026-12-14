@@ -51,7 +51,7 @@ export function buildFamilyMediaKeepsakes(THREE,plan,assets={},supports={}){
   printedCover(book,'A Spell for Chameleon',bookWidth-.001,bookDepth-.001,bookHeight+.00012,assets.chameleonBookTexture,familyDetailArtwork.chameleonBook);
 
   const vhs=kit.item({id:'family-neverending-story-vhs',name:'The NeverEnding Story in its VHS box beside the TV',roomId:'family',
-    x:-.53,z:-10.64,yaw:-.12,width:.136,depth:.213,height:.031,bottom:.0078,category:'detail',symbol:'videotape',collide:false,eras:[1987],
+    x:-.53,z:-10.27,yaw:-.12,width:.136,depth:.213,height:.031,bottom:.0078,category:'detail',symbol:'videotape',collide:false,eras:[1987],
     supportId:'family-geometric-rug',sourcePhotos:['IMG_0314.jpeg'],title:'The NeverEnding Story',pose:'face-up',
     notes:'A separate boxed VHS case beside the Disney collection and Pinocchio. Its supplied front artwork is selected with four-corner UVs to correct the photographed angle. Dimensions and placement are estimates.'});
   for(const y of [.0074,.0226])rounded(vhs,'White molded VHS clamshell half',.135,.0148,.212,0,y,0,white,.003);

@@ -57,8 +57,8 @@ export function addYardToys(THREE,kit,site,localCollider){
 
   {
     const id='photo-large-white-softball';
-    const p=item(id,'Large white plastic softball',-.42,-16.94,.18,.18,.18,{
-      symbol:'ball',notes:'A large white plastic ball beside the photographed red bat, as Jared requests. The 0.18 m diameter, subtle same-color molded seam and exact resting position are reconstruction estimates.'
+    const p=item(id,'Large white plastic softball',-1.065,-17.215,.18,.18,.18,{
+      symbol:'ball',notes:'The white ball lies on the north side of the red bat. The 0.18 m diameter, subtle same-color molded seam and exact resting position are reconstruction estimates.'
     });
     mesh(p,'Large smooth white plastic softball',new THREE.SphereGeometry(.09,28,18),m.ball,0,.0905,0);
     const seamGeometry=new THREE.TorusGeometry(.0901,.00065,5,64);

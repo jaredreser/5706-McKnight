@@ -102,9 +102,11 @@ for(const key of plush){
 assert(get('plush-lion').z>get('plush-cowboy').z&&get('plush-lion').x<get('plush-cowboy').x);
 assert.equal(get('north-painting'),undefined,'The removed landscape cannot remain above Pinocchio and the duck');
 assert(!bedroomVideoArt.some(art=>art.textureKey==='northArt'),'The removed painting should not request its image');
-const airplane=get('airplane-needlepoint'),duck=get('duck'),pinocchio=get('pinocchio');
-assert(airplane.x>duck.x&&airplane.x<duck.x+(pinocchio.x-duck.x)/2,'The airplane hangs just east of the duck, toward Pinocchio');
-assert(airplane.geometryBounds.min[1]>duck.geometryBounds.max[1]+.04,'The entire frame hangs above the duck');
+const airplane=get('airplane-needlepoint'),rocker=get('rocking-chair');
+near(airplane.x,rocker.x);
+assert(airplane.geometryBounds.min[1]>rocker.geometryBounds.max[1]+.04,'Needlepoint clears the rocker');
+assert(airplane.geometryBounds.min[2]>rocker.geometryBounds.max[2],'Frame on the south wall behind the rocker');
+assert(airplane.geometryBounds.max[0]<bounds('window-dressing').min[0],'Frame fits beside the curtains');
 assert(airplane.geometryBounds.max[1]<floorPlan.wallTop-.08,'The relocated frame clears the ceiling');
 const painting=get('desk-painting'),art=painting.geometryBounds;
 assert.equal(painting.artworkAspect,3/4);

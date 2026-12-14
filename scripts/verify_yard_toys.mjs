@@ -95,6 +95,8 @@ await check('red bat and white ball rest together on backyard grass without bloc
   const ballSize=ballBounds.getSize(new THREE.Vector3());
   for(const value of ballSize.toArray())close(value,.18,.002);
   const center=ballBounds.getCenter(new THREE.Vector3());
+  close(bat.position.x,-1,.001);close(bat.position.z,-16.8,.001);
+  assert(center.z<bat.position.z&&center.x<bat.position.x,'The softball lies north and a little left of the stationary bat');
   const gap=Math.min(...batPoints.map(point=>point.distanceTo(center)))-.09;
   assert(gap>.03&&gap<.35,'Ball and bat are adjacent but do not intersect');
   const white=meshes(ball).find(mesh=>/smooth white plastic softball/.test(mesh.name));
