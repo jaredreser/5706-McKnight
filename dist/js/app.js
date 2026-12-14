@@ -19,6 +19,7 @@ import {utilityPosterArtwork} from './kitchen-utility.js';
 import {createBedroomPhotoAssets,bedroomVideoArt} from './bedroom-photo-assets.js';
 import {createTVRoomPhotoAssets} from './tv-room-photo-assets.js';
 import {createClosetToyAssets} from './closet-toy-assets.js';
+import {createDisneyVHSAssets} from './disney-vhs-assets.js';
 import {createTVPhotoSlideshow} from './tv-photo-slideshow.js';
 import {tvPhotoSlides} from './tv-photo-catalog.js';
 import {createDrivingController} from './driving.js';
@@ -88,8 +89,9 @@ const vehicles=buildVehicles(THREE,site);
 const bedroomPhotoAssets=createBedroomPhotoAssets(THREE, [utilityPosterArtwork,bathPicture,...bedroomVideoArt,...hallPrints,...livingMaterials]);
 const tvRoomPhotoAssets=createTVRoomPhotoAssets(THREE);
 const closetToyAssets=createClosetToyAssets(THREE);
+const disneyVHSAssets=createDisneyVHSAssets(THREE);
 const tvSlideshow=createTVPhotoSlideshow(THREE,{slides:tvPhotoSlides});
-const furnishings=buildFurnishings(THREE,site,floorPlan,{...bedroomPhotoAssets,...tvRoomPhotoAssets,...closetToyAssets,tvSlideshow,onTVPowerChange:on=>tvSlideshow.setPlaying(on&&!document.hidden)});
+const furnishings=buildFurnishings(THREE,site,floorPlan,{...bedroomPhotoAssets,...tvRoomPhotoAssets,...closetToyAssets,...disneyVHSAssets,tvSlideshow,onTVPowerChange:on=>tvSlideshow.setPlaying(on&&!document.hidden)});
 const televisionPower=furnishings.interactives.find(target=>target.id==='family-tv-power');
 function refreshTVPlayback(){tvSlideshow.setPlaying(furnishings.getEra()!==2026&&televisionPower.getState().on&&!document.hidden);}
 document.addEventListener('visibilitychange',refreshTVPlayback);
