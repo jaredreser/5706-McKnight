@@ -270,16 +270,16 @@ check('the1987 Volvo stops at the parked Time Machine instead of driving through
   assert(volvo.bounds.max.z<=frame.minZ-.001,'Volvo stays behind the real movable frame');controller.release();
 });
 
-check('the real backyard pool remains solid even though low street curbs are drivable',()=>{
+check('the passable backyard pool leaves the path open to the boundary',()=>{
   const controller=propertyController(),jeep=vehicles.instances.find(v=>v.id==='jeep');
   vehicles.updatePose(jeep,{x:1.55,z:-22,y:site.yardHeight,yaw:0});
   assert.equal(controller.enter(jeep,sidePoint(jeep)),true);
   run(controller,2,{forward:1,boost:true});
   assert.equal(controller.active.speed,0);
-  const poolColliders=backyard.colliders.filter(c=>c.itemId==='backyard-pool');
-  assert.ok(poolColliders.some(c=>c.name===controller.active.lastObstacle),'The collision must come from the actual pool');
-  const poolSouth=Math.max(...poolColliders.map(c=>c.maxZ));
-  assert.ok(jeep.bounds.min.z>poolSouth-.001,'Jeep stays outside the resized pool south edge');
+  const pool=backyard.items.find(i=>i.id==='backyard-pool');
+  assert(!backyard.colliders.some(c=>c.itemId===pool.id),'The inflatable pool must remain passable');
+  assert(jeep.bounds.min.z<pool.geometryBounds.min[2],'The front must cross the far pool edge');
+  assert(jeep.bounds.min.z>site.lot.z0-.01,'The fence beyond the pool must still stop travel');
   controller.release();
 });
 

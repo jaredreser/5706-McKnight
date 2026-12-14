@@ -8,37 +8,53 @@ function coverLettering(THREE,kind){
   const canvas=document.createElement('canvas');canvas.width=512;canvas.height=768;
   const c=canvas.getContext('2d');if(!c)return null;
   c.clearRect(0,0,512,768);c.strokeStyle='#bca56d';c.fillStyle='#dfc68b';
-  c.lineWidth=2;c.strokeRect(34,34,444,700);c.lineWidth=1;c.strokeRect(42,42,428,684);
   c.textAlign='center';c.textBaseline='middle';
   if(kind==='bible'){
+    c.lineWidth=2;c.strokeRect(34,34,444,700);c.lineWidth=1;c.strokeRect(42,42,428,684);
     c.font='bold 61px Georgia, serif';c.fillText('HOLY',256,226,410);c.fillText('BIBLE',256,302,410);
     c.fillRect(184,370,144,2);c.fillRect(211,379,90,1);
+  }else if(kind==='spine'){
+    // Narrow, gold-stamped spine from IMG_0365.
+    c.scale(5,1);c.font='bold 18px Georgia, serif';
+    for(const [i,line] of ['SCIENCE','AND','HEALTH','WITH KEY','TO THE','SCRIPTURES'].entries())
+      c.fillText(line,51,176+i*24,88);
+    c.font='bold 14px Georgia, serif';c.fillText('MARY BAKER EDDY',51,462,89);
+    for(const y of [142,327,540,685])for(let x=3;x<97;x+=8)c.strokeRect(x,y,7,4);
   }else{
-    // Recreate the supplied cover seal with gold lettering and a cross
-    // passing through a crown. Letter spacing follows the circular reference.
-    c.save();c.translate(256,384);
-    const outer=156,inner=127;
-    for(const r of [outer,inner]){c.beginPath();c.lineWidth=3;c.arc(0,0,r,0,Math.PI*2);c.stroke();}
+    // Match the supplied cross-and-crown seal, including the circular inscription.
+    c.save();c.translate(256,384);c.scale(1,.965);
+    c.fillStyle=c.strokeStyle='#ffda83';
+    for(const r of [146,116]){c.beginPath();c.lineWidth=4;c.arc(0,0,r,0,Math.PI*2);c.stroke();}
     function arcText(label,start,end,reverse=false){
-      const chars=Array.from(label);c.font='bold 13px Georgia, serif';
+      const chars=Array.from(label);c.font='bold 18px Arial, sans-serif';
+      const widths=chars.map(ch=>c.measureText(ch).width);
+      const step=(end-start)/widths.reduce((a,b)=>a+b,0);
+      let a=start;
       chars.forEach((ch,i)=>{
-        const a=start+(end-start)*i/Math.max(1,chars.length-1);
-        c.save();c.translate(Math.cos(a)*141,Math.sin(a)*141);
-        c.rotate(a+(reverse?-Math.PI/2:Math.PI/2));c.fillText(ch,0,0);c.restore();
+        const half=step*widths[i]/2;a+=half;
+        c.save();c.translate(Math.cos(a)*131,Math.sin(a)*131);
+        c.rotate(a+(reverse?-Math.PI/2:Math.PI/2));c.fillText(ch,0,0);c.restore();a+=half;
       });
     }
-    arcText('HEAL THE SICK · RAISE THE DEAD',Math.PI*1.04,Math.PI*1.96);
-    arcText('CLEANSE THE LEPERS · CAST OUT DEMONS',Math.PI*.95,Math.PI*.05,true);
-    c.save();c.rotate(.26);
-    c.fillRect(-13,-103,26,205);c.fillRect(-57,-63,114,25);
+    arcText('HEAL THE SICK • RAISE THE DEAD',Math.PI*1.06,Math.PI*1.94);
+    arcText('CLEANSE THE LEPERS • CAST OUT DEMONS',Math.PI*.985,Math.PI*.015,true);
+    for(const x of [-130,130]){c.beginPath();c.arc(x,-10,4,0,Math.PI*2);c.fill();}
+    c.save();c.rotate(.33);
+    c.fillRect(-14,-105,28,207);c.fillRect(-53,-68,106,25);
+    c.fillStyle='#bc843b';
+    for(let x=-11;x<14;x+=5)c.fillRect(x,-103,1.5,203);
     c.restore();
-    c.beginPath();c.moveTo(-57,11);c.lineTo(-43,62);c.quadraticCurveTo(0,80,43,62);c.lineTo(57,11);
-    c.lineTo(29,38);c.lineTo(18,4);c.lineTo(0,35);c.lineTo(-18,4);c.lineTo(-29,38);c.closePath();c.fill();
-    c.strokeStyle='#5e4427';c.lineWidth=2;c.beginPath();c.ellipse(0,57,43,8,0,0,Math.PI*2);c.stroke();
+    c.beginPath();c.moveTo(-40,-11);
+    for(let x=-40;x<40;x+=20)c.quadraticCurveTo(x+10,33,x+20,-11);
+    c.lineTo(29,39);c.quadraticCurveTo(0,48,-29,39);c.closePath();c.fill();
+    for(let x=-40;x<=40;x+=20){c.beginPath();c.arc(x,-11,4,0,Math.PI*2);c.fill();}
+    c.strokeStyle='#845225';c.lineWidth=2;
+    c.beginPath();c.ellipse(0,36,29,6,0,0,Math.PI*2);c.stroke();
+    for(let x=-23;x<=23;x+=11.5){c.beginPath();c.arc(x,23,2.2,0,Math.PI*2);c.stroke();}
     c.restore();
   }
   const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;
-  texture.anisotropy=4;texture.name=kind==='bible'?'Holy Bible gold cover lettering':'Science and Health by Mary Baker Eddy gold cover lettering';
+  texture.anisotropy=4;texture.name=kind==='bible'?'Holy Bible gold cover lettering':kind==='spine'?'Science and Health gold spine title':'Science and Health gold cross and crown';
   return texture;
 }
 
@@ -54,7 +70,6 @@ export function buildLivingReadingBooks(THREE,plan,{support}={}){
   const paper=kit.material('Reading books warm ivory paper edges',0xded5b9,{wood:false,roughness:.96});
   const lines=kit.material('Reading books fine page-edge shading',0xb0a486,{wood:false,roughness:.95});
   const gold=kit.material('Reading books muted gold spine rules',0xb69b5f,{wood:false,metalness:.28,roughness:.52});
-  const bookend=kit.material('Reading books small dark metal bookends',0x303633,{wood:false,metalness:.44,roughness:.62});
   function rounded(parent,name,w,h,d,x,y,z,material,r=.002){
     const geometry=new THREE.BoxGeometry(w,h,d,4,4,4),p=geometry.attributes.position,half=[w/2,h/2,d/2];
     r=Math.min(r,...half.map(v=>v*.42));
@@ -82,7 +97,14 @@ export function buildLivingReadingBooks(THREE,plan,{support}={}){
       kit.box(body,'Fine page edges on the open fore-edge',.0003,h-.010,.00015,w/2-.0024,h/2,z,lines);
       kit.box(body,'Fine page edges at the book head',w-.010,.00015,.00015,.001,h-.0034,z,lines);
     }
-    for(const yy of [.023,h-.025])kit.box(body,'Gold rule across rounded spine',.00035,.0012,d*.77,-w/2-.00105,yy,0,gold);
+    if(def.kind==='science'){
+      const spine=kit.material('Gold title and author on brown leather spine',0xffffff,{wood:false,roughness:.52,transparent:true,alphaTest:.05,depthWrite:false});
+      if(!spine.map)spine.map=coverLettering(THREE,'spine');
+      if(spine.map){
+        const type=kit.mesh(body,'Science and Health spine lettering',new THREE.PlaneGeometry(d-.003,h-.005),spine,-w/2-.00126,h/2,0);
+        type.rotation.y=-Math.PI/2;type.castShadow=false;
+      }
+    }else for(const yy of [.023,h-.025])kit.box(body,'Gold rule across rounded spine',.00035,.0012,d*.77,-w/2-.00105,yy,0,gold);
     const lettering=kit.material(def.title+' legible gold cover title',0xffffff,{wood:false,roughness:.72,transparent:true,alphaTest:.06,depthWrite:false});
     if(!lettering.map)lettering.map=coverLettering(THREE,def.kind);
     if(lettering.map){

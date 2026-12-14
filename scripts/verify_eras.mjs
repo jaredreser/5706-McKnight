@@ -22,7 +22,7 @@ function item(model,id){const found=model.items.find(record=>record.id===id);ass
 function visible(model,id,on){const batches=batchesFor(model,id);assert(batches.length,`Missing geometry for ${id}`);for(const mesh of batches)assert.equal(effectiveVisible(mesh),on,`${id}: batch visibility`);}
 function eraState(model,year,shown=true){
   assert.equal(model.getEra(),year);
-  for(const record of model.items)assert.equal(record.active,record.eras.includes(year),`${record.id}: item era state`);
+  for(const record of model.items)assert.equal(record.active,record.eras.includes(year)&&(record.visibleTo!=='child'||model.getPerspective()!=='parent'),`${record.id}: item era state`);
   for(const collider of model.colliders)assert.equal(collider.enabled,shown&&collider.eras.includes(year),`${collider.furnishingId}: collision era state`);
   for(const mesh of meshes(model.group))if(!shown)assert.equal(effectiveVisible(mesh),false,`${mesh.name}: comparison-hidden geometry`);
 }
@@ -54,7 +54,10 @@ check('playset seats, Time Machine and zip line follow their years without invis
   const travel=backyard.interactives.find(control=>control.id==='driveway-travel');assert(travel);
   for(const year of [1987,1981,1987,1981]){
     backyard.setEra(year);eraState(backyard,year);
-    visible(backyard,'backyard-fort-swings',true);
+    // The timber frame is present in both years. The belt itself is early only.
+    const frame=batchesFor(backyard,'backyard-fort-swings');
+    assert(frame.some(effectiveVisible));
+    for(const mesh of frame)assert.equal(effectiveVisible(mesh),mesh.userData.eras.includes(year));
     visible(backyard,'backyard-toddler-swing',year===1981);
     visible(backyard,'backyard-horse-swing',year===1987);
     visible(backyard,'backyard-child-picnic-table',true);
@@ -63,9 +66,9 @@ check('playset seats, Time Machine and zip line follow their years without invis
     visible(backyard,'backyard-cable-tree',true);
     assert.equal(travel.isAvailable(),year===1987);
     if(year===1981){assert.equal(travel.activate(),null);assert.deepEqual(travelledYears,[]);}
-    for(const [id,expected] of [['backyard-toddler-swing',year===1981],['backyard-horse-swing',year===1987]]){
-      const solids=backyard.colliders.filter(c=>c.itemId===id);assert(solids.length>0);
-      assert(solids.every(c=>c.enabled===expected),`${id}: invisible seat must not obstruct the visitor`);
+    visible(backyard,'backyard-yellow-booster-1981',year===1981);
+    for(const id of ['backyard-toddler-swing','backyard-horse-swing']){
+      assert(!backyard.colliders.some(c=>c.itemId===id),id+' remains passable in both years');
     }
     assert.equal(backyard.colliders.length,originalColliders.length);
     backyard.colliders.forEach((c,i)=>assert.equal(c,originalColliders[i]));

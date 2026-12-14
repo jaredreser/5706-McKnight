@@ -64,7 +64,7 @@ function atSwing(id){
   const swing=backyard.play.swings.find(item=>item.id===id);assert(swing);
   const expected=id==='playset-glider'?'Ride wooden glider':`Swing on ${swing.name.toLowerCase()}`;
   // Find a genuine standing approach using the production profile and every
-  // active app collider. In particular, the glider's front foot bar is solid.
+  // active app collider. The foot bar is now passable.
   for(const radius of [.90,1.05,.75,1.15])for(let i=0;i<32;i++){
     const angle=swing.yaw+Math.PI+i*Math.PI/16;
     const point={x:swing.restSeat.x+Math.sin(angle)*radius,z:swing.restSeat.z+Math.cos(angle)*radius,yaw:swing.yaw,pitch:0};
@@ -105,6 +105,27 @@ check('fort travel landmarks match the real deck, rear treads and slide in both 
   }
 });
 
+check('walk across the bench, pool, ring, slide and swing seats with the whole property loaded',()=>{
+  for(const year of [1981,1987])for(const role of ['parent','child']){
+    fixture(year,role);
+    for(const name of ['child-picnic-table','pool','care-bears-ring','tire-swing','child-swing',
+      'fort-swings','toddler-swing','yellow-trapeze','horse-swing']){
+      const item=backyard.items.find(i=>i.id==='backyard-'+name);assert(item?.walkThrough,name);
+      assert(!colliders.some(c=>c.itemId===item.id),name+' must have no collision volume');
+      if(!item.active||['fort-swings','toddler-swing','yellow-trapeze','horse-swing'].includes(name))continue;
+      for(let i=-10;i<=10;i++){
+        const offset=i*item.depth*.05;
+        assert(clear({x:item.x+Math.sin(item.yaw)*offset,z:item.z+Math.cos(item.yaw)*offset}),year+' '+role+' '+name+' '+i);
+      }
+    }
+    for(const swing of backyard.play.swings)if(swing.isAvailable())assert(clear(swing.restSeat),swing.name);
+    assert(!colliders.some(c=>c.itemId===fort.id&&/slide/i.test(c.name)));
+    assert(colliders.some(c=>c.itemId===fort.id&&c.enabled),'The fort itself remains solid');
+    for(let i=-10;i<=10;i++)assert(clear(world(i*.07,0,-2.65)),year+' slide crossing '+i);
+  }
+  fixture(1987);
+});
+
 check('the existing swing bay changes from the belt to the trapeze without extending the beam',()=>{
   const belt=backyard.play.swings.find(swing=>swing.id==='playset-belt'),trapeze=backyard.play.swings.find(swing=>swing.id==='playset-trapeze'),glider=backyard.play.swings.find(swing=>swing.id==='playset-glider');
   near(belt.restSeat.x,trapeze.restSeat.x);near(belt.restSeat.z,trapeze.restSeat.z);
@@ -113,8 +134,7 @@ check('the existing swing bay changes from the belt to the trapeze without exten
     backyard.setEra(year);assert.equal(belt.isAvailable(),year===1981);assert.equal(trapeze.isAvailable(),year===1987);assert.equal(glider.isAvailable(),year===1987);
     for(const mesh of belt.meshes)assert.equal(mesh.visible,year===1981);
     for(const mesh of trapeze.meshes)assert.equal(mesh.visible,year===1987);
-    for(const solid of belt.colliders)assert.equal(solid.enabled,year===1981);
-    for(const solid of trapeze.colliders)assert.equal(solid.enabled,year===1987);
+    for(const swing of backyard.play.swings)assert.equal(swing.colliders.length,0);
   }
 });
 
@@ -221,17 +241,18 @@ check('both swing years move existing seats, suspension and eye position togethe
   for(const [year,id]of [[1981,'playset-belt'],[1981,'playset-toddler'],[1987,'playset-trapeze'],[1987,'playset-glider']]){
     fixture(year);const swing=atSwing(id),action=target(id==='playset-glider'?/Ride wooden glider/:/Swing on/);
     const mesh=swing.meshes.find(mesh=>mesh.userData.motion==='glider-seat')||swing.meshes[0],restMatrix=mesh.matrix.clone();
-    const solid=swing.colliders[0],restCollider={...solid};
+    assert(clear(swing.restSeat),'The player can stand directly in the resting swing');
     assert.equal(action.activate(player),true);assert.equal(action.activate(player),false);tick(1.50);
     assert.equal(controller.active.kind,'swing');assert(!mesh.matrix.equals(restMatrix));
-    assert(solid.minZ!==restCollider.minZ||solid.minX!==restCollider.minX,'The existing seat collider follows the seat');
+    assert(!colliders.some(c=>c.itemId===swing.itemId),'Movement must not reintroduce a swing barrier');
     const motion=mesh.matrix.clone().multiply(restMatrix.clone().invert());
     const movedSeat=new THREE.Vector3(swing.restSeat.x,swing.restSeat.y,swing.restSeat.z).applyMatrix4(motion);
     const seat=swing.seatPose(0);near(movedSeat.x,seat.x);near(movedSeat.y,seat.y);near(movedSeat.z,seat.z);
     const offset=Math.min(.72,Math.max(.25,person.eyeHeight*.68));
     near(new THREE.Vector3(player.x,player.y,player.z).distanceTo(new THREE.Vector3(seat.x,seat.y,seat.z)),offset);
     const leave=target(/Get off/).activate(player);assert(leave);assert.equal(controller.active,null);assert(clear(leave));
-    assert(mesh.matrix.equals(restMatrix),'Existing mesh returns to its rest transform');near(solid.minX,restCollider.minX);near(solid.minZ,restCollider.minZ);
+    assert(mesh.matrix.equals(restMatrix),'Existing mesh returns to its rest transform');
+    assert(clear(swing.restSeat),'The dismounted seat stays passable');
   }
 });
 

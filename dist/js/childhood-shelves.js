@@ -98,30 +98,41 @@ export function buildRedShelves(parts){
     arc(shelf,'Hanging moccasin lace',brown,[[x,1.54,.043],[x,1.505,.129],[x,1.46,.187],[x+.011,1.39,.191],[x-.005,1.30,.184]],.0035);
     oval(shelf,'End bead',brass,x-.005,1.3,.184,.007,.014,.008);
   }
-  // The close-up shows smooth elongated molded purple glass rather than
-  // angular gemstone facets. Preserve the two established ornaments and scale.
-  const crystal=material('Polished translucent lavender crystal bird',0xa176bd,{wood:false,roughness:.12,metalness:.08,transparent:true,opacity:.86,depthWrite:false}),
-    light=material('Pale lavender crystal foot and tail',0xc9aadd,{wood:false,roughness:.10,metalness:.06,transparent:true,opacity:.81,depthWrite:false}),
-    wing=material('Deep violet molded wing relief',0x79539a,{wood:false,roughness:.18,metalness:.06,transparent:true,opacity:.90,depthWrite:false});
-  const birds=toy('crystal-birds','Two purple crystal birds',.659,1.44,0,.298,.213,.197,'IMG_0167.jpeg');
-  // The 1981 red shelf location is occupied by the photographed changing
-  // dresser. Put the same ornaments safely on the existing nursery drawer chest.
+  // IMG_0367 shows one continuous sweep of lavender glass up to the forehead.
+  // Stagger the pair so the tails clear both the other bird and the moccasins.
+  const crystal=material('Polished translucent lavender crystal bird',0xb18cbe,{wood:false,roughness:.12,metalness:.08,transparent:true,opacity:.78,depthWrite:false}),
+    light=material('Pale lavender crystal foot and tail',0xd2bdda,{wood:false,roughness:.10,metalness:.06,transparent:true,opacity:.73,depthWrite:false}),
+    wing=material('Deep violet molded wing relief',0x73448b,{wood:false,roughness:.15,metalness:.07,transparent:true,opacity:.78,depthWrite:false});
+  const birds=toy('crystal-birds','Two purple crystal birds',.68,1.44,0,.32,.204,.247,'IMG_0367(1).jpeg');
   const earlyBirds=item({id:'child-crystal-birds-1981',name:'Two purple crystal birds on the nursery drawer chest',x:5.52,z:-4.45,
-    width:.30,depth:.21,height:.213,bottom:.82,yaw:Math.PI,eras:[1981],supportId:'child-drawers',
-    sourcePhoto:'IMG_0367(1).jpeg',notes:'Early placement inferred on the existing chest, avoiding the 1981 changing dresser and soldier lamp.'});
-  for(const pair of [birds,earlyBirds])for(const s of [-1,1]){
-    const q=group(pair,'Smooth purple glass bird',s*.073,0,s*.018,Math.PI/2-s*.22);
-    if(s>0)q.scale.setScalar(.81);
-    const glass=(name,m,x,y,z,a,b,c)=>{const g=oval(q,name,m,x,y,z,a,b,c,16);g.castShadow=false;return g;};
-    cylinder(q,'Low clear flared crystal pedestal',.027,.045,.023,0,.0115,0,light,20).castShadow=false;
-    glass('Tapered glass stem',light,0,.045,0,.021,.033,.023);
-    glass('Elongated oval glass body',crystal,0,.111,.004,.038,.076,.045).rotation.x=.43;
-    glass('Rounded glass head',crystal,0,.169,.035,.029,.035,.033);
-    glass('Swept slender glass tail',light,0,.075,-.064,.023,.014,.062).rotation.x=-.15;
-    rod(q,'Small clear glass beak',light,[0,.166,.061],[0,.162,.083],.010,.002,10).castShadow=false;
+    width:.32,depth:.247,height:.204,bottom:.82,eras:[1981],supportId:'child-drawers',
+    sourcePhoto:'IMG_0367(1).jpeg',notes:'Early placement inferred on the existing chest, clear of the changing dresser and soldier lamp.'});
+  // Radius, elevation and forward offset for each glass cross section.
+  const profile=[[0,.052,-.018],[.015,.056,-.018],[.025,.064,-.016],[.033,.079,-.011],
+    [.037,.098,-.003],[.037,.116,.005],[.034,.134,.013],[.031,.151,.021],
+    [.029,.166,.029],[.028,.177,.034],[.025,.187,.037],[.019,.196,.038],[.011,.201,.038],[0,.203,.038]];
+  const glassBody=new T.LatheGeometry(profile.map(([r,y])=>new T.Vector2(r,y)),24);
+  const pos=glassBody.attributes.position;
+  for(let i=0;i<pos.count;i++)pos.setZ(i,pos.getZ(i)*1.19+profile[i%profile.length][2]);
+  glassBody.computeVertexNormals();
+  for(const pair of [birds,earlyBirds])for(const small of [false,true]){
+    const q=group(pair,'Smooth purple glass bird',small?.074:-.064,0,small?.065:-.041,small?1.22:.98);
+    if(small)q.scale.setScalar(.81);
+    mesh(q,'Swept glass body and head',glassBody,crystal).castShadow=false;
+    const stem=[[0,0],[.039,0],[.042,.004],[.041,.011],[.029,.017],[.019,.023],[.015,.043],[.020,.064],[0,.072]];
+    mesh(q,'Clear flared pedestal and stem',new T.LatheGeometry(stem.map(v=>new T.Vector2(...v)),20),light).castShadow=false;
+    const tail=new T.SphereGeometry(1,18,10),p=tail.attributes.position;
+    for(let i=0;i<p.count;i++){
+      const t=(1-p.getZ(i))/2;
+      p.setXYZ(i,p.getX(i)*(.026-.014*t),p.getY(i)*(.016-.009*t)+.064+.012*(t-.6)**2,-.019-.100*t);
+    }
+    tail.computeVertexNormals();mesh(q,'Tapering glass tail',tail,light).castShadow=false;
+    rod(q,'Small clear glass beak',light,[0,.177,.063],[0,.171,.081],.009,.001,12).castShadow=false;
     for(const side of [-1,1]){
-      glass('Recessed violet wing',wing,side*.031,.116,-.006,.009,.046,.025).rotation.x=.44;
-      oval(q,'Small dark eye',black,side*.023,.179,.047,.0035,.0035,.0035,8).castShadow=false;
+      const x=side*.034;
+      oval(q,'Molded wing',crystal,x,.12,.002,.008,.049,.022,16).rotation.x=.46;
+      arc(q,'Violet inset feather',wing,[[x,.083,-.024],[x*1.21,.105,-.016],[x*1.22,.132,-.002],[x*.91,.155,.016]],.003).castShadow=false;
+      oval(q,'Small dark eye',black,side*.023,.182,.049,.0035,.0035,.0035,8).castShadow=false;
     }
   }
   buildAlphie(parts,toy);
