@@ -351,7 +351,7 @@ export function buildHouse(THREE, site, mats) {
       // Trim only those redundant render faces; collision bounds stay intact.
       omitBoxFaces(box(name+' '+label,cx,(y0+y1)/2,cz,sx,y1-y0,sz,m.brick),omitFaces);
       omitBoxFaces(box(name+' interior finish '+label,cx+nx*(thickness/2+0.003),(y0+y1)/2,cz+nz*(thickness/2+0.003),alongX?sx:0.012,y1-y0,alongX?0.012:sz,insideWall),omitFaces);
-      colliders.push({name:name+' '+label,minX:cx-sx/2,maxX:cx+sx/2,minZ:cz-sz/2,maxZ:cz+sz/2,minY:y0,maxY:y1});
+      colliders.push({name:name+' '+label,opaqueAxis:alongX?'z':'x',minX:cx-sx/2,maxX:cx+sx/2,minZ:cz-sz/2,maxZ:cz+sz/2,minY:y0,maxY:y1});
     }
     let cursor=low;
     for(const opening of ordered){
@@ -1174,11 +1174,13 @@ export function buildHouse(THREE, site, mats) {
     const partCategory=o.userData.category||'shell';
     const key=partCategory+'-'+o.material.uuid+'-'+Number(o.castShadow)+'-'+Number(o.receiveShadow);
     let batch=batches.get(key);
-    if(!batch){batch={category:partCategory,material:o.material,shadow:o.castShadow,receive:o.receiveShadow,parts:[],positions:[],normals:[],uvs:[]};batches.set(key,batch);}
-    const geometry=(o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone());
+    if(!batch){batch={category:partCategory,material:o.material,shadow:o.castShadow,receive:o.receiveShadow,parts:[],positions:[],normals:[],uvs:[],indices:[]};batches.set(key,batch);}
+    const geometry=o.geometry.clone();
     geometry.applyMatrix4(o.matrixWorld);
     const position=geometry.attributes.position, normal=geometry.attributes.normal, uv=geometry.attributes.uv;
     batch.parts.push(o.name);
+    const offset=batch.positions.length/3,count=geometry.index?.count??position.count;
+    for(let i=0;i<count;i++)batch.indices.push(offset+(geometry.index?geometry.index.getX(i):i));
     for(let i=0;i<position.count;i++){
       batch.positions.push(position.getX(i),position.getY(i),position.getZ(i));
       batch.normals.push(normal.getX(i),normal.getY(i),normal.getZ(i));
@@ -1209,6 +1211,7 @@ export function buildHouse(THREE, site, mats) {
     geo.setAttribute('position',new THREE.Float32BufferAttribute(batch.positions,3));
     geo.setAttribute('normal',new THREE.Float32BufferAttribute(batch.normals,3));
     geo.setAttribute('uv',new THREE.Float32BufferAttribute(batch.uvs,2));
+    geo.setIndex(batch.indices);
     const parent=categories[batch.category];
     if(parent.parent===categories.frontDoor||parent.userData.pivot){
       geo.translate(-parent.position.x,-parent.position.y,-parent.position.z);

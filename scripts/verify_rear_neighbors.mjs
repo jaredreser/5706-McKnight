@@ -131,7 +131,12 @@ check('neighborhood forwards Baby, Child and Parent roles without changing the s
   for(const year of [1981,1987,2026])for(const role of ['baby','child','parent']){
     model.setEra(year);assert.equal(model.setPerspective(role),role);assert.equal(model.getPerspective(),role);
     assert.equal(model.metadata.perspective,role);assert.equal(model.metadata.sleepingLabrador.perspective,role);
-    assert.equal(model.interactives.find(item=>item.id==='neighbor-onyx').isAvailable(),role!=='parent');
+    // Perspective no longer hides Onyx. Visibility optimizations must
+    // preserve the interaction and respect a genuinely hidden parent.
+    const dog=model.interactives.find(item=>item.id==='neighbor-onyx');
+    assert.equal(dog.isAvailable(),true);
+    model.group.visible=false;assert.equal(dog.isAvailable(),false);
+    model.group.visible=true;assert.equal(dog.isAvailable(),true);
   }
   assert.throws(()=>model.setPerspective('visitor'),/parent, child or baby/);
 });

@@ -44,17 +44,28 @@ export function buildNeighborhood(THREE,site,mats={}){
   const rearFenceWood=material('Neighbor weathered cedar garden fences',0x92795e,{roughness:.96});
   const batches=new Map(),matrix=new THREE.Matrix4(),dummy=new THREE.Object3D(),growthBatches=[],growthInstances=[],inferredPineMeshes=[];
   let activeVegetation=null,activeRearContext=null;
+  // An oak's trunk and sprays grow about the same anchor. Group them
+  // spatially so the whole street need not draw through a small window.
+  function grove(root){
+    const [x,,z]=root.anchor;
+    return Math.floor((x+12)/42)+','+Math.floor((z+10)/28);
+  }
   function addGeometry(geometry,mat,label,transform=null){
-    let g=geometry.index?geometry.toNonIndexed():geometry.clone();if(transform)g.applyMatrix4(transform);
+    const g=geometry.clone();if(transform)g.applyMatrix4(transform);
     if(!g.attributes.normal)g.computeVertexNormals();
     const p=g.attributes.position,n=g.attributes.normal,uv=[];
     for(let i=0;i<p.count;i++){
       const nx=Math.abs(n.getX(i)),ny=Math.abs(n.getY(i)),nz=Math.abs(n.getZ(i));
       uv.push((nx>nz?p.getZ(i):p.getX(i))/(mat===brick?.92:1),ny>.8?p.getZ(i):(p.getY(i)/(mat===brick?.60:1)));
     }
-    if(!batches.has(mat))batches.set(mat,{positions:[],normals:[],uvs:[],parts:[],growthRanges:[],rearContextRanges:[]});
-    const b=batches.get(mat);if(activeVegetation)b.growthRanges.push({start:b.positions.length/3,count:p.count,root:activeVegetation});
+    const key=mat===bark&&activeVegetation?'oak:'+grove(activeVegetation):mat;
+    if(!batches.has(key))batches.set(key,{mat,positions:[],normals:[],uvs:[],indices:[],parts:[],growthRanges:[],rearContextRanges:[]});
+    const b=batches.get(key);if(activeVegetation)b.growthRanges.push({start:b.positions.length/3,count:p.count,root:activeVegetation});
     if(activeRearContext)b.rearContextRanges.push({id:activeRearContext,start:b.positions.length/3,count:p.count});
+    // Keep the original shared vertices within each primitive. Growth
+    // and era ranges above still index vertices, independent of triangles.
+    const offset=b.positions.length/3,count=g.index?.count??p.count;
+    for(let i=0;i<count;i++)b.indices.push(offset+(g.index?g.index.getX(i):i));
     b.positions.push(...p.array);b.normals.push(...n.array);b.uvs.push(...uv);b.parts.push(label);g.dispose();geometry.dispose();
   }
   function box(name,w,h,d,x,y,z,mat=trim,yaw=0){
@@ -263,8 +274,9 @@ export function buildNeighborhood(THREE,site,mats={}){
   const corner=config.junction?addStreetCorner(THREE,site,fixtures):null;
   const dogFence=westNeighbor?closeDogYard(THREE,site,westNeighbor,fixtures):null;
 
-  for(const [mat,b]of batches){
-    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(b.positions,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(b.normals,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(b.uvs,2));g.computeBoundingBox();g.computeBoundingSphere();
+  for(const b of batches.values()){
+    const mat=b.mat;
+    const g=new THREE.BufferGeometry();g.setIndex(b.indices);g.setAttribute('position',new THREE.Float32BufferAttribute(b.positions,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(b.normals,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(b.uvs,2));g.computeBoundingBox();g.computeBoundingSphere();
     const mesh=new THREE.Mesh(g,mat);mesh.name=mat.name;mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData={monochrome:true,parts:b.parts,rearContextRanges:b.rearContextRanges};group.add(mesh);
     if(mat===pineBark){mesh.userData.eras=[1987,2026];inferredPineMeshes.push(mesh);}
     if(b.growthRanges.length)growthBatches.push({mesh,positions:new Float32Array(g.attributes.position.array),normals:new Float32Array(g.attributes.normal.array),ranges:b.growthRanges});
@@ -282,8 +294,18 @@ export function buildNeighborhood(THREE,site,mats={}){
     if(mat===pineLeaf||mat===pineNeedles){mesh.userData.eras=[1987,2026];inferredPineMeshes.push(mesh);}
     growthInstances.push({mesh,transforms,roots:transforms.growthRoots});
   }
-  instances('Batched mature gray oak crowns',clusterGeometry,leaf,leafTransforms,leafColors);
-  instances('Batched airy gray leaf sprays',sprayGeometry,leafDetail,sprayTransforms,sprayColors);
+  function oakInstances(name,geometry,mat,transforms,colors){
+    const groups=new Map();
+    transforms.forEach((matrix,i)=>{
+      const root=transforms.growthRoots[i],key=grove(root);
+      if(!groups.has(key))groups.set(key,{poses:Object.assign([],{growthRoots:[]}),tones:[]});
+      const {poses,tones}=groups.get(key);
+      poses.push(matrix);poses.growthRoots.push(root);tones.push(colors[i]);
+    });
+    for(const {poses,tones} of groups.values())instances(name,geometry,mat,poses,tones);
+  }
+  oakInstances('Batched mature gray oak crowns',clusterGeometry,leaf,leafTransforms,leafColors);
+  oakInstances('Batched airy gray leaf sprays',sprayGeometry,leafDetail,sprayTransforms,sprayColors);
   instances('Batched low gray foundation hedges',clusterGeometry,leaf,hedgeTransforms,hedgeColors);
   instances('Batched photographed gray pine tufts',clusterGeometry,pineLeaf,pineTransforms,pineColors);
   const needlePositions=[];

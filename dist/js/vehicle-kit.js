@@ -213,13 +213,15 @@ export function carTools(THREE,name,paintColor){
     work.updateMatrixWorld(true);const batches=new Map();
     work.traverse(o=>{
       if(!o.isMesh)return;const key=o.material.uuid+'-'+Number(o.castShadow);let b=batches.get(key);
-      if(!b){b={m:o.material,shadow:o.castShadow,p:[],n:[],uv:[],parts:[]};batches.set(key,b);}
-      const g=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();g.applyMatrix4(o.matrixWorld);const p=g.attributes.position,n=g.attributes.normal,uv=g.attributes.uv;b.parts.push(o.name);
+      if(!b){b={m:o.material,shadow:o.castShadow,p:[],n:[],uv:[],indices:[],parts:[]};batches.set(key,b);}
+      const g=o.geometry.clone();g.applyMatrix4(o.matrixWorld);const p=g.attributes.position,n=g.attributes.normal,uv=g.attributes.uv;b.parts.push(o.name);
+      const offset=b.p.length/3,count=g.index?.count??p.count;
+      for(let i=0;i<count;i++)b.indices.push(offset+(g.index?g.index.getX(i):i));
       for(let i=0;i<p.count;i++){b.p.push(p.getX(i),p.getY(i),p.getZ(i));b.n.push(n.getX(i),n.getY(i),n.getZ(i));b.uv.push(uv?.getX(i)??0,uv?.getY(i)??0);}g.dispose();
     });
     const group=new THREE.Group();group.name=name;
     for(const b of batches.values()){
-      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(b.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(b.n,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(b.uv,2));g.computeBoundingSphere();const mesh=new THREE.Mesh(g,b.m);mesh.name=name+' '+b.m.name;mesh.castShadow=b.shadow;mesh.receiveShadow=true;mesh.userData.parts=b.parts;group.add(mesh);
+      const g=new THREE.BufferGeometry();g.setIndex(b.indices);g.setAttribute('position',new THREE.Float32BufferAttribute(b.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(b.n,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(b.uv,2));g.computeBoundingSphere();const mesh=new THREE.Mesh(g,b.m);mesh.name=name+' '+b.m.name;mesh.castShadow=b.shadow;mesh.receiveShadow=true;mesh.userData.parts=b.parts;group.add(mesh);
     }
     work.traverse(o=>{if(o.isMesh)o.geometry.dispose();});
     group.userData.vehicle={name,dimensions,referenceNotes,authoredGeometry:true};

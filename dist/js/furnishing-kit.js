@@ -101,30 +101,45 @@ export function createFurnishingKit(THREE,plan,name='Interior furnishings'){
       // Keep each moving linkage or hanger together after batching by material.
       const motion=object.userData.motion||owner?.motion||'';
       const key=`${motion}:${eras.join(',')}:${Number(monochrome)}:${object.material.uuid}:${Number(object.castShadow)}:${Number(object.receiveShadow)}`;
-      if(!batches.has(key))batches.set(key,{material:object.material,eras,monochrome,motion,furnishingIds:new Set(),cast:object.castShadow,receive:object.receiveShadow,positions:[],normals:[],uvs:[],parts:[]});
-      const b=batches.get(key),g=object.geometry.index?object.geometry.toNonIndexed():object.geometry.clone();g.applyMatrix4(object.matrixWorld);
+      if(!batches.has(key))batches.set(key,{material:object.material,eras,monochrome,motion,furnishingIds:new Set(),cast:object.castShadow,receive:object.receiveShadow,positions:[],normals:[],uvs:[],indices:[],parts:[]});
+      // Keep each primitive's own shared vertices and seams. Offsetting its
+      // indices preserves the exact triangle order without welding surfaces.
+      const b=batches.get(key),g=object.geometry.clone();g.applyMatrix4(object.matrixWorld);
       // Reflected joinery loses its negative scale when batched. Preserve the
       // front of each triangle and keep position, normals and UVs together.
       if(object.matrixWorld.determinant()<0){
-        for(const {array,itemSize:k,count} of Object.values(g.attributes)){
-          for(let i=0;i<count;i+=3)for(let j=i*k;j<(i+1)*k;j++){
-            const tmp=array[j];array[j]=array[j+k];array[j+k]=tmp;
+        if(g.index){
+          for(let i=0;i<g.index.count;i+=3){
+            const first=g.index.getX(i);g.index.setX(i,g.index.getX(i+1));g.index.setX(i+1,first);
+          }
+        }else{
+          for(const {array,itemSize:k,count} of Object.values(g.attributes)){
+            for(let i=0;i<count;i+=3)for(let j=i*k;j<(i+1)*k;j++){
+              const tmp=array[j];array[j]=array[j+k];array[j+k]=tmp;
+            }
           }
         }
       }
       if(owner)b.furnishingIds.add(owner.id);
-      const p=g.attributes.position,n=g.attributes.normal,uv=g.attributes.uv;
+      const p=g.attributes.position,n=g.attributes.normal,uv=g.attributes.uv,offset=b.positions.length/3;
       for(let i=0;i<p.count;i++){b.positions.push(p.getX(i),p.getY(i),p.getZ(i));b.normals.push(n?.getX(i)??0,n?.getY(i)??1,n?.getZ(i)??0);b.uvs.push(uv?.getX(i)??0,uv?.getY(i)??0);}
+      const count=g.index?.count??p.count;
+      for(let i=0;i<count;i++)b.indices.push(offset+(g.index?g.index.getX(i):i));
       b.parts.push(object.name);g.dispose();source.push(object);
     });
     for(const object of source){object.parent.remove(object);object.geometry.dispose();}
     for(const {object} of pending)group.remove(object);
     const renderBatches=[];
     for(const b of batches.values()){
-      const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(b.positions,3));geometry.setAttribute('normal',new THREE.Float32BufferAttribute(b.normals,3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(b.uvs,2));geometry.computeBoundingSphere();
+      const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(b.positions,3));geometry.setAttribute('normal',new THREE.Float32BufferAttribute(b.normals,3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(b.uvs,2));geometry.setIndex(b.indices);geometry.computeBoundingSphere();
       const object=new THREE.Mesh(geometry,b.material);object.name=`${name}: ${b.material.name}`;
       object.userData={motion:b.motion,parts:b.parts,eras:b.eras,monochrome:b.monochrome,furnishingIds:[...b.furnishingIds]};
-      object.castShadow=b.cast;object.receiveShadow=b.receive;group.add(object);renderBatches.push(object);
+      object.castShadow=b.cast;object.receiveShadow=b.receive;
+      // Static batches have baked world-space geometry and an identity local
+      // matrix. Their world matrices still follow a moving parent, including
+      // the racing cars. Tagged linkages retain their existing motion path.
+      if(!b.motion){object.updateMatrix();object.matrixAutoUpdate=false;}
+      group.add(object);renderBatches.push(object);
     }
     function applyEra(){
       for(const object of renderBatches)object.visible=visible&&object.userData.eras.includes(currentYear);
