@@ -1,5 +1,6 @@
 // Scene and placement regressions using the production Three.js models.
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import * as T from '../dist/vendor/three.module.min.js';
 import {site} from '../dist/js/site.js';
 import {floorPlan} from '../dist/js/floorplan.js';
@@ -30,15 +31,39 @@ for(let i=0;i<120;i++){
     assert(Math.abs(x)>.65+.09||Math.abs(z)>.36+.09);
   }
 }
+function countParts(root,name){
+  let count=0;
+  root.traverse(o=>{count+=o.userData.parts?.filter(part=>part===name).length??0;});
+  return count;
+}
+assert.equal(countParts(winter.group,'Felt stocking'),4);
+assert.equal(countParts(winter.group,'Candy cane'),10);
+assert(countParts(winter.group,'Folded star')>=9);
+const markup=readFileSync(new URL('../dist/index.html',import.meta.url),'utf8');
+assert.doesNotMatch(markup,/id="(?:birthday-jumps|visit-birthday|visit-cake|draw-crayons)"/);
+assert.match(markup,/id="crayon-pad"/);
+assert.match(markup,/id="visit-train"/);
 const party=buildBirthday(T);
+assert.equal(countParts(party.party,'Happy Birthday'),0);
+assert.equal(countParts(party.group,'Happy Birthday'),4);
+assert(countParts(party.group,'Party balloon')>55);
+assert.equal(countParts(party.party,'Crayon'),16);
+assert.equal(countParts(party.serving,'Folding tabletop'),1);
+party.show(false);assert(!party.group.visible);
+party.show(true);assert(party.group.visible);
 for(const year of [1981,1987,1981]){
   party.setYear(year);
   const {x,z}=playsetEraPoses[year];
   assert.equal(party.fort.position.x,x);assert.equal(party.fort.position.z,z);
   const bounds=new T.Box3().setFromObject(party.cake);
-  assert(Math.abs(bounds.min.y-(year===1981?.921:.905))<.002);
-  assert(bounds.min.z>-13.65+(year===1981?0:.22));
-  assert(Math.hypot(bounds.max.x+.8,bounds.max.z+13.65)<.60);
+  const table=new T.Box3().setFromObject(party.serving);
+  const writing=new T.Box3().setFromObject(party.party);
+  const gap=Math.hypot(writing.min.x-table.max.x,table.min.z-writing.max.z);
+  assert(gap>.9&&gap<1.5,'About four feet of grass between the two tables');
+  assert(Math.abs(bounds.min.y-(table.min.y+.736))<.002);
+  assert(bounds.max.x-bounds.min.x>.71,'Keep the full-size cake in both years');
+  assert(bounds.min.z>table.min.z&&bounds.max.z<table.max.z&&bounds.min.x>table.min.x&&bounds.max.x<table.max.x);
+  assert(bounds.max.z<-16,'The cake stays off the patio');
 }
 assert(earlyPoolCenter.x-.72>playsetEraPoses[1981].x+1.24);
 assert(earlyPoolCenter.z-.72>playsetEraPoses[1981].z+.9);
@@ -57,4 +82,4 @@ lighting.apply('sunset');assert(!scene.getObjectByName('Moon').parent.visible);
 assert.equal(scene.background.getHex(),0xffb054);
 lighting.apply('day');assert.deepEqual(sky.geometry.attributes.color.array,before);
 assert.equal(scene.background.getHex(),daylightSky.horizon);
-console.log('PASS Christmas train, door wreaths, outdoor snow, party table, fort, pool, cake clearance and light transitions');
+console.log('PASS Christmas train, door wreaths, outdoor snow, stockings, candy canes, signs, balloons, crayon table, fort, pool, cake table clearance and light transitions');

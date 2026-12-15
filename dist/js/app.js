@@ -343,14 +343,14 @@ canvas.addEventListener('webglcontextrestored',()=>{
 });
 let tapStart=null;
 function pointerDown(e){
-  if(computerArcade.active||recordCollection.active)return;
+  if(computerArcade.active||recordCollection.active||occasions.drawing)return;
   if(e.target!==canvas)return;frameBudget.wake(performance.now());canvas.setPointerCapture(e.pointerId);touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
   drag={id:e.pointerId,x:e.clientX,y:e.clientY,button:e.button};
   tapStart={x:e.clientX,y:e.clientY,moved:false};
   if(touches.size===2){const p=[...touches.values()];pinchDistance=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);}
 }
 function pointerMove(e){
-  if(computerArcade.active||recordCollection.active)return;
+  if(computerArcade.active||recordCollection.active||occasions.drawing)return;
   if(!touches.has(e.pointerId))return;frameBudget.wake(performance.now());touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(tapStart&&Math.hypot(e.clientX-tapStart.x,e.clientY-tapStart.y)>6)tapStart.moved=true;
   if(touches.size===2){if(tapStart)tapStart.moved=true;const p=[...touches.values()],d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);if(pinchDistance>0){const f=pinchDistance/d;if(isPlan()){ortho.zoom=THREE.MathUtils.clamp(ortho.zoom/f,.45,6);ortho.updateProjectionMatrix();}else distance=THREE.MathUtils.clamp(distance*f,6,110);}pinchDistance=d;drag=null;return;}
@@ -369,10 +369,11 @@ function pointerUp(e){
   touches.delete(e.pointerId);drag=null;pinchDistance=0;tapStart=null;
 }
 canvas.addEventListener('pointerdown',pointerDown);canvas.addEventListener('pointermove',pointerMove);canvas.addEventListener('pointerup',pointerUp);canvas.addEventListener('pointercancel',pointerUp);canvas.addEventListener('contextmenu',e=>e.preventDefault());
-canvas.addEventListener('wheel',e=>{e.preventDefault();if(computerArcade.active||recordCollection.active)return;frameBudget.wake(performance.now());const f=Math.exp(e.deltaY*.001);if(isPlan()){ortho.zoom=THREE.MathUtils.clamp(ortho.zoom/f,.45,6);ortho.updateProjectionMatrix();}else if(view==='walk'){if(!driving.active&&!cycles.active&&!play.active&&!timeTravel.active)moveWalk(0,-Math.sign(e.deltaY)*.20*(currentProfile().isCrawling?.2:1));}else distance=THREE.MathUtils.clamp(distance*f,6,110);},{passive:false});
+canvas.addEventListener('wheel',e=>{e.preventDefault();if(computerArcade.active||recordCollection.active||occasions.drawing)return;frameBudget.wake(performance.now());const f=Math.exp(e.deltaY*.001);if(isPlan()){ortho.zoom=THREE.MathUtils.clamp(ortho.zoom/f,.45,6);ortho.updateProjectionMatrix();}else if(view==='walk'){if(!driving.active&&!cycles.active&&!play.active&&!timeTravel.active)moveWalk(0,-Math.sign(e.deltaY)*.20*(currentProfile().isCrawling?.2:1));}else distance=THREE.MathUtils.clamp(distance*f,6,110);},{passive:false});
 const gameKeys=new Set(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD','Space','ShiftLeft','ShiftRight','KeyB']);
 window.addEventListener('keydown',e=>{
   frameBudget.wake(performance.now());
+  if(occasions.drawing)return;
   if(recordCollection.active){recordCollection.handleKeyDown(e);return;}
   if(computerArcade.active){computerArcade.handleKeyDown(e);return;}
   const focusedUI=e.target instanceof Element?e.target.closest('button,input,select,textarea,a,[contenteditable="true"]'):null;
@@ -398,10 +399,10 @@ function resetControls(){
   goldfishVisitActive=false;
 }
 function setJoy(e){frameBudget.wake(performance.now());const r=$('#joystick').getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/36,y=(e.clientY-r.top-r.height/2)/36;const d=Math.hypot(x,y);if(d>1){x/=d;y/=d;}input.setJoystick(x,y,performance.now());$('#joystick-knob').style.transform=`translate(${x*32}px,${y*32}px)`;}
-$('#joystick').addEventListener('pointerdown',e=>{if(joyId!==null||recordCollection.active||computerArcade.active)return;joyId=e.pointerId;e.currentTarget.setPointerCapture(joyId);setJoy(e);e.preventDefault();});
+$('#joystick').addEventListener('pointerdown',e=>{if(joyId!==null||recordCollection.active||computerArcade.active||occasions.drawing)return;joyId=e.pointerId;e.currentTarget.setPointerCapture(joyId);setJoy(e);e.preventDefault();});
 $('#joystick').addEventListener('pointermove',e=>{if(e.pointerId===joyId)setJoy(e);});
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])$('#joystick').addEventListener(ev,e=>{if(e.pointerId!==joyId)return;joyId=null;input.setJoystick(0,0,performance.now());$('#joystick-knob').style.transform='';});
-$('#interact').addEventListener('click',()=>{interact();if(!computerArcade.active&&!recordCollection.active)canvas.focus({preventScroll:true});});
+$('#interact').addEventListener('click',()=>{interact();if(!computerArcade.active&&!recordCollection.active&&!occasions.drawing)canvas.focus({preventScroll:true});});
 $('#time-machine-travel').addEventListener('click',()=>{beginTimeTravel();canvas.focus({preventScroll:true});});
 let bellAudio=null;
 function ringTricycleBell(){
@@ -489,7 +490,7 @@ function visibleInteraction(target){
   return true;
 }
 function interactionTarget(){
-  if(view!=='walk'||timeTravel.active||computerArcade.active||recordCollection.active)return null;
+  if(view!=='walk'||timeTravel.active||computerArcade.active||recordCollection.active||occasions.drawing)return null;
   if(driving.active)return {kind:'exit',label:'Get out'};
   if(cycles.active){const target=cycles.interactionTarget(playerPose());return target?{kind:'cycle',target,label:target.label}:null;}
   if(play.active){const target=play.interactionTarget(playerPose());return target?{kind:'play',target,label:target.label}:null;}
@@ -498,7 +499,7 @@ function interactionTarget(){
   if(currentProfile().canRideCycles){const target=cycles.interactionTarget(playerPose());if(target)return {kind:'cycle',target,label:target.label};}
   if(currentProfile().canPlay){const target=play.interactionTarget(playerPose());if(target)return {kind:'play',target,label:target.label};}
   let nearest=null,distance=Infinity;
-  const targets=[...(furnishings.group.visible?furnishings.interactives:[]),...interior.closet.interactives,...interior.bedroomCloset.interactives,...interior.closetDoors.interactives,...(backyard.group.visible?backyard.interactives:[]),...(house.garage?.interactives||[]),...(neighborhood.interactives||[])];
+  const targets=[...(furnishings.group.visible?furnishings.interactives:[]),...interior.closet.interactives,...interior.bedroomCloset.interactives,...interior.closetDoors.interactives,...(backyard.group.visible?backyard.interactives:[]),...(house.garage?.interactives||[]),...(neighborhood.interactives||[]),...occasions.interactives];
   for(const target of targets){
     if(target.id==='driveway-travel')continue;
     if(target.isAvailable&&!target.isAvailable())continue;
@@ -593,8 +594,8 @@ function animate(now){
   house.garage?.controls.update(dt,{occupied:garageOpeningOccupied});
   if(view==='walk'){
     const command=input.sample();
-    if(recordCollection.active){
-      // Browsing a sleeve pauses walking and camera input until it is closed.
+    if(recordCollection.active||occasions.drawing){
+      // Keep the walk camera still while browsing records or coloring.
     }else if(computerArcade.active){
       computerArcade.update(dt);
     }else if(timeTravel.active){
@@ -739,7 +740,7 @@ perspectiveControls=createPerspectiveControls({
 const occasions=createOccasions({
   T:THREE,scene,site,house,plan:floorPlan,sun,fill,document,canvas:renderer.domElement,
   params:new URL(location.href).searchParams,visit:id=>leaveActivity()&&openInteriorView(id),
-  invalidate:invalidateScene
+  resetControls,invalidate:invalidateScene
 });
 applyYear(eraControls.getYear(),{announce:false});
 const initialView=new URL(location.href).searchParams.get('view');
@@ -761,8 +762,6 @@ const interiorViews={
   'christmas-tree':[.1,-3.61,-2.5,-4.68,-.22,{height:1.385,fov:66,frameAspect:1.38}],
   train:[.06,-3.58,-1.54,-3.254,-.25,{height:.619,fov:44,frameAspect:1.46}],
   wreaths:[1.35,3.05,1.35,-.96,0,{height:1.65,fov:33,frameAspect:1.1}],
-  birthday:[-1.53,-15.97,-1.53,-18.64,-.085,{height:1.4,fov:58,frameAspect:1.40}],
-  cake:[-.89,-12.65,-.79,-13.325,-.716,{height:1.423,fov:35,frameAspect:1.5}],
   'little-pool':[earlyPoolCenter.x+.23,earlyPoolCenter.z+1.92,earlyPoolCenter.x,earlyPoolCenter.z,-.356,{height:.93,fov:38,frameAspect:1.52}],
   highchair:[-6.46,-10.735,-5.71,-11.24,-.464,{height:1.155,fov:59,frameAspect:1.25}],
   'fort':[2.85,-25.65,6.00,-20.70,0,{height:1.55,fov:70,frameAspect:1.43}],

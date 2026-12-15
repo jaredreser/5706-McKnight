@@ -36,16 +36,16 @@ function scribbles(c,w,h){
   c.globalAlpha=1;
 }
 
-function balloons({group,mat,ball,cyl,tube},parent,x,y,z,n,stem,spread){
+function balloons({group,mat,ball,cyl,tube},parent,x,y,z,n,stem,spread,offset=0){
   const bunch=group(parent,x,y,z);
   for(let i=0;i<n;i++){
     const a=tau*i/(n-1),r=i===n-1?0:spread;
     const px=r*Math.cos(a),pz=r*Math.sin(a),py=stem+(i===n-1?.256:(i%2)*.122);
-    const latex=mat(colors[i%6],{roughness:.245,metalness:.045});
+    const latex=mat(colors[(i+offset)%6],{roughness:.245,metalness:.045});
     tube(bunch,'Curling ribbon',0xffefd2,[[0,0,0],[px*.57,stem*.43,pz*.56],[px,py-.162,pz]],.0027,8);
     const b=group(bunch,px,py,pz);
     b.rotation.set(pz*.44,0,-px*.53);
-    ball(b,'Party balloon',latex,0,0,0,.137,.17,.137,16);
+    ball(b,'Party balloon',latex,0,0,0,.137,.17,.137,12);
     cyl(b,'Knot',latex,0,-.169,0,.018,.03,.006,8);
     ball(b,'Highlight',0xfff6d8,.064,.092,.092,.014,.023,.009).rotation.z=-.32;
   }
@@ -88,30 +88,114 @@ function partyTable(T){
     for(const s of [-1,1]){
       cyl(root,'Party hat',colors[s+1],s*.919,.684,-.246,.075,.178,.002);
       ball(root,'Pompom',colors[s+4],s*.919,.778,-.246,.019);
-      cyl(root,'Banner pole',0xc28242,s*1.305,1.13,-.915,.027,2.26);
-      ball(root,'Finial',colors[s+2],s*1.305,2.26,-.915,.056);
     }
-    const banner=paint('Happy Birthday Jared!',1536,268,(c,w,h)=>{
-      c.fillStyle='#fffae2';c.fillRect(0,0,w,h);c.strokeStyle='#f89931';c.lineWidth=11;c.strokeRect(10,10,w-20,h-20);
-      c.textBaseline='middle';c.font='900 133px Arial, sans-serif';
-      const letters='Happy Birthday Jared!';
-      const tw=c.measureText(letters).width||1390;
-      c.save();c.translate(w/2,h/2+5);c.scale(1370/tw,1);
-      let x=-tw/2;
-      [...letters].forEach((ch,i)=>{
-        c.fillStyle=crayons[i%6];c.fillText(ch,x,Math.sin(i*1.73)*9);x+=c.measureText(ch).width;
-      });
-      c.restore();
-      for(const x of [45,w-45])for(let j=0;j<5;j++){c.fillStyle=crayons[j];c.beginPath();c.arc(x,48+j*43,11,0,tau);c.fill();}
-    });
-    box(root,'Birthday sign',0xfff6d8,0,1.967,-.91,2.616,.46,.012);
-    for(const s of [-1,1])mesh(root,'Banner lettering',new T.PlaneGeometry(2.612,.456),banner,0,1.967,-.91+s*.008).rotation.y=s<0?Math.PI:0;
-    flags(T,kit,root,-1.3,1.3,1.734,-.91,14);
     cyl(root,'Balloon weight',0xe82148,0,.629,0,.055,.066,.036);
     balloons(kit,root,0,.653,0,6,.536,.224);
   });
   return {party,paper};
 }
+// One hand-lettered design shared by the porch, family room and back wall.
+function birthdayDecorations(T){
+  return model(T,'Birthday banners and balloon bouquets',kit=>{
+    const {root,group,box,ball,cyl,mesh,paint}=kit;
+    const banner=paint('Happy Birthday',1024,192,(c,w,h)=>{
+      c.fillStyle='#fffae2';c.fillRect(0,0,w,h);
+      c.strokeStyle='#f58127';c.lineWidth=7;c.strokeRect(7,7,w-14,h-14);
+      c.textBaseline='middle';c.font='900 112px Arial, sans-serif';
+      const letters='Happy Birthday';
+      const widths=[...letters].map(ch=>c.measureText(ch).width);
+      const length=widths.reduce((a,b)=>a+b,0)||880;
+      c.save();c.translate(w/2,h/2+3);c.scale(866/length,1);
+      let x=-length/2;
+      [...letters].forEach((ch,i)=>{
+        c.fillStyle=crayons[i%6];c.fillText(ch,x,Math.sin(i*1.73)*6);x+=widths[i];
+      });
+      c.restore();
+      for(const x of [40,w-40])for(let j=0;j<5;j++){
+        c.fillStyle=crayons[j];c.beginPath();c.arc(x,34+j*31,8,0,tau);c.fill();
+      }
+    });
+    function hang(x,y,z,yaw,width){
+      const panel=group(root,x,y,z),h=width*192/1024;
+      panel.rotation.y=yaw;
+      box(panel,'Paper banner',0xfffae2,0,0,0,width,h,.006);
+      mesh(panel,'Happy Birthday',new T.PlaneGeometry(width,h),banner,0,0,.005);
+      for(const d of [-1,1])box(panel,'Tape',0xffe7ab,d*(width/2-.026),h/2,0,.092,.027,.013).rotation.z=-d*.58;
+    }
+    hang(1.35,2.54,-.163,0,2.1);
+    hang(-1.51,2.486,-11.138,0,1.91);
+    hang(-7.678,2.086,-4.24,Math.PI/2,2.04);
+    hang(5.24,2.09,-16.095,Math.PI,1.95);
+    const rear=group(root,5.24,1.89,-16.102);rear.rotation.y=Math.PI;
+    flags(T,kit,rear,-.97,.97,0,0,11);
+    function bouquet(x,y,z,stem,n,offset){
+      const weight=group(root,x,y,z);
+      cyl(weight,'Foil weight',0xffcc49,0,.045,0,.055,.09,.037,8);
+      for(const d of [-1,1])ball(weight,'Ribbon bow',0xe82148,d*.03,.082,0,.042,.024,.017).rotation.z=d*.34;
+      balloons(kit,weight,0,.09,0,n,stem,.211,offset);
+    }
+    // Leave the middle of the front walk and the TV screen unobstructed.
+    for(const d of [-1,1]){
+      bouquet(1.35+d*1.19,.465,-.67,1.49,6,d+1);
+      bouquet(-5.87+d*1.39,.465,-2.36,1.46,5,d+3);
+    }
+    bouquet(-7.25,.465,-6.22,1.52,5,1);
+    bouquet(-3.48,.465,-4.83,1.49,6,2);
+    bouquet(1.88,.465,-2.91,1.53,4,4);
+    // Helium balloons float against the ceiling, with loose ribbon tails.
+    // The stereo speakers below this window only exist in 1987.
+    for(const [x,offset] of [[-.258,1],[-3.17,3]]){
+      balloons(kit,root,x,1.778,-10.80,4,.61,.19,offset);
+      kit.tube(root,'Curled ribbon tail',0xffefd2,[[x,1.78,-10.80],[x+.033,1.718,-10.79],
+        [x-.031,1.68,-10.79],[x+.018,1.62,-10.78]],.004,10);
+    }
+    bouquet(.83,.15,-14.42,1.56,5,5);
+    bouquet(-2.63,.15,-15.04,1.66,6,2);
+  });
+}
+
+const servingHeight=.736;
+function cakeTable(T){
+  return model(T,'Garden cake table',kit=>{
+    const {root,group,box,cyl,ring,paint}=kit;
+    const cloth=paint('Cherry gingham',512,320,(c,w,h)=>{
+      c.fillStyle='#fff9df';c.fillRect(0,0,w,h);
+      c.fillStyle='rgba(208,31,34,.46)';
+      for(let x=0;x<w;x+=32)c.fillRect(x,0,16,h);
+      for(let y=0;y<h;y+=32)c.fillRect(0,y,w,16);
+    });
+    for(const d of [-1,1]){
+      for(const s of [-1,1]){
+        cyl(root,'Folding leg',0x7e8683,d*.487,.35,s*.27,.019,.7);
+        cyl(root,'Rubber foot',0x36352e,d*.487,.019,s*.27,.022,.038);
+      }
+      box(root,'End brace',0x7e8683,d*.487,.233,0,.022,.026,.55);
+    }
+    box(root,'Folding tabletop',0xe2a759,0,servingHeight-.031,0,1.196,.05,.737);
+    box(root,'Gingham cloth',cloth,0,servingHeight-.004,0,1.21,.008,.75);
+    for(const d of [-1,1]){
+      box(root,'Table skirt',0xfff9df,0,.635,d*.372,1.21,.196,.009);
+      box(root,'Table skirt',0xfff9df,d*.601,.635,0,.01,.196,.75);
+      for(const color of [0xd92835,0xffba26]){
+        const y=color===0xd92835?.57:.593;
+        box(root,'Ribbon trim',color,0,y,d*.377,1.21,.013,.004);
+        box(root,'Ribbon trim',color,d*.607,y,0,.004,.013,.75);
+      }
+    }
+    const plates=group(root,-.477,servingHeight,.145);
+    cyl(plates,'Paper plates',0xfff9df,0,.019,0,.083,.038,.1);
+    for(let i=0;i<5;i++)ring(plates,'Plate rim',i%2?0xf84c20:0xfffcdb,0,.01+i*.007,0,.095+i*.0015,.004,20).rotation.x=Math.PI/2;
+    for(let i=0;i<3;i++){
+      const color=colors[(3+i)%6],x=.48+(i%2)*.048,z=.229-i*.128;
+      cyl(root,'Paper cup',color,x,servingHeight+.05,z,.032,.10,.047);
+      cyl(root,'Inside cup',0x8f5e42,x,servingHeight+.10,z,.043,.001);
+      ring(root,'Rolled rim',0xfff9df,x,servingHeight+.10,z,.046,.003,16).rotation.x=Math.PI/2;
+    }
+    cyl(root,'Balloon weight',0xe82148,-.509,.772,-.267,.052,.072,.036);
+    balloons(kit,root,-.509,.802,-.267,5,1.05,.211,1);
+  });
+}
+
 export function buildBirthday(T){
   const group=new T.Group();group.name="Jared's Birthday";
   const {party,paper}=partyTable(T),cake=alligatorCake(T);
@@ -120,13 +204,13 @@ export function buildBirthday(T){
     for(const s of [-1,1])balloons(kit,kit.root,s*1.016,2.24,1.083,5,.77,.213);
     flags(T,kit,kit.root,-.95,.95,2.67,1.032,10);
   });
-  group.add(party,cake,fort);
-  return {group,party,paper,cake,fort,show(visible){group.visible=visible;},setYear(year){
+  const serving=cakeTable(T);
+  serving.position.set(-3.94,.15,-16.56);
+  cake.position.copy(serving.position);cake.position.y+=servingHeight;
+  group.add(party,serving,cake,fort,birthdayDecorations(T));
+  return {group,party,paper,serving,cake,fort,show(visible){group.visible=visible;},setYear(year){
     const pose=playsetEraPoses[year];if(!pose)return;
     fort.position.set(pose.x,.15,pose.z);fort.rotation.y=pose.yaw+(year===1981?Math.PI:0);
-    // Leave the 1987 split planter in place, with a little clearance for the tray.
-    cake.scale.setScalar(year===1981?1:.745);
-    cake.position.set(-.8,year===1981?.921:.905,year===1981?-13.396:-13.273);
   }};
 }
 

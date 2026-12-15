@@ -2,11 +2,12 @@ import {buildChristmas} from './christmas.js';
 import {buildBirthday,createCrayonPad} from './birthday.js';
 import {createSkyLighting,createSnow} from './sky-lighting.js';
 
-export function createOccasions({T,scene,site,house,plan,sun,fill,document,canvas,params,visit,invalidate}){
+export function createOccasions({T,scene,site,house,plan,sun,fill,document,canvas,params,visit,resetControls,invalidate}){
   const $=id=>document.querySelector('#'+id);
   const lighting=createSkyLighting(T,scene,sun,fill);
   const times=['day','sunset','night'],events=['everyday','christmas','birthday'];
   let year,time='day',occasion='everyday',visible=true,christmas,birthday,snow,elapsed=0;
+  const pad=$('crayon-pad');
   const panel=$('scenes-panel'),toggle=$('scenes-toggle');
   const open=on=>{panel.hidden=!on;toggle.setAttribute('aria-expanded',String(on));};
   const focus=()=>canvas.focus({preventScroll:true});
@@ -30,10 +31,11 @@ export function createOccasions({T,scene,site,house,plan,sun,fill,document,canva
     christmas?.show(winter&&visible);
     birthday?.show(party&&visible);
     if(party)birthday.setYear(year);
+    if(pad.open&&!birthday?.group.visible)pad.close();
     for(const id of events)$('scene-'+id).setAttribute('aria-pressed',String(occasion===id));
     $('occasions').hidden=!available;
-    $('scene-jumps').hidden=!visible||(!winter&&!party);
-    $('christmas-jumps').hidden=!winter;$('birthday-jumps').hidden=!party;
+    $('scene-jumps').hidden=!visible||!winter;
+    $('christmas-jumps').hidden=!winter;
     invalidate();
   }
   function selectOccasion(value){
@@ -41,15 +43,24 @@ export function createOccasions({T,scene,site,house,plan,sun,fill,document,canva
   }
   for(const id of times)$('scene-'+id).onclick=()=>{selectTime(id);focus();};
   for(const id of events)$('scene-'+id).onclick=()=>{selectOccasion(id);focus();};
-  for(const id of ['christmas-tree','wreaths','train','birthday','cake']){
+  for(const id of ['christmas-tree','wreaths','train']){
     $('visit-'+id).onclick=()=>{if(visit(id)){open(false);focus();}};
   }
   let draw;
-  $('draw-crayons').onclick=()=>{
-    if(!birthday?.group.visible||!visit('birthday'))return;
-    open(false);
-    draw??=createCrayonPad(document,birthday.paper,()=>{invalidate();focus();});
-    draw();
+  // The paper is an ordinary walk-up interaction. Never change the camera
+  // or the player's position when opening or closing the drawing pad.
+  const crayons={
+    id:'birthday-crayons',actionLabel:'Draw with crayons',range:1.85,
+    get x(){return birthday.party.position.x;},
+    get z(){return birthday.party.position.z;},
+    get y(){return birthday.party.position.y+.596;},
+    isAvailable:()=>Boolean(birthday?.group.visible&&!pad.open),
+    activate(){
+      if(!crayons.isAvailable())return;
+      resetControls();open(false);
+      draw??=createCrayonPad(document,birthday.paper,()=>{resetControls();invalidate();focus();});
+      draw();
+    }
   };
   const requested=params.get('occasion');
   if(events.includes(requested))occasion=requested;
@@ -63,5 +74,6 @@ export function createOccasions({T,scene,site,house,plan,sun,fill,document,canva
     elapsed=0;
   }
   return {setYear(value){year=value;refresh();},setVisible(value){visible=value;refresh();},
+    interactives:[crayons],get drawing(){return pad.open;},
     selectTime,selectOccasion,update,get time(){return time;},get occasion(){return occasion;}};
 }

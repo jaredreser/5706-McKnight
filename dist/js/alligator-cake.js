@@ -1,6 +1,6 @@
 import {model,tau} from './occasion-model.js';
 
-// The curled birthday cake sits to one side of the umbrella pole. The body
+// The curled birthday cake is centered on its foil board. The body
 // follows a sideways U, with each band of star-tip icing normal to the bend.
 export function alligatorCake(T){
   return model(T,'Alligator birthday cake',({root,mesh,ball,group,box,cyl,tube,mat,glow})=>{
