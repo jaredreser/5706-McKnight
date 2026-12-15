@@ -1,3 +1,4 @@
+import {masterSuiteLayout} from './floorplan.js';
 import {craftShelf} from './closet-craft-shelf.js';
 import {refrigeratorLayout} from './kitchen-refrigerator.js';
 import {createFurnishingKit} from './furnishing-kit.js';
@@ -98,8 +99,11 @@ export function buildHouseholdProducts(T,site,plan,{householdTexture}={}){
   }
 
   const vanity=surface('hall-bath','hall-vanity',.825);
-  {
-    const p=vanity('crest','Crest mint toothpaste',2.226,-12.172,.08,.213,.041,.05);
+  const masterVanity=surface('ensuite','master-vanity',.836);
+  for(const p of [
+    vanity('crest','Crest mint toothpaste',2.226,-12.172,.08,.213,.041,.05),
+    masterVanity('crest-master','Crest mint toothpaste',5.90,-10.512+masterSuiteLayout.bathVanityShiftZ-.128,pi+.09,.213,.041,.05)
+  ]){
     // Squeezable tube resting on its cap and sealed crimp. Local X follows
     // the tube, with the lettering rolled up towards a standing viewer.
     const tube=new T.Group();p.add(tube);tube.rotation.y=pi;

@@ -8,7 +8,7 @@ import {buildBirthday} from '../dist/js/birthday.js';
 import {buildChristmas} from '../dist/js/christmas.js';
 import {earlyPoolCenter} from '../dist/js/early-pool.js';
 import {playsetEraPoses} from '../dist/js/playset-era-layout.js';
-import {createSnow,createSkyLighting} from '../dist/js/sky-lighting.js';
+import {createGroundSnow,createSkyLighting} from '../dist/js/sky-lighting.js';
 import {buildDaylightSky,daylightSky} from '../dist/js/sky.js';
 
 const mockHouse={group:new T.Group()};
@@ -39,6 +39,8 @@ function countParts(root,name){
 assert.equal(countParts(winter.group,'Felt stocking'),4);
 assert.equal(countParts(winter.group,'Candy cane'),10);
 assert(countParts(winter.group,'Folded star')>=9);
+assert(countParts(winter.group,'Paper snowflake')>=6);
+assert.equal(countParts(winter.group,'Velvet sash'),2);
 const markup=readFileSync(new URL('../dist/index.html',import.meta.url),'utf8');
 assert.doesNotMatch(markup,/id="(?:birthday-jumps|visit-birthday|visit-cake|draw-crayons)"/);
 assert.match(markup,/id="crayon-pad"/);
@@ -47,6 +49,8 @@ const party=buildBirthday(T);
 assert.equal(countParts(party.party,'Happy Birthday'),0);
 assert.equal(countParts(party.group,'Happy Birthday'),4);
 assert(countParts(party.group,'Party balloon')>55);
+assert(countParts(party.group,'Pleated paper rosette')>=20);
+assert(countParts(party.group,'Crepe paper streamer')>=15);
 assert.equal(countParts(party.party,'Crayon'),16);
 assert.equal(countParts(party.serving,'Folding tabletop'),1);
 party.show(false);assert(!party.group.visible);
@@ -67,11 +71,23 @@ for(const year of [1981,1987,1981]){
 }
 assert(earlyPoolCenter.x-.72>playsetEraPoses[1981].x+1.24);
 assert(earlyPoolCenter.z-.72>playsetEraPoses[1981].z+.9);
-const snow=createSnow(T,site),p=snow.cloud.geometry.attributes.position;
-const y=p.getY(0);snow.update(.15);assert.notEqual(p.getY(0),y);
-for(let i=0;i<p.count;i++)for(const b of [site.house.main,site.house.eastWing,site.house.westWing,site.garage]){
-  assert(p.getX(i)<b.x0||p.getX(i)>b.x1||p.getZ(i)<b.z0||p.getZ(i)>b.z1);
+const snow=createGroundSnow(T,site),p=snow.geometry.attributes.position;
+assert(snow.isMesh&&!snow.castShadow&&snow.geometry.index&&p.usage===T.StaticDrawUsage);
+for(let i=0;i<p.count;i++){
+  assert(p.getY(i)>site.yardHeight&&p.getY(i)<site.yardHeight+.016);
+  assert(p.getZ(i)<site.sidewalk.z0);
+  for(const b of [site.house.main,site.house.eastWing,site.house.westWing,site.garage]){
+    assert(p.getX(i)<b.x0||p.getX(i)>b.x1||p.getZ(i)<b.z0||p.getZ(i)>b.z1);
+  }
 }
+function triangles(root){
+  let n=0;
+  root.traverse(o=>{if(o.isMesh)n+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3;});
+  return n;
+}
+// Hold the entire decoration sets within the original geometry budgets.
+assert(triangles(winter.group)+triangles(snow)<=103228);
+assert(triangles(party.group)<=76427);
 const scene=new T.Scene(),sky=buildDaylightSky(T),sun=new T.DirectionalLight(),fill=new T.DirectionalLight();
 scene.background=new T.Color(daylightSky.horizon);scene.fog=new T.Fog(daylightSky.horizon,135,340);
 scene.add(sky,sun,fill,new T.HemisphereLight(),new T.AmbientLight());

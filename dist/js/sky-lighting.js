@@ -10,7 +10,7 @@ function circleTexture(T,kind){
     for(const [stop,a] of [[0,.69],[.22,.26],[.54,.08],[1,0]])g.addColorStop(stop,'rgba(255,255,255,'+a+')');
     c.fillStyle=g;c.fillRect(0,0,256,256);
   }else{
-    c.fillStyle=moon?'#fff9e1':kind==='snow'?'#ffffff':'#fffac1';c.beginPath();c.arc(128,128,126,0,Math.PI*2);c.fill();
+    c.fillStyle=moon?'#fff9e1':'#fffac1';c.beginPath();c.arc(128,128,126,0,Math.PI*2);c.fill();
     if(moon){
       for(const [x,y,r] of [[70,114,47],[94,83,32],[143,90,26],[181,113,19],[112,163,19],[198,175,26],[119,209,13],[61,163,12]]){
         c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle='rgba(130,155,192,.21)';c.fill();
@@ -81,30 +81,42 @@ export function createSkyLighting(T,scene,sun,fill){
   return {apply};
 }
 
-// Keep individual flakes out of the house (including both wings) and garage.
-// One small point cloud shares a single draw call. No opaque ground cover.
-export function createSnow(T,site){
-  const roof=[site.house.main,site.house.eastWing,site.house.westWing,site.garage];
-  const points=[],speed=[],xs=[];
+// A light, uneven dusting on grass, with clear paths, patios and pavement.
+// The clumps and their broken edges share a single static indexed mesh.
+export function createGroundSnow(T,site){
+  const positions=[],colors=[],indices=[],y=site.yardHeight+.006;
   let seed=706;
   const random=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
-  while(xs.length<1320){
-    const x=random()*37-19,z=random()*58-32;
-    if(roof.some(b=>x>b.x0-.64&&x<b.x1+.64&&z>b.z0-.55&&z<b.z1+.55))continue;
-    points.push(x,random()*9,z);xs.push(x);speed.push(.38+.36*random());
-  }
-  const geo=new T.BufferGeometry(),pos=new T.Float32BufferAttribute(points,3);
-  pos.setUsage(T.DynamicDrawUsage);geo.setAttribute('position',pos);
-  const cloud=new T.Points(geo,new T.PointsMaterial({color:0xffffff,transparent:true,opacity:.8,size:.03,depthWrite:false,toneMapped:false,map:circleTexture(T,'snow')}));
-  cloud.name='Light snowfall outside';
-  let time=0;
-  function update(dt){
-    time+=dt;
-    for(let j=0;j<xs.length;j++){
-      pos.setX(j,xs[j]+.164*Math.sin(time*speed[j]+j));
-      pos.setY(j,(pos.getY(j)-dt*speed[j]+9)%9);
+  function patch(x,z,rx,rz,n){
+    const base=positions.length/3,phase=random()*6.28;
+    positions.push(x,y+.009,z);colors.push(.99,.99,1);
+    for(let j=0;j<n;j++){
+      const a=2*Math.PI*j/n;
+      const r=.82+.15*Math.sin(3*a+phase)+.16*Math.cos(5*a)+.26*(random()-.5);
+      positions.push(x+rx*r*Math.cos(a),y,z+rz*r*Math.sin(a));
+      colors.push(.66,.78,.88);
+      indices.push(base,base+1+(j+1)%n,base+1+j);
     }
-    pos.needsUpdate=true;
   }
-  return {cloud,update};
+  for(const [x,z,w,h] of [
+    [-6.92,2.7,.81,.69],[-4.86,3.21,1.02,.48],[-2.05,2.01,.72,.44],
+    [-5.79,7.81,1.21,.56],[-2.88,6.91,.93,.61],[-1.57,8.25,.65,.34],
+    [3.21,3.27,.69,.53],[6.43,2.19,1.16,.65],[7.21,7.73,1.05,.58],[3.59,7.39,.9,.65],
+    [-2.04,-23.4,.92,.61],[-1.79,-27.9,1.03,.55],[1.44,-18.64,.76,.73],
+    [2.48,-25.9,1.3,.71],[5.76,-17.87,.83,.55],[5.83,-28,1.3,.72],[7.5,-21.36,1.05,.87]
+  ]){
+    patch(x,z,w,h,30);
+    for(let i=0;i<17;i++){
+      const a=random()*Math.PI*2,r=.9+.6*random(),size=.04+.18*random();
+      patch(x+Math.cos(a)*r*w,z+Math.sin(a)*r*h,size,size*(.41+.56*random()),8);
+    }
+  }
+  const geo=new T.BufferGeometry();
+  geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+  geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+  geo.setIndex(indices);geo.computeVertexNormals();
+  const snow=new T.Mesh(geo,new T.MeshLambertMaterial({vertexColors:true}));
+  snow.name='Patches of Christmas snow on the lawns';
+  snow.receiveShadow=true;
+  return snow;
 }

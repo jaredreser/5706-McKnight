@@ -7,14 +7,14 @@ export const craftShelf=Object.freeze({id:'child-closet-craft-shelf',roomId:'chi
 export function buildCraftShelf(T,plan,{battleBonesTexture}={}){
   const kit=createFurnishingKit(T,plan,'Low closet shelf and Battle Bones');
   const storage={roomId:craftShelf.roomId,collide:false,eras:[1987],category:'detail'};
-  const s=kit.item({...storage,...craftShelf,name:'Oak craft shelf above Dad’s football picture',symbol:'shelf'});
+  const s=kit.item({...storage,...craftShelf,name:'Oak craft shelf with Dad’s football picture',symbol:'shelf'});
   const oak=kit.material('Closet shelf honey oak',0xad7141);
   const trim=kit.material('Closet shelf darker oak edge',0x764522);
   kit.box(s,'Narrow shelf board',craftShelf.width,.028,.128,0,.014,-.003,oak);
   kit.box(s,'Rounded front edge',craftShelf.width,.028,.006,0,.014,.064,trim);
   const w=.498,h=.168,d=.116,header=.125;
   const pack=kit.item({...storage,id:'child-battle-bones',name:'Masters of the Universe Battle Bones collector’s carry case',
-    x:4.808,z:craftShelf.z,width:w,depth:d,height:h+header,bottom:craftShelf.topY,symbol:'toy',
+    x:4.947,z:craftShelf.z,width:w,depth:d,height:h+header,bottom:craftShelf.topY,symbol:'toy',
     supportId:craftShelf.id,supportTopAboveFloor:craftShelf.topY,sourcePhoto:'IMG_0391.jpeg'});
   const board=kit.material('Battle Bones lithographed carton',0x512e28,{wood:false});
   const flap=kit.material('Battle Bones olive cardstock',0x443b20,{wood:false});

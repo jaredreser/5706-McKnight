@@ -75,8 +75,8 @@ export function buildFurnishings(THREE,site,plan,assets={}){
   const nursery=buildChildhoodChangingTable(THREE,site,plan);
   const babyProps=buildBabyPhotoProps(THREE,site,plan);
   const parts=[buildLivingRoom(THREE,plan,assets),buildDiningRoomShell(THREE,site,plan),buildEntranceDesk(THREE,plan,assets),buildChildhoodDisplays(THREE,site,plan,assets),buildParentsBedroom(THREE,site,plan,assets),buildBathrooms(THREE,site,plan,assets),buildKitchenUtility(THREE,site,plan,assets),buildTablesStorage(THREE,site,plan,assets),buildMothersOffice(THREE,site,plan,assets),buildRememberedInterior(THREE,site,plan,{...assets,childTableHeight:bedroom.anchors.table.topY}),bedroom,buildBedroomRacingSet(THREE,site,plan,bedroom.anchors),buildChildhoodCrib(THREE,site,plan,bedroom.anchors),nursery,babyProps,buildBabyPlayroomToys(THREE,site,plan),buildFamilyRoomCrib(THREE,site,plan),buildChildhoodKeepsakes(THREE,site,plan,{...bedroom.anchors,nursery:nursery.anchors}),buildChildhoodWardrobe(THREE,site,plan,assets),buildClosetToyShelf(THREE,site,plan,assets),buildTVRoomFurniture(THREE,site,plan,assets),buildTVRoomCorner(THREE,site,plan,{layout:tvRoomLayout.corner}),buildTVRoomShell(THREE,site,plan,assets),buildFrontRoomCurtains(THREE,site,plan)];
-  parts.push(buildBreakfastNookShell(THREE,site,plan),buildBreakfastHighchair(THREE,plan),
-    buildMagneticSpellingBoard(THREE,plan,{spellingBoardTexture:assets.spellingBoardTexture}));
+  const board=buildMagneticSpellingBoard(THREE,plan,{spellingBoardTexture:assets.spellingBoardTexture});
+  parts.push(buildBreakfastNookShell(THREE,site,plan),buildBreakfastHighchair(THREE,plan),board);
   parts.push(
     buildCharacterSlippers(THREE,plan,{x:bedroom.anchors.bed.x-bedroom.anchors.bed.width/2-.29,z:bedroom.anchors.bed.z+.03}),
     buildHobbyHorse(THREE,plan,{x:bedroom.anchors.bed.x+.18,z:bedroom.anchors.bed.z-bedroom.anchors.bed.depth/2-.46}),
@@ -124,7 +124,7 @@ export function buildFurnishings(THREE,site,plan,assets={}){
   group.userData={itemCount:items.length,currentYear,source:'Jared’s layout and family photographs',note:'The sketch establishes room relationships; family photographs refine the child bedroom, closet clothes, hall bath, TV-room furniture and paneling, kitchen counter finishes, and front living/dining curtains. Some dimensions, positions and era-specific appearances remain estimates.'};
   const animatedParts=parts.filter(part=>typeof part.update==='function');
   function update(dt){if(currentYear!==2026&&visible)for(const part of animatedParts)part.update(dt);}
-  return {group,items,colliders,bedroomAnchors:bedroom.anchors,interactives:parts.flatMap(part=>part.interactives||[]),notes:parts.flatMap(part=>part.notes||[]),setEra,getEra:()=>currentYear,getRoomSummary,setCutaway,setVisible,update};
+  return {group,items,colliders,setGreeting:board.setGreeting,bedroomAnchors:bedroom.anchors,interactives:parts.flatMap(part=>part.interactives||[]),notes:parts.flatMap(part=>part.notes||[]),setEra,getEra:()=>currentYear,getRoomSummary,setCutaway,setVisible,update};
 }
 
 // A table can occupy a room's old label center. Enter-room controls therefore

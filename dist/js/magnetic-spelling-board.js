@@ -20,6 +20,47 @@ export const spellingBoardArtwork={
 // and beige background at the irregular outer edge of the folded tape.
 const photoCorners={topLeft:[82,80],topRight:[1446,80],bottomRight:[1448,949],bottomLeft:[75,949]};
 
+// The everyday photo stays untouched. Each holiday face is drawn just
+// once, using the same inset as the photographed board.
+function holidayMagnets(T,words){
+  const canvas=document.createElement('canvas');
+  canvas.width=768;canvas.height=512;
+  const c=canvas.getContext('2d');
+  if(!c)return null;
+  const metal=c.createLinearGradient(50,45,685,494);
+  for(const [t,color] of [[0,'#a0a4a1'],[.34,'#d5d5cd'],[.68,'#aaaead'],[1,'#c5c6bd']])metal.addColorStop(t,color);
+  c.fillStyle=metal;c.fillRect(0,0,768,512);
+  for(let i=0;i<512;i+=2){
+    c.fillStyle=i%6?'#ffffff0c':'#13273309';c.fillRect(0,i,768,1);
+  }
+  for(const [d,color,w] of [[0,'#656767',42],[1,'#949a9a',31],[15,'#b8bbb6',3],[19,'#525857',2]]){
+    c.strokeStyle=color;c.lineWidth=w;c.strokeRect(40+d,40+d,684-2*d,435-2*d);
+  }
+  const colors=['#ed332a','#235eda','#fccc14','#14964a','#f26915','#802bb7','#199ad8'];
+  c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
+  words.forEach((row,j)=>{
+    const size=Math.min(123,Math.floor(713/row.length));
+    c.font='900 '+size+'px Arial, sans-serif';
+    const step=Math.min(610/row.length,size*.93);
+    [...row].forEach((letter,i)=>{
+      const a=4.13*i+j*2.62,ink=colors[(i+3*j)%colors.length];
+      c.save();c.translate(382+(i-(row.length-1)/2)*step,165+j*171+6*Math.sin(a));
+      c.rotate(.095*Math.cos(a));
+      c.scale(Math.min(1,(step-9)/Math.max(1,c.measureText(letter).width)),1.13);
+      c.fillStyle=ink;c.strokeStyle=ink;c.lineWidth=4;
+      c.shadowColor='#17202899';c.shadowBlur=5;c.shadowOffsetX=4;c.shadowOffsetY=8;
+      c.fillText(letter,0,3);c.shadowColor='transparent';
+      c.strokeText(letter,0,3);c.fillStyle='#240f0b70';c.fillText(letter,0,4);
+      c.fillStyle=ink;c.fillText(letter,0,0);
+      c.lineWidth=1.6;c.strokeStyle='#fff8d875';c.strokeText(letter,0,-1);
+      c.restore();
+    });
+  });
+  const map=new T.CanvasTexture(canvas);
+  map.name=words.join(' ');map.colorSpace=T.SRGBColorSpace;
+  return map;
+}
+
 export function buildMagneticSpellingBoard(THREE,plan,{
   spellingBoardTexture=null,x=breakfastNookLayout.childTable.x,z=breakfastNookLayout.childCorner.partitionZ+plan.wallThickness/2+.0175,width=.68,height=width*.435/.68,
   depth=.015,bottom=.72,yaw=0,roomId='kitchen',id='kitchen-magnetic-spelling-board',
@@ -87,7 +128,15 @@ export function buildMagneticSpellingBoard(THREE,plan,{
     mountingWallId:'utility-kitchen',placementInferred:true,photoSampling,
     textureSupplied:!!spellingBoardTexture,colliderCount:0,
   };
-  return {...result,notes:[
+  const greetings={birthday:['HAPPY','BIRTHDAY'],christmas:['MERRY','CHRISTMAS']};
+  const faces=new Map();
+  function setGreeting(occasion){
+    if(!spellingBoardTexture||typeof document==='undefined')return;
+    const words=greetings[occasion];
+    if(words&&!faces.has(occasion))faces.set(occasion,holidayMagnets(THREE,words));
+    print.map=faces.get(occasion)||spellingBoardTexture;
+  }
+  return {...result,setGreeting,notes:[
     'The supplied magnetic spelling board is mapped from its original unmodified WEBP onto a shallow metal body with wrapped silver tape edges. The photographed letters and tape are preserved.',
     'Its .68 m width and position above the child breakfast table are inferred. It appears in 1981 and 1987, remains below the wainscot cap, and adds no collider.',
   ]};

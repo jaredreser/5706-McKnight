@@ -3,6 +3,7 @@ uniform sampler2D picture;
 uniform vec2 pixel;
 uniform float field;
 uniform float lineScale;
+uniform vec4 transport; // exposure, colour phase, tracking position, line sway
 
 float noise(vec2 p){
   vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));
@@ -22,25 +23,34 @@ void main(){
   float line=floor(raster.y);
   float grain=noise(floor(raster*1.3)+vec2(field,field*.37))-.5;
   float drift=noise(vec2(line,field))-.5;
-  // Slight time-base error and the narrow head-switching strip at the foot.
-  // Keep the centre steady enough to read labels and pick up objects.
-  float edge=1.-smoothstep(1.,5.,raster.y);
-  float slip=.28*drift+.19*sin(line*.032+field*.13)+edge*(drift*7.-2.);
+  // Time-base errors stay below a pixel except for an occasional tracking
+  // roll and the head-switching band along the very bottom of the picture.
+  float edge=1.-smoothstep(2.,9.,raster.y);
+  float band=1.-smoothstep(.002,.036,abs(uv.y-transport.z));
+  float row=noise(vec2(floor(line*.12),floor(field*.3)))-.5;
+  float slip=.54*drift+.32*sin(line*.037+transport.w)+row*.38;
+  slip+=edge*(drift*16.-5.)+band*(drift*6.+2.8);
   vec2 dx=vec2(pixel.x*lineScale,0.);
   vec2 p=uv+dx*slip;
   vec3 mid=signalAt(p);
   vec3 left=signalAt(p-dx*.96);
   vec3 right=signalAt(p+dx*.96);
-  vec3 trail=signalAt(p-dx*3.1);
-  vec3 lead=signalAt(p+dx*2.5);
-  // On tape the colour signal is much softer and slightly delayed relative
-  // to luminance. Keep a little of the original edge so small details survive.
+  float delay=5.6+transport.y+row+band*3.;
+  vec3 trail=signalAt(p-dx*delay);
+  vec3 lead=signalAt(p+dx*3.9);
+  // Retain the sharper luminance, but delay and smear the chroma. Rotate
+  // red and blue differences together to simulate colour phase drift.
   const vec3 weights=vec3(.299,.587,.114);
-  float y=dot(.51*mid+.245*(left+right),weights);
-  vec3 colour=.22*mid+.30*left+.14*right+.22*trail+.12*lead;
-  vec3 c=vec3(y)+.92*(colour-vec3(dot(colour,weights)));
-  c.r+=.075*(left.r-right.r);
-  c.b+=.065*(right.b-left.b);
+  float y=dot(.61*mid+.195*(left+right),weights);
+  vec3 colour=.12*mid+.25*left+.09*right+.39*trail+.15*lead;
+  vec3 chroma=colour-vec3(dot(colour,weights));
+  float phase=.16*transport.y+.09*row+.36*band;
+  chroma.rb+=phase*vec2(chroma.b,-chroma.r);
+  chroma.g=-.509*chroma.r-.194*chroma.b;
+  vec3 c=vec3(y)+1.10*chroma;
+  c.r+=.15*(left.r-right.r)+.064*(trail.r-mid.r);
+  c.b+=.13*(right.b-left.b)+.055*(lead.b-mid.b);
+  c*=transport.x;
   c=max(c,vec3(0.));
   gl_FragColor=vec4(c*c,1.);
   #include <tonemapping_fragment>
@@ -52,13 +62,24 @@ void main(){
   c*=1.-.032*mod(line,2.);
   vec2 corner=uv*(1.-uv);
   c*=.88+.12*smoothstep(0.,.046,corner.x*corner.y);
-  c+=grain*(.059+edge*.19)+drift*.013;
+  // Correlated horizontal signal dropouts, not extra full-frame grain.
+  float streak=noise(vec2(floor(raster.x*.052+drift*5.),line+field*13.));
+  float dropout=smoothstep(.981,.999,streak)*smoothstep(.32,.48,drift);
+  c+=grain*.046+drift*.019+dropout*.31;
+  c+=(edge+band*.68)*((streak-.4)*.35+drift*.17);
+  c.rb+=vec2(.015,-.026)*(row+transport.y);
   gl_FragColor=vec4(c,1.);
 }`;
 
+export function tapeViewport(w,h,enabled){
+  const width=enabled?Math.min(w,h*4/3):w;
+  const height=enabled?width*.75:h;
+  return {width,height,left:(w-width)/2,top:(h-height)/2};
+}
+
 export function tapeRatio(normal,w,h,mode,desktop,step=0){
   // Never increase the pixel count chosen by adaptive detail.
-  const limit=mode==='light'?420000:mode==='high'?1250000:desktop?880000:510000;
+  const limit=mode==='light'?360000:mode==='high'?1000000:desktop?660000:420000;
   // A large monitor may still be above the tape budget after Auto steps
   // down. Let that feedback reduce the tape target as well.
   const adaptive=mode==='auto'?Math.pow(.87,step):1;
@@ -66,7 +87,7 @@ export function tapeRatio(normal,w,h,mode,desktop,step=0){
 }
 
 function createPlayback(T,renderer){
-  const uniforms={picture:{value:null},pixel:{value:new T.Vector2()},field:{value:0},lineScale:{value:1}};
+  const uniforms={picture:{value:null},pixel:{value:new T.Vector2()},field:{value:0},lineScale:{value:1},transport:{value:new T.Vector4()}};
   const material=new T.ShaderMaterial({
     name:'VHS playback',uniforms,depthTest:false,depthWrite:false,blending:T.NoBlending,toneMapped:true,
     vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:tapeFragment
@@ -102,6 +123,12 @@ function createPlayback(T,renderer){
     }
     // No separate animation loop. Draw just one triangle on changed frames.
     uniforms.field.value=still?0:Math.floor(now*.03)%1024;
+    // Slowly hunting automatic exposure and phase, evaluated once per draw.
+    const t=still?0:now*.001;
+    uniforms.transport.value.set(
+      1+.051*Math.sin(t*1.83)+.028*Math.sin(t*3.17)+.009*Math.sin(t*7.9),
+      .72*Math.sin(t*1.57)+.26*Math.sin(t*4.8), (t%7.2)*.71-.35, t*2.6
+    );
     const clear=renderer.autoClear,reset=renderer.info.autoReset;
     try{
       renderer.autoClear=false;renderer.info.autoReset=false;
@@ -129,15 +156,14 @@ const glyphs={
   8:[14,17,17,14,17,17,14],9:[14,17,17,15,1,2,12],
   C:[14,17,16,16,16,17,14],D:[30,17,17,17,17,17,30],E:[31,16,16,30,16,16,31],
   O:[14,17,17,17,17,17,14],T:[31,4,4,4,4,4,4],
-  P:[30,17,17,30,16,16,16],L:[16,16,16,16,16,16,31],A:[14,17,17,31,17,17,17],
-  Y:[17,17,10,4,4,4,4],'>':[16,24,28,30,28,24,16]
+  R:[30,17,17,30,20,18,17]
 };
-function writeDisplay(document,host,text){
+function writeDisplay(document,host,text,ink='#fffdeb'){
   const canvas=host.firstElementChild||document.createElement('canvas');
   canvas.width=6*text.length;canvas.height=7;
   const c=canvas.getContext('2d');
   if(!c)return;
-  c.fillStyle='#fffdeb';
+  c.fillStyle=ink;
   for(let i=0;i<text.length;i++){
     const glyph=glyphs[text[i]];if(!glyph)continue;
     for(let y=0;y<7;y++)for(let x=0;x<5;x++){
@@ -150,7 +176,7 @@ function writeDisplay(document,host,text){
 export function createVHS({T,renderer,document,params,onChange}){
   const $=id=>document.querySelector('#'+id);
   const normal=$('camera-standard'),tape=$('camera-vhs'),date=$('vhs-date');
-  const overlay=$('vhs-display'),play=$('vhs-play'),stamp=$('vhs-stamp');
+  const overlay=$('vhs-display'),rec=$('vhs-rec'),stamp=$('vhs-stamp');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let enabled=params.get('vhs')==='1',playback,lastDate='',shown=false;
   date.checked=true;
@@ -183,7 +209,7 @@ export function createVHS({T,renderer,document,params,onChange}){
       lastDate=label;writeDisplay(document,stamp,label);
     }
     if(!shown){
-      writeDisplay(document,play,'PLAY >');
+      writeDisplay(document,rec,'REC','#ff3935');
       stamp.hidden=!date.checked;overlay.hidden=false;shown=true;
     }
   }

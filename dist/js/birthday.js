@@ -36,18 +36,18 @@ function scribbles(c,w,h){
   c.globalAlpha=1;
 }
 
-function balloons({group,mat,ball,cyl,tube},parent,x,y,z,n,stem,spread,offset=0){
+function balloons({group,mat,ball,bead,cyl,tube},parent,x,y,z,n,stem,spread,offset=0){
   const bunch=group(parent,x,y,z);
   for(let i=0;i<n;i++){
     const a=tau*i/(n-1),r=i===n-1?0:spread;
     const px=r*Math.cos(a),pz=r*Math.sin(a),py=stem+(i===n-1?.256:(i%2)*.122);
     const latex=mat(colors[(i+offset)%6],{roughness:.245,metalness:.045});
-    tube(bunch,'Curling ribbon',0xffefd2,[[0,0,0],[px*.57,stem*.43,pz*.56],[px,py-.162,pz]],.0027,8);
+    tube(bunch,'Curling ribbon',0xffefd2,[[0,0,0],[px*.57,stem*.43,pz*.56],[px,py-.162,pz]],.0027,5);
     const b=group(bunch,px,py,pz);
     b.rotation.set(pz*.44,0,-px*.53);
-    ball(b,'Party balloon',latex,0,0,0,.137,.17,.137,12);
+    ball(b,'Party balloon',latex,0,0,0,.137,.17,.137,11);
     cyl(b,'Knot',latex,0,-.169,0,.018,.03,.006,8);
-    ball(b,'Highlight',0xfff6d8,.064,.092,.092,.014,.023,.009).rotation.z=-.32;
+    bead(b,'Highlight',0xfff6d8,.064,.092,.092,.014,.023,.009).rotation.z=-.32;
   }
 }
 function flags(T,{tube,mesh,mat},g,x1,x2,y,z,n){
@@ -128,6 +128,37 @@ function birthdayDecorations(T){
     hang(5.24,2.09,-16.095,Math.PI,1.95);
     const rear=group(root,5.24,1.89,-16.102);rear.rotation.y=Math.PI;
     flags(T,kit,rear,-.97,.97,0,0,11);
+    // Double-sided folded paper fans and twisted crepe paper. These share
+    // the party colours and are batched with the existing stationary decor.
+    function festoon(x,z,width,count,y=2.746){
+      const run=group(root,x,y,z),step=width/count;
+      for(let i=0;i<=count;i++){
+        const px=i*step-width/2;
+        if(i<count){
+          const pts=Array.from({length:9},(_,k)=>[px+step*k/8,-.216*Math.sin(k*Math.PI/8),.025*Math.sin(k*Math.PI/2)]);
+          kit.tube(run,'Crepe paper streamer',colors[(i+1)%6],pts,.021,13);
+        }
+        const fan=group(run,px,-(i%2?.278:.167),.028);
+        cyl(fan,'Fan hanger',0xffdc91,0,-fan.position.y/2,0,.003,-fan.position.y,.003,5);
+        const points=[],r=i%2?.141:.111;
+        for(let k=0;k<24;k++){
+          const a=k*tau/24,b=(k+1)*tau/24,fold=k%2?.026:-.026;
+          points.push(0,0,0,r*Math.cos(a),r*Math.sin(a),fold,r*Math.cos(b),r*Math.sin(b),-fold);
+        }
+        const geo=new T.BufferGeometry();
+        geo.setAttribute('position',new T.Float32BufferAttribute(points,3));geo.computeVertexNormals();
+        mesh(fan,'Pleated paper rosette',geo,kit.mat(colors[(i+4)%6],{side:T.DoubleSide}));
+        kit.bead(fan,'Paper medallion',0xffcc49,0,0,0,.044,.044,.029);
+      }
+    }
+    festoon(1.35,-3.01,1.50,2);
+    festoon(-1.72,-5.87,3.45,4);
+    festoon(-5.84,-2.06,3.18,4);
+    festoon(-5.56,-10.82,2.84,3);
+    festoon(-1.10,-11.81,3.62,4,2.642);
+    flags(T,kit,root,-6.92,.17,2.674,-.139,22);
+    flags(T,kit,root,2.53,7.32,2.674,-.139,15);
+    flags(T,kit,root,-3.22,.95,2.71,-7.12,14);
     function bouquet(x,y,z,stem,n,offset){
       const weight=group(root,x,y,z);
       cyl(weight,'Foil weight',0xffcc49,0,.045,0,.055,.09,.037,8);

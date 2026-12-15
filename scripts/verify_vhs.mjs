@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import * as T from '../dist/vendor/three.module.min.js';
-import {createVHS,tapeDate,tapeRatio} from '../dist/js/vhs.js';
+import {createVHS,tapeDate,tapeRatio,tapeViewport} from '../dist/js/vhs.js';
 
 const html=readFileSync(new URL('../dist/index.html',import.meta.url),'utf8');
 const elements=new Map();
@@ -60,6 +60,7 @@ assert.equal(changes,1);
 mode.draw(50,1987,'christmas',drawWorld);
 assert(!$('#vhs-display').hidden&&!$('#vhs-stamp').hidden);
 assert.equal(field,1);
+assert.equal($('#vhs-rec').firstElementChild.width,18);
 const first=last;
 mode.draw(100,1981,'birthday',drawWorld);assert.equal(field,3);assert.equal(first,last);
 $('#vhs-date').checked=false;$('#vhs-date').onchange();assert($('#vhs-stamp').hidden);
@@ -80,9 +81,15 @@ assert.equal(tapeDate(1987,'everyday'),'1987');
 assert.equal(tapeDate(2026,'christmas'),'2026');
 assert(tapeRatio(1,1920,1080,'auto',true,2)<tapeRatio(1,1920,1080,'auto',true,0));
 for(const [w,h,desktop] of [[1920,1080,true],[390,844,false],[3440,1440,true],[844,390,false]]){
+  const frame=tapeViewport(w,h,true);
+  assert(Math.abs(frame.width/frame.height-4/3)<1e-9);
+  assert.equal(frame.width+frame.left*2,w);
+  assert.equal(frame.height+frame.top*2,h);
+  assert(frame.left===0||frame.top===0);
+  assert.deepEqual(tapeViewport(w,h,false),{width:w,height:h,left:0,top:0});
   for(const ratio of [.6,1,1.5])for(const quality of ['light','auto','high']){
     const r=tapeRatio(ratio,w,h,quality,desktop);
-    const limit=quality==='light'?420000:quality==='high'?1250000:desktop?880000:510000;
+    const limit=quality==='light'?360000:quality==='high'?1000000:desktop?660000:420000;
     assert(r<=ratio&&r>0);assert(Math.floor(w*r)*Math.floor(h*r)<=limit);
   }
 }

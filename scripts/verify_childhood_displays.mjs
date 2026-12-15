@@ -21,7 +21,7 @@ const y=key=>bounds(key).min[1]-floorPlan.floorY;
 const groups={
   'north-desk':['duck','shells','pinocchio','kachina','blue-soldier-lamp'],
   shelf:['brontosaurus','barn','moccasins','crystal-birds','family-portraits','alphie','green-car-box','bunny','toy-airplane'],
-  games:['soldiers','smu'],
+  games:['soldiers'],
 };
 for(const [k,values] of Object.entries(groups)){
   const support=bounds(k);
@@ -40,7 +40,7 @@ assert(bounds('bulletin').min[2]>bounds('east-drapes').max[2]);
 assert(bounds('bulletin').max[2]<bounds('yellow-drummer-lamp').min[2]);
 assert(bounds('games').min[0]>bounds('closet-comic-shelf').max[0]);
 assert(bounds('smu').max[0]<5.2);
-assert(get('smu').z<get('soldiers').z-.10,'The football cutout stands at the back of the group');
+assert(bounds('smu').max[0]<bounds('battle-bones').min[0]&&bounds('smu').min[0]>bounds('play-doh-can').max[0]);
 assert(bounds('brontosaurus').min[2]>bounds('barn').max[2]);
 assert(get('moccasins').z>get('crystal-birds').z);
 assert(get('alphie').z>get('bunny').z);
@@ -56,11 +56,11 @@ const cutout=new T.Box3();
 model.group.traverse(o=>{if(o.material?.map===assets.footballArt)cutout.expandByObject(o);});
 assert(!cutout.isEmpty());
 cutout.min.z-=.002; // include the thin backing
-assert(cutout.max.z<bounds('soldiers').min[2]);
+assert(cutout.min.y>bounds('soldiers').max[1]);
 const shelf=bounds('closet-craft-shelf');
-assert(shelf.min[1]>cutout.max.y&&shelf.min[1]-cutout.max.y<.10);
+near(stand.min.y,shelf.max[1]);
 const boxes=[shelf];
-for(const id of ['child-battle-bones','child-play-doh-can','package-elmers','package-crayola']){
+for(const id of ['child-smu','child-battle-bones','child-play-doh-can','package-elmers','package-crayola']){
   const prop=model.items.find(i=>i.id===id);
   assert.equal(prop.supportId,'child-closet-craft-shelf');
   assert.deepEqual(prop.eras,[1987]);
@@ -80,11 +80,11 @@ for(let change=0;change<5;change++){
     model.update(.78/20);model.group.updateMatrixWorld(true);
     for(const mesh of uniformMeshes){
       if(!mesh.visible)continue;
-      const p=mesh.geometry.attributes.position;
-      for(let i=0;i<p.count;i+=3){
-        a.fromBufferAttribute(p,i).applyMatrix4(mesh.matrixWorld);
-        b.fromBufferAttribute(p,i+1).applyMatrix4(mesh.matrixWorld);
-        c.fromBufferAttribute(p,i+2).applyMatrix4(mesh.matrixWorld);
+      const p=mesh.geometry.attributes.position,index=mesh.geometry.index,count=index?.count??p.count;
+      for(let i=0;i<count;i+=3){
+        a.fromBufferAttribute(p,index?index.getX(i):i).applyMatrix4(mesh.matrixWorld);
+        b.fromBufferAttribute(p,index?index.getX(i+1):i+1).applyMatrix4(mesh.matrixWorld);
+        c.fromBufferAttribute(p,index?index.getX(i+2):i+2).applyMatrix4(mesh.matrixWorld);
         triangle.set(a,b,c);
         for(const part of shelfParts)assert(!part.intersectsTriangle(triangle),'The moving uniform intersects the new shelf or contents');
         assert(!cutout.intersectsTriangle(triangle)&&!stand.intersectsTriangle(triangle),'The moving uniform intersects the cutout or stand');

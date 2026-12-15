@@ -41,7 +41,7 @@ import {walkView,walkingFov,getPerspectiveProfile,perspectiveRoles} from './walk
 import {earlyPoolCenter} from './early-pool.js';
 import {createOccasions} from './occasions.js';
 import {daylightSky,buildDaylightSky} from './sky.js';
-import {createVHS,tapeRatio} from './vhs.js';
+import {createVHS,tapeRatio,tapeViewport} from './vhs.js';
 import {createDetailBudget} from './detail-budget.js';
 import {createWallCulling} from './visibility.js';
 import {createFrameBudget} from './frame-budget.js';
@@ -76,18 +76,28 @@ const constrained=(globalThis.navigator?.deviceMemory??8)<=4;
 const detail=createDetailBudget({desktop:finePointer,mode:savedDetail,constrained});
 const vhs=createVHS({T:THREE,renderer,document,params:new URL(location.href).searchParams,
   onChange(){
-    detail.reset();sizeBuffer(false);
+    sizeBuffer();perspective.aspect=frame.width/frame.height;updatePerspectiveLens(true);resizePlan();
     renderState?.invalidate({shadows:false});frameBudget.wake(performance.now());
   }
 });
+let frame;
 function bufferRatio(ratio){
-  return vhs.enabled?tapeRatio(ratio,innerWidth,innerHeight,detail.mode,finePointer,detail.step):ratio;
+  return vhs.enabled?tapeRatio(ratio,frame.width,frame.height,detail.mode,finePointer,detail.step):ratio;
 }
 function sizeBuffer(reset=true){
-  const ratio=bufferRatio(reset?detail.size(innerWidth,innerHeight,devicePixelRatio):detail.ratio());
-  // CSS keeps the full viewport and touch targets at the original size.
-  if(renderer.setDrawingBufferSize)renderer.setDrawingBufferSize(innerWidth,innerHeight,ratio);
-  else{renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(ratio);}
+  frame=tapeViewport(innerWidth,innerHeight,vhs.enabled);
+  const {width,height,left,top}=frame;
+  const ratio=bufferRatio(reset?detail.size(width,height,devicePixelRatio):detail.ratio());
+  // Fit the entire camera image in the screen. Leave menus and touch controls
+  // at full viewport size, with tape graphics anchored to the picture.
+  if(reset){
+    document.body.dataset.vhs=String(vhs.enabled);
+    for(const el of [world,$('#vhs-display')]){
+      Object.assign(el.style,{width:width+'px',height:height+'px',left:left+'px',top:top+'px'});
+    }
+  }
+  if(renderer.setDrawingBufferSize)renderer.setDrawingBufferSize(width,height,ratio);
+  else{renderer.setSize(width,height);renderer.setPixelRatio(ratio);}
 }
 sizeBuffer();
 renderer.outputColorSpace=THREE.SRGBColorSpace;
@@ -106,7 +116,7 @@ const scene=new THREE.Scene();
 scene.matrixAutoUpdate=false;scene.updateMatrix();scene.matrixWorldAutoUpdate=false;
 scene.background=new THREE.Color(daylightSky.horizon);
 scene.fog=new THREE.Fog(daylightSky.horizon,135,340);
-const perspective=new THREE.PerspectiveCamera(walkView.orbitFov,innerWidth/innerHeight,.08,500);
+const perspective=new THREE.PerspectiveCamera(walkView.orbitFov,frame.width/frame.height,.08,500);
 const ortho=new THREE.OrthographicCamera(-30,30,30,-30,.1,250);
 let camera=perspective;
 scene.add(new THREE.HemisphereLight(0xe3eff3,0x7a8055,1.8));
@@ -234,7 +244,7 @@ let selectedRoom=null,showRoomNames=false,hasWalked=false;
 const keys=input.keys;const touches=new Map();let drag=null,pinchDistance=0;
 function orbitCamera(){const horizontal=distance*Math.cos(pitch);perspective.position.set(target.x+Math.sin(yaw)*horizontal,target.y+distance*Math.sin(pitch),target.z+Math.cos(yaw)*horizontal);perspective.lookAt(target);}
 const isPlan=()=>view==='plan'||view==='rooms';
-function resizePlan(){const aspect=innerWidth/innerHeight;const halfHeight=view==='rooms'?Math.max(10.8,9.4/aspect):Math.max(27,15/aspect);ortho.left=-halfHeight*aspect;ortho.right=halfHeight*aspect;ortho.top=halfHeight;ortho.bottom=-halfHeight;ortho.updateProjectionMatrix();}
+function resizePlan(){const aspect=frame.width/frame.height;const halfHeight=view==='rooms'?Math.max(10.8,9.4/aspect):Math.max(27,15/aspect);ortho.left=-halfHeight*aspect;ortho.right=halfHeight*aspect;ortho.top=halfHeight;ortho.bottom=-halfHeight;ortho.updateProjectionMatrix();}
 function updatePerspectiveLens(force=false){
   let fov=view==='walk'&&!driving.active?walkingFov(perspective.aspect):walkView.orbitFov;
   if(view==='walk'&&!driving.active&&!cycles.active&&!play.active&&detailView?.fov){
@@ -367,13 +377,13 @@ function pointerMove(e){
   if(!drag){drag={id:e.pointerId,x:e.clientX,y:e.clientY,button:e.button};return;}
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;
   if(view==='walk'){if(!driving.active&&!cycles.active&&!timeTravel.active){walkYaw-=dx*.004;walkPitch=THREE.MathUtils.clamp(walkPitch-dy*.003,-1.15,1.15);}}
-  else if(isPlan()){const scale=(ortho.top-ortho.bottom)/(innerHeight*ortho.zoom);ortho.position.x-=dx*scale;ortho.position.z-=dy*scale;}
+  else if(isPlan()){const scale=(ortho.top-ortho.bottom)/(frame.height*ortho.zoom);ortho.position.x-=dx*scale;ortho.position.z-=dy*scale;}
   else if(drag.button===2||keys.has('ShiftLeft')){const s=distance*.0012;target.x-=dx*s*Math.cos(yaw);target.z+=dx*s*Math.sin(yaw);target.y=THREE.MathUtils.clamp(target.y+dy*s,-.1,7);}
   else{yaw-=dx*.005;pitch=THREE.MathUtils.clamp(pitch+dy*.004,.015,1.47);}
 }
 function pointerUp(e){
   if(e.type==='pointerup'&&view==='rooms'&&tapStart&&!tapStart.moved){
-    const ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),camera);
+    const ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2((e.clientX-frame.left)/frame.width*2-1,1-(e.clientY-frame.top)/frame.height*2),camera);
     const p=new THREE.Vector3();if(ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),-floorPlan.floorY),p))selectRoom(roomAt(p.x,p.z)||null);
   }
   touches.delete(e.pointerId);drag=null;pinchDistance=0;tapStart=null;
@@ -589,7 +599,7 @@ function moveWalk(strafe,forward){
     if(!blocked(walkPos.x,walkPos.z+dz/steps))walkPos.z+=dz/steps;
   }
 }
-window.addEventListener('resize',()=>{sizeBuffer();perspective.aspect=innerWidth/innerHeight;updatePerspectiveLens(true);resizePlan();invalidateScene();});
+window.addEventListener('resize',()=>{sizeBuffer();perspective.aspect=frame.width/frame.height;updatePerspectiveLens(true);resizePlan();invalidateScene();});
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();$('#error').hidden=false;$('#error-message').textContent='The browser paused its graphics context. Reload the view to continue.';});
 let frames=0,nextHUDUpdate=0,loadingFinished=false;
 function garageOpeningOccupied(zone){
@@ -605,7 +615,7 @@ function animate(now){
   if(!tick)return;
   const {dt}=tick;
   tvSlideshow.update(now);
-  furnishings.update(dt);backyard.update(dt);occasions.update(dt);
+  furnishings.update(dt);backyard.update(dt);
   house.garage?.controls.update(dt,{occupied:garageOpeningOccupied});
   if(view==='walk'){
     const command=input.sample();
@@ -655,10 +665,10 @@ function animate(now){
   if(isPlan())compass.update(0);
   else{camera.getWorldDirection(compassDirection);compass.update(Math.atan2(compassDirection.x,-compassDirection.z));}
   if(isPlan()){
-    const width=`${5*innerHeight/(ortho.top-ortho.bottom)*ortho.zoom}px`,bar=$('#scale-bar div');
+    const width=`${5*frame.height/(ortho.top-ortho.bottom)*ortho.zoom}px`,bar=$('#scale-bar div');
     if(bar.style.width!==width)bar.style.width=width;
   }
-  scene.updateMatrixWorld();camera.updateMatrixWorld();
+  camera.updateMatrixWorld();occasions.update(dt,camera);scene.updateMatrixWorld();
   const changed=renderState.sample(camera);pendingShadow ||= changed.shadowsChanged;
   if(changed.visualChanged)frameBudget.keepActive(now);
   const updateShadow=renderer.shadowMap.enabled&&pendingShadow;
@@ -754,14 +764,14 @@ perspectiveControls=createPerspectiveControls({
   },
 });
 const occasions=createOccasions({
-  T:THREE,scene,site,house,plan:floorPlan,sun,fill,document,canvas:renderer.domElement,
+  T:THREE,scene,site,house,plan:floorPlan,furnishings,sun,fill,document,canvas:renderer.domElement,
   params:new URL(location.href).searchParams,visit:id=>leaveActivity()&&openInteriorView(id),
   resetControls,invalidate:invalidateScene
 });
 applyYear(eraControls.getYear(),{announce:false});
 const initialView=new URL(location.href).searchParams.get('view');
 const interiorViews={
-  'battle-bones':[4.587,-4.084,4.602,-5.005,-0.0866,{height:0.671,fov:47,frameAspect:1.46}],
+  'battle-bones':[4.70,-4.084,4.70,-5.005,-0.0866,{height:0.671,fov:47,frameAspect:1.46}],
   'groceries':[-5.89,-9.069,-6.872,-10.012,-0.1581,{height:1.267,fov:32,frameAspect:1.46}],
   'refrigerator':[-5.862,-8.635,-4.617,-8.485,-0.1683,{height:1.041,fov:43,frameAspect:1.46}],
   'cookie-counter':[-5.236,-10.813,-4.494,-9.252,-0.3723,{height:1.409,fov:52,frameAspect:1.46}],
@@ -832,7 +842,7 @@ const interiorViews={
   'barn':[3.963,-3.252,2.65,-3.035,-0.086,{height:1.685,fov:48}],
   'alphie':[3.483,-3.522,2.653,-3.522,-.098,{height:1.275,fov:32,frameAspect:1.47}],
   'closet-games':[4.801,-3.975,4.815,-5.166,-0.177,{height:0.416,fov:29}],
-  'smu':[4.628,-4.320,4.64,-5.300,-.072,{height:.397,fov:29}],
+  'smu':[4.61,-4.215,4.61,-5.003,-.08,{height:.785,fov:29}],
   'dinosaur':[3.426,-3.238,2.63,-2.532,-0.117,{height:1.704,fov:28}],
   'toy-plane':[3.478,-3.59,2.65,-3.466,-0.12,{height:0.275,fov:28}],
   'desk-toys':[4.075,-4.290,5.084,-4.149,-0.151,{height:0.409,fov:42,frameAspect:1.25}],

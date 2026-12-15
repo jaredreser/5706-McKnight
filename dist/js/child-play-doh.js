@@ -49,7 +49,7 @@ export function buildChildPlayDoh(THREE,plan,{support=craftShelf,playDohTexture=
     supportId:support.id,supportTopAboveFloor:supportTop,supportSurfaceWorldY:plan.floorY+supportTop,
     supportOffset:{x:-.122,z:0},labelFacesOpeningId:'child-closet-entry',
     sourcePhoto:playDohArtwork.reference,sourceImageUnmodified:true,photoSampling,
-    notes:'Photographed can on the narrow shelf above the SMU cutout in 1987.',
+    notes:'Photographed can on the narrow shelf beside the SMU cutout in 1987.',
   });
   function lathe(name,profile,mat,segments=64){
     return kit.mesh(can,name,new THREE.LatheGeometry(profile.map(p=>new THREE.Vector2(...p)),segments),mat);

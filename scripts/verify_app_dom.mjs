@@ -141,7 +141,7 @@ const photoTargets={
   'barn':[2.65,-3.035],
   'alphie':[2.653,-3.522],
   'closet-games':[4.815,-5.166],
-  'smu':[4.64,-5.060],
+  'smu':[4.61,-5.003],
   'dinosaur':[2.63,-2.532],
   'toy-plane':[2.65,-3.466],
   'desk-toys':[5.21,-4.475],
@@ -190,6 +190,8 @@ try{
       constructor(){this.domElement=document.createElement('canvas');this.shadowMap={};this.capabilities={getMaxAnisotropy:()=>8};this.info={render:{calls:0,triangles:0},memory:{textures:0,geometries:0}};}
       setSize(w,h){this.domElement.width=w;this.domElement.height=h;}
       setPixelRatio(){}
+      setDrawingBufferSize(w,h,r){this.setSize(Math.floor(w*r),Math.floor(h*r));}
+      getDrawingBufferSize(size){return size.set(this.domElement.width,this.domElement.height);}
       setRenderTarget(target){this.target=target;}
       getRenderTarget(){return this.target??null;}
       render(scene,camera){
@@ -201,8 +203,62 @@ try{
     const THREE={...RealTHREE,WebGLRenderer:MockRenderer,PMREMGenerator:MockPMREM};
   `);
   app=app.replaceAll(/from '\.\/([^']+)'/g,(_,name)=>`from ${JSON.stringify(pathToFileURL(path.join(dist,'js',name)).href)}`);
+  // The mock has no Image constructor. Use an everyday texture in its place.
+  if(process.argv.includes('--tape-and-holidays')){
+    app=app.replace('...bedroomPhotoAssets,','...bedroomPhotoAssets,spellingBoardTexture:new THREE.Texture(),');
+  }
   const entry=path.join(temp,'app-mocked.mjs');await fs.writeFile(entry,app);await import(pathToFileURL(entry).href);
   const model=window.mcknight;
+  if(process.argv.includes('--tape-and-holidays')){
+    const tick=n=>{for(let i=0;i<n;i++){clock+=17;frameQueue.shift()(clock);}};
+    const get=id=>document.querySelector('#'+id);
+    tick(8);
+    get('camera-vhs').fire('click');tick(6);
+    assert(Math.abs(model.camera.aspect-4/3)<1e-9);
+    assert(model.performance.vhs&&!get('vhs-display').hidden);
+    for(const [w,h] of [[1920,1080],[390,844],[844,390]]){
+      resize(w,h);tick(5);
+      assert(Math.abs(model.camera.aspect-4/3)<1e-9);
+      const {width,height,left,top}=get('world').style;
+      assert(Math.abs(parseFloat(width)/parseFloat(height)-4/3)<1e-9);
+      assert.equal(2*parseFloat(left)+parseFloat(width),w);
+      assert.equal(2*parseFloat(top)+parseFloat(height),h);
+      assert.equal(get('vhs-display').style.width,width);
+    }
+    resize(1280,800);
+    let board;
+    model.furnishings.group.traverse(o=>{if(o.material?.name.startsWith('Spelling board original'))board=o.material;});
+    assert(board?.map);
+    const original=board.map,cache={};
+    for(const year of [1981,1987]){
+      model.setYear(year);tick(3);
+      for(const [mode,text] of [['birthday','HAPPY BIRTHDAY'],['christmas','MERRY CHRISTMAS'],['everyday',null]]){
+        model.occasions.selectOccasion(mode);tick(4);
+        if(text){
+          assert.equal(board.map.name,text);
+          if(cache[mode])assert.equal(cache[mode],board.map);
+          cache[mode]=board.map;
+        }else assert.equal(board.map,original);
+        const snow=model.scene.getObjectByName('Patches of Christmas snow on the lawns');
+        assert.equal(!!snow?.parent.visible,mode==='christmas');
+      }
+    }
+    model.occasions.selectOccasion('christmas');
+    model.chooseView('front');tick(5);
+    const engine=model.scene.getObjectByName('Christmas railway around the coffee table').children[1];
+    const start=engine.position.clone();tick(8);
+    assert(engine.position.equals(start),'A distant outside view should not animate the train');
+    get('visit-train').fire('click');tick(6);
+    const close=engine.position.clone();tick(6);
+    assert(engine.position.distanceTo(close)>.01,'The train should move when viewed');
+    model.chooseView('rooms');tick(5);
+    assert(Math.abs(model.camera.right/model.camera.top-4/3)<1e-6);
+    get('camera-standard').fire('click');tick(5);
+    assert(!model.performance.vhs&&get('vhs-display').hidden);
+    assert.equal(get('world').style.width,'1280px');
+    assert.equal(model.camera.right/model.camera.top,1280/800);
+    console.log('PASS 4:3 walk and plan, centered portrait and landscape, cached holiday greetings, ground snow, standard view restored');
+  }else{
   assert(model&&model.view===(explicitAerial?'aerial':'walk'),'Actual app defaults to Walk and honors an explicit aerial link');
   assert.equal(document.body.dataset.mode,explicitAerial?'aerial':'walk');
   assert.deepEqual(views.filter(button=>button.getAttribute('aria-pressed')==='true').map(button=>button.dataset.view),[explicitAerial?'aerial':'walk']);
@@ -430,7 +486,7 @@ try{
       assert.equal(buttons.hidden,false);
       model.setYear(1981);tick(1);assert.equal(buttons.hidden,true);
       model.setYear(1987);tick(1);assert.equal(buttons.hidden,false);
-      for(const [id,lens,height] of [["child-room",60,model.profile.eyeHeight],["bulletin",37,1.61],["child-desk",56,1.407],["dolls",32,1.114],["red-shelves",68,1.2],["barn",48,1.685],["alphie",32,1.275],["closet-games",29,0.416],["smu",29,0.397],["dinosaur",28,1.704],["toy-plane",28,0.275],["desk-toys",42,0.409]]){
+      for(const [id,lens,height] of [["child-room",60,model.profile.eyeHeight],["bulletin",37,1.61],["child-desk",56,1.407],["dolls",32,1.114],["red-shelves",68,1.2],["barn",48,1.685],["alphie",32,1.275],["closet-games",29,0.416],["smu",29,0.785],["dinosaur",28,1.704],["toy-plane",28,0.275],["desk-toys",42,0.409]]){
         model.chooseView('rooms');document.querySelector('#see-'+id).fire('click');tick(2);
         assert.equal(model.view,'walk',id+' enters walk mode');
         near(model.camera.fov,lens);
@@ -1397,6 +1453,7 @@ try{
     'garage motion pauses with a hidden page and reverses for a visitor in the opening',
   ];
   console.log(JSON.stringify({passed:true,pointer:touchMode?'coarse':'fine',scope:'Actual app event/state integration with mocked DOM/renderer and fixture slideshow image I/O, not a WebGL or browser-layout test',checks,reachablePrompts,recoveredWalkers,recoveredCar:'jeep'},null,2));
+  }
 }finally{
   tvProbe.controller?.dispose();delete globalThis.__tvAppProbe;
   await fs.rm(temp,{recursive:true,force:true});

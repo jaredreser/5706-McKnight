@@ -14,6 +14,13 @@ export function model(T,name,build,moving=false){
   const ball=(p,n,c,x,y,z,w,h=w,d=w,N=9)=>{
     const o=mesh(p,n,new T.SphereGeometry(1,N,Math.max(4,Math.floor(N*.67))),c,x,y,z);o.scale.set(w,h,d);return o;
   };
+  // Tiny coloured bulbs, greenery and paper details share one 20-face
+  // shape during construction. Batching copies their transformed vertices.
+  let facet;
+  const bead=(p,n,c,x,y,z,w,h=w,d=w)=>{
+    facet??=new T.IcosahedronGeometry(1,0);
+    const o=mesh(p,n,facet,c,x,y,z);o.scale.set(w,h,d);return o;
+  };
   const ring=(p,n,c,x,y,z,r,t,N=36)=>mesh(p,n,new T.TorusGeometry(r,t,6,N),c,x,y,z);
   const tube=(p,n,c,pts,r,N=20)=>{
     const curve=new T.CatmullRomCurve3(pts.map(v=>new T.Vector3(...v)));
@@ -30,6 +37,6 @@ export function model(T,name,build,moving=false){
     }
     return m;
   }
-  build({root,group,mesh,mat,glow,box,cyl,ball,ring,tube,paint});
+  build({root,group,mesh,mat,glow,box,cyl,ball,bead,ring,tube,paint});
   return k.finish().group;
 }

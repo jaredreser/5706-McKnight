@@ -49,7 +49,7 @@ function wreath(T,side){
 }
 
 function trimmings(T,floorY){
-  return model(T,'Christmas tree and holiday decorations',({root,mesh,mat,group,box,ball,tube,cyl,glow})=>{
+  return model(T,'Christmas tree and holiday decorations',({root,mesh,mat,group,box,ball,bead,tube,cyl,glow})=>{
     const tree=group(root,-3.37,floorY,-4.87);
     cyl(tree,'Tree stand',red,0,.095,0,.206,.19,.18);
     cyl(tree,'Trunk',0x5a361d,0,.49,0,.06,.72);
@@ -74,13 +74,13 @@ function trimmings(T,floorY){
       const f=j/120,a=f*tau*5.4,r=.598-.526*f,y=.396+1.549*f+.033*Math.sin(4*a);
       const x=r*Math.cos(a),z=r*Math.sin(a);
       cord.push([x,y,z]);
-      ball(tree,'Fairy light',glow(bulbs[j%5]),x,y,z,.014,.022,.014,6);
+      bead(tree,'Fairy light',glow(bulbs[j%5]),x,y,z,.014,.022,.014);
       if(j%2===1){
         const orb=mat(jewels[Math.floor(j/2)%6],{roughness:.18,metalness:.27});
         const b=a+.32,h=y+.127,R=r-.035,s=.036+.013*Math.sin(j*2);
         const xx=R*Math.cos(b),zz=R*Math.sin(b);
         cyl(tree,'Cap',gold,xx,h+s,zz,.012,.022,.012,6);
-        ball(tree,'Glass bauble',orb,xx,h,zz,s,s*1.13,s,12);
+        ball(tree,'Glass bauble',orb,xx,h,zz,s,s*1.13,s,10);
       }
     }
     tube(tree,'String of lights',gold,cord,.005,310);
@@ -107,10 +107,10 @@ function trimmings(T,floorY){
           const u=j/12,px=x+width*(i+u)/count,py=y-(greenery?.166:.092)*Math.sin(Math.PI*u);
           pts.push([px,py,z]);
           if(greenery){
-            ball(root,'Cedar spray',greens[j%3],px,py,z,.096,.051,.054,6).rotation.z=.3*Math.sin(j);
+            bead(root,'Cedar spray',greens[j%3],px,py,z,.096,.051,.054).rotation.z=.3*Math.sin(j);
             if(j===0||j===12)for(const s of [-1,1])ball(root,'Velvet bow',red,px+s*.048,py-.031,z+.059,.068,.038,.018).rotation.z=.4*s;
           }
-          if(j<12)ball(root,'Holiday bulb',glow(bulbs[(j+i)%5]),px,py-.049,z+.037,.022,.035,.022,7);
+          if(j<12)bead(root,'Holiday bulb',glow(bulbs[(j+i)%5]),px,py-.049,z+.037,.022,.035,.022);
         }
         tube(root,'Light cord',greens[0],pts,.009);
       }
@@ -119,6 +119,28 @@ function trimmings(T,floorY){
     swag(-3.43,2.675,-2.024,2.31,2,true);
     swag(-2.52,2.66,-11.07,2.7,2,true);
     swag(-2.55,2.615,-6.576,1.58,2,true);
+    swag(-7.24,2.684,-11.29,2.86,3,false);
+    swag(-6.96,2.67,-6.55,2.48,2,true);
+    swag(.59,2.693,-2.59,1.52,2,false);
+    // Folded paper snowflakes hanging inside the windows. The branching
+    // stems are solid from either side and use the existing ivory batch.
+    function snowflakes(x,z,width,yaw=0){
+      const window=group(root,x,2.703,z);window.rotation.y=yaw;
+      for(let i=-1;i<=1;i++){
+        const drop=i===0?.606:.436,flake=group(window,i*width*.37,-drop,0);
+        cyl(flake,'Thread',gold,0,drop/2,0,.003,drop,.003,5);
+        for(let k=0;k<6;k++){
+          const spoke=group(flake);spoke.rotation.z=k*tau/6+.13*i;
+          box(spoke,'Paper snowflake',ivory,0,.084,0,.019,.168,.009);
+          for(const d of [-1,1])box(spoke,'Snowflake branch',ivory,d*.029,.117,0,.016,.083,.009).rotation.z=-d*.84;
+        }
+        bead(flake,'Gold foil centre',gold,0,0,0,.035,.035,.017);
+      }
+    }
+    snowflakes(-2.27,-2.115,2.22);
+    snowflakes(1.35,-5.49,1.52);
+    snowflakes(-5.82,-6.514,2.43);
+    snowflakes(-7.469,-9.01,1.78,Math.PI/2);
     // Soft felt stockings hung from the family room window garland.
     for(let i=0;i<4;i++){
       const sock=group(root,-2.18+.667*i,2.435,-11.005);
@@ -142,7 +164,7 @@ function trimmings(T,floorY){
       }
       if(i%3===0){
         ball(holly,'Glass berry',i%2?red:gold,x,y,.062,.034);
-        ball(holly,'Fairy light',glow(0xffdc83),x*.876,y*.876,.06,.016);
+        bead(holly,'Fairy light',glow(0xffdc83),x*.876,y*.876,.06,.016);
       }
     }
     for(const d of [-1,1]){
@@ -179,8 +201,8 @@ function trimmings(T,floorY){
     }
     for(let i=0;i<=20;i++){
       const t=i/20,x=1.56*(t-.5),y=-.087-.107*Math.sin(t*Math.PI);
-      ball(entry,'Holly',greens[i%3],x,y,0,.078,.052,.049,6).rotation.z=.45*Math.cos(3*i);
-      if(i%3===1)ball(entry,'Red holly berry',red,x,y-.026,.04,.022);
+      bead(entry,'Holly',greens[i%3],x,y,0,.078,.052,.049).rotation.z=.45*Math.cos(3*i);
+      if(i%3===1)bead(entry,'Red holly berry',red,x,y-.026,.04,.022);
     }
   });
 }
@@ -188,7 +210,7 @@ function trimmings(T,floorY){
 // No additional point lights or animation. The bulbs and reflective trim
 // use the same materials as the tree, with one static batch per material.
 function outdoorChristmas(T){
-  return model(T,'Christmas porch and garden',({root,ball,tube,cyl,box,group,glow})=>{
+  return model(T,'Christmas porch and garden',({root,ball,bead,tube,cyl,box,group,glow})=>{
     const pine=0x124a33;
     function garland(x,y,z,width,spans,yaw=0){
       const strand=group(root,x,y,z);strand.rotation.y=yaw;
@@ -196,9 +218,9 @@ function outdoorChristmas(T){
       const points=Array.from({length:spans*12+1},(_,i)=>point(i/12));
       tube(strand,'Evergreen garland',pine,points,.042,spans*18);
       points.forEach(([x,y],i)=>{
-        ball(strand,'Needles',i%2?0x246741:pine,x,y,0,.104,.049,.056,6).rotation.z=.36*Math.cos(i*2.9);
+        bead(strand,'Needles',i%2?0x246741:pine,x,y,0,.104,.049,.056).rotation.z=.36*Math.cos(i*2.9);
         if(i%12){
-          ball(strand,'Christmas bulb',glow(bulbs[i%5]),x,y-.039,.044,.021,.032,.021,6);
+          bead(strand,'Christmas bulb',glow(bulbs[i%5]),x,y-.039,.044,.021,.032,.021);
           return;
         }
         for(const d of [-1,1]){
@@ -211,6 +233,20 @@ function outdoorChristmas(T){
     garland(0,2.715,-.112,15.6,10);
     garland(-.864,2.722,-11.747,4.17,3,Math.PI);
     garland(4.86,2.741,-16.198,6.05,4,Math.PI);
+    // Old-fashioned coloured lights above the garage, plus broad velvet
+    // ribbons, looped bows and bells on the two front porch posts.
+    garland(-7.84,2.71,-20.89,6.68,5);
+    for(const x of [.47,2.23]){
+      const post=group(root,x,1.864,-.124);
+      box(post,'Velvet sash',red,0,0,0,.234,.134,.024);
+      for(const d of [-1,1]){
+        ball(post,'Velvet bow',red,d*.12,0,.046,.153,.093,.042).rotation.z=d*.25;
+        box(post,'Long velvet tail',red,d*.086,-.208,.028,.078,.408,.017).rotation.z=d*.319;
+        cyl(post,'Brass bell',gold,d*.055,-.107,.094,.054,.094,.029,9).rotation.z=.37*d;
+        bead(post,'Bell clapper',gold,d*.071,-.161,.094,.019);
+      }
+      ball(post,'Bow centre',red,0,0,.089,.073,.067,.048,8);
+    }
     // Follow the bend of the path and keep both sides of its paving clear.
     for(const [x,z] of [[1.23,1.05],[.86,2.39],[.34,3.72],[.115,5.05],[.15,6.38]]){
       for(const d of [-1,1]){
@@ -221,7 +257,7 @@ function outdoorChristmas(T){
           const a=.019+i*.087;
           tube(cane,'Peppermint stripe',red,[pt(a),pt(a+.019),pt(a+.038)],.0285,4);
         }
-        ball(cane,'Lighted tip',glow(0xffdc83),d*.24,.578,0,.035,.046,.035,7);
+        bead(cane,'Lighted tip',glow(0xffdc83),d*.24,.578,0,.035,.046,.035);
       }
     }
   });

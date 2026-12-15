@@ -222,13 +222,14 @@ body[data-future-unlocked=true] .era-controls button{padding-inline:6px}
 #camera-vhs svg{width:23px;height:17px;stroke-width:1.6}
 #vhs-options{display:flex;align-items:center;gap:9px;min-height:42px;font-size:14px;cursor:pointer}
 #vhs-date{margin:0;width:18px;height:18px;accent-color:#f2cf88}
-#vhs-display{position:fixed;bottom:max(97px,calc(env(safe-area-inset-bottom,0px) + 80px));right:max(4.5vw,env(safe-area-inset-right,0px) + 18px);pointer-events:none;user-select:none}
-#vhs-display canvas{display:block;height:clamp(18px,2.5vh,28px);width:auto;image-rendering:pixelated;filter:drop-shadow(1px 2px 0 #070716dc) drop-shadow(-1px -1px 1px #180f2799)}
-#vhs-play{position:absolute;bottom:0;right:100%;margin-right:24px;animation:tape-play 2s steps(1,end) forwards}
-@keyframes tape-play{from{visibility:visible}to{visibility:hidden}}
-@media(max-width:600px){#vhs-display{bottom:max(105px,calc(env(safe-area-inset-bottom,0px) + 84px));right:20px}}
-@media(max-height:550px) and (orientation:landscape){#vhs-display{bottom:max(68px,calc(env(safe-area-inset-bottom,0px) + 58px))}#vhs-display canvas{height:16px}}
-@media(prefers-reduced-motion:reduce){#vhs-play{display:none}}
+body[data-vhs=true]{background:#060608;height:100vh}
+#vhs-display{position:fixed;pointer-events:none;user-select:none;--stamp:clamp(23px,3.7vh,44px);--tape-inset:max(96px,calc(env(safe-area-inset-bottom,0px) + 80px))}
+#vhs-display canvas{display:block;height:var(--stamp);width:auto;image-rendering:pixelated;filter:drop-shadow(1px 2px 0 #070716dc) drop-shadow(-1px -1px 1px #180f2799)}
+#vhs-stamp{position:absolute;bottom:var(--tape-inset);right:4%}
+#vhs-rec{position:absolute;bottom:var(--tape-inset);left:4%;display:flex;gap:.36em;align-items:center;font-size:var(--stamp)}
+#vhs-rec::before{content:"";background:#ff3935;width:.85em;height:.85em;border-radius:50%;box-shadow:1px 2px 0 #150812ce,0 0 .24em #ff302873}
+@media(max-aspect-ratio:1/1){#vhs-display{--stamp:clamp(16px,5.3vw,32px);--tape-inset:7%}}
+@media(max-height:550px) and (orientation:landscape){#vhs-display{--stamp:clamp(16px,5vh,24px);--tape-inset:max(68px,calc(env(safe-area-inset-bottom,0px) + 58px))}}
 #scene-jumps button{color:#fceac0}
 #scenes [hidden]{display:none}
 @media(max-width:600px){

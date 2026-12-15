@@ -1,12 +1,12 @@
 import {buildChristmas} from './christmas.js';
 import {buildBirthday,createCrayonPad} from './birthday.js';
-import {createSkyLighting,createSnow} from './sky-lighting.js';
+import {createSkyLighting,createGroundSnow} from './sky-lighting.js';
 
-export function createOccasions({T,scene,site,house,plan,sun,fill,document,canvas,params,visit,resetControls,invalidate}){
+export function createOccasions({T,scene,site,house,plan,furnishings,sun,fill,document,canvas,params,visit,resetControls,invalidate}){
   const $=id=>document.querySelector('#'+id);
   const lighting=createSkyLighting(T,scene,sun,fill);
   const times=['day','sunset','night'],events=['everyday','christmas','birthday'];
-  let year,time='day',occasion='everyday',visible=true,christmas,birthday,snow,elapsed=0;
+  let year,time='day',occasion='everyday',visible=true,christmas,birthday,elapsed=0;
   const pad=$('crayon-pad');
   const panel=$('scenes-panel'),toggle=$('scenes-toggle');
   const open=on=>{panel.hidden=!on;toggle.setAttribute('aria-expanded',String(on));};
@@ -23,11 +23,12 @@ export function createOccasions({T,scene,site,house,plan,sun,fill,document,canva
     const available=year===1981||year===1987;
     const winter=available&&occasion==='christmas',party=available&&occasion==='birthday';
     if(winter&&!christmas){
-      christmas=buildChristmas(T,site,plan,house);snow=createSnow(T,site);
-      scene.add(christmas.group,snow.cloud);
+      christmas=buildChristmas(T,site,plan,house);
+      christmas.group.add(createGroundSnow(T,site));
+      scene.add(christmas.group);
     }
     if(party&&!birthday){birthday=buildBirthday(T);scene.add(birthday.group);}
-    if(snow)snow.cloud.visible=winter;
+    furnishings.setGreeting(available&&visible?occasion:'everyday');
     christmas?.show(winter&&visible);
     birthday?.show(party&&visible);
     if(party)birthday.setYear(year);
@@ -65,12 +66,20 @@ export function createOccasions({T,scene,site,house,plan,sun,fill,document,canva
   const requested=params.get('occasion');
   if(events.includes(requested))occasion=requested;
   selectTime(params.get('time')||'day');
-  function update(dt){
-    if(!snow?.cloud.visible)return;
+  const frustum=new T.Frustum(),projection=new T.Matrix4(),track=new T.Sphere();
+  function update(dt,camera){
+    if(!christmas?.group.visible)return;
     elapsed+=dt;
     if(elapsed<1/30)return;
-    snow.update(elapsed);
-    if(christmas.group.visible)christmas.update(elapsed);
+    // Keep the playhead running, but avoid dirtying the scene for a train
+    // behind the viewer or behind the walls of the rear rooms.
+    const {layout,radius}=christmas.railway;
+    const {x,y,z}=camera.position;
+    if(house.roofGroup.visible&&(y>3.2||z<-7.2||z>7.5||x>4||x<-11))return;
+    track.set(layout.position,radius+.32);
+    frustum.setFromProjectionMatrix(projection.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));
+    if(!frustum.intersectsSphere(track))return;
+    christmas.update(elapsed);
     elapsed=0;
   }
   return {setYear(value){year=value;refresh();},setVisible(value){visible=value;refresh();},
