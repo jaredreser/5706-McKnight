@@ -66,6 +66,8 @@ export function addGarageStorageDetails(THREE,kit,site,bounds){
     const seat=box(p,'folded chair raised fabric seat',0,.734,.047,.387,.224,.018,mat.canvas);
     seat.rotation.x=-.065;
     box(p,'folded chair seat fold',0,.733,.061,.386,.017,.012,mat.canvasFold);
+    // Leave the mounting hardware behind when the chairs go outside.
+    p.traverse(o=>{if(o.isMesh)o.userData.motion='folded-garage-chairs';});
     // Two small bent hooks support the top rail, with visible wall plates.
     for(const x of [-.143,.143]){
       box(p,'folded chair wall mounting plate',x,1.174,-.081,.035,.08,.012,mat.darkMetal);

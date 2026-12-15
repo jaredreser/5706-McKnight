@@ -63,7 +63,10 @@ export function createFurnishingKit(THREE,plan,name='Interior furnishings'){
   }
   function box(parent,label,width,height,depth,x,y,z,mat){return mesh(parent,label,new THREE.BoxGeometry(width,height,depth),mat,x,y,z);}
   function cylinder(parent,label,rTop,rBottom,height,x,y,z,mat,segments=24){return mesh(parent,label,new THREE.CylinderGeometry(rTop,rBottom,height,segments),mat,x,y,z);}
-  function finish(){
+  function finish({trackItem}={}){
+    // Optional ranges for rearranging individual items within a shared mesh.
+    // Keep the normal material batches and draw count in both layouts.
+    const ranges=new Map();
     group.updateMatrixWorld(true);
     const owners=new WeakMap();
     for(const {def:d,object} of pending){
@@ -123,6 +126,14 @@ export function createFurnishingKit(THREE,plan,name='Interior furnishings'){
       if(owner)b.furnishingIds.add(owner.id);
       const p=g.attributes.position,n=g.attributes.normal,uv=g.attributes.uv,offset=b.positions.length/3;
       for(let i=0;i<p.count;i++){b.positions.push(p.getX(i),p.getY(i),p.getZ(i));b.normals.push(n?.getX(i)??0,n?.getY(i)??1,n?.getZ(i)??0);b.uvs.push(uv?.getX(i)??0,uv?.getY(i)??0);}
+      if(owner&&trackItem?.(owner)){
+        const parts=b.partsByItem??=new Map();
+        const spans=parts.get(owner.id)??[];
+        const last=spans.at(-1);
+        if(last&&last.start+last.count===offset)last.count+=p.count;
+        else spans.push({start:offset,count:p.count});
+        parts.set(owner.id,spans);
+      }
       const count=g.index?.count??p.count;
       for(let i=0;i<count;i++)b.indices.push(offset+(g.index?g.index.getX(i):i));
       b.parts.push(object.name);g.dispose();source.push(object);
@@ -132,6 +143,11 @@ export function createFurnishingKit(THREE,plan,name='Interior furnishings'){
     const renderBatches=[];
     for(const b of batches.values()){
       const geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(b.positions,3));geometry.setAttribute('normal',new THREE.Float32BufferAttribute(b.normals,3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(b.uvs,2));geometry.setIndex(b.indices);geometry.computeBoundingSphere();
+      if(b.partsByItem)for(const [id,spans] of b.partsByItem){
+        const entries=ranges.get(id)??[];
+        for(const span of spans)entries.push({geometry,...span});
+        ranges.set(id,entries);
+      }
       const object=new THREE.Mesh(geometry,b.material);object.name=`${name}: ${b.material.name}`;
       object.userData={motion:b.motion,parts:b.parts,eras:b.eras,monochrome:b.monochrome,furnishingIds:[...b.furnishingIds]};
       object.castShadow=b.cast;object.receiveShadow=b.receive;
@@ -154,7 +170,7 @@ export function createFurnishingKit(THREE,plan,name='Interior furnishings'){
     function setVisible(on){visible=Boolean(on);group.visible=visible;applyEra();}
     group.userData={...group.userData,furnishingCount:items.length,note:'Furnishings from Jared’s drawing and photographs; exact dimensions and era-specific appearances remain documented estimates.'};
     applyEra();
-    return {group,items,colliders,setEra,getEra:()=>currentYear,setVisible};
+    return {group,items,colliders,ranges,setEra,getEra:()=>currentYear,setVisible};
   }
   return {group,material,item,mesh,box,cylinder,finish};
 }

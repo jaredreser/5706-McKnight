@@ -39,6 +39,7 @@ import {recordAlbums} from './record-collection-data.js';
 import {createCompass} from './compass.js';
 import {walkView,walkingFov,getPerspectiveProfile,perspectiveRoles} from './walk-view.js';
 import {earlyPoolCenter} from './early-pool.js';
+import {circleCenters} from './birthday-seating.js';
 import {createOccasions} from './occasions.js';
 import {daylightSky,buildDaylightSky} from './sky.js';
 import {createVHS,tapeRatio,tapeViewport} from './vhs.js';
@@ -764,7 +765,7 @@ perspectiveControls=createPerspectiveControls({
   },
 });
 const occasions=createOccasions({
-  T:THREE,scene,site,house,plan:floorPlan,furnishings,sun,fill,document,canvas:renderer.domElement,
+  T:THREE,scene,site,house,plan:floorPlan,furnishings,backyard,sun,fill,document,canvas:renderer.domElement,
   params:new URL(location.href).searchParams,visit:id=>leaveActivity()&&openInteriorView(id),
   resetControls,invalidate:invalidateScene
 });
@@ -916,6 +917,13 @@ else if(initialView==='front-brass'){
   chooseView('walk',[-5.25,-8.51]);walkYaw=Math.atan2(2.09,-.23);walkPitch=-.235;
 }else if(initialView==='breakfast'){
   chooseView('walk',[-4.92,-10.53]);walkYaw=Math.atan2(1.86,.71);walkPitch=-.28;
+}else if(initialView==='orion'){
+  chooseView('walk',[1.19,-19.72]);walkYaw=Math.PI;walkPitch=.79;
+  detailView={fov:45,frameAspect:.88};updatePerspectiveLens();
+}else if((initialView==='party-circle'||initialView==='lawn-chair')&&occasions.occasion==='birthday'&&circleCenters[eraControls.getYear()]){
+  const year=eraControls.getYear(),center=circleCenters[year];
+  const [x,z]=year===1981?[1.76,-16.65]:[1.54,-18.48];
+  chooseView('walk',[x,z]);walkYaw=Math.atan2(x-center.x,z-center.z);walkPitch=-.21;
 }else if(initialView==='lawn-chair'){
   chooseView('walk',[1.20,-16.78]);walkYaw=Math.atan2(.50,-1.48);walkPitch=-.59;
 }else if(initialView==='garage-side'){

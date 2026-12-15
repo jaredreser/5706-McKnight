@@ -1,3 +1,4 @@
+import {buildOrion} from './orion.js';
 import {daylightSky} from './sky.js';
 
 function circleTexture(T,kind){
@@ -30,10 +31,15 @@ function skyObjects(T,night){
     image.renderOrder=halo?-4:-3;group.add(image);
   }
   if(night){
-    const points=[];
+    const orion=buildOrion(T);
+    group.add(orion);
+    const points=[],dir=new T.Vector3(),clearance=Math.cos(1.5*Math.PI/180);
     for(let i=0;i<1540;i++){
       const a=i*2.399963,h=.059+.94*((i*127)%1541)/1541,r=Math.sqrt(1-h*h);
-      points.push(245*r*Math.cos(a),245*h,245*r*Math.sin(a));
+      // Keep the random star field from filling in the gaps in the belt.
+      dir.set(r*Math.cos(a),h,r*Math.sin(a));
+      if(orion.userData.stars.some(star=>dir.dot(star.vector)>clearance))continue;
+      points.push(245*dir.x,245*h,245*dir.z);
     }
     const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(points,3));
     const stars=new T.Points(g,new T.PointsMaterial({color:0xfff8e8,size:1.45,sizeAttenuation:false,transparent:true,opacity:.79,depthWrite:false,toneMapped:false,fog:false}));

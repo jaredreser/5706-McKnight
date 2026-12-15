@@ -914,7 +914,7 @@ export function buildBackyardMemories(THREE,site,travelTo,assets={}){
       }
     }
   }
-  const result=kit.finish();
+  const result=kit.finish({trackItem:item=>item.symbol==='chair'||item.symbol==='booster-seat'});
   // The clearer 1981 photograph resolves the provisional green trough as
   // a wheelbarrow planter. Fit it along the same rear window with space
   // between the wall and the existing patio chair; retain the later trough.

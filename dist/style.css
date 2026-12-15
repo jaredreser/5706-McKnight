@@ -218,6 +218,7 @@ body[data-future-unlocked=true] .era-controls button{padding-inline:6px}
 #scenes .scene-row button{flex:1 1 auto;font-size:13px;padding:8px 6px;background:#ffffff13}
 #scenes .scene-row button:hover{background:#ffffff26}
 #scenes .scene-row button[aria-pressed=true]{background:#ebdfc2;color:#213c33}
+#orion-hint:not([hidden]){display:block;margin:9px 2px 0;font-size:13px;line-height:1.4;color:#e0ecff}
 #camera-vhs{display:inline-flex;align-items:center;justify-content:center;gap:7px}
 #camera-vhs svg{width:23px;height:17px;stroke-width:1.6}
 #vhs-options{display:flex;align-items:center;gap:9px;min-height:42px;font-size:14px;cursor:pointer}

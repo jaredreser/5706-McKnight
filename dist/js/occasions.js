@@ -1,12 +1,13 @@
 import {buildChristmas} from './christmas.js';
+import {createBirthdaySeating} from './birthday-seating.js';
 import {buildBirthday,createCrayonPad} from './birthday.js';
 import {createSkyLighting,createGroundSnow} from './sky-lighting.js';
 
-export function createOccasions({T,scene,site,house,plan,furnishings,sun,fill,document,canvas,params,visit,resetControls,invalidate}){
+export function createOccasions({T,scene,site,house,plan,furnishings,backyard,sun,fill,document,canvas,params,visit,resetControls,invalidate}){
   const $=id=>document.querySelector('#'+id);
   const lighting=createSkyLighting(T,scene,sun,fill);
   const times=['day','sunset','night'],events=['everyday','christmas','birthday'];
-  let year,time='day',occasion='everyday',visible=true,christmas,birthday,elapsed=0;
+  let year,time='day',occasion='everyday',visible=true,christmas,birthday,seating,elapsed=0;
   const pad=$('crayon-pad');
   const panel=$('scenes-panel'),toggle=$('scenes-toggle');
   const open=on=>{panel.hidden=!on;toggle.setAttribute('aria-expanded',String(on));};
@@ -17,6 +18,7 @@ export function createOccasions({T,scene,site,house,plan,furnishings,sun,fill,do
   function selectTime(value){
     if(!times.includes(value))return;
     if(value!==time){time=value;lighting.apply(time);invalidate();}
+    $('orion-hint').hidden=time!=='night';
     for(const id of times)$('scene-'+id).setAttribute('aria-pressed',String(time===id));
   }
   function refresh(){
@@ -27,7 +29,13 @@ export function createOccasions({T,scene,site,house,plan,furnishings,sun,fill,do
       christmas.group.add(createGroundSnow(T,site));
       scene.add(christmas.group);
     }
-    if(party&&!birthday){birthday=buildBirthday(T);scene.add(birthday.group);}
+    if(party&&!birthday){
+      birthday=buildBirthday(T);
+      seating=createBirthdaySeating(T,site,backyard,house.garage);
+      birthday.group.add(seating.group);
+      scene.add(birthday.group);
+    }
+    seating?.arrange(party&&visible?year:null);
     furnishings.setGreeting(available&&visible?occasion:'everyday');
     christmas?.show(winter&&visible);
     birthday?.show(party&&visible);
