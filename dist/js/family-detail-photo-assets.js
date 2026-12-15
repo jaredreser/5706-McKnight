@@ -1,6 +1,8 @@
 // Original supplied cover images and the matching vintage Care Bears print.
 // UV selection belongs to each physical model; source photographs stay intact.
 export const familyDetailArtwork={
+  battleBones:{id:'battle-bones',textureKey:'battleBonesTexture',filename:'battle-bones.jpeg',width:1320,height:808,maxSize:1320,
+    title:'Battle Bones collector’s carry case',source:'Jared’s supplied IMG_0391.jpeg'},
   household:{id:'household-packages',textureKey:'householdTexture',filename:'household-packages.webp',width:2048,height:2048,maxSize:2048,
     title:'Printed packaging and magazine covers',source:'docs/household-packaging.json'},
   poolPrint:{id:'1981-pool-print',textureKey:'poolPrint',filename:'pool-print.webp',width:1812,height:206,maxSize:1812,

@@ -57,6 +57,19 @@ model.group.traverse(o=>{if(o.material?.map===assets.footballArt)cutout.expandBy
 assert(!cutout.isEmpty());
 cutout.min.z-=.002; // include the thin backing
 assert(cutout.max.z<bounds('soldiers').min[2]);
+const shelf=bounds('closet-craft-shelf');
+assert(shelf.min[1]>cutout.max.y&&shelf.min[1]-cutout.max.y<.10);
+const boxes=[shelf];
+for(const id of ['child-battle-bones','child-play-doh-can','package-elmers','package-crayola']){
+  const prop=model.items.find(i=>i.id===id);
+  assert.equal(prop.supportId,'child-closet-craft-shelf');
+  assert.deepEqual(prop.eras,[1987]);
+  const {min,max}=prop.geometryBounds;
+  near(min[1],shelf.max[1]);
+  for(const dim of [0,2])assert(min[dim]>=shelf.min[dim]&&max[dim]<=shelf.max[dim],id+' overhangs shelf');
+  boxes.push(prop.geometryBounds);
+}
+const shelfParts=boxes.map(b=>new T.Box3(new T.Vector3(...b.min),new T.Vector3(...b.max)));
 const uniformMeshes=[];
 model.group.traverse(o=>{if(o.isMesh&&o.userData.motion==='child-taekwondo-uniform')uniformMeshes.push(o);});
 const rail=model.interactives.find(i=>i.id==='child-clothes-control');
@@ -73,6 +86,7 @@ for(let change=0;change<5;change++){
         b.fromBufferAttribute(p,i+1).applyMatrix4(mesh.matrixWorld);
         c.fromBufferAttribute(p,i+2).applyMatrix4(mesh.matrixWorld);
         triangle.set(a,b,c);
+        for(const part of shelfParts)assert(!part.intersectsTriangle(triangle),'The moving uniform intersects the new shelf or contents');
         assert(!cutout.intersectsTriangle(triangle)&&!stand.intersectsTriangle(triangle),'The moving uniform intersects the cutout or stand');
       }
     }

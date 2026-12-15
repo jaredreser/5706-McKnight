@@ -658,15 +658,19 @@ const occasions=createOccasions({
 applyYear(eraControls.getYear(),{announce:false});
 const initialView=new URL(location.href).searchParams.get('view');
 const interiorViews={
+  'battle-bones':[4.587,-4.084,4.602,-5.005,-0.0866,{height:0.671,fov:47,frameAspect:1.46}],
+  'groceries':[-5.89,-9.069,-6.872,-10.012,-0.1581,{height:1.267,fov:32,frameAspect:1.46}],
+  'refrigerator':[-5.862,-8.635,-4.617,-8.485,-0.1683,{height:1.041,fov:43,frameAspect:1.46}],
+  'cookie-counter':[-5.236,-10.813,-4.494,-9.252,-0.3723,{height:1.409,fov:52,frameAspect:1.46}],
+  'spring-horse':[6.841,-20.67,8.097,-22.35,-0.2218,{height:0.998,fov:45,frameAspect:1.46}],
   'laundry-products':[-6.14,-13.4,-7.42,-13.41,0.0655,{height:1.561,fov:46,frameAspect:1.46}],
-  'groceries':[-5.611,-8.966,-6.153,-9.913,-0.1742,{height:1.221,fov:30,frameAspect:1.46}],
   'stovetop':[-6.408,-8.098,-6.807,-7.272,-0.3062,{height:1.257,fov:24,frameAspect:1.46}],
   'toothpaste':[2.963,-12.292,2.23,-12.144,-0.5563,{height:1.28,fov:25,frameAspect:1.46}],
   'workbench-supplies':[-6.67,-25.72,-6.77,-27.44,-0.1253,{height:1.26,fov:42,frameAspect:1.46}],
   'national-geographic':[-1.994,-8.883,-2.08,-8.3,-0.8545,{height:1.195,fov:28,frameAspect:1.46}],
-  'arts-crafts':[4.899,-2.476,5.044,-3.045,-0.9447,{height:1.202,fov:46,frameAspect:1.46}],
   'pampers':[3.615,-3.078,2.659,-3.438,-0.3336,{height:1.334,fov:29,frameAspect:1.46}],
   'toy-box':[6.051,-3.651,6.346,-4.45,-0.1823,{height:1.082,fov:38,frameAspect:1.46}],
+  'arts-crafts':[4.899,-2.476,5.044,-3.045,-0.9447,{height:1.202,fov:46,frameAspect:1.46}],
   'kodak-film':[4.73,-7.404,4.25,-7.196,-0.3981,{height:1.005,fov:25,frameAspect:1.46}],
   'christmas-tree':[.1,-3.61,-2.5,-4.68,-.22,{height:1.385,fov:66,frameAspect:1.38}],
   train:[.06,-3.58,-1.54,-3.254,-.25,{height:.619,fov:44,frameAspect:1.46}],
@@ -757,9 +761,11 @@ const interiorViews={
   'tall-chest':[6.856,-14.597,5.746,-12.64,-.237],
 };
 function openInteriorView(id){
-  if(['closet-games','smu'].includes(id))interior.closetDoors.setOpen('child-closet',true);
+  if((id==='arts-crafts'||id==='toy-box')&&furnishings.getEra()===1987)id='battle-bones';
+  if(['closet-games','smu','battle-bones'].includes(id))interior.closetDoors.setOpen('child-closet',true);
   const [x,z,cx,cz,pitch,detail]=interiorViews[id];
   if(blocked(x,z))return false;
+  if(id==='refrigerator')furnishings.interactives.find(t=>t.id==='kitchen-fridge-door').setOpen(true);
   chooseView('walk',[x,z]);walkYaw=Math.atan2(x-cx,z-cz);walkPitch=pitch;
   if(detail&&furnishings.getEra()!==2026){detailView=detail;walkPos.y=surfaceHeight(x,z)+detail.height;updatePerspectiveLens();}
   return true;

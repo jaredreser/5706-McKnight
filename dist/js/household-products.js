@@ -1,3 +1,5 @@
+import {craftShelf} from './closet-craft-shelf.js';
+import {refrigeratorLayout} from './kitchen-refrigerator.js';
 import {createFurnishingKit} from './furnishing-kit.js';
 import {packageShapes} from './package-shapes.js';
 import {tvRoomLayout} from './tv-room-layout.js';
@@ -58,10 +60,14 @@ export function buildHouseholdProducts(T,site,plan,{householdTexture}={}){
   }
 
   const prep=surface('kitchen','kitchen-peninsula',.9);
+  const fridge=refrigeratorLayout(plan);
+  const inside=surface('kitchen','kitchen-fridge',fridge.shelf);
+  // Follow the line from the previous placement to the center of the toaster.
+  const move=new T.Vector2(-7.465+6.316,-10.195+9.935).setLength(18*.0254);
   const range=surface('kitchen','kitchen-range-landing',.9);
   for(const year of shared){
     const late=year===1987;
-    const cereal=prep('cheerios-'+year,'General Mills Cheerios',-6.316,-9.935,.48,.202,.299,.072,[year]);
+    const cereal=prep('cheerios-'+year,'General Mills Cheerios',-6.316+move.x,-9.935+move.y,.48,.202,.299,.072,[year]);
     carton(cereal,late?'cheerios87':'cheerios81',.202,.299,.072,0xf3c12d);
     const kraft=range('kraft-'+year,late?'Kraft spiral macaroni and cheese':'Kraft macaroni and cheese',-6.742,-7.235,pi-.32,.101,.188,.042,[year]);
     carton(kraft,late?'kraft87':'kraft81',.101,.188,.042,late?0x165792:0x14316a);
@@ -75,7 +81,7 @@ export function buildHouseholdProducts(T,site,plan,{householdTexture}={}){
     box(p,0x696c6a,.017,.001,.003,.001,.149,.03);
   }
   {
-    const p=prep('heinz','Heinz tomato ketchup in glass',-5.944,-9.94,.8,.076,.223,.076);
+    const p=inside('heinz','Heinz tomato ketchup in glass',fridge.x-.115,fridge.z+.012,fridge.yaw-.055,.076,.223,.076);
     const glass=color(0x861e10,{roughness:.2});
     body(p,glass,[[0,0],[.031,0],[.036,.005],[.038,.02],[.038,.087],[.037,.105],[.023,.15],[.018,.183],[.018,.213],[0,.213]]);
     wrap(p,'heinz',.038,.054,.076,1.06);
@@ -84,7 +90,7 @@ export function buildHouseholdProducts(T,site,plan,{householdTexture}={}){
     cyl(p,red,.0189,.004,.205);
   }
   {
-    const p=prep('frenchs','French’s prepared yellow mustard',-6.069,-9.846,.54,.079,.121,.079);
+    const p=inside('frenchs','French’s prepared yellow mustard',fridge.x-.131,fridge.z-.124,fridge.yaw+.046,.079,.121,.079);
     const jar=color(0xe5aa0d,{roughness:.24});
     body(p,jar,[[0,0],[.034,0],[.039,.005],[.039,.085],[.038,.094],[.031,.103],[.03,.112],[0,.113]]);
     cyl(p,ivory,.0393,.052,.049);wrap(p,'french',.0393,.049,.052,1.4);
@@ -154,30 +160,25 @@ export function buildHouseholdProducts(T,site,plan,{householdTexture}={}){
   }
   {
     const dresser=surface('child','child-drawers',.82);
-    const carpet=surface('child','child-photo-carpet',.006);
-    for(const year of shared){
-      const late=year===1987;
-      const p=(late?carpet:dresser)('fisher-price-'+year,'Fisher-Price Play Family School Bus box',
-        late?5.854:6.382,late?-3.413:-4.475,late?-1.67:-.155,.414,.178,.161,[year]);
-      carton(p,'fisher',.414,.178,.161,0xc13420,'fisherSide');
-      top(p,'fisher',.41,.159,.1793);
-    }
+    const p=dresser('fisher-price-1981','Fisher-Price Play Family School Bus box',6.382,-4.475,-.155,.414,.178,.161,[1981]);
+    carton(p,'fisher',.414,.178,.161,0xc13420,'fisherSide');
+    top(p,'fisher',.41,.159,.1793);
   }
-  const art=surface('child','child-table',.36);
+  const art=surface(craftShelf.roomId,craftShelf.id,craftShelf.topY);
   {
-    const p=art('crayola','Crayola 24-count crayons',4.753,-2.929,.104,.091,.026,.113);
-    box(p,0xf1c235,.09,.026,.111,0,.013,0);
-    box(p,0x115335,.09,.018,.038,0,.013,.037);
-    top(p,'crayola',.091,.113,.0264);
+    const p=art('crayola','Crayola 24-count crayons',4.222,craftShelf.z,.045,.104,.113,.105,[1987]);
+    box(p,0xf1c235,.09,.113,.026,0,.0565,-.02);
+    panel(p,'crayola',.091,.113,0,.0565,-.0064);
     for(const [i,c] of [red,blue,0x44853e].entries()){
-      const crayon=new T.Group();crayon.position.set(.014+i*.022,.0048,-.126);crayon.rotation.y=-.13-i*.17;p.add(crayon);
-      cyl(crayon,c,.0046,.081,0).rotation.x=pi/2;
-      cyl(crayon,c,.0046,.012,0,0,-.0465,.0017).rotation.x=-pi/2;
-      for(const z of [-.025,.023])cyl(crayon,0x392729,.0049,.003,0,0,z).rotation.x=pi/2;
+      const crayon=new T.Group();crayon.position.set(.005-i*.005,.0048,.012+i*.014);
+      crayon.rotation.z=-pi/2;p.add(crayon);
+      cyl(crayon,c,.0046,.081,0);
+      cyl(crayon,c,.0046,.012,.0465,0,0,.0017);
+      for(const y of [-.025,.023])cyl(crayon,0x392729,.0049,.003,y);
     }
   }
   {
-    const p=art('elmers','Elmer’s school glue',5.307,-2.951,-.51,.068,.139,.036);
+    const p=art('elmers','Elmer’s school glue',4.351,craftShelf.z+.005,.095,.068,.139,.036,[1987]);
     const shape=new T.Shape();
     shape.moveTo(-.028,0);shape.lineTo(.028,0);shape.quadraticCurveTo(.031,0,.031,.009);
     shape.lineTo(.031,.074);shape.quadraticCurveTo(.031,.091,.012,.093);shape.lineTo(-.012,.093);

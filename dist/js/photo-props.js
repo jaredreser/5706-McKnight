@@ -196,9 +196,12 @@ export function buildPhotoProps(THREE,site){
   {
     const id='photo-spring-horse';
     const scale=.76;
-    const p=item(id,'White spring rocking horse',-.45,-16.65,1.02*scale,1.56*scale,1.43*scale,yardY,{
-      yaw:-.35,symbol:'spring-horse',photoReference:'IMG_9959.jpeg',modelScale:scale,eras:[1981],eraBasis:'1981-only placement requested by Jared.',
-      notes:'White molded horse, dark hooves, cream decorative saddle, red handgrips and silver spring frame follow the photograph. Approximately 1.08 m tall and 1.05 m long including frame; backyard resting position and dimensions are inferred.'
+    // Face due west across the center of the lawn. Measure the two-foot
+    // gap from the back foot of the frame, not from its midpoint.
+    const eastEdge=site.lot.x1-.61-.687*scale;
+    const p=item(id,'White spring rocking horse',eastEdge,-22.35,1.02*scale,1.56*scale,1.43*scale,yardY,{
+      yaw:Math.PI/2,symbol:'spring-horse',photoReference:'IMG_9959.jpeg',modelScale:scale,eras:[1981],eraBasis:'1981-only placement requested by Jared.',
+      notes:'White molded horse, dark hooves, cream decorative saddle, red handgrips and silver spring frame follow the photograph. Approximately 1.08 m tall and 1.05 m long including frame; the rear frame is about two feet from the east fence.'
     });
     p.scale.setScalar(scale);
     // Two rounded A-shaped end frames support the four springs. Red lower

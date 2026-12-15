@@ -2,6 +2,7 @@
  * IMG_0187–0206 guide the cooking area and cupboard return. Jared dates
  * the smooth white finishes to 1981 and the blue tile throughout to 1987.
  */
+import {addRefrigerator} from './kitchen-refrigerator.js';
 import {kitchenDetails} from './kitchen-photo-details.js';
 import {createFurnishingKit} from './furnishing-kit.js';
 import {addBreakfastBuffet} from './breakfast-buffet.js';
@@ -234,27 +235,20 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
   knob(oven,-.18,1.375,.330,.029);knob(oven,.18,1.375,.330,.029);B(oven,'oven timer display',.16,.048,.008,0,1.377,.326,green);
   B(oven,'wall oven glass door',.47,.39,.014,0,.94,.319,black);handle(oven,0,1.20,.352,.44);
   B(oven,'oven lower vent strip',.49,.025,.012,0,.634,.323,dark);
-  const fridge=kit.item({id:'kitchen-fridge',name:'Top freezer refrigerator',roomId:'kitchen',x:eastBankX-.01,z:-8.47,width:.78,depth:.76,height:1.82,yaw:eastYaw,category:'appliance',symbol:'fridge'});
-  enamelBody(fridge,'almond refrigerator body',.745,1.75,.635,0,.915,-.030,almond);
-  B(fridge,'refrigerator recessed base',.68,.05,.56,0,.025,-.02,dark);
-  enamelBody(fridge,'lower refrigerator door',.73,1.10,.05,0,.635,.307,ivory);
-  enamelBody(fridge,'top freezer door',.73,.56,.05,0,1.49,.307,ivory);
-  B(fridge,'freezer dark gasket',.721,.016,.012,0,1.194,.335,dark);
-  for(const [y,h] of [[.938,.37],[1.443,.30]]){B(fridge,'refrigerator vertical handle',.023,h,.042,-.275,y,.365,chrome);for(const side of [-1,1])B(fridge,'fridge handle bracket',.026,.025,.030,-.275,y+side*(h/2-.015),.343,chrome);}
-  B(fridge,'small fridge badge',.10,.025,.005,.21,1.70,.336,chrome);
+  const attachRefrigerator=addRefrigerator(THREE,kit,plan,{B,enamelBody,chrome,dark,ivory,almond});
   const cookie=kit.item({id:'kitchen-cookie-counter',name:'Stepped counter with cookie jar, fruit and telephone',roomId:'kitchen',x:eastBankX,z:-9.09,width:.43,depth:.88,height:1.36,yaw:eastYaw,category:'kitchen',symbol:'counter',sourcePhoto:'IMG_0035.jpeg',
     notes:'The photographed rounded tan glazed cookie crock rests on its original-size counter, which follows the shared kitchen/TV-room divider west with the appliance bank. Dark reddish-brown rim, stepped lid, disk-topped knob and small ceramic side lugs follow the photograph. Dimensions, hidden reverse and glaze colors are estimates; no maker or date is asserted.'});
   cabinet(cookie,.405,.865,.58,1,true);
   // IMG_0121 looks past the jar to the breakfast table. Complete the
   // short paneled return on the den side without moving the wall jambs.
-  const bar=kit.item({id:'kitchen-serving-ledge',roomId:'kitchen',name:'Tiled serving ledge on iron brackets',eras:[1987],
+  const bar=kit.item({id:'kitchen-serving-ledge',roomId:'kitchen',name:'Serving ledge on iron brackets',eras:[1981,1987],
     x:eastBankX+.073,z:-9.519,width:.732,depth:.428,height:.90,category:'kitchen',symbol:'counter',
     sourcePhoto:'IMG_0121.jpeg',notes:'The short return projects toward the family room. Its depth is estimated from the jar and the kitchen opening.'});
   B(bar,'Oak breakfast return',.573,.865,.399,-.065,.4325,.013,wood);
-  counter(bar,'Serving ledge',.732,.035,.428,0,.8825,0,true);
+  counter(bar,'Serving ledge',.732,.035,.428,0,.8825,0);
   // A continuous paneled back runs under the overhang on both cabinets.
   // Local negative Z on the jar unit faces the TV room.
-  counter(cookie,'Extended jar ledge',.430,.035,.136,0,.8825,-.371,true);
+  counter(cookie,'Extended jar ledge',.430,.035,.136,0,.8825,-.371);
   for(const [unit,x,z,rot] of [[bar,.226,.013,Math.PI/2],[cookie,0,-.297,Math.PI]]){
     const finish=group(unit,'Pass-through panel and bracket',x,0,z);
     finish.rotation.y=rot;
@@ -262,7 +256,6 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
     B(finish,'Bracket wall strip',.021,.174,.012,0,.775,.011,dark);
     B(finish,'Bracket top strip',.021,.011,.132,0,.858,.071,dark);
     B(finish,'Diagonal bracket',.016,.174,.013,0,.787,.067,dark).rotation.x=.66;
-    finish.traverse(o=>{if(o.isMesh)o.userData.eras=[1987];});
   }
   // IMG_0035 shows a squat glazed pottery crock, not the earlier ochre
   // cylinder with a label. Keep its remembered counter and horizontal center.
@@ -637,6 +630,7 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
   const jarBounds=new THREE.Box3().setFromObject(jar),jarCenter=jar.getWorldPosition(new THREE.Vector3());
   const jarDimensions=new THREE.Vector3();jarBounds.getSize(jarDimensions);
   const result=kit.finish();
+  attachRefrigerator(result);
   result.group.userData.cookieJar={sourcePhoto:'IMG_0035.jpeg',supportId:'kitchen-cookie-counter',eras:[1981,1987],
     worldCenter:[jarCenter.x,jarCenter.y,jarCenter.z],supportTopAboveFloor:raisedTop,supportTopWorld:plan.floorY+raisedTop,
     geometryBounds:{min:jarBounds.min.toArray(),max:jarBounds.max.toArray()},worldDimensions:jarDimensions.toArray(),

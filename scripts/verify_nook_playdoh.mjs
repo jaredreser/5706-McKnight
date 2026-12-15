@@ -69,7 +69,7 @@ function containedBySupport(prop,support){
 }
 
 check('one blue 1981 set and one wooden 1987 set switch without duplicate or invisible furniture',()=>{
-  const expected=new Map([[table.id,years],[playTable.id,years],[can.id,years],...chairIds.map(id=>[id,[1987]]),...stoolIds.map(id=>[id,[1981]]),...feedingIds.map(id=>[id,[1981]]),...headIds.map(id=>[id,[1981]]),['breakfast-chair-east',[1987]]]);
+  const expected=new Map([[table.id,years],[playTable.id,years],[can.id,[1987]],...chairIds.map(id=>[id,[1987]]),...stoolIds.map(id=>[id,[1981]]),...feedingIds.map(id=>[id,[1981]]),...headIds.map(id=>[id,[1981]]),['breakfast-chair-east',[1987]]]);
   for(const [id,eras] of expected)assert.deepEqual(item(id).eras,eras,id+' era assignment');
   for(const year of [1987,1981,1987,2026,1981,1987]){
     setEra(year);
@@ -259,7 +259,8 @@ check('both years retain clear walking routes to the courtyard, utility exit and
 });
 
 check('the original-label Play-Doh can is supported, finite and clear of the bedroom toys',()=>{
-  for(const year of years){setEra(year);containedBySupport(can,playTable);expectVisible(can.id,true);}
+  setEra(1981);expectVisible(can.id,false);
+  setEra(1987);containedBySupport(can,item('child-closet-craft-shelf'));expectVisible(can.id,true);
   const b=box(can);near(b.max.y-b.min.y,.108,.001);
   const actual=new THREE.Box3();let vertices=0,labelMeshes=0;
   for(const m of meshes(can.id)){const p=m.geometry.attributes.position;

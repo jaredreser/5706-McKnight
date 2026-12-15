@@ -1,8 +1,9 @@
 /* The vintage yellow Kenner can and cyan snap lid follow IMG_0291.jpeg.
  * Its original JPEG is retained byte-for-byte. Only the photographed printed
  * can wall is sampled by the curved label UVs, below the screenshot controls.
- * Can dimensions and its place on the existing low table are inferred.
+ * Can dimensions and its place on the closet shelf are inferred.
  */
+import {craftShelf} from './closet-craft-shelf.js';
 import {createFurnishingKit} from './furnishing-kit.js';
 
 export const playDohArtwork={
@@ -16,33 +17,12 @@ export const playDohArtwork={
   treatment:'Unmodified reference JPEG sampled only on the curved yellow can wall; lid, bottom rim and full volume are modeled in 3D.',
 };
 
-const defaultSupport={id:'child-table',x:5.05,z:-3.22,width:1.08,depth:.80,height:.36,bottom:0,yaw:0};
 const dimensions={width:.094,depth:.094,height:.108};
 const labelY0=.0085,labelY1=.0930,labelHalfAngle=1.45;
 
-function tablePoint(table,x,z){
-  const a=table.yaw??0,c=Math.cos(a),s=Math.sin(a);
-  return {x:table.x+x*c+z*s,z:table.z-x*s+z*c};
-}
-
-function doorPoint(plan){
-  const wall=plan.walls?.find(w=>w.openings?.some(o=>o.id==='child-entry'));
-  const opening=wall?.openings.find(o=>o.id==='child-entry');
-  if(!opening)return null;
-  const dx=wall.b[0]-wall.a[0],dz=wall.b[1]-wall.a[1],length=Math.hypot(dx,dz);
-  return length>0?{x:wall.a[0]+dx*opening.center/length,z:wall.a[1]+dz*opening.center/length}:null;
-}
-
-export function buildChildPlayDoh(THREE,plan,{support=defaultSupport,playDohTexture=null}={}){
+export function buildChildPlayDoh(THREE,plan,{support=craftShelf,playDohTexture=null}={}){
   const kit=createFurnishingKit(THREE,plan,'Photographed childhood Play-Doh can');
-  const table={...defaultSupport,...support};
-  const measuredTop=table.geometryBounds?.max?.[1];
-  const supportTop=Number.isFinite(measuredTop)?measuredTop-plan.floorY:
-    Number.isFinite(table.topY)?table.topY:(table.bottom??0)+table.height;
-  // The southeast corner is clear of the circuit, moving cars, controller
-  // lead and door-facing comic. The same tabletop is present in both eras.
-  const center=tablePoint(table,.38,.25),reader=doorPoint(plan);
-  const yaw=reader?Math.atan2(reader.x-center.x,reader.z-center.z):-2.30;
+  const supportTop=support.topY,center={x:support.x-.122,z:support.z},yaw=.045;
   const yellow=kit.material('Kenner Play-Doh warm yellow printed can wall',0xe6bf22,{roughness:.70,wood:false});
   const blue=kit.material('Kenner Play-Doh bright cyan snap lid',0x02a9d1,{roughness:.38,wood:false});
   const blueTop=kit.material('Kenner Play-Doh slightly lighter recessed lid top',0x0db7d8,{roughness:.43,wood:false});
@@ -63,13 +43,13 @@ export function buildChildPlayDoh(THREE,plan,{support=defaultSupport,playDohText
     method:'Tapered cylindrical front surface with projected photo UVs. Every sample is below pixel y=180; the lid and corner controls are excluded.',
   };
   const can=kit.item({
-    id:'child-play-doh-can',name:'Vintage yellow Kenner Play-Doh can with blue lid',roomId:'child',
-    ...center,...dimensions,bottom:supportTop,yaw,eras:[1981,1987],
+    id:'child-play-doh-can',name:'Vintage yellow Kenner Play-Doh can with blue lid',roomId:support.roomId,
+    ...center,...dimensions,bottom:supportTop,yaw,eras:[1987],
     category:'detail',symbol:'toy',collide:false,footprintShape:'ellipse',
-    supportId:table.id,supportTopAboveFloor:supportTop,supportSurfaceWorldY:plan.floorY+supportTop,
-    supportOffset:{x:.38,z:.25},labelFacesOpeningId:reader?'child-entry':null,
+    supportId:support.id,supportTopAboveFloor:supportTop,supportSurfaceWorldY:plan.floorY+supportTop,
+    supportOffset:{x:-.122,z:0},labelFacesOpeningId:'child-closet-entry',
     sourcePhoto:playDohArtwork.reference,sourceImageUnmodified:true,photoSampling,
-    notes:'A small yellow Kenner Play-Doh can with the photographed red-and-cream label and cyan snap lid stands on the clear southeast corner of the existing low play table. Its diameter, height and resting place are inferred. Present in both childhood years, absent in 2026.',
+    notes:'Photographed can on the narrow shelf above the SMU cutout in 1987.',
   });
   function lathe(name,profile,mat,segments=64){
     return kit.mesh(can,name,new THREE.LatheGeometry(profile.map(p=>new THREE.Vector2(...p)),segments),mat);
@@ -137,11 +117,11 @@ export function buildChildPlayDoh(THREE,plan,{support=defaultSupport,playDohText
   result.items[0].geometryBounds={min:bounds.min.toArray(),max:bounds.max.toArray()};
   result.group.userData.playDoh={
     sourcePhoto:playDohArtwork.reference,sourceImageUnmodified:true,dimensions,
-    supportId:table.id,supportTopAboveFloor:supportTop,supportSurfaceWorldY:plan.floorY+supportTop,
-    center,yaw,readerPosition:reader,photoSampling,eras:[1981,1987],
+    supportId:support.id,supportTopAboveFloor:supportTop,supportSurfaceWorldY:plan.floorY+supportTop,
+    center,yaw,photoSampling,eras:[1987],
   };
   return {...result,notes:[
     'The yellow Kenner Play-Doh can follows IMG_0291.jpeg, with a cyan molded lid, a rolled metal base and the original photographed label on a curved 3D wall. The source JPEG is unchanged; no pixels from its top-right screenshot controls are sampled.',
-    'The .094 m diameter, .108 m height and southeast tabletop position are inferred. The can rests directly on child-table in 1981 and 1987, adds no collision or interaction, and is hidden in 2026.',
+    'The can rests on the closet shelf in 1987 and adds no collision or interaction.',
   ]};
 }
