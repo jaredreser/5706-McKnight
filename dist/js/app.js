@@ -885,6 +885,10 @@ function openInteriorView(id){
 }
 for(const id of ["dining","living","lincoln-desk","decanter-table","living-north","carving","green-chair","silver","dresser","carriage","hatchling","round-cabinet","hall-desk","hall-keepsakes","centaur","crystal-bowl","birds-left","birds-right","child-room","bulletin","child-desk","dolls","red-shelves","barn","alphie","closet-games","smu","dinosaur","desk-toys","toy-plane"])$('#see-'+id).onclick=()=>openInteriorView(id);
 for(const name of ['bowl','incense','desk','computer','printer','phone','hutch'])$('#see-'+name).onclick=()=>openInteriorView('office-'+name);
+if(initialView==='wheelbarrow'&&eraControls.getYear()===1981){
+  const [x,,z]=backyard.group.userData.wheelbarrowPlanter.center;
+  interiorViews.wheelbarrow=[x-1.48,z-1.06,x,z,-.50,{height:1.53,fov:53,frameAspect:1.16}];
+}
 if(Object.hasOwn(interiorViews,initialView)){
   if(!openInteriorView(initialView))chooseView('walk');
 }else if(initialView==='entry')chooseView('walk',[floorPlan.entrance.axis,house.group.userData.frontDoor.z-.28]);

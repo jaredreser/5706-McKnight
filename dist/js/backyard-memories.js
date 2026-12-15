@@ -627,10 +627,9 @@ export function buildBackyardMemories(THREE,site,travelTo,assets={}){
     rod(p,'Patio table cross brace',[-.33,.19,.33],[.33,.19,-.33],.012,materials.cream);
     collision('backyard-patio-table','Round patio table',-.8,-13.65,1.20,1.20,0,.79);
     for(let i=0;i<4;i++){
-      // The north chair moves around to the northeast of the same table so
-      // the photographed wheelbarrow clears both it and the projecting sill.
+      // Keep the existing diagonal chair clear of the projecting window sill.
       const a=i===0?Math.PI/4:i*Math.PI/2,x=-.8+Math.sin(a)*1.05,z=-13.65+Math.cos(a)*1.05;
-      const chair=makeItem(`backyard-patio-chair-${i+1}`,'Pale blue and cream patio web chair in 1981',x,z,.52,.56,.85,{eras:[1981],yaw:a,symbol:'chair',sourcePhotos:['IMG_9958.jpeg'],notes:'Pale turquoise/blue and cream webbing follows the visible backyard lawn chair. Retained in 1981; the four-chair arrangement around the remembered round table remains inferred. The north chair is set slightly around the table toward its northeast side to leave room for the photographed wheelbarrow and projecting window sill.'});
+      const chair=makeItem(`backyard-patio-chair-${i+1}`,'Pale blue and cream patio web chair in 1981',x,z,.52,.56,.85,{eras:[1981],yaw:a,symbol:'chair',sourcePhotos:['IMG_9958.jpeg'],notes:'Pale turquoise/blue and cream webbing follows the visible backyard lawn chair. Retained in 1981; the four-chair arrangement around the remembered round table remains inferred. The north chair is set slightly around the table toward its northeast side to leave room for the projecting window sill.'});
       for(const xx of [-.23,.23]){
         for(const zz of [-.22,.22])rod(chair,'Patio chair tubular leg',[xx,.03,zz],[xx,.43,zz],.014,materials.cream,.014,7);
         rod(chair,'Patio chair back upright',[xx,.40,.23],[xx,.85,.29],.014,materials.cream,.014,7);
@@ -915,10 +914,14 @@ export function buildBackyardMemories(THREE,site,travelTo,assets={}){
     }
   }
   const result=kit.finish({trackItem:item=>item.symbol==='chair'||item.symbol==='booster-seat'});
-  // The clearer 1981 photograph resolves the provisional green trough as
-  // a wheelbarrow planter. Fit it along the same rear window with space
-  // between the wall and the existing patio chair; retain the later trough.
-  const wheelbarrow=buildWheelbarrowPlanter(THREE,{floorY},{x:-.95,z:-12.14,yaw:Math.PI/2,scale:.81,roomId:'backyard'});
+  // Center the whole 1981 planter along the patio face of the east wing.
+  // At this scale the handles extend 7.5 cm farther than the wheel.
+  const wallInset=site.house.wallInset??.34;
+  const eastWallX=site.house.eastWing.x0+wallInset;
+  const wallMidZ=(site.house.eastWing.z0+site.house.main.z0)/2+wallInset;
+  const wheelbarrow=buildWheelbarrowPlanter(THREE,{floorY},{
+    x:eastWallX-.42,z:wallMidZ-.0375,yaw:0,scale:.81,roomId:'backyard'
+  });
   result.group.add(wheelbarrow.group);result.items.push(...wheelbarrow.items);
   const toddlerCycle=buildToddlerFourWheelCycle(THREE,site,{x:1.1,z:-17.35,yaw:-.35,roomId:'backyard',eras:[1981,1987]});
   result.group.add(toddlerCycle.group);result.items.push(...toddlerCycle.items);
@@ -972,8 +975,8 @@ export function buildBackyardMemories(THREE,site,travelTo,assets={}){
   }
   result.group.userData={...result.group.userData,furnishingCount:result.items.length,source:'Jared’s childhood layout and family photographs',drivewayTimeMachine:true,patioPhotoSet,patioGardenDetails,toddlerCycle:toddlerCycle.metadata,roseGardens:roseGardens.metadata,
     wheelbarrowPlanter:{id:'wheelbarrow-geranium-planter',sourcePhoto:'IMG_0359.jpeg',eras:[1981],replacesEarlierInferredPlanterIn1981:true,
-      center:[-.95,floorY,-12.14],yaw:Math.PI/2,scale:.81,placement:'Under the large rear family-room window, clear of its projecting brick sill',dimensionsEstimated:true,
-      nearbyChairAdjustment:{id:'backyard-patio-chair-1',angle:Math.PI/4,radius:1.05,reason:'Keep the wheelbarrow at a natural size while clearing the sill and patio seating'}}};
+      center:[wheelbarrow.metadata.x,floorY,wallMidZ],yaw:wheelbarrow.metadata.yaw,scale:wheelbarrow.metadata.scale,
+      placement:'Centered along the east patio wall, wheel toward the backyard',dimensionsEstimated:true}};
   const playsetLayout=bindPlaysetEraLayout(THREE,result,colliders,play);
   const vegetation=vegetationRoots.map(root=>anchoredBatchGrowth(THREE,result,root.id,root.anchor,colliders,root.scales));
   const stableMeshCount=(()=>{let count=0;result.group.traverse(object=>{if(object.isMesh)count++;});return count;})();
@@ -1006,7 +1009,7 @@ export function buildBackyardMemories(THREE,site,travelTo,assets={}){
     'Outdoor objects follow the hand-drawn layout, later recollections and family photographs. Dimensions and concealed placement details remain provisional.',
     'IMG_0364 adds the little four-wheel toddler cycle beside the patio in both childhood years: four red molded wheels, a yellow saddle, pale chassis, blue front block and tall chrome handlebars with hanging ribbon streamers. Its size, exact parking place and presence in both childhood views are inferred. It is a separate static toy, and disappears with other belongings in 2026.',
     'In 1981, small separate rose plants grow directly in the grass without brick-edged beds. IMG_0361 through IMG_0363 supply the later north-fence and garage-east-wall rose beds: loose taller shrubs, low pink and lavender flowers, dark exposed soil and a single low brick border. The 1986 photographs are represented in the existing 1987 view. The garage entrance and step retain an unplanted access gap.',
-    'IMG_0359 refines the 1981 rear-window planter as a green wheelbarrow with worn white frame and handles, one dark wheel, exposed soil, scalloped geranium leaves and pale flowers. It replaces the earlier inferred trough in 1981 only; the later planter remains in 1987. The compact size and placement are fitted estimates that leave the wall, patio chair and kitchen steps clear.',
+    'The 1981 geranium planter along the east patio wall follows IMG_0359, a green wheelbarrow with worn white frame and handles, one dark wheel, exposed soil, scalloped geranium leaves and pale flowers. It replaces the earlier inferred trough in 1981 only; the later planter remains in 1987. Jared placed it at the midpoint of the east wall. Its dimensions and setback are estimated.',
     'IMG_0303 refines the little white inflatable pool with two stacked rings, large blue floral printing and mint leaves. Its existing lawn position remains, with an estimated 1.80 m diameter, 0.31 m rim height and shallow pale blue water. The northeast bluebonnet triangle has two low brick courses and recessed pale mortar from the same photograph in 1987 only; the early lawn has no brick beds.',
     'The photographed hammock is an open cotton rope net with wooden spreaders, anchored directly to the garage east wall and nearby tree. Jared requested that its bed allow walking through; the garage wall and tree trunk remain solid. A small slatted child swing hangs nearby as in the March 1982 image.',
     'The 1981 patio retains the earlier pale turquoise/cream web chairs and slatted table. In 1987, IMG_0053 replaces that set with blue metal armchairs, thick gray cushions with exactly four tuft buttons in a square on each backrest, a circular glass table, a large blue umbrella with white trim, and a flower planter surrounding its pole. The remembered table center stays fixed; exact dimensions, open canopy profile and concealed bracing remain estimates.',

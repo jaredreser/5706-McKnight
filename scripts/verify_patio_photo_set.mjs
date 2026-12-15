@@ -106,6 +106,21 @@ check('the hanging fern occupies the southeast patio corner beside the small win
   assert(!model.colliders.some(c=>c.itemId===fern.id),'The hanging fern must not obstruct walking');
 });
 
+check('the 1981 wheelbarrow is centered lengthwise on the east wall and clears the patio furniture',()=>{
+  const wall=house.colliders.find(c=>c.name==='east courtyard return pier');
+  const barrow=records.get('wheelbarrow-geranium-planter');
+  const {min,max}=barrow.geometryBounds;
+  close((min[2]+max[2])/2,(wall.minZ+wall.maxZ)/2,.001);
+  close(barrow.yaw,0);close(min[1],site.yardHeight);
+  assert(wall.minX-max[0]>.04&&wall.minX-max[0]<.10,'Leave a small gap beside the brick');
+  for(const id of [...oldIds,'backyard-yellow-booster-1981','backyard-green-folding-chair','backyard-flower-pot']){
+    const b=records.get(id).geometryBounds;
+    assert(b.max[0]<min[0]||b.min[0]>max[0]||b.max[2]<min[2]||b.min[2]>max[2],id);
+  }
+  assert.deepEqual(barrow.eras,[1981]);
+  assert(!model.colliders.some(c=>c.itemId===barrow.id));
+});
+
 check('the new set stays inside the courtyard and clear of existing green chair and rear planters',()=>{
   const buildings=[site.house.main,site.house.westWing,site.house.eastWing,site.garage];
   for(const id of meta.itemIds){const {min,max}=records.get(id).geometryBounds;
@@ -122,7 +137,7 @@ check('the new set stays inside the courtyard and clear of existing green chair 
 check('era and comparison changes switch both furniture and collisions without allocation',()=>{
   const references=allMeshes.map(m=>[m,m.geometry,m.material]),colliders=[...model.colliders];
   for(const year of [1981,1987,1981,1987]){
-    model.setEra(year);for(const id of [...oldIds,...meta.itemIds]){
+    model.setEra(year);for(const id of [...oldIds,...meta.itemIds,'wheelbarrow-geranium-planter']){
       const on=records.get(id).eras.includes(year);assert.equal(records.get(id).active,on);for(const mesh of batches(id))assert.equal(visible(mesh),on);
       for(const collider of model.colliders.filter(c=>c.itemId===id))assert.equal(collider.enabled,on);
       if(records.get(id).walkThrough)assert(!model.colliders.some(c=>c.itemId===id));
