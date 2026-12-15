@@ -1,0 +1,484 @@
+{
+  "tide": {
+    "slot": 0,
+    "description": "1980s Tide carton",
+    "page": "https://www.ebay.com/itm/267165465639",
+    "image": "https://i.ebayimg.com/images/g/oOgAAOSwzIZnt183/s-l500.jpg",
+    "quad300": [
+      42,
+      23,
+      246,
+      15,
+      224,
+      281,
+      61,
+      255
+    ]
+  },
+  "tideBack": {
+    "slot": 1,
+    "description": "Back panel of 1980s Tide",
+    "page": "https://www.ebay.com/itm/197775735484",
+    "image": "https://i.ebayimg.com/images/g/iewAAOSwnnJnipnn/s-l960.jpg",
+    "quad300": [
+      22,
+      27,
+      262,
+      23,
+      254,
+      275,
+      31,
+      272
+    ]
+  },
+  "clorox": {
+    "slot": 2,
+    "description": "1984 Clorox advertisement, lower edge reflected",
+    "page": "https://www.ebay.com/itm/205105050699",
+    "image": "https://i.ebayimg.com/images/g/wMoAAOSwc~li0gSi/s-l1200.jpg",
+    "quad300": [
+      226.5,
+      284.6,
+      260.6,
+      284.6,
+      260.6,
+      299.9,
+      226.5,
+      299.9
+    ]
+  },
+  "windex": {
+    "slot": 3,
+    "description": "Vintage blue 1979 Windex",
+    "page": "https://www.ebay.com/itm/286006007302",
+    "image": "https://i.ebayimg.com/images/g/BzMAAOSwikBmuLvx/s-l1600.jpg",
+    "quad300": [
+      87,
+      138,
+      199,
+      138,
+      196,
+      265,
+      94,
+      265
+    ]
+  },
+  "formula": {
+    "slot": 4,
+    "description": "1977 Formula 409",
+    "page": "https://www.ebay.com/itm/265867712151",
+    "image": "https://i.ebayimg.com/images/g/a~MAAOSwe7NjD82h/s-l1200.jpg",
+    "quad300": [
+      88,
+      110,
+      225,
+      110,
+      221,
+      269,
+      84,
+      254
+    ]
+  },
+  "pine": {
+    "slot": 5,
+    "description": "1970s Pine-Sol label",
+    "page": "https://www.pinterest.com/pin/vintage-pine-sol-cleaner-bottle-from-the-1970s--22025485664215952/",
+    "image": "https://i.pinimg.com/736x/01/bd/11/01bd11b15d23904032bd61e5b2ab7042.jpg",
+    "quad300": [
+      118,
+      106,
+      191,
+      105,
+      190,
+      247,
+      118,
+      244
+    ]
+  },
+  "cheerios81": {
+    "slot": 6,
+    "description": "1980 cookbook offer",
+    "page": "https://www.ebay.com/itm/326188274797",
+    "image": "https://i.ebayimg.com/images/g/G8oAAOSwYTJmh11k/s-l1200.jpg",
+    "quad300": [
+      16,
+      11,
+      286,
+      11,
+      275,
+      289,
+      19,
+      289
+    ]
+  },
+  "cheerios87": {
+    "slot": 7,
+    "description": "1987 General Mills box",
+    "page": "https://www.flickr.com/photos/25692985%40N07/3527237880/",
+    "image": "https://c2.staticflickr.com/4/3555/3527237880_52d1ffbb28_z.jpg?zz=1",
+    "quad300": [
+      9,
+      44,
+      217,
+      44,
+      223,
+      262,
+      9,
+      262
+    ]
+  },
+  "kraft81": {
+    "slot": 8,
+    "description": "Classic box from a 1985 ad",
+    "page": "https://www.ebay.com/itm/134228882635",
+    "image": "https://i.ebayimg.com/images/g/Z~gAAOSwjIFjHlQn/s-l1200.jpg",
+    "quad300": [
+      132.3,
+      108.6,
+      165.4,
+      108.7,
+      165.3,
+      159.8,
+      132.3,
+      159.8
+    ]
+  },
+  "kraft87": {
+    "slot": 9,
+    "description": "1987 spiral dinner",
+    "page": "https://www.ebay.com/itm/293764695306",
+    "image": "https://i.ebayimg.com/images/g/T7IAAOSwq4tfd3hi/s-l1600.jpg",
+    "quad300": [
+      100,
+      79,
+      214,
+      71,
+      228,
+      233,
+      111,
+      236
+    ]
+  },
+  "salt": {
+    "slot": 10,
+    "description": "Blue Morton Iodized Salt cylinder, exact date unknown",
+    "page": "https://www.yardbarker.com/lifestyle/articles/the_20_most_iconic_company_mascots_of_all_time/s1__40911690",
+    "image": "https://res.cloudinary.com/ybmedia/image/upload/c_crop%2Ch_1502%2Cw_2000%2Cx_0%2Cy_0/c_scale%2Cf_auto%2Cq_auto%2Cw_700/v1/m/e/f/ef93a9eb3aef8fad815b35fe101e9ad2682f3369/morton-salt-girl.jpg",
+    "quad300": [
+      93,
+      22,
+      204,
+      22,
+      204,
+      279,
+      93,
+      279
+    ]
+  },
+  "french": {
+    "slot": 11,
+    "description": "Vintage French’s glass mustard jar",
+    "page": "https://au.pinterest.com/pin/frenchs-mustard-in-glass-jar--384705993200136685/",
+    "image": "https://i.pinimg.com/736x/11/70/99/117099dc76fa2a8d1bdc9635327892e6.jpg",
+    "quad300": [
+      87,
+      146,
+      202,
+      150,
+      194,
+      234,
+      100,
+      234
+    ]
+  },
+  "heinz": {
+    "slot": 12,
+    "description": "Vintage Heinz front label",
+    "page": "https://www.ebay.com/itm/353799927907",
+    "image": "https://i.ebayimg.com/images/g/WkQAAOSwZSphUI5n/s-l1200.jpg",
+    "quad300": [
+      92,
+      78,
+      237,
+      78,
+      209,
+      249,
+      112,
+      249
+    ]
+  },
+  "heinzNeck": {
+    "slot": 13,
+    "description": "Heinz glass bottle neck",
+    "page": "https://www.etsy.com/market/80s_heinz_ketchup",
+    "image": "https://i.etsystatic.com/64103702/r/il/5c8662/7952161617/il_fullxfull.7952161617_1n11.jpg",
+    "quad300": [
+      109,
+      49,
+      156,
+      49,
+      157,
+      85,
+      108,
+      85
+    ]
+  },
+  "crest": {
+    "slot": 14,
+    "description": "1980s Crest mint carton",
+    "page": "https://www.ebay.com/itm/146396885800",
+    "image": "https://i.ebayimg.com/images/g/jV0AAeSw-i5nstYF/s-l1600.jpg",
+    "quad300": [
+      27,
+      57,
+      279,
+      68,
+      287,
+      131,
+      23,
+      123
+    ]
+  },
+  "crestTube": {
+    "slot": 15,
+    "description": "1980s Crest mint tube",
+    "page": "https://www.ebay.com/itm/146396885800",
+    "image": "https://i.ebayimg.com/images/g/jV0AAeSw-i5nstYF/s-l1600.jpg",
+    "quad300": [
+      52,
+      164,
+      259,
+      165,
+      277,
+      239,
+      49,
+      222
+    ]
+  },
+  "wd": {
+    "slot": 16,
+    "description": "Vintage WD-40 can",
+    "page": "https://www.ebay.com/itm/406065938119",
+    "image": "https://i.ebayimg.com/images/g/plQAAeSwovVoflJz/s-l400.jpg",
+    "quad300": [
+      93,
+      81,
+      196,
+      81,
+      187,
+      255,
+      100,
+      255
+    ]
+  },
+  "oil": {
+    "slot": 17,
+    "description": "1980s Pennzoil 10W-40 quart",
+    "page": "https://www.ebay.com/itm/266847640244",
+    "image": "https://i.ebayimg.com/images/g/kT4AAOSwNIdmYeN7/s-l500.jpg",
+    "quad300": [
+      76,
+      37,
+      217,
+      37,
+      203,
+      240,
+      88,
+      240
+    ]
+  },
+  "grow": {
+    "slot": 18,
+    "description": "Plant food box from a 1990 Miracle-Gro ad, used as a period approximation",
+    "page": "https://www.ebay.com/itm/402347864878",
+    "image": "https://i.ebayimg.com/images/g/OqQAAOSw-OpfJvV7/s-l1600.webp",
+    "quad300": [
+      130.7,
+      209.1,
+      156.3,
+      209.2,
+      156,
+      238.5,
+      130.6,
+      238.5
+    ]
+  },
+  "geo81": {
+    "slot": 19,
+    "description": "National Geographic, July 1981",
+    "page": "https://www.etsy.com/listing/666906829/national-geographic-july-1981-saturn",
+    "image": "https://i.etsystatic.com/11855151/r/il/603b12/1717185058/il_1080xN.1717185058_dnqx.jpg",
+    "quad300": [
+      1,
+      1,
+      298,
+      1,
+      298,
+      298,
+      1,
+      298
+    ]
+  },
+  "geo87": {
+    "slot": 20,
+    "description": "National Geographic, March 1987",
+    "page": "https://www.etsy.com/listing/1691145028/national-geographic-magazine-march-1987",
+    "image": "https://i.etsystatic.com/37036935/r/il/abacaa/5929396747/il_fullxfull.5929396747_rftm.jpg",
+    "quad300": [
+      38,
+      20,
+      264,
+      24,
+      271,
+      270,
+      33,
+      273
+    ]
+  },
+  "film81": {
+    "slot": 21,
+    "description": "Kodacolor II",
+    "page": "https://www.ebay.com/itm/286278769244",
+    "image": "https://i.ebayimg.com/images/g/BFgAAOSww6Bnka~2/s-l1200.jpg",
+    "quad300": [
+      78,
+      68,
+      234,
+      67,
+      234,
+      180,
+      77,
+      180
+    ]
+  },
+  "film87": {
+    "slot": 22,
+    "description": "Kodacolor VR 200",
+    "page": "https://www.coastalfilmlab.com/products/kodak-kodacolor-vr-200-promotional-box-8x5x4",
+    "image": "https://www.coastalfilmlab.com/cdn/shop/files/CoastalFeb2025-00475.jpg?v=1740460525",
+    "quad300": [
+      161,
+      93,
+      237,
+      104,
+      236,
+      231,
+      161,
+      255
+    ]
+  },
+  "kodak": {
+    "slot": 23,
+    "description": "Kodacolor VR print side",
+    "page": "https://www.coastalfilmlab.com/products/kodak-kodacolor-vr-200-promotional-box-8x5x4",
+    "image": "https://www.coastalfilmlab.com/cdn/shop/files/CoastalFeb2025-00475.jpg?v=1740460525",
+    "quad300": [
+      75,
+      98,
+      157,
+      92,
+      157,
+      258,
+      75,
+      247
+    ]
+  },
+  "fisher": {
+    "slot": 24,
+    "description": "Fisher-Price Play Family School Bus No. 192",
+    "page": "https://www.thisoldtoy.com/l_fp_set/toy-pages/100-199/192-schoolbus.html",
+    "image": "https://thisoldtoy.com/fisher-price/dept-7-playsets/a-original-lp/1-pics/sets/fp192-16.jpg",
+    "quad300": [
+      3,
+      5,
+      256,
+      7,
+      257,
+      121,
+      8,
+      124
+    ]
+  },
+  "fisherSide": {
+    "slot": 25,
+    "description": "Fisher-Price school bus alternate panel",
+    "page": "https://www.thisoldtoy.com/l_fp_set/toy-pages/100-199/192-schoolbus.html",
+    "image": "https://thisoldtoy.com/fisher-price/dept-7-playsets/a-original-lp/1-pics/sets/fp192-8.jpg",
+    "quad300": [
+      9,
+      63,
+      295,
+      63,
+      283,
+      287,
+      14,
+      287
+    ]
+  },
+  "pampers": {
+    "slot": 26,
+    "description": "1981 Pampers Overnight 12",
+    "page": "https://www.ebay.com/itm/326585118609",
+    "image": "https://i.ebayimg.com/images/g/SnwAAOSw2AploXdt/s-l1200.jpg",
+    "quad300": [
+      7,
+      36,
+      291,
+      40,
+      252,
+      284,
+      40,
+      280
+    ]
+  },
+  "crayola": {
+    "slot": 27,
+    "description": "1980s Crayola 24",
+    "page": "https://www.ebay.com/itm/256684931052",
+    "image": "https://i.ebayimg.com/images/g/7sMAAOSwk5tnFrUE/s-l1200.jpg",
+    "quad300": [
+      82,
+      55,
+      221,
+      57,
+      224,
+      246,
+      82,
+      246
+    ]
+  },
+  "glue": {
+    "slot": 28,
+    "description": "Elmer’s School Glue, packaging circa 1976",
+    "page": "https://commons.wikimedia.org/wiki/File%3AElmer%27s_School_Glue_historic_packaging.JPG",
+    "image": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Elmer%27s_School_Glue_historic_packaging.JPG",
+    "quad300": [
+      55,
+      124,
+      222,
+      124,
+      219,
+      273,
+      61,
+      272
+    ],
+    "credit": "Photo by Apfenn1 via Wikimedia Commons, 2015. Label cropped, rectified and resized. Adapted label under CC BY-SA 4.0.",
+    "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  "tide87": {
+    "slot": 29,
+    "description": "1980s New Scent Tide",
+    "page": "https://www.etsy.com/listing/1727607624/tide-vintage-detergent-1980s-new-scent",
+    "image": "https://i.etsystatic.com/45128136/r/il/869944/6083391501/il_1080xN.6083391501_81mp.jpg",
+    "quad300": [
+      55,
+      15,
+      287,
+      8,
+      261,
+      221,
+      76,
+      218
+    ]
+  }
+}

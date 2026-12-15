@@ -508,13 +508,8 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
     B(laundryCabinet,'Folded canvas household bag',w,.042,.110,x,.528,z,storedGreen);
   C(laundryCabinet,'Tall blue storage can',.062,.062,.210,.100,.574,-.006,storedBlue);
   for(const x of [.335,.440])C(laundryCabinet,'Light round storage tub',.053,.053,.094,x,.503,-.005,storedOchre);
-  for(const [x,w,h,mat] of [
-    [-.572,.102,.155,storedOchre],[-.424,.086,.188,storedGreen],
-    [-.253,.109,.169,storedBlue],[-.066,.130,.123,utilityShelfWhite],
-    [.157,.170,.133,storedOchre],[.440,.148,.165,storedGreen]
-  ]){
-    B(laundryCabinet,'Lower laundry shelf household supply',w,h,.150,x,.052+h/2,-.016,mat);
-  }
+  // Full-size period products occupy the lower shelf, with one old supply bin.
+  B(laundryCabinet,'Lower laundry shelf household supply',.130,.123,.150,-.066,.052+.123/2,-.016,utilityShelfWhite);
 
   // Big City Four was already placed on the south partition. Preserve it
   // as a separate picture rather than moving it over the west-wall machines.

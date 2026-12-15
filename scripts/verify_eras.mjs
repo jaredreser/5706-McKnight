@@ -203,7 +203,7 @@ check('Home-video seating, original hi-fi and four book rows use the right years
     assert(get('sofa').x<get('remote-table').x&&get('remote-table').x<get('magazine-rack').x);
     close(get('yamaha').z,get('bookshelf').z);
     assert.equal(get('yamaha').supportId,'family-bookshelf');
-    assert.equal(furnishings.items.filter(i=>i.supportId==='family-end-table').length,0,'The center table has no objects on it');
+    assert.deepEqual(furnishings.items.filter(i=>i.active&&i.supportId==='family-end-table').map(i=>i.id),['package-geographic-'+year],'The center table holds only the matching issue');
     assert(get('bookshelf').height>2.18);
     close(get('yamaha').geometryBounds.min[1],floorPlan.floorY+get('yamaha').supportTopAboveFloor);
   }

@@ -1,6 +1,8 @@
 // Original supplied cover images and the matching vintage Care Bears print.
 // UV selection belongs to each physical model; source photographs stay intact.
 export const familyDetailArtwork={
+  household:{id:'household-packages',textureKey:'householdTexture',filename:'household-packages.webp',width:2048,height:2048,maxSize:2048,
+    title:'Printed packaging and magazine covers',source:'docs/household-packaging.json'},
   poolPrint:{id:'1981-pool-print',textureKey:'poolPrint',filename:'pool-print.webp',width:1812,height:206,maxSize:1812,
     title:'White inflatable pool cartoon border',source:'Printed vinyl only, IMG_0382.jpeg'},
   officeFamily:{id:'office-family-photo',textureKey:'officeFamilyTexture',filename:'office-family.jpg',width:1152,height:1536,maxSize:1024,

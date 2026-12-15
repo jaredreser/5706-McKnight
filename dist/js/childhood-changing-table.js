@@ -126,7 +126,7 @@ export function buildChildhoodChangingTable(THREE,site,plan,{layout={}}={}){
     rail(pad,'Changing pad narrow stitched perimeter seam',perimeter.map(([x,y,z])=>[x,y-.007,z]),.0018,padSeam,{closed:true,segments:100,radial:4});
   });
   supported({id:'child-baby-powder-1982',name:'Photographed white powder tub with pink lid',width:.111,depth:.111,height:.192,symbol:'powder',
-    notes:'White cylindrical powder container and pink lid follow IMG_0043. Faded plum label blocks are approximate; the small print and manufacturer cannot be verified.'},surface,dresser.width*.365,.005,p=>{
+    notes:'White cylindrical powder container and pink lid follow IMG_0043. Faded plum label blocks are approximate; the small print and manufacturer cannot be verified.'},surface,dresser.width*.43,.094,p=>{
     lathe(p,'White powder tub rounded cylindrical body',[[0,0],[.044,0],[.048,.004],[.050,.014],[.050,.158],[.047,.171],[.043,.176],[0,.176]],powderCream,0,0,0,36);
     lathe(p,'Powder tub broad muted pink screw lid',[[0,.169],[.049,.169],[.054,.173],[.054,.187],[.051,.192],[0,.192]],powderPink,0,0,0,36);
     for(let i=0;i<34;i++){

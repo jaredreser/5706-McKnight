@@ -444,13 +444,13 @@ export function buildTVRoomFurniture(THREE,site,plan,assets={}){
 
   const tableX=tvRoomLayout.snackTable.x,tableZ=tvRoomLayout.snackTable.z,tableHeight=.51;
   const table=kit.item({id:'family-end-table',name:'Photographed small rectangular TV-room table',roomId:'family',x:tableX,z:tableZ,width:.70,depth:.55,height:tableHeight,symbol:'table',collide:false,
-    notes:'Honey-colored rectangular top, apron and four legs from IMG_9960. The 0.70×0.55 m top and 0.51 m height are retained within seated reach of the sofa. Jared requested that the little TV-room tables remain visible but allow visitors to walk through them in both years. The center tabletop is completely empty in both years at his latest request.'});
+    notes:'Honey-colored rectangular top, apron and four legs from IMG_9960. The 0.70×0.55 m top and 0.51 m height are retained within seated reach of the sofa. Jared requested that the little TV-room tables remain visible but allow visitors to walk through them in both years. The magazine on this tabletop is added by the household product set.'});
   roundedBox(table,'Small table honey-wood top',.70,.032,.55,0,.494,0,honey,.012,{period:.22,woodAlongX:true});
   for(const x of [-.286,.286])for(const z of [-.213,.213])roundedBox(table,'Small table rounded square wooden leg',.046,.474,.046,x,.237,z,honeyEdge,.008);
   for(const z of [-.225,.225])roundedBox(table,'Small table long apron',.582,.094,.023,0,.425,z,honeyEdge,.004,{woodAlongX:true});
   for(const x of [-.298,.298])roundedBox(table,'Small table end apron',.023,.094,.438,x,.425,0,honeyEdge,.004);
 
-  // Jared requests an entirely clear center table in both years.
+  // The era-specific National Geographic is the only tabletop detail.
   // The former bowls, popcorn, miniature horses and figures are omitted.
 
   const rugMap=canvasMap(THREE,'TV-room IMG_0105 stepped madder outlines and lozenges',1024,1152,(ctx,w,h)=>{
@@ -546,7 +546,7 @@ export function buildTVRoomFurniture(THREE,site,plan,assets={}){
     'Blue sofa fabric, piped cushions and floor skirt follow IMG_9946.jpeg and IMG_9947.jpeg. The fish/octopus and green/yellow needlepoint pillows use Jared’s later complete supplied images byte-for-byte. Curved mesh UVs exclude the cream photograph backgrounds; sewn geometry and dark cloth backs supply their thickness.',
     'The striped wood-framed chairs and plain blue cushions follow IMG_9944.jpeg, IMG_9960.jpeg and IMG_0027.jpeg. Their previously refined 0.696×0.744×1.071 m envelopes and roughly 0.440 m seat height are retained. The east chair now sits square against its wall, reducing its intrusion into the center of the room.',
     'The little honey-wood table retains its estimated 0.70×0.55×0.51 m dimensions and moves closer to the sofa for seated use. The 3.12×3.50 m cream/tan rug has the thin brown angular border and dark elongated arrow/diamond motifs from IMG_0027. Exact rug size and hidden design are estimates.',
-    'IMG_9947 supplies the original sofa’s black-and-white plush panda in 1981. Jared requests that the center table be completely empty in both years, so its former bowls, popcorn and miniature toys are removed.',
+    'IMG_9947 supplies the original sofa’s black-and-white plush panda in 1981. The magazine replaces the former table decorations.',
     'The green checked sofa from IMG_0377 and the smaller village painting are in the front living room in both years. Matching chairs sit on either side of the TV in both years.',
   ]};
 }
