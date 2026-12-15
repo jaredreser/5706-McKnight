@@ -11,6 +11,9 @@
 </head>
 <body data-year="1987" data-mode="walk" data-perspective="parent" data-future-unlocked="false">
   <main id="world" aria-label="Interactive 3D reconstruction of 5706 McKnight"></main>
+  <div id="vhs-display" hidden aria-hidden="true">
+    <span id="vhs-play"></span><span id="vhs-stamp"></span>
+  </div>
   <div id="time-travel-transition" hidden aria-hidden="true"><span id="time-travel-year">2026</span></div>
   <header class="identity">
     <span class="house-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 19 20 7 35 19M9 16v18h22V16M17 34V23h7v11"/></svg></span>
@@ -29,7 +32,7 @@
     <button type="button" data-perspective="parent" class="selected" aria-pressed="true"><strong>Parent</strong></button>
   </nav>
 
-  <aside id="scenes" aria-label="Time of day and special occasions">
+  <aside id="scenes" aria-label="Time of day, camera and special occasions">
     <button id="scenes-toggle" type="button" aria-expanded="false" aria-controls="scenes-panel">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16M9 16l2 2 4-5"/></svg>
       Scenes
@@ -41,6 +44,15 @@
         <button id="scene-sunset" aria-pressed="false">Sunset</button>
         <button id="scene-night" aria-pressed="false">Night</button>
       </div>
+      <h2 id="camera-heading">Camera</h2>
+      <div class="scene-row" role="group" aria-labelledby="camera-heading">
+        <button id="camera-standard" type="button" aria-pressed="true">Standard</button>
+        <button id="camera-vhs" type="button" aria-pressed="false" aria-keyshortcuts="V" title="VHS mode (V)">
+          <svg viewBox="0 0 26 18" aria-hidden="true"><rect x="1" y="1" width="24" height="16" rx="2"/><rect x="4" y="4" width="18" height="7" rx="2"/><circle cx="8" cy="7.5" r="1.6"/><circle cx="18" cy="7.5" r="1.6"/><path d="M5 17l1.5-3h13l1.5 3"/></svg>
+          VHS
+        </button>
+      </div>
+      <label id="vhs-options" hidden><input id="vhs-date" type="checkbox" checked> Date stamp</label>
       <div id="occasions">
         <h2>Occasion</h2>
         <div class="scene-row">

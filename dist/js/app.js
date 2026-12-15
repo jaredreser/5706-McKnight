@@ -41,6 +41,7 @@ import {walkView,walkingFov,getPerspectiveProfile,perspectiveRoles} from './walk
 import {earlyPoolCenter} from './early-pool.js';
 import {createOccasions} from './occasions.js';
 import {daylightSky,buildDaylightSky} from './sky.js';
+import {createVHS,tapeRatio} from './vhs.js';
 import {createDetailBudget} from './detail-budget.js';
 import {createWallCulling} from './visibility.js';
 import {createFrameBudget} from './frame-budget.js';
@@ -73,8 +74,17 @@ let savedDetail;
 try{savedDetail=localStorage.getItem('mcknight.detail.v1');}catch{}
 const constrained=(globalThis.navigator?.deviceMemory??8)<=4;
 const detail=createDetailBudget({desktop:finePointer,mode:savedDetail,constrained});
+const vhs=createVHS({T:THREE,renderer,document,params:new URL(location.href).searchParams,
+  onChange(){
+    detail.reset();sizeBuffer(false);
+    renderState?.invalidate({shadows:false});frameBudget.wake(performance.now());
+  }
+});
+function bufferRatio(ratio){
+  return vhs.enabled?tapeRatio(ratio,innerWidth,innerHeight,detail.mode,finePointer,detail.step):ratio;
+}
 function sizeBuffer(reset=true){
-  const ratio=reset?detail.size(innerWidth,innerHeight,devicePixelRatio):detail.ratio();
+  const ratio=bufferRatio(reset?detail.size(innerWidth,innerHeight,devicePixelRatio):detail.ratio());
   // CSS keeps the full viewport and touch targets at the original size.
   if(renderer.setDrawingBufferSize)renderer.setDrawingBufferSize(innerWidth,innerHeight,ratio);
   else{renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(ratio);}
@@ -331,7 +341,7 @@ $('#fullscreen').onclick=()=>{if(!document.fullscreenElement)document.documentEl
 const canvas=renderer.domElement;
 let contextLost=false;
 canvas.addEventListener('webglcontextlost',event=>{
-  event.preventDefault();contextLost=true;detail.reset();resetControls();
+  event.preventDefault();contextLost=true;vhs.release();detail.reset();resetControls();
   frameBudget.step(performance.now(),{hidden:true});
 });
 canvas.addEventListener('webglcontextrestored',()=>{
@@ -378,6 +388,10 @@ window.addEventListener('keydown',e=>{
   if(computerArcade.active){computerArcade.handleKeyDown(e);return;}
   const focusedUI=e.target instanceof Element?e.target.closest('button,input,select,textarea,a,[contenteditable="true"]'):null;
   if(focusedUI)return;
+  if(e.code==='KeyV'&&!e.altKey&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey){
+    if(!e.repeat)vhs.toggle();
+    return;
+  }
   if(view==='walk'&&gameKeys.has(e.code))e.preventDefault();
   // Held keys are sampled each frame. A repeated keydown must not revive
   // controls that were cleared when leaving a game or returning from blur.
@@ -582,6 +596,7 @@ function garageOpeningOccupied(zone){
   if(view==='walk'&&!driving.active&&walkPos.x>zone.minX-.22&&walkPos.x<zone.maxX+.22&&walkPos.z>zone.minZ-.22&&walkPos.z<zone.maxZ+.22)return true;
   return colliders.some(c=>(c.vehicleId||c.cycleId)&&c.enabled!==false&&c.maxX>zone.minX&&c.minX<zone.maxX&&c.maxZ>zone.minZ&&c.minZ<zone.maxZ);
 }
+function drawWorld(){visibility.render(renderer,scene,camera,view==='walk');}
 function animate(now){
   requestAnimationFrame(animate);
   if(contextLost)return;
@@ -650,7 +665,8 @@ function animate(now){
   if(changed.visualChanged||updateShadow||frames<3){
     renderer.shadowMap.needsUpdate=updateShadow;
     if(detail.sample(now,frames>3))sizeBuffer(false);
-    visibility.render(renderer,scene,camera,view==='walk');frames++;renderWork.rendered++;
+    vhs.draw(now,eraControls.getYear(),occasions.occasion,drawWorld);
+    frames++;renderWork.rendered++;
     if(updateShadow){renderWork.shadowRefreshes++;pendingShadow=false;}
     else if(renderer.shadowMap.enabled)renderWork.shadowReuses++;
   }else{detail.reset();renderWork.reused++;}
@@ -905,4 +921,4 @@ window.mcknight={occasions,site,calibration,floorPlan,scene,renderer,house,groun
   get perspective(){return perspectiveControls.getPerspective();},get profile(){return currentProfile();},setPerspective:role=>perspectiveControls.setPerspective(role),
   get camera(){return camera;},get view(){return view;},get player(){return {x:walkPos.x,z:walkPos.z,yaw:walkYaw};},get pose(){return playerPose();},chooseView,
   get statistics(){return{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,textures:renderer.info.memory.textures,geometries:renderer.info.memory.geometries};},
-  get performance(){return{...renderWork,...frameBudget.getState(),detail:detail.mode,pixelRatio:detail.ratio(),visibility:{...visibility.stats}};}};
+  get performance(){return{...renderWork,...frameBudget.getState(),detail:detail.mode,pixelRatio:bufferRatio(detail.ratio()),vhs:vhs.enabled,visibility:{...visibility.stats}};}};
