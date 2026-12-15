@@ -148,16 +148,25 @@ check('the 1981 highchair occupies the east table head with a supported tray and
   measurements.highchair={position:[highchair.x,highchair.z],yaw:highchair.yaw,head:highchair.tableHead,replaces:highchair.replacesItemId,trayToTableGap:tableGap};
 });
 
-check('the framed corner contains the child set while retaining the utility opening and floor',()=>{
+check('a straight paneled partition supports the spelling board and separates the child set from the utility room',()=>{
   const kitchen=floorPlan.rooms.find(r=>r.id==='kitchen'),utility=floorPlan.rooms.find(r=>r.id==='utility');
   assert(kitchen&&utility);
-  for(const id of ['child-nook-west-return','child-nook-north']){
-    const wall=floorPlan.walls.find(w=>w.id===id);assert(wall,id+' partition missing');
-    assert(interior.colliders.some(c=>c.wallId===id),id+' has no matching solid wall');
-  }
   const wall=floorPlan.walls.find(w=>w.id==='utility-kitchen'),opening=wall.openings.find(o=>o.id==='utility-entry');
-  near(opening.width,.90);near(wall.a[0]+opening.center,-5.82);
-  assert(table.x>breakfastNookLayout.childCorner.westX&&table.z<breakfastNookLayout.childCorner.partitionZ,'Table is outside the requested corner');
+  assert.equal(utility.polygon.length,4);
+  const partition=utility.polygon.filter(([x,z])=>z===wall.a[1]).map(([x])=>x).sort((a,b)=>a-b);
+  assert.deepEqual(partition,[wall.a[0],wall.b[0]]);near(wall.a[1],wall.b[1]);
+  assert(!floorPlan.walls.some(w=>w.id.startsWith('child-nook-')));
+  near(opening.width,.8128);near(wall.a[0]+opening.center,-5.8636);
+  const face=wall.a[1]+floorPlan.wallThickness/2,board=item('kitchen-magnetic-spelling-board');
+  near(board.x,table.x);near(box(board).min.z,face+.01);
+  assert(box(table).min.z>face+.028);
+  const rightJamb=wall.a[0]+opening.center+opening.width/2;
+  for(const id of [table.id,...chairIds,...stoolIds,board.id])assert(box(item(id)).min.x>rightJamb+.06,id+' crosses the jamb');
+  for(const id of ['utility-washer','utility-dryer','utility-water-heater','utility-laundry-upper']){
+    const b=box(item(id));
+    assert(b.max.z<wall.a[1]-floorPlan.wallThickness/2,id+' crosses the partition');
+    for(const [x,z] of corners(b))assert(pointInPolygon(x,z,utility.polygon),id+' exceeds the utility floor');
+  }
   const floorMeshes=[];interior.group.traverse(m=>{if(m.isMesh&&m.userData.roomId==='kitchen')floorMeshes.push(m);});
   assert(floorMeshes.length,'Kitchen floor geometry missing');
   for(const year of years){setEra(year);
@@ -232,11 +241,14 @@ check('both years retain clear walking routes to the courtyard, utility exit and
   // End the family connection 0.65 m inside that room. The separate 1981
   // rocking horse farther east is unrelated to the breakfast-corner aisle.
   // Start the family route on the clear aisle east of the head chair.
-  const paths={courtyard:[[-5.4,-11.9],[-4.6,-12],[-2.45,-12]],utility:[[-5.82,-12.1],[-5.82,-13.7],[-5.2,-13.7],[-5.2,-15.1]],family:[[-5.05,-11.3],[-4.8,-10.4],[-3.4,-10]]};
+  const paths={courtyard:[[-4.43,-10.95],[-4.43,-12],[-2.45,-12]],utility:[[-5.82,-11.82],[-5.82,-13.7],[-5.2,-13.7],[-5.2,-15.1]],family:[[-5.05,-11.3],[-4.8,-10.4],[-3.4,-10]]};
+  // Follow the diagonal gap between the two sets from the main aisle.
   const report={};
   for(const year of years){setEra(year);house.setDoorsOpen(true);
+    const turn=year===1981?[[-4.96,-11.40],[-5.22,-11.665],[-5.32,-11.726],[-5.46,-11.775]]:[[-4.96,-11.40],[-5.20,-11.51],[-5.47,-11.735]];
+    paths.approach=[[-4.92,-10.59],...turn,paths.utility[0]];
     const profile=getPerspectiveProfile(year,'parent'),r=profile.radius;
-    const furniture=nookIds.filter(id=>item(id).active).map(id=>({id,b:box(item(id))}));
+    const furniture=[...nookIds,'kitchen-breakfast-table','breakfast-chair-north','breakfast-chair-east','kitchen-buffet'].filter(id=>item(id).active).map(id=>({id,b:box(item(id))}));
     const routes={};
     for(const [name,waypoints] of Object.entries(paths)){let samples=0,minFurnitureGap=Infinity;
       for(let i=1;i<waypoints.length;i++){
@@ -246,7 +258,10 @@ check('both years retain clear walking routes to the courtyard, utility exit and
           const blocked=colliders.filter(c=>c.enabled!==false&&(c.maxY??Infinity)>floor+.06&&(c.minY??-Infinity)<floor+profile.bodyHeight&&x>c.minX-r&&x<c.maxX+r&&z>c.minZ-r&&z<c.maxZ+r);
           assert.equal(blocked.length,0,`${year} ${name} route blocked at ${x},${z}: ${blocked.map(c=>c.name).join(', ')}`);
           for(const {id,b:bounds} of furniture){
-            const gap=Math.max(bounds.min.x-x,x-bounds.max.x,bounds.min.z-z,z-bounds.max.z)-r;
+            // For the diagonal approach use the distance from a round body
+            // to the furniture corner. Keep square margins on straight paths.
+            const dx=Math.max(0,bounds.min.x-x,x-bounds.max.x),dz=Math.max(0,bounds.min.z-z,z-bounds.max.z);
+            const gap=(name==='approach'?Math.hypot(dx,dz):Math.max(dx,dz))-r;
             minFurnitureGap=Math.min(minFurnitureGap,gap);assert(gap>0,`${year} ${name} route visually crosses ${id}`);
           }
         }

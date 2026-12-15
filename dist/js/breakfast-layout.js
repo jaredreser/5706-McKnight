@@ -19,20 +19,21 @@ export const breakfastNookLayout=Object.freeze({
     replacesItemId:'breakfast-chair-east',head:'east',
     tray:Object.freeze({width:.52,depth:.37,centerZ:.205,bottom:.733,thickness:.020,rimHeight:.003,rimWidth:.018}),
   }),
-  buffet:Object.freeze({x:-6.98,z:-12.205,width:1.28,depth:.52,height:1.68,yaw:0}),
-  // The fitted interior pocket puts the little table left of the backyard
-  // door, with both seats on its west side of the inward-opening leaf.
-  childCorner:Object.freeze({westX:-4.55,northZ:-13.23,partitionZ:-12.55,waterHeaterX:-5.00}),
-  childTable:Object.freeze({x:-3.88,z:-12.83,width:.66,depth:.58,height:.52,yaw:0}),
+  buffet:Object.freeze({x:-6.98,z:-12.31,width:1.28,depth:.52,height:1.68,yaw:0}),
+  // One straight partition from the buffet to the backyard door. The
+  // children's set sits between the two casings, beyond the door swing.
+  childCorner:Object.freeze({partitionZ:-12.66,waterHeaterX:-3.925}),
+  childTable:Object.freeze({x:-4.98,z:-12.265,width:.62,depth:.58,height:.52,yaw:0}),
   childChairs:Object.freeze([
-    {id:'kitchen-child-chair-west',x:-4.26,z:-12.86,yaw:Math.PI/2},
-    {id:'kitchen-child-chair-south',x:-4.22,z:-12.39,yaw:Math.PI},
+    {id:'kitchen-child-chair-west',x:-5.19,z:-12.30,yaw:Math.PI/2},
+    {id:'kitchen-child-chair-south',x:-4.96,z:-11.95,yaw:Math.PI},
   ]),
   childStools:Object.freeze([
-    {id:'kitchen-child-stool-west',x:-4.26,z:-12.86,yaw:0},
-    {id:'kitchen-child-stool-south',x:-4.22,z:-12.39,yaw:0},
+    {id:'kitchen-child-stool-west',x:-5.202,z:-12.30,yaw:0},
+    {id:'kitchen-child-stool-south',x:-4.90,z:-12.004,yaw:0},
   ]),
-  utilityDoorX:-5.82,
+  // Retain the buffet-side jamb, with a 32-inch clear opening.
+  utilityDoorX:-5.8636,utilityDoorWidth:.8128,
   photoYear:1986,
 });
 

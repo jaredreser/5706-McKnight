@@ -323,8 +323,8 @@ check('front living and dining widths follow the kitchen-family divider inside t
   const layout=floorPlan.kitchenFamilyLayout;
   close(layout.shiftX,-.65,1e-9,'requested westward divider correction');
   close(roomArea(family),20.65048520179372,1e-7,'enlarged family-room area');
-  close(roomArea(kitchen),21.92324042510434,1e-7,'remaining kitchen area');
-  close(roomArea(family)+roomArea(kitchen),42.57372562689806,1e-7,'combined kitchen-family floor area');
+  close(roomArea(kitchen),22.386503205373117,1e-7,'kitchen area to straight utility wall');
+  close(roomArea(family)+roomArea(kitchen),43.03698840716685,1e-7,'combined kitchen-family floor area');
   const front=floorPlan.frontRoomLayout;
   close(front.dividerX,layout.wallX,1e-9,'front and rear room pairs share a dividing axis');
   close(Math.max(...dining.polygon.map(p=>p[0])),layout.wallX,1e-9,'dining east boundary matches the kitchen wall');

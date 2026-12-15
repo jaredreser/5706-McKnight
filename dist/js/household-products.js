@@ -22,11 +22,11 @@ export function buildHouseholdProducts(T,site,plan,{householdTexture}={}){
   const laundry=surface('utility','utility-laundry-upper',1.425+.035+.033/2);
   for(const year of shared){
     const late=year===1987;
-    const p=laundry('tide-'+year,'Tide powder detergent',-7.487,-12.849,pi/2-.045,.236,.318,.099,[year]);
+    const p=laundry('tide-'+year,'Tide powder detergent',-7.487,-12.93,pi/2-.045,.236,.318,.099,[year]);
     carton(p,late?'tide87':'tide',.236,.318,.099,0xe85719,'tideBack');
   }
   {
-    const p=laundry('clorox','Clorox bleach jug',-7.493,-13.131,pi/2+.065,.172,.301,.158);
+    const p=laundry('clorox','Clorox bleach jug',-7.493,-13.177,pi/2+.065,.172,.301,.158);
     const white=color(0xf2f1e9,{roughness:.42});
     body(p,white,[[0,0],[.069,0],[.078,.009],[.079,.164],[.077,.188],[.07,.206],[.054,.224],[.043,.227],[0,.228]],.94);
     const neck=cyl(p,white,.054,.067,.232,-.022,0,.027);neck.rotation.z=.32;

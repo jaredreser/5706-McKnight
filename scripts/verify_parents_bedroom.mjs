@@ -5,6 +5,7 @@ import {site} from '../dist/js/site.js';
 import {floorPlan} from '../dist/js/floorplan.js';
 import {buildParentsBedroom,mirrorName} from '../dist/js/parents-bedroom.js';
 import {createBedroomMirror} from '../dist/js/bedroom-mirror.js';
+import {buildHouse} from '../dist/js/house.js';
 import {buildInterior} from '../dist/js/interior.js';
 
 const room=buildParentsBedroom(T,site,floorPlan),shell=buildInterior(T,site,floorPlan);
@@ -63,7 +64,7 @@ mirror.update(eye,true,true,1981);assert.equal(glass.material.map.image.width,19
 const total=calls;
 room.setVisible(false);mirror.update(eye,true,true,1981);room.setVisible(true);
 eye.lookAt(0,1.9,-14.4);mirror.update(eye,true,false,1987);
-eye.position.set(3,1.96,-14.8);eye.lookAt(7.608,1.944,-13.82);mirror.update(eye,true,false,1987);
+eye.position.set(2.45,1.96,-14.8);eye.lookAt(7.608,1.944,-13.82);mirror.update(eye,true,false,1987);
 assert.equal(calls,total);assert.equal(glass.material,silver);
 mirror.dispose();
 
@@ -73,7 +74,35 @@ assert(closed.max.x-closed.min.x<.28&&closed.max.z-closed.min.z>.8);
 closet.setOpen(true);
 const open=new T.Box3().setFromObject(closet.door);
 assert(open.max.x-open.min.x>.8&&open.max.z-open.min.z<.28);
-assert(closet.collider.maxZ<item('needlepoint').geometryBounds.max[2]+.06&&closet.collider.minX>3.04);
-closet.interactives[0].activate({x:3.36,z:-14.8});closet.update({x:3.36,z:-14.8},1);
+const footprint=floorPlan.rooms.find(r=>r.id==='master-closet').polygon;
+assert.equal(footprint.length,4);
+assert(open.min.x>Math.min(...footprint.map(([x])=>x))+floorPlan.wallThickness/2,'Open leaf hits west wall');
+assert(open.max.x<item('needlepoint').geometryBounds.min[0],'Leaf crosses the chair');
+const occupant={x:2.45,z:-14.8};
+closet.interactives[0].activate(occupant);closet.update(occupant,1);
 assert.equal(closet.interactives[0].getPrompt(),'Close closet');
-console.log('Bedroom arrangement, closet swing, projected mirror UVs, clipping, visibility and target restoration passed.');
+
+// Test the finished opening through the actual glazing, including the
+// curtain edges and both closet poses, rather than just the floor plan.
+const names=['roof','brick','trim','siding','glass','dark','concrete','metal','wood','screen','grass','soil','bark','leaf'];
+const house=buildHouse(T,site,Object.fromEntries(names.map(name=>[name,new T.MeshStandardMaterial({name})])));
+const win=house.group.userData.masterRearWindows[0];
+const wall=floorPlan.walls.find(w=>w.id==='master-service-wall');
+assert(wall.a[0]+floorPlan.wallThickness/2<win.x-win.width/2);
+const roots=[house.group,shell.group,room.group];
+for(const year of [1981,1987])for(const opened of [false,true]){
+  house.setEra(year);room.setEra(year);closet.setOpen(opened);
+  roots.forEach(g=>g.updateMatrixWorld(true));
+  for(const offset of [-.29,-.07,.08,.29]){
+    const eye=new T.Vector3(win.x,1.83,-14.16);
+    const delta=new T.Vector3(win.x+offset,eye.y,win.z-.28).sub(eye);
+    const hits=new T.Raycaster(eye,delta.clone().normalize(),0,delta.length()).intersectObjects(roots,true);
+    assert(hits.some(h=>/glazing/.test(h.object.material.name)),'Missing bedroom window glass');
+    for(const h of hits)assert(/glazing|insect screen/.test(h.object.material.name),year+' window blocked by '+h.object.name);
+  }
+  for(let z=-14.30;z>=-15.51;z-=.02)for(const c of [...shell.colliders,...house.colliders,...room.colliders]){
+    if(c.enabled===false||c.maxY<floorPlan.floorY+.06||c.minY>floorPlan.floorY+1.8)continue;
+    assert(!(win.x>c.minX-.22&&win.x<c.maxX+.22&&z>c.minZ-.22&&z<c.maxZ+.22),'Window approach blocked by '+c.name);
+  }
+}
+console.log('Bedroom arrangement, closet swing, window sight lines and approach, projected mirror UVs, clipping, visibility and target restoration passed.');

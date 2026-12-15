@@ -416,7 +416,7 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
   // Keep the already corrected interior doorway and the separate screened
   // north exterior door exactly where the house and floor plan place them.
   //
-  // South is toward the kitchen (-12.55), north toward the back yard
+  // South is toward the kitchen (-12.66), north toward the back yard
   // (approximately -14.26); the west utility wall is near X=-7.7.
   // In both eras the two Maytag appliances stand north/south along the
   // west wall, the brown sewing station is NE, and the heater is SE.
@@ -477,24 +477,24 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
   }
   // South washer, north dryer. Both are parallel to the WEST wall, rather
   // than lining the kitchen's south partition as the previous version did.
-  laundryItem('utility-washer','West-wall Maytag top-loading washer',-12.985,false);
-  laundryItem('utility-dryer','West-wall Maytag clothes dryer',-13.745,true);
+  laundryItem('utility-washer','West-wall Maytag top-loading washer',-13.109,false);
+  laundryItem('utility-dryer','West-wall Maytag clothes dryer',-13.842,true);
 
   // Open storage CABINET above the WEST-wall washer and dryer. The second
   // shelf shows the assorted cans, storage boxes and folded household items
   // of IMG_0221. The shelving is intentionally open, not a solid cabinet block.
   const laundryCabinet=kit.item({
     id:'utility-laundry-upper',name:'Open laundry storage cabinet above Maytag pair',
-    roomId:'utility',x:-7.505,z:-13.425,width:1.620,depth:.300,height:.900,
+    roomId:'utility',x:-7.525,z:-13.48,width:1.495,depth:.300,height:.900,
     bottom:1.425,yaw:Math.PI/2,collide:false,category:'cabinet',symbol:'shelf',
     sourcePhoto:'IMG_0221(3).jpeg',
     notes:'Two open storage levels above the west-wall Maytag pair. Cabinet depth and item shapes are photo-based estimates.'
   });
-  B(laundryCabinet,'Laundry cabinet back board',1.620,.900,.017,0,.450,-.139,utilityShelfWhite);
-  for(const x of [-.792,.792])B(laundryCabinet,'Laundry cabinet upright',.033,.900,.300,x,.450,0,utilityShelfWhite);
-  for(const y of [.035,.445,.873])B(laundryCabinet,'Open laundry cabinet shelf board',1.620,.033,.300,0,y,0,utilityShelfWhite);
-  B(laundryCabinet,'Laundry cabinet front top trim',1.620,.064,.026,0,.870,.140,utilityShelfWhite);
-  B(laundryCabinet,'Laundry cabinet front bottom trim',1.620,.039,.026,0,.025,.140,utilityShelfWhite);
+  B(laundryCabinet,'Laundry cabinet back board',1.495,.900,.017,0,.450,-.139,utilityShelfWhite);
+  for(const x of [-.731,.731])B(laundryCabinet,'Laundry cabinet upright',.033,.900,.300,x,.450,0,utilityShelfWhite);
+  for(const y of [.035,.445,.873])B(laundryCabinet,'Open laundry cabinet shelf board',1.495,.033,.300,0,y,0,utilityShelfWhite);
+  B(laundryCabinet,'Laundry cabinet front top trim',1.495,.064,.026,0,.870,.140,utilityShelfWhite);
+  B(laundryCabinet,'Laundry cabinet front bottom trim',1.495,.039,.026,0,.025,.140,utilityShelfWhite);
   // Folded dark bags on the top shelf and a blue jar, plus mixed supplies
   // below. Avoid tiny, unreadable pseudo-brand labels.
   for(const [x,w,z] of [[-.520,.32,-.025],[-.490,.38,.026],[-.440,.26,.074]])
@@ -600,9 +600,9 @@ export function buildKitchenUtility(THREE,site,plan,assets={}){
   // northern position. Preserve its exposed copper fittings and floor access.
   const heater=kit.item({
     id:'utility-water-heater',name:'Southeast corner cylindrical water heater',
-    roomId:'utility',x:breakfastNookLayout.childCorner.waterHeaterX,z:-12.967,width:.640,depth:.680,height:2.22,
+    roomId:'utility',x:breakfastNookLayout.childCorner.waterHeaterX,z:breakfastNookLayout.childCorner.partitionZ-.41,width:.640,depth:.680,height:2.22,
     yaw:-Math.PI/2,category:'utility',symbol:'water-heater',sourcePhoto:'IMG_0222(3).jpeg, IMG_0223(3).jpeg',
-    notes:'Cylindrical utility water heater in the SOUTHEAST corner with a cream insulation jacket, two bands, metal flue and service pipes. Shifted west beside the fitted child-table pocket, with its access cover facing west into the room. Size and label are approximate.'
+    notes:'Cylindrical utility water heater in the SOUTHEAST corner with a cream insulation jacket, two bands, metal flue and service pipes. The access cover faces west into the room. Size and label are approximate.'
   });
   for(const angle of [0,Math.PI*2/3,Math.PI*4/3])
     C(heater,'Water heater support foot',.032,.032,.050,Math.sin(angle)*.21,.025,Math.cos(angle)*.21,almond,12);

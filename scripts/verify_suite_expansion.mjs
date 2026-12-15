@@ -56,7 +56,23 @@ check('New bedroom bay, enlarged bath and relocated closet have their own contin
 
 check('Bathroom fittings remain in their rooms and the south-wall vanity has a clear frontal approach',()=>{
   for(const item of furnishings.items.filter(item=>['master','ensuite','hall-bath'].includes(item.roomId))){
-    const room=rooms.get(item.roomId);for(const [x,z] of item.footprint)assert(inside(x,z,room),`${item.id} leaves ${item.roomId} at ${x},${z}`);
+    const room=rooms.get(item.roomId);
+    let points=item.footprint;
+    if(item.id==='ensuite-yellow-walls'){
+      // The bounding rectangle spans the entrance bay. Check the L-shaped
+      // wall finish at the panel vertices, including both sides of its jog.
+      points=[];
+      furnishings.group.traverse(mesh=>{
+        if(!mesh.isMesh||!mesh.userData.furnishingIds?.includes(item.id))return;
+        const attr=mesh.geometry.attributes.position;
+        for(let i=0;i<attr.count;i++){
+          const v=new THREE.Vector3().fromBufferAttribute(attr,i).applyMatrix4(mesh.matrixWorld);
+          points.push([v.x,v.z]);
+        }
+      });
+      assert(points.length>0,'Missing en-suite wall panels');
+    }
+    for(const [x,z] of points)assert(inside(x,z,room),`${item.id} leaves ${item.roomId} at ${x},${z}`);
     assert(item.geometryBounds.max[1]<=floorPlan.wallTop+.025,`${item.id} exceeds the ceiling`);
   }
   const vanity=furnishings.items.find(item=>item.id==='master-vanity'),shower=furnishings.items.find(item=>item.id==='master-shower'),toilet=furnishings.items.find(item=>item.id==='master-toilet');
@@ -118,7 +134,7 @@ function verifyNavigation(year,role){
     const p=findRoomWalkPoint(room,active,floorPlan.floorY,radius);assert(p,`${year} ${role}: ${room.id} has no safe standing point`);
     const id=nearest(...p);assert(id>=0&&visited[id],`${year} ${role}: no internal route from front entrance to ${room.id}`);reached.push(room.id);
   }
-  for(const id of ['hall-junction','master-entry','ensuite-entry','hall-bath-entry','upper-closet-entry','office-entry','child-entry']){
+  for(const id of ['utility-entry','master-closet-entry','hall-junction','master-entry','ensuite-entry','hall-bath-entry','upper-closet-entry','office-entry','child-entry']){
     const door=opening(id);assert(door.width>radius*2+.1);
     for(const sign of [-1,1]){
       const x=door.x+sign*door.normal[0]*.36,z=door.z+sign*door.normal[1]*.36,target=nearest(x,z);
@@ -128,7 +144,7 @@ function verifyNavigation(year,role){
   }
   // Follow the recovered new entrance-bay route and check actual continuous
   // midpoints, rather than merely trusting the room connectivity metadata.
-  for(const [x,z,label] of [[4.43,-11.75,'new master bay'],[4.18,-9.50,'bath west annex'],[1.42,-10.15,'relocated closet'],[6.50,-9.90,'vanity approach']]){
+  for(const [x,z,label] of [[3.65,-15.45,'rear bedroom window'],[-5.82,-12.08,'nook aisle'],[4.43,-11.75,'new master bay'],[4.18,-9.50,'bath west annex'],[1.42,-10.15,'relocated closet'],[6.50,-9.90,'vanity approach']]){
     let id=nearest(x,z);assert(id>=0&&visited[id],`${year} ${role}: cannot reach ${label}`);
     while(parents[id]>=0){const previous=parents[id],a=point(id),b=point(previous);assert(!occupied((a[0]+b[0])/2,(a[1]+b[1])/2,active,radius),`${label} route crosses actual geometry`);id=previous;}
   }

@@ -4,7 +4,6 @@
  * Every finish follows an existing room face and subtracts its openings.
  */
 import {createFurnishingKit} from './furnishing-kit.js';
-import {breakfastNookLayout} from './breakfast-layout.js';
 
 export const breakfastNookFinish=Object.freeze({
   railHeight:1.20,panelThickness:.008,panelProjection:.010,
@@ -13,7 +12,6 @@ export const breakfastNookFinish=Object.freeze({
 
 export function buildBreakfastNookShell(THREE,site,plan){
   const kit=createFurnishingKit(THREE,plan,'Breakfast nook wood paneling and pale upper walls');
-  const corner=breakfastNookLayout.childCorner;
   const room=plan.rooms.find(r=>r.id==='kitchen');
   const north=plan.walls.find(w=>w.id==='utility-kitchen');
   const northReturn=plan.walls.find(w=>w.id==='family-kitchen-north-return');
@@ -21,15 +19,15 @@ export function buildBreakfastNookShell(THREE,site,plan){
   if(!room||!north||!northReturn||!shared)throw new Error('Breakfast nook wall faces are required.');
   const L=Math.min(...room.polygon.map(p=>p[0])),R=Math.max(...room.polygon.map(p=>p[0]));
   const H=plan.wallTop-plan.floorY,t=plan.wallThickness??.12;
-  const x=(L+R)/2,z=(corner.northZ-10.23)/2;
+  const x=(L+R)/2,z=(north.a[1]-10.23)/2;
   const wood=[0xac875f,0xb28c63,0xa9835a,0xae8960].map((c,i)=>kit.material('Breakfast nook honey brown vertical wood panel '+i,c,{roughness:.73,wood:true}));
   const joint=kit.material('Breakfast nook fine dark wood panel grooves',0x6d5037,{roughness:.88,wood:false});
   const cap=kit.material('Breakfast nook rounded warm wood cap and skirting',0x9d754d,{roughness:.58,wood:true});
   const paint=kit.material('Breakfast nook pale warm upper wall paint',breakfastNookFinish.paint,{roughness:.95,wood:false});
   const shell=kit.item({id:'breakfast-nook-wall-finish',name:'Wood lower walls and pale painted upper breakfast nook walls',roomId:'kitchen',
-    x,z,width:R-L,depth:-10.23-corner.northZ,height:H,category:'wall-finish',symbol:'wall',collide:false,eras:[1981,1987],
+    x,z,width:R-L,depth:-10.23-north.a[1],height:H,category:'wall-finish',symbol:'wall',collide:false,eras:[1981,1987],
     sourcePhotos:['IMG_0358.jpeg','IMG_0348(1).jpeg'],
-    notes:'Photographed lower wood panels and a narrow wood cap below pale paint. Wood shade and a 1.20 m cap height are fitted estimates after allowing for the video color cast. The finishes continue around the child-table pocket and stop at existing door and window casing. Shared by the two childhood years.'});
+    notes:'Photographed lower wood panels and a narrow wood cap below pale paint. Wood shade and a 1.20 m cap height are fitted estimates after allowing for the video color cast. The straight paneling behind the child table ends at the corner and stops at door and window casings. Shared by the two childhood years.'});
   const surfaces=[],panels=[],chairRails=[],skirting=[],apertures=[];
 
   function pieces(a,b,holes,bottom,top){
@@ -89,7 +87,6 @@ export function buildBreakfastNookShell(THREE,site,plan){
 
   const westFace=L+.009,eastFace=R-.009;
   const northFace=north.a[1]+(north.thickness??t)/2;
-  const pocketWest=corner.westX+t/2,pocketNorth=corner.northZ+t/2;
   const returnFace=northReturn.a[1]-(northReturn.thickness??t)/2;
   const sharedFace=shared.a[0]-(shared.thickness??t)/2;
   const utilityHoles=north.openings.map(o=>({id:o.id,kind:'door',a:north.a[0]+o.center-o.width/2,b:north.a[0]+o.center+o.width/2,bottom:0,top:o.height??2.04}));
@@ -98,12 +95,8 @@ export function buildBreakfastNookShell(THREE,site,plan){
   const windowHoles=site.house.exteriorOpenings.westWindows.map((w,i)=>({id:'west-'+(w.location??i),kind:'window',
     a:w.z-w.width/2,b:w.z+w.width/2,bottom:site.house.wallY+.035+w.sillAboveFloor-plan.floorY,
     top:site.house.wallY+.035+w.sillAboveFloor+w.height-plan.floorY}));
-  wall('Nook utility partition','x',northFace,westFace,corner.westX,1,utilityHoles);
-  wall('Nook utility partition short end','z',corner.westX,corner.partitionZ,northFace,1);
-  wall('Nook child return short end','x',corner.partitionZ,corner.westX,pocketWest,1);
-  wall('Nook child corner west return','z',pocketWest,pocketNorth,corner.partitionZ,1);
-  wall('Nook child corner north wall','x',pocketNorth,pocketWest,eastFace,1);
-  wall('Nook backyard doorway wall','z',eastFace,pocketNorth,returnFace,-1,doorHoles);
+  wall('Nook utility partition','x',northFace,westFace,eastFace,1,utilityHoles);
+  wall('Nook backyard doorway wall','z',eastFace,northFace,returnFace,-1,doorHoles);
   wall('Nook short north-facing return','x',returnFace,sharedFace,eastFace,-1);
   const opening=shared.openings.find(o=>o.id==='kitchen-family-opening');
   const openingNorth=shared.a[1]+opening.center-opening.width/2;
@@ -112,7 +105,7 @@ export function buildBreakfastNookShell(THREE,site,plan){
 
   const result=kit.finish();
   result.group.userData={...result.group.userData,...breakfastNookFinish,roomId:'kitchen',surfaces,panels,chairRails,skirting,apertures,
-    doorwaysUnchanged:true,windowsUnchanged:true,sourcePhotos:['IMG_0358.jpeg','IMG_0348(1).jpeg'],
+    exteriorDoorwaysUnchanged:true,windowsUnchanged:true,sourcePhotos:['IMG_0358.jpeg','IMG_0348(1).jpeg'],
     finishEvidence:'Lower vertical wood panels, narrow wood cap and pale upper paint. Exact wood species, finish shade and cap height are photo-based estimates.'};
   let visible=true,cutaway=false;
   const apply=()=>{result.group.visible=visible&&!cutaway;};

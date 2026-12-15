@@ -149,7 +149,7 @@ export function addBreakfastTables(T,kit,{board,breakfastDetails,layout}){
   const kids=kit.item({id:'kitchen-kids-table',name:'Child’s corner table beside the backyard door',roomId:'kitchen',category:'furniture',symbol:'table',...k,
     sourcePhoto:'IMG_0348.jpeg, IMG_0349.jpeg, IMG_0207.jpeg, IMG_0216.jpeg',
     eraDescriptions:{1981:'Dark blue painted table with low square blue stools',1987:'Light natural wood table with small ladder-back chairs'},
-    notes:'Jared places the small set fully in the corner immediately left of the backyard door. The earlier table and backless stools are dark blue, correcting the red VHS color cast. The later light wood table and chairs retain their photographed design. Dimensions and the fitted interior corner are estimates.'});
+    notes:'The small set sits against the straight wall left of the backyard door. The earlier table and backless stools are dark blue, correcting the red VHS color cast. The later light wood table and chairs retain their photographed design. Dimensions and spacing are estimates.'});
   const blueTable=G(kids,'1981 dark blue child table');
   board(blueTable,'Dark blue child table softly eased square-corner top',k.width,k.depth,.030,k.height-.030,childBlue,{radius:.015});
   const blueLegX=k.width/2-.048,blueLegZ=k.depth/2-.048;
@@ -242,6 +242,6 @@ export function addBreakfastTables(T,kit,{board,breakfastDetails,layout}){
     laterTabletopParts:['Basket horizontal woven strand','Caddy pale raised hand grip','Magazine cover pale ground','Loose cream paper sheet','Small clear shaker body'],
     laterChildTabletopParts:['Pencil cup hollow pale ceramic body','Booklet pale page','Green book plain cover'],
     dimensionsEstimated:true,
-    notes:'The main breakfast table and its chairs retain their shared geometry and footprint, with year-specific tabletop belongings. The small child table occupies the fitted corner left of the backyard door in both years: dark blue with backless stools in 1981, light wood with ladder-back chairs in 1987. Both sets leave the door swing clear. The 1986 video informs the later-year state; unreadable print, brands and plant species are not asserted.'
+    notes:'The main breakfast table and its chairs retain their shared geometry and footprint, with year-specific tabletop belongings. The child table stands against the straight wall left of the backyard door in both years, dark blue with backless stools in 1981, light wood with ladder-back chairs in 1987. Both sets leave the door swing clear. The 1986 video informs the later-year state; unreadable print, brands and plant species are not asserted.'
   };
 }

@@ -2,6 +2,7 @@
  * inset follows the taped perimeter and excludes the beige surroundings.
  * Its kitchen location and dimensions are fitted estimates.
  */
+import {breakfastNookLayout} from './breakfast-layout.js';
 import {createFurnishingKit} from './furnishing-kit.js';
 
 export const spellingBoardArtwork={
@@ -20,7 +21,7 @@ export const spellingBoardArtwork={
 const photoCorners={topLeft:[82,80],topRight:[1446,80],bottomRight:[1448,949],bottomLeft:[75,949]};
 
 export function buildMagneticSpellingBoard(THREE,plan,{
-  spellingBoardTexture=null,x=-3.88,z=-13.140,width=.68,height=width*.435/.68,
+  spellingBoardTexture=null,x=breakfastNookLayout.childTable.x,z=breakfastNookLayout.childCorner.partitionZ+plan.wallThickness/2+.0175,width=.68,height=width*.435/.68,
   depth=.015,bottom=.72,yaw=0,roomId='kitchen',id='kitchen-magnetic-spelling-board',
 }={}){
   if(![x,z,width,height,depth,bottom,yaw,plan.floorY].every(Number.isFinite)||Math.min(width,height,depth)<=0)throw new Error('The magnetic spelling board requires finite placement and positive dimensions.');
@@ -44,7 +45,7 @@ export function buildMagneticSpellingBoard(THREE,plan,{
     id,name:'Metal spelling board with silver taped borders and colorful magnetic letters',
     roomId,x,z,width,height,depth,bottom,yaw,eras:[1981,1987],
     category:'wall-art',symbol:'art',collide:false,sourcePhoto:spellingBoardArtwork.reference,
-    sourceImageUnmodified:true,photoSampling,mountingWallId:'child-nook-north',
+    sourceImageUnmodified:true,photoSampling,mountingWallId:'utility-kitchen',
     placementStatus:'Inferred interior placement beside the child breakfast table; the supplied image establishes the board itself.',
     displayedWords:['LEARNING','TO SPELL'],
     notes:'A shallow gray metal board has silver duct tape folded around all four edges and the original colorful letters LEARNING / TO SPELL. It hangs on the north wall above the child table in both childhood years, clear of the door and below the wood cap rail.',
@@ -83,7 +84,7 @@ export function buildMagneticSpellingBoard(THREE,plan,{
   result.group.userData.spellingBoard={
     id,eras:[1981,1987],sourcePhoto:spellingBoardArtwork.reference,sourceImageUnmodified:true,
     dimensions:{width,height,depth},center:[x,plan.floorY+bottom+height/2,z],bottomAboveFloor:bottom,
-    mountingWallId:'child-nook-north',placementInferred:true,photoSampling,
+    mountingWallId:'utility-kitchen',placementInferred:true,photoSampling,
     textureSupplied:!!spellingBoardTexture,colliderCount:0,
   };
   return {...result,notes:[

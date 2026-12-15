@@ -80,18 +80,21 @@ check('the child breakfast set fits left of the backyard door and leaves the uti
   const kids=item('kitchen-kids-table'),corner=breakfastNookLayout.childCorner;
   near(kids.x,breakfastNookLayout.childTable.x);
   near(kids.z,breakfastNookLayout.childTable.z);
-  near(item('kitchen-child-water-cup').x,kids.x-.19);
-  near(item('kitchen-child-food-cup').x,kids.x+.085);
+  const tray=item('kitchen-highchair-tray');
+  for(const id of ['kitchen-child-water-cup','kitchen-child-food-cup']){
+    const dish=item(id);
+    assert(Math.abs(dish.x-tray.x)<tray.depth/2&&Math.abs(dish.z-tray.z)<tray.width/2,'Feeding dishes stay on the highchair tray');
+  }
   const wall=floorPlan.walls.find(w=>w.id==='utility-kitchen'),door=wall.openings.find(o=>o.id==='utility-entry');
   const doorRight=wall.a[0]+door.center+door.width/2;
   const kitchen=floorPlan.rooms.find(r=>r.id==='kitchen');
   const exterior=site.house.exteriorOpenings.kitchenDoor;
-  assert(kids.geometryBounds.max[2]<exterior.z-exterior.width/2-.10,'The tabletop sits north/left of the backyard door');
-  assert(kids.geometryBounds.min[2]>corner.northZ+floorPlan.wallThickness/2+.03,'Table clears the corner wall');
+  assert(kids.z<exterior.z&&kids.geometryBounds.max[0]<exterior.x-exterior.width-.25,'The tabletop sits left of the backyard door, outside its swing');
+  assert(kids.geometryBounds.min[2]>corner.partitionZ+floorPlan.wallThickness/2+.03,'Table clears the straight partition');
   for(const i of [kids,...breakfastNookLayout.childChairs.map(c=>item(c.id)),...breakfastNookLayout.childStools.map(c=>item(c.id))]){
     assert(i.geometryBounds.min[0]>doorRight+.05,`${i.id} intrudes into the utility doorway`);
     assert(i.geometryBounds.max[0]<exterior.x-floorPlan.exteriorThickness-.02,`${i.id} intersects the exterior wall`);
-    for(const p of i.footprint)assert(pointInPolygon(...p,kitchen.polygon),`${i.id} leaves the fitted kitchen floor`);
+    for(const p of i.footprint)assert(pointInPolygon(...p,kitchen.polygon),`${i.id} leaves the kitchen floor`);
     assert.equal(i.collide,false);
   }
   for(const year of [1981,1987]){
